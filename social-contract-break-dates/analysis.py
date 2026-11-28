@@ -401,6 +401,9 @@ def report(
             eu = res["europe"][i]
             uk_s = "n/a" if uk is None or (isinstance(uk, float) and np.isnan(uk)) else f"{uk:.1f}"
             print(f"{var} {y}: USA {us:.1f}  GBR {uk_s}  Europe {eu:.1f}")
+        if var == "life":
+            gap = res["countries"]["USA"]["gap"]
+            print("life USA minus Europe: " + ", ".join(f"{y} {gap[years.index(y)]:+.2f}" for y in (1960, 1968, 1969, 1979, 1990, 2000, 2010, 2019)))
         if var == "top1":
             for c in panel.TREATED:
                 lv = pd.Series(res["countries"][c]["level"], index=years).loc[1960:1985]
@@ -428,33 +431,7 @@ def report(
         "vote_white_south",
     ):
         vals = s[k]
-        picks = [
-            y
-            for y in (
-                1952,
-                1956,
-                1958,
-                1960,
-                1962,
-                1964,
-                1966,
-                1968,
-                1970,
-                1972,
-                1974,
-                1976,
-                1978,
-                1980,
-                1984,
-                1988,
-                1994,
-                2000,
-                2004,
-                2012,
-                2016,
-            )
-            if y in vals
-        ]
+        picks = sorted(vals)
         print(f"{k}: " + ", ".join(f"{y} {100 * vals[y]:.1f}" for y in picks))
     print("trust_gov unweighted: " + ", ".join(f"{y} {100 * v:.1f}" for y, v in pol["trust_unweighted"].items()))
     for k, spec in POLITICAL.items():
