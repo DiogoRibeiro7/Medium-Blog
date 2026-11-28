@@ -1,0 +1,58 @@
+name: Reproduce sugar-rush observational evidence
+
+on:
+  pull_request:
+    paths:
+      - 'sugar-rush-evidence-audit/**'
+      - '.github/workflows/sugar-rush-evidence-audit.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'sugar-rush-evidence-audit/**'
+      - '.github/workflows/sugar-rush-evidence-audit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: sugar-rush-evidence-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: sugar-rush-evidence-audit/requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Lint and test
+        run: |
+          ruff check .
+          python -m unittest discover -s tests -v
+      - name: Retrieve and verify immutable evidence
+        run: python fetch_data.py
+      - name: Reproduce published benchmarks
+        run: python run_analysis.py
+      - name: Generate figures
+        run: |
+          python figures.py
+          test -s figures/observational_forest.png
+          test -s figures/leave_one_out.png
+      - name: Upload evidence for publication review
+        uses: actions/upload-artifact@v4
+        with:
+          name: sugar-rush-observational-evidence
+          path: |
+            sugar-rush-evidence-audit/results/
+            sugar-rush-evidence-audit/figures/
+          if-no-files-found: error
