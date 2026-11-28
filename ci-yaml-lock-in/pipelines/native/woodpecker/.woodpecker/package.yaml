@@ -1,0 +1,30 @@
+# Workflows do not share files, so the upload runs in the same workflow as the build.
+when:
+  - event: push
+    branch: main
+  - event: [pull_request, cron, manual]
+  - event: tag
+    ref: refs/tags/v*
+
+depends_on: [test, integration]
+
+steps:
+  - name: build
+    image: python:3.12-slim
+    commands:
+      - pip install build twine
+      - python -m build --outdir dist
+      - twine check dist/*
+
+  # No approval step: a gate would be a separate deployment event started from the UI or CLI.
+  - name: release
+    image: python:3.12-slim
+    when:
+      - event: tag
+        ref: refs/tags/v*
+    environment:
+      PYPI_TOKEN:
+        from_secret: pypi_token
+    commands:
+      - pip install twine
+      - twine upload --repository-url https://test.pypi.org/legacy/ -u __token__ -p "$PYPI_TOKEN" dist/*

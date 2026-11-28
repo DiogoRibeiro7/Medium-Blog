@@ -1,0 +1,20 @@
+when:
+  - event: push
+    branch: main
+  - event: [pull_request, cron, manual]
+  - event: tag
+    ref: refs/tags/v*
+
+matrix:
+  PY:
+    - "3.11"
+    - "3.12"
+    - "3.13"
+
+steps:
+  - name: test
+    image: python:${PY}-slim
+    # No built-in cache: a host volume works only after an admin marks the repository trusted.
+    volumes:
+      - /var/cache/woodpecker/pip-${PY}:/root/.cache/pip
+    commands: [sh ci.sh test]

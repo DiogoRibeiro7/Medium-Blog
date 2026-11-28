@@ -1,0 +1,83 @@
+# Buildkite, native style: Buildkite plugins for containers, services and test annotations.
+# The first step, which runs `buildkite-agent pipeline upload`, the branch and PR settings and the
+# nightly schedule ("17 3 * * * Europe/Berlin") all live in the pipeline settings in the Buildkite UI.
+steps:
+  - label: ":python: lint"
+    key: lint
+    command:
+      - pip install -r requirements-dev.txt -e .
+      - ruff check src tests
+      - ruff format --check src tests
+    plugins:
+      - docker#v5.14.0:
+          image: python:3.12-slim
+
+  - label: ":pytest: test {{matrix}}"
+    key: test
+    matrix: ["3.11", "3.12", "3.13"]
+    command:
+      - pip install -r requirements-dev.txt -e .
+      - pytest -q --junitxml=reports/junit-{{matrix}}.xml
+    artifact_paths: ["reports/*.xml"]
+    env:
+      PIP_CACHE_DIR: .cache/pip
+    plugins:
+      # Where the cache lives (agent disk or a bucket) is plugin backend and agent configuration.
+      - cache#v1.12.0:
+          manifest: requirements-dev.txt
+          path: .cache/pip
+          restore: file
+          save: file
+      - docker#v5.14.0:
+          image: "python:{{matrix}}-slim"
+
+  - label: ":postgres: integration"
+    key: integration
+    depends_on: lint
+    command:
+      - pip install -r requirements-dev.txt -e '.[db]'
+      - pytest -q -m integration
+    plugins:
+      - docker-compose#v5.17.0:
+          run: app
+          config: .buildkite/docker-compose.yml
+
+  - label: ":junit: annotate"
+    depends_on: test
+    allow_dependency_failure: true
+    plugins:
+      - junit-annotate#v3.0.0:
+          artifacts: reports/*.xml
+
+  - label: ":package: build"
+    key: build
+    depends_on: [test, integration]
+    command:
+      - pip install build twine
+      - python -m build --outdir dist
+      - twine check dist/*
+    artifact_paths: ["dist/*"]
+    plugins:
+      - docker#v5.14.0:
+          image: python:3.12-slim
+
+  - block: ":rocket: release?"
+    key: approve
+    depends_on: build
+    if: build.tag =~ /^v/
+
+  - label: ":rocket: release"
+    depends_on: approve
+    if: build.tag =~ /^v/
+    concurrency: 1
+    concurrency_group: release-testpypi
+    command:
+      - buildkite-agent artifact download "dist/*" .
+      - export PYPI_TOKEN="$(buildkite-agent secret get PYPI_TOKEN)"
+      - pip install twine
+      - twine upload --repository-url https://test.pypi.org/legacy/ -u __token__ -p "$PYPI_TOKEN" dist/*
+    plugins:
+      - docker#v5.14.0:
+          image: python:3.12-slim
+          propagate-environment: true
+          mount-buildkite-agent: true

@@ -1,0 +1,14 @@
+# Woodpecker CI, thin style: one workflow per file (a matrix covers a whole file), every
+# command is a step of ci.sh. The nightly run is a cron job created in the repository settings
+# (time zone field since 3.15).
+when:
+  - event: push
+    branch: main
+  - event: [pull_request, cron, manual]
+  - event: tag
+    ref: refs/tags/v*
+
+steps:
+  - name: lint
+    image: python:3.12-slim
+    commands: [sh ci.sh lint]

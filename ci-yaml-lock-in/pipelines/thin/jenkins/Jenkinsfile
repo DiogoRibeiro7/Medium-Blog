@@ -1,0 +1,64 @@
+// Jenkins declarative pipeline, thin style: stages, matrix, sidecar, stash and credentials;
+// every command is a step of ci.sh. Push, PR and tag builds come from the Multibranch job (tags
+// need a branch build strategy). Plugins: Docker Pipeline, Credentials Binding, Job Cacher.
+pipeline {
+  agent none
+  triggers { cron('TZ=Europe/Berlin\n17 3 * * *') }
+  options { disableConcurrentBuilds(abortPrevious: true) }
+  stages {
+    stage('lint') {
+      agent { docker { image 'python:3.12-slim' } }
+      steps { sh 'sh ci.sh lint' }
+    }
+    stage('tests') {
+      parallel {
+        stage('unit') {
+          matrix {
+            axes { axis { name 'PY'; values '3.11', '3.12', '3.13' } }
+            agent { docker { image "python:${PY}-slim" } }
+            stages {
+              stage('pytest') {
+                environment { PIP_CACHE_DIR = "${WORKSPACE}/.cache/pip" }
+                steps {
+                  cache(maxCacheSize: 250, caches: [
+                    arbitraryFileCache(path: '.cache/pip', cacheValidityDecidingFile: 'requirements-dev.txt')
+                  ]) { sh 'sh ci.sh test' }
+                }
+              }
+            }
+          }
+        }
+        stage('integration') {
+          agent { label 'docker' }
+          steps {
+            script {
+              docker.image('postgres:16').withRun('-e POSTGRES_PASSWORD=postgres') { db ->
+                docker.image('python:3.12-slim').inside("--link ${db.id}:postgres") {
+                  sh 'DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres sh ci.sh integration'
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    stage('build') {
+      agent { docker { image 'python:3.12-slim' } }
+      steps {
+        sh 'sh ci.sh build'
+        stash name: 'dist', includes: 'dist/*'
+      }
+    }
+    stage('release') {
+      when { tag 'v*' }
+      input { message 'Publish to TestPyPI?' }
+      agent { docker { image 'python:3.12-slim' } }
+      steps {
+        unstash 'dist'
+        withCredentials([string(credentialsId: 'pypi-token', variable: 'PYPI_TOKEN')]) {
+          sh 'sh ci.sh release'
+        }
+      }
+    }
+  }
+}

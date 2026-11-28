@@ -1,0 +1,129 @@
+# Azure Pipelines, native style: logic inline, Microsoft tasks where the docs use them.
+# PR builds come from this `pr:` block only for GitHub and Bitbucket Cloud repositories;
+# on Azure Repos Git they come from a build-validation branch policy set in the UI.
+trigger:
+  batch: true
+  branches:
+    include: [main]
+  tags:
+    include: ["v*"]
+
+pr:
+  autoCancel: true
+  branches:
+    include: ["*"]
+
+schedules:
+  # YAML schedules are UTC only: 02:17 UTC is 03:17 in Berlin in winter and 04:17 in summer.
+  - cron: "17 2 * * *"
+    displayName: nightly
+    branches:
+      include: [main]
+    always: true
+
+variables:
+  - group: release-secrets   # variable group in Library, holds PYPI_TOKEN
+  - name: PIP_CACHE_DIR
+    value: $(Pipeline.Workspace)/.pip
+
+resources:
+  containers:
+    - container: postgres
+      image: postgres:16
+      env:
+        POSTGRES_PASSWORD: postgres
+      ports: ["5432:5432"]
+
+stages:
+  - stage: check
+    jobs:
+      - job: lint
+        timeoutInMinutes: 10
+        pool:
+          vmImage: ubuntu-24.04
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.12"
+          - script: pip install -r requirements-dev.txt -e .
+          - script: ruff check src tests
+          - script: ruff format --check src tests
+
+      - job: test
+        timeoutInMinutes: 15
+        pool:
+          vmImage: ubuntu-24.04
+        strategy:
+          matrix:
+            py311: { PY: "3.11" }
+            py312: { PY: "3.12" }
+            py313: { PY: "3.13" }
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(PY)
+          - task: Cache@2
+            inputs:
+              key: 'pip | "$(Agent.OS)" | "$(PY)" | requirements-dev.txt'
+              path: $(PIP_CACHE_DIR)
+          - script: pip install -r requirements-dev.txt -e .
+          - script: pytest -q --junitxml=reports/junit.xml
+          - task: PublishTestResults@2
+            condition: always()
+            inputs:
+              testResultsFiles: reports/junit.xml
+
+      - job: integration
+        dependsOn: lint
+        timeoutInMinutes: 15
+        pool:
+          vmImage: ubuntu-24.04
+        services:
+          postgres: postgres
+        variables:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.12"
+          - script: pip install -r requirements-dev.txt -e '.[db]'
+          - script: pytest -q -m integration
+
+  - stage: package
+    dependsOn: check
+    jobs:
+      - job: build
+        pool:
+          vmImage: ubuntu-24.04
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.12"
+          - script: pip install build twine
+          - script: python -m build --outdir dist
+          - script: twine check dist/*
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: dist
+              artifact: dist
+
+  - stage: release
+    dependsOn: package
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+    jobs:
+      - deployment: publish
+        environment: testpypi   # approvals and checks are configured on the environment, in the UI
+        pool:
+          vmImage: ubuntu-24.04
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: UsePythonVersion@0
+                  inputs:
+                    versionSpec: "3.12"
+                - script: pip install twine
+                - script: twine upload --repository-url https://test.pypi.org/legacy/ $(Pipeline.Workspace)/dist/*
+                  env:
+                    TWINE_USERNAME: __token__
+                    TWINE_PASSWORD: $(PYPI_TOKEN)

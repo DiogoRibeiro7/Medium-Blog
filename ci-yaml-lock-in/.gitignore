@@ -1,0 +1,5 @@
+dist/
+build/
+reports/
+*.egg-info/
+test-results/

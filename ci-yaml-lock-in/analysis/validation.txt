@@ -1,0 +1,33 @@
+SCHEMA VALIDATION (check-jsonschema, vendored SchemaStore schemas)
+  native github     native/github/.github/workflows/ci.yml: ok
+  native gitlab     native/gitlab/.gitlab-ci.yml: ok
+  native azure      native/azure/azure-pipelines.yml: ok
+  native bitbucket  native/bitbucket/bitbucket-pipelines.yml: ok
+  native circleci   native/circleci/.circleci/config.yml: ok
+  native buildkite  native/buildkite/.buildkite/pipeline.yml: ok
+  native jenkins    skipped (Groovy, no schema)
+  native forgejo    native/forgejo/.forgejo/workflows/ci.yml: ok
+  native woodpecker native/woodpecker/.woodpecker/integration.yaml: ok
+  native woodpecker native/woodpecker/.woodpecker/lint.yaml: ok
+  native woodpecker native/woodpecker/.woodpecker/package.yaml: ok
+  native woodpecker native/woodpecker/.woodpecker/test.yaml: ok
+  native drone      native/drone/.drone.yml (6 documents): ok
+  thin   github     thin/github/.github/workflows/ci.yml: ok
+  thin   gitlab     thin/gitlab/.gitlab-ci.yml: ok
+  thin   azure      thin/azure/azure-pipelines.yml: ok
+  thin   bitbucket  thin/bitbucket/bitbucket-pipelines.yml: ok
+  thin   circleci   thin/circleci/.circleci/config.yml: ok
+  thin   buildkite  thin/buildkite/.buildkite/pipeline.yml: ok
+  thin   jenkins    skipped (Groovy, no schema)
+  thin   forgejo    thin/forgejo/.forgejo/workflows/ci.yml: ok
+  thin   woodpecker thin/woodpecker/.woodpecker/integration.yaml: ok
+  thin   woodpecker thin/woodpecker/.woodpecker/lint.yaml: ok
+  thin   woodpecker thin/woodpecker/.woodpecker/package.yaml: ok
+  thin   woodpecker thin/woodpecker/.woodpecker/test.yaml: ok
+  thin   drone      thin/drone/.drone.yml (6 documents): ok
+
+ACTIONLINT (GitHub's rules) ON THE GITHUB AND FORGEJO FILES
+  native github   ok
+  native forgejo  7 errors: 2 x action, 5 x runner-label
+  thin   github   ok
+  thin   forgejo  7 errors: 2 x action, 5 x runner-label

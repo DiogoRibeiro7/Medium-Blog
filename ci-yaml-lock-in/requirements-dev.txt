@@ -1,0 +1,5 @@
+# Exact versions used when the comparison was run (November 2026)
+ruff==0.17.6
+pytest==9.2.0
+build==1.6.1
+twine==7.0.0

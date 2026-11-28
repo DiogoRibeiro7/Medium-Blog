@@ -1,0 +1,173 @@
+# Drone, thin style: one pipeline per Python version (no matrix keyword), every command is a
+# step of ci.sh. Cron jobs are created with `drone cron add` or in the UI
+# (six fields, UTC: "0 17 2 * * *"); cancelling superseded builds is a repository setting.
+---
+kind: pipeline
+type: docker
+name: lint
+
+trigger:
+  ref:
+    include:
+      - refs/heads/main
+      - refs/pull/**
+      - refs/tags/v*
+  event: [push, pull_request, tag, cron, custom]
+
+steps:
+  - name: lint
+    image: python:3.12-slim
+    commands:
+      - sh ci.sh lint
+
+---
+kind: pipeline
+type: docker
+name: test-py311
+
+trigger:
+  ref:
+    include:
+      - refs/heads/main
+      - refs/pull/**
+      - refs/tags/v*
+  event: [push, pull_request, tag, cron, custom]
+
+volumes:
+  # Host volumes need a trusted repository (an admin setting).
+  - name: pipcache
+    host:
+      path: /var/cache/drone/pip-311
+
+steps:
+  - name: test
+    image: python:3.11-slim
+    volumes:
+      - name: pipcache
+        path: /root/.cache/pip
+    commands:
+      - sh ci.sh test
+
+---
+kind: pipeline
+type: docker
+name: test-py312
+
+trigger:
+  ref:
+    include:
+      - refs/heads/main
+      - refs/pull/**
+      - refs/tags/v*
+  event: [push, pull_request, tag, cron, custom]
+
+volumes:
+  # Host volumes need a trusted repository (an admin setting).
+  - name: pipcache
+    host:
+      path: /var/cache/drone/pip-312
+
+steps:
+  - name: test
+    image: python:3.12-slim
+    volumes:
+      - name: pipcache
+        path: /root/.cache/pip
+    commands:
+      - sh ci.sh test
+
+---
+kind: pipeline
+type: docker
+name: test-py313
+
+trigger:
+  ref:
+    include:
+      - refs/heads/main
+      - refs/pull/**
+      - refs/tags/v*
+  event: [push, pull_request, tag, cron, custom]
+
+volumes:
+  # Host volumes need a trusted repository (an admin setting).
+  - name: pipcache
+    host:
+      path: /var/cache/drone/pip-313
+
+steps:
+  - name: test
+    image: python:3.13-slim
+    volumes:
+      - name: pipcache
+        path: /root/.cache/pip
+    commands:
+      - sh ci.sh test
+
+---
+kind: pipeline
+type: docker
+name: integration
+
+trigger:
+  ref:
+    include:
+      - refs/heads/main
+      - refs/pull/**
+      - refs/tags/v*
+  event: [push, pull_request, tag, cron, custom]
+
+depends_on:
+  - lint
+
+services:
+  - name: postgres
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+
+steps:
+  - name: integration
+    image: python:3.12-slim
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+    commands:
+      - sh ci.sh integration
+
+---
+kind: pipeline
+type: docker
+name: package
+
+trigger:
+  ref:
+    include:
+      - refs/heads/main
+      - refs/pull/**
+      - refs/tags/v*
+  event: [push, pull_request, tag, cron, custom]
+
+depends_on:
+  - test-py311
+  - test-py312
+  - test-py313
+  - integration
+
+# Pipelines may run on different machines and share no files: build and upload stay together.
+steps:
+  - name: build
+    image: python:3.12-slim
+    commands:
+      - sh ci.sh build
+
+  # No approval step: a gate would be a promote event started with `drone build promote`.
+  - name: release
+    image: python:3.12-slim
+    environment:
+      PYPI_TOKEN:
+        from_secret: pypi_token
+    commands:
+      - sh ci.sh release
+    when:
+      event: [tag]
+      ref: [refs/tags/v*]
