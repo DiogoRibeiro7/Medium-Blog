@@ -158,3 +158,29 @@ def test_combine_survives_empty_shard(tmp_path):
         tmp_path / "s1" / "events.csv", index=False)
     combine.main(str(tmp_path), str(tmp_path / "out"))
     assert len(pd.read_csv(tmp_path / "out" / "events.csv")) == 10 * 8
+
+
+def test_footnote_deep_in_supplement_is_not_an_announcement():
+    head = "<DOCUMENT><TYPE>EX-99.1<TEXT>Quarterly results. " + "Revenue grew. " * 600
+    foot = "The Board of Directors authorized a new share repurchase program of $30 billion."
+    assert events.classify("2.02", head + foot)[0] == "earnings_placebo"
+    assert events.classify("2.02", "<DOCUMENT><TEXT>" + foot + head)[0] == "announcement_with_earnings"
+
+
+def test_authorization_amount():
+    assert events.authorization_amount("a new program of up to $30 billion") == 30.0
+    assert abs(events.authorization_amount("authorized $500 million of repurchases") - 0.5) < 1e-9
+    assert events.authorization_amount("no amount here") is None
+
+
+def test_matched_placebos_hold_distance_from_earnings_fixed():
+    import run
+    rows = [{"ticker": "T", "cik": 1, "date": d, "kind": "earnings_placebo", "accession": f"e{i}"}
+            for i, d in enumerate(["2024-01-25", "2024-04-25", "2024-07-25", "2024-10-25"])]
+    rows.append({"ticker": "T", "cik": 1, "date": "2024-05-15", "kind": "announcement", "accession": "a1"})
+    empty = pd.DataFrame({"tx_date": pd.to_datetime([]), "shares": [], "owner_cik": [],
+                          "ceo": pd.Series([], dtype=bool)})
+    pl = run.matched_placebos(rows, empty)
+    # announcement is 20 days after the 2024-04-25 earnings; placebos at +20d after the other quarters
+    assert sorted(p["date"] for p in pl) == ["2024-02-14", "2024-08-14", "2024-11-14"]
+    assert all(p["kind"] == "matched_placebo" for p in pl)

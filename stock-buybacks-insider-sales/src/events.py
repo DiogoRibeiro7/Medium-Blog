@@ -18,22 +18,46 @@ AMOUNT = re.compile(r"\$\s?[\d.,]+\s*(billion|million|bn|mm|b|m)?", re.I)
 EXISTING = re.compile(r"remaining (share )?(repurchase )?authoriz|remained available|repurchased", re.I)
 
 
-def find_authorization(text):
-    """Return a snippet when the text announces a NEW or enlarged authorization, else None.
+HEAD_CHARS = 5000  # an announcement sits at the top of the filing body or press release
+DOC_SPLIT = re.compile(r"<DOCUMENT>", re.I)
 
-    Needs, in one window around buyback wording: authorization wording, a board mention,
-    a dollar amount and new/additional/increase wording. Windows that only report past
-    purchases or remaining capacity are rejected.
+
+def find_authorization(text):
+    """Return a snippet when a document announces a NEW or enlarged authorization near its top.
+
+    The text may be a full-submission file holding several documents (8-K body, EX-99 press
+    release, financial supplements); each is checked on its first HEAD_CHARS characters, so a
+    footnote deep in an earnings supplement that restates an old program is not an announcement.
+    Needs, in one window around buyback wording: authorization wording, a board mention, a
+    dollar amount and new/additional/increase wording. Windows that only report past purchases
+    or remaining capacity are rejected.
     """
-    t = clean(text)
-    for m in BUYBACK.finditer(t):
-        window = t[max(0, m.start() - 250): m.end() + 250]
-        if not (AUTH.search(window) and BOARD.search(window) and AMOUNT.search(window) and NEW.search(window)):
-            continue
-        if EXISTING.search(window) and not re.search(r"authorized (a|an) (new|additional)|new .{0,40}authoriz|additional \$", window, re.I):
-            continue
-        return window.strip()
+    for doc in DOC_SPLIT.split(text):
+        t = clean(doc)[:HEAD_CHARS]
+        for m in BUYBACK.finditer(t):
+            window = t[max(0, m.start() - 250): m.end() + 250]
+            if not (AUTH.search(window) and BOARD.search(window) and AMOUNT.search(window) and NEW.search(window)):
+                continue
+            if EXISTING.search(window) and not re.search(
+                    r"authorized (a|an) (new|additional)|new .{0,40}authoriz|additional \$", window, re.I):
+                continue
+            return window.strip()
     return None
+
+
+UNITS = {"billion": 1.0, "bn": 1.0, "b": 1.0, "million": 1e-3, "mm": 1e-3, "m": 1e-3}
+
+
+def authorization_amount(snippet):
+    """First dollar amount in the snippet, in USD billions (None if absent)."""
+    m = re.search(r"\$\s?([\d.,]+)\s*(billion|million|bn|mm|b|m)?\b", snippet or "", re.I)
+    if not m:
+        return None
+    try:
+        v = float(m.group(1).replace(",", ""))
+    except ValueError:
+        return None
+    return v * UNITS.get((m.group(2) or "").lower(), 1e-9)
 
 
 def announces_buyback(text):

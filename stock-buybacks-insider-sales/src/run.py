@@ -38,8 +38,8 @@ def build_events(ed, ticker, cik, since):
     sales["tx_date"] = pd.to_datetime(sales.tx_date)
     # keep only issuer's own insiders, exclude 10b5-1 plan sales from the main outcome
     sales = sales[~sales.plan_10b5]
-    out = []
-    for s in subs:
+    out, last_amount = [], {}
+    for s in sorted(subs, key=lambda x: x["filing_date"]):
         if s["form"] != "8-K" or s["filing_date"] < since:
             continue
         its = {i.strip() for i in s["items"].split(",")}
@@ -51,9 +51,52 @@ def build_events(ed, ticker, cik, since):
         kind, snippet = events.classify(s["items"], raw.decode("utf-8", "ignore"))
         if kind is None:
             continue
+        if kind.startswith("announcement"):
+            amt = events.authorization_amount(snippet)
+            prev = last_amount.get(amt)
+            day = pd.Timestamp(s["filing_date"])
+            if amt is not None and prev is not None and (day - prev).days < RESTATE_DAYS:
+                continue  # same amount seen within 300 days: a restatement, not a new authorization
+            last_amount[amt] = day
         stats = windows.window_stats(sales, s["filing_date"])
         out.append({"ticker": ticker, "cik": cik, "date": s["filing_date"], "kind": kind,
                     "accession": s["accession"], "snippet": snippet[:400], **stats})
+    return out + matched_placebos(out, sales)
+
+
+RESTATE_DAYS = 300
+
+
+def matched_placebos(rows, sales):
+    """For each stand-alone announcement, placebo dates at the same distance from the previous
+    earnings date in other quarters, so that the trading-window calendar is held fixed."""
+    earn = sorted(pd.Timestamp(r["date"]) for r in rows if r["kind"] in ("earnings_placebo", "announcement_with_earnings"))
+    anns = [pd.Timestamp(r["date"]) for r in rows if r["kind"].startswith("announcement")]
+    if not rows or not earn:
+        return []
+    base = rows[0]
+    out, used = [], set()
+    for a in rows:
+        if a["kind"] != "announcement":
+            continue
+        d = pd.Timestamp(a["date"])
+        prior = [e for e in earn if e <= d]
+        if not prior:
+            continue
+        k = (d - prior[-1]).days
+        for j, e in enumerate(earn):
+            if e == prior[-1]:
+                continue
+            p = e + pd.Timedelta(days=k)
+            nxt = earn[j + 1] if j + 1 < len(earn) else None
+            if nxt is not None and p >= nxt:
+                continue
+            if any(abs((p - x).days) < 15 for x in anns) or (a["accession"], p) in used:
+                continue
+            used.add((a["accession"], p))
+            out.append({"ticker": base["ticker"], "cik": base["cik"], "date": str(p.date()), "kind": "matched_placebo",
+                        "accession": a["accession"], "snippet": f"matched to announcement {a['date']} (+{k}d)",
+                        **windows.window_stats(sales, p)})
     return out
 
 
