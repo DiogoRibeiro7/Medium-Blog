@@ -209,3 +209,10 @@ def test_xbrl_and_past_purchase_text_is_ignored():
     assert events.classify("8.01", fwd)[0] is None or events.classify("8.01", fwd)[0] != "announcement"
     real = "<DOCUMENT><TYPE>EX-99.1<TEXT>The Board of Directors authorized a new $15 billion share repurchase program."
     assert events.classify("8.01", real)[0] == "announcement"
+
+
+def test_mentions_buyback_finds_unflagged_text_and_skips_xbrl():
+    plain = "<DOCUMENT><TYPE>8-K<TEXT>The company discussed its share repurchase activity in general terms."
+    assert "share repurchase" in events.mentions_buyback(plain)
+    xbrl = "<DOCUMENT><TYPE>XML<TEXT>share repurchase program approved by the Board"
+    assert events.mentions_buyback(xbrl) == ""

@@ -51,6 +51,20 @@ def find_authorization(text):
     return None
 
 
+def mentions_buyback(text):
+    """First buyback wording anywhere in the 8-K body or press-release exhibits, with context.
+    Used to list filings the detector did NOT flag, to audit missed announcements."""
+    for doc in DOC_SPLIT.split(text):
+        mt = re.match(r"\s*<TYPE>\s*([^\s<]+)", doc, re.I)
+        if mt and not ALLOWED_TYPES.match(mt.group(1)):
+            continue
+        t = clean(doc)
+        m = BUYBACK.search(t)
+        if m:
+            return t[max(0, m.start() - 200): m.end() + 200].strip()
+    return ""
+
+
 UNITS = {"billion": 1.0, "bn": 1.0, "b": 1.0, "million": 1e-3, "mm": 1e-3, "m": 1e-3}
 
 
