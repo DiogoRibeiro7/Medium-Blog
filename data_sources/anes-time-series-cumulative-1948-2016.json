@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset": "anes-time-series-cumulative-1948-2016",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "cca1c100327362bdf4a3b9fd41f0971296a10085",
+  "record": "external/anes-time-series-cumulative-1948-2016/metadata.yaml",
+  "folder": "social-contract-break-dates",
+  "target": "social-contract-break-dates/data",
+  "retrieved": "2026-11-28",
+  "note": "Third-party copy of the ANES 2016 cumulative file (anesr package); the authoritative copy needs an ANES registration.",
+  "files": [
+    {
+      "path": "external/timeseries_cum.rda",
+      "url": "https://raw.githubusercontent.com/jamesmartherus/anesr/21a6c66b1467c73d994700ae14ba72fb7d9c11cb/data/timeseries_cum.rda",
+      "bytes": 7823544,
+      "sha256": "12d4ff513714842d473a0337586e26f27453dee2bbf520aadca8b622f9bd6e79"
+    }
+  ],
+  "consumers": [
+    "social-contract-break-dates/fetch.py",
+    "social-contract-break-dates/panel.py"
+  ]
+}

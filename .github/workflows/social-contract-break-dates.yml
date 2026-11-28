@@ -1,0 +1,75 @@
+name: Reproduce social-contract-break-dates
+
+on:
+  pull_request:
+    paths:
+      - 'social-contract-break-dates/**'
+      - 'data_sources/owid-datasets-inequality-and-trust.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-24.json'
+      - 'data_sources/oecd-union-density-life-expectancy.json'
+      - 'data_sources/anes-time-series-cumulative-1948-2016.json'
+      - '.github/workflows/social-contract-break-dates.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'social-contract-break-dates/**'
+      - 'data_sources/owid-datasets-inequality-and-trust.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-24.json'
+      - 'data_sources/oecd-union-density-life-expectancy.json'
+      - 'data_sources/anes-time-series-cumulative-1948-2016.json'
+      - '.github/workflows/social-contract-break-dates.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: social-contract-break-dates
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: social-contract-break-dates/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the core functions
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned external files
+        # AMECO and the OECD serve only their current release; a new release stops this step.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=social-contract-break-dates/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_trust_and_realignment fig2_top1_share fig3_union_density fig4_life_expectancy_gap fig5_wage_share_unemployment fig6_kink_dates fig7_synthetic_placebos; do
+            test -s "publication_figures/$f.png"
+          done

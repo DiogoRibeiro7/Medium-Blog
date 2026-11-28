@@ -1,0 +1,11 @@
+line-length = 150
+target-version = "py313"
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[lint.per-file-ignores]
+# analysis.py prints the article's numbers one sentence per line; splitting the f-strings would hide them.
+"analysis.py" = ["E501"]
+# figures.py keeps each figure caption and source line on one line.
+"figures.py" = ["E501"]

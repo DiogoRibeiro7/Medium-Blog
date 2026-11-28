@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "owid-datasets-inequality-and-trust",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "cca1c100327362bdf4a3b9fd41f0971296a10085",
+  "record": "external/owid-datasets-inequality-and-trust/metadata.yaml",
+  "folder": "social-contract-break-dates",
+  "target": "social-contract-break-dates/data",
+  "retrieved": "2026-11-28",
+  "note": "Files of the archived owid/owid-datasets repository at one commit.",
+  "files": [
+    {
+      "path": "external/wid_pretax.csv",
+      "url": "https://raw.githubusercontent.com/owid/owid-datasets/6155d4ca1ea14ef30e753010a25521eeb416e8a2/datasets/World%20Inequality%20Database%20%28WID%29%20-%20Pretax%20income/World%20Inequality%20Database%20%28WID%29%20-%20Pretax%20income.csv",
+      "bytes": 4353642,
+      "sha256": "891d8c7bb7034d00b6d2941075d4a61200f10b31d7ce845f0b3a9fc83b1f3af7"
+    },
+    {
+      "path": "external/wwid_top_fiscal.csv",
+      "url": "https://raw.githubusercontent.com/owid/owid-datasets/6155d4ca1ea14ef30e753010a25521eeb416e8a2/datasets/Top%20income%20shares%20%E2%80%93%20World%20Wealth%20and%20Income%20Database%20%282018%29/Top%20income%20shares%20%E2%80%93%20World%20Wealth%20and%20Income%20Database%20%282018%29.csv",
+      "bytes": 50165,
+      "sha256": "2c8f7748341c18a3796d4ce13b00b7fe868382f52d2016226e0834eca7317b76"
+    },
+    {
+      "path": "external/gss_trust.csv",
+      "url": "https://raw.githubusercontent.com/owid/owid-datasets/6155d4ca1ea14ef30e753010a25521eeb416e8a2/datasets/Interpersonal%20Trust%20-%20General%20Social%20Survey%20%28GSS%29/Interpersonal%20Trust%20-%20General%20Social%20Survey%20%28GSS%29.csv",
+      "bytes": 736,
+      "sha256": "3ff0b3a41f774cf90437d289f5b4dc8aee47f8de37f8ffb0763a71d32542343c"
+    }
+  ],
+  "consumers": [
+    "social-contract-break-dates/fetch.py",
+    "social-contract-break-dates/panel.py"
+  ]
+}
