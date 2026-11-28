@@ -299,6 +299,9 @@ def survey_arrays(d: pd.DataFrame) -> dict:
         "dem_white_south": ("white_south", "dem"),
         "dem_white_nonsouth": ("white_nonsouth", "dem"),
         "vote_white_south": ("white_south", "dem_vote"),
+        "trust_black": ("black", "trust_gov"),
+        "trust_white_south": ("white_south", "trust_gov"),
+        "trust_white_nonsouth": ("white_nonsouth", "trust_gov"),
     }
     arrays = {}
     for name, (grp, col) in spec.items():
@@ -398,6 +401,10 @@ def report(
             eu = res["europe"][i]
             uk_s = "n/a" if uk is None or (isinstance(uk, float) and np.isnan(uk)) else f"{uk:.1f}"
             print(f"{var} {y}: USA {us:.1f}  GBR {uk_s}  Europe {eu:.1f}")
+        if var == "top1":
+            for c in panel.TREATED:
+                lv = pd.Series(res["countries"][c]["level"], index=years).loc[1960:1985]
+                print(f"top1 {c} lowest value 1960-1985: {lv.min():.1f} in {int(lv.idxmin())}")
         # European countries in the first and last year
         w = p[var].unstack("c")
         print(
@@ -411,6 +418,9 @@ def report(
     s = pol["series"]
     for k in (
         "trust_gov",
+        "trust_black",
+        "trust_white_south",
+        "trust_white_nonsouth",
         "dem_black",
         "dem_white_south",
         "dem_white_nonsouth",
