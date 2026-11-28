@@ -33,12 +33,24 @@ list, then run the full list. On GitHub: set the repository variable `EDGAR_USER
 `stock-buybacks-insider-sales` (Actions, workflow_dispatch). Results are uploaded as an artifact;
 nothing is committed. The EDGAR cache is kept by `actions/cache`.
 
-## First live run (10 tickers)
+## Live runs so far (10 tickers, 9 with data)
 
-The first run read only the 8-K cover page and found 11 announcements in 650 events: the press-release
-exhibits were missing. Even so, the placebo earnings dates show the calendar effect clearly: 0.12 insiders
-sold in the 10 trading days before an earnings filing and 1.94 in the 10 days from it. A naive
-before-and-after test around any earnings-linked announcement would read that as an announcement effect.
+Run 1 read only the 8-K cover page and found 11 announcements. Run 2 (exhibits read) found 81
+(29 stand-alone, 52 filed with earnings) in 668 events. Two things were learned from it:
+
+- **Detector precision was about 40%.** In the 50-announcement audit sample about 20 were true new
+  authorizations. Most false positives were earnings supplements (mainly JPMorgan) that restate an
+  authorization in a footnote. The detector now looks only at the first 5,000 characters of each
+  document and drops a repeat of the same dollar amount within 300 days. Check the audit sample again.
+- **The placebo was wrong for stand-alone announcements.** Earnings dates carry the trading-window
+  lift (0.12 insiders selling in the 10 days before an earnings filing, 1.94 from it). A stand-alone
+  announcement does not sit on an earnings date, so comparing it with earnings dates produced a
+  spurious negative estimate (-1.6 sellers, 6 firms). Stand-alone announcements are now compared with
+  `matched_placebo` dates: the same number of days after the previous earnings date, in other quarters.
+  Announcements filed with earnings are still compared with earnings dates.
+
+With 5 firms the earnings-bundled estimate was +0.18 sellers (95% interval -0.39 to 0.71): no detectable
+difference, and far too few firms to conclude anything.
 
 ## Status and limits
 

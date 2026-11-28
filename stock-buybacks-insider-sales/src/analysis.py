@@ -19,15 +19,15 @@ def event_changes(ev):
     return ev
 
 
-def firm_means(ev, kind, col):
+def firm_means(ev, kind, col):  # firm-level mean of one event kind
     return ev[ev.kind == kind].groupby("cik")[col].mean()
 
 
-def did(ev, ann_kind="announcement", col="d_sellers", n_boot=2000, seed=7):
+def did(ev, ann_kind="announcement", col="d_sellers", placebo_kind="earnings_placebo", n_boot=2000, seed=7):
     """Firm-level DiD with a firm bootstrap. Firms need both event kinds."""
     ev = event_changes(ev)
     a = firm_means(ev, ann_kind, col)
-    p = firm_means(ev, "earnings_placebo", col)
+    p = firm_means(ev, placebo_kind, col)
     both = a.index.intersection(p.index)
     if len(both) < 5:
         return {"n_firms": int(len(both)), "estimate": None, "ci": None}
@@ -43,9 +43,17 @@ def did(ev, ann_kind="announcement", col="d_sellers", n_boot=2000, seed=7):
     }
 
 
+PAIRS = {
+    # announcement filed with earnings: the earnings placebo carries the same trading-window lift
+    "announcement_with_earnings": "earnings_placebo",
+    # stand-alone announcement: placebo dates sit at the same distance from the previous earnings date
+    "announcement": "matched_placebo",
+}
+
+
 def summary(ev):
     out = {}
-    for kind in ("announcement", "announcement_with_earnings"):
+    for kind, placebo in PAIRS.items():
         for col in ("d_sellers", "d_ceo_sells", "d_log_shares"):
-            out[f"{kind}:{col}"] = did(ev, kind, col)
+            out[f"{kind}_vs_{placebo}:{col}"] = did(ev, kind, col, placebo_kind=placebo)
     return out
