@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Solving x^x = a(x - 1) without the Lambert W function: fold, Newton's method, rearrangements, series and complex solutions"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/xx-series-without-w"
+references:
+  - type: article
+    title: "On the Lambert W function"
+    authors:
+      - family-names: Corless
+        given-names: Robert M.
+      - family-names: Gonnet
+        given-names: Gaston H.
+      - family-names: Hare
+        given-names: D. E. G.
+      - family-names: Jeffrey
+        given-names: David J.
+      - family-names: Knuth
+        given-names: Donald E.
+    year: 1996
+    journal: "Advances in Computational Mathematics"
+    doi: "10.1007/BF02124750"
+  - type: book
+    title: "Analytic Combinatorics"
+    authors:
+      - family-names: Flajolet
+        given-names: Philippe
+      - family-names: Sedgewick
+        given-names: Robert
+    year: 2009
+    publisher:
+      name: "Cambridge University Press"
+  - type: book
+    title: "Introduction to Interval Analysis"
+    authors:
+      - family-names: Moore
+        given-names: Ramon E.
+      - family-names: Kearfott
+        given-names: R. Baker
+      - family-names: Cloud
+        given-names: Michael J.
+    year: 2009
+    publisher:
+      name: "SIAM"
+    doi: "10.1137/1.9780898717716"

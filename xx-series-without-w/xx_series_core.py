@@ -1,0 +1,359 @@
+"""Shared functions for the equation S(x) = sum_{n>=1} x^(x-n) = a.
+
+For x > 1 the series is geometric and S(x) = x^x / (x - 1), so S(x) = a is the
+equation x^x = a (x - 1). Taking logarithms gives F(x) = ln a with
+F(x) = x ln x - ln(x - 1). In the coordinate s = ln(x - 1) the same function is
+H(s) = (1 + e^s) ln(1 + e^s) - s, which is convex on the whole real line.
+
+Everything here uses mpmath, so the printed numbers do not depend on the platform.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+
+from mpmath import exp, findroot, inf, iv, lambertw, log, mp, mpc, mpf, nsum, pi, quad, sqrt
+
+mp.dps = 40
+
+
+def tol() -> mpf:
+    return mpf(10) ** (-(mp.dps - 8))
+
+
+# ---------------------------------------------------------------- the function
+
+
+def S(x):
+    """Closed form of the series for x > 1."""
+    return x**x / (x - 1)
+
+
+def S_series(x):
+    """The series itself, summed term by term."""
+    return nsum(lambda n: x ** (x - n), [1, inf])
+
+
+def F(x):
+    return x * log(x) - log(x - 1)
+
+
+def dF(x):
+    return log(x) + 1 - 1 / (x - 1)
+
+
+def d2F(x):
+    return 1 / x + 1 / (x - 1) ** 2
+
+
+def h(x):
+    """F'(x) = 0 exactly when h(x) = (x - 1)(1 + ln x) = 1."""
+    return (x - 1) * (1 + log(x))
+
+
+def H(s):
+    t = exp(s)
+    return (1 + t) * log(1 + t) - s
+
+
+def dH(s):
+    t = exp(s)
+    return t * (log(1 + t) + 1) - 1
+
+
+def d2H(s):
+    t = exp(s)
+    return t * (log(1 + t) + 1) + t * t / (1 + t)
+
+
+# ---------------------------------------------------------------- Newton's method
+
+
+def newton(f, df, x, maxit=400, inside=lambda x: True):
+    """Newton iterates from x. Returns (iterates, converged, left_domain)."""
+    xs = [x]
+    for _ in range(maxit):
+        x = x - f(x) / df(x)
+        xs.append(x)
+        if not inside(x):
+            return xs, False, True
+        if abs(xs[-1] - xs[-2]) <= tol() * max(1, abs(x)):
+            return xs, True, False
+    return xs, False, False
+
+
+def fold():
+    """The fold: x0 with h(x0) = 1 and the threshold a* = S(x0)."""
+    xs, ok, _ = newton(lambda x: h(x) - 1, lambda x: 2 + log(x) - 1 / x, mpf(2))
+    assert ok
+    x0 = xs[-1]
+    return x0, S(x0)
+
+
+def roots(a):
+    """Both roots for a > a*: the small one by Newton in s, the large one by Newton in x."""
+    a = mpf(a)
+    L = log(a)
+    s_it, ok1, _ = newton(lambda s: H(s) - L, dH, -L)  # start s = ln(1/a), i.e. x = 1 + 1/a
+    x_it, ok2, _ = newton(lambda x: F(x) - L, dF, 1 + L)  # start x = 1 + ln a
+    assert ok1 and ok2
+    return 1 + exp(s_it[-1]), x_it[-1], len(s_it) - 1, len(x_it) - 1
+
+
+def bound_constants(a):
+    """M1 (small root, coordinate s) and M2 (large root, coordinate x) of the convergence theorem."""
+    x1, x2, _, _ = roots(a)
+    s1 = log(x1 - 1)
+    return d2H(s1) / (2 * abs(dH(s1))), d2F(x2) / (2 * dF(x2))
+
+
+def newton_x(a, x, maxit=400):
+    L = log(mpf(a))
+    return newton(lambda t: F(t) - L, dF, mpf(x), maxit, inside=lambda t: t > 1)
+
+
+def newton_s(a, s, maxit=400):
+    L = log(mpf(a))
+    return newton(lambda t: H(t) - L, dH, mpf(s), maxit)
+
+
+def newton_raw(a, x, maxit=4000):
+    a = mpf(a)
+    return newton(lambda t: S(t) - a, lambda t: S(t) * dF(t), mpf(x), maxit, inside=lambda t: t > 1)
+
+
+# ---------------------------------------------------------------- rearrangements x = phi(x)
+
+
+def g(x, a):
+    """Solves x - 1 = x^x / a for x: attracts the small root."""
+    return 1 + x**x / a
+
+
+def G(x, a, m=0):
+    """Inverse of g: x = exp(W(ln a + ln(x - 1) + 2 pi i m)). Attracts the large root (m = 0)."""
+    w = lambertw(log(a) + log(x - 1) + 2j * pi * m)
+    return exp(w) if m != 0 else exp(w.real)
+
+
+def psi(x, a):
+    """x = (a (x - 1))^(1/x), the analogue of x <- 49^(1/x)."""
+    return exp((log(a) + log(x - 1)) / x)
+
+
+def psi2(x, a):
+    """x = (ln a + ln(x - 1)) / ln x, the analogue of x <- ln 49 / ln x."""
+    return (log(a) + log(x - 1)) / log(x)
+
+
+def multipliers(x):
+    """phi'(r) = 1 - q(r) F'(r) for the four rearrangements, at a root r = x."""
+    return {
+        "g": h(x),
+        "G": 1 / h(x),
+        "psi": 1 / (x - 1) - log(x),
+        "psi2": (2 - x) / ((x - 1) * log(x)),
+        "newton": mpf(0),
+    }
+
+
+def period_doubling():
+    """x* with F'(x*) = 2, where psi's multiplier is -1, and a_PD = S(x*)."""
+    xs, ok, _ = newton(lambda x: log(x) - 1 / (x - 1) - 1, lambda x: 1 / x + 1 / (x - 1) ** 2, mpf(4))
+    assert ok
+    return xs[-1], S(xs[-1])
+
+
+def two_cycle(a):
+    """The two-cycle p < q of psi for a > a_PD, and its multiplier."""
+    out_dps = mp.dps
+    with mp.workdps(max(out_dps, 40) + 20):
+        a = mpf(a)
+        L = log(a)
+
+        def eqs(u, v):  # p = 1 + e^u, q = e^v; q^p = a (p - 1) and p^q = a (q - 1)
+            p, q = 1 + exp(u), exp(v)
+            return [p * v - L - u, q * log(p) - L - log(q - 1)]
+
+        if a < mpf(10) ** 9:
+            y = mpf(3)
+            for _ in range(4000):
+                y = psi(y, a)
+            y2 = psi(y, a)
+            p0, q0 = min(y, y2), max(y, y2)
+            guess = (log(p0 - 1), log(q0))
+        else:
+            lq = L / 2
+            for _ in range(60):
+                lq = (L + log(L + lq)) / 2
+            guess = (lq - L, lq)
+        u, v = findroot(eqs, guess, tol=mpf(10) ** (-(out_dps + 5)))
+        p, q = 1 + exp(u), exp(v)
+        m = (1 / (p - 1) - log(q)) * (1 / (q - 1) - log(p))
+    return +p, +q, +m
+
+
+def cycle_multiplier_asymptote(a):
+    """Leading terms of 1 + m for large a: 1 / (1.5 ln a + 0.5 ln(1.5 ln a))."""
+    L = log(mpf(a))
+    return 1 / (mpf(3) / 2 * L + log(mpf(3) / 2 * L) / 2)
+
+
+# ---------------------------------------------------------------- the series of the small root
+
+
+def lagrange_coefficients(n_max, exact=False):
+    """x1 = 1 + sum c_n a^(-n), with c_n = (1/n) [e^(n-1)] (1 + e)^(n(1 + e)) (Lagrange inversion)."""
+    one = Fraction(1) if exact else mpf(1)
+    # P(e) = (1 + e) ln(1 + e) = e + sum_{k>=2} (-1)^k e^k / (k (k - 1))
+    P = [0 * one, one] + [one * (-1) ** k / (k * (k - 1)) for k in range(2, n_max + 1)]
+    c = []
+    for n in range(1, n_max + 1):
+        A = [n * p for p in P[:n]]
+        B = [0 * one] * n
+        B[0] = one
+        for j in range(1, n):  # B = exp(A) through B' = A' B
+            B[j] = sum(k * A[k] * B[j - k] for k in range(1, j + 1)) / j
+        c.append(B[n - 1] / n)
+    return c
+
+
+def series_x1(a, c):
+    w = 1 / mpf(a)
+    return 1 + sum(cn * w ** (n + 1) for n, cn in enumerate(c))
+
+
+def coefficient_constant():
+    """C in c_n ~ C n^(-3/2) a*^n: sqrt(phi(tau) / (2 pi phi''(tau))), tau = x0 - 1."""
+    x0, _ = fold()
+    phi = x0**x0
+    phi2 = phi * ((log(x0) + 1) ** 2 + 1 / x0)
+    return sqrt(phi / (2 * pi * phi2))
+
+
+# ---------------------------------------------------------------- bounds for the large root
+
+
+def r_bound(a):
+    """Lower bound for x2 when a > 4: the root of y^y = a, exp(W(ln a))."""
+    return exp(lambertw(log(mpf(a))).real)
+
+
+def s_bound(a):
+    """Upper bound for x2 when a > 4: the root of y^(y - 1) = a."""
+    L = log(mpf(a))
+    xs, ok, _ = newton(lambda y: (y - 1) * log(y) - L, lambda y: log(y) + (y - 1) / y, 2 + L)
+    assert ok
+    return xs[-1]
+
+
+# ---------------------------------------------------------------- certified enclosures
+
+
+def interval_newton(f, df, lo, hi, steps=8):
+    """Interval Newton N(X) = m - f(m)/f'(X).
+
+    The first step must satisfy N(X) inside X: by the interval Newton theorem X then holds
+    exactly one root (f' has no zero on X). Later steps intersect with X and stop once the
+    width reaches the working precision.
+    """
+    X = iv.mpf([lo, hi])
+    m = iv.mpf(X.mid)
+    N = m - f(m) / df(X)
+    assert N in X, "containment failed on the first step"
+    X = N
+    widths = [to_mpf(X.delta.b)]
+    floor = mpf(10) ** (-(iv.dps - 6))
+    for _ in range(steps - 1):
+        if X.delta < floor:
+            break
+        m = iv.mpf(X.mid)
+        N = m - f(m) / df(X)
+        lo_, hi_ = max(N.a, X.a), min(N.b, X.b)
+        assert lo_ <= hi_, "enclosure lost the root"
+        X = iv.mpf([lo_, hi_])
+        widths.append(to_mpf(X.delta.b))
+    return X, widths
+
+
+def certified_constants():
+    iv.dps = 60
+    one = iv.mpf(1)
+    X0, w0 = interval_newton(lambda x: (x - 1) * (1 + iv.log(x)) - 1, lambda x: 2 + iv.log(x) - one / x, mpf("1.5"), mpf(2))
+    Xs, ws = interval_newton(lambda x: iv.log(x) - one / (x - 1) - 1, lambda x: one / x + one / (x - 1) ** 2, mpf("3.5"), mpf("4.5"))
+    A0 = X0**X0 / (X0 - 1)
+    Apd = Xs**Xs / (Xs - 1)
+    c49 = iv.log(iv.mpf(49))
+    X2, w2 = interval_newton(lambda x: x * iv.log(x) - iv.log(x - 1) - c49, lambda x: iv.log(x) + 1 - one / (x - 1), mpf("3.5"), mpf(4))
+    X1, w1 = interval_newton(
+        lambda x: x * iv.log(x) - iv.log(x - 1) - c49,
+        lambda x: iv.log(x) + 1 - one / (x - 1),
+        mpf("1.0205"),
+        mpf("1.0212"),
+    )
+    return {"x0": X0, "a*": A0, "x*": Xs, "a_PD": Apd, "x2(49)": X2, "x1(49)": X1}, {
+        "x0": w0,
+        "x*": ws,
+        "x2(49)": w2,
+        "x1(49)": w1,
+    }
+
+
+def to_mpf(t):
+    """mpmath interval endpoints are point intervals; unwrap one to an mpf without rounding."""
+    if hasattr(t, "_mpi_"):
+        return mp.make_mpf(t._mpi_[0])
+    return t
+
+
+def common_digits(X):
+    """Decimal digits shared by both ends of an interval."""
+    with mp.workdps(iv.dps + 10):
+        lo = mp.nstr(to_mpf(X.a), iv.dps, strip_zeros=False)
+        hi = mp.nstr(to_mpf(X.b), iv.dps, strip_zeros=False)
+    k = 0
+    while k < min(len(lo), len(hi)) and lo[k] == hi[k]:
+        k += 1
+    return lo[:k]
+
+
+# ---------------------------------------------------------------- complex solutions
+
+
+def f_complex(z, a):
+    return exp(z * log(z)) - a * (z - 1)
+
+
+def solve_m(a, m, maxit=300):
+    """Fixed point of z <- exp(W0(ln a + Log(z - 1) + 2 pi i m)), started at the solution of z^z = a."""
+    a = mpf(a)
+    z = exp(lambertw(log(a) + 2j * pi * m))
+    for _ in range(maxit):
+        zn = exp(lambertw(log(a) + log(z - 1) + 2j * pi * m))
+        if abs(zn - z) < mpf(10) ** (-(mp.dps - 5)):
+            return zn
+        z = zn
+    raise RuntimeError("no convergence")
+
+
+def zero_count(a, x0, x1, y0, y1, pieces=6, shift=True):
+    """Argument principle on the rectangle [x0, x1] x [y0, y1] for z^z - a (z - 1).
+
+    With shift=False it counts the zeros of z^z - a instead (the first article's equation).
+    """
+    a = mpf(a)
+
+    def g_(z):
+        e = exp(z * log(z))
+        if shift:
+            return (e * (log(z) + 1) - a) / (e - a * (z - 1))
+        return e * (log(z) + 1) / (e - a)
+
+    def pts(lo, hi):
+        return [lo + (hi - lo) * mpf(k) / pieces for k in range(pieces + 1)]
+
+    total = quad(lambda t: g_(mpc(t, y0)), pts(x0, x1))
+    total += quad(lambda t: g_(mpc(x1, t)) * 1j, pts(y0, y1))
+    total -= quad(lambda t: g_(mpc(t, y1)), pts(x0, x1))
+    total -= quad(lambda t: g_(mpc(x0, t)) * 1j, pts(y0, y1))
+    return (total / (2j * pi)).real
