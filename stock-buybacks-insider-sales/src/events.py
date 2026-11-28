@@ -15,7 +15,10 @@ def clean(text):
 
 NEW = re.compile(r"\bnew\b|additional|increas|up to|replac|extend|renew|expand", re.I)
 AMOUNT = re.compile(r"\$\s?[\d.,]+\s*(billion|million|bn|mm|b|m)?", re.I)
-EXISTING = re.compile(r"remaining (share )?(repurchase )?authoriz|remained available|repurchased", re.I)
+EXISTING = re.compile(
+    r"remaining (share )?(repurchase )?authoriz|remained available|repurchased|purchased\s+\$"
+    r"|previously (authorized|approved)|intends? to .{0,60}authoriz", re.I)
+ALLOWED_TYPES = re.compile(r"^(8-K(/A)?|EX-99(\..*)?)$", re.I)  # body and press-release exhibits only
 
 
 HEAD_CHARS = 5000  # an announcement sits at the top of the filing body or press release
@@ -33,6 +36,9 @@ def find_authorization(text):
     or remaining capacity are rejected.
     """
     for doc in DOC_SPLIT.split(text):
+        mt = re.match(r"\s*<TYPE>\s*([^\s<]+)", doc, re.I)
+        if mt and not ALLOWED_TYPES.match(mt.group(1)):
+            continue  # XBRL pages, 10-Q parts, graphics: not announcements
         t = clean(doc)[:HEAD_CHARS]
         for m in BUYBACK.finditer(t):
             window = t[max(0, m.start() - 250): m.end() + 250]

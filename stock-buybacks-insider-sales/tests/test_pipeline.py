@@ -184,3 +184,28 @@ def test_matched_placebos_hold_distance_from_earnings_fixed():
     # announcement is 20 days after the 2024-04-25 earnings; placebos at +20d after the other quarters
     assert sorted(p["date"] for p in pl) == ["2024-02-14", "2024-08-14", "2024-11-14"]
     assert all(p["kind"] == "matched_placebo" for p in pl)
+
+
+def test_combine_keeps_matched_placebos_that_share_the_announcement_accession(tmp_path):
+    import combine
+    (tmp_path / "s0").mkdir()
+    base = {"cik": 1, "ticker": "T", "accession": "a1", "snippet": "", "sellers_pre": 0, "sellers_post": 1,
+            "shares_pre": 0.0, "shares_post": 0.0, "ceo_sells_pre": 0, "ceo_sells_post": 0}
+    rows = [dict(base, kind="announcement", date="2024-05-15"),
+            dict(base, kind="matched_placebo", date="2024-02-14"),
+            dict(base, kind="matched_placebo", date="2024-08-14")]
+    pd.DataFrame(rows).to_csv(tmp_path / "s0" / "events.csv", index=False)
+    combine.main(str(tmp_path), str(tmp_path / "out"))
+    assert len(pd.read_csv(tmp_path / "out" / "events.csv")) == 3
+
+
+def test_xbrl_and_past_purchase_text_is_ignored():
+    xbrl = "<DOCUMENT><TYPE>XML<TEXT>The Board of Directors approved a share repurchase program authorizing up to $40.0 billion, new"
+    assert events.classify("2.02", xbrl)[0] == "earnings_placebo"
+    past = ("<DOCUMENT><TYPE>EX-99.1<TEXT>The company purchased $1.25 billion of its common stock under its "
+            "share repurchase program authorized by the Board of Directors, an increase over last quarter.")
+    assert events.classify("2.02", past)[0] == "earnings_placebo"
+    fwd = "<DOCUMENT><TYPE>EX-99.1<TEXT>The Board intends to formally authorize a new $6.4 billion share repurchase program."
+    assert events.classify("8.01", fwd)[0] is None or events.classify("8.01", fwd)[0] != "announcement"
+    real = "<DOCUMENT><TYPE>EX-99.1<TEXT>The Board of Directors authorized a new $15 billion share repurchase program."
+    assert events.classify("8.01", real)[0] == "announcement"

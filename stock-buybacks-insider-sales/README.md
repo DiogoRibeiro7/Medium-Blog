@@ -49,6 +49,11 @@ Run 1 read only the 8-K cover page and found 11 announcements. Run 2 (exhibits r
   `matched_placebo` dates: the same number of days after the previous earnings date, in other quarters.
   Announcements filed with earnings are still compared with earnings dates.
 
+Run 3 (new detector) raised precision to about 65% in a hand check of the 49-announcement audit sample;
+the rest were past-purchase mentions (Chevron), earnings restatements (JPMorgan) and XBRL pages (Microsoft),
+now filtered by document type and wording. Run 3 had no matched placebos in the output: `combine` removed
+them as duplicates because they share the announcement's filing number. Fixed.
+
 With 5 firms the earnings-bundled estimate was +0.18 sellers (95% interval -0.39 to 0.71): no detectable
 difference, and far too few firms to conclude anything.
 
