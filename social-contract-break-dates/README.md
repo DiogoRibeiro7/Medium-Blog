@@ -2,7 +2,7 @@
 
 Reproduction code for the article *Dating the End of the Postwar Social Contract: Trend Breaks in American, British and European Data, 1952–2019*.
 
-The article tests a two-stage conjecture: the postwar social contract started to come apart around the 1964 Civil Rights Act and came apart much faster under Thatcher (from 1979) and Reagan (from 1981). Written down before the estimates, it predicts that (P1) American measures of political cohesion turn in 1964-1970; (P2) measures of the economic settlement do not turn then but do turn in 1977-1985, measured as the gap between the United States or Britain and continental and Nordic Europe; and (P3) after the turn, both countries drift away from a synthetic Europe by more than placebo treatments of the European countries themselves.
+The article tests a two-stage conjecture: the postwar social contract started to come apart around the 1964 Civil Rights Act and came apart much faster under Thatcher (from 1979) and Reagan (from 1981). With windows set around those dates (fixed after a first look at the data, not registered in advance), it predicts that (P1) American measures of political cohesion turn in 1964-1970; (P2) measures of the economic settlement do not turn then but do turn in 1977-1985, measured as the gap between the United States or Britain and continental and Nordic Europe; and (P3) after the turn, both countries drift away from a synthetic Europe by more than placebo treatments of the European countries themselves.
 
 ## Run
 

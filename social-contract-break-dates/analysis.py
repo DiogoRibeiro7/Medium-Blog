@@ -7,7 +7,7 @@ Writes results/results.json (not committed), which figures.py reads.
 
 The conjecture under test (the author's): the postwar social contract started to come apart around
 the 1964 Civil Rights Act and came apart much faster under Thatcher (from 1979) and Reagan (from
-1981). Written down before the estimates, it predicts:
+1981). With windows set around those dates (fixed after a first look at the data, not registered in advance), it predicts:
 
   P1  American measures of political cohesion turn in the mid-1960s (1964-1970).
   P2  Measures of the economic settlement do not turn then, but do turn around 1977-1985, when
