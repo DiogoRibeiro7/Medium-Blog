@@ -25,7 +25,7 @@ def main(shards, out):
     for name, n, firms in report:
         print(f"{name}: {n} events, {firms} firms" + ("   <-- EMPTY, check this shard's log" if n == 0 else ""))
     ev = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
-    ev = ev.drop_duplicates(["cik", "accession"]) if "accession" in ev else ev
+    ev = ev.drop_duplicates(["cik", "accession", "kind", "date"]) if "accession" in ev else ev
     os.makedirs(out, exist_ok=True)
     ev.to_csv(os.path.join(out, "events.csv"), index=False)
     if len(ev):
