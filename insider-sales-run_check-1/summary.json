@@ -1,0 +1,47 @@
+{
+  "announcement_with_earnings_vs_earnings_placebo:d_sellers": {
+    "n_firms": 4,
+    "estimate": null,
+    "ci": null
+  },
+  "announcement_with_earnings_vs_earnings_placebo:d_ceo_sells": {
+    "n_firms": 4,
+    "estimate": null,
+    "ci": null
+  },
+  "announcement_with_earnings_vs_earnings_placebo:d_log_shares": {
+    "n_firms": 4,
+    "estimate": null,
+    "ci": null
+  },
+  "announcement_vs_matched_placebo:d_sellers": {
+    "n_firms": 5,
+    "estimate": -0.4724065458679295,
+    "ci": [
+      -0.8569386699365815,
+      -0.14518769787426505
+    ],
+    "announcement_mean_change": 0.0,
+    "placebo_mean_change": 0.4724065458679295
+  },
+  "announcement_vs_matched_placebo:d_ceo_sells": {
+    "n_firms": 5,
+    "estimate": -0.05896456760039999,
+    "ci": [
+      -0.0974699672369858,
+      -0.02358937022206043
+    ],
+    "announcement_mean_change": 0.0,
+    "placebo_mean_change": 0.05896456760039999
+  },
+  "announcement_vs_matched_placebo:d_log_shares": {
+    "n_firms": 5,
+    "estimate": -2.130049652813554,
+    "ci": [
+      -4.393564361160651,
+      -0.49882392908626283
+    ],
+    "announcement_mean_change": -0.255006461809687,
+    "placebo_mean_change": 1.8750431910038672
+  }
+}
