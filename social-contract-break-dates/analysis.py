@@ -392,6 +392,7 @@ def report(
     print("## Levels (United States, United Kingdom, European average)")
     for var, res in eco.items():
         years = res["years"]
+        w0 = p[var].unstack("c")
         for y in (1960, 1964, 1971, 1979, 1990, 2000, 2007, years[-1]):
             if y not in years:
                 continue
@@ -401,6 +402,11 @@ def report(
             eu = res["europe"][i]
             uk_s = "n/a" if uk is None or (isinstance(uk, float) and np.isnan(uk)) else f"{uk:.1f}"
             print(f"{var} {y}: USA {us:.1f}  GBR {uk_s}  Europe {eu:.1f}")
+        if var == "union":
+            print(
+                "union change 1979 -> 1994: "
+                + ", ".join(f"{c} {w0.at[1979, c]:.1f}->{w0.at[1994, c]:.1f} ({w0.at[1994, c] - w0.at[1979, c]:+.1f})" for c in panel.COUNTRIES)
+            )
         if var == "life":
             gap = res["countries"]["USA"]["gap"]
             print("life USA minus Europe: " + ", ".join(f"{y} {gap[years.index(y)]:+.2f}" for y in (1960, 1968, 1969, 1979, 1990, 2000, 2010, 2019)))

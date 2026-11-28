@@ -30,6 +30,7 @@ union 1990: USA 16.0  GBR 38.9  Europe 48.8
 union 2000: USA 13.4  GBR 29.8  Europe 46.8
 union 2007: USA 12.1  GBR 28.0  Europe 42.8
 union 2019: USA 10.3  GBR 23.6  Europe 38.5
+union change 1979 -> 1994: USA 22.4->15.5 (-6.9), GBR 51.1->35.5 (-15.6), AUT 50.5->42.9 (-7.6), BEL 51.5->50.5 (-1.0), DNK 71.7->76.1 (+4.4), FIN 67.1->77.3 (+10.2), FRA 35.8->10.9 (-24.9), DEU 34.0->28.4 (-5.6), ITA 47.7->35.6 (-12.1), NLD 32.3->25.2 (-7.1), NOR 55.1->56.8 (+1.7), SWE 77.1->83.7 (+6.6), CHE 28.6->23.6 (-5.0)
 union European countries 1960 -> 2019: AUT 59.4->21.2, BEL 37.4->51.1, DNK 54.6->62.9, FIN 29.7->59.4, DEU 33.9->15.1, ITA 26.2->30.6, NLD 35.7->14.4, NOR 54.0->50.2, SWE 63.5->65.6, CHE 31.2->14.1
 life 1960: USA 69.7  GBR 70.8  Europe 71.2
 life 1964: USA 70.2  GBR n/a  Europe 72.1
