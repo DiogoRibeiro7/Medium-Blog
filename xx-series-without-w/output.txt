@@ -129,6 +129,8 @@ a = 49.0: 10 terms give 1.020842479151131, root 1.020842479151133, error 1.78e-1
 a = 4.0: 50 terms give 1.400905287095594, root 1.400911357882271, error 6.07e-6
 a = 4.0: 200 terms give 1.400911357882268, root 1.400911357882271, error 3.22e-15
 a = 3.5142307: 200 terms give 1.629664678334726, root 1.66288612806066, error 0.0332
+a = -10.0 (|1/a| inside the radius): the series sums to x = 0.908360358975, residual of x^x - a(x - 1) 8.0e-41; x < 1, where the original sum diverges
+a = -49.0 (|1/a| inside the radius): the series sums to x = 0.979992072689, residual of x^x - a(x - 1) 2.1e-40; x < 1, where the original sum diverges
 predicted tail at a = a* after 200 terms, 2C/sqrt(200) = 0.033262
 other real branch point of the inverse: eps = -0.88166315, w = eps/phi(eps) = -1.13498; singularity of phi at eps = -1 gives w = -1; radius 1/a* = 0.2845573
 first article: Taylor series of W at 0.3 needs 62 terms for 8 digits; 160 terms give relative error 2.5e-18

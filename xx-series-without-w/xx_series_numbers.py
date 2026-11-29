@@ -256,6 +256,12 @@ for a, N in ((mpf(49), 5), (mpf(49), 10), (mpf(4), 50), (mpf(4), 200), (astar, 2
     x1 = core.roots(a)[0] if a > astar else x0
     val = core.series_x1(a, c[:N])
     print(f"a = {s(a, 8)}: {N} terms give {s(val, 16)}, root {s(x1, 16)}, error {s(abs(val - x1), 3)}")
+for a in (mpf(-10), mpf(-49)):
+    xa = core.series_x1(a, c)
+    print(
+        f"a = {s(a, 3)} (|1/a| inside the radius): the series sums to x = {s(xa, 12)},"
+        f" residual of x^x - a(x - 1) {s(abs(xa**xa - a * (xa - 1)), 2)}; x < 1, where the original sum diverges"
+    )
 print(f"predicted tail at a = a* after 200 terms, 2C/sqrt(200) = {s(2 * C / sqrt(200), 5)}")
 eb = findroot(lambda e: e * (1 + log(1 + e)) - 1, mpf("-0.88"))
 print(
