@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "registry_repository": "DiogoRibeiro7/data",
+  "registry_commit": "4f111147c1a208434f680a3823ac1633f47f4f59",
+  "dataset_id": "shi-2026-ssb-adhd-study-estimates",
+  "license": "CC BY 4.0",
+  "citation": "Shi B, Ma MJ, Yang M, Li YQ (2026), Frontiers in Nutrition 13:1858738, doi:10.3389/fnut.2026.1858738",
+  "files": [
+    {
+      "path": "datasets/shi-2026-ssb-adhd-study-estimates/raw/studies.csv",
+      "sha256": "5f9d5c1accfb32af6c19274eefff1b5980e41573c58802ef5a62c56ca142c286"
+    },
+    {
+      "path": "datasets/shi-2026-ssb-adhd-study-estimates/raw/effects.csv",
+      "sha256": "b16cc671cd7ce4aea12dbaa8b6357ba0d2f49862b3e6086d23bbd3a504dabf75"
+    },
+    {
+      "path": "datasets/shi-2026-ssb-adhd-study-estimates/raw/published_summary.json",
+      "sha256": "dee12efbcaf4029afc658a75c38d7eb0d214ffb19ecc853823051f3a7049ca33"
+    }
+  ]
+}
