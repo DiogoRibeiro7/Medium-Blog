@@ -27,7 +27,7 @@ Paule–Mandel solves weighted residual Q = k−1 when common-effect Q exceeds k
 
 An independent SciPy calculation during preparation gives pooled OR 1.227066, HK interval 1.019598–1.476750, I² 63.3049%, tau² 0.0433336. The normal prediction interval 0.792398–1.900170 agrees with the printed 0.79–1.90; t-based interval 0.723987–2.079720 is wider. Removing Kim 2018 yields OR 1.155846, HK interval 0.999451–1.336715. The pipeline checks the primary published benchmarks with explicit tolerances for rounding and records actual differences.
 
-The workflow uploads generated numerical outputs and five figures for review. These are not yet committed publication assets; verify the workflow artifact before pinning final article figures.
+The workflow uploads generated numerical outputs and five figures for review. The reviewed archive from [run 46248169875](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46248169875) is pinned in `publication_contract.json`: archive ID, SHA-256, byte sizes, member SHA-256 digests, code and data revisions. The staging workflow preserves those exact bytes on a separate review branch, rather than rerunning the analysis.
 
 ## Interpretation and limits
 
@@ -54,3 +54,15 @@ Generate 10,000 independent simulated experiments per scenario with fixed seeds.
 Sample sizes: 24, 48, 96, 192 and 384 pairs. TOST uses margins ±0.10, ±0.20 and ±0.30 SD; the two one-sided tests at 5% require the 90% interval to lie within the margin. The ordinary two-sided t-test uses 5%, and coverage uses the 95% interval. A small nonzero estimate can be both significant and equivalent. The four joint decisions are recorded alongside rejection, equivalence and coverage rates with Monte Carlo standard errors; exact noncentral-t power is available for homogeneous normal scenarios. For the mixture, t inference is approximate. No period, carryover, nonadherence, missingness or measurement-error effects are simulated.
 
 The output has 90 synthetic scenarios, each with three margins; the actual participant-level arrays are not stored. See results/paired_simulation.csv, results/sensitivity_manifest.json, figures/synthetic_equivalence_power.png and figures/synthetic_heterogeneity.png in the CI artifact. An empirical equivalence test of the 1995 outcomes remains blocked until the estimates and variances are recovered. None of the margins is clinically validated.
+
+## Preserve the reviewed publication evidence
+
+After the staging workflow is merged into main, dispatch **Stage reviewed sugar-rush publication evidence** on main. The workflow downloads the exact reviewed artifact (ID 15304508851), validates the entire ZIP and every member, and writes the six numerical outputs and five figures into a flat `publication/` directory, plus `provenance.json`. It pushes only `publication/sugar-rush-evidence-2026-11-29` for review. It does not merge or overwrite a branch or existing publication directory. Merge the publication review PR before using permanent image links in the manuscript. Artifact expiry or any mismatch must fail rather than substitute a fresh run.
+
+To verify committed publication files without retrieving the ZIP:
+
+```bash
+python stage_publication.py --verify
+```
+
+All files are derived analytical outputs; raw evidence remains in the pinned data registry. The observational outputs are associations, and the synthetic outputs are illustrations, not clinical or recovered 1995 experimental evidence.
