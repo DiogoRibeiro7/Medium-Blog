@@ -1,0 +1,97 @@
+# GitLab CI/CD, native style: logic inline in script blocks, GitLab keywords for the rest.
+# The nightly run is a pipeline schedule created in Build > Pipeline schedules (not in this file):
+# cron 17 3 * * *, cron timezone Europe/Berlin.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG =~ /^v/
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+  auto_cancel:
+    on_new_commit: interruptible
+
+stages: [lint, test, build, release]
+
+default:
+  image: python:3.12-slim
+  interruptible: true
+  timeout: 15m
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+.pip-cache: &pip-cache
+  cache:
+    key:
+      files: [requirements-dev.txt]
+      prefix: pip-$PY
+    paths: [.cache/pip]
+
+lint:
+  stage: lint
+  variables:
+    PY: "3.12"
+  <<: *pip-cache
+  script:
+    - pip install -r requirements-dev.txt -e .
+    - ruff check src tests
+    - ruff format --check src tests
+
+test:
+  stage: test
+  image: python:${PY}-slim
+  parallel:
+    matrix:
+      - PY: ["3.11", "3.12", "3.13"]
+  <<: *pip-cache
+  script:
+    - pip install -r requirements-dev.txt -e .
+    - pytest -q --junitxml=reports/junit.xml
+  artifacts:
+    when: always
+    reports:
+      junit: reports/junit.xml
+
+integration:
+  stage: test
+  needs: [lint]
+  services:
+    - name: postgres:16
+      alias: postgres
+  variables:
+    PY: "3.12"
+    POSTGRES_PASSWORD: postgres
+    DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+  <<: *pip-cache
+  script:
+    - pip install -r requirements-dev.txt -e '.[db]'
+    - pytest -q -m integration
+
+build:
+  stage: build
+  needs: [test, integration]
+  script:
+    - pip install build twine
+    - python -m build --outdir dist
+    - twine check dist/*
+  artifacts:
+    paths: [dist/]
+    expire_in: 30 days
+
+release:
+  stage: release
+  needs: [build]
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v/
+      when: manual
+  environment: testpypi
+  interruptible: false
+  script:
+    - pip install twine
+    - twine upload --repository-url https://test.pypi.org/legacy/ dist/*
+  variables:
+    TWINE_USERNAME: __token__
+    TWINE_PASSWORD: $PYPI_TOKEN  # masked, protected CI/CD variable set in Settings

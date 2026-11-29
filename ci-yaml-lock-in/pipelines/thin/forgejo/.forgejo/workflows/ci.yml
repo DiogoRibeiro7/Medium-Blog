@@ -1,0 +1,84 @@
+# Forgejo Actions, thin style: triggers, matrix, cache, services and artifacts in YAML;
+# every command is a step of ci.sh.
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  schedule:
+    # Time zone as a TZ= prefix in the cron string, a Gitea/Forgejo extension (default is UTC).
+    - cron: "TZ=Europe/Berlin 17 3 * * *"
+  workflow_dispatch:
+
+# Honoured since Forgejo v14; older Forgejo versions ignore the block.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    runs-on: docker
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh ci.sh lint
+
+  test:
+    runs-on: docker
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ matrix.python }}-${{ hashFiles('requirements-dev.txt') }}
+      - run: sh ci.sh test
+
+  integration:
+    needs: lint
+    runs-on: docker
+    container: python:3.12-slim
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh ci.sh integration
+
+  build:
+    needs: [test, integration]
+    runs-on: docker
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh ci.sh build
+      - uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  # No environment protection rules to pause for approval: the tag push is the only gate.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: docker
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - uses: https://code.forgejo.org/forgejo/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: sh ci.sh release
+        env:
+          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}

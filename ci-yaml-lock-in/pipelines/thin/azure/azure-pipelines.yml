@@ -1,0 +1,102 @@
+# Azure Pipelines, thin style: the YAML wires triggers, matrix, cache, services and artifacts;
+# every command is a step of ci.sh. PR triggers: see the note in the native file.
+trigger:
+  batch: true
+  branches:
+    include: [main]
+  tags:
+    include: ["v*"]
+
+pr:
+  autoCancel: true
+  branches:
+    include: ["*"]
+
+schedules:
+  # YAML schedules are UTC only: 02:17 UTC is 03:17 in Berlin in winter and 04:17 in summer.
+  - cron: "17 2 * * *"
+    displayName: nightly
+    branches:
+      include: [main]
+    always: true
+
+variables:
+  - group: release-secrets
+  - name: PIP_CACHE_DIR
+    value: $(Pipeline.Workspace)/.pip
+
+pool:
+  vmImage: ubuntu-24.04
+
+resources:
+  containers:
+    - container: py311
+      image: python:3.11-slim
+    - container: py312
+      image: python:3.12-slim
+    - container: py313
+      image: python:3.13-slim
+    - container: postgres
+      image: postgres:16
+      env:
+        POSTGRES_PASSWORD: postgres
+
+stages:
+  - stage: check
+    jobs:
+      - job: lint
+        container: py312
+        steps:
+          - script: sh ci.sh lint
+
+      - job: test
+        strategy:
+          matrix:
+            py311: { image: py311, PY: "3.11" }
+            py312: { image: py312, PY: "3.12" }
+            py313: { image: py313, PY: "3.13" }
+        container: $[ variables['image'] ]
+        steps:
+          - task: Cache@2
+            inputs:
+              key: 'pip | "$(PY)" | requirements-dev.txt'
+              path: $(PIP_CACHE_DIR)
+          - script: sh ci.sh test
+
+      - job: integration
+        dependsOn: lint
+        container: py312
+        services:
+          postgres: postgres
+        variables:
+          DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+        steps:
+          - script: sh ci.sh integration
+
+  - stage: package
+    dependsOn: check
+    jobs:
+      - job: build
+        container: py312
+        steps:
+          - script: sh ci.sh build
+          - publish: dist
+            artifact: dist
+
+  - stage: release
+    dependsOn: package
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+    jobs:
+      - deployment: publish
+        environment: testpypi
+        container: py312
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - download: current
+                  artifact: dist
+                - script: cp -r $(Pipeline.Workspace)/dist dist && sh ci.sh release
+                  env:
+                    PYPI_TOKEN: $(PYPI_TOKEN)

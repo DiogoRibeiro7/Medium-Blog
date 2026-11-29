@@ -1,0 +1,114 @@
+# CircleCI, native style: the Python orb for install and cache, logic inline elsewhere.
+# Tags: CircleCI runs no job for a tag unless that job, and every job it requires, has a tag filter.
+# The nightly run is a schedule trigger created in Project Settings (not in this file); its start
+# time is given in UTC.
+version: 2.1
+
+orbs:
+  python: circleci/python@4.0.1
+
+tag-filter: &all-tags
+  filters:
+    tags:
+      only: /^v.*/
+
+jobs:
+  lint:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - python/install-packages:
+          pkg-manager: pip
+          pip-dependency-file: requirements-dev.txt
+      - run: pip install -e .
+      - run: ruff check src tests
+      - run: ruff format --check src tests
+
+  test:
+    parameters:
+      py:
+        type: string
+    docker:
+      - image: cimg/python:<< parameters.py >>
+    steps:
+      - checkout
+      - python/install-packages:
+          pkg-manager: pip
+          pip-dependency-file: requirements-dev.txt
+      - run: pip install -e .
+      - run: pytest -q --junitxml=test-results/junit.xml
+      - store_test_results:
+          path: test-results
+
+  integration:
+    docker:
+      - image: cimg/python:3.12
+        environment:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      - image: cimg/postgres:16.4
+        environment:
+          POSTGRES_PASSWORD: postgres
+    steps:
+      - checkout
+      - python/install-packages:
+          pkg-manager: pip
+          pip-dependency-file: requirements-dev.txt
+      - run: pip install -e '.[db]'
+      - run: pytest -q -m integration
+
+  build:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run: pip install build twine
+      - run: python -m build --outdir dist
+      - run: twine check dist/*
+      - persist_to_workspace:
+          root: .
+          paths: [dist]
+      - store_artifacts:
+          path: dist
+
+  release:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - attach_workspace:
+          at: .
+      - run: pip install twine
+      - run: twine upload --repository-url https://test.pypi.org/legacy/ -u __token__ -p "$PYPI_TOKEN" dist/*
+
+workflows:
+  ci:
+    jobs:
+      - lint:
+          <<: *all-tags
+      - test:
+          <<: *all-tags
+          matrix:
+            parameters:
+              py: ["3.11", "3.12", "3.13"]
+      - integration:
+          <<: *all-tags
+          requires: [lint]
+      - build:
+          <<: *all-tags
+          requires: [test, integration]
+      - hold:
+          type: approval
+          requires: [build]
+          filters:
+            tags:
+              only: /^v.*/
+            branches:
+              ignore: /.*/
+      - release:
+          context: testpypi   # context holds PYPI_TOKEN, managed in Organization Settings
+          requires: [hold]
+          filters:
+            tags:
+              only: /^v.*/
+            branches:
+              ignore: /.*/

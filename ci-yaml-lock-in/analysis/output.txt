@@ -1,0 +1,126 @@
+CI YAML LOCK-IN: MEASUREMENTS
+Lines are non-blank, non-comment lines of the CI files in pipelines/<style>/<provider>/.
+
+1. Line composition per provider
+  [native]  provider: lines = payload + glue + marketplace (files)
+    GitHub Actions        105 =  10 +  83 + 12   glue share 79%  (1 file)
+    GitLab CI/CD           85 =  12 +  73 +  0   glue share 86%  (1 file)
+    Azure Pipelines       116 =  12 +  96 +  8   glue share 83%  (1 file)
+    Bitbucket Pipelines    83 =  10 +  72 +  1   glue share 87%  (1 file)
+    CircleCI              102 =  12 +  86 +  4   glue share 84%  (1 file)
+    Buildkite              85 =  12 +  66 +  7   glue share 78%  (2 files)
+    Jenkins                84 =  12 +  62 + 10   glue share 74%  (1 file)
+    Forgejo Actions        78 =  12 +  59 +  7   glue share 76%  (1 file)
+    Woodpecker             77 =  12 +  65 +  0   glue share 84%  (4 files)
+    Drone                 150 =  16 + 134 +  0   glue share 89%  (1 file)
+    all ten               965 = 120 + 796 + 49   glue share 82%   mean lines per provider 96.5
+  [thin]  provider: lines = payload + glue + marketplace (files)
+    GitHub Actions         76 =   5 +  63 +  8   glue share 83%  (1 file)
+    GitLab CI/CD           52 =   5 +  47 +  0   glue share 90%  (1 file)
+    Azure Pipelines        89 =   5 +  83 +  1   glue share 93%  (1 file)
+    Bitbucket Pipelines    59 =   5 +  54 +  0   glue share 92%  (1 file)
+    CircleCI               63 =   5 +  58 +  0   glue share 92%  (1 file)
+    Buildkite              49 =   5 +  39 +  5   glue share 80%  (2 files)
+    Jenkins                61 =   5 +  47 +  9   glue share 77%  (1 file)
+    Forgejo Actions        72 =   5 +  59 +  8   glue share 82%  (1 file)
+    Woodpecker             65 =   5 +  60 +  0   glue share 92%  (4 files)
+    Drone                 141 =   7 + 134 +  0   glue share 95%  (1 file)
+    all ten               727 =  52 + 644 + 31   glue share 89%   mean lines per provider 72.7
+  thin vs native, all ten providers: lines 727 vs 965 (-25%), glue lines 644 vs 796 (-19%)
+  ci.sh (shared by every thin pipeline): 49 lines
+  thin: share of the whole pipeline (ci.sh + CI file) that is shared: 26% to 50%, mean 42%
+
+2. Copying a pipeline from one provider to another (line-identical after trimming indentation)
+  [native] mean share of the target file copyable from the source: 11.6% over 90 ordered pairs
+    GitHub -> Forgejo 68%, Forgejo -> GitHub 50%; Woodpecker -> Drone 28%, Drone -> Woodpecker 55%
+    mean without those two families: 9.8%
+    Jenkins with anyone, either direction: max 0%
+    best pair outside the families: buildkite -> woodpecker 30%
+    lines to write in the target, mean over pairs: 85.6
+    robustness, ignoring list dashes, quotes, spacing and trailing colons: 11.9%
+    matrix (row = source, column = target):
+      github gitlab  azure bitbuc circle buildk jenkin forgej woodpe  drone
+      github  1.00   0.12   0.14   0.07   0.20   0.07   0.00   0.68   0.10   0.05
+      gitlab  0.10   1.00   0.06   0.25   0.07   0.16   0.00   0.13   0.22   0.10
+      azure   0.15   0.08   1.00   0.11   0.13   0.06   0.00   0.17   0.10   0.06
+      bitbuc  0.06   0.25   0.08   1.00   0.05   0.18   0.00   0.09   0.19   0.13
+      circle  0.19   0.08   0.11   0.06   1.00   0.05   0.00   0.27   0.10   0.05
+      buildk  0.06   0.16   0.04   0.18   0.04   1.00   0.00   0.09   0.30   0.15
+      jenkin  0.00   0.00   0.00   0.00   0.00   0.00   1.00   0.00   0.00   0.00
+      forgej  0.50   0.12   0.11   0.08   0.21   0.08   0.00   1.00   0.12   0.06
+      woodpe  0.08   0.20   0.07   0.18   0.08   0.27   0.00   0.12   1.00   0.28
+      drone   0.08   0.18   0.08   0.23   0.08   0.26   0.00   0.12   0.55   1.00
+  [thin] mean share of the target file copyable from the source: 11.5% over 90 ordered pairs
+    GitHub -> Forgejo 81%, Forgejo -> GitHub 76%; Woodpecker -> Drone 18%, Drone -> Woodpecker 38%
+    mean without those two families: 9.6%
+    Jenkins with anyone, either direction: max 0%
+    best pair outside the families: github -> circleci 27%
+    lines to write in the target, mean over pairs: 64.5
+    robustness, ignoring list dashes, quotes, spacing and trailing colons: 12.4%
+    matrix (row = source, column = target):
+      github gitlab  azure bitbuc circle buildk jenkin forgej woodpe  drone
+      github  1.00   0.19   0.17   0.10   0.27   0.12   0.00   0.81   0.14   0.06
+      gitlab  0.13   1.00   0.08   0.12   0.10   0.06   0.00   0.12   0.08   0.02
+      azure   0.20   0.13   1.00   0.19   0.16   0.12   0.00   0.19   0.15   0.09
+      bitbuc  0.08   0.13   0.12   1.00   0.08   0.12   0.00   0.08   0.09   0.07
+      circle  0.22   0.12   0.11   0.08   1.00   0.08   0.00   0.24   0.11   0.06
+      buildk  0.08   0.06   0.07   0.10   0.06   1.00   0.00   0.08   0.14   0.06
+      jenkin  0.00   0.00   0.00   0.00   0.00   0.00   1.00   0.00   0.00   0.00
+      forgej  0.76   0.17   0.16   0.10   0.27   0.12   0.00   1.00   0.14   0.06
+      woodpe  0.12   0.10   0.11   0.10   0.11   0.18   0.00   0.12   1.00   0.18
+      drone   0.12   0.06   0.15   0.17   0.13   0.16   0.00   0.12   0.38   1.00
+
+3. The payload: project commands inside the CI files
+  [native] distinct commands across providers: 17; present in all ten: 6
+    payload lines that contain provider interpolation syntax: [('azure', 1), ('buildkite', 1)]
+  [thin] distinct commands across providers: 9; present in all ten: 3
+    payload lines that contain provider interpolation syntax: [('azure', 1), ('buildkite', 1)]
+  [native] variants of the unit-test command: ['pytest -q --junitxml=reports/junit-{{matrix}}.xml', 'pytest -q --junitxml=reports/junit.xml', 'pytest -q --junitxml=test-results/junit.xml']
+
+4. Marketplace components named by the native files
+    total: 23
+    GitHub Actions       5: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1, actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0, actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9, actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333, pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  [commit SHA]
+    GitLab CI/CD         none
+    Azure Pipelines      4: UsePythonVersion@0, Cache@2, PublishTestResults@2, PublishPipelineArtifact@1  [major version tag]
+    Bitbucket Pipelines  1: atlassian/pypi-publish:0.3.1  [exact version tag]
+    CircleCI             1: circleci/python@4.0.1  [exact version tag]
+    Buildkite            4: docker#v5.14.0, cache#v1.12.0, docker-compose#v5.17.0, junit-annotate#v3.0.0  [exact version tag]
+    Jenkins              4: Docker Pipeline plugin, Job Cacher plugin, JUnit plugin, Credentials Binding plugin  [set on the controller]
+    Forgejo Actions      4: actions/checkout@v4, actions/cache@v4, https://code.forgejo.org/forgejo/upload-artifact@v4, https://code.forgejo.org/forgejo/download-artifact@v4  [major version tag]
+    Woodpecker           none
+    Drone                none
+
+5. Where each concept lives (see analysis/concepts.py for notes and sources)
+    provider             file component outside workaround
+    GitHub Actions          5         2       1          0
+    GitLab CI/CD            7         0       1          0
+    Azure Pipelines         6         1       1          0
+    Bitbucket Pipelines     5         0       1          2
+    CircleCI                6         0       2          0
+    Buildkite               3         2       3          0
+    Jenkins                 5         2       1          0
+    Forgejo Actions         5         2       0          1
+    Woodpecker              3         0       2          3
+    Drone                   2         0       2          4
+    all cells in 'file': 47 of 80
+    all cells in 'component': 9 of 80
+    all cells in 'outside': 14 of 80
+    all cells in 'workaround': 10 of 80
+    concepts expressed the same way (same category) on all ten: none
+    schedule providers limited to UTC: Azure Pipelines, Bitbucket Pipelines, CircleCI, Drone
+
+6. Settings outside the file that the thin pipeline needs
+    GitHub Actions       2  (approval, secret)
+    GitLab CI/CD         3  (schedule, secret)
+    Azure Pipelines      4  (approval, registration, secret, trigger)
+    Bitbucket Pipelines  3  (registration, schedule, secret)
+    CircleCI             4  (cancel, registration, schedule, secret)
+    Buildkite            6  (cancel, infrastructure, registration, schedule, secret, trigger)
+    Jenkins              5  (infrastructure, registration, secret, trigger)
+    Forgejo Actions      3  (infrastructure, registration, secret)
+    Woodpecker           6  (cancel, infrastructure, registration, schedule, secret, trust)
+    Drone                6  (cancel, infrastructure, registration, schedule, secret, trust)
+    total 42, mean 4.2 per provider
+
+7. A UTC-only cron for a 03:17 Berlin nightly
+    2027: '17 2 * * *' in UTC runs at 04:17 Berlin time on 217 of 365 days (59%); '17 1 * * *' would be wrong on 148 days

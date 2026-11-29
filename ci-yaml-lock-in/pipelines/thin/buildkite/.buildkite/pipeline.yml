@@ -1,0 +1,45 @@
+# Buildkite, thin style: steps, matrix, plugins for containers and services, artifacts;
+# every command is a step of ci.sh. Triggers and schedules: pipeline settings in the UI
+# (scheduled build "17 3 * * * Europe/Berlin").
+steps:
+  - label: lint
+    key: lint
+    command: sh ci.sh lint
+    plugins:
+      - docker#v5.14.0: { image: python:3.12-slim }
+
+  - label: "test {{matrix}}"
+    key: test
+    matrix: ["3.11", "3.12", "3.13"]
+    command: sh ci.sh test
+    env: { PIP_CACHE_DIR: .cache/pip }
+    plugins:
+      - cache#v1.12.0: { manifest: requirements-dev.txt, path: .cache/pip, restore: file, save: file }
+      - docker#v5.14.0: { image: "python:{{matrix}}-slim" }
+
+  - label: integration
+    key: integration
+    depends_on: lint
+    command: sh ci.sh integration
+    plugins:
+      - docker-compose#v5.17.0: { run: app, config: .buildkite/docker-compose.yml }
+
+  - label: build
+    key: build
+    depends_on: [test, integration]
+    command: sh ci.sh build
+    artifact_paths: ["dist/*"]
+    plugins:
+      - docker#v5.14.0: { image: python:3.12-slim }
+
+  - block: release?
+    key: approve
+    depends_on: build
+    if: build.tag =~ /^v/
+
+  - label: release
+    depends_on: approve
+    if: build.tag =~ /^v/
+    command:
+      - buildkite-agent artifact download "dist/*" .
+      - PYPI_TOKEN="$(buildkite-agent secret get PYPI_TOKEN)" sh ci.sh release

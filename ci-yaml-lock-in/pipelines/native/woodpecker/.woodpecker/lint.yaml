@@ -1,0 +1,18 @@
+# Woodpecker CI, native style. Each file in .woodpecker/ is a workflow; a matrix applies to a
+# whole file, so the jobs are split by file and chained with depends_on. The nightly run is a
+# cron job created in the repository settings (or with woodpecker-cli), with a time zone field since
+# 3.15, and arrives as event cron.
+when:
+  - event: push
+    branch: main
+  - event: [pull_request, cron, manual]
+  - event: tag
+    ref: refs/tags/v*
+
+steps:
+  - name: lint
+    image: python:3.12-slim
+    commands:
+      - pip install -r requirements-dev.txt -e .
+      - ruff check src tests
+      - ruff format --check src tests

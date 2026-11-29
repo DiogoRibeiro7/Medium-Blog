@@ -1,0 +1,89 @@
+// Jenkins declarative pipeline, native style: logic inline, plugin steps where Jenkins docs use them.
+// Push, pull-request and tag builds come from the Multibranch Pipeline job and its branch source
+// (configured in Jenkins, not in this file); tags are discovered but not built unless a branch build
+// strategy is added (Basic Branch Build Strategies plugin).
+// Plugins: Docker Pipeline, JUnit, Credentials Binding, Job Cacher.
+pipeline {
+  agent none
+  triggers { cron('TZ=Europe/Berlin\n17 3 * * *') }
+  options {
+    disableConcurrentBuilds(abortPrevious: true)
+    timeout(time: 30, unit: 'MINUTES')
+  }
+  stages {
+    stage('lint') {
+      agent { docker { image 'python:3.12-slim' } }
+      steps {
+        sh 'pip install -r requirements-dev.txt -e .'
+        sh 'ruff check src tests'
+        sh 'ruff format --check src tests'
+      }
+    }
+    stage('tests') {
+      parallel {
+        stage('unit') {
+          matrix {
+            axes {
+              axis {
+                name 'PY'
+                values '3.11', '3.12', '3.13'
+              }
+            }
+            agent { docker { image "python:${PY}-slim" } }
+            stages {
+              stage('pytest') {
+                environment { PIP_CACHE_DIR = "${WORKSPACE}/.cache/pip" }
+                steps {
+                  cache(maxCacheSize: 250, caches: [
+                    arbitraryFileCache(path: '.cache/pip', cacheValidityDecidingFile: 'requirements-dev.txt')
+                  ]) {
+                    sh 'pip install -r requirements-dev.txt -e .'
+                    sh 'pytest -q --junitxml=reports/junit.xml'
+                  }
+                }
+                post { always { junit 'reports/junit.xml' } }
+              }
+            }
+          }
+        }
+        stage('integration') {
+          agent { label 'docker' }
+          steps {
+            script {
+              docker.image('postgres:16').withRun('-e POSTGRES_PASSWORD=postgres') { db ->
+                docker.image('python:3.12-slim').inside("--link ${db.id}:postgres") {
+                  withEnv(['DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres']) {
+                    sh 'pip install -r requirements-dev.txt -e ".[db]"'
+                    sh 'pytest -q -m integration'
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    stage('build') {
+      agent { docker { image 'python:3.12-slim' } }
+      steps {
+        sh 'pip install build twine'
+        sh 'python -m build --outdir dist'
+        sh 'twine check dist/*'
+        archiveArtifacts artifacts: 'dist/*', fingerprint: true
+        stash name: 'dist', includes: 'dist/*'
+      }
+    }
+    stage('release') {
+      when { tag 'v*' }
+      input { message 'Publish to TestPyPI?' }
+      agent { docker { image 'python:3.12-slim' } }
+      steps {
+        unstash 'dist'
+        withCredentials([string(credentialsId: 'pypi-token', variable: 'PYPI_TOKEN')]) {
+          sh 'pip install twine'
+          sh 'twine upload --repository-url https://test.pypi.org/legacy/ -u __token__ -p "$PYPI_TOKEN" dist/*'
+        }
+      }
+    }
+  }
+}
