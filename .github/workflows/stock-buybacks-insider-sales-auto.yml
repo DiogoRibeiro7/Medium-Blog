@@ -74,7 +74,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin +refs/heads/ci-results:refs/remotes/origin/ci-results || true
           if git rev-parse --verify origin/ci-results >/dev/null 2>&1; then
-            git checkout -q -B ci-results origin/ci-results
+            git checkout -q -f -B ci-results origin/ci-results
           else
             git checkout -q --orphan ci-results && git rm -rqf . && git clean -fdq
           fi
