@@ -48,6 +48,15 @@ jobs:
           python figures.py
           test -s figures/observational_forest.png
           test -s figures/leave_one_out.png
+      - name: Bayesian sensitivity and synthetic paired-experiment analysis
+        run: |
+          python run_sensitivity.py
+          test -s results/bayesian_sensitivity.csv
+          test -s results/paired_simulation.csv
+          test -s results/sensitivity_manifest.json
+          test -s figures/bayesian_prior_sensitivity.png
+          test -s figures/synthetic_equivalence_power.png
+          test -s figures/synthetic_heterogeneity.png
       - name: Upload evidence for publication review
         uses: actions/upload-artifact@v4
         with:
