@@ -21,38 +21,50 @@ def _iso(y, m, d):
     return f"{int(y):04d}-{int(m):02d}-{int(d):02d}"
 
 
+BOARD_ACT = re.compile(
+    r"(board of directors|the board|our board|its board)[^.;]{0,80}?\b(approved|authorized|authorised|announced|increased)\b", re.I)
+SIZE = re.compile(r"\$\s?[\d.,]+\s*(billion|million|bn)\b|\b[\d.,]+\s+(million|billion)\s+(common\s+)?shares\b", re.I)
+NOT_A_DATE = re.compile(r"(ended|ending|as of|through|since|until|after)\s*$", re.I)
+
+
 def authorizations(text, min_year=2008):
     """Programs the text says the board approved: list of dicts with date, precision (day or month),
-    the amount wording and a snippet. Past-purchase sentences are dropped by requiring approval
-    wording, a board mention and either a dollar amount or a share count."""
+    the size wording and a snippet. Anchored on the board's own act: a date shortly before or after
+    "the Board ... approved/authorized", followed within 250 characters by buyback wording and a size
+    in billions, millions or shares. Fiscal-year-end dates ("year ended June 30") and sizes of
+    purchases already made are not programs."""
     t = clean(text)
     out, seen = [], set()
-    # one sentence at a time, so a date in the neighbouring sentence is never attached to a program
-    sentences = re.split(r"(?<=[.;])\s+(?=[A-Z])", t)
-    for w in (x for x in sentences if BUYBACK.search(x)):
-        if not (BOARD.search(w) and AUTH.search(w) and APPROVE.search(w)):
+    for m in BOARD_ACT.finditer(t):
+        after = t[m.end(): m.end() + 250]
+        bb = BUYBACK.search(after)
+        if not bb:
             continue
-        amt = AMOUNT.search(w) or SHARES.search(w)
-        if not amt:
+        size = SIZE.search(after[: bb.end() + 160])
+        if not size:
             continue
-        for d in DAY_DATE.finditer(w):
-            y = int(d.group(3))
-            if y < min_year:
-                continue
-            key = (_iso(y, MONTH_NUM[d.group(1)], d.group(2)), amt.group(0).strip().lower())
-            if key in seen:
-                continue
-            seen.add(key)
-            out.append({"auth_date": key[0], "precision": "day", "amount": amt.group(0).strip(), "snippet": w[:300]})
-        if not DAY_DATE.search(w):
-            for d in MONTH_DATE.finditer(w):
-                y = int(d.group(2))
-                if y < min_year:
+        before = re.split(r"(?<=[.;])\s+(?=[A-Z])", t[max(0, m.start() - 90): m.start()])[-1]
+        near = re.split(r"(?<=[.;])\s+(?=[A-Z])", t[m.start(): m.end() + 140])[0]
+        found = None
+        for src in (before, near):
+            for d in DAY_DATE.finditer(src):
+                if NOT_A_DATE.search(src[max(0, d.start() - 25): d.start()]):
                     continue
-                key = (_iso(y, MONTH_NUM[d.group(1).capitalize()], 1), amt.group(0).strip().lower())
-                if key in seen:
-                    continue
-                seen.add(key)
-                out.append({"auth_date": key[0], "precision": "month", "amount": amt.group(0).strip(),
-                            "snippet": w[:300]})
+                found = (_iso(d.group(3), MONTH_NUM[d.group(1)], d.group(2)), "day")
+            if found:
+                break
+        if not found:
+            for src in (before, near):
+                for d in MONTH_DATE.finditer(src):
+                    found = (_iso(d.group(2), MONTH_NUM[d.group(1).capitalize()], 1), "month")
+                if found:
+                    break
+        if not found or int(found[0][:4]) < min_year:
+            continue
+        key = (found[0], size.group(0).strip().lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({"auth_date": found[0], "precision": found[1], "amount": size.group(0).strip(),
+                    "snippet": t[max(0, m.start() - 90): m.end() + 250]})
     return out
