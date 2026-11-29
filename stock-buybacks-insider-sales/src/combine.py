@@ -41,7 +41,7 @@ def main(shards, out):
             pass
     nm = pd.concat(nm, ignore_index=True) if nm else pd.DataFrame()
     if len(nm):
-        nm.sample(min(100, len(nm)), random_state=7).to_csv(os.path.join(out, "near_miss_sample.csv"), index=False)
+        nm.sort_values(["ticker", "date"]).groupby("ticker").head(15).to_csv(os.path.join(out, "near_miss_sample.csv"), index=False)
     with open(os.path.join(out, "summary.json"), "w") as f:
         json.dump(analysis.summary(ev) if len(ev) else {}, f, indent=2)
     print("shards:", len(files), "events:", len(ev), "firms:", ev.cik.nunique() if len(ev) else 0)

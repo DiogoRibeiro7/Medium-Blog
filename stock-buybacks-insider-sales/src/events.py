@@ -52,17 +52,25 @@ def find_authorization(text):
 
 
 def mentions_buyback(text):
-    """First buyback wording anywhere in the 8-K body or press-release exhibits, with context.
-    Used to list filings the detector did NOT flag, to audit missed announcements."""
+    """Best candidate for a missed announcement: a buyback window anywhere in the 8-K body or
+    exhibits that has authorization wording AND a dollar amount. Returns (flags, context), where
+    flags records which announcement conditions the window met (A=authorization, B=board,
+    N=new/additional, H=in the first HEAD_CHARS), so rejections can be read off the audit file."""
+    best = None
     for doc in DOC_SPLIT.split(text):
         mt = re.match(r"\s*<TYPE>\s*([^\s<]+)", doc, re.I)
         if mt and not ALLOWED_TYPES.match(mt.group(1)):
             continue
         t = clean(doc)
-        m = BUYBACK.search(t)
-        if m:
-            return t[max(0, m.start() - 200): m.end() + 200].strip()
-    return ""
+        for m in BUYBACK.finditer(t):
+            w = t[max(0, m.start() - 250): m.end() + 250]
+            if not (AUTH.search(w) and AMOUNT.search(w)):
+                continue
+            flags = ("A" + ("B" if BOARD.search(w) else "-") + ("N" if NEW.search(w) else "-")
+                     + ("H" if m.start() < HEAD_CHARS else "-"))
+            if best is None or flags.count("-") < best[0].count("-"):
+                best = (flags, w.strip())
+    return best or ("", "")
 
 
 UNITS = {"billion": 1.0, "bn": 1.0, "b": 1.0, "million": 1e-3, "mm": 1e-3, "m": 1e-3}

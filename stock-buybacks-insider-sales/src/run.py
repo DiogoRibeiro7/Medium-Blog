@@ -50,11 +50,10 @@ def build_events(ed, ticker, cik, since):
             continue
         kind, snippet = events.classify(s["items"], raw.decode("utf-8", "ignore"))
         if kind is None:
-            if its & {"8.01", "7.01"}:
-                ctx = events.mentions_buyback(raw.decode("utf-8", "ignore"))
-                if ctx:
-                    NEAR_MISS.append({"ticker": ticker, "date": s["filing_date"], "accession": s["accession"],
-                                      "items": s["items"], "snippet": ctx[:400]})
+            flags, ctx = events.mentions_buyback(raw.decode("utf-8", "ignore"))
+            if ctx:
+                NEAR_MISS.append({"ticker": ticker, "date": s["filing_date"], "accession": s["accession"],
+                                  "items": s["items"], "flags": flags, "snippet": ctx[:400]})
             continue
         if kind.startswith("announcement"):
             amt = events.authorization_amount(snippet)
@@ -143,7 +142,7 @@ def main():
         aud = aud.sample(min(50, len(aud)), random_state=7) if len(aud) else aud
         aud[["ticker", "date", "kind", "accession", "snippet"]].to_csv(
             os.path.join(a.out, "announcement_audit_sample.csv"), index=False)
-    pd.DataFrame(NEAR_MISS, columns=["ticker", "date", "accession", "items", "snippet"]).to_csv(
+    pd.DataFrame(NEAR_MISS, columns=["ticker", "date", "accession", "items", "flags", "snippet"]).to_csv(
         os.path.join(a.out, "near_miss.csv"), index=False)
     with open(os.path.join(a.out, "summary.json"), "w") as f:
         json.dump(analysis.summary(ev) if len(ev) else {}, f, indent=2)
