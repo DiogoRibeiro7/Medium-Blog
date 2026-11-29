@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Principal components from the covariance matrix, and PCA monitoring of pumps across an operating envelope"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-11-29
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/pca-monitoring-pumps"
+references:
+  - type: data
+    title: "Skoltech Anomaly Benchmark (SKAB)"
+    authors:
+      - family-names: Katser
+        given-names: Iurii D.
+      - family-names: Kozitsin
+        given-names: Vyacheslav O.
+    year: 2020
+    doi: "10.34740/KAGGLE/DSV/1693952"
+    url: "https://github.com/waico/SKAB"
+  - type: article
+    title: "Control procedures for residuals associated with principal component analysis"
+    authors:
+      - family-names: Jackson
+        given-names: J. Edward
+      - family-names: Mudholkar
+        given-names: Govind S.
+    year: 1979
+    journal: "Technometrics"
+    doi: "10.1080/00401706.1979.10489779"
