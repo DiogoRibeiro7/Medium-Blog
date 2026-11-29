@@ -219,3 +219,12 @@ def test_mentions_buyback_flags_candidates_and_skips_xbrl():
     assert events.mentions_buyback(vague) == ("", "")
     xbrl = "<DOCUMENT><TYPE>XML<TEXT>share repurchase program authorized by the Board of $5 billion"
     assert events.mentions_buyback(xbrl) == ("", "")
+
+
+def test_company_announcing_new_program_counts_without_board_wording():
+    wmt = ("<DOCUMENT><TYPE>EX-99.1<TEXT>Walmart reports results. The company announces a new $20 billion "
+           "share repurchase program to replace its existing authorization and expects to use it.")
+    assert events.classify("2.02,8.01", wmt)[0] in ("announcement", "announcement_with_earnings")
+    old = ("<DOCUMENT><TYPE>EX-99.1<TEXT>Walmart currently has $11.7 billion remaining on its $20 billion "
+           "share buyback authorization approved in October 2015.")
+    assert events.classify("2.02,8.01", old)[0] not in ("announcement", "announcement_with_earnings")
