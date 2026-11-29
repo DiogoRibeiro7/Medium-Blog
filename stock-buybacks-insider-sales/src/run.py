@@ -62,7 +62,7 @@ def build_events(ed, ticker, cik, since):
             if amt is not None and prev is not None and (day - prev).days < RESTATE_DAYS:
                 continue  # same amount seen within 300 days: a restatement, not a new authorization
             last_amount[amt] = day
-        stats = windows.window_stats(sales, s["filing_date"])
+        stats = {**windows.window_stats(sales, s["filing_date"]), **windows.daily_sellers(sales, s["filing_date"])}
         out.append({"ticker": ticker, "cik": cik, "date": s["filing_date"], "kind": kind,
                     "accession": s["accession"], "snippet": snippet[:400], **stats})
     return out + matched_placebos(out, sales)
@@ -101,7 +101,7 @@ def matched_placebos(rows, sales):
             used.add((a["accession"], p))
             out.append({"ticker": base["ticker"], "cik": base["cik"], "date": str(p.date()), "kind": "matched_placebo",
                         "accession": a["accession"], "snippet": f"matched to announcement {a['date']} (+{k}d)",
-                        **windows.window_stats(sales, p)})
+                        **windows.window_stats(sales, p), **windows.daily_sellers(sales, p)})
     return out
 
 

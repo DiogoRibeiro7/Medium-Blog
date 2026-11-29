@@ -228,3 +228,18 @@ def test_company_announcing_new_program_counts_without_board_wording():
     old = ("<DOCUMENT><TYPE>EX-99.1<TEXT>Walmart currently has $11.7 billion remaining on its $20 billion "
            "share buyback authorization approved in October 2015.")
     assert events.classify("2.02,8.01", old)[0] not in ("announcement", "announcement_with_earnings")
+
+
+def test_daily_profile_counts_sellers_per_day_and_pre_trend_is_flat():
+    import numpy as np
+    sales = pd.DataFrame({"tx_date": pd.to_datetime(["2024-03-04", "2024-03-04", "2024-03-06"]),
+                          "owner_cik": ["a", "b", "a"], "shares": [1, 1, 1], "ceo": [False] * 3})
+    d = windows.daily_sellers(sales, "2024-03-04")
+    assert d["dp0"] == 2 and d["dp2"] == 1 and d["dm1"] == 0 and len(d) == 21
+    rows = []
+    for c in range(8):
+        for kind, bump in (("announcement", 1), ("matched_placebo", 0)):
+            rows.append({"cik": c, "kind": kind, **{k: (bump if k == "dp3" else 0) for k in analysis.DAYS}})
+    prof = analysis.profile(pd.DataFrame(rows))
+    r = prof[prof.day == "dp3"].iloc[0]
+    assert abs(r["diff"] - 1) < 1e-9 and abs(prof[prof.day == "dm5"].iloc[0]["diff"]) < 1e-9
