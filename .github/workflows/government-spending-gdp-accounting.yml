@@ -44,6 +44,14 @@ jobs:
           python analyse.py --input "$RUNNER_TEMP/eurostat-input" --output "$RUNNER_TEMP/eurostat-repeat" --manifest-sha256 464eabbea0850dfa7d0114901286181fb64f94631cc6bb526b74725915979842
           python check_results.py "$RUNNER_TEMP/eurostat-repeat"
           diff -r --exclude=figures results "$RUNNER_TEMP/eurostat-repeat"
+      - name: Verify preserved publication evidence if present
+        shell: bash
+        run: |
+          if [ -d publication ]; then
+            (cd publication && sha256sum --strict -c ../publication.sha256)
+            python check_results.py publication
+            diff -r --exclude=figures results publication
+          fi
       - name: Upload publication evidence
         uses: actions/upload-artifact@v7
         with:
