@@ -262,3 +262,25 @@ def test_tenk_authorizations_and_recall_matching():
     assert match.match(t, ev2).found.sum() == 1
     s = match.summarize(match.match(t, ev2), ev2)
     assert s["programs"] == 2 and s["found"] == 1 and s["recall"] == 0.5
+
+
+def test_diagnose_classifies_why_a_program_is_missed():
+    import diagnose
+
+    class Fake:
+        def __init__(self, bodies):
+            self.bodies = bodies
+
+        def full_submission(self, cik, acc):
+            return self.bodies.get(acc, "").encode()
+
+    ks = [{"accession": "a", "filing_date": "2021-09-16", "items": "8.01"},
+          {"accession": "b", "filing_date": "2021-09-17", "items": "9.01"}]
+    found = Fake({"a": "<DOCUMENT><TYPE>EX-99.1<TEXT>The Board of Directors authorized a new $60 billion share repurchase program."})
+    assert diagnose.classify_program(found, 1, ks, "2021-09-14", "day")[0] == "found"
+    late = Fake({"a": "<DOCUMENT><TYPE>8-K<TEXT>" + "x " * 4000 + "The Board of Directors authorized a share repurchase program of up to $60 billion."})
+    out = diagnose.classify_program(late, 1, ks, "2021-09-14", "day")
+    assert out[0] == "rejected_candidate" and out[1].startswith("A")
+    none = Fake({"a": "<DOCUMENT><TYPE>8-K<TEXT>Dividend declared.", "b": ""})
+    assert diagnose.classify_program(none, 1, ks, "2021-09-14", "day")[0] == "no_buyback_text"
+    assert diagnose.classify_program(none, 1, [], "2021-09-14", "day")[0] == "no_8k"

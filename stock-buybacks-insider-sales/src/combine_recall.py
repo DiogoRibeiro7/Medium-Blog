@@ -6,9 +6,9 @@ import sys
 import pandas as pd
 
 
-def main(shards, out):
+def main(shards, out, name="tenk_authorizations.csv"):
     frames = []
-    for f in sorted(glob.glob(os.path.join(shards, "**", "tenk_authorizations.csv"), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(shards, "**", name), recursive=True)):
         try:
             d = pd.read_csv(f)
         except pd.errors.EmptyDataError:
@@ -17,10 +17,10 @@ def main(shards, out):
         frames.append(d)
     df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     os.makedirs(out, exist_ok=True)
-    df.drop_duplicates(["cik", "auth_date", "amount", "tenk_accession"]).to_csv(
-        os.path.join(out, "tenk_authorizations.csv"), index=False)
+    key = ["cik", "auth_date", "amount", "tenk_accession"] if "tenk_accession" in df else ["cik", "auth_date", "precision"]
+    df.drop_duplicates(key).to_csv(os.path.join(out, name), index=False)
     print("total", len(df), "rows,", df.cik.nunique() if len(df) else 0, "firms")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
