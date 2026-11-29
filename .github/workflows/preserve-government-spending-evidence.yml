@@ -1,0 +1,55 @@
+name: Preserve reviewed fiscal accounting publication evidence
+
+on:
+  push:
+    branches:
+      - research/government-spending-publication-evidence
+    paths:
+      - .github/workflows/preserve-government-spending-evidence.yml
+      - government-spending-gdp-accounting/publication.sha256
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: preserve-government-spending-evidence
+  cancel-in-progress: false
+
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/research/government-spending-publication-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Retrieve and verify exact reviewed evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd government-spending-gdp-accounting
+          test ! -e publication
+          gh run download 46203609239 --name government-spending-gdp-results --dir publication
+          (
+            cd publication
+            sha256sum --strict -c ../publication.sha256
+            diff <(find . -type f -printf '%P\n' | sort) <(awk '{print $2}' ../publication.sha256 | sort)
+          )
+          python check_results.py publication
+      - name: Commit only audited outputs to this review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add government-spending-gdp-accounting/publication
+          git diff --cached --stat
+          git commit -m "Preserve exact reviewed fiscal analysis outputs and figures"
+          git push origin HEAD:refs/heads/research/government-spending-publication-evidence
