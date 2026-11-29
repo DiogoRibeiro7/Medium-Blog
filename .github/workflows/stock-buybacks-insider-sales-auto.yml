@@ -72,7 +72,7 @@ jobs:
           mkdir -p /tmp/res && cp -r stock-buybacks-insider-sales/out/. /tmp/res/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin ci-results || true
+          git fetch origin +refs/heads/ci-results:refs/remotes/origin/ci-results || true
           if git rev-parse --verify origin/ci-results >/dev/null 2>&1; then
             git checkout -q -B ci-results origin/ci-results
           else
@@ -82,4 +82,4 @@ jobs:
           rm -rf "$DEST" && mkdir -p "$DEST" && cp -r /tmp/res/. "$DEST"/
           echo "run ${GITHUB_RUN_ID} commit ${GITHUB_SHA}" > "$DEST/RUN.txt"
           git add "$DEST" && git commit -qm "results for ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
-          git push origin ci-results
+          git push origin ci-results || { git fetch origin +refs/heads/ci-results:refs/remotes/origin/ci-results && git rebase origin/ci-results && git push origin ci-results; }
