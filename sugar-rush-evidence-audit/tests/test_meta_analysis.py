@@ -8,7 +8,13 @@ import unittest
 import numpy as np
 
 from fetch_data import verify
-from meta_analysis import Effect, combine_strata, fit, leave_one_out, weighted_statistics
+from meta_analysis import (
+    Effect,
+    combine_strata,
+    fit,
+    leave_one_out,
+    weighted_statistics,
+)
 
 
 class MetaAnalysisTests(unittest.TestCase):
