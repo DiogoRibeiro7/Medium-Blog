@@ -1,0 +1,5 @@
+# SKAB files are downloaded by fetch_data.py and checked against digests.txt
+data/
+# arrays written by pca_numbers.py for figures.py
+results/
+err.txt

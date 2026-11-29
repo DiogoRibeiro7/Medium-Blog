@@ -3542,5 +3542,55 @@
    "name": "eq06",
    "tex": "c_{ij}^{\\mathrm{robust}} = c_{ij} + w\\cdot 166\\cdot \\mathbb{E}\\big[(A_i-\\sigma_{ij})^{+}\\big],"
   }
+ ],
+ "ml-and-statistical-methods/pca-monitoring-pumps": [
+  {
+   "name": "eq01",
+   "tex": "\\operatorname{Var}(X_c w)=w^\\top S\\,w,\\qquad S=\\frac{1}{n-1}\\,X_c^\\top X_c"
+  },
+  {
+   "name": "eq02",
+   "tex": "\\max_{\\lVert w\\rVert=1}\\; w^\\top S\\,w\\quad\\Longrightarrow\\quad S\\,w=\\lambda\\,w,\\qquad w^\\top S\\,w=\\lambda"
+  },
+  {
+   "name": "eq03",
+   "tex": "w(\\theta)^\\top S\\,w(\\theta)=\\lambda_1\\cos^2(\\theta-\\theta_1)+\\lambda_2\\sin^2(\\theta-\\theta_1),\\qquad \\theta_1=\\tfrac12\\operatorname{atan2}\\!\\left(2s_{12},\\,s_{11}-s_{22}\\right)"
+  },
+  {
+   "name": "eq04",
+   "tex": "S=V\\Lambda V^\\top,\\qquad Z=X_cV,\\qquad \\operatorname{Cov}(Z)=\\Lambda=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_p)"
+  },
+  {
+   "name": "eq05",
+   "tex": "z_{ik}=v_k^\\top(x_i-\\bar x)=\\sum_{j=1}^{p} v_{kj}\\,(x_{ij}-\\bar x_j)"
+  },
+  {
+   "name": "eq06",
+   "tex": "\\min_{\\operatorname{rank}(B)\\le k}\\lVert X_c-B\\rVert_F^2=\\lVert X_c-X_cV_kV_k^\\top\\rVert_F^2=(n-1)\\sum_{j>k}\\lambda_j"
+  },
+  {
+   "name": "eq07",
+   "tex": "X_c=U\\Sigma V^\\top,\\qquad \\lambda_j=\\frac{\\sigma_j^2}{n-1},\\qquad Z=U\\Sigma"
+  },
+  {
+   "name": "eq08",
+   "tex": "T^2=\\sum_{j=1}^{k}\\frac{z_j^2}{\\lambda_j},\\qquad \\mathrm{SPE}=\\lVert x-V_kV_k^\\top x\\rVert^2=\\sum_{j>k} z_j^2"
+  },
+  {
+   "name": "eq09",
+   "tex": "\\mathrm{SPE}_\\alpha=\\theta_1\\left[\\frac{c_\\alpha\\sqrt{2\\theta_2h_0^2}}{\\theta_1}+1+\\frac{\\theta_2h_0(h_0-1)}{\\theta_1^2}\\right]^{1/h_0},\\qquad \\theta_i=\\sum_{j>k}\\lambda_j^{\\,i},\\qquad h_0=1-\\frac{2\\theta_1\\theta_3}{3\\theta_2^2}"
+  },
+  {
+   "name": "eq10",
+   "tex": "\\varphi=\\frac{T^2}{t_{0.99}}+\\frac{\\mathrm{SPE}}{q_{0.99}}"
+  },
+  {
+   "name": "eq11",
+   "tex": "Q\\propto s,\\qquad H\\propto s^2,\\qquad P\\propto s^3"
+  },
+  {
+   "name": "eq12",
+   "tex": "r=x-\\hat f(s,t_a),\\qquad D^2=r^\\top\\hat\\Sigma_r^{-1}\\,r"
+  }
  ]
 }
