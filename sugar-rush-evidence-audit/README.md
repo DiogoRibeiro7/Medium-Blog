@@ -1,6 +1,6 @@
-# Sugar-rush evidence audit: observational meta-analysis
+# Sugar-rush evidence audit
 
-Research companion for *The Sugar Rush Myth: What the Science Actually Says About Sugar and Children*. The manuscript and protocol are in the private editorial repository. This phase implements the observational study only, not a reconstruction of the older experimental synthesis.
+Research companion for *The Sugar Rush Myth: What the Science Actually Says About Sugar and Children*. The manuscript and protocol are in the private editorial repository. The companion reproduces the observational review, examines Bayesian prior sensitivity, and runs separate synthetic experiments. It is not a reconstruction of the older experimental synthesis.
 
 ## Data
 
@@ -16,6 +16,7 @@ python -m unittest discover -s tests -v
 python fetch_data.py
 python run_analysis.py
 python figures.py
+python run_sensitivity.py
 ```
 
 The source cache is untracked. An existing cache with a bad checksum fails closed; remove the corrupt file explicitly before retrieving it again. The analysis rechecks all digests offline before fitting.
@@ -26,7 +27,7 @@ Paule–Mandel solves weighted residual Q = k−1 when common-effect Q exceeds k
 
 An independent SciPy calculation during preparation gives pooled OR 1.227066, HK interval 1.019598–1.476750, I² 63.3049%, tau² 0.0433336. The normal prediction interval 0.792398–1.900170 agrees with the printed 0.79–1.90; t-based interval 0.723987–2.079720 is wider. Removing Kim 2018 yields OR 1.155846, HK interval 0.999451–1.336715. The pipeline checks the primary published benchmarks with explicit tolerances for rounding and records actual differences.
 
-The workflow uploads generated numerical outputs and two figures for review. These are not yet committed publication assets; verify the workflow artifact before pinning final article figures.
+The workflow uploads generated numerical outputs and five figures for review. These are not yet committed publication assets; verify the workflow artifact before pinning final article figures.
 
 ## Interpretation and limits
 
@@ -35,5 +36,21 @@ The workflow uploads generated numerical outputs and two figures for review. The
 - The 2026 review's converted HR and potential overlap between primary cohorts still require primary-source audit. Treat reported intervals and sample counts as review-level data.
 - Normal and Student-t prediction intervals are different conventions, not competing measurements of the same empirical truth. Neither is a guarantee of prediction coverage.
 - No new publication-bias test is claimed in this phase. With nine studies, asymmetry tests have limited interpretability; follow-up will distinguish review-reported findings from new analyses.
-- 1995 experimental study-level data remain unavailable. TOST, Bayesian analysis, paired-design sensitivity and synthetic power studies are separate follow-ups. No experimental effect sizes are fabricated.
+- 1995 experimental study-level data remain unavailable. The synthetic paired experiments demonstrate statistical properties, not empirical effects of sugar; no experimental effect sizes are fabricated.
 - Code Apache-2.0; source transcription CC BY 4.0 with attribution. A registry adoption record is required after the implementation is merged.
+
+## Bayesian prior sensitivity (observational evidence)
+
+The independent study log ORs and their sampling variances enter a normal-normal hierarchical likelihood, with a normal prior on the pooled log OR and a half-normal prior on between-study SD tau. The overall mean is integrated analytically conditional on tau; the remaining one-dimensional integral is evaluated on 4,001 and 8,001 trapezoidal nodes. Boundary mass and numerical convergence checks fail closed. No MCMC or random posterior sampling is required. The prior predictive interval describes a new underlying study association; the posterior predictive interval integrates both mean and heterogeneity uncertainty. Neither is an individual's risk.
+
+Nine combinations of mean prior SD (0.25, 0.50, 1.00) and heterogeneity prior scale (0.10, 0.25, 0.50) on the log-OR scale are explored for all nine studies and after excluding Kim 2018. These choices are exploratory, not clinical or prospectively elicited priors. An independent calculation for mean SD 0.50 and tau scale 0.25 gives median OR 1.167, 95% credible interval 1.073–1.360, predictive interval 0.892–1.652, P(mean OR > 1) = 0.9977 and P(new true study OR > 1) = 0.9209. The 95% predictive interval excludes neither direction across the nine full-data prior combinations. Posterior mass in reciprocal OR regions [1/f,f] for f = 1.05, 1.10, 1.20 is an illustrative sensitivity calculation, not evidence of clinical equivalence or causal effects.
+
+See results/bayesian_sensitivity.csv and figures/bayesian_prior_sensitivity.png in the CI artifact.
+
+## Synthetic paired experiments (not clinical evidence)
+
+Generate 10,000 independent simulated experiments per scenario with fixed seeds. The unit is a known population marginal SD, not the paired-difference SD. The base Gaussian pair has correlation 0, 0.5 or 0.8; its difference noise has variance 2(1-rho). Add homogeneous effects 0, 0.10, 0.20 or 0.40 SD, or independently draw a hypothetical mixture: 10% with +0.60 and the rest zero, or equally frequent -0.60 and +0.60 responses. The latter has a zero population mean but nonzero subgroup effects. These mixtures are illustrations, not assumptions about real children.
+
+Sample sizes: 24, 48, 96, 192 and 384 pairs. TOST uses margins ±0.10, ±0.20 and ±0.30 SD; the two one-sided tests at 5% require the 90% interval to lie within the margin. The ordinary two-sided t-test uses 5%, and coverage uses the 95% interval. A small nonzero estimate can be both significant and equivalent. The four joint decisions are recorded alongside rejection, equivalence and coverage rates with Monte Carlo standard errors; exact noncentral-t power is available for homogeneous normal scenarios. For the mixture, t inference is approximate. No period, carryover, nonadherence, missingness or measurement-error effects are simulated.
+
+The output has 90 synthetic scenarios, each with three margins; the actual participant-level arrays are not stored. See results/paired_simulation.csv, results/sensitivity_manifest.json, figures/synthetic_equivalence_power.png and figures/synthetic_heterogeneity.png in the CI artifact. An empirical equivalence test of the 1995 outcomes remains blocked until the estimates and variances are recovered. None of the margins is clinically validated.
