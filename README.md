@@ -389,7 +389,7 @@ Questions from science and everyday life, checked with code.
 - [`imperfect-test-prevalence/`](imperfect-test-prevalence/) — Prevalence from an imperfect test: the Santa Clara serosurvey, worked through to two decisions
 - [`ranking-extremes/`](ranking-extremes/) — Small samples at both ends of a country ranking
 - [`rare-flags/`](rare-flags/) — What a flag means when the thing flagged is rare
-- [`sugar-rush-evidence-audit/`](sugar-rush-evidence-audit/) — Sugar-rush evidence audit: observational meta-analysis
+- [`sugar-rush-evidence-audit/`](sugar-rush-evidence-audit/) — Sugar-rush evidence audit
 - [`xx-equals-49/`](xx-equals-49/) — xˣ = 49
 
 ### Repository tooling
