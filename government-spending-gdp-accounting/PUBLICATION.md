@@ -14,3 +14,7 @@ python check_results.py publication
 Source: Eurostat, gov_10a_main and nama_10_gdp, customised EU27 extracts, retrieved 28 November 2026. Registry revision 09351da319637ac0c5dc40793d707919949fbaf7. The source contract identifies all raw inputs and their hashes. Eurostat is not responsible for derived calculations. The comparison is of spending versus S13 gross value added, not public/private ownership. Associations and denominator decompositions are descriptive, not causal.
 
 Use the eventual merged publication commit in links to figures and tables; do not pin the preparation commit without the actual files.
+
+## Exact-byte preservation in Git
+
+The six published CSVs are explicitly exempted from the repository-wide Git LFS filter and text normalization in `.gitattributes`. The preservation workflow verifies SHA-256 both on the working files and on the staged Git blobs, before committing. All eleven restored Git blobs were independently compared with the original reviewed artifact. The original CSV line endings and all publication checksums are retained; no numerical results or figures were changed.
