@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dataset": "ec-ameco-autumn-2026",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "cca1c100327362bdf4a3b9fd41f0971296a10085",
+  "record": "external/ec-ameco-autumn-2026/metadata.yaml",
+  "folder": "social-contract-break-dates",
+  "target": "social-contract-break-dates/data",
+  "retrieved": "2026-11-28",
+  "note": "Re-issue of the autumn 2026 AMECO file (members dated 2026-11-24); AMECO is replaced at every Commission forecast, so a hash mismatch means a newer release.",
+  "files": [
+    {
+      "path": "external/ameco0.zip",
+      "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+      "bytes": 7351615,
+      "sha256": "e1d7611367873bac89d2328bd559bf05c116c40fb233683eca69b88ec1ecd526",
+      "release": "Autumn 2026 economic forecast, re-issued (members dated 2026-11-24)"
+    }
+  ],
+  "consumers": [
+    "social-contract-break-dates/fetch.py",
+    "social-contract-break-dates/panel.py"
+  ]
+}
