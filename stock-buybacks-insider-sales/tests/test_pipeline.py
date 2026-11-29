@@ -243,3 +243,22 @@ def test_daily_profile_counts_sellers_per_day_and_pre_trend_is_flat():
     prof = analysis.profile(pd.DataFrame(rows))
     r = prof[prof.day == "dp3"].iloc[0]
     assert abs(r["diff"] - 1) < 1e-9 and abs(prof[prof.day == "dm5"].iloc[0]["diff"]) < 1e-9
+
+
+def test_tenk_authorizations_and_recall_matching():
+    import match
+    import tenk
+    txt = ("<p>On September 14, 2021, our Board of Directors approved a share repurchase program of up to "
+           "$60.0 billion. In October 2015, the Board authorized a share repurchase plan of up to 150 million "
+           "shares. We repurchased 36 million shares for $10 billion in 2024.</p>")
+    a = tenk.authorizations(txt)
+    assert {(x["auth_date"], x["precision"]) for x in a} == {("2021-09-14", "day"), ("2015-10-01", "month")}
+    t = pd.DataFrame([{**x, "ticker": "X", "cik": 1, "tenk_date": "2022-02-01", "tenk_accession": "a"} for x in a])
+    ev = pd.DataFrame({"cik": [1, 1], "kind": ["announcement", "announcement_with_earnings"],
+                       "date": ["2021-09-16", "2015-10-27"]})
+    p = match.match(t, ev)
+    assert p.found.tolist() == [True, True]
+    ev2 = ev.iloc[:1]
+    assert match.match(t, ev2).found.sum() == 1
+    s = match.summarize(match.match(t, ev2), ev2)
+    assert s["programs"] == 2 and s["found"] == 1 and s["recall"] == 0.5

@@ -1,7 +1,8 @@
 name: stock-buybacks-insider-sales-auto
 
 # Runs on every push to a branch named insider-sales-run/*. A branch name ending in -full uses the
-# S&P 500 list; any other name uses the 10-ticker list. Results go to the throwaway branch
+# S&P 500 list; any other name uses the 10-ticker list. A name containing 'recall' collects 10-K
+# program dates (recall.py) instead of building the event table. Results go to the throwaway branch
 # ci-results (never merged), so they can be read without downloading artifacts.
 on:
   push:
@@ -44,7 +45,9 @@ jobs:
         run: |
           LIST=config/tickers_example.txt
           if [[ "${GITHUB_REF_NAME}" == *-full ]]; then LIST=config/sp500_2026-11-28.txt; fi
-          python3 -I src/run.py --tickers "$LIST" --since 2010-01-01 --shard "${{ matrix.shard }}/16" --out out
+          SCRIPT=src/run.py
+          if [[ "${GITHUB_REF_NAME}" == *recall* ]]; then SCRIPT=src/recall.py; fi
+          python3 -I "$SCRIPT" --tickers "$LIST" --since 2010-01-01 --shard "${{ matrix.shard }}/16" --out out
       - uses: actions/upload-artifact@v4
         with:
           name: events-shard-${{ matrix.shard }}
@@ -64,7 +67,8 @@ jobs:
         with:
           pattern: events-shard-*
           path: stock-buybacks-insider-sales/shards
-      - run: python3 -I src/combine.py shards out
+      - run: |
+          if [[ "${GITHUB_REF_NAME}" == *recall* ]]; then python3 -I src/combine_recall.py shards out; else python3 -I src/combine.py shards out; fi
         working-directory: stock-buybacks-insider-sales
       - name: Publish results to ci-results
         run: |
