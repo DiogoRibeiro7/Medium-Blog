@@ -1,3 +1,9 @@
-version https://git-lfs.github.com/spec/v1
-oid sha256:38bfc708fdea782574cd8a2957f9254553459bc06bd4d266cf007cc5109b6b65
-size 444
+growth_horizon_years,exclude_flagged,method,n,countries,pearson_r
+0,False,pooled,809,27,-0.3943820628705151
+0,False,within_country,809,27,-0.3965112117613949
+0,True,pooled,787,27,-0.3903985256979984
+0,True,within_country,787,27,-0.3950141293806585
+1,False,pooled,805,27,-0.21433495874911257
+1,False,within_country,805,27,-0.03162338037516922
+1,True,pooled,782,27,-0.20990355546446923
+1,True,within_country,782,27,-0.028960485730734044
