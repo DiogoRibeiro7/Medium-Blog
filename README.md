@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-263 top-level folders: 77 belong to 24 series, 107 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 22 not yet sorted.
+264 top-level folders: 77 belong to 24 series, 108 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 22 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -288,6 +288,7 @@ Method studies on public and simulated data.
 - [`agent-size-evaluation/`](agent-size-evaluation/) — Evaluating over-engineering in LLM coding agents
 - [`agreement-regimes/`](agreement-regimes/) — The p95 rule after a change of regime, and forward in time
 - [`Blood_Pressure_Missingness/`](Blood_Pressure_Missingness/) — Missing Data Is Not Empty Space: Statistical Analysis of an Irregular Blood-Pressure Tracker
+- [`ci-yaml-lock-in/`](ci-yaml-lock-in/) — One CI pipeline on ten providers: which parts port and which parts lock you in
 - [`context-map-database/`](context-map-database/) — A category-theoretic context map for LLM agents, built as a database
 - [`curvature-prior/`](curvature-prior/) — Curvature as a prior: flat and hyperbolic embeddings of hierarchies
 - [`deliberate-overfitting-diagnostics/`](deliberate-overfitting-diagnostics/) — Deliberate overfitting as a diagnostic
