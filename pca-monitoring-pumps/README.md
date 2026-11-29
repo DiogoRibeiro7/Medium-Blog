@@ -22,7 +22,7 @@ All numbers below are from `output.txt`.
 
 ## Data
 
-- **SKAB** v0.9 (Katser and Kozitsin 2020, doi:[10.34740/KAGGLE/DSV/1693952](https://doi.org/10.34740/KAGGLE/DSV/1693952)), read from [waico/SKAB](https://github.com/waico/SKAB) at commit `b2c0d46c2971dcbfe71e26087b6d231998bb91c2`. Licence: GPL-3.0 (the repository's licence). `fetch_data.py` downloads the 35 CSV files to `data/skab/` (not committed) and checks each against its SHA-256 in `digests.txt`.
+- **SKAB** v0.9 (Katser and Kozitsin 2020, doi:[10.34740/KAGGLE/DSV/1693952](https://doi.org/10.34740/KAGGLE/DSV/1693952)), read from [waico/SKAB](https://github.com/waico/SKAB) at commit `b2c0d46c2971dcbfe71e26087b6d231998bb91c2`. Licence: GPL-3.0 (the repository's licence). `fetch_data.py` downloads the 35 CSV files to `data/skab/` (not committed) and checks each against its SHA-256 in `digests.txt`. Readings are nominally one per second; every run has gaps in its timestamps (2,549 steps longer than a second, the longest 247 s), so counts of "seconds" are counts of readings.
 - The data registry records the source as an external reference, `skab-skoltech-anomaly-benchmark-v0-9`, in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data).
 - The pump fleet is simulated in `pca_core.py`; nothing is downloaded for it.
 

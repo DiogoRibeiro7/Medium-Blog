@@ -261,6 +261,11 @@ def section_skab():
     anom = sum(int(df["anomaly"].sum()) for df in runs.values())
     print(f"runs: {len(runs)} ({len(names)} with one labelled anomaly each, 1 anomaly-free); {total:,} seconds")
     print(f"labelled anomalous seconds: {anom:,} ({pct(anom / total)})")
+    steps = np.concatenate([np.diff(df.index.to_numpy()).astype("timedelta64[s]").astype(int) for df in runs.values()])
+    print(
+        f"timestamps: {(steps == 0).sum()} duplicates; {(steps > 1).sum():,} steps longer than one second "
+        f"(longest {steps.max()} s); counts below are readings, nominally one per second"
+    )
     print("anomaly families: " + ", ".join(f"{f} {sum(P.family(n) == f for n in names)}" for f in FAMILIES))
     healthy = {n: P.healthy_segment(df) for n, df in runs.items()}
     for point in ("high", "medium", "low"):
@@ -312,8 +317,8 @@ def section_skab():
 
     header("3a. Leave one run out: fit on the healthy seconds of the other 34 runs, test on the held-out run")
     print("fit: first 60% of each other run's healthy segment; calibration: the last 40%;")
-    print("test: the held-out run after its first 400 seconds (SKAB's split); every score is a 5-second")
-    print("trailing mean; every threshold is the 99th percentile of the calibration scores")
+    print("test: the held-out run after its first 400 readings (SKAB's split); every score is a trailing")
+    print("mean over 5 readings; every threshold is the 99th percentile of the calibration scores")
     methods = [
         "Global PCA, 85% rule",
         "Global PCA, 95% rule",

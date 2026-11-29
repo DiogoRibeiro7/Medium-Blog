@@ -95,6 +95,7 @@ operating-condition model, impeller wear: mean residual flow -0.026, discharge p
 ================================================================================================
 runs: 35 (34 with one labelled anomaly each, 1 anomaly-free); 46,806 seconds
 labelled anomalous seconds: 13,067 (27.9%)
+timestamps: 0 duplicates; 2,549 steps longer than one second (longest 247 s); counts below are readings, nominally one per second
 anomaly families: inlet valve 16, outlet valve 4, leak or addition 4, rotor imbalance 5, water added 2, cavitation 2, warm water 1
 high  : 11 runs, 15,040 healthy seconds; median flow 126.0 L/min, current 2.55 A, vibration 0.215 g, motor temperature 85.2-90.6 C (5th-95th percentile)
 medium:  4 runs, 2,025 healthy seconds; median flow 77.0 L/min, current 1.64 A, vibration 0.081 g, motor temperature 85.8-94.5 C (5th-95th percentile)
@@ -115,8 +116,8 @@ flow: pooled standard deviation 44.9 L/min, within the low point 0.48 L/min (rat
 3a. Leave one run out: fit on the healthy seconds of the other 34 runs, test on the held-out run
 ================================================================================================
 fit: first 60% of each other run's healthy segment; calibration: the last 40%;
-test: the held-out run after its first 400 seconds (SKAB's split); every score is a 5-second
-trailing mean; every threshold is the 99th percentile of the calibration scores
+test: the held-out run after its first 400 readings (SKAB's split); every score is a trailing
+mean over 5 readings; every threshold is the 99th percentile of the calibration scores
 Global PCA, 85% rule                       false alarms 1.6%, detected 13.2%, median AUC 0.505; components kept: median 3
 Global PCA, 95% rule                       false alarms 1.7%, detected 15.3%, median AUC 0.525; components kept: median 4
 Global Mahalanobis (all 8 sensors)         false alarms 4.5%, detected 20.7%, median AUC 0.518

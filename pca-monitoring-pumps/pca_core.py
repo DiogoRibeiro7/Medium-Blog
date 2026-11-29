@@ -330,7 +330,7 @@ def healthy_segment(df):
 
 
 def smooth(score, window=5):
-    """Trailing mean over the last `window` seconds (applied to every detector alike)."""
+    """Trailing mean over the last `window` readings (applied to every detector alike)."""
     return pd.Series(score).rolling(window, min_periods=1).mean().to_numpy()
 
 
