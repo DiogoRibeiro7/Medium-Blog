@@ -59,10 +59,15 @@ The output has 90 synthetic scenarios, each with three margins; the actual parti
 
 After the staging workflow is merged into main, dispatch **Stage reviewed sugar-rush publication evidence** on main. The workflow downloads the exact reviewed artifact (ID 15304508851), validates the entire ZIP and every member, and writes the six numerical outputs and five figures into a flat `publication/` directory, plus `provenance.json`. It pushes only `publication/sugar-rush-evidence-2026-11-29` for review. It does not merge or overwrite a branch or existing publication directory. Merge the publication review PR before using permanent image links in the manuscript. Artifact expiry or any mismatch must fail rather than substitute a fresh run.
 
-To verify committed publication files without retrieving the ZIP:
+The frozen review snapshot is in [publication/](publication/). The five PNG figures and two JSON numerical outputs are ordinary Git blobs; four numerical CSV files use the repository's existing Git LFS policy. The manifest binds the actual file bytes, not the LFS pointer text.
+
+From this directory, verify committed publication files without retrieving the original ZIP:
 
 ```bash
+git -C .. lfs pull --include="sugar-rush-evidence-audit/publication/*.csv" --exclude=""
 python stage_publication.py --verify
 ```
+
+The reproducibility workflow repeats this checkout-level verification once the frozen publication snapshot is present. It retrieves only the four publication CSV objects, not all repository LFS assets.
 
 All files are derived analytical outputs; raw evidence remains in the pinned data registry. The observational outputs are associations, and the synthetic outputs are illustrations, not clinical or recovered 1995 experimental evidence.
