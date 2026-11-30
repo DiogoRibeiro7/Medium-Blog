@@ -24,7 +24,7 @@ import tenk
 from edgar import Edgar
 
 WINDOW = 7
-COLS = ["ticker", "cik", "auth_date", "precision", "amount", "outcome", "flags", "n_8k", "items", "tenk_date"]
+COLS = ["ticker", "cik", "auth_date", "precision", "amount", "outcome", "flags", "n_8k", "items", "tenk_date", "filing_date", "snippet"]
 
 
 def classify_program(ed, cik, eight_ks, auth_date, precision, window=WINDOW):
@@ -33,22 +33,24 @@ def classify_program(ed, cik, eight_ks, auth_date, precision, window=WINDOW):
     hi = d0 + pd.Timedelta(days=window + (31 if precision == "month" else 0))
     cands = [s for s in eight_ks if lo <= pd.Timestamp(s["filing_date"]) <= hi]
     if not cands:
-        return "no_8k", "", 0, ""
+        return "no_8k", "", 0, "", "", ""
     best, flags, items = "no_buyback_text", "", ";".join(sorted({s["items"] for s in cands}))
+    when, snip = cands[0]["filing_date"], ""
     for s in cands:
         raw = ed.full_submission(cik, s["accession"])
         if not raw:
             continue
         text = raw.decode("utf-8", "ignore")
         kind, _ = events.classify(s["items"], text)
+        _ = _ or ""
         if kind is not None and kind.startswith("announcement"):
-            return "found", "", len(cands), items
+            return "found", "", len(cands), items, s["filing_date"], _[:300]
         f, ctx = events.mentions_buyback(text)
         if ctx:
-            best, flags = "rejected_candidate", f
+            best, flags, when, snip = "rejected_candidate", f, s["filing_date"], ctx[:300]
         elif events.BUYBACK.search(events.clean(text)) and best == "no_buyback_text":
             best = "buyback_no_amount"
-    return best, flags, len(cands), items
+    return best, flags, len(cands), items, when, snip
 
 
 def main():
@@ -84,9 +86,10 @@ def main():
                     if p["auth_date"] <= s["filing_date"] and p["auth_date"] >= a.since:
                         progs.setdefault((p["auth_date"], p["precision"]), (p["amount"], s["filing_date"]))
             for (d, prec), (amt, tdate) in sorted(progs.items()):
-                out, flags, n8, items = classify_program(ed, cik, eight_ks, d, prec)
+                out, flags, n8, items, when, snip = classify_program(ed, cik, eight_ks, d, prec)
                 rows.append({"ticker": t, "cik": cik, "auth_date": d, "precision": prec, "amount": amt,
-                             "outcome": out, "flags": flags, "n_8k": n8, "items": items, "tenk_date": tdate})
+                             "outcome": out, "flags": flags, "n_8k": n8, "items": items, "tenk_date": tdate, "filing_date": when,
+                             "snippet": snip})
         except Exception as e:
             print(f"FAILED {t}: {type(e).__name__}: {e}", file=sys.stderr)
             continue
