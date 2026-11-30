@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-trade-union-density-eu12",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "c6668588038b5c08399c372b1bfe0643cbd27866",
+  "record": "external/oecd-trade-union-density-eu12/metadata.yaml",
+  "folder": "europe-pay-ratchet",
+  "target": "europe-pay-ratchet/data",
+  "retrieved": "2026-11-30",
+  "note": "The OECD serves only the current vintage; a hash mismatch means a revision (run fetch.py with --accept-revision to proceed and expect different numbers).",
+  "files": [
+    {
+      "path": "external/tud_europe12.csv",
+      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TUD_CBC@DF_TUD,1.0/AUT+BEL+DEU+DNK+ESP+FIN+FRA+GRC+ITA+NLD+PRT+SWE.TUD.PT_SAL?startPeriod=1960&endPeriod=2025&format=csvfile",
+      "bytes": 45765,
+      "sha256": "ccb844ba32755b29b829c547e0349a7edfec892c92631cacf13acabab639ba00"
+    }
+  ],
+  "consumers": [
+    "europe-pay-ratchet/fetch.py",
+    "europe-pay-ratchet/panel.py"
+  ]
+}

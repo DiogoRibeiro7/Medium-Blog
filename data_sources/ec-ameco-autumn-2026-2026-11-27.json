@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dataset": "ec-ameco-autumn-2026",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "c6668588038b5c08399c372b1bfe0643cbd27866",
+  "record": "external/ec-ameco-autumn-2026/metadata.yaml",
+  "folder": "europe-pay-ratchet",
+  "target": "europe-pay-ratchet/data",
+  "retrieved": "2026-11-30",
+  "note": "Second re-issue of the autumn 2026 AMECO file (member AMECO16.TXT dated 2026-11-27; the other members as on 2026-11-24); AMECO is replaced at every Commission forecast, so a hash mismatch means a newer release.",
+  "files": [
+    {
+      "path": "external/ameco0.zip",
+      "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+      "bytes": 7358991,
+      "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+      "release": "Autumn 2026 economic forecast, re-issued (member AMECO16.TXT dated 2026-11-27)"
+    }
+  ],
+  "consumers": [
+    "europe-pay-ratchet/fetch.py",
+    "europe-pay-ratchet/panel.py"
+  ]
+}

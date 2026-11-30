@@ -248,6 +248,7 @@ folders:
   eu-wheat-weather: {group: eu-crops-and-weather, part: 1}
   euro-crisis-ledger: {group: euro-crisis, part: 1}
   europe-deindustrialisation: {group: eu-import-dependence, part: 1}
+  europe-pay-ratchet: economics-and-society
   excess-zeros: {group: overcoming-data-challenges, part: 7}
   extreme-value-theory-for-data-scientists: statistics-for-data-scientists
   extreme-weather-warning-decisions: operations-and-decisions
