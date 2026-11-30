@@ -211,8 +211,76 @@ def test_xbrl_and_past_purchase_text_is_ignored():
     assert events.classify("8.01", real)[0] == "announcement"
 
 
-def test_mentions_buyback_finds_unflagged_text_and_skips_xbrl():
-    plain = "<DOCUMENT><TYPE>8-K<TEXT>The company discussed its share repurchase activity in general terms."
-    assert "share repurchase" in events.mentions_buyback(plain)
-    xbrl = "<DOCUMENT><TYPE>XML<TEXT>share repurchase program approved by the Board"
-    assert events.mentions_buyback(xbrl) == ""
+def test_mentions_buyback_flags_candidates_and_skips_xbrl():
+    late = "<DOCUMENT><TYPE>8-K<TEXT>" + "x " * 4000 + "The Board authorized a share repurchase program of up to $5 billion."
+    flags, ctx = events.mentions_buyback(late)
+    assert "share repurchase" in ctx and flags[0] == "A" and flags[-1] == "-"
+    vague = "<DOCUMENT><TYPE>8-K<TEXT>The company discussed its share repurchase activity in general terms."
+    assert events.mentions_buyback(vague) == ("", "")
+    xbrl = "<DOCUMENT><TYPE>XML<TEXT>share repurchase program authorized by the Board of $5 billion"
+    assert events.mentions_buyback(xbrl) == ("", "")
+
+
+def test_company_announcing_new_program_counts_without_board_wording():
+    wmt = ("<DOCUMENT><TYPE>EX-99.1<TEXT>Walmart reports results. The company announces a new $20 billion "
+           "share repurchase program to replace its existing authorization and expects to use it.")
+    assert events.classify("2.02,8.01", wmt)[0] in ("announcement", "announcement_with_earnings")
+    old = ("<DOCUMENT><TYPE>EX-99.1<TEXT>Walmart currently has $11.7 billion remaining on its $20 billion "
+           "share buyback authorization approved in October 2015.")
+    assert events.classify("2.02,8.01", old)[0] not in ("announcement", "announcement_with_earnings")
+
+
+def test_daily_profile_counts_sellers_per_day_and_pre_trend_is_flat():
+    import numpy as np
+    sales = pd.DataFrame({"tx_date": pd.to_datetime(["2024-03-04", "2024-03-04", "2024-03-06"]),
+                          "owner_cik": ["a", "b", "a"], "shares": [1, 1, 1], "ceo": [False] * 3})
+    d = windows.daily_sellers(sales, "2024-03-04")
+    assert d["dp0"] == 2 and d["dp2"] == 1 and d["dm1"] == 0 and len(d) == 21
+    rows = []
+    for c in range(8):
+        for kind, bump in (("announcement", 1), ("matched_placebo", 0)):
+            rows.append({"cik": c, "kind": kind, **{k: (bump if k == "dp3" else 0) for k in analysis.DAYS}})
+    prof = analysis.profile(pd.DataFrame(rows))
+    r = prof[prof.day == "dp3"].iloc[0]
+    assert abs(r["diff"] - 1) < 1e-9 and abs(prof[prof.day == "dm5"].iloc[0]["diff"]) < 1e-9
+
+
+def test_tenk_authorizations_and_recall_matching():
+    import match
+    import tenk
+    txt = ("<p>On September 14, 2021, our Board of Directors approved a share repurchase program of up to "
+           "$60.0 billion. In October 2015, the Board authorized a share repurchase plan of up to 150 million "
+           "shares. We repurchased 36 million shares for $10 billion in 2024.</p>")
+    a = tenk.authorizations(txt)
+    assert {(x["auth_date"], x["precision"]) for x in a} == {("2021-09-14", "day"), ("2015-10-01", "month")}
+    t = pd.DataFrame([{**x, "ticker": "X", "cik": 1, "tenk_date": "2022-02-01", "tenk_accession": "a"} for x in a])
+    ev = pd.DataFrame({"cik": [1, 1], "kind": ["announcement", "announcement_with_earnings"],
+                       "date": ["2021-09-16", "2015-10-27"]})
+    p = match.match(t, ev)
+    assert p.found.tolist() == [True, True]
+    ev2 = ev.iloc[:1]
+    assert match.match(t, ev2).found.sum() == 1
+    s = match.summarize(match.match(t, ev2), ev2)
+    assert s["programs"] == 2 and s["found"] == 1 and s["recall"] == 0.5
+
+
+def test_diagnose_classifies_why_a_program_is_missed():
+    import diagnose
+
+    class Fake:
+        def __init__(self, bodies):
+            self.bodies = bodies
+
+        def full_submission(self, cik, acc):
+            return self.bodies.get(acc, "").encode()
+
+    ks = [{"accession": "a", "filing_date": "2021-09-16", "items": "8.01"},
+          {"accession": "b", "filing_date": "2021-09-17", "items": "9.01"}]
+    found = Fake({"a": "<DOCUMENT><TYPE>EX-99.1<TEXT>The Board of Directors authorized a new $60 billion share repurchase program."})
+    assert diagnose.classify_program(found, 1, ks, "2021-09-14", "day")[0] == "found"
+    late = Fake({"a": "<DOCUMENT><TYPE>8-K<TEXT>" + "x " * 4000 + "The Board of Directors authorized a share repurchase program of up to $60 billion."})
+    out = diagnose.classify_program(late, 1, ks, "2021-09-14", "day")
+    assert out[0] == "rejected_candidate" and out[1].startswith("A")
+    none = Fake({"a": "<DOCUMENT><TYPE>8-K<TEXT>Dividend declared.", "b": ""})
+    assert diagnose.classify_program(none, 1, ks, "2021-09-14", "day")[0] == "no_buyback_text"
+    assert diagnose.classify_program(none, 1, [], "2021-09-14", "day")[0] == "no_8k"

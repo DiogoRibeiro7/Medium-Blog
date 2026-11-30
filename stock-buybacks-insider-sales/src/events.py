@@ -14,6 +14,10 @@ def clean(text):
 
 
 NEW = re.compile(r"\bnew\b|additional|increas|up to|replac|extend|renew|expand", re.I)
+# "announces a new $20 billion share repurchase program": the company itself announces a new
+# program, so a separate board mention is not required and "replace its existing" is not a restatement.
+ANNOUNCE_NEW = re.compile(
+    r"announc\w*\s+(a|an|its|the)?\s*(new|additional|expanded|increased)\b[^.]{0,80}(repurchase|buyback)", re.I)
 AMOUNT = re.compile(r"\$\s?[\d.,]+\s*(billion|million|bn|mm|b|m)?", re.I)
 EXISTING = re.compile(
     r"remaining (share )?(repurchase )?authoriz|remained available|repurchased|purchased\s+\$"
@@ -42,9 +46,11 @@ def find_authorization(text):
         t = clean(doc)[:HEAD_CHARS]
         for m in BUYBACK.finditer(t):
             window = t[max(0, m.start() - 250): m.end() + 250]
-            if not (AUTH.search(window) and BOARD.search(window) and AMOUNT.search(window) and NEW.search(window)):
+            direct = bool(ANNOUNCE_NEW.search(window)) and bool(AMOUNT.search(window))
+            if not direct and not (AUTH.search(window) and BOARD.search(window)
+                                   and AMOUNT.search(window) and NEW.search(window)):
                 continue
-            if EXISTING.search(window) and not re.search(
+            if not direct and EXISTING.search(window) and not re.search(
                     r"authorized (a|an) (new|additional)|new .{0,40}authoriz|additional \$", window, re.I):
                 continue
             return window.strip()
@@ -52,17 +58,25 @@ def find_authorization(text):
 
 
 def mentions_buyback(text):
-    """First buyback wording anywhere in the 8-K body or press-release exhibits, with context.
-    Used to list filings the detector did NOT flag, to audit missed announcements."""
+    """Best candidate for a missed announcement: a buyback window anywhere in the 8-K body or
+    exhibits that has authorization wording AND a dollar amount. Returns (flags, context), where
+    flags records which announcement conditions the window met (A=authorization, B=board,
+    N=new/additional, H=in the first HEAD_CHARS), so rejections can be read off the audit file."""
+    best = None
     for doc in DOC_SPLIT.split(text):
         mt = re.match(r"\s*<TYPE>\s*([^\s<]+)", doc, re.I)
         if mt and not ALLOWED_TYPES.match(mt.group(1)):
             continue
         t = clean(doc)
-        m = BUYBACK.search(t)
-        if m:
-            return t[max(0, m.start() - 200): m.end() + 200].strip()
-    return ""
+        for m in BUYBACK.finditer(t):
+            w = t[max(0, m.start() - 250): m.end() + 250]
+            if not (AUTH.search(w) and AMOUNT.search(w)):
+                continue
+            flags = ("A" + ("B" if BOARD.search(w) else "-") + ("N" if NEW.search(w) else "-")
+                     + ("H" if m.start() < HEAD_CHARS else "-"))
+            if best is None or flags.count("-") < best[0].count("-"):
+                best = (flags, w.strip())
+    return best or ("", "")
 
 
 UNITS = {"billion": 1.0, "bn": 1.0, "b": 1.0, "million": 1e-3, "mm": 1e-3, "m": 1e-3}
