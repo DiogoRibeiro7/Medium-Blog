@@ -150,7 +150,7 @@ def main() -> None:
     print(f"Missing values in p, y, s, u for 1960-2025: {miss}")
 
     section("2. Twelve-country average (log points relative to 1970; unemployment in per cent)")
-    years = [1960, 1970, 1973, 1979, 1982, 1985, 1990, 1994, 2001, 2005, 2008, 2013, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    years = [1960, 1970, 1973, 1976, 1979, 1982, 1985, 1990, 1992, 1994, 1995, 2001, 2005, 2007, 2008, 2013, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
     print("year     pay   prod    gap  wshare  wedge   unemp")
     for yr in years:
         r = eu.loc[yr]
