@@ -43,7 +43,7 @@ The workflow `.github/workflows/wealth-debt-demand.yml` runs the same steps on e
 ## Main results
 
 * The adjusted wage share fell from 72.4% (1975) to 61.2% (2007) in the euro area and recovered to 63.5% in 2025; in the United States it fell from 66.2% (1975) to 58.0% in 2025, the lowest since 1960. Private consumption fell from 56.1% to 52.8% of GDP in the euro area (1991-2025) and rose from 61.1% to 67.6% in the United States (1960-2025).
-* The top 10% held 54.5% of euro area household net wealth in 2009-Q1, 57.9% in 2015-Q1 and 57.8% in 2026-Q2; they took 61.7% of the increase in net wealth since 2009. The share rose in 9 of 21 countries and fell in 12.
+* The top 10% held 54.5% of euro area household net wealth in 2009-Q1, 57.9% in 2015-Q1 and 57.8% in 2026-Q2; they took 61.7% of the increase in net wealth since 2009. The share rose in 9 of the 20 euro area countries and fell in 11.
 * The richest income fifth consumes 58% of its disposable income (2020) against 131% for the poorest; in Belgium, Ireland, the Netherlands and Slovenia the top fifth accounts for all net household saving (99% to 130%), in France for 74% (2016). A euro of property income is consumed about 9 cents less than a euro of wages.
 * The top 10% hold 79% of household debt securities and 86% of equity and fund shares; the bottom 90% owe 71.5% of household liabilities.
 * From 2009 to 2025, euro area households and corporations lent EUR 10.4 tn net; governments borrowed EUR 6.6 tn and the rest of the world EUR 5.0 tn. In the United States households were net borrowers in 7 of the 14 years 1995-2008.

@@ -125,7 +125,7 @@ def fig2():
     dw = panel.dwa()
     t10 = dw[(dw["instr"] == "NWA") & (dw["unit"] == "PT") & (dw["group"] == "T10")].pivot_table(index="period", columns="area", values="value")
     rows = []
-    for a in t10.columns.drop(["I9", "I10"]):
+    for a in t10.columns.drop(["I9", "I10", "HU"]):
         ser = t10[a].dropna()
         rows.append((panel.NAMES[a], ser.iloc[0], ser.iloc[-1], ser.index[0][:4]))
     rows.sort(key=lambda r: r[2] - r[1])
@@ -145,7 +145,7 @@ def fig2():
         "fig2_wealth_shares",
         "Euro area wealth concentrated from 2009 to 2015 and has stayed there",
         "Left: shares of household net wealth held by the top 10%, the top 5% and the bottom 50%, euro area at its 2026 composition.\n"
-        "Right: change in the top 10% share since each country's first published quarter; orange arrows rose, blue arrows fell.",
+        "Right: change in the top 10% share in each euro area country since its first published quarter; orange arrows rose, blue arrows fell.",
         SRC_DWA,
     )
 

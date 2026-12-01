@@ -171,9 +171,9 @@ def main() -> None:
         ser = t10[a].dropna()
         rows.append({"area": a, "first": ser.index[0], "v0": ser.iloc[0], "v1": ser.iloc[-1], "change": ser.iloc[-1] - ser.iloc[0]})
     ct = pd.DataFrame(rows).set_index("area").sort_values("change")
-    countries = ct.drop(index=["I9", "I10"])
+    countries = ct.drop(index=["I9", "I10", "HU"])  # Hungary reports to the DWA but is not in the euro area
     say(
-        f"Countries: top 10% share rose in {(countries['change'] > 0).sum()} of {len(countries)} since their first quarter, fell in {(countries['change'] < 0).sum()}."
+        f"Euro area countries: top 10% share rose in {(countries['change'] > 0).sum()} of {len(countries)} since their first quarter, fell in {(countries['change'] < 0).sum()}."
     )
     for a, r in countries.iterrows():
         say(f"  {panel.NAMES[a]}: {r['v0']:.1f}% ({r['first']}) to {r['v1']:.1f}% ({r['change']:+.1f})")
