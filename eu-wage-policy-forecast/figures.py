@@ -55,7 +55,8 @@ def save(fig, name: str) -> None:
     plt.close(fig)
 
 
-def _path_fan(ax, kp: pd.DataFrame, concept: str, years: tuple[int, ...], label_dy: dict[str, float]) -> None:
+def _path_fan(ax, kp: pd.DataFrame, concept: str, years: tuple[int, ...], label_dy: dict[str, float] | None = None) -> None:
+    """Median path with its bands; end-of-line labels only when label_dy is given (otherwise use a legend)."""
     for name in ("constant_bite", "agreement", "programme", "union_2027"):
         d = kp[(kp.path == name) & (kp.concept == concept) & kp.year.isin(years)].sort_values("year")
         col = PATH_COLOURS[name]
@@ -64,25 +65,26 @@ def _path_fan(ax, kp: pd.DataFrame, concept: str, years: tuple[int, ...], label_
             ax.plot(d.year, d.q5, color=col, lw=0.9, ls=":")
             ax.plot(d.year, d.q95, color=col, lw=0.9, ls=":")
         ax.plot(d.year, d.q50, color=col, lw=2.2)
-        last = d.iloc[-1]
-        ax.annotate(PATH_SHORT[name], (last.year, last.q50), xytext=(6, label_dy.get(name, 0)), textcoords="offset points",
-                    va="center", fontsize=8.8, color=INK2)
+        if label_dy is not None:
+            last = d.iloc[-1]
+            ax.annotate(PATH_SHORT[name], (last.year, last.q50), xytext=(6, label_dy.get(name, 0)), textcoords="offset points",
+                        va="center", fontsize=8.8, color=INK2)
 
 
 def fig1_bite_paths() -> None:
     kp = pd.read_csv(RES / "forecast_kaitz_paths.csv")
     emp = json.loads((RES / "empirics.json").read_text())
     p = pd.read_csv(RES / "ses_panel_pt.csv")
-    fig, axes = plt.subplots(1, 2, figsize=(13.6, 5.6), gridspec_kw={"wspace": 0.55})
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.6), gridspec_kw={"wspace": 0.28})
 
+    # The four paths end close together, so they are named in one legend below the panels rather than at the line ends.
     ax = axes[0]
     ax.axhline(1.0, color=INK2, lw=1, ls="--")
-    ax.text(2019.1, 1.004, "minimum wage = median base wage", fontsize=8.8, color=INK2, va="bottom")
+    ax.text(2019.1, 0.996, "minimum wage\n= median base wage", fontsize=8.8, color=INK2, va="top")
     ax.plot(list(KAITZ_BASE), list(KAITZ_BASE.values()), "o", color=INK, ms=7, zorder=5)
     for y, v in KAITZ_BASE.items():
         ax.annotate(f"{100 * v:.0f}%", (y, v), xytext=(0, -14), textcoords="offset points", ha="center", fontsize=9, color=INK)
-    _path_fan(ax, kp, "base wage (Banco de Portugal)", (2025, 2026, 2027, 2028, 2029),
-              {"constant_bite": -2, "agreement": -9, "programme": 4, "union_2027": 8})
+    _path_fan(ax, kp, "base wage (Banco de Portugal)", (2025, 2026, 2027, 2028, 2029))
     ax.set_xlim(2018.6, 2029.4)
     ax.set_ylim(0.84, 1.10)
     ax.set_xticks(range(2019, 2030))
@@ -93,22 +95,26 @@ def fig1_bite_paths() -> None:
     ax = axes[1]
     kmax = emp["elasticity"]["kaitz_max"]
     ax.axhline(kmax, color=INK2, lw=1, ls="--")
-    ax.text(2006.2, kmax + 0.004, f"highest bite in the EU sample, 2006-2022 ({kmax:.2f})", fontsize=8.8, color=INK2, va="bottom")
+    ax.text(2006.2, kmax + 0.004, f"highest bite in the EU sample,\n2006-2022 ({kmax:.2f})", fontsize=8.8, color=INK2, va="bottom")
     ax.plot(p.wave, p.kaitz, "o-", color=INK, ms=6, lw=1.2, zorder=5)
-    ax.annotate("observed (SES)", (2014, float(p.set_index("wave").kaitz[2014])), xytext=(0, -16), textcoords="offset points",
-                ha="center", fontsize=8.8, color=INK)
-    _path_fan(ax, kp, "SES October earnings", tuple(range(2022, 2030)),
-              {"constant_bite": -3, "agreement": -8, "programme": 3, "union_2027": 9})
+    ax.annotate("observed (SES)", (2014, float(p.set_index("wave").kaitz[2014])), xytext=(5, -12), textcoords="offset points",
+                ha="left", va="top", fontsize=8.8, color=INK)
+    _path_fan(ax, kp, "SES October earnings", tuple(range(2022, 2030)))
     ax.set_xlim(2005.5, 2029.4)
     ax.set_ylim(0.45, 0.84)
     ax.set_ylabel("minimum wage / median monthly earnings")
     ax.set_title("Monthly earnings, full-time (Structure of Earnings Survey)")
+    from matplotlib.lines import Line2D
+    handles = [Line2D([], [], color=PATH_COLOURS[nm], lw=2.2, label=PATH_SHORT[nm])
+               for nm in ("union_2027", "programme", "agreement", "constant_bite")]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=9.5,
+               handlelength=1.8, columnspacing=1.6)
     fig.suptitle("Portugal: the minimum wage against the median under four paths for 2027-2029",
                  x=0.01, ha="left", fontsize=13.5, fontweight="bold", y=1.0)
     note(fig, "Lines: median of 4,000 draws; shaded: 25th-75th percentile; dotted: 5th and 95th (shown for the agreement and the "
               "1,100 target). Draws combine wage-growth projections (Ministry of Finance, Banco de Portugal, CFP) with AR(1) noise, "
               "the estimated spillover of the minimum wage to the median and Portugal's drift.\nSources: Banco de Portugal (June 2026), "
-              "Eurostat SES and national accounts; own calculations.", y=-0.07)
+              "Eurostat SES and national accounts; own calculations.", y=-0.16)
     save(fig, "fig1_bite_paths.png")
 
 

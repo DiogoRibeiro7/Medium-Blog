@@ -100,7 +100,7 @@ def fig2() -> None:
     fig, axes = plt.subplots(1, 2, figsize=(10, 5.0))
     fig.subplots_adjust(left=0.07, right=0.86, top=0.82, bottom=0.14, wspace=0.55)
     ax = axes[0]
-    series = [("minimum_real", "Minimum wage"), ("poverty_line_real", "Poverty line,\none adult"),
+    series = [("minimum_real", "Minimum\nwage"), ("poverty_line_real", "Poverty line,\none adult"),
               ("fte_salary_real", "Average full-time\nsalary")]
     items = []
     for k, (col, lab) in enumerate(series):
