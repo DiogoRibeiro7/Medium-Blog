@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-267 top-level folders: 77 belong to 24 series, 109 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 24 not yet sorted.
+268 top-level folders: 77 belong to 24 series, 111 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 23 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -356,6 +356,7 @@ Prices, labour, taxes, growth and elections.
 - [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
 - [`fixed-or-variable/`](fixed-or-variable/) — Fixed or variable: euro-area mortgages replayed for every start month
+- [`football-owner-of-last-resort/`](football-owner-of-last-resort/) — The owner of last resort: who controls Europe's football clubs, and how members lose them
 - [`gdp-life-outcomes/`](gdp-life-outcomes/) — GDP per Capita, Life Expectancy and Basic Services: What Cross-Country Correlations Can and Cannot Identify
 - [`government-spending-gdp-accounting/`](government-spending-gdp-accounting/) — When 60% of GDP Is Not 60% of the Economy
 - [`heat-pump-price-ratio/`](heat-pump-price-ratio/) — The price ratio decides heat pumps: household electricity and gas prices in 25 European countries, 2007–2026
@@ -371,6 +372,7 @@ Prices, labour, taxes, growth and elections.
 - [`portugal-iva-zero/`](portugal-iva-zero/) — Pass-through of Portugal's zero VAT on 46 food products (IVA Zero) in official prices
 - [`portugal-labour-share/`](portugal-labour-share/) — Portugal's labour share under eighteen definitions
 - [`portugal-labour-share-industries/`](portugal-labour-share-industries/) — Portugal's labour share by industry, 1995–2024
+- [`portugal-quality-of-life/`](portugal-quality-of-life/) — Portugal against 29 European countries, beyond GDP per head
 - [`portugal-realtime-output-gap/`](portugal-realtime-output-gap/) — Real-Time Output Gaps and Fiscal Rules: Portugal and the EU, 2011–2022
 - [`social-contract-break-dates/`](social-contract-break-dates/) — Dating the end of the postwar social contract: trend breaks in American, British and European data
 - [`uk-innovation-ownership/`](uk-innovation-ownership/) — Who owns UK innovation: foreign ownership of inventions and ICT jobs, the UK against the EU, 1980–2021
@@ -419,7 +421,6 @@ Add these folders to `projects.yml`.
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
 - [`eu-material-use/`](eu-material-use/) — Material use in the EU: decoupling, footprint and the recycling loop, 2000–2024
 - [`europe-industrial-regions/`](europe-industrial-regions/) — Regions, not countries? Industrialisation on the map of Europe, 1900-2021
-- [`football-owner-of-last-resort/`](football-owner-of-last-resort/) — The owner of last resort: who controls Europe's football clubs, and how members lose them
 - [`forecast-success-specification/`](forecast-success-specification/) — The success specification decides which forecast wins: a pre-registered test on M5 food sales
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
