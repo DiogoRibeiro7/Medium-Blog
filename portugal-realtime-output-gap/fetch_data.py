@@ -2,7 +2,8 @@
 
 Contracts (repository root, mirroring DiogoRibeiro7/data):
 
-- data_sources/ec-ameco-autumn-2026.json: the current release, retrieved on 22 November 2026. AMECO is
+- data_sources/ec-ameco-autumn-2026.json: the current release, as re-issued on 27 November 2026 (pinned
+  since 1 December 2026; the first issue of 16 November is no longer served). AMECO is
   replaced at every Commission forecast, so a hash mismatch there means a newer release.
 - data_sources/ec-ameco-vintages-2011-2021.json: archived releases, spring 2011 to autumn 2018 and autumn
   2021. Archived files do not change, so a mismatch there is an error.

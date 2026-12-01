@@ -16,7 +16,7 @@ python -m unittest discover -s tests -v
 
 ## Data
 
-Everything comes from AMECO, the European Commission's annual macro-economic database, in its autumn 2026 release. The data source is registered in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-autumn-2026`. The pinned contract is `data_sources/ec-ameco-autumn-2026.json` at the repository root: URL, bytes and SHA-256 of `ameco0.zip`, retrieved on 22 November 2026.
+Everything comes from AMECO, the European Commission's annual macro-economic database, in its autumn 2026 release. The data source is registered in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-autumn-2026`. The pinned contract is `data_sources/ec-ameco-autumn-2026.json` at the repository root: URL, bytes and SHA-256 of `ameco0.zip` as re-issued on 27 November 2026. The pin moved there on 1 December 2026, when the Commission stopped serving the first issue (retrieved 22 November); the results reproduce exactly on both.
 
 | Variable | AMECO code | Unit |
 | --- | --- | --- |

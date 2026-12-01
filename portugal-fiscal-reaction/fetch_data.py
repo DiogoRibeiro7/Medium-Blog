@@ -2,7 +2,8 @@
 
 The contract (data_sources/ec-ameco-autumn-2026.json at the repository root, mirroring
 external/ec-ameco-autumn-2026 in DiogoRibeiro7/data) records the URL, bytes and SHA-256 of
-ameco0.zip as retrieved on 22 November 2026 (the autumn 2026 forecast release). AMECO is
+ameco0.zip as re-issued on 27 November 2026 (the autumn 2026 forecast release; pinned since
+1 December 2026, when the first issue of 16 November was no longer served). AMECO is
 replaced at every Commission forecast, so a hash mismatch means a newer release.
 
     python fetch_data.py                   # fail on a newer release
