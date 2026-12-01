@@ -1,0 +1,138 @@
+1. Money
+  GDP per head (PPS): Portugal 82 (EU 27 = 100), rank 21 of 30
+  Consumption per head (PPS): Portugal 85 (EU 27 = 100), rank 20 of 30
+  Median disposable income (PPS): Portugal 16,634 (EU 27 = 22,638), rank 24 of 29
+  Countries with lower GDP per head than Portugal: 9 (BG, EE, EL, HR, LV, HU, PL, RO, SK)
+  Median disposable income in PPS, Portugal as share of EU 27: 73%
+
+2. What a euro buys
+  Price level, household consumption: Portugal 85.0 (EU 27 = 100), rank 11 of 30 from cheapest
+  Price level, restaurants and hotels: Portugal 75.5 (EU 27 = 100), rank 5 of 30 from cheapest
+  Price level, housing and energy: Portugal 80.1 (EU 27 = 100), rank 10 of 30 from cheapest
+  A fixed euro income buys +28% more household consumption in Portugal than in Germany; +48% more at restaurants and hotels
+  A fixed euro income buys +27% more household consumption in Portugal than in France; +46% more at restaurants and hotels
+  A fixed euro income buys +42% more household consumption in Portugal than in Netherlands; +65% more at restaurants and hotels
+  A fixed euro income buys +40% more household consumption in Portugal than in Belgium; +65% more at restaurants and hotels
+  A fixed euro income buys +66% more household consumption in Portugal than in Ireland; +71% more at restaurants and hotels
+  A fixed euro income buys +41% more household consumption in Portugal than in Austria; +46% more at restaurants and hotels
+  A fixed euro income buys +45% more household consumption in Portugal than in Sweden; +55% more at restaurants and hotels
+  A fixed euro income buys +68% more household consumption in Portugal than in Denmark; +95% more at restaurants and hotels
+  A fixed euro income buys +58% more household consumption in Portugal than in Norway; +85% more at restaurants and hotels
+  A fixed euro income buys +117% more household consumption in Portugal than in Switzerland; +126% more at restaurants and hotels
+  A fixed euro income buys +77% more household consumption in Portugal than in Luxembourg; +64% more at restaurants and hotels
+  A fixed euro income buys +7% more household consumption in Portugal than in Spain; +11% more at restaurants and hotels
+  A fixed euro income buys +15% more household consumption in Portugal than in Italy; +42% more at restaurants and hotels
+
+3. What GDP misses: Portugal's rank on each indicator (1 = best)
+  GDP per head (PPS)                       Portugal      82.00  EU 27     100.00  rank 21 of 30
+  Consumption per head (PPS)               Portugal      85.00  EU 27     100.00  rank 20 of 30
+  Median disposable income (PPS)           Portugal  16,634.00  EU 27  22,638.00  rank 24 of 29
+  Price level, household consumption       Portugal      85.00  EU 27     100.00  rank 11 of 30
+  Price level, restaurants and hotels      Portugal      75.50  EU 27     100.00  rank  5 of 30
+  Price level, housing and energy          Portugal      80.10  EU 27     100.00  rank 10 of 30
+  Life expectancy at birth                 Portugal      82.80  EU 27      81.50  rank 11 of 30
+  Healthy life years at birth              Portugal      64.80  EU 27      65.20  rank 10 of 28
+  Homicide rate                            Portugal       0.73  EU 27        n/a  rank 12 of 30
+  Crime or vandalism in the area           Portugal       6.90  EU 27      10.00  rank 15 of 30
+  Heating plus cooling degree days         Portugal   1,366.35  EU 27   3,043.33  rank  2 of 29
+  Premature deaths from PM2.5              Portugal      21.00  EU 27      41.00  rank 10 of 30
+  Life satisfaction                        Portugal       7.30  EU 27       7.20  rank 19 of 29
+  Trust in others                          Portugal       5.50  EU 27       5.80  rank 18 of 29
+  Net migration rate                       Portugal      16.38  EU 27       4.38  rank  2 of 30
+  Foreign tourist nights per resident      Portugal       5.32  EU 27       3.23  rank  8 of 29
+  Renewable share of electricity           Portugal      65.80  EU 27      47.50  rank  6 of 29
+  Degree days are the 2016-2025 average; homicide the 2019-2024 average; net migration the 2019-2024 average
+  Mildest climates by degree days: Malta 1,146, Portugal 1,366, Cyprus 1,413, Greece 1,896
+  Portugal heating degree days 1,130, EU 27 2,932 (39% of the EU)
+  Portugal premature deaths from PM2.5 per 100,000: 21, EU 27 41
+  Portugal life expectancy 82.8, EU 27 81.5; healthy life years 64.8, EU 27 65.2
+
+4. Life satisfaction, 0-10
+  Portugal 2013 6.2 (rank from bottom 3 of 29), 2025 7.3; EU 27 7.0 -> 7.2
+  Largest rises 2013 to 2025: Bulgaria +1.5, Cyprus +1.2, Portugal +1.1, Hungary +1.0, Croatia +1.0
+  Portugal's rise ranks 3 of 29
+
+5. Revealed preference
+  Highest net migration, 2019-2024 average per 1,000: Malta 24.8, Portugal 16.4, Luxembourg 14.5, Cyprus 13.1, Ireland 11.7
+  EU 27 net migration 4.4 per 1,000
+  Line across countries: net migration = -26.8 + 7.3 x log(GDP per head); Portugal predicted 5.2, observed 16.4
+  Largest residuals: Malta +17.6, Portugal +11.2, Cyprus +6.8, Lithuania +5.6
+  Foreign tourist nights per resident, 2024: Portugal 5.3, EU 27 3.2, rank 8 of 29
+
+6. Every weighting: which country comes first
+  resident frame, 29 countries, indicators: Consumption per head (PPS), Life expectancy at birth, Homicide rate, Heating plus cooling degree days, Premature deaths from PM2.5, Life satisfaction
+    share of weightings won: Luxembourg 32.3%, Switzerland 21.7%, Malta 16.1%, Finland 10.6%, Norway 10.0%, Ireland 6.5%, Italy 1.0%, Sweden 0.7%, Portugal 0.5%
+    Portugal first 0.5%, top three 12.7%, top five 19.6%, median rank 11
+    equal weights: Portugal rank 9; top six Luxembourg, Switzerland, Ireland, Norway, Netherlands, Malta
+    average weights in the draws Portugal wins: Consumption per head (PPS) 0.03, Life expectancy at birth 0.09, Homicide rate 0.27, Heating plus cooling degree days 0.39, Premature deaths from PM2.5 0.18, Life satisfaction 0.03
+    Portugal's standardised scores: Consumption per head (PPS) -0.60, Life expectancy at birth +0.65, Homicide rate +0.50, Heating plus cooling degree days +1.50, Premature deaths from PM2.5 +0.09, Life satisfaction -0.24
+  incomer frame, 29 countries, indicators: Price level, household consumption, Life expectancy at birth, Homicide rate, Heating plus cooling degree days, Premature deaths from PM2.5
+    share of weightings won: Portugal 37.4%, Spain 12.7%, Italy 10.8%, Finland 7.6%, Malta 6.8%, Ireland 6.3%, Sweden 5.1%, Romania 4.5%, Norway 3.5%, Switzerland 2.6%, Bulgaria 1.5%
+    Portugal first 37.4%, top three 67.8%, top five 79.6%, median rank 2
+    equal weights: Portugal rank 1; top six Portugal, Spain, Malta, Italy, Ireland, Slovenia
+    average weights in the draws Portugal wins: Price level, household consumption 0.24, Life expectancy at birth 0.14, Homicide rate 0.17, Heating plus cooling degree days 0.28, Premature deaths from PM2.5 0.18
+    Portugal's standardised scores: Price level, household consumption +0.48, Life expectancy at birth +0.65, Homicide rate +0.50, Heating plus cooling degree days +1.50, Premature deaths from PM2.5 +0.09
+
+7. Does the incomer result survive other choices?
+  base                                       Portugal first  37.4%, equal-weight rank  1, most frequent winner Portugal (37.4%)
+  add restaurant prices                      Portugal first  53.7%, equal-weight rank  1, most frequent winner Portugal (53.7%)
+  crime in the area for homicide             Portugal first  35.5%, equal-weight rank  1, most frequent winner Portugal (35.5%)
+  heating degree days only                   Portugal first  19.2%, equal-weight rank  1, most frequent winner Malta (24.1%)
+  healthy life years for life expectancy     Portugal first  11.4%, equal-weight rank  3, most frequent winner Italy (32.8%)
+  add life satisfaction                      Portugal first  14.8%, equal-weight rank  2, most frequent winner Malta (25.8%)
+  add trust in others                        Portugal first  18.7%, equal-weight rank  2, most frequent winner Portugal (18.7%)
+  add housing and energy prices              Portugal first  37.9%, equal-weight rank  1, most frequent winner Portugal (37.9%)
+  drop the climate                           Portugal first   2.3%, equal-weight rank  4, most frequent winner Iceland (40.8%)
+  min-max scaling                            Portugal first  34.3%, equal-weight rank  1, most frequent winner Portugal (34.3%)
+  percentile ranks                           Portugal first  29.2%, equal-weight rank  2, most frequent winner Spain (36.6%)
+
+8. Does the resident result survive other choices?
+  base                                       Portugal first   0.5%, equal-weight rank  9, most frequent winner Luxembourg (32.3%)
+  median income for consumption              Portugal first   0.3%, equal-weight rank 11, most frequent winner Switzerland (24.0%)
+  GDP for consumption                        Portugal first   0.3%, equal-weight rank  8, most frequent winner Ireland (45.4%)
+  drop life satisfaction                     Portugal first   3.0%, equal-weight rank  9, most frequent winner Luxembourg (50.3%)
+  percentile ranks                           Portugal first   2.5%, equal-weight rank  9, most frequent winner Switzerland (49.4%)
+
+9. Other values quoted in the text
+  Local-income frame, equal weights, top nine: Luxembourg, Switzerland, Ireland, Norway, Netherlands, Malta, Denmark, Austria, Portugal
+  Outside-income frame, countries above the average on all five measures: Portugal
+    Spain standardised scores: Price level, household consumption +0.26, Life expectancy at birth +1.11, Homicide rate +0.70, Heating plus cooling degree days +0.94, Premature deaths from PM2.5 -0.15
+    Malta standardised scores: Price level, household consumption +0.17, Life expectancy at birth +0.73, Homicide rate +0.12, Heating plus cooling degree days +1.71, Premature deaths from PM2.5 -0.24
+    Italy standardised scores: Price level, household consumption -0.01, Life expectancy at birth +0.99, Homicide rate +1.25, Heating plus cooling degree days +0.78, Premature deaths from PM2.5 -0.95
+    Finland standardised scores: Price level, household consumption -0.90, Life expectancy at birth +0.42, Homicide rate -1.27, Heating plus cooling degree days -2.26, Premature deaths from PM2.5 +2.64
+  GDP per head (PPS, EU 27 = 100), Portugal: 2015 76, 2024 82
+  GDP per head (PPS, EU 27 = 100), Lithuania: 2015 75, 2024 88
+  Life expectancy at birth: Spain 84.0, Italy 83.7, Switzerland 84.2, Sweden 83.8, Norway 83.2, Portugal 82.8
+  Healthy life years at birth: Italy 73.4, Greece 69.9, Portugal 64.8
+  Homicide rate: Spain 0.67, Germany 0.78, Italy 0.54, Netherlands 0.72, Portugal 0.73, Finland 1.56, Belgium 1.40, France 1.17, Estonia 1.74, Latvia 2.34, Lithuania 2.72
+  Cooling degree days: Portugal 236, Cyprus 762, Bulgaria 202, Romania 136
+  Heating plus cooling degree days: Bulgaria 2563, Romania 2892, Croatia 2354, Hungary 2682, Slovenia 2735, Greece 1896, Spain 1959, Malta 1146, Cyprus 1413, Portugal 1366
+  Price level, household consumption: Bulgaria 56.9, Romania 57.4, Croatia 73.3, Hungary 68.3, Slovenia 91.0, Greece 83.0, Spain 90.7, Malta 93.1, Cyprus 95.1, Italy 98.1, Portugal 85.0
+  Premature deaths from PM2.5: Spain 28, Malta 31, Italy 73, Finland 1, Portugal 21
+  Foreign tourist nights per resident: Croatia 22.0, Malta 18.8, Cyprus 17.1, Greece 12.4, Austria 10.3, Spain 6.6, Slovenia 5.8, Portugal 5.3, Italy 4.3, France 2.0
+  Trust in others: Romania 7.5, Finland 7.0, Poland 6.9, Ireland 6.7, Netherlands 6.7, Germany 5.6, Portugal 5.5, Greece 5.1, France 4.0, Cyprus 3.5
+  Life satisfaction in 2013: Bulgaria 4.8, Hungary 6.1, Portugal 6.2, Greece 6.2, Cyprus 6.2
+
+10. What makes the runners-up first (outside-income frame)
+  Portugal first in 37.4%; average weights when first: Price level, household consumption 0.24, Life expectancy at birth 0.14, Homicide rate 0.17, Heating plus cooling degree days 0.28, Premature deaths from PM2.5 0.18
+  Spain first in 12.7%; average weights when first: Price level, household consumption 0.19, Life expectancy at birth 0.45, Homicide rate 0.14, Heating plus cooling degree days 0.11, Premature deaths from PM2.5 0.10
+  Italy first in 10.8%; average weights when first: Price level, household consumption 0.14, Life expectancy at birth 0.19, Homicide rate 0.48, Heating plus cooling degree days 0.13, Premature deaths from PM2.5 0.06
+  Malta first in 6.8%; average weights when first: Price level, household consumption 0.09, Life expectancy at birth 0.20, Homicide rate 0.08, Heating plus cooling degree days 0.55, Premature deaths from PM2.5 0.09
+  Finland first in 7.6%; average weights when first: Price level, household consumption 0.14, Life expectancy at birth 0.11, Homicide rate 0.08, Heating plus cooling degree days 0.09, Premature deaths from PM2.5 0.57
+  Ireland first in 6.3%; average weights when first: Price level, household consumption 0.06, Life expectancy at birth 0.16, Homicide rate 0.25, Heating plus cooling degree days 0.18, Premature deaths from PM2.5 0.36
+  Sweden first in 5.1%; average weights when first: Price level, household consumption 0.14, Life expectancy at birth 0.36, Homicide rate 0.10, Heating plus cooling degree days 0.06, Premature deaths from PM2.5 0.35
+
+11. A pension of EUR 2,000 a month spent in Portugal buys the household consumption that would cost, elsewhere:
+  Germany: EUR 2,567
+  France: EUR 2,539
+  Netherlands: EUR 2,847
+  Belgium: EUR 2,793
+  Ireland: EUR 3,322
+  Austria: EUR 2,816
+  Sweden: EUR 2,894
+  Denmark: EUR 3,360
+  Norway: EUR 3,155
+  Switzerland: EUR 4,336
+  Luxembourg: EUR 3,546
+  Spain: EUR 2,134
+  Italy: EUR 2,308
