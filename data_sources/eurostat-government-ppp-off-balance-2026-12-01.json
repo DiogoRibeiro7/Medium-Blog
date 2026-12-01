@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-government-ppp-off-balance-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "76691b864e8eb3caebeace2a93b3de60638c2408",
+  "record": "datasets/eurostat-government-ppp-off-balance-2026-12-01/metadata.yaml",
+  "folder": "portugal-procurement-thresholds",
+  "target": "portugal-procurement-thresholds/data/eurostat-government-ppp-off-balance-2026-12-01",
+  "files": [
+    {
+      "path": "raw/gov_cl_ppp.json",
+      "sha256": "3eeef728a8eb6f4f3df5a9a8f1ad8a8c9916f050a0ac90803cf11a1d199ba22d",
+      "bytes": 57717,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/eurostat-government-ppp-off-balance-2026-12-01/raw/gov_cl_ppp.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "ed894bf86d6a018041dfaf42679b11dec1a6b4718c826ee11fc679e9b5e12ef4",
+      "bytes": 813,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/eurostat-government-ppp-off-balance-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "portugal-procurement-thresholds/fetch.py",
+    "portugal-procurement-thresholds/panel.py"
+  ]
+}

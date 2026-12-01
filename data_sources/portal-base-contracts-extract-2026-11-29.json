@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "dataset": "portal-base-contracts-extract-2026-11-29",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "76691b864e8eb3caebeace2a93b3de60638c2408",
+  "record": "datasets/portal-base-contracts-extract-2026-11-29/metadata.yaml",
+  "folder": "portugal-procurement-thresholds",
+  "target": "portugal-procurement-thresholds/data/portal-base-contracts-extract-2026-11-29",
+  "files": [
+    {
+      "path": "derived/contracts_2012.csv.gz",
+      "sha256": "6ab1ac0a9688013ec734c664b466e58b851a234385d1954233679a803514315c",
+      "bytes": 3202346,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2012.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2013.csv.gz",
+      "sha256": "a82899abe0721a4b7d127baea6c28fb82652bdced43794f0531815cda41499b2",
+      "bytes": 3909318,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2013.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2014.csv.gz",
+      "sha256": "cecda520c80e4b81a1c6329d1534f3fc534b401103646ea3869b903ce9ae3fec",
+      "bytes": 4632080,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2014.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2015.csv.gz",
+      "sha256": "cac32ff744d7adbe26830fc24a9981cad515d91315d3f83f2d648eb0f20363ec",
+      "bytes": 4896613,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2015.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2016.csv.gz",
+      "sha256": "d6d853553adaaf0e1941e762b56a8ad66672430ca66b2da9385a471488964c60",
+      "bytes": 5261444,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2016.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2017.csv.gz",
+      "sha256": "86b4edac15ed5e991d398eb9445164ddc536407e93e8ed14f9b09cae65ecd70c",
+      "bytes": 6052022,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2017.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2018.csv.gz",
+      "sha256": "a1f2e8c9f0d26bd7a53b34b011e55a01c0d670490e0a840f991334897d0f7b9e",
+      "bytes": 6170489,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2018.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2019.csv.gz",
+      "sha256": "0864daadc60ce1416e413dfc4098f3fcfd82187acfd25ad8bf0549a96444e331",
+      "bytes": 6972480,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2019.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2020.csv.gz",
+      "sha256": "6fcaa33aea794e1a4ed19f1e050f4fac494b3ae420ce1fc24aec81f99ce5a40e",
+      "bytes": 7949327,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2020.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2021.csv.gz",
+      "sha256": "b56788586658f28ea758fe7dec5c546e9163bcd62af7624d11af46ec25f502f1",
+      "bytes": 8717295,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2021.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2022.csv.gz",
+      "sha256": "f755674e33ff8589bf8e44ae25c35957d4ee057936779f2bc01f62bf4307a3d4",
+      "bytes": 8720456,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2022.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2023.csv.gz",
+      "sha256": "90dc6d6e529fd358f7e501a195d95790c2e95852c4becc7a94ecf14b847fad31",
+      "bytes": 9541652,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2023.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2024.csv.gz",
+      "sha256": "eaa07c3903f07fd91bc35095145fe7531ba345a2fa68545dc85c3a37e2cc65e4",
+      "bytes": 10624372,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2024.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2025.csv.gz",
+      "sha256": "0b200de91a86b15688290f7532f6dc92d2530ea0e3ebff15e8e8d81ae2857984",
+      "bytes": 11844356,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2025.csv.gz"
+    },
+    {
+      "path": "derived/contracts_2026.csv.gz",
+      "sha256": "d50a8ffcb4da23bd1aebf0fe7b18a45030e0ae8c3840075823bf76e910a8cbd0",
+      "bytes": 10554815,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/contracts_2026.csv.gz"
+    },
+    {
+      "path": "derived/manifest.json",
+      "sha256": "0c6fedafa8cd4616ca73fd70ed69a0957c2808f2f59aa54a306c188eec022898",
+      "bytes": 13195,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/portal-base-contracts-extract-2026-11-29/derived/manifest.json"
+    }
+  ],
+  "consumers": [
+    "portugal-procurement-thresholds/fetch.py",
+    "portugal-procurement-thresholds/panel.py"
+  ]
+}
