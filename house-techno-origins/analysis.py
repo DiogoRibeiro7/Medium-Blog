@@ -124,6 +124,7 @@ def forbes(f: pd.DataFrame, founders: set[str], out: dict) -> None:
     top = f.groupby("act").earnings_usd_million.sum().sort_values(ascending=False).head(3)
     for a, v in top.items():
         print(f"   largest cumulative: {a} USD {v:.1f} million")
+    print(f"   these three together: USD {top.sum():.1f} million ({100 * top.sum() / grand:.1f}% of the total)")
     present = sorted(set(f.act) & founders)
     print(f"   Founding-generation figures among the {f.act.nunique()} acts: {len(present)}")
     share = f.pivot_table(index="list_year", columns="country_iso3", values="earnings_usd_million", aggfunc="sum", fill_value=0.0)
@@ -131,6 +132,7 @@ def forbes(f: pd.DataFrame, founders: set[str], out: dict) -> None:
         "years": [int(y) for y in share.index],
         "by_country": {c: [float(v) for v in share[c]] for c in share.columns},
         "totals": [float(v) for v in tot.values],
+        "top3_share": float(top.sum() / grand),
     }
     print()
 
