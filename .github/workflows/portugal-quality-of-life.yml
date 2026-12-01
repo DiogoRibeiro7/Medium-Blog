@@ -1,0 +1,68 @@
+name: Reproduce portugal-quality-of-life
+
+on:
+  pull_request:
+    paths:
+      - 'portugal-quality-of-life/**'
+      - 'data_sources/eurostat-europe-quality-of-life-2026-12-01.json'
+      - '.github/workflows/portugal-quality-of-life.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'portugal-quality-of-life/**'
+      - 'data_sources/eurostat-europe-quality-of-life-2026-12-01.json'
+      - '.github/workflows/portugal-quality-of-life.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: portugal-quality-of-life
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: portugal-quality-of-life/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the companion
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned Eurostat responses from the data registry
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=portugal-quality-of-life/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_where_portugal_ranks fig2_life_satisfaction fig3_prices_and_climate fig4_weightings fig5_who_moves_in; do
+            test -s "publication_figures/$f.png"
+          done
