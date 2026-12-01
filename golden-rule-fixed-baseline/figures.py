@@ -113,7 +113,7 @@ def fig2(r: dict) -> None:
 
 def fig3(r: dict) -> None:
     depreciation = 2.9
-    base = 0.3
+    base = 0.2
     net = np.linspace(-1.5, 3.0, 50)
     fig, ax = plt.subplots(figsize=(8.5, 5.6))
     fig.subplots_adjust(top=0.82)
@@ -144,7 +144,7 @@ def fig3(r: dict) -> None:
         fig,
         "fig3_rule_geometry",
         "Four rules, four slopes",
-        "Deficit each design allows as net investment varies; depreciation fixed at 2.9% of GDP, baseline net investment at 0.3%",
+        "Deficit each design allows as net investment varies; depreciation fixed at 2.9% of GDP, baseline net investment at 0.2%",
     )
 
 

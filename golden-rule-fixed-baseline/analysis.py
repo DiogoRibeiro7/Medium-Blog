@@ -186,6 +186,9 @@ def main() -> None:
     eu_gross = p.groupby("year").apply(lambda d: weighted(d, "P51G"), include_groups=False)
     for y in (1995, 2000, 2007, 2009, 2013, 2016, 2019, 2021, 2024, 2025):
         print(f"  EU27 GDP-weighted {y}: gross {eu_gross[y]:.2f}  net {eu_inet[y]:.2f}")
+    print(
+        f"  EU27 GDP-weighted net investment, mean of 2015-2019: {eu_inet.loc[2015:2019].mean():.2f}; depreciation, mean of 2015-2025: {(eu_gross - eu_inet).loc[2015:2025].mean():.2f}"
+    )
     out["cumulative_inet"] = cum.reset_index().to_dict(orient="records")
     out["eu_series"] = {"year": eu_inet.index.tolist(), "net": eu_inet.round(4).tolist(), "gross": eu_gross.round(4).tolist()}
     per_series = {}
