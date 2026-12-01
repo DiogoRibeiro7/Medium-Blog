@@ -3,16 +3,16 @@
   "dataset": "european-football-club-control-2026-27",
   "layer": "canonical",
   "repository": "DiogoRibeiro7/data",
-  "commit": "3f92131311dbcb31dfdd997acc48857e6b162af9",
+  "commit": "778a9b1c7c4c95d866df5b30641952d582011830",
   "record": "datasets/european-football-club-control-2026-27/metadata.yaml",
   "folder": "football-owner-of-last-resort",
   "target": "football-owner-of-last-resort/data",
   "files": [
     {
       "path": "raw/clubs.csv",
-      "sha256": "6e30c12af3731343573531d73c9508b5650f542ff2561efe8212bcf3ab515791",
-      "bytes": 25422,
-      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3f92131311dbcb31dfdd997acc48857e6b162af9/datasets/european-football-club-control-2026-27/raw/clubs.csv"
+      "sha256": "f9142d4c984ef62900df988f3f29166110e77d91b96fc8540bfc6b8125acdfa0",
+      "bytes": 25426,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/778a9b1c7c4c95d866df5b30641952d582011830/datasets/european-football-club-control-2026-27/raw/clubs.csv"
     }
   ],
   "consumers": [
