@@ -124,6 +124,11 @@ def main() -> None:
             f"works 30k {row['w30']:.2f} ({row['w30_n'][0]}/{row['w30_n'][1]}); works 150k {row['w150']:.2f}"
         )
     ev = pd.DataFrame(event)
+    g17 = goods[goods["year"] == 2017]["price"]
+    say(
+        f"2017, goods and services: {int((g17 == 20_000).sum())} of the {int(((g17 >= 20_000) & (g17 < 20_500)).sum())} contracts "
+        f"in EUR 20,000-20,500 are priced at exactly EUR 20,000."
+    )
     pre, post = ev[ev["year"].between(2012, 2017)], ev[ev["year"].between(2019, 2025)]
     say(
         f"Goods and services at EUR 20,000: ratio {pre['g20'].min():.2f}-{pre['g20'].max():.2f} in 2012-2017, "
@@ -248,6 +253,11 @@ def main() -> None:
             f"{ad_count:.0%} of contracts and {ad_value:.0%} of value (2019-2025)"
         )
     R["groups"] = groups
+    hy = gg[(gg["buyer_kind"] == "health") & (gg["regime"] == "2018") & gg["year"].isin(ANALYSIS_YEARS)]
+    say(
+        f"Health bodies, goods and services 2019-2025: framework agreements {hy.loc[hy['basis'] == 'framework', 'price'].sum() / hy['price'].sum():.1%} "
+        f"of value, material criteria {hy.loc[hy['basis'] == 'material', 'price'].sum() / hy['price'].sum():.1%}."
+    )
     muni = gg[(gg["buyer_kind"] == "municipality") & (gg["regime"] == "2018")]
     say(f"Mainland municipalities matched to INE population: {muni['municipality_code'].nunique()} of 278.")
 
