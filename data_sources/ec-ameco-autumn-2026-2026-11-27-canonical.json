@@ -17,7 +17,9 @@
   ],
   "consumers": [
     "wealth-debt-demand/fetch.py",
-    "wealth-debt-demand/panel.py"
+    "wealth-debt-demand/panel.py",
+    "debt-limit-who-pays/fetch.py",
+    "debt-limit-who-pays/panel.py"
   ],
   "note": "The canonical registry copy of the AMECO autumn 2026 file (re-issue of 27 November 2026), pinned at the commit that stored it. Same bytes as the external contract ec-ameco-autumn-2026-2026-11-27.json, which points at the Commission's live URL."
 }

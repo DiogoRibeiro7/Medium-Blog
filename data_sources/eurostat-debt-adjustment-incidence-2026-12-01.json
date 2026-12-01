@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-debt-adjustment-incidence-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4a19b859e6626be0557fe7013897c4f983b3a101",
+  "record": "datasets/eurostat-debt-adjustment-incidence-2026-12-01/metadata.yaml",
+  "folder": "debt-limit-who-pays",
+  "target": "debt-limit-who-pays/data/eurostat-debt-adjustment-incidence-2026-12-01",
+  "files": [
+    {
+      "path": "raw/ilc_di01.json",
+      "sha256": "667734ac7b4484ed8a97b70c2054fa0e7b2c0222a2e2a7abadd403872562c1c1",
+      "bytes": 1862689,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/ilc_di01.json"
+    },
+    {
+      "path": "raw/ilc_di03.json",
+      "sha256": "551f3de167e36c43f7b00ffb54898b203d709fb1962343dccbbaa30c9e097e34",
+      "bytes": 68192,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/ilc_di03.json"
+    },
+    {
+      "path": "raw/ilc_di12.json",
+      "sha256": "979c65cd95dd191f73a26d9c9cfe1bf455f5b8da2496291fc695239bc92ec123",
+      "bytes": 13960,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/ilc_di12.json"
+    },
+    {
+      "path": "raw/ilc_li22b.json",
+      "sha256": "57e01640e54b46ae9e9454744583145065a1c1edbbe470f985351551965e2f49",
+      "bytes": 34479,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/ilc_li22b.json"
+    },
+    {
+      "path": "raw/ilc_mddd11.json",
+      "sha256": "cd8f8369346bba86557b19ec20838569f7996c83e23761f070588c4667fc1fdc",
+      "bytes": 36182,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/ilc_mddd11.json"
+    },
+    {
+      "path": "raw/lfsa_urgaed.json",
+      "sha256": "65fb00701818c3385b02c5ca898d1007744aed45eef621229134540120bfe2f3",
+      "bytes": 275003,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/lfsa_urgaed.json"
+    },
+    {
+      "path": "raw/lfsa_ugad.json",
+      "sha256": "74ede0c3166a8c0ef1cf718236e2055dda0cc3620a65cce64ae4f24763c68320",
+      "bytes": 131174,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/lfsa_ugad.json"
+    },
+    {
+      "path": "raw/migr_emi1ctz.json",
+      "sha256": "2d1509e77dbcf1507ba48f446a9fcbc158b8e3dee5c47be03a6e103ab081b9a9",
+      "bytes": 56892,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/migr_emi1ctz.json"
+    },
+    {
+      "path": "raw/prc_hicp_aind.json",
+      "sha256": "bdb9ceab6bff24d7dd4d8095926228d2d1f3d633804497cd6e99a631df3aed98",
+      "bytes": 37794,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/prc_hicp_aind.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "ddca97cf59553472bc64cf6461625ccbdf9b4adc3a09206bb2e705707c912362",
+      "bytes": 4517,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a19b859e6626be0557fe7013897c4f983b3a101/datasets/eurostat-debt-adjustment-incidence-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "debt-limit-who-pays/fetch.py",
+    "debt-limit-who-pays/panel.py"
+  ]
+}
