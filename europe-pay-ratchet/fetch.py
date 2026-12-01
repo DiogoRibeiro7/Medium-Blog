@@ -4,17 +4,17 @@
     python fetch.py --accept-revision   # keep a file that differs (a new AMECO or OECD release) and say so
 
 Two contracts in ``../data_sources/`` list the files, each with its URL, size and SHA-256; each points
-to an external-reference record in the data registry (DiogoRibeiro7/data):
+to a record in the data registry (DiogoRibeiro7/data):
 
 * ``ec-ameco-autumn-2026-2026-11-27.json``: the AMECO bulk file, autumn 2026 release, as re-issued on
-  27 November 2026 (only the general government revenue file changed; the series used here are the
-  same as in the 24 November re-issue).
+  27 November 2026, read from the stored snapshot ``datasets/ec-ameco-autumn-2026-2026-11-27`` at a
+  fixed commit (not from the Commission's live URL).
 * ``oecd-trade-union-density-eu12.json``: one OECD SDMX response, trade union density for the twelve
   countries, 1960-2025, retrieved on 30 November 2026.
 
 No bytes are committed here. A file already present with the right checksum is not downloaded again.
-Both URLs serve the current release, so a newer release changes the checksum and stops the run until
-the pin is moved.
+The AMECO snapshot cannot change. The OECD URL serves the current vintage, so an OECD revision changes
+its checksum and stops the run until the pin is moved.
 """
 
 from __future__ import annotations

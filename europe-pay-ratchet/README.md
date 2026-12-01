@@ -23,7 +23,7 @@ Nothing is stored here. Two contracts in [`../data_sources`](../data_sources) pi
 - `ec-ameco-autumn-2026-2026-11-27.json`: AMECO (European Commission), autumn 2026 release as re-issued on 27 November 2026. Series: `RWCDC` (real compensation per employee, private consumption deflator), `RVGDE` (real GDP per person employed), `ALCD0` (adjusted wage share), `ZUTN` (unemployment rate), `PVGD` and `PCPH` (GDP and private consumption deflators), 1960-2025, for the twelve countries and West Germany.
 - `oecd-trade-union-density-eu12.json`: OECD trade union density (`DF_TUD`), the twelve countries, 1960-2025, retrieved 30 November 2026.
 
-AMECO and the OECD serve only their current release. When it changes, `fetch.py` stops; `fetch.py --accept-revision` keeps the new file, and the numbers will then differ from `output.txt`.
+AMECO is read from a snapshot stored in the data registry at a fixed commit, so a new Commission release changes nothing here. The OECD serves only its current vintage. When it changes, `fetch.py` stops; `fetch.py --accept-revision` keeps the new file, and the numbers will then differ from `output.txt`.
 
 ## Scripts
 

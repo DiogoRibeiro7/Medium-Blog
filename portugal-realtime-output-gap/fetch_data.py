@@ -2,14 +2,14 @@
 
 Contracts (repository root, mirroring DiogoRibeiro7/data):
 
-- data_sources/ec-ameco-autumn-2026.json: the current release, as re-issued on 27 November 2026 (pinned
-  since 1 December 2026; the first issue of 16 November is no longer served). AMECO is
-  replaced at every Commission forecast, so a hash mismatch there means a newer release.
+- data_sources/ec-ameco-autumn-2026.json: the current release, autumn 2026 as re-issued on 27 November
+  2026, read from the stored snapshot datasets/ec-ameco-autumn-2026-2026-11-27 in DiogoRibeiro7/data at
+  a fixed commit, so a new AMECO release cannot change or stop this run.
 - data_sources/ec-ameco-vintages-2011-2021.json: archived releases, spring 2011 to autumn 2018 and autumn
   2021. Archived files do not change, so a mismatch there is an error.
 
-    python fetch_data.py                   # fail on a newer current release
-    python fetch_data.py --accept-revision # continue on a newer current release, and print its hash
+    python fetch_data.py                   # stop on any mismatch
+    python fetch_data.py --accept-revision # continue on a mismatch of the current release, and print its hash
 """
 
 from __future__ import annotations
@@ -61,10 +61,10 @@ def main() -> int:
         print(json.dumps(failed, indent=2))
         return 1
     if revised:
-        print("\nAMECO has published a newer release than the pinned current one:")
+        print("\nThe current release does not match the pinned snapshot:")
         print(json.dumps(revised, indent=2))
         if not args.accept_revision:
-            print("Re-run with --accept-revision to continue on the new release.")
+            print("Re-run with --accept-revision to continue with it anyway.")
             return 2
     return 0
 

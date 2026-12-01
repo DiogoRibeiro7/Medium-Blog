@@ -17,7 +17,7 @@ python -m unittest discover -s tests -v
 ## Data
 
 - **Archived releases.** Spring and autumn 2011–2018 and autumn 2021, from the legacy AMECO path. They are registered in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-vintages-2011-2021` and pinned in `data_sources/ec-ameco-vintages-2011-2021.json`. The 2019–2020, spring 2021 and 2022–2025 releases are not available on that path.
-- **Current release.** Autumn 2026, the benchmark: `ec-ameco-autumn-2026`, pinned in `data_sources/ec-ameco-autumn-2026.json`.
+- **Current release.** Autumn 2026 as re-issued on 27 November, the benchmark: stored in the data registry as `ec-ameco-autumn-2026-2026-11-27` and pinned in `data_sources/ec-ameco-autumn-2026.json`.
 
 The series, for the 27 member states, are:
 
