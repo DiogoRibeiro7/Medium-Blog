@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-269 top-level folders: 77 belong to 24 series, 111 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 24 not yet sorted.
+270 top-level folders: 77 belong to 24 series, 111 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 25 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -424,6 +424,7 @@ Add these folders to `projects.yml`.
 - [`forecast-success-specification/`](forecast-success-specification/) — The success specification decides which forecast wins: a pre-registered test on M5 food sales
 - [`golden-rule-fixed-baseline/`](golden-rule-fixed-baseline/) — A golden rule for public investment with a fixed baseline, EU27, 1995-2025
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
+- [`house-techno-origins/`](house-techno-origins/) — House and techno: the cities, the machines and who earns now
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
 - [`loneliness-gdp-interpretation/`](loneliness-gdp-interpretation/) — Loneliness, GDP and the limits of interpretation
 - [`moderate-rent-ceiling/`](moderate-rent-ceiling/) — Where the EUR 2,300 "moderate rent" ceiling sat against real rents, Portugal 2017-2025
