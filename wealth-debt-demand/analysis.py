@@ -145,6 +145,13 @@ def main() -> None:
     say(
         f"Gross household saving rate, euro area: 2000 {sav.loc[2000, 'EA']:.1f}%, 2007 {sav.loc[2007, 'EA']:.1f}%, 2019 {sav.loc[2019, 'EA']:.1f}%, 2025 {sav.loc[2025, 'EA']:.1f}%."
     )
+    rng = sav.loc[2000:2019, "EA"]
+    say(f"Euro area household saving rate 2000-2019: between {rng.min():.1f}% ({int(rng.idxmin())}) and {rng.max():.1f}% ({int(rng.idxmax())}).")
+    gdp17 = panel.ameco([f"{c}.1.0.0.0.UVGD" for c in panel.EA_OECD]).sum(axis=1)
+    ea21 = panel.ameco(["EA21.1.0.0.0.UVGD"]).iloc[:, 0]
+    say(
+        f"The 17 euro area members of the OECD produced {100 * gdp17.loc[2025] / ea21.loc[2025]:.1f}% of euro area (21) GDP in 2025 and {100 * gdp17.loc[2000] / ea21.loc[2000]:.1f}% in 2000."
+    )
     R["wage_share"] = w.round(2).to_dict()
     R["consumption_share"] = c.round(2).to_dict()
 
@@ -269,6 +276,21 @@ def main() -> None:
     us_hh = sb["US"]["pct"]["households"]
     neg = us_hh.loc[1995:2008]
     say(f"US households were net borrowers in {(neg < 0).sum()} of the 14 years 1995-2008, deepest {neg.min():.1f}% of GDP in {int(neg.idxmin())}.")
+    pe = sb["EA"]["pct"].loc[1999:2025]
+    hh_ex = pe["households"].drop(2020)
+    say(
+        f"Euro area households net lenders in {(pe['households'] > 0).sum()} of {len(pe)} years 1999-2025; outside 2020 between {hh_ex.min():.1f}% ({int(hh_ex.idxmin())}) and {hh_ex.max():.1f}% ({int(hh_ex.idxmax())}); 2020 {pe.loc[2020, 'households']:.1f}%."
+    )
+    cp = pe.loc[2009:2025, "corporations"]
+    say(
+        f"Euro area corporations (financial and non-financial) net lenders in {(cp > 0).sum()} of {len(cp)} years 2009-2025 (lowest {cp.min():.1f}% in {int(cp.idxmin())}); in 1999-2008 in {(pe.loc[1999:2008, 'corporations'] > 0).sum()} of 10."
+    )
+    row = pe.loc[1999:2011, "rest of world"]
+    say(f"Euro area external balance 1999-2011 (rest of world net lending): between {row.min():+.1f}% and {row.max():+.1f}% of GDP.")
+    disc = pe["total economy"] - pe[["households", "corporations", "government"]].sum(axis=1)
+    say(
+        f"Statistical discrepancy (total economy minus the three sectors), euro area 1999-2025: between {disc.min():+.1f}% and {disc.max():+.1f}% of GDP."
+    )
     ea = sb["EA"]["level"].loc[2009:2025]
     cum = ea.sum()
     say(
@@ -303,6 +325,10 @@ def main() -> None:
             )
         for k in ["households", "government", "total"]:
             say(f"  {area} {k}: peak {t[k].max():.0f}% in {int(t[k].idxmax())}")
+        g = t.loc[:2008, "government"]
+        say(
+            f"  {area} government debt up to 2008: between {g.min():.0f}% ({int(g.idxmin())}) and {g.max():.0f}% ({int(g.idxmax())}); total before 2020: peak {t.loc[:2019, 'total'].max():.0f}% in {int(t.loc[:2019, 'total'].idxmax())}"
+        )
     R["debt"] = {a: debt[a].round(2).to_dict("index") for a in ("EA", "US")}
 
     # 7 ---------------------------------------------------------------------------------------------
@@ -335,6 +361,9 @@ def main() -> None:
         f"against {p.loc[p['d_households'] < 10, 'growth'].mean():.1f}% in the others."
     )
     say("  " + ", ".join(f"{c} {', '.join(str(y) for y in g['year'])}" for c, g in big.groupby("country")))
+    say(
+        f"Of these windows, {(big['year'] <= 2008).sum()} end in 2008 or earlier; the later ones are in {', '.join(sorted(big.loc[big['year'] > 2008, 'country'].unique()))}."
+    )
     R["regression"] = {k: m.round(4).to_dict("index") for k, m in [("hh", m1), ("three", m2), ("twoway", m3), ("past", m4), ("cons", m5), ("ea", m6)]}
     R["regression_p"] = pval
     R["panel"] = p.round(3).to_dict("records")

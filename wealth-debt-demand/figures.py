@@ -99,7 +99,7 @@ def fig1():
         "fig1_wages_consumption",
         "Both wage shares fell, but only in the United States did consumption keep rising",
         "Left: compensation of employees, adjusted for the self-employed, as a share of GDP at factor cost. Right: private consumption as a share of GDP.\n"
-        "Euro area: the 12 founding members, with West Germany before 1991, spliced in 1991.",
+        "Euro area: its first 12 members, with West Germany before 1991, spliced in 1991.",
         SRC_AMECO,
     )
 

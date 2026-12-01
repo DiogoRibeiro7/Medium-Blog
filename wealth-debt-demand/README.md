@@ -4,7 +4,7 @@ Companion code for Part 4 of the series *Public Investment, Debt and the Rules*.
 
 ## Questions and methods
 
-1. **Wages and consumption.** AMECO's adjusted wage share and private consumption as a share of GDP, euro area (the 12 founding members, with West Germany before 1991, spliced in 1991) and United States, 1960-2025.
+1. **Wages and consumption.** AMECO's adjusted wage share and private consumption as a share of GDP, euro area (its first 12 members, with West Germany before 1991, spliced in 1991) and United States, 1960-2025.
 2. **Wealth.** Shares of household net wealth held by the top 10%, top 5% and bottom 50% from the ECB's Distributional Wealth Accounts, euro area (21) and 21 countries, 2009-Q1 to 2026-Q2. The US reference is the OECD Wealth Distribution Database (Survey of Consumer Finances, 2010-2022).
 3. **Who consumes.** Eurostat's aggregate propensity to consume by income quintile (euro area, 2015 and 2020) and the OECD distributional household accounts: saving by income quintile and the propensity to consume a euro of wages and a euro of property income (`measures.propensities`).
 4. **Who holds the claims.** Deposits, debt securities, equity, housing and loans by wealth group (`measures.group_shares`).
