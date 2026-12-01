@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-275 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 28 not yet sorted.
+276 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 29 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -421,6 +421,7 @@ Add these folders to `projects.yml`.
 - [`ambulance-tour-length/`](ambulance-tour-length/) — Tour length and the hours that size an ambulance roster
 - [`auction-entry-boem/`](auction-entry-boem/) — One more bidder or a higher minimum bid: BOEM's Gulf lease sales, 2013–2026
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
+- [`debt-limit-who-pays/`](debt-limit-who-pays/) — Who pays when debt reaches its limit
 - [`eu-material-use/`](eu-material-use/) — Material use in the EU: decoupling, footprint and the recycling loop, 2000–2024
 - [`europe-industrial-regions/`](europe-industrial-regions/) — Regions, not countries? Industrialisation on the map of Europe, 1900-2021
 - [`forecast-success-specification/`](forecast-success-specification/) — The success specification decides which forecast wins: a pre-registered test on M5 food sales
