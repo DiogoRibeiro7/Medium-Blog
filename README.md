@@ -356,6 +356,7 @@ Prices, labour, taxes, growth and elections.
 - [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
 - [`fixed-or-variable/`](fixed-or-variable/) — Fixed or variable: euro-area mortgages replayed for every start month
+- [`football-owner-of-last-resort/`](football-owner-of-last-resort/) — The owner of last resort: who controls the 114 first-division clubs of the big five leagues and Liga Portugal, and how members lose them
 - [`gdp-life-outcomes/`](gdp-life-outcomes/) — GDP per Capita, Life Expectancy and Basic Services: What Cross-Country Correlations Can and Cannot Identify
 - [`government-spending-gdp-accounting/`](government-spending-gdp-accounting/) — When 60% of GDP Is Not 60% of the Economy
 - [`heat-pump-price-ratio/`](heat-pump-price-ratio/) — The price ratio decides heat pumps: household electricity and gas prices in 25 European countries, 2007–2026
