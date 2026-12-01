@@ -33,7 +33,7 @@ All numbers are from `output.txt`.
 
 46 responses of the public INE API, retrieved on 23 November 2026 (indicators and filters in `sources.py`). They are an external source in the data registry, [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), `external/ine-portugal-municipal-infrastructure`. The registry commit, URLs and hashes are in [`../data_sources/ine-portugal-municipal-infrastructure.json`](../data_sources/ine-portugal-municipal-infrastructure.json).
 
-INE stamps every response with its extraction time, so two downloads of the same data differ byte for byte. The pin is therefore a content hash: the SHA-256 of the indicator code, INE's last-update date and the data block. `fetch.py` downloads the responses into `data/raw/` and stops if any content hash differs; `--accept-revision` lets a run continue on a new vintage. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
+INE stamps every response with its extraction time, so two downloads of the same data differ byte for byte. The pin is therefore a content hash: the SHA-256 of the indicator code, INE's last-update date and the data block. `fetch.py` downloads the responses into `data/raw/` and stops if any content hash differs. Since 1 December 2026 the files are read from exact copies stored in the data registry (`datasets/ine-portugal-municipal-infrastructure-2026-12-01` in DiogoRibeiro7/data) at a fixed commit, so a revision of the live API no longer changes or stops a run; each contract keeps the live query as `source_url`. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
 
 ## Reproduce
 
