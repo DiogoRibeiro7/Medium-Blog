@@ -555,7 +555,9 @@ def write_summary(res: dict) -> None:
         f"p(anchor > 60) {lr['p_anchor_above_60']:.3f}; i_lr {lr['i_lr']:.2f}, g_lr {lr['g_lr']:.2f}"
     )
     L.append(f"one-step 2026 from 2025 actuals: {e['one_step_2026']:.2f}")
-    L.append("residuals 2016-2025: " + ", ".join(f"{k}={v:.2f}" for k, v in e["resid_recent"].items()))
+    # 2020 and 2021 carry their own dummies, so their residuals are zero up to rounding noise whose sign
+    # differs between machines; adding 0.0 after rounding turns -0.00 into 0.00.
+    L.append("residuals 2016-2025: " + ", ".join(f"{k}={round(v, 2) + 0.0:.2f}" for k, v in e["resid_recent"].items()))
     L.append(f"residual mean 2016-2025 ex 2020-21: {e['resid_mean_2016_2025_ex_pandemic']:.2f}")
     for k, v in e["robustness"].items():
         L.append(f"robustness {k}: " + ", ".join(f"{a}={b:.3f}" for a, b in v.items()))
