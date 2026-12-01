@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-274 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 27 not yet sorted.
+275 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 28 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -445,6 +445,7 @@ Add these folders to `projects.yml`.
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
 - [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
+- [`wealth-debt-demand/`](wealth-debt-demand/) — Wealth, consumption and debt in the euro area, with the United States as benchmark
 
 <!-- projects:end -->
 
