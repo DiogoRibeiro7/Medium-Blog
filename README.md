@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-268 top-level folders: 77 belong to 24 series, 111 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 23 not yet sorted.
+269 top-level folders: 77 belong to 24 series, 111 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 24 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -422,6 +422,7 @@ Add these folders to `projects.yml`.
 - [`eu-material-use/`](eu-material-use/) — Material use in the EU: decoupling, footprint and the recycling loop, 2000–2024
 - [`europe-industrial-regions/`](europe-industrial-regions/) — Regions, not countries? Industrialisation on the map of Europe, 1900-2021
 - [`forecast-success-specification/`](forecast-success-specification/) — The success specification decides which forecast wins: a pre-registered test on M5 food sales
+- [`golden-rule-fixed-baseline/`](golden-rule-fixed-baseline/) — A golden rule for public investment with a fixed baseline, EU27, 1995-2025
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
 - [`loneliness-gdp-interpretation/`](loneliness-gdp-interpretation/) — Loneliness, GDP and the limits of interpretation
