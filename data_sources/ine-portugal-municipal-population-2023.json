@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "dataset": "ine-portugal-municipal-population-2023",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "76691b864e8eb3caebeace2a93b3de60638c2408",
+  "record": "datasets/ine-portugal-municipal-population-2023/metadata.yaml",
+  "folder": "portugal-procurement-thresholds",
+  "target": "portugal-procurement-thresholds/data/ine-portugal-municipal-population-2023",
+  "files": [
+    {
+      "path": "raw/population_2023.json",
+      "sha256": "fd066a308c7f4e355365e1274a582d8a95121238bd2cd1b5353d2b8cba819f34",
+      "bytes": 74984,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/ine-portugal-municipal-population-2023/raw/population_2023.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "0319079d3c146721d518e25fa3b674b41122400820738dd92491344c056c05c2",
+      "bytes": 550,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/76691b864e8eb3caebeace2a93b3de60638c2408/datasets/ine-portugal-municipal-population-2023/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "portugal-procurement-thresholds/fetch.py",
+    "portugal-procurement-thresholds/panel.py"
+  ]
+}
