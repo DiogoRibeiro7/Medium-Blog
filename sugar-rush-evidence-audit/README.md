@@ -71,3 +71,38 @@ python stage_publication.py --verify
 The reproducibility workflow repeats this checkout-level verification once the frozen publication snapshot is present. It retrieves only the four publication CSV objects, not all repository LFS assets.
 
 All files are derived analytical outputs; raw evidence remains in the pinned data registry. The observational outputs are associations, and the synthetic outputs are illustrations, not clinical or recovered 1995 experimental evidence.
+
+## Experimental recovery: three-condition crossover contrasts
+
+`crossover_reconstruction.py` is a general-purpose, standard-library
+method for a complete-case, three-condition repeated-measures comparison.
+It does not contain primary-trial numerical outcomes. In the fixed order
+(target, comparator A, comparator B), supply participant-level condition
+means, marginal SDs and the number of complete triples (at least four;
+smaller samples impose additional sample covariance rank constraints). Supply all three
+within-participant correlations explicitly. The module checks positive
+semidefiniteness, computes the two raw mean differences and their full
+2-by-2 covariance, and enumerates feasible sensitivity scenarios without
+assigning them probabilities.
+
+For example, with 25 hypothetical participants, marginal SDs of one and
+correlations of 0.5, each difference has SE 0.2 and their covariance is
+0.02. Even if the three condition measurements have correlation zero,
+the two contrasts remain dependent because they share the target
+measurement. `paired_se_bounds` also provides sharp marginal SE
+identification bounds when a pair's correlation is unknown.
+
+```bash
+python -m unittest discover -s tests -p test_crossover_reconstruction.py -v
+```
+
+This is a raw-scale sensitivity method, not the original 1995 standardized
+effect estimator or a period/sequence/carryover-adjusted model. No empirical
+correlations are supplied by default. A significant or non-significant
+three-condition omnibus test does not identify either pairwise difference
+or its variance. Enrollment is not proof of endpoint-specific complete
+triples, and the same cohort's two contrasts cannot count as independent
+studies. The historical dietary trial's outcome table and variance
+information remain missing. The existing observational and simulated
+publication outputs are unchanged.
+
