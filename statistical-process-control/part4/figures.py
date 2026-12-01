@@ -189,8 +189,11 @@ def figure_sizes() -> None:
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax.set_xlabel("false-alarm probability to guarantee per score (log scale)")
     ax.set_ylabel("in-control scores needed (log scale)")
-    # In print the top note reaches the upper right corner, so the legend goes to the empty lower left.
-    ax.legend(loc="lower left" if PRINT else "upper right", fontsize=8.5)
+    if PRINT:
+        # At print size the notes reach both right-hand corners and the lower left: the legend goes above the axes.
+        ax.legend(loc="lower left", bbox_to_anchor=(0, 1.02), ncols=2, borderaxespad=0, fontsize=8.5)
+    else:
+        ax.legend(loc="upper right", fontsize=8.5)
     title(fig, "Distribution-free guarantees: the budget decides how much in-control data you need")
     fig.subplots_adjust(top=0.90, bottom=0.17, left=0.10, right=0.97)
     credit(fig, "Calculation (Wilks 1941): threshold = the largest of n in-control scores.")

@@ -81,8 +81,11 @@ def figure_women() -> None:
             ax.text(xi, r[1] + 0.008, f"{r[1]:.2f}", ha="center", fontsize=7.5, color=INK2)
     axes[0].set_ylabel("share of women in the exposure")
     if PRINT:
-        # At print size the label above the line would sit on the bar labels: it goes to the empty top right.
-        axes[0].text(len(g["driver age"]) - 0.6, 0.415, "dashed: whole portfolio", fontsize=8, color=INK2, ha="right",
+        # At print size the label above the line would sit on the bar labels: it goes to the top right, with a
+        # little more headroom so that it clears the labels of the tallest bars.
+        for ax in axes:
+            ax.set_ylim(0, 0.45)
+        axes[0].text(len(g["driver age"]) - 0.6, 0.445, "dashed: whole portfolio", fontsize=8, color=INK2, ha="right",
                      va="top")
     else:
         axes[0].text(len(g["driver age"]) - 0.6, overall + 0.012, "whole portfolio", fontsize=8, color=INK2,

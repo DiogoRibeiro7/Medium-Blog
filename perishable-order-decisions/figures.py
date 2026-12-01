@@ -213,7 +213,7 @@ def fig3(res: Path, out: Path) -> None:
         # On the wide Medium figure the label fits at the right end of the line. In print it would cover the
         # per-series markers there, so it goes to the left end, above the sales-forecast markers.
         ax.text(
-            -0.5 if PRINT else len(LAYERS) - 0.5,
+            -0.4 if PRINT else len(LAYERS) - 0.5,
             100 * float(tau) + 1,
             f"target {100 * float(tau):.0f}%",
             ha="left" if PRINT else "right",
@@ -242,6 +242,7 @@ def fig3(res: Path, out: Path) -> None:
                 "recovered\nper-series",
             ],
             fontsize=8.5,
+            rotation=90 if PRINT else 0,  # in print, upright labels would run into each other
         )
         ax.set_title(f"cost ratio {tau}", loc="left")
         ax.set_ylim(0, 100)
