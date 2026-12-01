@@ -18,7 +18,7 @@ python figures.py                # publication_figures/fig1 ... fig3
 
 ## Data
 
-Nothing is stored here. The contract [`../data_sources/european-football-club-control-2026-27.json`](../data_sources/european-football-club-control-2026-27.json) pins one file by URL, size and SHA-256 at a fixed commit of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), dataset `european-football-club-control-2026-27`). The panel was compiled by hand on 1 December 2026: one row per club with the controller, the kind of controller, nationality, the year and route of control, multi-club links and a source URL. 77 rows were checked against 2025-2026 sources; 37 rest on long-standing public record. The registry README explains the classification choices.
+Nothing is stored here. The contract [`../data_sources/european-football-club-control-2026-27.json`](../data_sources/european-football-club-control-2026-27.json) pins one file by URL, size and SHA-256 at a fixed commit of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), dataset `european-football-club-control-2026-27`). The panel was compiled by hand on 1 December 2026: one row per club with the controller, the kind of controller, nationality, the year and route of control, multi-club links and a source URL. 78 rows were checked against 2025-2026 sources; 36 rest on long-standing public record. The registry README explains the classification choices.
 
 ## Scripts
 

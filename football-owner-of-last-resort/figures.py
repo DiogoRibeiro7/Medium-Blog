@@ -137,7 +137,7 @@ def fig2(res: dict) -> None:
     title(
         fig,
         "Funds arrived last",
-        "Year the current controller took control, one dot per club; 78 clubs not controlled by members or dispersed shareholders",
+        f"Year the current controller took control, one dot per club; {len(pts)} clubs not controlled by members or dispersed shareholders",
     )
     source(fig, SOURCE_PANEL + " Distress routes are a lower bound: only documented cases are coded.")
     fig.savefig(OUT / "fig2_when_control_changed.png")
