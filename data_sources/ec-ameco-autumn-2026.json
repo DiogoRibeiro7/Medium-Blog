@@ -3,23 +3,27 @@
   "dataset": "ec-ameco-autumn-2026",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": "3f65fb591fe819369291178944788cb82c1da7a7",
+  "commit": "a30885eff850f57eca9adf3bc786dbb16f4bd904",
   "record": "external/ec-ameco-autumn-2026/metadata.yaml",
   "folder": "portugal-fiscal-reaction",
   "target": "portugal-fiscal-reaction",
-  "retrieved": "2026-11-22",
-  "note": "AMECO is replaced at every Commission forecast; a hash mismatch means a newer release.",
+  "retrieved": "2026-12-01",
+  "note": "AMECO is replaced at every Commission forecast; a hash mismatch means a newer release. Moved on 2026-12-01 from the first autumn 2026 issue (members dated 2026-11-16, no longer served) to the re-issue of 27 November 2026; the three consumers reproduce their committed summaries exactly.",
   "files": [
     {
       "path": "raw/ameco0.zip",
       "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
-      "bytes": 7275181,
-      "sha256": "5641705ee6af8854f193c1fe1815f6bdd4d9eb3a2871efa653056774b8d45a41",
-      "release": "Autumn 2026 economic forecast (members dated 2026-11-16)"
+      "bytes": 7358991,
+      "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+      "release": "Autumn 2026 economic forecast, re-issued (member AMECO16.TXT dated 2026-11-27)"
     }
   ],
   "consumers": [
     "portugal-fiscal-reaction/fetch_data.py",
-    "portugal-fiscal-reaction/build_data.py"
+    "portugal-fiscal-reaction/build_data.py",
+    "portugal-fiscal-rules/fetch_data.py",
+    "portugal-fiscal-rules/build_data.py",
+    "portugal-realtime-output-gap/fetch_data.py",
+    "portugal-realtime-output-gap/build_data.py"
   ]
 }
