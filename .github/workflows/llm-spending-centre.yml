@@ -32,6 +32,8 @@ jobs:
         run: python reference_sensitivity.py
       - name: Measure historical European party reference points
         run: python historical_reference.py
+      - name: Reanalyse published cross-national alignment scores
+        run: python global_alignment.py
       - name: Publish structural audit and aggregate results
         uses: actions/upload-artifact@v4
         with:
@@ -41,6 +43,7 @@ jobs:
             llm-spending-centre/.cache/descriptive-results.json
             llm-spending-centre/.cache/reference-results.json
             llm-spending-centre/.cache/ches-centres.json
+            llm-spending-centre/.cache/global-alignment-results.json
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 30
