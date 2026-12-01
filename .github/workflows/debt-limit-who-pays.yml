@@ -1,0 +1,69 @@
+name: Reproduce debt-limit-who-pays
+
+on:
+  pull_request:
+    paths:
+      - 'debt-limit-who-pays/**'
+      - 'data_sources/eurostat-debt-adjustment-incidence-2026-12-01.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - '.github/workflows/debt-limit-who-pays.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'debt-limit-who-pays/**'
+      - 'data_sources/eurostat-debt-adjustment-incidence-2026-12-01.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - '.github/workflows/debt-limit-who-pays.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: debt-limit-who-pays
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: debt-limit-who-pays/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned registry files
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=debt-limit-who-pays/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_output fig2_pay_in_euros fig3_price_or_quantity fig4_deficit_and_unemployment fig5_who_lost_jobs fig6_income_by_decile fig7_anchored_poverty fig8_debt_arithmetic; do
+            test -s "publication_figures/$f.png"
+          done
