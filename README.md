@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-264 top-level folders: 77 belong to 24 series, 108 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 22 not yet sorted.
+265 top-level folders: 77 belong to 24 series, 109 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 22 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -353,6 +353,7 @@ Prices, labour, taxes, growth and elections.
 
 - [`civility-and-political-change/`](civility-and-political-change/) — When Power Calls for Civility
 - [`eu-okun-law/`](eu-okun-law/) — Okun's law revisited: an EU-27 empirical study
+- [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
 - [`fixed-or-variable/`](fixed-or-variable/) — Fixed or variable: euro-area mortgages replayed for every start month
 - [`gdp-life-outcomes/`](gdp-life-outcomes/) — GDP per Capita, Life Expectancy and Basic Services: What Cross-Country Correlations Can and Cannot Identify
