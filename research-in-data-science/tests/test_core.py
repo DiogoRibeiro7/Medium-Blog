@@ -184,6 +184,18 @@ class TestEvaluation(unittest.TestCase):
         self.assertLess(lo, ratio)
         self.assertGreater(hi, ratio)
 
+    def test_diebold_mariano(self):
+        rng = np.random.default_rng(3)
+        e = rng.normal(size=(4000, 60))
+        stat, p = B.diebold_mariano(e, rng.normal(size=(4000, 60)))
+        self.assertAlmostEqual(np.mean(p < 0.05), 0.05, delta=0.012)
+        stat, p = B.diebold_mariano(e, e)
+        self.assertTrue(np.all(stat == 0) and np.all(p == 1))
+        stat, p = B.diebold_mariano(2 * e, e)
+        self.assertTrue(np.all(stat > 0))
+        d = (2 * e) ** 2 - e**2
+        np.testing.assert_allclose(stat, d.mean(axis=1) / (d.std(axis=1, ddof=1) / np.sqrt(60)))
+
     def test_regret(self):
         self.assertAlmostEqual(B.selection_regret(np.array([0.5, 0.5]), np.array([1.0, 1.4])), 0.2)
 

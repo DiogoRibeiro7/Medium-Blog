@@ -557,3 +557,28 @@ def selection_regret(shares: FloatArray, rel: FloatArray) -> float:
     if shares.shape != rel.shape:
         raise ValueError("shares and relative MSFEs must align")
     return float(shares @ rel - rel.min())
+
+
+def diebold_mariano(e1: FloatArray, e2: FloatArray) -> tuple[FloatArray, FloatArray]:
+    """Diebold-Mariano test of equal squared-error loss for one-step forecasts, per replication.
+
+    d_t = e1_t^2 - e2_t^2; the statistic is mean(d) / sqrt(var(d) / P), compared with the
+    standard normal (for one-step forecasts no autocorrelation correction is used). Positive
+    values mean the first method has the larger loss. Replications with var(d) = 0 (identical
+    forecasts) get a statistic of 0 and a p-value of 1.
+    """
+    e1 = np.asarray(e1, dtype=float)
+    e2 = np.asarray(e2, dtype=float)
+    if e1.shape != e2.shape or e1.ndim != 2 or e1.shape[1] < 2:
+        raise ValueError("errors must be (R, P) arrays of the same shape with P >= 2")
+    d = e1 * e1 - e2 * e2
+    p = d.shape[1]
+    sd = d.std(axis=1, ddof=1)
+    ok = sd > 0
+    stat = np.zeros(d.shape[0])
+    stat[ok] = d[ok].mean(axis=1) / (sd[ok] / math.sqrt(p))
+    cdf = np.vectorize(NormalDist().cdf)
+    pval = np.ones(d.shape[0])
+    if ok.any():
+        pval[ok] = 2.0 * (1.0 - cdf(np.abs(stat[ok])))
+    return stat, pval

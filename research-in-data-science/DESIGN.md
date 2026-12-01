@@ -70,4 +70,7 @@ Forecast origins t = 240, ..., 299; one-step forecasts of y_{t+1}, so 60 forecas
 
 ## Changes after the first run
 
-None yet.
+Made after reading the first `output.txt`; none changes a number that was already computed.
+
+1. **Added**: a Diebold–Mariano test (Diebold and Mariano 1995) of equal squared-error loss between the rolling and the expanding AR(1), per replication (section 7b of the output). Reason: the first run showed that a single 60-step backtest often ranks the two methods against their expected order, and the natural follow-up is whether a standard test on that backtest could tell them apart.
+2. **Changed (presentation only)**: the one-replication leaderboard (section 7) sorts ties in the fixed method order and reports whether the break test fired. Reason: in replication 0 the break-test forecasts are identical to the expanding-window forecasts, and an unstable sort printed them in arbitrary order. Replication 0 of the recent level shift of 1 was fixed in the code before the first run and was not changed.

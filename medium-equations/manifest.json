@@ -3592,5 +3592,23 @@
    "name": "eq12",
    "tex": "r=x-\\hat f(s,t_a),\\qquad D^2=r^\\top\\hat\\Sigma_r^{-1}\\,r"
   }
+ ],
+ "statistics-for-data-scientists/research-in-data-science": [
+  {
+   "name": "eq01",
+   "tex": "y_t=\\mu_t+u_t,\\qquad u_t=\\phi_t\\,u_{t-1}+\\sigma_t\\,\\varepsilon_t,\\qquad \\varepsilon_t\\ \\text{i.i.d.},\\ \\operatorname{E}\\varepsilon_t=0,\\ \\operatorname{Var}\\varepsilon_t=1."
+  },
+  {
+   "name": "eq02",
+   "tex": "R_m=\\frac{\\displaystyle\\sum_{r=1}^{R}\\sum_{t\\in\\mathcal{T}}\\bigl(y_{r,t+1}-\\hat y^{(m)}_{r,t+1\\mid t}\\bigr)^2}{\\displaystyle\\sum_{r=1}^{R}\\sum_{t\\in\\mathcal{T}}\\bigl(y_{r,t+1}-y^{\\ast}_{r,t+1\\mid t}\\bigr)^2}."
+  },
+  {
+   "name": "eq03",
+   "tex": "F(k)=\\frac{\\bigl(S_0-S_k\\bigr)/2}{S_k/(m-4)},\\qquad \\sup F=\\max_{\\lceil 0.15m\\rceil<k\\le m-\\lceil 0.15m\\rceil+1}F(k)."
+  },
+  {
+   "name": "eq04",
+   "tex": "\\operatorname{MSFE}(w)=\\sigma^2\\Bigl(1+\\frac{1}{w}\\Bigr)+\\delta^2\\Bigl(\\frac{w-k}{w}\\Bigr)^2,\\qquad w\\ge k."
+  }
  ]
 }
