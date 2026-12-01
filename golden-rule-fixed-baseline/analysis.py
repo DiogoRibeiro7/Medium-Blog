@@ -147,6 +147,20 @@ def main() -> None:
             f"{name:10s} 2010-2014 in euros: investment {(s.loc[2014, 'inv_eur'] / s.loc[2010, 'inv_eur'] - 1):+.1%}, "
             f"other primary spending {(s.loc[2014, 'oth_eur'] / s.loc[2010, 'oth_eur'] - 1):+.1%}"
         )
+    print("Robustness to the window (changes in euros):")
+    for w0, w1 in [(2009, 2013), (2010, 2014), (2011, 2015), (2010, 2016), (2009, 2016)]:
+        lw = p[p.year.isin([w0, w1])].assign(
+            inv_eur=lambda d: d.P51G * d.gdp_meur / 100, oth_eur=lambda d: (d.TE - d.P51G - d.D41PAY - d.D9PAY) * d.gdp_meur / 100
+        )
+        parts = []
+        for name, members in groups.items():
+            s = lw[lw.geo.isin(members)].groupby("year")[["inv_eur", "oth_eur"]].sum()
+            parts.append(
+                f"{name} investment {(s.loc[w1, 'inv_eur'] / s.loc[w0, 'inv_eur'] - 1):+.1%} / other {(s.loc[w1, 'oth_eur'] / s.loc[w0, 'oth_eur'] - 1):+.1%}"
+            )
+        cw = consolidation(p, w0, w1)
+        gw = cw["inv_change_pct"] - cw["other_change_pct"]
+        print(f"  {w0}-{w1}: " + "; ".join(parts) + f"; investment behind other spending in {(gw < 0).sum()} of {len(cw)} countries")
     worst = c["identity_error"].abs().idxmax()
     print(
         f"(The largest identity gap, {c.loc[worst, 'identity_error']:+.2f} pp in {NAMES[worst]}, comes from rounding in the published percentages.)"
