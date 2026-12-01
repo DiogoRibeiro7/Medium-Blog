@@ -385,6 +385,7 @@ def main() -> None:
     ey = exclusive.groupby("year")["price"].sum()
     say("  Of which a single possible supplier, art. 24(1)(e): " + ", ".join(f"{int(k)} {eur_m(v)}" for k, v in ey.items() if 2019 <= k <= 2025))
     m7 = mat[mat["year"].isin(ANALYSIS_YEARS)]
+    say(f"  Share of material-criteria contracts 2019-2025 that are direct awards: {(m7['procedure'] == 'direct').mean():.1%}.")
     say(
         f"  2019-2025: material criteria {eur_bn(m7['price'].sum())} against value-based direct awards {eur_bn(vd[vd['year'].isin(ANALYSIS_YEARS)]['price'].sum())}; "
         f"median contract {m7['price'].median():,.0f} against {vd[vd['year'].isin(ANALYSIS_YEARS)]['price'].median():,.0f}."
