@@ -29,8 +29,8 @@ CHES_URL: Final[str] = (
 )
 CHES_DOI: Final[str] = "10.1016/j.electstud.2025.102981"
 CHES_FILENAME: Final[str] = "1999-2024_CHES_dataset_meansV2.csv"
-# The first successful acquisition records SHA-256. Pin that independently
-# observed digest in a follow-up; the versioned filename alone is not a hash.
+# Independently observed in successful workflow 46733597994 (2026-12-01).
+CHES_SHA256: Final[str] = "254384ab9f542bbaa62ec7e0dc36f2d0cc0471629c2c9587d0ecaed34914a033"
 MAX_BYTES: Final[int] = 16 * 1024 * 1024
 WAVES: Final[frozenset[int]] = frozenset({1999, 2002, 2006, 2010, 2014, 2019, 2024})
 FOCUS_COUNTRIES: Final[dict[str, str]] = {
@@ -340,7 +340,7 @@ def write_json(path: Path, result: dict[str, object]) -> None:
 def main() -> None:
     """Run public CHES acquisition, or a separately supplied manifesto analysis."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ches-sha256", help="Previously verified CHES SHA-256")
+    parser.add_argument("--ches-sha256", default=CHES_SHA256, help="Previously verified CHES SHA-256")
     parser.add_argument("--manifesto", type=Path, help="Local MPDS2026a CSV")
     parser.add_argument("--terms", type=Path, help="Official accompanying Terms of Use")
     args = parser.parse_args()

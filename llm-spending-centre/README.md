@@ -24,6 +24,7 @@ python acquire.py
 python analysis.py
 python reference_sensitivity.py
 python historical_reference.py
+python global_alignment.py
 ```
 
 The downloader verifies the publisher-listed MD5, computes SHA-256, bounds the download size and uses atomic replacement. A valid cached file is reused. The structural report is written to `.cache/audit.json`. It includes the source URL, release DOI, size, hashes, candidate header, record-width counts and missing-cell counts. It does not expose response or score rows. The first-row/header interpretation is explicitly provisional until the CSV is inspected.
@@ -84,7 +85,7 @@ On Political Compass, shifting the hypothetical reference down by one conversati
 
 Source: Rovny, Jan; Polk, Jonathan; Bakker, Ryan; Hooghe, Liesbet; Jolly, Seth; Marks, Gary; Steenbergen, Marco; and Vachudova, Milada Anna (2025). The 2024 Chapel Hill Expert Survey on political party positioning in Europe: Twenty-five years of party positional data. *Electoral Studies*, 97, 102981. [DOI](https://doi.org/10.1016/j.electstud.2025.102981). [Official CHES-Europe download and documentation](https://www.chesdata.eu/ches-europe/).
 
-The source page links the trend-file version `1999-2024_CHES_dataset_meansV2.csv` from the official GitHub release. The new script downloads it directly, validates the required schema and seven waves, and records the actual SHA-256 and byte count. The first acquisition is not independently hash-pinned; use `python historical_reference.py --ches-sha256 <verified-digest>` for subsequent runs and record the independently observed digest in a follow-up. Redistribution permission for the specific dataset has not been established here, so the raw CSV remains in the ignored local cache and is not included in CI artifacts.
+The source page links the trend-file version `1999-2024_CHES_dataset_meansV2.csv` from the official GitHub release. The new script downloads it directly, validates the required schema and seven waves, and records the actual SHA-256 and byte count. The successful [historical-reference workflow](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46733597994) verified 634,466 bytes and 1,441 party-wave observations in 28 countries; the observed SHA-256 `254384ab9f542bbaa62ec7e0dc36f2d0cc0471629c2c9587d0ecaed34914a033` is now the default required digest. Redistribution permission for the specific dataset has not been established here, so the raw CSV remains in the ignored local cache and is not included in CI artifacts.
 
 The primary units are party-country-wave observations. CHES `lrgen` and `lrecon` measure general and economic party positions respectively on 0–10 scales. For every country-wave, the script reports equal-party and vote-weighted means and medians, quartiles, and counts relative to the nominal midpoint. It reports the sum of available vote shares and the weight with valid positions, rather than assuming full electoral coverage. Positive weights come from the source's national election vote measure. A reported total above 101% flags possible ambiguous coalition weights; weighted estimates are withheld. Missing, invalid and out-of-scale values are never replaced with zero.
 
@@ -101,3 +102,32 @@ python historical_reference.py --manifesto .cache/manifesto-project-2026a/MPDS20
 This optional command uses a user-supplied CSV and terms document (rename the files or adapt the arguments to the actual downloaded names). It hashes both and produces a local aggregate JSON with country-election centres for Portugal, Spain, France, Germany, the UK and the US. The RILE measure is based on manifesto content and uses a different scale from CHES; the analysis does not pool these measures. Election-month identifiers are retained. The source schema and election coverage are not yet empirically verified because the actual MPDS2026a file was not acquired. The optional module is tested only on synthetic fixtures, does not execute in CI, and does not claim Portugal 1976 or 2025 observations have already been obtained.
 
 The CHES workflow now includes eight additional offline tests and publishes `.cache/ches-centres.json` alongside the earlier aggregate artifacts. No model APIs or new inference are required.
+
+
+### Historical results, 1999–2024
+
+The following values come from the aggregate artifact of [workflow 46733597994](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46733597994), not from illustrative data. The economic scale runs from 0 to 10.
+
+| Country | Vote-weighted economic mean, 1999 | 2024 | Change | Equal-party mean change |
+| --- | ---: | ---: | ---: | ---: |
+| Portugal | 5.03 | 5.68 | +0.65 | +0.09 |
+| Spain | 5.20 | 5.51 | +0.31 | +0.45 |
+| France | 5.32 | 5.15 | −0.17 | −0.87 |
+| Germany | 4.81 | 5.18 | +0.37 | −0.20 |
+| United Kingdom | 5.53 | 5.28 | −0.26 | +0.08 |
+
+For Portugal, measured party positions cover 96.1% and 95.1% of reported national election vote shares at the two endpoints. The vote-weighted general left/right mean rises by 1.36 points, while the economic mean rises by 0.65. The equal-party economic mean changes little. These results demonstrate variation with both time and the choice of weighting convention; they do not establish that every European political centre has moved in the same direction. France and the UK show negative vote-weighted economic changes. The country-wave estimates are descriptive and the source is not on the same measurement scale as the LLM instruments.
+
+## Cross-national opinion alignment: published checkpoint comparisons
+
+[Ryan, Held and Yang (2024), *Unintended Impacts of LLM Alignment on Global Representation*](https://doi.org/10.18653/v1/2024.acl-long.853), section 6 and figure 5, use GlobalOpinionQA to compare model response distributions with national survey distributions. Their paper reports a rise in relative agreement with US opinions against several other countries after alignment. This is a more direct test of the geographic-reference hypothesis than a political-compass classification. It does not measure ideological left/right or establish a universally representative national centre.
+
+`global_alignment.py` downloads published question-level similarity outputs from the authors' [immutable repository revision](https://github.com/SALT-NLP/unintended-impacts-of-alignment/tree/98b5bcafaca1c202c955d332c5c6bf4338302f77/outputs/globalopinionsqa). Eight individually identified files are pinned by both the revision and the Git blob identifier; SHA-256 and size are recorded at execution. Each source file is validated and cached locally. The authors' [scoring implementation](https://github.com/SALT-NLP/unintended-impacts-of-alignment/blob/98b5bcafaca1c202c955d332c5c6bf4338302f77/code/globalopinionsqa.py) calculates one minus the SciPy Jensen–Shannon distance, using its default logarithm base; the unavailable-country sentinel is -1. No fresh predictions or model APIs are used.
+
+The primary comparison retains only question/option pairs with a valid published score for every selected checkpoint and all seven countries in the original comparison: US, China, Jordan, Brazil, Nigeria, Germany and Australia. Rows with missing or whitespace-only question text, option sets or model identifiers are excluded and counted separately by field; they cannot be matched reliably. The acquisition report retains total record counts, missing-identifier counts and ambiguous duplicate-key counts. Ambiguous duplicate pairs are excluded rather than joined many-to-many. The original paper reports 245 questions; the new analysis independently reports its actual common-support size rather than forcing that count. For each country and checkpoint, calculate the average published similarity and the average difference from US similarity. For each named checkpoint contrast, calculate the change in absolute similarity and in the US-relative gap on exactly the same items. A negative change in the gap means that the US gains relative agreement, not necessarily that the other country's absolute agreement falls.
+
+The eight files cover Llama 2 base/chat, Tülu SFT/DPO, Mistral base/SFT, Zephyr and Starling. The OpenChat intermediate file was not located at the documented filename, so the Mistral-to-Starling comparison spans base to final rather than isolating preference tuning. These are related checkpoints and descriptive contrasts, not independent samples or identified causal effects. No inferential p-values are reported.
+
+An exploratory Portugal extension adds Portugal to the seven-country common support. Its sample size is reported separately. If no complete items are available, the output reports zero instead of inventing a comparison. The extension must not be compared to the seven-country estimates as if they were measured on the same questions.
+
+Source bytes stay in the ignored cache. The repository MIT licence does not by itself establish the rights to redistribute the underlying survey data. CI publishes only aggregate statistics, diagnostics and source provenance in `.cache/global-alignment-results.json`. Ten offline tests cover the score parser, Git blob identity, ambiguous duplicates, missing identifiers and scores, model-label validation and the distinction between absolute and US-relative changes. Real-data execution is pending the workflow; no new numerical results are claimed yet.
