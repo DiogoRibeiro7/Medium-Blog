@@ -73,6 +73,11 @@ def main() -> None:
         f"Social security balance: 2015 {pt.loc[2015, 'S1314']:.1f}%, 2019 {pt.loc[2019, 'S1314']:.1f}%, 2025 {pt.loc[2025, 'S1314']:.1f}% of GDP; "
         f"highest in the series {pt['S1314'].max():.1f}% in {int(pt['S1314'].idxmax())}."
     )
+    cols = ["S13", "S1311", "S1314", "rest"]
+    d = pt.loc[2025, cols] - pt.loc[2023, cols]
+    say(
+        f"Change 2023 to 2025, points of GDP: general government {d['S13']:+.1f}, social security {d['S1314']:+.1f}, without social security {d['rest']:+.1f}, central {d['S1311']:+.1f}."
+    )
     R["pt_pc"] = pt[["S13", "S1311", "S1313", "S1314", "rest"]].round(2).to_dict("index")
 
     # 2 ---------------------------------------------------------------------------------------------
@@ -180,6 +185,12 @@ def main() -> None:
         )
     say(
         f"Central government balance excluding its transfers to social security, 2025: {m(cg.loc[2025, 'B9'] + cg.loc[2025, 'D7PAY_S1314'] + cg.loc[2025, 'D9PAY_S1314'])}."
+    )
+    gdp25 = panel.economy().loc[("PT", 2025), "B1GQ"]
+    excl = cg.loc[2025, "B9"] + cg.loc[2025, "D7PAY_S1314"] + cg.loc[2025, "D9PAY_S1314"]
+    say(
+        f"As % of GDP, 2025: transfers to social security {cg.loc[2025, 'D7PAY_S1314'] / gdp25:.1%}, old-age benefits paid by central government "
+        f"{cg.loc[2025, 'D62PAY_GF1002'] / gdp25:.1%}, central government balance excluding transfers to social security {excl / gdp25:.1%}."
     )
     R["flows"] = cg[["D7PAY_S1314", "D9PAY_S1314", "D4PAY_S1314", "D62PAY_GF1002", "B9"]].round(1).to_dict("index")
 
