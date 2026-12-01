@@ -107,7 +107,7 @@ def fig1_bite_paths() -> None:
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], color=PATH_COLOURS[nm], lw=2.2, label=PATH_SHORT[nm])
                for nm in ("union_2027", "programme", "agreement", "constant_bite")]
-    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, fontsize=9.5,
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, fontsize=9.5,
                handlelength=1.8, columnspacing=1.6)
     fig.suptitle("Portugal: the minimum wage against the median under four paths for 2027-2029",
                  x=0.01, ha="left", fontsize=13.5, fontweight="bold", y=1.0)

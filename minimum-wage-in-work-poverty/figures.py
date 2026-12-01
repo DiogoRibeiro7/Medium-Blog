@@ -101,7 +101,7 @@ def fig2() -> None:
     fig.subplots_adjust(left=0.07, right=0.86, top=0.82, bottom=0.14, wspace=0.55)
     ax = axes[0]
     series = [("minimum_real", "Minimum\nwage"), ("poverty_line_real", "Poverty line,\none adult"),
-              ("fte_salary_real", "Average full-time\nsalary")]
+              ("fte_salary_real", "Average salary,\nfull-time")]
     items = []
     for k, (col, lab) in enumerate(series):
         s = idx[col].dropna()

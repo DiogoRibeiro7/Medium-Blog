@@ -255,7 +255,8 @@ def fig5_programme() -> None:
     a1.set_ylim(-11, 5.0)
     a1.set_ylabel("real GDP growth, %")
     a1.set_title("Programme projections against outturns")
-    a1.legend(loc="lower right", fontsize=8.5)
+    # Below the panel: inside it, any corner falls on a bar once the panel is narrow
+    a1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8.5)
     x = month_x(r["month"])
     sel = (x >= 2010) & (x < 2013.0)
     a2.axvspan(2011 + 3 / 12, 2011 + 10 / 12, color=SHADE, lw=0)
