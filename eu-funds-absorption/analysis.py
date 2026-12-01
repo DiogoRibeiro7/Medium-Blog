@@ -174,6 +174,10 @@ def main() -> None:
         x = w[[a, b]].dropna()
         print(f"  {a} vs {b}: Pearson {x[a].corr(x[b]):.2f}, Spearman {x[a].corr(x[b], method='spearman'):.2f}, n = {len(x)}")
     print(f"  Share of the variance of the distance that lies between countries (three periods): {m.between_share(pos, 'rel', 'ms'):.2f}")
+    print(
+        "  Every country, distance from the mean (2007-13 / 2014-20 / 2021-27): "
+        + "; ".join(f"{name(c)} " + "/".join("n/a" if pd.isna(w.loc[c, per]) else f"{w.loc[c, per]:+.1f}" for per in p.PERIODS) for c in w.index)
+    )
     for age in (3, 5):
         pa = positions(age)
         wa = wide(pa)
@@ -262,8 +266,13 @@ def main() -> None:
             else f", spending rank {int(r['used'].rank(ascending=False)[c])} of {len(r)}, allocation {r.loc[c, 'size']:.1f}% of 2021 GDP"
         )
         print(
-            f"  {name(c)}: received {g.loc[c, 'received']:.1f}, spent {g.loc[c, 'used']:.1f}, allocation EUR {g.loc[c, 'allocation_bn']:.1f} bn{rank}"
+            f"  {name(c)}: received {g.loc[c, 'received']:.1f}, spent {g.loc[c, 'used']:.1f} (gap {g.loc[c, 'received'] - g.loc[c, 'used']:+.1f}), allocation EUR {g.loc[c, 'allocation_bn']:.1f} bn{rank}"
         )
+    top = r.sort_values("used", ascending=False).head(5)
+    print(
+        "  Highest spending shares: "
+        + ", ".join(f"{name(c)} {top.loc[c, 'used']:.1f} (allocation {top.loc[c, 'size']:.1f}% of GDP)" for c in top.index)
+    )
     print(
         f"  Countries that had spent more than they had received: {int((r['used'] > r['received']).sum())} of {len(r)}; "
         f"Hungary received {r.loc['HU', 'received']:.1f}% and spent {r.loc['HU', 'used']:.1f}%"

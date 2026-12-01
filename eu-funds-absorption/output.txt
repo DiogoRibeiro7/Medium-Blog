@@ -24,6 +24,7 @@ Absorption = cumulative EU interim payments (reimbursed expenditure) as % of the
   2014-20 vs 2021-27: Pearson 0.49, Spearman 0.53, n = 27
   2007-13 vs 2021-27: Pearson 0.05, Spearman 0.13, n = 26
   Share of the variance of the distance that lies between countries (three periods): 0.57
+  Every country, distance from the mean (2007-13 / 2014-20 / 2021-27): Austria +5.0/-5.6/-6.5; Belgium -2.1/-3.5/-6.7; Bulgaria -12.7/-1.1/-3.2; Cyprus +1.1/+8.0/+5.6; Czechia -10.0/-3.0/+10.0; Germany +6.9/-1.7/-4.3; Denmark +4.0/-2.9/+0.7; Estonia +4.6/+5.7/+5.7; Greece +0.7/-0.6/+4.5; Spain +2.3/-4.5/-10.6; Finland +6.7/+11.5/+7.0; France +0.3/-0.5/+1.0; Croatia n/a/-12.3/-3.6; Hungary -2.8/+6.3/+0.7; Ireland +14.0/+1.5/-2.4; Italy -12.5/-6.0/-5.9; Lithuania +10.4/+3.9/+5.0; Luxembourg +6.3/+15.1/+5.8; Latvia -1.0/-4.3/+3.2; Malta -9.0/-5.7/-2.3; Netherlands -0.6/+1.9/-3.5; Poland +1.3/+2.2/-0.3; Portugal +3.5/+5.9/-4.8; Romania -21.2/-8.3/+5.6; Sweden +12.3/+6.6/+6.7; Slovenia +0.8/-5.6/-5.3; Slovakia -8.4/-3.4/-2.0
   At age 3: 2007-13 vs 2014-20 Pearson 0.10, 2014-20 vs 2021-27 Pearson 0.55; between-country share 0.46
   At age 5: 2007-13 vs 2014-20 Pearson 0.59; between-country share 0.77
 
@@ -64,12 +65,13 @@ Absorption = cumulative EU interim payments (reimbursed expenditure) as % of the
   EU: 2014-20 (end 2018) selected 75.1, spent 24.8; 2021-27 (end 2025) selected 63.9, spent 17.5; mid-2026 selected 74.3, spent 22.8; national co-financing share 26.1% -> 29.1%
 
 (6) THE RECOVERY AND RESILIENCE FACILITY: grants received and grant-financed government expenditure, cumulative to the end of 2025, % of allocation
-  Italy: received 75.4, spent 68.1, allocation EUR 71.7 bn, spending rank 10 of 27, allocation 3.9% of 2021 GDP
-  Spain: received 69.0, spent 56.5, allocation EUR 79.8 bn, spending rank 18 of 27, allocation 6.5% of 2021 GDP
-  Portugal: received 63.7, spent 44.5, allocation EUR 16.3 bn, spending rank 23 of 27, allocation 7.5% of 2021 GDP
-  Greece: received 66.1, spent 49.9, allocation EUR 18.2 bn, spending rank 21 of 27, allocation 9.9% of 2021 GDP
-  Croatia: received 81.8, spent 56.4, allocation EUR 5.8 bn, spending rank 19 of 27, allocation 9.8% of 2021 GDP
-  EU: received 66.0, spent 64.3, allocation EUR 359.9 bn
+  Italy: received 75.4, spent 68.1 (gap +7.3), allocation EUR 71.7 bn, spending rank 10 of 27, allocation 3.9% of 2021 GDP
+  Spain: received 69.0, spent 56.5 (gap +12.5), allocation EUR 79.8 bn, spending rank 18 of 27, allocation 6.5% of 2021 GDP
+  Portugal: received 63.7, spent 44.5 (gap +19.2), allocation EUR 16.3 bn, spending rank 23 of 27, allocation 7.5% of 2021 GDP
+  Greece: received 66.1, spent 49.9 (gap +16.2), allocation EUR 18.2 bn, spending rank 21 of 27, allocation 9.9% of 2021 GDP
+  Croatia: received 81.8, spent 56.4 (gap +25.4), allocation EUR 5.8 bn, spending rank 19 of 27, allocation 9.8% of 2021 GDP
+  EU: received 66.0, spent 64.3 (gap +1.7), allocation EUR 359.9 bn
+  Highest spending shares: France 96.8 (allocation 1.6% of GDP), Denmark 92.4 (allocation 0.5% of GDP), Germany 88.5 (allocation 0.8% of GDP), Netherlands 87.2 (allocation 0.6% of GDP), Austria 79.2 (allocation 1.0% of GDP)
   Countries that had spent more than they had received: 15 of 27; Hungary received 2.2% and spent 30.6%
   Correlations across the 27 (spent, effectiveness, plan size, debt): spent-effectiveness 0.71, spent-size -0.66, spent-debt -0.11, effectiveness-size -0.79
   spent on ge: ge +21.51 (HC3 s.e. 5.11, permutation p < 0.001), n = 27
