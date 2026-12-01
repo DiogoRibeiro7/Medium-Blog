@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-income-consumption-wealth-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "9ab77217ba0778ba82bbb1f2b50f490535a1b645",
+  "record": "datasets/eurostat-income-consumption-wealth-2026-12-01/metadata.yaml",
+  "folder": "wealth-debt-demand",
+  "target": "wealth-debt-demand/data/eurostat-income-consumption-wealth-2026-12-01",
+  "files": [
+    {
+      "path": "raw/icw_sr_10.json",
+      "sha256": "d10c86e514cc2b90ef3012cbc443fdf6a3538b2db7c0890bdef8a4112b4bee26",
+      "bytes": 15050,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/eurostat-income-consumption-wealth-2026-12-01/raw/icw_sr_10.json"
+    },
+    {
+      "path": "raw/icw_res_01.json",
+      "sha256": "67d72fc1a0ab0e33d3b5e20f41c9bbb2f645db088001fa83ab3bcb5a98767d83",
+      "bytes": 3234297,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/eurostat-income-consumption-wealth-2026-12-01/raw/icw_res_01.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "7a7785a1ed5cc7194d76391d64b1458a382f4ddd47d2a895ad1d511dc7c16510",
+      "bytes": 1022,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/eurostat-income-consumption-wealth-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "wealth-debt-demand/fetch.py",
+    "wealth-debt-demand/panel.py"
+  ]
+}
