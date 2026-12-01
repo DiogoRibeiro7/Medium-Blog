@@ -183,7 +183,7 @@ def poverty_table() -> pd.DataFrame:
             a = p.anchored_poverty(g, age)
             row[f"{age}_2008"], row[f"{age}_peak"] = a[2008], a[py]
         d = p.deprivation(g)
-        row["dep_2008"], row["dep_2013"] = d.get(2008, np.nan), d.get(2013, np.nan)
+        row["dep_2008"], row["dep_2013"] = d.get(2008, np.nan), d.get(min(END, silc_last_clean(g)), np.nan)
         row["gini_end"] = min(END, silc_last_clean(g))
         row["gini_2008"], row["gini_last"] = p.gini(g).get(2008, np.nan), p.gini(g).get(row["gini_end"], np.nan)
         rows.append(row)
@@ -272,6 +272,9 @@ def main() -> None:
             f"2013 {r.gdp_2013:.1f}%, 2019 {r.gdp_2019:.1f}%, 2025 {r.gdp_2025:.1f}%, back to the 2007 level in {'no year up to 2025' if pd.isna(r.gdp_back) else f'{r.gdp_back:.0f}'}; unemployment {r.u_2007:.1f}% (2007), "
             f"peak {r.u_peak:.1f}% ({r.u_peak_year:.0f}), {r.u_2019:.1f}% (2019); currency units per euro 2007->2009 {r.xne_2007_2009:+.1f}%"
         )
+    print(
+        "Current account swing, 2006-08 low to 2013, points of GDP: " + ", ".join(f"{name(g)} {r.ca_2013 - r.ca_low:+.1f}" for g, r in s.iterrows())
+    )
     for label, grp in (("euro group", EG), ("own-currency group", OG)):
         print(
             f"Mean, {label}: real GDP trough {group_mean(s, 'gdp_trough', grp):.1f}%, 2013 {group_mean(s, 'gdp_2013', grp):.1f}%, "
@@ -286,6 +289,10 @@ def main() -> None:
             f"{name(g)}: in euros {r.eur_2009:.1f} (2009), {r.eur_2010:.1f} (2010), {r.eur_2013:.1f} (2013); in national currency {r.nac_2013:.1f} (2013); "
             f"real (consumption deflator) {r.real_2010:+.1f}% to 2010, {r.real_2013:+.1f}% to 2013"
         )
+
+    eur = pay_index("eur")
+    for g in p.EIGHT:
+        print(f"  {name(g)}, in euros by year 2008-2016: " + ", ".join(f"{y} {eur.loc[y, g]:.1f}" for y in range(2008, 2017)))
 
     print(f"\n(3) PRICE OR QUANTITY: real wage bill {BASE}->{END}, log points (pay per employee + employees = total)")
     for a, b in ((BASE, END), (BASE, 2010)):
@@ -323,6 +330,7 @@ def main() -> None:
         f"peg x ca_low {ri['b'][3]:.3f} (s.e. {ri['se'][3]:.3f}); separate lines: pegs slope {gs['peg'][1]:.3f}, own currency slope {gs['own'][1]:.3f} "
         f"(points of unemployment per point of current-account deficit, negative = larger deficit, larger rise)"
     )
+    print(f"  Ratio of the two slopes (pegs over own currency): {gs['peg'][1] / gs['own'][1]:.1f}")
     for x in (-15.0, -5.0):
         print(
             f"  Fitted rise at a current-account low of {x:.0f}%: pegs {gs['peg'][0] + gs['peg'][1] * x:.1f} points, own currency {gs['own'][0] + gs['own'][1] * x:.1f}"
@@ -370,7 +378,7 @@ def main() -> None:
         breaks = [y for y in p.silc_breaks(g) if y > SILC_BASE]
         print(
             f"{name(g)}: low point survey {end} (income {end - 1}); D1 {ch['D1']:+.1f}%, D2 {ch['D2']:+.1f}%, D5 {ch['D5']:+.1f}%, D9 {ch['D9']:+.1f}%, D10 {ch['D10']:+.1f}%, "
-            f"mean {ch['mean']:+.1f}%; bottom-to-top gap (D1 minus D10) {ch['D1'] - ch['D10']:+.1f} points; later breaks in series: {breaks or 'none'}"
+            f"mean {ch['mean']:+.1f}%; bottom-to-top gap (D1 minus D10) {ch['D1'] - ch['D10']:+.1f} points; poorest tenth's change over the mean change {ch['D1'] / ch['mean']:.2f}; later breaks in series: {breaks or 'none'}"
         )
         if silc_last_clean(g) >= END:
             _, c13 = decile_change(g, END)
@@ -380,9 +388,9 @@ def main() -> None:
     pv = poverty_table()
     for g, r in pv.iterrows():
         print(
-            f"{name(g)}: {r.pov_2008:.1f}% (2008) -> peak {r.pov_peak:.1f}% ({r.pov_peak_year:.0f}) -> {f1(r.pov_2013)}% (2013) -> {f1(r.pov_2018)}% (2018); "
+            f"{name(g)}: {r.pov_2008:.1f}% (2008) -> peak {r.pov_peak:.1f}% ({r.pov_peak_year:.0f}, {r.pov_peak - r.pov_2008:+.1f} points) -> {f1(r.pov_2013)}% (2013) -> {f1(r.pov_2018)}% (2018); "
             f"at the peak, children {r['Y_LT18_2008']:.1f} -> {r['Y_LT18_peak']:.1f}, 18-64 {r['Y18-64_2008']:.1f} -> {r['Y18-64_peak']:.1f}, 65+ {r['Y_GE65_2008']:.1f} -> {r['Y_GE65_peak']:.1f}; "
-            f"severe material deprivation {f1(r.dep_2008)}% -> {f1(r.dep_2013)}% (2013); Gini {f1(r.gini_2008)} -> {f1(r.gini_last)} ({r.gini_end:.0f})"
+            f"severe material deprivation {f1(r.dep_2008)}% -> {f1(r.dep_2013)}% and Gini {f1(r.gini_2008)} -> {f1(r.gini_last)} ({r.gini_end:.0f})"
         )
 
     print("\n(8) EMIGRATION OF NATIONALS")

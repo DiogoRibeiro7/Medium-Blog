@@ -10,6 +10,7 @@ Cyprus: debt 55.7% of GDP (2007) -> 108.3% (2013) -> 111.6% (2015); current acco
 Iceland: debt 67.4% of GDP (2007) -> 121.0% (2013) -> 96.3% (2015); current account low 2006-08 -22.5% of GDP, 2013 6.9%; real GDP trough -8.8% vs 2007 in 2010, 2013 -3.1%, 2019 19.2%, 2025 34.3%, back to the 2007 level in 2015; unemployment 2.3% (2007), peak 7.6% (2010), 3.5% (2019); currency units per euro 2007->2009 +97.0%
 United Kingdom: debt 43.1% of GDP (2007) -> 84.8% (2013) -> 87.3% (2015); current account low 2006-08 -3.7% of GDP, 2013 -4.3%; real GDP trough -4.5% vs 2007 in 2009, 2013 2.4%, 2019 17.5%, 2025 23.9%, back to the 2007 level in 2012; unemployment 5.3% (2007), peak 8.1% (2011), 3.8% (2019); currency units per euro 2007->2009 +30.2%
 Sweden: debt 39.4% of GDP (2007) -> 41.4% (2013) -> 45.0% (2015); current account low 2006-08 7.0% of GDP, 2013 4.5%; real GDP trough -5.1% vs 2007 in 2009, 2013 4.2%, 2019 20.9%, 2025 30.4%, back to the 2007 level in 2010; unemployment 6.3% (2007), peak 8.7% (2010), 6.9% (2019); currency units per euro 2007->2009 +14.8%
+Current account swing, 2006-08 low to 2013, points of GDP: Greece +12.7, Portugal +13.0, Ireland +8.9, Spain +11.4, Cyprus +26.1, Iceland +29.4, United Kingdom -0.6, Sweden -2.5
 Mean, euro group: real GDP trough -11.8%, 2013 -10.6%, unemployment peak minus 2007 13.5 points, current account swing to 2013 14.4 points
 Mean, own-currency group: real GDP trough -6.2%, 2013 1.2%, unemployment peak minus 2007 3.5 points, current account swing to 2013 8.8 points
 
@@ -22,6 +23,14 @@ Cyprus: in euros 108.5 (2009), 109.7 (2010), 108.1 (2013); in national currency 
 Iceland: in euros 51.9 (2009), 59.1 (2010), 70.5 (2013); in national currency 130.4 (2013); real (consumption deflator) -20.7% to 2010, -16.5% to 2013
 United Kingdom: in euros 78.5 (2009), 83.8 (2010), 89.6 (2013); in national currency 111.1 (2013); real (consumption deflator) -0.9% to 2010, -2.7% to 2013
 Sweden: in euros 92.7 (2009), 106.0 (2010), 126.7 (2013); in national currency 118.5 (2013); real (consumption deflator) +2.8% to 2010, +8.8% to 2013
+  Greece, in euros by year 2008-2016: 2008 103.4, 2009 106.6, 2010 105.0, 2011 101.4, 2012 97.5, 2013 89.5, 2014 85.5, 2015 85.0, 2016 81.9
+  Portugal, in euros by year 2008-2016: 2008 102.6, 2009 105.1, 2010 107.7, 2011 105.8, 2012 102.6, 2013 106.2, 2014 104.2, 2015 104.5, 2016 105.6
+  Ireland, in euros by year 2008-2016: 2008 104.2, 2009 104.4, 2010 102.0, 2011 106.3, 2012 107.9, 2013 106.6, 2014 107.7, 2015 110.0, 2016 112.7
+  Spain, in euros by year 2008-2016: 2008 106.8, 2009 111.1, 2010 112.5, 2011 112.5, 2012 111.2, 2013 111.1, 2014 111.3, 2015 112.6, 2016 112.6
+  Cyprus, in euros by year 2008-2016: 2008 102.8, 2009 108.5, 2010 109.7, 2011 112.2, 2012 114.1, 2013 108.1, 2014 104.2, 2015 102.8, 2016 101.9
+  Iceland, in euros by year 2008-2016: 2008 62.1, 2009 51.9, 2010 59.1, 2011 64.1, 2012 67.4, 2013 70.5, 2014 76.7, 2015 87.4, 2016 102.3
+  United Kingdom, in euros by year 2008-2016: 2008 87.0, 2009 78.5, 2010 83.8, 2011 84.4, 2012 91.5, 2013 89.6, 2014 95.3, 2015 107.2, 2016 97.9
+  Sweden, in euros by year 2008-2016: 2008 100.2, 2009 92.7, 2010 106.0, 2011 115.4, 2012 123.6, 2013 126.7, 2014 123.2, 2015 123.0, 2016 124.3
 
 (3) PRICE OR QUANTITY: real wage bill 2007->2013, log points (pay per employee + employees = total)
 Window 2007->2013:
@@ -53,6 +62,7 @@ Peg group: Austria, Belgium, Bulgaria, Cyprus, Germany, Spain, Estonia, Finland,
 Mean unemployment rise (peak 2008-15 minus 2007): pegs 7.0 points, own currency 2.7; mean current-account low: pegs -7.6%, own currency -3.9%
 u_rise = a + b*peg + c*ca_low: b = 3.18 points (HC3 s.e. 1.18), c = -0.295 (s.e. 0.072), n = 37, R2 = 0.46; permutation p (20,000 draws) = 0.0155; leave-one-out b from 2.65 (without Spain) to 3.53 (without Malta)
 With interaction: peg 1.57 (s.e. 0.95), ca_low -0.094 (s.e. 0.055), peg x ca_low -0.308 (s.e. 0.121); separate lines: pegs slope -0.402, own currency slope -0.094 (points of unemployment per point of current-account deficit, negative = larger deficit, larger rise)
+  Ratio of the two slopes (pegs over own currency): 4.3
   Fitted rise at a current-account low of -15%: pegs 10.0 points, own currency 3.8
   Fitted rise at a current-account low of -5%: pegs 6.0 points, own currency 2.8
 Robustness of b (peg):
@@ -78,31 +88,31 @@ Mean rise, euro group: youth +26.5, low-educated +15.3, upper secondary +12.8, t
 Mean rise, own-currency group: youth +3.8, low-educated +4.5, upper secondary +1.9, tertiary +1.2, all +2.1 points
 
 (6) INCOME BY DECILE: real equivalised disposable income, survey 2008 (income 2007) to the low point, HICP-deflated
-Greece: low point survey 2015 (income 2014); D1 -52.2%, D2 -42.3%, D5 -39.6%, D9 -38.4%, D10 -39.9%, mean -39.6%; bottom-to-top gap (D1 minus D10) -12.3 points; later breaks in series: none
+Greece: low point survey 2015 (income 2014); D1 -52.2%, D2 -42.3%, D5 -39.6%, D9 -38.4%, D10 -39.9%, mean -39.6%; bottom-to-top gap (D1 minus D10) -12.3 points; poorest tenth's change over the mean change 1.32; later breaks in series: none
   fixed window 2008->2013: D1 -47.3%, D10 -36.8%, mean -36.8%
-Portugal: low point survey 2014 (income 2013); D1 -25.5%, D2 -13.1%, D5 -8.4%, D9 -13.1%, D10 -18.7%, mean -13.1%; bottom-to-top gap (D1 minus D10) -6.8 points; later breaks in series: none
+Portugal: low point survey 2014 (income 2013); D1 -25.5%, D2 -13.1%, D5 -8.4%, D9 -13.1%, D10 -18.7%, mean -13.1%; bottom-to-top gap (D1 minus D10) -6.8 points; poorest tenth's change over the mean change 1.95; later breaks in series: none
   fixed window 2008->2013: D1 -21.7%, D10 -17.6%, mean -12.3%
-Ireland: low point survey 2012 (income 2011); D1 -27.6%, D2 -19.2%, D5 -15.9%, D9 -14.2%, D10 -17.0%, mean -15.9%; bottom-to-top gap (D1 minus D10) -10.6 points; later breaks in series: [2019, 2020]
+Ireland: low point survey 2012 (income 2011); D1 -27.6%, D2 -19.2%, D5 -15.9%, D9 -14.2%, D10 -17.0%, mean -15.9%; bottom-to-top gap (D1 minus D10) -10.6 points; poorest tenth's change over the mean change 1.73; later breaks in series: [2019, 2020]
   fixed window 2008->2013: D1 -24.6%, D10 -14.9%, mean -15.2%
-Spain: low point survey 2014 (income 2013); D1 -39.7%, D2 -25.4%, D5 -16.2%, D9 -13.0%, D10 -14.5%, mean -16.2%; bottom-to-top gap (D1 minus D10) -25.2 points; later breaks in series: none
+Spain: low point survey 2014 (income 2013); D1 -39.7%, D2 -25.4%, D5 -16.2%, D9 -13.0%, D10 -14.5%, mean -16.2%; bottom-to-top gap (D1 minus D10) -25.2 points; poorest tenth's change over the mean change 2.44; later breaks in series: none
   fixed window 2008->2013: D1 -34.4%, D10 -12.6%, mean -13.7%
-Cyprus: low point survey 2015 (income 2014); D1 -29.0%, D2 -26.6%, D5 -27.1%, D9 -18.7%, D10 -8.2%, mean -20.3%; bottom-to-top gap (D1 minus D10) -20.8 points; later breaks in series: none
+Cyprus: low point survey 2015 (income 2014); D1 -29.0%, D2 -26.6%, D5 -27.1%, D9 -18.7%, D10 -8.2%, mean -20.3%; bottom-to-top gap (D1 minus D10) -20.8 points; poorest tenth's change over the mean change 1.42; later breaks in series: none
   fixed window 2008->2013: D1 -13.5%, D10 +2.3%, mean -8.6%
-Iceland: low point survey 2012 (income 2011); D1 -27.9%, D2 -21.6%, D5 -25.3%, D9 -27.4%, D10 -37.3%, mean -27.9%; bottom-to-top gap (D1 minus D10) +9.4 points; later breaks in series: none
+Iceland: low point survey 2012 (income 2011); D1 -27.9%, D2 -21.6%, D5 -25.3%, D9 -27.4%, D10 -37.3%, mean -27.9%; bottom-to-top gap (D1 minus D10) +9.4 points; poorest tenth's change over the mean change 1.00; later breaks in series: none
   fixed window 2008->2013: D1 -24.7%, D10 -35.8%, mean -26.5%
-United Kingdom: low point survey 2011 (income 2010); D1 -9.1%, D2 -5.1%, D5 -9.1%, D9 -9.1%, D10 -11.8%, mean -9.1%; bottom-to-top gap (D1 minus D10) +2.7 points; later breaks in series: [2012, 2017]
-Sweden: low point survey 2010 (income 2009); D1 -4.3%, D2 -0.2%, D5 +1.5%, D9 +3.0%, D10 +0.5%, mean +1.5%; bottom-to-top gap (D1 minus D10) -4.8 points; later breaks in series: none
+United Kingdom: low point survey 2011 (income 2010); D1 -9.1%, D2 -5.1%, D5 -9.1%, D9 -9.1%, D10 -11.8%, mean -9.1%; bottom-to-top gap (D1 minus D10) +2.7 points; poorest tenth's change over the mean change 1.00; later breaks in series: [2012, 2017]
+Sweden: low point survey 2010 (income 2009); D1 -4.3%, D2 -0.2%, D5 +1.5%, D9 +3.0%, D10 +0.5%, mean +1.5%; bottom-to-top gap (D1 minus D10) -4.8 points; poorest tenth's change over the mean change -2.85; later breaks in series: none
   fixed window 2008->2013: D1 -1.5%, D10 +7.2%, mean +7.7%
 
 (7) POVERTY AND DEPRIVATION: poverty rate against the 2008 line held fixed in real terms
-Greece: 20.1% (2008) -> peak 48.0% (2014) -> 44.3% (2013) -> 44.9% (2018); at the peak, children 23.0 -> 52.3, 18-64 18.7 -> 47.1, 65+ 22.3 -> 47.0; severe material deprivation 11.2% -> 20.3% (2013); Gini 33.4 -> 34.4 (2013)
-Portugal: 18.5% (2008) -> peak 23.9% (2014) -> 22.3% (2013) -> 16.4% (2018); at the peak, children 22.8 -> 29.3, 18-64 16.3 -> 23.0, 65+ 22.3 -> 22.0; severe material deprivation 9.7% -> 10.9% (2013); Gini 35.8 -> 34.2 (2013)
-Ireland: 15.5% (2008) -> peak 24.5% (2012) -> 24.0% (2013) -> 11.4% (2018); at the peak, children 18.0 -> 27.9, 18-64 13.4 -> 23.4, 65+ 21.1 -> 22.8; severe material deprivation 5.5% -> 9.9% (2013); Gini 29.9 -> 30.7 (2013)
-Spain: 19.8% (2008) -> peak 30.9% (2014) -> 28.1% (2013) -> 25.5% (2018); at the peak, children 27.3 -> 39.3, 18-64 16.5 -> 30.5, 65+ 25.5 -> 23.6; severe material deprivation 3.6% -> 6.2% (2013); Gini 32.4 -> 33.7 (2013)
-Cyprus: 15.9% (2008) -> peak 35.1% (2015) -> 23.3% (2013) -> 25.5% (2018); at the peak, children 14.0 -> 35.9, 18-64 10.8 -> 32.6, 65+ 46.3 -> 47.2; severe material deprivation 9.1% -> 16.1% (2013); Gini 29.0 -> 32.4 (2013)
-Iceland: 10.1% (2008) -> peak 25.8% (2012) -> 24.1% (2013) -> 7.2% (2018); at the peak, children 11.2 -> 31.6, 18-64 8.7 -> 22.6, 65+ 15.0 -> 29.2; severe material deprivation 0.8% -> 1.9% (2013); Gini 27.3 -> 24.0 (2013)
-United Kingdom: 18.7% (2008) -> peak 21.9% (2011) -> 21.2% (2013) -> 18.2% (2018); at the peak, children 24.0 -> 25.2, 18-64 14.7 -> 18.6, 65+ 27.3 -> 29.6; severe material deprivation 4.5% -> 8.3% (2013); Gini 33.9 -> 33.0 (2011)
-Sweden: 13.5% (2008) -> peak 14.2% (2011) -> 12.5% (2013) -> 10.8% (2018); at the peak, children 15.1 -> 16.6, 18-64 12.4 -> 13.5, 65+ 15.3 -> 13.8; severe material deprivation 1.8% -> 1.9% (2013); Gini 25.1 -> 26.0 (2013)
+Greece: 20.1% (2008) -> peak 48.0% (2014, +27.9 points) -> 44.3% (2013) -> 44.9% (2018); at the peak, children 23.0 -> 52.3, 18-64 18.7 -> 47.1, 65+ 22.3 -> 47.0; severe material deprivation 11.2% -> 20.3% and Gini 33.4 -> 34.4 (2013)
+Portugal: 18.5% (2008) -> peak 23.9% (2014, +5.4 points) -> 22.3% (2013) -> 16.4% (2018); at the peak, children 22.8 -> 29.3, 18-64 16.3 -> 23.0, 65+ 22.3 -> 22.0; severe material deprivation 9.7% -> 10.9% and Gini 35.8 -> 34.2 (2013)
+Ireland: 15.5% (2008) -> peak 24.5% (2012, +9.0 points) -> 24.0% (2013) -> 11.4% (2018); at the peak, children 18.0 -> 27.9, 18-64 13.4 -> 23.4, 65+ 21.1 -> 22.8; severe material deprivation 5.5% -> 9.9% and Gini 29.9 -> 30.7 (2013)
+Spain: 19.8% (2008) -> peak 30.9% (2014, +11.1 points) -> 28.1% (2013) -> 25.5% (2018); at the peak, children 27.3 -> 39.3, 18-64 16.5 -> 30.5, 65+ 25.5 -> 23.6; severe material deprivation 3.6% -> 6.2% and Gini 32.4 -> 33.7 (2013)
+Cyprus: 15.9% (2008) -> peak 35.1% (2015, +19.2 points) -> 23.3% (2013) -> 25.5% (2018); at the peak, children 14.0 -> 35.9, 18-64 10.8 -> 32.6, 65+ 46.3 -> 47.2; severe material deprivation 9.1% -> 16.1% and Gini 29.0 -> 32.4 (2013)
+Iceland: 10.1% (2008) -> peak 25.8% (2012, +15.7 points) -> 24.1% (2013) -> 7.2% (2018); at the peak, children 11.2 -> 31.6, 18-64 8.7 -> 22.6, 65+ 15.0 -> 29.2; severe material deprivation 0.8% -> 1.9% and Gini 27.3 -> 24.0 (2013)
+United Kingdom: 18.7% (2008) -> peak 21.9% (2011, +3.2 points) -> 21.2% (2013) -> 18.2% (2018); at the peak, children 24.0 -> 25.2, 18-64 14.7 -> 18.6, 65+ 27.3 -> 29.6; severe material deprivation 4.5% -> 5.1% and Gini 33.9 -> 33.0 (2011)
+Sweden: 13.5% (2008) -> peak 14.2% (2011, +0.7 points) -> 12.5% (2013) -> 10.8% (2018); at the peak, children 15.1 -> 16.6, 18-64 12.4 -> 13.5, 65+ 15.3 -> 13.8; severe material deprivation 1.8% -> 1.9% and Gini 25.1 -> 26.0 (2013)
 
 (8) EMIGRATION OF NATIONALS
 Greece: 19,088 (2008) -> peak 70,696 (2012); per 1,000 residents 1.7 -> 6.4; 2009-2015 total 3.3% of the 2008 population, above the 2008 pace +233,546 people (+2.1% of the 2008 population); aged 20-34 at the peak n/a
