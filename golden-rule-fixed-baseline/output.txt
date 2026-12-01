@@ -1,0 +1,209 @@
+
+====================================================================================================
+1. Data coverage
+====================================================================================================
+Country-years: 837 (27 countries, 1995-2025)
+  TR        non-missing  835 of 837
+  TE        non-missing  837 of 837
+  B9        non-missing  835 of 837
+  P51G      non-missing  837 of 837
+  P51C      non-missing  837 of 837
+  D41PAY    non-missing  837 of 837
+  D9PAY     non-missing  837 of 837
+  D9REC     non-missing  837 of 837
+  B9_S1314  non-missing  806 of 837
+  gdp_meur  non-missing  837 of 837
+Missing balance cells: DK 2024, DK 2025
+
+====================================================================================================
+2. What the 2010-2014 consolidations cut (changes in euros, % of 2010 GDP)
+====================================================================================================
+Largest identity error (balance change vs sum of components): 2.03e-01 pp
+EU27       balance improved +3.39; revenue +5.55, other primary spending -3.14, investment +0.43, interest -0.01, net capital transfers +0.57 | primary spending cut -2.71; investment share of that cut nan% vs share of primary spending in 2010 8.2%
+Periphery  balance improved +4.08; revenue +1.98, other primary spending +0.34, investment +1.56, interest -0.64, net capital transfers +0.84 | primary spending cut +1.90; investment share of that cut 82.0% vs share of primary spending in 2010 8.7%
+Other 21   balance improved +3.10; revenue +7.06, other primary spending -4.61, investment -0.05, interest +0.26, net capital transfers +0.45 | primary spending cut -4.66; investment share of that cut nan% vs share of primary spending in 2010 8.0%
+
+By country (sorted by investment share of the primary-spending cut):
+  Czechia      improvement  +2.01  investment +0.91  other primary  +0.31  revenue +1.17  inv share of cut   74.4%  inv share of spending 12.3%  investment in euros  -18.3%  other primary in euros   -0.9%  nominal GDP  -0.3%
+  Spain        improvement  +3.61  investment +2.67  other primary  +1.26  revenue +1.15  inv share of cut   67.9%  inv share of spending 10.9%  investment in euros  -56.9%  other primary in euros   -3.3%  nominal GDP  -3.5%
+  Ireland      improvement +28.00  investment +0.88  other primary  +0.61  revenue +6.70  inv share of cut   59.0%  inv share of spending  8.5%  investment in euros  -26.0%  other primary in euros   -1.7%  nominal GDP +19.9%
+  Portugal     improvement  +4.27  investment +3.37  other primary  +2.61  revenue +2.58  inv share of cut   56.3%  inv share of spending 11.2%  investment in euros  -63.7%  other primary in euros   -6.2%  nominal GDP  -3.7%
+  Cyprus       improvement  -2.81  investment +2.64  other primary  +3.79  revenue -0.53  inv share of cut   41.1%  inv share of spending 11.7%  investment in euros  -55.1%  other primary in euros  -10.4%  nominal GDP -10.2%
+  Croatia      improvement  +1.71  investment +0.25  other primary  +0.41  revenue +0.27  inv share of cut   37.5%  inv share of spending  8.8%  investment in euros   -6.5%  other primary in euros   -1.0%  nominal GDP  -4.0%
+  Greece       improvement  +8.41  investment +0.79  other primary  +8.06  revenue -3.93  inv share of cut    8.9%  inv share of spending  8.1%  investment in euros  -21.3%  other primary in euros  -19.2%  nominal GDP -21.3%
+  Slovenia     improvement  +0.74  investment -0.27  other primary  +1.11  revenue +1.41  inv share of cut  -32.5%  inv share of spending 10.3%  investment in euros   +5.5%  other primary in euros   -2.6%  nominal GDP  +3.4%
+  Austria      improvement  +2.37  investment -0.07  other primary  -4.84  revenue +7.77  inv share of cut    n/a (spending rose)  inv share of spending  6.7%  investment in euros   +2.1%  other primary in euros  +10.6%  nominal GDP +12.3%
+  Belgium      improvement  +0.53  investment -0.59  other primary  -6.91  revenue +7.99  inv share of cut    n/a (spending rose)  inv share of spending  4.5%  investment in euros  +26.7%  other primary in euros  +14.8%  nominal GDP +11.5%
+  Bulgaria     improvement  -2.47  investment -1.36  other primary  -6.69  revenue +8.45  inv share of cut    n/a (spending rose)  inv share of spending 13.1%  investment in euros  +29.5%  other primary in euros  +21.9%  nominal GDP +12.4%
+  Germany      improvement  +5.31  investment -0.03  other primary  -4.55  revenue +7.89  inv share of cut    n/a (spending rose)  inv share of spending  6.0%  investment in euros   +1.1%  other primary in euros  +11.2%  nominal GDP +14.3%
+  Denmark      improvement  +4.03  investment -0.85  other primary  -3.00  revenue +8.52  inv share of cut    n/a (spending rose)  inv share of spending  6.1%  investment in euros  +25.7%  other primary in euros   +5.9%  nominal GDP  +9.1%
+  Estonia      improvement  +1.51  investment -2.11  other primary  -9.13  revenue +12.77  inv share of cut    n/a (spending rose)  inv share of spending 12.1%  investment in euros  +43.9%  other primary in euros  +26.2%  nominal GDP +38.1%
+  Finland      improvement  -0.68  investment -0.90  other primary  -8.08  revenue +8.41  inv share of cut    n/a (spending rose)  inv share of spending  7.1%  investment in euros  +24.2%  other primary in euros  +16.6%  nominal GDP  +9.4%
+  France       improvement  +2.14  investment +0.16  other primary  -5.40  revenue +7.32  inv share of cut    n/a (spending rose)  inv share of spending  8.9%  investment in euros   -3.3%  other primary in euros  +11.0%  nominal GDP  +7.9%
+  Hungary      improvement  +1.41  investment -2.06  other primary  -1.65  revenue +4.71  inv share of cut    n/a (spending rose)  inv share of spending  8.3%  investment in euros  +57.2%  other primary in euros   +4.1%  nominal GDP  +6.8%
+  Italy        improvement  +1.37  investment +0.78  other primary  -1.66  revenue +2.81  inv share of cut    n/a (spending rose)  inv share of spending  7.0%  investment in euros  -25.0%  other primary in euros   +4.0%  nominal GDP  +1.1%
+  Lithuania    improvement  +4.53  investment +0.13  other primary  -1.58  revenue +8.39  inv share of cut    n/a (spending rose)  inv share of spending 12.3%  investment in euros   -2.6%  other primary in euros   +4.4%  nominal GDP +31.6%
+  Luxembourg   improvement  +1.74  investment +0.20  other primary  -8.16  revenue +9.50  inv share of cut    n/a (spending rose)  inv share of spending 11.2%  investment in euros   -4.4%  other primary in euros  +22.5%  nominal GDP +22.1%
+  Latvia       improvement  +6.70  investment -1.13  other primary  -6.43  revenue +11.62  inv share of cut    n/a (spending rose)  inv share of spending 11.9%  investment in euros  +22.1%  other primary in euros  +17.0%  nominal GDP +29.7%
+  Malta        improvement  +0.34  investment -2.23  other primary  -8.71  revenue +10.59  inv share of cut    n/a (spending rose)  inv share of spending  6.1%  investment in euros +101.5%  other primary in euros  +25.8%  nominal GDP +30.4%
+  Netherlands  improvement  +3.08  investment +0.50  other primary  -1.48  revenue +3.55  inv share of cut    n/a (spending rose)  inv share of spending  9.3%  investment in euros  -11.6%  other primary in euros   +3.5%  nominal GDP  +5.5%
+  Poland       improvement  +3.21  investment +0.38  other primary  -2.89  revenue +5.41  inv share of cut    n/a (spending rose)  inv share of spending 13.3%  investment in euros   -6.6%  other primary in euros   +7.8%  nominal GDP +13.3%
+  Romania      improvement  +5.79  investment +0.32  other primary  -1.98  revenue +6.46  inv share of cut    n/a (spending rose)  inv share of spending 15.3%  investment in euros   -5.7%  other primary in euros   +6.4%  nominal GDP +17.3%
+  Sweden       improvement  -2.14  investment -0.90  other primary  -9.03  revenue +7.64  inv share of cut    n/a (spending rose)  inv share of spending  9.3%  investment in euros  +19.5%  other primary in euros  +20.1%  nominal GDP +17.0%
+  Slovakia     improvement  +3.72  investment -0.87  other primary  -4.25  revenue +9.16  inv share of cut    n/a (spending rose)  inv share of spending  9.5%  investment in euros  +23.4%  other primary in euros  +12.0%  nominal GDP +11.4%
+Investment grew less (or fell more) in euros than other primary spending in 17 of 27 countries; median gap -7.0 percentage points; in the periphery Greece -2, Portugal -57, Spain -54, Ireland -24, Italy -29, Cyprus -45
+EU27       2010-2014 in euros: investment -11.2%, other primary spending +7.4%
+Periphery  2010-2014 in euros: investment -40.9%, other primary spending -0.9%
+Other 21   2010-2014 in euros: investment +1.4%, other primary spending +10.6%
+(The largest identity gap, -0.20 pp in Slovenia, comes from rounding in the published percentages.)
+Countries that cut investment in euros 2010-2014: 14 of 27
+Countries whose primary spending fell: 8; of these, investment's share of the cut exceeded its share of spending in 7
+
+====================================================================================================
+3. Cumulative net public investment (sum of yearly P51G - P51C, % of GDP)
+====================================================================================================
+  Portugal     2011-2020   -6.3   2021-2025  +0.3
+  Greece       2011-2020   -5.3   2021-2025  +3.4
+  Italy        2011-2020   -5.1   2021-2025  +2.4
+  Czechia      2011-2020   -1.6   2021-2025  +3.9
+  Spain        2011-2020   -0.5   2021-2025  +1.9
+  Germany      2011-2020   +1.4   2021-2025  +1.7
+  Austria      2011-2020   +2.0   2021-2025  +3.7
+  Croatia      2011-2020   +2.2   2021-2025  +9.2
+  Belgium      2011-2020   +2.4   2021-2025  +2.7
+  Slovakia     2011-2020   +2.7   2021-2025  +2.1
+  France       2011-2020   +3.7   2021-2025  +2.1
+  Netherlands  2011-2020   +4.0   2021-2025  +2.1
+  Ireland      2011-2020   +5.7   2021-2025  +5.0
+  Cyprus       2011-2020   +6.4   2021-2025  +3.5
+  Finland      2011-2020   +6.6   2021-2025  +3.0
+  Denmark      2011-2020   +7.3   2021-2025  +4.1
+  Lithuania    2011-2020   +8.9   2021-2025  +6.2
+  Bulgaria     2011-2020  +10.1   2021-2025  +4.2
+  Latvia       2011-2020  +11.0   2021-2025  +8.7
+  Malta        2011-2020  +11.8   2021-2025  +7.9
+  Slovenia     2011-2020  +12.8   2021-2025 +11.8
+  Hungary      2011-2020  +13.3   2021-2025  +4.3
+  Sweden       2011-2020  +14.7   2021-2025  +8.7
+  Luxembourg   2011-2020  +16.5   2021-2025  +9.2
+  Poland       2011-2020  +21.3   2021-2025 +11.4
+  Romania      2011-2020  +21.4   2021-2025 +14.6
+  Estonia      2011-2020  +23.0   2021-2025 +14.0
+Negative over 2011-2020 (public capital stock shrinking net of depreciation): Portugal, Greece, Italy, Czechia, Spain
+  EU27 GDP-weighted 1995: gross 3.41  net 0.62
+  EU27 GDP-weighted 2000: gross 3.32  net 0.68
+  EU27 GDP-weighted 2007: gross 3.55  net 0.89
+  EU27 GDP-weighted 2009: gross 3.96  net 1.05
+  EU27 GDP-weighted 2013: gross 3.23  net 0.21
+  EU27 GDP-weighted 2016: gross 2.92  net 0.04
+  EU27 GDP-weighted 2019: gross 3.19  net 0.39
+  EU27 GDP-weighted 2021: gross 3.36  net 0.46
+  EU27 GDP-weighted 2024: gross 3.69  net 0.77
+  EU27 GDP-weighted 2025: gross 3.95  net 1.03
+
+====================================================================================================
+4. The incentive: what an investment cut buys under each design
+====================================================================================================
+  3% deficit ceiling               one point of investment cut improves the slack by +1.0 points
+  Golden rule, gross investment    one point of investment cut improves the slack by +0.0 points
+  Golden rule, net investment      one point of investment cut improves the slack by +0.0 points
+  Fixed-baseline rule              one point of investment cut improves the slack by +0.0 points
+
+Replay of 2014 with each country's 2000-2007 average net investment as the fixed baseline:
+  Greece       net investment 2014 -0.20 vs 2000-07 baseline +2.42; deficit 3.80; slack under ceiling -0.80, under fixed baseline -3.42; share of the 2010-14 improvement bought by investment cuts 9%
+  Portugal     net investment 2014 -0.90 vs 2000-07 baseline +1.82; deficit 7.40; slack under ceiling -4.40, under fixed baseline -7.12; share of the 2010-14 improvement bought by investment cuts 79%
+  Spain        net investment 2014 -0.60 vs 2000-07 baseline +2.12; deficit 6.00; slack under ceiling -3.00, under fixed baseline -5.72; share of the 2010-14 improvement bought by investment cuts 74%
+  Ireland      net investment 2014 +0.40 vs 2000-07 baseline +2.15; deficit 3.50; slack under ceiling -0.50, under fixed baseline -2.25; share of the 2010-14 improvement bought by investment cuts 3%
+  Italy        net investment 2014 -0.70 vs 2000-07 baseline +0.55; deficit 2.80; slack under ceiling +0.20, under fixed baseline -1.05; share of the 2010-14 improvement bought by investment cuts 57%
+  Cyprus       net investment 2014 -0.20 vs 2000-07 baseline +2.12; deficit 8.80; slack under ceiling -5.80, under fixed baseline -8.12; share of the 2010-14 improvement bought by investment cuts n/a
+  Germany      net investment 2014 -0.10 vs 2000-07 baseline +0.03; deficit -0.70; slack under ceiling +3.70, under fixed baseline +3.57; share of the 2010-14 improvement bought by investment cuts -1%
+  France       net investment 2014 +0.40 vs 2000-07 baseline +0.89; deficit 4.60; slack under ceiling -1.60, under fixed baseline -2.09; share of the 2010-14 improvement bought by investment cuts 8%
+  Netherlands  net investment 2014 +0.30 vs 2000-07 baseline +1.02; deficit 2.20; slack under ceiling +0.80, under fixed baseline +0.08; share of the 2010-14 improvement bought by investment cuts 16%
+  Austria      net investment 2014 +0.10 vs 2000-07 baseline +0.16; deficit 1.90; slack under ceiling +1.10, under fixed baseline +1.04; share of the 2010-14 improvement bought by investment cuts -3%
+Periphery as a whole: of the 4.08 points of balance improvement, investment cuts supplied 1.56 (38%); under the ceiling those points counted as compliance, under the three golden-rule designs they count zero.
+Countries where the fixed-baseline rule would have been tighter than the ceiling in 2014 (net investment below its 2000-07 average): 16 of 27
+
+====================================================================================================
+5. Allowed deficits in 2025 under the four designs (baseline: 2015-2019 average net investment)
+====================================================================================================
+Countries with a 2025 balance: 26 (Denmark's 2025 balance is not yet published)
+  deficit_rule       mean allowed  3.00  median  3.00  breaches 10: Austria, Belgium, Bulgaria, Finland, France, Hungary, Italy, Poland, Romania, Slovakia
+  golden_gross       mean allowed  4.48  median  4.45  breaches  6: Austria, Belgium, France, Hungary, Poland, Romania
+  golden_net         mean allowed  1.55  median  1.35  breaches 17: Austria, Belgium, Bulgaria, Croatia, Czechia, Finland, France, Germany, Hungary, Italy, Lithuania, Malta, Netherlands, Poland, Romania, Slovakia, Spain
+  fixed_baseline     mean allowed  3.91  median  3.79  breaches  8: Austria, Belgium, Finland, France, Hungary, Poland, Romania, Slovakia
+  fixed_baseline_24  mean allowed  3.48  median  3.40  breaches  7: Austria, Belgium, Finland, France, Hungary, Poland, Romania
+Room a gross golden rule adds over the ceiling on day one: mean +1.44, min -0.20 (Ireland), max +3.90 (Latvia); positive in 24 of 27
+Room a net golden rule adds over the ceiling on day one: mean -1.47, positive in 3 of 27 (a net golden rule is tighter than the ceiling almost everywhere)
+Fixed-baseline rule vs ceiling in 2025: mean difference +0.89 (net investment in 2025 against 2015-19)
+GDP-weighted allowed deficit: 3% deficit ceiling 3.00; Golden rule, gross investment 3.95; Golden rule, net investment 1.03; Fixed-baseline rule 3.77
+EU27 GDP-weighted 2025: gross investment 3.95, net 1.03, deficit 3.27
+
+====================================================================================================
+6. Debt each design converges to if the allowed deficit is used every year
+====================================================================================================
+EU27 aggregate nominal growth 2015-2025: 4.37% a year; mean gross investment 3.37, net 0.48 (GDP-weighted)
+  3% ceiling         deficit 3.00 -> debt converges to   71.6% of GDP
+  gross golden rule  deficit 3.37 -> debt converges to   80.5% of GDP
+  net golden rule    deficit 0.48 -> debt converges to   11.5% of GDP
+Half-life of the gap to the steady state at that growth: 16 years
+  at 3% growth: ceiling 103, gross 116, net 17
+  at 4% growth: ceiling 78, gross 88, net 13
+Per country (growth, ceiling, gross, net):
+  Sweden       g  2.97  ceiling  104.1  gross  178.2  net   58.3
+  Finland      g  2.90  ceiling  106.6  gross  152.2  net   23.9
+  France       g  3.03  ceiling  102.0  gross  139.4  net   10.2
+  Greece       g  3.23  ceiling   95.9  gross  120.6  net    4.7
+  Italy        g  3.02  ceiling  102.4  gross   94.6  net    0.0
+  Latvia       g  6.09  ceiling   52.3  gross   93.5  net   24.4
+  Estonia      g  6.77  ceiling   47.3  gross   88.7  net   38.7
+  Luxembourg   g  5.29  ceiling   59.7  gross   84.3  net   35.3
+  Austria      g  4.18  ceiling   74.7  gross   83.7  net   11.8
+  Denmark      g  4.20  ceiling   74.4  gross   82.9  net   19.6
+  Hungary      g  6.81  ceiling   47.1  gross   82.3  net   21.5
+  Slovenia     g  6.06  ceiling   52.5  gross   78.5  net   29.1
+  Germany      g  3.85  ceiling   80.9  gross   75.7  net    7.1
+  Slovakia     g  5.55  ceiling   57.0  gross   72.1  net    7.6
+  Netherlands  g  5.08  ceiling   62.0  gross   70.3  net    7.3
+  Belgium      g  4.26  ceiling   73.4  gross   67.0  net    9.6
+  Croatia      g  7.11  ceiling   45.2  gross   66.1  net   14.8
+  Czechia      g  7.36  ceiling   43.8  gross   64.3  net    5.7
+  Poland       g  7.69  ceiling   42.0  gross   61.0  net   28.3
+  Spain        g  4.52  ceiling   69.3  gross   58.0  net    1.9
+  Romania      g  8.85  ceiling   36.9  gross   53.2  net   27.4
+  Lithuania    g  8.03  ceiling   40.4  gross   50.5  net   13.0
+  Portugal     g  5.39  ceiling   58.7  gross   44.3  net    0.0
+  Cyprus       g  7.39  ceiling   43.6  gross   42.4  net    9.6
+  Bulgaria     g  9.48  ceiling   34.6  gross   40.1  net    9.8
+  Malta        g  9.66  ceiling   34.1  gross   37.1  net   16.4
+  Ireland      g 10.52  ceiling   31.5  gross   22.8  net    8.8
+
+====================================================================================================
+7. The perimeter: balances with and without social security funds, 2024-2025
+====================================================================================================
+  Cyprus       2025 balance  +3.6  social security funds +3.5  rest of government  +0.1
+  Portugal     2025 balance  +0.7  social security funds +2.3  rest of government  -1.6
+  Lithuania    2025 balance  -1.8  social security funds +1.2  rest of government  -3.0
+  Latvia       2025 balance  -2.5  social security funds +1.1  rest of government  -3.6
+  Ireland      2025 balance  +1.8  social security funds +0.8  rest of government  +1.0
+  Luxembourg   2025 balance  -1.8  social security funds +0.8  rest of government  -2.6
+  Netherlands  2025 balance  -1.6  social security funds +0.8  rest of government  -2.4
+  Slovakia     2025 balance  -4.4  social security funds +0.7  rest of government  -5.1
+  Greece       2025 balance  +2.0  social security funds +0.7  rest of government  +1.3
+  Finland      2025 balance  -3.8  social security funds +0.6  rest of government  -4.4
+2025 surplus that becomes a deficit without social security funds: Portugal
+2025 deficit within 3% that exceeds 3% without social security funds: Latvia
+  Portugal 2024: balance +0.7, social security funds +2.1, rest -1.4
+  Portugal 2025: balance +0.7, social security funds +2.3, rest -1.6
+Subsector balances are not consolidated with each other; the difference is an approximation of the rest of government.
+
+====================================================================================================
+8. Germany, 2019-2025
+====================================================================================================
+  2019: gross investment 2.70% of GDP (EUR 96.1 bn), depreciation 2.40, net +0.30, balance +1.30
+  2020: gross investment 3.00% of GDP (EUR 104.3 bn), depreciation 2.50, net +0.50, balance -4.30
+  2021: gross investment 2.80% of GDP (EUR 104.0 bn), depreciation 2.60, net +0.20, balance -3.20
+  2022: gross investment 2.90% of GDP (EUR 116.3 bn), depreciation 2.70, net +0.20, balance -1.90
+  2023: gross investment 2.90% of GDP (EUR 123.4 bn), depreciation 2.70, net +0.20, balance -2.20
+  2024: gross investment 3.20% of GDP (EUR 140.4 bn), depreciation 2.80, net +0.40, balance -2.70
+  2025: gross investment 3.50% of GDP (EUR 158.5 bn), depreciation 2.80, net +0.70, balance -2.90
+Change 2024-2025 in gross investment: EUR +18.2 bn (all general government)

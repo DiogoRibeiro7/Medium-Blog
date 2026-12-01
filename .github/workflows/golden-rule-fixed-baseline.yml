@@ -1,0 +1,69 @@
+name: Reproduce golden-rule-fixed-baseline
+
+on:
+  pull_request:
+    paths:
+      - 'golden-rule-fixed-baseline/**'
+      - 'data_sources/eurostat-government-spending-gdp-golden-rule-fixed-baseline.json'
+      - 'data_sources/eurostat-government-capital-subsectors-2026-12-01.json'
+      - '.github/workflows/golden-rule-fixed-baseline.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'golden-rule-fixed-baseline/**'
+      - 'data_sources/eurostat-government-spending-gdp-golden-rule-fixed-baseline.json'
+      - 'data_sources/eurostat-government-capital-subsectors-2026-12-01.json'
+      - '.github/workflows/golden-rule-fixed-baseline.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: golden-rule-fixed-baseline
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: golden-rule-fixed-baseline/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the rules
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned registry files
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=golden-rule-fixed-baseline/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_euro_changes_2010_2014 fig2_net_investment fig3_rule_geometry fig4_allowed_2025 fig5_steady_state_debt fig6_perimeter_2025; do
+            test -s "publication_figures/$f.png"
+          done
