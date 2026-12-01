@@ -1,0 +1,36 @@
+name: LLM centre source acquisition
+
+on:
+  pull_request:
+    paths:
+      - 'llm-spending-centre/**'
+      - '.github/workflows/llm-spending-centre.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: llm-spending-centre
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Acquire and audit the pinned secondary data
+        run: python acquire.py
+      - name: Publish structural audit only
+        uses: actions/upload-artifact@v4
+        with:
+          name: llm-centre-source-audit
+          path: llm-spending-centre/.cache/audit.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
