@@ -57,6 +57,11 @@ jobs:
           test -s figures/bayesian_prior_sensitivity.png
           test -s figures/synthetic_equivalence_power.png
           test -s figures/synthetic_heterogeneity.png
+      - name: Verify frozen publication evidence
+        if: ${{ hashFiles('sugar-rush-evidence-audit/publication/provenance.json') != '' }}
+        run: |
+          git -C .. lfs pull --include="sugar-rush-evidence-audit/publication/*.csv" --exclude=""
+          python stage_publication.py --verify
       - name: Upload evidence for publication review
         uses: actions/upload-artifact@v4
         with:

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "DiogoRibeiro7/Medium-Blog",
+    "workflow_run_id": 46248169875,
+    "artifact_id": 15304508851,
+    "artifact_name": "sugar-rush-observational-evidence",
+    "artifact_size_bytes": 479286,
+    "artifact_sha256": "b86a3f8b507c020533a4a6bd4ee8143be306784f233763da799c9ca2b4e7de8c",
+    "workflow_head_sha": "9818b44d400fecac776699c6962a34de274023e4",
+    "merged_analysis_commit": "a5232c90133596f489721e8ee01880769c507482",
+    "data_registry_commit": "4f111147c1a208434f680a3823ac1633f47f4f59"
+  },
+  "files": [
+    {
+      "member": "figures/bayesian_prior_sensitivity.png",
+      "path": "bayesian_prior_sensitivity.png",
+      "size_bytes": 110435,
+      "sha256": "74eb772ba462ed8b847fe1bebc4884a2c719b7fb758863bff458f95812292db6"
+    },
+    {
+      "member": "figures/leave_one_out.png",
+      "path": "leave_one_out.png",
+      "size_bytes": 110265,
+      "sha256": "fae3afa68d883daefdc4c8f0d3a514ea58c69a61301102ff9799c9541de5acf6"
+    },
+    {
+      "member": "figures/observational_forest.png",
+      "path": "observational_forest.png",
+      "size_bytes": 138196,
+      "sha256": "10a204883dcb36bc14d945b3254259464381ced824de6d64a13f48701b86f273"
+    },
+    {
+      "member": "figures/synthetic_equivalence_power.png",
+      "path": "synthetic_equivalence_power.png",
+      "size_bytes": 117937,
+      "sha256": "8cab814112149c4e6b6557d02cdb71172ea3ee1662c97dcfdcf06a6a39a8455f"
+    },
+    {
+      "member": "figures/synthetic_heterogeneity.png",
+      "path": "synthetic_heterogeneity.png",
+      "size_bytes": 75716,
+      "sha256": "728e5b80cefc27eb09a3f9002d28e6c0d73fa1a25464cddd22835309c5cba68f"
+    },
+    {
+      "member": "results/bayesian_sensitivity.csv",
+      "path": "bayesian_sensitivity.csv",
+      "size_bytes": 7071,
+      "sha256": "ff33526450a287c2d494078b5a1ce2746250cb2ee8246a3bb6ce362cfad47247"
+    },
+    {
+      "member": "results/leave_one_out.csv",
+      "path": "leave_one_out.csv",
+      "size_bytes": 1008,
+      "sha256": "4eaa882763c6f2d4196316a1fbc2434f11d89ae709faf13152a4ff94fcd438da"
+    },
+    {
+      "member": "results/observational_results.json",
+      "path": "observational_results.json",
+      "size_bytes": 14227,
+      "sha256": "d88a1c2ce11468600bb2a9373df2e813d6c2d6e183351aa8e6e3d25aa9ee7128"
+    },
+    {
+      "member": "results/paired_simulation.csv",
+      "path": "paired_simulation.csv",
+      "size_bytes": 71585,
+      "sha256": "a1154a09625ad3e733aad68b59d96d3c906bc90e70b2073c46a038d2631e357b"
+    },
+    {
+      "member": "results/sensitivity_manifest.json",
+      "path": "sensitivity_manifest.json",
+      "size_bytes": 949,
+      "sha256": "b5a1fdb707c3b8169a84dc40b7bb8b4fbe7b14deba3a7583c4f6f7ba9f42ab05"
+    },
+    {
+      "member": "results/study_effects.csv",
+      "path": "study_effects.csv",
+      "size_bytes": 931,
+      "sha256": "f69b6ead9d5e4e2119b3bdc1f10fc177d7c8cab235feb9fe7383069147054658"
+    }
+  ]
+}

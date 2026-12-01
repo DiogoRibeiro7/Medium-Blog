@@ -1,0 +1,22 @@
+{
+  "bayesian": {
+    "model": "normal-normal hierarchical log-OR; analytic integration of mean",
+    "mean_prior": "normal, zero-centred; SD 0.25, 0.50, 1.00",
+    "heterogeneity_prior": "half-normal; scale 0.10, 0.25, 0.50",
+    "tau_grid": "4001 vs 8001 trapezoidal points; max(3, 8*tau_prior_scale)",
+    "equivalence_regions": "illustrative reciprocal OR factors 1.05, 1.10, 1.20",
+    "causal": false
+  },
+  "simulation": {
+    "status": "synthetic-not-clinical-evidence",
+    "seed": 20261129,
+    "replicates_per_scenario": 10000,
+    "scenario_count": 90,
+    "margin_count": 3,
+    "effect_units": "known population marginal outcome SD",
+    "test": "paired t-test and TOST at alpha=0.05",
+    "correlation": "base Gaussian pair, before hypothetical heterogeneous response",
+    "assumptions": "independent participants; no carryover, period effect or missingness"
+  },
+  "experimental_1995": "blocked-study-level-estimates-unavailable"
+}
