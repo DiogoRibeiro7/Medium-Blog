@@ -2,9 +2,10 @@
 
     python fetch.py
 
-The files, with their URLs, sizes and SHA-256, are recorded in the data registry
-(DiogoRibeiro7/data, ``external/boem-gulf-of-mexico-lease-sale-bids``) and copied in
-``../data_sources/boem-gulf-of-mexico-lease-sale-bids.json``, pinned to a registry commit. Each file is saved under
+The exact files are stored in the data registry (DiogoRibeiro7/data,
+``datasets/boem-gulf-of-mexico-lease-sale-bids-2026-12-02``) and listed, with their snapshot URL, original
+URL (``source_url``), size and SHA-256, in ``../data_sources/boem-gulf-of-mexico-lease-sale-bids.json``,
+pinned to a registry commit. Each file is saved under
 ``data/`` (not tracked by git) and every table is rebuilt from it at each run. A file that
 is already present with the right checksum is not downloaded again; a file whose size or
 checksum differs stops the run.
