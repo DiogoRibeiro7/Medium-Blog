@@ -24,7 +24,7 @@ Nothing is stored here. The contract [`../data_sources/eurostat-europe-quality-o
 
 - `indicators.py`: reads the JSON-stat files and builds one row per country (year choices below); signs and logs for scoring.
 - `weights.py`: ranks countries under 200,000 weight vectors drawn uniformly from the simplex.
-- `analysis.py`: prints `output.txt` in eight sections and writes `results/results.json` for the figures.
+- `analysis.py`: prints `output.txt` in eleven sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the five figures in `publication_figures/`.
 - `tests/test_companion.py`: unit tests (JSON-stat indexing, sign alignment, rank counting, a dominant country wins every weighting, a specialist wins exactly the share of the simplex the algebra predicts).
 

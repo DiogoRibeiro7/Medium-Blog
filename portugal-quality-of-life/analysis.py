@@ -36,10 +36,20 @@ LABELS = {
     "pm25_deaths": "Premature deaths from PM2.5",
     "life_sat": "Life satisfaction",
     "trust": "Trust in others",
+    "hdd": "Heating degree days",
+    "cdd": "Cooling degree days",
+    "life_sat_2013": "Life satisfaction in 2013",
     "net_migration": "Net migration rate",
     "foreign_nights_pc": "Foreign tourist nights per resident",
     "renewable_electricity": "Renewable share of electricity",
 }
+
+
+SEVENTEEN = [
+    "gdp_pc", "aic_pc", "median_income", "pli", "pli_restaurants", "pli_housing", "life_exp", "healthy_years",
+    "homicide", "crime_area", "degree_days", "pm25_deaths", "life_sat", "trust", "net_migration",
+    "foreign_nights_pc", "renewable_electricity",
+]  # fmt: skip
 
 
 def frame(table: pd.DataFrame, cols: list[str], method: str = "z") -> dict:
@@ -86,7 +96,7 @@ def main() -> None:
 
     print("\n3. What GDP misses: Portugal's rank on each indicator (1 = best)")
     ranks = {}
-    for col in LABELS:
+    for col in SEVENTEEN:
         r, n = ind.rank_of(t, col)
         ranks[col] = (r, n)
         eu = t.loc[EU, col]
@@ -191,6 +201,47 @@ def main() -> None:
         print(
             f"  {label:42s} Portugal first {f['pt_first']:6.1%}, equal-weight rank {f['equal_rank']:2d}, most frequent winner {ind.NAMES[top]} ({f['first_share'].iloc[0]:.1%})"
         )
+
+    print("\n9. Other values quoted in the text")
+    f = frame(t, RESIDENT)
+    z = ind.scores(t, RESIDENT)
+    print("  Local-income frame, equal weights, top nine: " + ", ".join(ind.NAMES[g] for g in equal_weight_ranking(z).index[:9]))
+    z = ind.scores(t, INCOMER)
+    print(
+        "  Outside-income frame, countries above the average on all five measures: " + ", ".join(ind.NAMES[g] for g in z[(z > 0).all(axis=1)].index)
+    )
+    for g in ["ES", "MT", "IT", "FI"]:
+        print(f"    {ind.NAMES[g]} standardised scores: " + ", ".join(f"{LABELS[c]} {v:+.2f}" for c, v in z.loc[g].items()))
+    p = ind.load("prc_ppp_ind")
+    gdp = p[(p["na_item"] == "VI_PPS_EU27_2020_HAB") & (p["ppp_cat"] == "GDP")]
+    for g in ["PT", "LT"]:
+        print(f"  GDP per head (PPS, EU 27 = 100), {ind.NAMES[g]}: 2015 {ind.at_year(gdp, 2015)[g]:.0f}, 2024 {ind.at_year(gdp, 2024)[g]:.0f}")
+
+    def show(col: str, geos: list[str], fmt: str = ".2f") -> None:
+        print(f"  {LABELS[col]}: " + ", ".join(f"{ind.NAMES[g]} {t.loc[g, col]:{fmt}}" for g in geos))
+
+    show("life_exp", ["ES", "IT", "CH", "SE", "NO", "PT"], ".1f")
+    show("healthy_years", ["IT", "EL", "PT"], ".1f")
+    show("homicide", ["ES", "DE", "IT", "NL", "PT", "FI", "BE", "FR", "EE", "LV", "LT"])
+    show("cdd", ["PT", "CY", "BG", "RO"], ".0f")
+    show("degree_days", ["BG", "RO", "HR", "HU", "SI", "EL", "ES", "MT", "CY", "PT"], ".0f")
+    show("pli", ["BG", "RO", "HR", "HU", "SI", "EL", "ES", "MT", "CY", "IT", "PT"], ".1f")
+    show("pm25_deaths", ["ES", "MT", "IT", "FI", "PT"], ".0f")
+    show("foreign_nights_pc", ["HR", "MT", "CY", "EL", "AT", "ES", "SI", "PT", "IT", "FR"], ".1f")
+    show("trust", ["RO", "FI", "PL", "IE", "NL", "DE", "PT", "EL", "FR", "CY"], ".1f")
+    show("life_sat_2013", ["BG", "HU", "PT", "EL", "CY"], ".1f")
+
+    print("\n10. What makes the runners-up first (outside-income frame)")
+    res = simplex_ranks(ind.scores(t, INCOMER), N_DRAWS, SEED)
+    for g in ["PT", "ES", "IT", "MT", "FI", "IE", "SE"]:
+        wf = res.weights_when_first(g)
+        print(
+            f"  {ind.NAMES[g]} first in {res.rank_share(g, 1):.1%}; average weights when first: "
+            + ", ".join(f"{LABELS[c]} {v:.2f}" for c, v in wf.items())
+        )
+    print("\n11. A pension of EUR 2,000 a month spent in Portugal buys the household consumption that would cost, elsewhere:")
+    for g in ["DE", "FR", "NL", "BE", "IE", "AT", "SE", "DK", "NO", "CH", "LU", "ES", "IT"]:
+        print(f"  {ind.NAMES[g]}: EUR {2000 * t.loc[g, 'pli'] / pt['pli']:,.0f}")
 
     import pathlib
 
