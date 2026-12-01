@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-272 top-level folders: 77 belong to 24 series, 112 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 26 not yet sorted.
+273 top-level folders: 77 belong to 24 series, 112 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 27 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -440,6 +440,7 @@ Add these folders to `projects.yml`.
 - [`research-in-data-science/`](research-in-data-science/) — What research means in data science: structural breaks and the reliability of forecasting methods
 - [`services-energy-time/`](services-energy-time/) — The energy and the hours behind Europe's service economy, 1995–2024
 - [`services-relative-prices/`](services-relative-prices/) — Why services get dearer: productivity, wages, margins and measurement in the EU, 1995–2025
+- [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
 - [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
