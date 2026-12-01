@@ -175,20 +175,17 @@ def fig_tradeoff(res: dict, keys: list[str], path: Path):
         ax.set_ylabel(ylab)
         ax.set_title(title, pad=10)
         ax.set_xlim(-2, 100)
-    for ax in axes:
-        ax.text(0.98, 0.97, "Dashed: debt rules, response to debt\nfrom 0 (the fixed surplus) to 0.4",
-                transform=ax.transAxes, ha="right", va="top", fontsize=9, color=INK2)  # fmt: skip
     fig.suptitle("A stronger response to debt buys protection with tightening, and gives up the good outcomes",
                  x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)  # fmt: skip
     fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.14, wspace=0.25)
-    note(fig, "Each point is a rule calibrated to the same average primary surplus, 2.5% in 2028–2035. "
-              "Source: author's model, 10,000 futures.")  # fmt: skip
+    note(fig, "Each point is a rule calibrated to the same average primary surplus, 2.5% in 2028–2035. Dashed: debt "
+              "rules, response to debt from 0 (the fixed surplus) to 0.4. Source: author's model, 10,000 futures.")  # fmt: skip
     fig.savefig(path / "fig3_tradeoff.png", dpi=160)
     plt.close(fig)
 
 
 OFFSETS = {
-    "p90_2035": {"structural": (9, 9, "left"), "debt_pt": (9, -16, "left")},
+    "p90_2035": {"structural": (9, 9, "left"), "debt_pt": (-9, -12, "right")},
     "p_at_or_below_60_2035": {
         "rigid": (0, 13, "center"),
         "debt_pt": (-8, -16, "right"),
