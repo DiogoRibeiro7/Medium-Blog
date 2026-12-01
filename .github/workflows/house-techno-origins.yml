@@ -1,0 +1,68 @@
+name: Reproduce house-techno-origins
+
+on:
+  pull_request:
+    paths:
+      - 'house-techno-origins/**'
+      - 'data_sources/house-techno-origins-and-earnings-2026-12-01.json'
+      - '.github/workflows/house-techno-origins.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'house-techno-origins/**'
+      - 'data_sources/house-techno-origins-and-earnings-2026-12-01.json'
+      - '.github/workflows/house-techno-origins.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: house-techno-origins
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: house-techno-origins/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Fetch the pinned tables from the data registry
+        run: python fetch.py
+
+      - name: Test the tables
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=house-techno-origins/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_cities fig2_machines fig3_who_earns; do
+            test -s "publication_figures/$f.png"
+          done
