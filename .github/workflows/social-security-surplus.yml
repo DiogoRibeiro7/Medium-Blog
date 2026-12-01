@@ -1,0 +1,67 @@
+name: Reproduce social-security-surplus
+
+on:
+  pull_request:
+    paths:
+      - 'social-security-surplus/**'
+      - 'data_sources/eurostat-government-subsector-accounts-2026-12-01.json'
+      - '.github/workflows/social-security-surplus.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'social-security-surplus/**'
+      - 'data_sources/eurostat-government-subsector-accounts-2026-12-01.json'
+      - '.github/workflows/social-security-surplus.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: social-security-surplus
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: social-security-surplus/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned registry files
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=social-security-surplus/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_portugal_balances fig2_eu_regimes fig3_eu_2025 fig4_portugal_change fig5_growth_and_paths; do
+            test -s "publication_figures/$f.png"
+          done

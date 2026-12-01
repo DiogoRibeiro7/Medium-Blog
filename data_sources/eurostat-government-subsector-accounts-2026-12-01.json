@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-government-subsector-accounts-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "f45d692fcd3fbc89c2c05c69300a2a3d2e857eac",
+  "record": "datasets/eurostat-government-subsector-accounts-2026-12-01/metadata.yaml",
+  "folder": "social-security-surplus",
+  "target": "social-security-surplus/data/eurostat-government-subsector-accounts-2026-12-01",
+  "files": [
+    {
+      "path": "raw/annual_mio_eur.json",
+      "sha256": "f3d80839f71143976a7e7d444aa6f2921f29948e7c2b801e23f2954c21eb3ba8",
+      "bytes": 1413412,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/f45d692fcd3fbc89c2c05c69300a2a3d2e857eac/datasets/eurostat-government-subsector-accounts-2026-12-01/raw/annual_mio_eur.json"
+    },
+    {
+      "path": "raw/annual_pc_gdp.json",
+      "sha256": "c1eacd74a8599891cd9adc43ed1db9c14475999db316413f4bd56ef3f245eb48",
+      "bytes": 298874,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/f45d692fcd3fbc89c2c05c69300a2a3d2e857eac/datasets/eurostat-government-subsector-accounts-2026-12-01/raw/annual_pc_gdp.json"
+    },
+    {
+      "path": "raw/quarterly_b9_mio_eur.json",
+      "sha256": "1c9e930db554ab56b7dd3c4798214af679d7f2a24757c0fead1effd4fa06a632",
+      "bytes": 113280,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/f45d692fcd3fbc89c2c05c69300a2a3d2e857eac/datasets/eurostat-government-subsector-accounts-2026-12-01/raw/quarterly_b9_mio_eur.json"
+    },
+    {
+      "path": "raw/economy_d1_gdp.json",
+      "sha256": "4b6d2e4001311e0574a8dd4250cd2db5e2ce617094eb8ec2c1c453ef762a90fb",
+      "bytes": 29720,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/f45d692fcd3fbc89c2c05c69300a2a3d2e857eac/datasets/eurostat-government-subsector-accounts-2026-12-01/raw/economy_d1_gdp.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "c6de186195b9d5cf957949f835d7554e717cff4e9b92606579c5217fe05d1a95",
+      "bytes": 3884,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/f45d692fcd3fbc89c2c05c69300a2a3d2e857eac/datasets/eurostat-government-subsector-accounts-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "social-security-surplus/fetch.py",
+    "social-security-surplus/panel.py"
+  ]
+}
