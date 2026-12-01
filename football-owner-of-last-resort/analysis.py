@@ -93,6 +93,8 @@ def section_timing(d: pd.DataFrame, out: dict) -> None:
     print(
         f"all: median year {np.median(known.year):.0f}; took control in 2020 or later: {(known.year >= 2020).sum()} of {len(known)}; in 2024 or later: {(known.year >= 2024).sum()}"
     )
+    dom = known[known.group.isin(["domestic private", "corporate", "court"])]
+    print(f"domestic owners as drawn in Figure 2 (private, corporate, court): n={len(dom)}, median year {np.median(dom.year):.0f}")
     fin = known[known.group == "funds and investor groups"]
     print(f"funds and investor groups: {len(fin)}; earliest {fin.year.min()}; took control in 2020 or later: {(fin.year >= 2020).sum()}")
     distress = c[c.distress_route == "yes"]
