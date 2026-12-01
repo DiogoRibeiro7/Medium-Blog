@@ -113,11 +113,13 @@ def generate(output: Path) -> None:
         values = [selected_outcome(m, n) for n in attempts]
         ax.plot(list(attempts), [v[0] for v in values], label="Verifier acceptance", color="#285f8e", lw=2.2)
         ax.plot(list(attempts), [v[1] for v in values], label="True quality", color="#b65432", lw=2.2, ls="--")
-        ax.set(title=f"{name.title()} verifier", xlabel="Candidates sampled", ylim=(0.35, 1.04), xticks=[1, 5, 10, 15, 20])
+        ax.set(title=f"{name.title()} verifier", xlabel="Candidates sampled", ylim=(0, 1.04), xticks=[1, 5, 10, 15, 20])
         ax.grid(alpha=0.2)
-        ax.legend(loc="lower right", frameon=False, fontsize=9)
+        # A shared legend outside the axes avoids obscuring the lower curve.
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncols=2, frameon=False, fontsize=10)
     axes[0].set_ylabel("Probability")
-    fig.suptitle("More search helps only when the verifier selects the right outcome")
+    fig.suptitle("More search can improve acceptance while reducing actual quality")
     fig.savefig(output / "verifier_selection.png", dpi=180)
     plt.close(fig)
 
