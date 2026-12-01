@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -44,6 +45,9 @@ LAYER_LABEL = {
     ("recovered", "pooled"): "recovered · pooled quantile",
     ("recovered", "series"): "recovered · per-series quantile (full)",
 }
+# Each figure is drawn for two media: the Medium article (the default) and a printed page, when the book's figure
+# build sets BOOKFIG_MEDIA=print. Only placement that depends on the page size differs between the two.
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
 CREDIT = "Diogo Ribeiro · github.com/DiogoRibeiro7/Medium-Blog · data: FreshRetailNet-50K (Dingdong-Inc, CC BY 4.0)"
 
 plt.rcParams.update(
@@ -206,11 +210,13 @@ def fig3(res: Path, out: Path) -> None:
     x = np.arange(len(LAYERS))
     for ax, tau in zip(axes, ("0.7", "0.9"), strict=True):
         ax.axhline(100 * float(tau), color=INK2, lw=1, ls="--")
+        # On the wide Medium figure the label fits at the right end of the line. In print it would cover the
+        # per-series markers there, so it goes to the left end, above the sales-forecast markers.
         ax.text(
-            len(LAYERS) - 0.5,
+            -0.5 if PRINT else len(LAYERS) - 0.5,
             100 * float(tau) + 1,
             f"target {100 * float(tau):.0f}%",
-            ha="right",
+            ha="left" if PRINT else "right",
             color=INK2,
             fontsize=8.5,
         )

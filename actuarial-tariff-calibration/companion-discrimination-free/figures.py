@@ -17,6 +17,7 @@ Run:  python figures.py
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -52,6 +53,10 @@ CREDIT = ("Figure: Diogo Ribeiro. Data: beMTPL97 and freMTPL2 (CASdatasets). "
           "Code: github.com/DiogoRibeiro7/Medium-Blog/tree/main/actuarial-tariff-calibration")
 
 
+# Each figure is drawn for two media: the Medium article (the default) and a printed page, when the book's figure
+# build sets BOOKFIG_MEDIA=print. Only placement that depends on the page size differs between the two.
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
+
 def credit(fig) -> None:
     fig.text(0.01, 0.005, CREDIT, fontsize=7.5, color=MUTED, ha="left", va="bottom")
 
@@ -75,7 +80,13 @@ def figure_women() -> None:
         for xi, r in zip(x, rows):
             ax.text(xi, r[1] + 0.008, f"{r[1]:.2f}", ha="center", fontsize=7.5, color=INK2)
     axes[0].set_ylabel("share of women in the exposure")
-    axes[0].text(len(g["driver age"]) - 0.6, overall + 0.012, "whole portfolio", fontsize=8, color=INK2, ha="right")
+    if PRINT:
+        # At print size the label above the line would sit on the bar labels: it goes to the empty top right.
+        axes[0].text(len(g["driver age"]) - 0.6, 0.415, "dashed: whole portfolio", fontsize=8, color=INK2, ha="right",
+                     va="top")
+    else:
+        axes[0].text(len(g["driver age"]) - 0.6, overall + 0.012, "whole portfolio", fontsize=8, color=INK2,
+                     ha="right")
     fig.subplots_adjust(left=0.06, right=0.99, top=0.88, bottom=0.2)
     credit(fig)
     fig.savefig(OUT / "fig1_who_the_women_are.png")

@@ -13,6 +13,7 @@ Run after budget_numbers.py (which writes figure_data.json):  python figures.py
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -44,6 +45,9 @@ plt.rcParams.update({
     "figure.facecolor": "white", "axes.facecolor": "white", "savefig.dpi": 170,
 })
 
+# Each figure is drawn for two media: the Medium article (the default) and a printed page, when the book's figure
+# build sets BOOKFIG_MEDIA=print. Only placement that depends on the page size differs between the two.
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
 CODE = "Code: github.com/DiogoRibeiro7/Medium-Blog/tree/main/statistical-process-control"
 SIM = "Simulation."
 LIVELINE = "Data: Liveline Technologies, multi-stage continuous-flow manufacturing process (Kaggle, 2020)."
@@ -185,7 +189,8 @@ def figure_sizes() -> None:
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}"))
     ax.set_xlabel("false-alarm probability to guarantee per score (log scale)")
     ax.set_ylabel("in-control scores needed (log scale)")
-    ax.legend(loc="upper right", fontsize=8.5)
+    # In print the top note reaches the upper right corner, so the legend goes to the empty lower left.
+    ax.legend(loc="lower left" if PRINT else "upper right", fontsize=8.5)
     title(fig, "Distribution-free guarantees: the budget decides how much in-control data you need")
     fig.subplots_adjust(top=0.90, bottom=0.17, left=0.10, right=0.97)
     credit(fig, "Calculation (Wilks 1941): threshold = the largest of n in-control scores.")
