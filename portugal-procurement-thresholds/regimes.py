@@ -38,6 +38,7 @@ THRESHOLDS: dict[str, dict[str, dict[str, float]]] = {
     },
 }
 
+
 def direct_award_limit(family: str, regime: str) -> float:
     """Upper limit (exclusive) for a direct award chosen by value."""
     return THRESHOLDS[regime][family]["direct"]
