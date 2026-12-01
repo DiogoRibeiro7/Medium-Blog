@@ -1,0 +1,73 @@
+name: Reproduce wealth-debt-demand
+
+on:
+  pull_request:
+    paths:
+      - 'wealth-debt-demand/**'
+      - 'data_sources/ecb-distributional-wealth-accounts-2026-12-01.json'
+      - 'data_sources/oecd-household-distribution-sector-debt-2026-12-01.json'
+      - 'data_sources/eurostat-income-consumption-wealth-2026-12-01.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - '.github/workflows/wealth-debt-demand.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'wealth-debt-demand/**'
+      - 'data_sources/ecb-distributional-wealth-accounts-2026-12-01.json'
+      - 'data_sources/oecd-household-distribution-sector-debt-2026-12-01.json'
+      - 'data_sources/eurostat-income-consumption-wealth-2026-12-01.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - '.github/workflows/wealth-debt-demand.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: wealth-debt-demand
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: wealth-debt-demand/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned registry files
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=wealth-debt-demand/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_wages_consumption fig2_wealth_shares fig3_propensity_by_income fig4_claims_and_loans fig5_sectors fig6_debt_and_growth; do
+            test -s "publication_figures/$f.png"
+          done

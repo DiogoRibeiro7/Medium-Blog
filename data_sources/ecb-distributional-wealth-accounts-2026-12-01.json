@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "dataset": "ecb-distributional-wealth-accounts-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "9ab77217ba0778ba82bbb1f2b50f490535a1b645",
+  "record": "datasets/ecb-distributional-wealth-accounts-2026-12-01/metadata.yaml",
+  "folder": "wealth-debt-demand",
+  "target": "wealth-debt-demand/data/ecb-distributional-wealth-accounts-2026-12-01",
+  "files": [
+    {
+      "path": "raw/dwa.csv",
+      "sha256": "514b7d1394b763764fa5d77f0ff4efd9a4edd6c9e4e98f1378e9df1c3759e8a6",
+      "bytes": 9566373,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/ecb-distributional-wealth-accounts-2026-12-01/raw/dwa.csv"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "5eac72c57f134317afce224fde4164a6e4b9ae8db515da7d33b07bdf2fcfb995",
+      "bytes": 1096,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/ecb-distributional-wealth-accounts-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "wealth-debt-demand/fetch.py",
+    "wealth-debt-demand/panel.py"
+  ]
+}

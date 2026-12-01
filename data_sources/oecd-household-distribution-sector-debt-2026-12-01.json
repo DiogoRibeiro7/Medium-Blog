@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-household-distribution-sector-debt-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "9ab77217ba0778ba82bbb1f2b50f490535a1b645",
+  "record": "datasets/oecd-household-distribution-sector-debt-2026-12-01/metadata.yaml",
+  "folder": "wealth-debt-demand",
+  "target": "wealth-debt-demand/data/oecd-household-distribution-sector-debt-2026-12-01",
+  "files": [
+    {
+      "path": "raw/financial_dashboard.csv",
+      "sha256": "099af6371d39fb6613d7e565f1e0bb6c3688258e71d905bd51256288d5e259c7",
+      "bytes": 2182981,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/oecd-household-distribution-sector-debt-2026-12-01/raw/financial_dashboard.csv"
+    },
+    {
+      "path": "raw/income_by_quintile.csv",
+      "sha256": "ee390b0ae9f4dac539d2f48266edb735d939aad8b7a516fcd99b0b04de168b09",
+      "bytes": 5349533,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/oecd-household-distribution-sector-debt-2026-12-01/raw/income_by_quintile.csv"
+    },
+    {
+      "path": "raw/wealth_distribution.csv",
+      "sha256": "68cc5def69127beddc260c2344f7fdc9d211aebdb2d334038cd2598263c4fde7",
+      "bytes": 627646,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/oecd-household-distribution-sector-debt-2026-12-01/raw/wealth_distribution.csv"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "5c516debc2799c0233878aa8519ca06897bd60f26b8a823280851f54e3f5a0ba",
+      "bytes": 2701,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9ab77217ba0778ba82bbb1f2b50f490535a1b645/datasets/oecd-household-distribution-sector-debt-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "wealth-debt-demand/fetch.py",
+    "wealth-debt-demand/panel.py"
+  ]
+}
