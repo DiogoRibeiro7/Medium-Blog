@@ -80,38 +80,32 @@ def spread_labels(ys: list[float], gap: float) -> list[float]:
 def fig_one_future(res: dict, keys: list[str], path: Path):
     st = res["one_future"]["rules"]
     yrs = list(range(2027, 2036))
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.8))
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 6.6))
     for ax, var, title, unit in (
         (axes[0], "pb", "Primary balance", "% of GDP"),
         (axes[1], "debt", "Gross public debt", "% of GDP"),
     ):
         ax.axvspan(2027.5, 2029.5, color=GRID, alpha=0.6, linewidth=0, zorder=0)
-        ends, handles = [], []
+        handles = []
         for k in keys:
             s = st[k][var]
             ys = [s[str(y)] if str(y) in s else s[y] for y in yrs]
             handles += ax.plot(yrs, ys, color=COLOURS[k], linewidth=2, solid_capstyle="round")
-            ends.append(ys[-1])
-        if var == "debt":
-            lo_, hi_ = ax.get_ylim()
-            pos = spread_labels(ends, gap=0.06 * (hi_ - lo_))
-            for k, y0, y1 in zip(keys, ends, pos, strict=True):
-                ax.annotate(SHORT[k], (yrs[-1], y0), xytext=(yrs[-1] + 0.35, y1), fontsize=9, color=INK,
-                            va="center", path_effects=HALO)  # fmt: skip
-        else:
-            ax.legend(handles, [SHORT[k] for k in keys], loc="lower right", fontsize=9, handlelength=1.6)
         ax.set_title(title, pad=10)
         ax.set_ylabel(unit)
-        ax.set_xlim(2026.6, 2040.6 if var == "debt" else 2035.4)
+        ax.set_xlim(2026.6, 2035.4)
         ax.set_xticks(range(2027, 2036, 2))
         ax.spines["bottom"].set_bounds(2027, 2035)
     axes[0].axhline(0, color=INK2, linewidth=0.8)
     axes[0].text(2028.5, axes[0].get_ylim()[1], "2009–2010\nshocks", ha="center", va="top", fontsize=9, color=INK2)
     axes[1].axhline(60, color=INK2, linewidth=0.8, linestyle=(0, (4, 3)))
     axes[1].text(2027.1, 60.4, "60%", fontsize=9, color=INK2, va="bottom")
+    # One legend for both panels, below them: inside a panel it would sit on the lines.
+    fig.legend(handles, [SHORT[k] for k in keys], loc="lower center", ncol=3, fontsize=9.5, handlelength=1.8,
+               bbox_to_anchor=(0.5, 0.06))  # fmt: skip
     fig.suptitle("One bad future, six rules: Portugal's 2008–2010 shocks arrive again in 2027–2029",
                  x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)  # fmt: skip
-    fig.subplots_adjust(left=0.06, right=0.99, top=0.86, bottom=0.12, wspace=0.3)
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.86, bottom=0.27, wspace=0.22)
     note(fig, "Same resampled history for every rule; each rule calibrated to an average primary surplus of 2.5% "
               "in 2028–2035. Source: European Commission, AMECO (autumn 2026); author's model.")  # fmt: skip
     fig.savefig(path / "fig1_one_bad_future.png", dpi=160)
@@ -174,15 +168,16 @@ def fig_tradeoff(res: dict, keys: list[str], path: Path):
             x_, y_ = 100 * m[k]["p_forced_tightening"], m[k][var] * scale
             ax.scatter([x_], [y_], s=110, color=COLOURS[k], edgecolor=SURFACE, linewidth=1.8, zorder=4)
             off = OFFSETS[var].get(k, (9, 4, "left"))
-            ax.annotate(SHORT[k], (x_, y_), xytext=off[:2], textcoords="offset points", fontsize=9, color=INK,
+            label = "Debt rule\n(Portugal's strength)" if k == "debt_pt" else SHORT[k]
+            ax.annotate(label, (x_, y_), xytext=off[:2], textcoords="offset points", fontsize=9, color=INK,
                         ha=off[2], va="center", path_effects=HALO, zorder=5)  # fmt: skip
         ax.set_xlabel("Chance of a tightening of 1 pp or more in a downturn (%)")
         ax.set_ylabel(ylab)
         ax.set_title(title, pad=10)
         ax.set_xlim(-2, 100)
     for ax in axes:
-        ax.text(0.02, 0.03, "Dashed: debt rules, response to debt\nfrom 0 (the fixed surplus) to 0.4",
-                transform=ax.transAxes, va="bottom", fontsize=9, color=INK2)  # fmt: skip
+        ax.text(0.98, 0.97, "Dashed: debt rules, response to debt\nfrom 0 (the fixed surplus) to 0.4",
+                transform=ax.transAxes, ha="right", va="top", fontsize=9, color=INK2)  # fmt: skip
     fig.suptitle("A stronger response to debt buys protection with tightening, and gives up the good outcomes",
                  x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)  # fmt: skip
     fig.subplots_adjust(left=0.07, right=0.98, top=0.86, bottom=0.14, wspace=0.25)
@@ -193,10 +188,10 @@ def fig_tradeoff(res: dict, keys: list[str], path: Path):
 
 
 OFFSETS = {
-    "p90_2035": {"structural": (9, 9, "left"), "debt_pt": (9, -13, "left")},
+    "p90_2035": {"structural": (9, 9, "left"), "debt_pt": (9, -16, "left")},
     "p_at_or_below_60_2035": {
         "rigid": (0, 13, "center"),
-        "debt_pt": (-9, -11, "right"),
+        "debt_pt": (-8, -16, "right"),
         "structural": (9, -11, "left"),
         "spending": (9, -6, "left"),
     },
@@ -232,14 +227,15 @@ def fig_weights(res: dict, keys: list[str], path: Path):
                         path_effects=[pe.withStroke(linewidth=3.5, foreground=SURFACE)])  # fmt: skip
         tri = np.array([_tern((0, 1, 0)), _tern((0, 0, 1)), _tern((1, 0, 0)), _tern((0, 1, 0))])
         ax.plot(tri[:, 0], tri[:, 1], color=INK2, linewidth=1)
-        ax.text(*_tern((1, 0, 0)), "All weight\non debt\n\n", ha="center", va="bottom", fontsize=9, color=INK2)
+        ax.annotate("All weight\non debt", _tern((1, 0, 0)), xytext=(0, 5), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=9, color=INK2)  # fmt: skip
         ax.text(-0.02, -0.06, "All weight on\navoiding a 3% breach", ha="left", va="top", fontsize=9, color=INK2)
         ax.text(1.02, -0.06, "All weight on avoiding\ntightening in a downturn", ha="right", va="top", fontsize=9,
                 color=INK2)  # fmt: skip
         ax.set_title(title, pad=4)
         ax.set_aspect("equal")
         ax.set_xlim(-0.08, 1.08)
-        ax.set_ylim(-0.2, 1.02)
+        ax.set_ylim(-0.2, 1.08)
         ax.axis("off")
     fig.suptitle("Which rule is best depends on how the three risks are weighed",
                  x=0.01, ha="left", fontsize=13, fontweight="bold", color=INK)  # fmt: skip
