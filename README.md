@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-270 top-level folders: 77 belong to 24 series, 111 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 25 not yet sorted.
+271 top-level folders: 77 belong to 24 series, 112 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 25 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -357,6 +357,7 @@ Prices, labour, taxes, growth and elections.
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
 - [`fixed-or-variable/`](fixed-or-variable/) — Fixed or variable: euro-area mortgages replayed for every start month
 - [`football-owner-of-last-resort/`](football-owner-of-last-resort/) — The owner of last resort: who controls Europe's football clubs, and how members lose them
+- [`franchise-relocation/`](franchise-relocation/) — Franchise relocation: US major leagues vs European football
 - [`gdp-life-outcomes/`](gdp-life-outcomes/) — GDP per Capita, Life Expectancy and Basic Services: What Cross-Country Correlations Can and Cannot Identify
 - [`government-spending-gdp-accounting/`](government-spending-gdp-accounting/) — When 60% of GDP Is Not 60% of the Economy
 - [`heat-pump-price-ratio/`](heat-pump-price-ratio/) — The price ratio decides heat pumps: household electricity and gas prices in 25 European countries, 2007–2026
