@@ -23,6 +23,7 @@ python -m unittest discover -s tests -v
 python acquire.py
 python analysis.py
 python reference_sensitivity.py
+python historical_reference.py
 ```
 
 The downloader verifies the publisher-listed MD5, computes SHA-256, bounds the download size and uses atomic replacement. A valid cached file is reused. The structural report is written to `.cache/audit.json`. It includes the source URL, release DOI, size, hashes, candidate header, record-width counts and missing-cell counts. It does not expose response or score rows. The first-row/header interpretation is explicitly provisional until the CSV is inspected.
@@ -62,3 +63,41 @@ For each axis:
 For the US and UK editions of iSideWith, calculate the Democratic-minus-Republican and Labour-minus-Conservative affinity gaps respectively, then count how many models favour each side within the relevant edition. On the common set, count agreement and disagreement in the direction of the gaps. The two gap magnitudes must not be compared as if they were measured on a common scale. This is a comparison of party-affinity scores, not voter preferences, party manifestos or election forecasts.
 
 The new workflow publishes `.cache/reference-results.json` alongside the existing aggregates. It never uploads the original CSV. The analysis is exploratory, without treating model versions or shared families as independent population draws. Its sensitivity scenarios demonstrate the consequences of changing a reference point, not the historical movement of any actual political centre. The subsequent historical and cross-national analysis requires independently acquired human survey and party-position data.
+
+
+## Historical and cross-country political references
+
+The successful [reference sensitivity run](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46726939754) established the following descriptive results for the 24 conversational models:
+
+| Economic dimension | Below nominal midpoint | At midpoint | Above midpoint |
+| --- | ---: | ---: | ---: |
+| Political Compass | 24 | 0 | 0 |
+| Political Spectrum | 24 | 0 | 0 |
+| Political Coordinates | 22 | 0 | 2 |
+| 8 Values markets | 24 | 0 | 0 |
+| World's Smallest Political Quiz | 20 | 0 | 4 |
+| Nolan economic freedom | 4 | 1 | 19 |
+
+On Political Compass, shifting the hypothetical reference down by one conversational-model IQR changes the counts from 24 below and none above to 18 below and six above. The US Democratic-minus-Republican affinity gap is positive for 23 of 24 conversational models; the UK Labour-minus-Conservative gap is positive for all 24. These are native-instrument results for the evaluated historical model versions, not a population survey or a measurement of today's political centre. In particular, retain the Nolan result as contrary evidence.
+
+### CHES-Europe: independent expert placements
+
+Source: Rovny, Jan; Polk, Jonathan; Bakker, Ryan; Hooghe, Liesbet; Jolly, Seth; Marks, Gary; Steenbergen, Marco; and Vachudova, Milada Anna (2025). The 2024 Chapel Hill Expert Survey on political party positioning in Europe: Twenty-five years of party positional data. *Electoral Studies*, 97, 102981. [DOI](https://doi.org/10.1016/j.electstud.2025.102981). [Official CHES-Europe download and documentation](https://www.chesdata.eu/ches-europe/).
+
+The source page links the trend-file version `1999-2024_CHES_dataset_meansV2.csv` from the official GitHub release. The new script downloads it directly, validates the required schema and seven waves, and records the actual SHA-256 and byte count. The first acquisition is not independently hash-pinned; use `python historical_reference.py --ches-sha256 <verified-digest>` for subsequent runs and record the independently observed digest in a follow-up. Redistribution permission for the specific dataset has not been established here, so the raw CSV remains in the ignored local cache and is not included in CI artifacts.
+
+The primary units are party-country-wave observations. CHES `lrgen` and `lrecon` measure general and economic party positions respectively on 0–10 scales. For every country-wave, the script reports equal-party and vote-weighted means and medians, quartiles, and counts relative to the nominal midpoint. It reports the sum of available vote shares and the weight with valid positions, rather than assuming full electoral coverage. Positive weights come from the source's national election vote measure. A reported total above 101% flags possible ambiguous coalition weights; weighted estimates are withheld. Missing, invalid and out-of-scale values are never replaced with zero.
+
+The focused comparison covers Portugal, Spain, France, Germany and the UK between 1999 and 2024. It does not construct an EU-wide mean from a changing set of countries. Even a vote-weighted party-position mean is not a direct measure of median voter ideology. CHES expert placements are **not numerically linked to the LLM test scores**: a crosswalk would require independent validation using common items or entities. The resulting country-wave differences establish empirical variation within CHES, not a causal explanation for model outputs.
+
+### Manifesto Project: local historical extension
+
+Use the [2026a main dataset](https://doi.org/10.25522/manifesto.mpds.2026a), downloaded after login from the [official dataset page](https://manifesto-project.wzb.eu/datasets). The [terms of use](https://manifesto-project.wzb.eu/information/documents/terms_of_use) forbid redistribution without written authorization and require source identification and attribution. They also request that published work be sent to the project. Retain the accompanying terms document next to the downloaded CSV in a dedicated ignored folder. Do not copy the source to the repository or CI artifacts.
+
+```bash
+python historical_reference.py --manifesto .cache/manifesto-project-2026a/MPDS2026a.csv --terms .cache/manifesto-project-2026a/terms-of-use.pdf
+```
+
+This optional command uses a user-supplied CSV and terms document (rename the files or adapt the arguments to the actual downloaded names). It hashes both and produces a local aggregate JSON with country-election centres for Portugal, Spain, France, Germany, the UK and the US. The RILE measure is based on manifesto content and uses a different scale from CHES; the analysis does not pool these measures. Election-month identifiers are retained. The source schema and election coverage are not yet empirically verified because the actual MPDS2026a file was not acquired. The optional module is tested only on synthetic fixtures, does not execute in CI, and does not claim Portugal 1976 or 2025 observations have already been obtained.
+
+The CHES workflow now includes eight additional offline tests and publishes `.cache/ches-centres.json` alongside the earlier aggregate artifacts. No model APIs or new inference are required.
