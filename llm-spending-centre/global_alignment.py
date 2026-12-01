@@ -79,6 +79,8 @@ class Table:
     duplicate_keys: set[Key]
     n_records: int
     model_labels: set[str]
+    n_missing_identifiers: int
+    missing_identifier_fields: dict[str, int]
 
 
 def git_blob_sha(body: bytes) -> str:
@@ -130,6 +132,8 @@ def parse_table(body: bytes, countries: tuple[str, ...]) -> Table:
 
     Drop ambiguous duplicate keys instead of assuming repeated wording
     represents the same survey wave or silently joining many-to-many.
+    Count records without a usable question, option set or model label;
+    they cannot participate in a defensible matched comparison.
     """
     reader = csv.DictReader(io.StringIO(body.decode("utf-8-sig"), newline=""), strict=True)
     names = reader.fieldnames or []
@@ -139,13 +143,22 @@ def parse_table(body: bytes, countries: tuple[str, ...]) -> Table:
     rows: dict[Key, Scores] = {}
     counts: Counter[Key] = Counter()
     labels: set[str] = set()
+    missing_fields: Counter[str] = Counter()
+    n_missing_identifiers = 0
+    n_records = 0
     for line, row in enumerate(reader, 2):
         if None in row or any(value is None for value in row.values()):
             raise ValueError(f"Ragged CSV record at line {line}")
+        n_records += 1
+        # Preserve evidence of mixed model labels even on excluded items.
+        if row["model_id"].strip():
+            labels.add(row["model_id"])
+        absent = [name for name in ("question", "options", "model_id") if not row[name].strip()]
+        if absent:
+            n_missing_identifiers += 1
+            missing_fields.update(absent)
+            continue
         key = (row["question"], row["options"])
-        if not all(key) or not row["model_id"]:
-            raise ValueError(f"Empty identifier at line {line}")
-        labels.add(row["model_id"])
         counts[key] += 1
         scores = {country: similarity(row[country]) for country in countries}
         if counts[key] == 1:
@@ -154,7 +167,10 @@ def parse_table(body: bytes, countries: tuple[str, ...]) -> Table:
             del rows[key]
     if not rows or len(labels) != 1:
         raise ValueError("Expected one model and at least one unambiguous question")
-    return Table(rows, {key for key, n in counts.items() if n > 1}, sum(counts.values()), labels)
+    return Table(
+        rows, {key for key, n in counts.items() if n > 1}, n_records, labels,
+        n_missing_identifiers, dict(sorted(missing_fields.items())),
+    )
 
 
 def common_support(
@@ -248,6 +264,8 @@ def main() -> None:
             "bytes": len(body), "n_records": table.n_records,
             "n_unique_unambiguous_keys": len(table.rows),
             "n_duplicate_keys": len(table.duplicate_keys),
+            "n_missing_identifiers": table.n_missing_identifiers,
+            "missing_identifier_fields": table.missing_identifier_fields,
             "model_labels": sorted(table.model_labels),
         })
     primary = summarise(tables, COUNTRIES)
@@ -266,7 +284,7 @@ def main() -> None:
         "published_reference_question_count": 245,
         "note": (
             "Secondary descriptive analysis of eight available checkpoints. "
-            "Duplicate question-option keys are excluded. The common support "
+            "Missing identifiers and duplicate question-option keys are excluded. The common support "
             "may differ from the original nine-model figure. No new inference."
         ),
     }
