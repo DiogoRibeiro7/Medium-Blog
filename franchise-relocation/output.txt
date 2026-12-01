@@ -1,0 +1,54 @@
+1. The two leagues compared
+  US major leagues (NFL, NBA, MLB, NHL, MLS), 1950-2025: 55 metropolitan relocations in 7,696 franchise-seasons
+    = 7.15 per 1,000 franchise-seasons; one relocation every 140 franchise-seasons
+  European top divisions (big five + Portugal), 1950-2025: 0 top-flight relocations in 8,490 club-seasons
+    the one professional city move in this window (Wimbledon to Milton Keynes, 2003) happened in the second tier
+
+2. Relocation rate by league
+  NFL : 13 relocations, 2,015 franchise-seasons,  6.45 per 1,000, one every 155
+  NBA : 19 relocations, 1,672 franchise-seasons, 11.36 per 1,000, one every 88
+  MLB : 12 relocations, 1,922 franchise-seasons,  6.24 per 1,000, one every 160
+  NHL : 10 relocations, 1,565 franchise-seasons,  6.39 per 1,000, one every 156
+  MLS :  1 relocations, 522 franchise-seasons,  1.92 per 1,000, one every 522
+  England : 0 top-flight relocations, 1,610 club-seasons, 0.00 per 1,000
+  Spain   : 0 top-flight relocations, 1,446 club-seasons, 0.00 per 1,000
+  Italy   : 0 top-flight relocations, 1,412 club-seasons, 0.00 per 1,000
+  Germany : 0 top-flight relocations, 1,134 club-seasons, 0.00 per 1,000
+  France  : 0 top-flight relocations, 1,520 club-seasons, 0.00 per 1,000
+  Portugal: 0 top-flight relocations, 1,368 club-seasons, 0.00 per 1,000
+
+3. US relocations never stopped
+  1950-1969: 20 US/Canada relocations
+  1970-1999: 24 US/Canada relocations
+  2000-2025: 11 US/Canada relocations
+  Since 2008: Seattle to Oklahoma City (NBA, 2008); Atlanta to Winnipeg (NHL, 2011); St. Louis to Los Angeles (NFL, 2016); San Diego to Los Angeles (NFL, 2017); Oakland to Las Vegas (NFL, 2020); Phoenix (Arizona) to Salt Lake City (NHL, 2024); Oakland to Las Vegas (MLB, 2025)
+
+4. Where the moves went: cities that lost and gained
+  Los Angeles was a relocation destination 6 times and an origin 3 times
+  Cities that lost a top-tier team more than once: St. Louis (4), Kansas City (3), Oakland (3), San Diego (3), Los Angeles (3), Philadelphia (2), Washington (2), Milwaukee (2), Seattle (2), Chicago (2), Baltimore (2), Atlanta (2)
+
+5. The guardrails against relocation (score 0-6)
+  NFL : 0/6  (none)
+  NBA : 0/6  (none)
+  MLB : 0/6  (none)
+  NHL : 0/6  (none)
+  MLS : 0/6  (none)
+  England : 5/6  (promotion_relegation, no_territorial_monopoly, no_closed_membership, local_licensing, identity_tied_to_place)
+  Spain   : 6/6  (promotion_relegation, no_territorial_monopoly, no_closed_membership, local_licensing, fan_member_ownership, identity_tied_to_place)
+  Italy   : 5/6  (promotion_relegation, no_territorial_monopoly, no_closed_membership, local_licensing, identity_tied_to_place)
+  Germany : 6/6  (promotion_relegation, no_territorial_monopoly, no_closed_membership, local_licensing, fan_member_ownership, identity_tied_to_place)
+  France  : 5/6  (promotion_relegation, no_territorial_monopoly, no_closed_membership, local_licensing, identity_tied_to_place)
+  Portugal: 6/6  (promotion_relegation, no_territorial_monopoly, no_closed_membership, local_licensing, fan_member_ownership, identity_tied_to_place)
+
+6. The erosion model: when does relocation pay?
+  Parameters (illustrative, in units of a closed-league franchise premium): fan-equity loss = 0.40
+  Relocation pays when the guaranteed-top-flight share g exceeds g* = 0.40
+    US major league (closed, guaranteed tier, no member veto): g=1.00, surplus +0.60 -> relocation pays
+    European club today, open pyramid, member or 50+1 veto: g=0.30, surplus -inf -> relocation impossible (veto)
+    European club, open pyramid, veto removed by a private buyout: g=0.30, surplus -0.10 -> relocation does not pay
+    European club in a closed Super League, no veto: g=1.00, surplus +0.60 -> relocation pays
+
+7. The erosion attempts, and which guardrail each one targets
+  European Super League (April 2021): 12 clubs, a closed league with 15 permanent members immune to relegation; collapsed in ~48 hours after fan protests. Target: promotion/relegation + open membership (sets g to 1).
+  La Liga regular-season game in Miami (Barcelona-Villarreal, planned Dec 2025): would have been the first European league fixture abroad; cancelled Oct 2025 after player, fan and club opposition. Target: the home-and-away territorial principle.
+  Private-equity and fund ownership (see the companion panel european-football-club-control-2026-27): buys out the member veto club by club. Target: fan/member ownership.

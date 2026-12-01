@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "dataset": "sports-franchise-relocation-1950-2025",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "e5947191a31146aeb1fb60cc5a0c213baae05b4d",
+  "record": "datasets/sports-franchise-relocation-1950-2025/metadata.yaml",
+  "folder": "franchise-relocation",
+  "target": "franchise-relocation/data",
+  "files": [
+    {
+      "path": "raw/relocations.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/e5947191a31146aeb1fb60cc5a0c213baae05b4d/datasets/sports-franchise-relocation-1950-2025/raw/relocations.csv",
+      "bytes": 2693,
+      "sha256": "dc041a280e9a3cb3b9b99e4b1809beb31bd791ec14bd7616ea9fec9c256a6277"
+    },
+    {
+      "path": "raw/league_sizes.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/e5947191a31146aeb1fb60cc5a0c213baae05b4d/datasets/sports-franchise-relocation-1950-2025/raw/league_sizes.csv",
+      "bytes": 1174,
+      "sha256": "14c5b8901ffb889633ec11ef7aa810d542c80391aefe0e87c2ab7cb98b9de1b9"
+    },
+    {
+      "path": "raw/guardrails.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/e5947191a31146aeb1fb60cc5a0c213baae05b4d/datasets/sports-franchise-relocation-1950-2025/raw/guardrails.csv",
+      "bytes": 450,
+      "sha256": "505cae84e1eb946b82014f8d1e3d2eb4aa02a695affd77ee8be5478d267d984d"
+    }
+  ]
+}
