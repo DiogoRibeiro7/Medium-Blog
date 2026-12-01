@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dataset": "world-bank-wgi-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "b41876fb412c475307715e1fffdfb95fbc55441a",
+  "record": "datasets/world-bank-wgi-2026-12-01/metadata.yaml",
+  "folder": "eu-funds-absorption",
+  "target": "eu-funds-absorption/data/world-bank-wgi-2026-12-01",
+  "files": [
+    {
+      "path": "raw/manifest.json",
+      "sha256": "1b302811f797eee644be2b46543254dfc38593690066549b1928ad6b3998668b",
+      "bytes": 2360,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/world-bank-wgi-2026-12-01/raw/manifest.json"
+    },
+    {
+      "path": "raw/wgi_cc_est.json",
+      "sha256": "785d459f0175ef395b6722c55bd332bf0e3db8638d49c8ec190b4244778d2e85",
+      "bytes": 1466324,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/world-bank-wgi-2026-12-01/raw/wgi_cc_est.json"
+    },
+    {
+      "path": "raw/wgi_ge_est.json",
+      "sha256": "d319ef9e019480f86909fcb6befa40ffb77046e2c69f43905c08421a360b58ef",
+      "bytes": 1483413,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/world-bank-wgi-2026-12-01/raw/wgi_ge_est.json"
+    },
+    {
+      "path": "raw/wgi_ge_se.json",
+      "sha256": "293cfc5750af669b9ecaa768d9fba30037436596113b13a949f54935073c6f59",
+      "bytes": 1468996,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/world-bank-wgi-2026-12-01/raw/wgi_ge_se.json"
+    },
+    {
+      "path": "raw/wgi_rl_est.json",
+      "sha256": "fc1541725fb019f4baf97c1993c6f66c3b109424d60be9df50af422bd49bef5b",
+      "bytes": 1408417,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/world-bank-wgi-2026-12-01/raw/wgi_rl_est.json"
+    },
+    {
+      "path": "raw/wgi_rq_est.json",
+      "sha256": "929e2b1b6ce727aa950815f4c6dbcd6a59690407c9f8634b1ce780148e28c263",
+      "bytes": 1448434,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/world-bank-wgi-2026-12-01/raw/wgi_rq_est.json"
+    }
+  ],
+  "consumers": [
+    "eu-funds-absorption/fetch.py",
+    "eu-funds-absorption/panel.py"
+  ]
+}

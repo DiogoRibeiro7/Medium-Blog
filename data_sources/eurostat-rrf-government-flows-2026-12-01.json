@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-rrf-government-flows-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "b41876fb412c475307715e1fffdfb95fbc55441a",
+  "record": "datasets/eurostat-rrf-government-flows-2026-12-01/metadata.yaml",
+  "folder": "eu-funds-absorption",
+  "target": "eu-funds-absorption/data/eurostat-rrf-government-flows-2026-12-01",
+  "files": [
+    {
+      "path": "raw/gov_rrf_fa.json",
+      "sha256": "6323af5b59523db10684bc946193eb250043642ad69b7373293ce24903a0a3e4",
+      "bytes": 133483,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/eurostat-rrf-government-flows-2026-12-01/raw/gov_rrf_fa.json"
+    },
+    {
+      "path": "raw/gov_rrf_use.json",
+      "sha256": "c5153d448e3ae41059e6ad015124fcab5be5b77e1fe5d608ff9c22f7a73c3e39",
+      "bytes": 82004,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/eurostat-rrf-government-flows-2026-12-01/raw/gov_rrf_use.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "73e2caa48672c85d255347af30c10f2e40107e00846275a7d13df707ec5936b6",
+      "bytes": 1027,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/eurostat-rrf-government-flows-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "eu-funds-absorption/fetch.py",
+    "eu-funds-absorption/panel.py"
+  ]
+}
