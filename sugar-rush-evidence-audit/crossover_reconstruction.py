@@ -99,6 +99,8 @@ class ThreeConditionMoments:
 
     n is the common number of participants with all three condition
     summaries, not the number enrolled or the number of observations.
+    Require n >= 4 so any feasible 3x3 sample covariance has enough
+    centred-data degrees of freedom; smaller samples have rank constraints.
     SDs are marginal sample SDs, not standard errors of group means.
     """
 
@@ -107,8 +109,8 @@ class ThreeConditionMoments:
     sds: Triple
 
     def __post_init__(self) -> None:
-        if type(self.n) is not int or self.n < 2:
-            raise ValueError("n must be an integer >= 2")
+        if type(self.n) is not int or self.n < 4:
+            raise ValueError("three-condition reconstruction requires integer n >= 4")
         means = _triple(self.means, "means")
         sds = _triple(self.sds, "sds")
         if min(sds) <= 0.0:

@@ -66,7 +66,7 @@ class ThreeConditionTests(unittest.TestCase):
             self.assertGreaterEqual(v[0][0] * v[1][1] - v[0][1] ** 2, -1e-12)
 
     def test_invalid_inputs_fail_closed(self) -> None:
-        for n in (1, 0, True, 2.5):
+        for n in (1, 0, 2, 3, True, 2.5):
             with self.subTest(n=n), self.assertRaises(ValueError):
                 ThreeConditionMoments(n, (1.0, 2.0, 3.0), (1.0, 1.0, 1.0))
         with self.assertRaises(ValueError):

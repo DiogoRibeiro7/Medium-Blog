@@ -78,7 +78,8 @@ All files are derived analytical outputs; raw evidence remains in the pinned dat
 method for a complete-case, three-condition repeated-measures comparison.
 It does not contain primary-trial numerical outcomes. In the fixed order
 (target, comparator A, comparator B), supply participant-level condition
-means, marginal SDs and the number of complete triples. Supply all three
+means, marginal SDs and the number of complete triples (at least four;
+smaller samples impose additional sample covariance rank constraints). Supply all three
 within-participant correlations explicitly. The module checks positive
 semidefiniteness, computes the two raw mean differences and their full
 2-by-2 covariance, and enumerates feasible sensitivity scenarios without
