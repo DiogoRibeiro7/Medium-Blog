@@ -13,7 +13,7 @@ The [data registry source proposal](https://github.com/DiogoRibeiro7/data/blob/d
 
 The aggregate CSV contains published results rather than a new experiment. The underlying retakes cannot be treated as independent model observations. Do not combine numerical scores from unrelated political instruments or compare models with a manifesto scale without a validated common mapping.
 
-## Reproduce the acquisition and structural audit
+## Reproduce the acquisition and analysis
 
 Python 3.12+; standard library only.
 
@@ -21,11 +21,21 @@ Python 3.12+; standard library only.
 cd llm-spending-centre
 python -m unittest discover -s tests -v
 python acquire.py
+python analysis.py
 ```
 
 The downloader verifies the publisher-listed MD5, computes SHA-256, bounds the download size and uses atomic replacement. A valid cached file is reused. The structural report is written to `.cache/audit.json`. It includes the source URL, release DOI, size, hashes, candidate header, record-width counts and missing-cell counts. It does not expose response or score rows. The first-row/header interpretation is explicitly provisional until the CSV is inspected.
 
-GitHub Actions runs the unit tests and acquisition and publishes only the audit JSON, not the CSV. The next analysis commit must use the observed schema and check coverage of the corrected model list. No quantitative political results are claimed by this acquisition step.
+The acquisition workflow passed on 1 December 2026 ([run 46723971854](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46723971854)). It verified 62,985 source bytes, SHA-256 `d01c467d951fab84f0124ea46b420b212ffb9589a2dc995d2d647c439709a235`, and 957 nonempty five-column records. The observed header is `model name,test,score type,mean,std`.
+
+The descriptive analysis checks the independently obtained SHA-256, rejects duplicate model/test/dimension identifiers and reports absent or invalid numeric values. Its output, `.cache/descriptive-results.json`, contains:
+
+- Coverage by entity label and metric, including candidates for the two restored Mistral labels.
+- Native-scale medians, quartiles and means for each test/score-type combination.
+- The between-entity standard deviation of published means divided by the RMS of reported retake standard deviations, on the same valid subset. This is a descriptive variability ratio, not a significance test.
+- Pairwise Spearman correlations over the intersection of entity labels with valid means; ties use average ranks. Score direction is retained as published. Constant or insufficient samples produce null, rather than a spurious zero correlation.
+
+GitHub Actions runs the tests and both scripts, publishing only the structural audit and aggregate analysis JSON, not the input CSV. All outputs are deterministic for the pinned source. The initial analysis includes all source entity labels (possibly random-reference and intentionally aligned controls alongside ordinary models). It must not be interpreted as a sample of conversational models alone. Published instrument scales and model roles need separate confirmation before estimating political direction. In particular, Rozado reports that base-model response quality makes comparisons of base and conversational models inconclusive; the [Nolan Test](https://doi.org/10.1371/journal.pone.0306621) also yielded a different diagnosis from most other tests. Neither result should be discarded.
 
 ## Analysis decisions
 

@@ -1,4 +1,4 @@
-name: LLM centre source acquisition
+name: LLM centre source analysis
 
 on:
   pull_request:
@@ -26,11 +26,15 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Acquire and audit the pinned secondary data
         run: python acquire.py
-      - name: Publish structural audit only
+      - name: Compute descriptive native-scale results
+        run: python analysis.py
+      - name: Publish structural audit and aggregate results
         uses: actions/upload-artifact@v4
         with:
-          name: llm-centre-source-audit
-          path: llm-spending-centre/.cache/audit.json
+          name: llm-centre-source-analysis
+          path: |
+            llm-spending-centre/.cache/audit.json
+            llm-spending-centre/.cache/descriptive-results.json
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 30
