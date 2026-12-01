@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-271 top-level folders: 77 belong to 24 series, 112 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 25 not yet sorted.
+272 top-level folders: 77 belong to 24 series, 112 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 26 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -433,6 +433,7 @@ Add these folders to `projects.yml`.
 - [`oecd-health-spending-outcomes/`](oecd-health-spending-outcomes/) — OECD health spending and outcomes
 - [`org-chart-blind-tester/`](org-chart-blind-tester/) — Blind testers, anchored testers and testers from another model family
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
+- [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?
 - [`research/`](research/)
