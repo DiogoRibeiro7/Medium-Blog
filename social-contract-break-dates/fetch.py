@@ -10,16 +10,18 @@ to an external-reference record in the data registry (DiogoRibeiro7/data):
   repository at one commit (WID pre-tax top 1% shares, the 2018 World Wealth and Income Database
   fiscal-income shares, and the GSS interpersonal-trust series).
 * ``ec-ameco-autumn-2026-2026-11-27.json``: the AMECO bulk file, autumn 2026 release, as re-issued on
-  27 November 2026 (shared with europe-pay-ratchet). This folder first pinned the 24 November
-  re-issue; the two differ only in general government revenue, so ALCD0 and ZUTN are unchanged.
+  27 November 2026 (shared with europe-pay-ratchet), read from the stored snapshot
+  ``datasets/ec-ameco-autumn-2026-2026-11-27`` in the data registry at a fixed commit. This folder
+  first pinned the 24 November re-issue; the two differ only in general government revenue, so
+  ALCD0 and ZUTN are unchanged.
 * ``oecd-union-density-life-expectancy.json``: two OECD SDMX responses (trade union density and life
   expectancy at birth) retrieved on 28 November 2026.
 * ``anes-time-series-cumulative-1948-2016.json``: the ANES cumulative data file as packaged in the
   anesr R package, at one commit.
 
 No bytes are committed here. A file already present with the right checksum is not downloaded again.
-The GitHub files are immutable at their commits; the AMECO and OECD URLs serve the current release,
-so a newer release changes the checksum and stops the run until the pin is moved.
+The GitHub files, including the AMECO snapshot, are immutable at their commits. The OECD URLs serve
+the current vintage, so an OECD revision changes the checksum and stops the run until the pin is moved.
 """
 
 from __future__ import annotations

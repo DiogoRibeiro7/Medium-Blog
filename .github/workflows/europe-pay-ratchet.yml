@@ -51,7 +51,8 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Fetch the pinned external files
-        # AMECO and the OECD serve only their current release; a new release stops this step.
+        # AMECO comes from a snapshot in the data registry and cannot change; the OECD serves only its
+        # current vintage, so an OECD revision stops this step.
         run: python fetch.py
 
       - name: Rerun the analysis and compare with the committed output

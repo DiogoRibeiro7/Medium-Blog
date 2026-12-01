@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "dataset": "ec-ameco-autumn-2026",
-  "layer": "external",
+  "dataset": "ec-ameco-autumn-2026-2026-11-27",
+  "layer": "canonical",
   "repository": "DiogoRibeiro7/data",
-  "commit": "a30885eff850f57eca9adf3bc786dbb16f4bd904",
-  "record": "external/ec-ameco-autumn-2026/metadata.yaml",
+  "commit": "572cdcfcfb36cef234c471f33108b89cd1983853",
+  "record": "datasets/ec-ameco-autumn-2026-2026-11-27/metadata.yaml",
   "folder": "portugal-fiscal-reaction",
   "target": "portugal-fiscal-reaction",
   "retrieved": "2026-12-01",
-  "note": "AMECO is replaced at every Commission forecast; a hash mismatch means a newer release. Moved on 2026-12-01 from the first autumn 2026 issue (members dated 2026-11-16, no longer served) to the re-issue of 27 November 2026; the three consumers reproduce their committed summaries exactly.",
+  "note": "Stored snapshot of AMECO's ameco0.zip (autumn 2026 release, re-issued 27 November 2026) in the data registry, read at a fixed commit, so a new Commission release cannot change or stop this run. Until 2026-12-01 this contract pinned the live Commission URL; the bytes are the same.",
   "files": [
     {
       "path": "raw/ameco0.zip",
-      "url": "https://ec.europa.eu/economy_finance/db_indicators/ameco/documents/ameco0.zip",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/572cdcfcfb36cef234c471f33108b89cd1983853/datasets/ec-ameco-autumn-2026-2026-11-27/raw/ameco0.zip",
       "bytes": 7358991,
       "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
       "release": "Autumn 2026 economic forecast, re-issued (member AMECO16.TXT dated 2026-11-27)"
