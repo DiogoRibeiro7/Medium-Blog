@@ -15,6 +15,11 @@ Contracts, all in ../data_sources/:
 * eurostat-regional-employment-pt.json: Eurostat serves identical bytes for identical data, so the pin is the
   SHA-256 of the file.
 
+Since 1 December 2026 the three contracts are canonical: each file's ``url`` is an exact response stored in
+the data registry (datasets/<source>-2026-12-01) at a fixed commit, and ``source_url`` is the live query it
+came from. A revision of the live API therefore cannot change or stop this run. ``--record`` still downloads
+from the live queries, for a maintainer who wants to move to a new vintage (which then gets a new snapshot).
+
 Nothing is committed here: data/ is rebuilt at each run and ignored by git.
 """
 
@@ -86,7 +91,8 @@ def plan() -> list[dict]:
         out.append(
             {
                 "rel": rel,
-                "url": ine_url(code, dims),
+                "url": ine.get(rel, {}).get("url") or ine_url(code, dims),
+                "source": ine_url(code, dims),
                 "kind": "ine",
                 "expected": ine.get(rel, {}).get("data_sha256"),
                 "meta": {"indicator": code, "about": about},
@@ -95,13 +101,23 @@ def plan() -> list[dict]:
     for label in INE_SHARED:
         rel = f"data/raw/{label}.json"
         f = shared[rel]
-        out.append({"rel": rel, "url": f["url"], "kind": "ine_shared", "expected": f["content_sha256"], "meta": None})
+        out.append(
+            {
+                "rel": rel,
+                "url": f["url"],
+                "source": f.get("source_url", f["url"]),
+                "kind": "ine_shared",
+                "expected": f["content_sha256"],
+                "meta": None,
+            }
+        )
     for label, dataset, query, about in EUROSTAT:
         rel = f"data/raw/{label}.json"
         out.append(
             {
                 "rel": rel,
-                "url": eurostat_url(dataset, query),
+                "url": eu.get(rel, {}).get("url") or eurostat_url(dataset, query),
+                "source": eurostat_url(dataset, query),
                 "kind": "eurostat",
                 "expected": eu.get(rel, {}).get("sha256"),
                 "meta": {"dataset": dataset, "query": query, "about": about},
@@ -131,7 +147,7 @@ def record() -> int:
                 {
                     "path": it["rel"],
                     **it["meta"],
-                    "url": it["url"],
+                    "url": it["source"],
                     "ine_last_updated": payload[0].get("DataUltimoAtualizacao"),
                     "periods": len(payload[0]["Dados"]),
                     "data_sha256": ine_data_hash(payload),
@@ -143,7 +159,7 @@ def record() -> int:
                 {
                     "path": it["rel"],
                     **it["meta"],
-                    "url": it["url"],
+                    "url": it["source"],
                     "eurostat_updated": json.loads(body).get("updated"),
                     "bytes": len(body),
                     "sha256": hashlib.sha256(body).hexdigest(),

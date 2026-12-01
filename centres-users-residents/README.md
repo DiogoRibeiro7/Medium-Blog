@@ -33,7 +33,7 @@ Two external sources in the data registry [DiogoRibeiro7/data](https://github.co
 - `external/ine-portugal-centre-users-homes`: nine INE responses (`0011654` in-commuting, `0012650` employees, `0013366` tourist beds, `0013249` dwellings completed). Contract: [`../data_sources/ine-portugal-centre-users-homes.json`](../data_sources/ine-portugal-centre-users-homes.json).
 - `external/ine-portugal-municipal-infrastructure`: 18 of its INE responses (population, census housing and commuting, prices, rents, enrolment, hospital beds), checked against [`../data_sources/ine-portugal-municipal-infrastructure.json`](../data_sources/ine-portugal-municipal-infrastructure.json).
 
-INE stamps every response with its extraction time, so INE pins are content hashes (SHA-256 of the indicator code, INE's last-update date and the data block). `fetch.py` stops if any hash differs; `--accept-revision` lets a run continue on a new vintage. All 34 responses were retrieved on 23 November 2026. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
+INE stamps every response with its extraction time, so INE pins are content hashes (SHA-256 of the indicator code, INE's last-update date and the data block). `fetch.py` stops if any hash differs. The responses were first retrieved on 23 November 2026. Since 1 December 2026 the files are read from exact copies stored in the data registry (`datasets/<source>-2026-12-01` in DiogoRibeiro7/data) at a fixed commit, so a revision of the live API no longer changes or stops a run; each contract keeps the live query as `source_url`. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
 
 ## Reproduce
 
