@@ -5,7 +5,7 @@ on:
     paths:
       - 'social-contract-break-dates/**'
       - 'data_sources/owid-datasets-inequality-and-trust.json'
-      - 'data_sources/ec-ameco-autumn-2026-2026-11-24.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27.json'
       - 'data_sources/oecd-union-density-life-expectancy.json'
       - 'data_sources/anes-time-series-cumulative-1948-2016.json'
       - '.github/workflows/social-contract-break-dates.yml'
@@ -15,7 +15,7 @@ on:
     paths:
       - 'social-contract-break-dates/**'
       - 'data_sources/owid-datasets-inequality-and-trust.json'
-      - 'data_sources/ec-ameco-autumn-2026-2026-11-24.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27.json'
       - 'data_sources/oecd-union-density-life-expectancy.json'
       - 'data_sources/anes-time-series-cumulative-1948-2016.json'
       - '.github/workflows/social-contract-break-dates.yml'

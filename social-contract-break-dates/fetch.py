@@ -9,8 +9,9 @@ to an external-reference record in the data registry (DiogoRibeiro7/data):
 * ``owid-datasets-inequality-and-trust.json``: three CSV files of the Our World in Data datasets
   repository at one commit (WID pre-tax top 1% shares, the 2018 World Wealth and Income Database
   fiscal-income shares, and the GSS interpersonal-trust series).
-* ``ec-ameco-autumn-2026-2026-11-24.json``: the AMECO bulk file, autumn 2026 release, as re-issued on
-  24 November 2026.
+* ``ec-ameco-autumn-2026-2026-11-27.json``: the AMECO bulk file, autumn 2026 release, as re-issued on
+  27 November 2026 (shared with europe-pay-ratchet). This folder first pinned the 24 November
+  re-issue; the two differ only in general government revenue, so ALCD0 and ZUTN are unchanged.
 * ``oecd-union-density-life-expectancy.json``: two OECD SDMX responses (trade union density and life
   expectancy at birth) retrieved on 28 November 2026.
 * ``anes-time-series-cumulative-1948-2016.json``: the ANES cumulative data file as packaged in the
@@ -36,7 +37,7 @@ HERE = Path(__file__).resolve().parent
 SOURCES = HERE.parent / "data_sources"
 CONTRACTS = [
     "owid-datasets-inequality-and-trust.json",
-    "ec-ameco-autumn-2026-2026-11-24.json",
+    "ec-ameco-autumn-2026-2026-11-27.json",
     "oecd-union-density-life-expectancy.json",
     "anes-time-series-cumulative-1948-2016.json",
 ]
