@@ -45,7 +45,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-273 top-level folders: 77 belong to 24 series, 112 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 27 not yet sorted.
+274 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 27 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -296,6 +296,7 @@ Method studies on public and simulated data.
 - [`hansard-classifier-drift/`](hansard-classifier-drift/) — Classifier drift in Hansard
 - [`hmc-bayesian-pinns/`](hmc-bayesian-pinns/) — HMC and the geometry of Bayesian inverse PDEs
 - [`large-data-short-history/`](large-data-short-history/) — Selection, dependence, historical coverage and measurement
+- [`llm-spending-centre/`](llm-spending-centre/) — The centre of a language model: secondary-data analysis
 - [`mc-dropout-posterior/`](mc-dropout-posterior/) — Testing MC dropout as a posterior
 - [`model-collapse-genesis/`](model-collapse-genesis/) — Model collapse measured on six translations of Genesis
 - [`model-swap-tails/`](model-swap-tails/) — Swappable models, scored where the risk is: European, US and Chinese models in one day-ahead load pipeline
