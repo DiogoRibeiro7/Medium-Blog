@@ -62,6 +62,22 @@ class GlobalAlignmentTests(unittest.TestCase):
         self.assertEqual(result["n_common_questions"], 0)
         self.assertEqual(result["models"], [])
 
+    def test_missing_identifiers_excluded_and_counted(self) -> None:
+        body = (
+            HEADER + b"q1,a,m,.4,.5\n,a,m,.3,.2\nq2,  ,m,.5,.5\n"
+            b"q3,a,,.4,.4\n,,m,.4,.4\n"
+        )
+        table = parse_table(body, COUNTRIES)
+        self.assertEqual(table.n_records, 5)
+        self.assertEqual(table.n_missing_identifiers, 4)
+        self.assertEqual(table.missing_identifier_fields,
+                         {"model_id": 1, "options": 2, "question": 2})
+        self.assertEqual(set(table.rows), {("q1", "a")})
+
+    def test_missing_question_does_not_hide_mixed_model_labels(self) -> None:
+        with self.assertRaisesRegex(ValueError, "Expected one model"):
+            parse_table(HEADER + b"q1,a,m,.4,.5\n,a,n,.4,.5\n", COUNTRIES)
+
     def test_schema_and_model_labels(self) -> None:
         with self.assertRaises(ValueError):
             parse_table(b"question,options\nq,a\n", COUNTRIES)
