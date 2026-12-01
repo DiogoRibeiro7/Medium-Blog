@@ -21,7 +21,7 @@ python figures.py                # publication_figures/fig1 ... fig7
 Nothing is stored here. Four contracts in [`../data_sources`](../data_sources) pin each file by URL, size and SHA-256, and point to records in the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data)):
 
 - `owid-datasets-inequality-and-trust.json`: WID pre-tax top 1% income shares, the 2018 World Wealth and Income Database fiscal-income shares (a check) and the GSS interpersonal-trust series, from the Our World in Data datasets repository at one commit.
-- `ec-ameco-autumn-2026-2026-11-24.json`: AMECO (European Commission), adjusted wage share `ALCD0` and unemployment rate `ZUTN`; West Germany up to 1990.
+- `ec-ameco-autumn-2026-2026-11-27.json`: AMECO (European Commission), autumn 2026 release as re-issued on 27 November 2026; adjusted wage share `ALCD0` and unemployment rate `ZUTN`, West Germany up to 1990. (The folder first pinned the 24 November re-issue, which the Commission no longer serves; the two series are identical in both.)
 - `oecd-union-density-life-expectancy.json`: OECD trade union density (`DF_TUD`) and life expectancy at birth (`DF_LE`), retrieved 28 November 2026.
 - `anes-time-series-cumulative-1948-2016.json`: the ANES cumulative file 1948-2016, as packaged in the `anesr` R package at one commit.
 
