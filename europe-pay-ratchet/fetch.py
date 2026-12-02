@@ -10,11 +10,12 @@ to a record in the data registry (DiogoRibeiro7/data):
   27 November 2026, read from the stored snapshot ``datasets/ec-ameco-autumn-2026-2026-11-27`` at a
   fixed commit (not from the Commission's live URL).
 * ``oecd-trade-union-density-eu12.json``: one OECD SDMX response, trade union density for the twelve
-  countries, 1960-2025, retrieved on 30 November 2026.
+  countries, 1960-2025, retrieved on 30 November 2026, read from the stored snapshot
+  ``datasets/oecd-trade-union-density-eu12-2026-12-02`` at a fixed commit (not from the live OECD API).
 
 No bytes are committed here. A file already present with the right checksum is not downloaded again.
-The AMECO snapshot cannot change. The OECD URL serves the current vintage, so an OECD revision changes
-its checksum and stops the run until the pin is moved.
+Both snapshots are immutable, so a new AMECO or OECD release changes nothing here. --accept-revision
+only matters if a contract is pointed at a live URL again.
 """
 
 from __future__ import annotations

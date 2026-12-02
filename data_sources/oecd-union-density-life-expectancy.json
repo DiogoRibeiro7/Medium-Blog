@@ -1,30 +1,32 @@
 {
   "schema_version": 1,
-  "dataset": "oecd-union-density-life-expectancy",
-  "layer": "external",
+  "dataset": "oecd-union-density-life-expectancy-2026-12-02",
+  "layer": "canonical",
   "repository": "DiogoRibeiro7/data",
-  "commit": "cca1c100327362bdf4a3b9fd41f0971296a10085",
-  "record": "external/oecd-union-density-life-expectancy/metadata.yaml",
+  "commit": "3afb2bd1d6d53bc7ee563c37fc2e28676233caf7",
+  "record": "datasets/oecd-union-density-life-expectancy-2026-12-02/metadata.yaml",
   "folder": "social-contract-break-dates",
   "target": "social-contract-break-dates/data",
-  "retrieved": "2026-11-28",
-  "note": "The OECD serves only the current vintage; a hash mismatch means a revision (run fetch.py with --accept-revision to proceed and expect different numbers).",
+  "retrieved": "2026-12-02",
+  "note": "Exact OECD SDMX responses stored in the data registry as oecd-union-density-life-expectancy-2026-12-02 and read at a fixed commit, so an OECD revision cannot change or stop this run. Until 2026-12-02 they came from the live API (source_url), retrieved on 2026-11-28, and on 2026-12-02 the live API still returned the same bytes.",
+  "consumers": [
+    "social-contract-break-dates/fetch.py",
+    "social-contract-break-dates/panel.py"
+  ],
   "files": [
     {
       "path": "external/tud.csv",
-      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TUD_CBC@DF_TUD,1.0/USA+GBR+AUT+BEL+DNK+FIN+FRA+DEU+ITA+NLD+NOR+SWE+CHE.TUD.PT_SAL?startPeriod=1960&endPeriod=2024&format=csvfile",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3afb2bd1d6d53bc7ee563c37fc2e28676233caf7/datasets/oecd-union-density-life-expectancy-2026-12-02/raw/external/tud.csv",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TUD_CBC@DF_TUD,1.0/USA+GBR+AUT+BEL+DNK+FIN+FRA+DEU+ITA+NLD+NOR+SWE+CHE.TUD.PT_SAL?startPeriod=1960&endPeriod=2024&format=csvfile",
       "bytes": 58395,
       "sha256": "c4b76973876f0a64f278647a3e5543159e387d39f405899162ddfd87b7a02928"
     },
     {
       "path": "external/le.csv",
-      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_LE,1.1/USA+GBR+AUT+BEL+DNK+FIN+FRA+DEU+ITA+NLD+NOR+SWE+CHE.A.LFEXP.Y.Y0._T.......?startPeriod=1960&endPeriod=2024&format=csvfile",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3afb2bd1d6d53bc7ee563c37fc2e28676233caf7/datasets/oecd-union-density-life-expectancy-2026-12-02/raw/external/le.csv",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.HD,DSD_HEALTH_STAT@DF_LE,1.1/USA+GBR+AUT+BEL+DNK+FIN+FRA+DEU+ITA+NLD+NOR+SWE+CHE.A.LFEXP.Y.Y0._T.......?startPeriod=1960&endPeriod=2024&format=csvfile",
       "bytes": 78897,
       "sha256": "e8d4eaa099fc754d9505a59478b8512a5d48c362940ee5c3c3f99215952f96bd"
     }
-  ],
-  "consumers": [
-    "social-contract-break-dates/fetch.py",
-    "social-contract-break-dates/panel.py"
   ]
 }

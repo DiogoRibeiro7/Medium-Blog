@@ -15,13 +15,14 @@ to an external-reference record in the data registry (DiogoRibeiro7/data):
   first pinned the 24 November re-issue; the two differ only in general government revenue, so
   ALCD0 and ZUTN are unchanged.
 * ``oecd-union-density-life-expectancy.json``: two OECD SDMX responses (trade union density and life
-  expectancy at birth) retrieved on 28 November 2026.
+  expectancy at birth) retrieved on 28 November 2026, read from the stored snapshot
+  ``datasets/oecd-union-density-life-expectancy-2026-12-02`` at a fixed commit.
 * ``anes-time-series-cumulative-1948-2016.json``: the ANES cumulative data file as packaged in the
   anesr R package, at one commit.
 
 No bytes are committed here. A file already present with the right checksum is not downloaded again.
-The GitHub files, including the AMECO snapshot, are immutable at their commits. The OECD URLs serve
-the current vintage, so an OECD revision changes the checksum and stops the run until the pin is moved.
+Every file, including the AMECO and OECD snapshots, is immutable at its commit, so a new release
+changes nothing here. --accept-revision only matters if a contract is pointed at a live URL again.
 """
 
 from __future__ import annotations
