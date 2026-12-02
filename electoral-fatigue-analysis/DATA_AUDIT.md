@@ -48,11 +48,13 @@ prove that none exists in another verified archive.
    Gustafsson (2026), REPDEM Basic and Election datasets, version 2026.10.
    [Release announcement](https://repdem.org/index.php/2026/10/16/new-data-release-october-2026/).
    Licence/redistribution and file hashes are not yet established.
-2. **ParlGov 2024** — independent overlap validation and possible historical
+2. **ParlGov 2024** — overlapping-source consistency checks and possible historical
    source supplement. [Stable release](https://doi.org/10.7910/DVN/2VZ5ZC)
    covers elections and cabinets through June 2023 according to the
    [provider announcement](https://www.parlgov.org/2024/08/12/parlgov-2024-released/).
-   It cannot independently cover all 2024–2025 outcomes. Inspect exact
+   It cannot cover all 2024–2025 outcomes. REPDEM draws on ParlGov, so
+   agreement is not independent confirmation; verify selected cases against
+   official national election/cabinet records. Inspect exact
    Dataverse version/file terms, identity crosswalk, codebook and hashes.
 3. **Historical macro coverage** — WDI snapshot above is insufficient before
    1995 and outside its 33 requested geographies. First inspect any archived
@@ -104,3 +106,23 @@ in the platform; article-specific joins and statistical analysis stay here.
   audit; canonical metadata does not establish a deployed analytical vintage.
 - Economic coverage, source equivalence, release timing and coalition/party
   lineage remain untested. No causal, predictive or policy result is implied.
+
+## Acquisition progress
+
+[Source registration PR #336](https://github.com/DiogoRibeiro7/data/pull/336)
+and [acquisition implementation PR #338](https://github.com/DiogoRibeiro7/data/pull/338)
+are merged. The acquisition code supports version-specific capture and
+integrity receipts; no completed live capture receipt was observed for
+the #338 merge commit. The connector does not expose a workflow-dispatch
+action. Run the registry's manual
+[Electoral source acquisition — ParlGov workflow](https://github.com/DiogoRibeiro7/data/actions/workflows/electoral-source-acquisition.yml)
+and inspect its plan and receipt before accepting source bytes. REPDEM's
+local research access gate, exact full-profile inventory and discrepancy
+between October release-page and September election-codebook coverage
+remain unresolved.
+
+The current companion implements the normalized-history builder and
+deterministic tests only. Source-specific normalization, country-roster
+decisions, actual source acquisition and verified macro inputs remain
+prerequisites for a real panel. No data snapshot or empirical result is
+implied by merging the implementation.
