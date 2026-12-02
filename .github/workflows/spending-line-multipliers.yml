@@ -1,0 +1,75 @@
+name: Reproduce spending-line-multipliers
+
+on:
+  pull_request:
+    paths:
+      - 'spending-line-multipliers/**'
+      - 'data_sources/eurostat-government-spending-lines-2026-12-02.json'
+      - 'data_sources/eurostat-government-subsector-accounts-2026-12-01.json'
+      - 'data_sources/eurostat-government-spending-gdp-2026-11-28.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/ec-ameco-vintages-2011-2021.json'
+      - '.github/workflows/spending-line-multipliers.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'spending-line-multipliers/**'
+      - 'data_sources/eurostat-government-spending-lines-2026-12-02.json'
+      - 'data_sources/eurostat-government-subsector-accounts-2026-12-01.json'
+      - 'data_sources/eurostat-government-spending-gdp-2026-11-28.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/ec-ameco-vintages-2011-2021.json'
+      - '.github/workflows/spending-line-multipliers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: spending-line-multipliers
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: spending-line-multipliers/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned registry files
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=spending-line-multipliers/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_what_was_cut fig2_seasonal_adjustment fig3_horizon_paths fig4_two_year_ledger fig5_cuts_and_increases fig6_consumption fig7_forecast_errors fig8_annual_benefits fig9_thresholds; do
+            test -s "publication_figures/$f.png"
+          done

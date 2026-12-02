@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-government-spending-lines-2026-12-02",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "1fb3eeaa8d1fbfb6df4be1f8c4958b17884f26c1",
+  "record": "datasets/eurostat-government-spending-lines-2026-12-02/metadata.yaml",
+  "folder": "spending-line-multipliers",
+  "target": "spending-line-multipliers/data/eurostat-government-spending-lines-2026-12-02",
+  "files": [
+    {
+      "path": "raw/gov_10q_ggnfa.json",
+      "sha256": "b1a4676e2acc1f333a3010a0317eb13d41cec03d05dda40bb1ce736fd372464b",
+      "bytes": 787040,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1fb3eeaa8d1fbfb6df4be1f8c4958b17884f26c1/datasets/eurostat-government-spending-lines-2026-12-02/raw/gov_10q_ggnfa.json"
+    },
+    {
+      "path": "raw/namq_10_gdp.json",
+      "sha256": "c222a53de600180637d9f85e4b0ddf88b9c4f167cc8bbba9b570e0cb18bbb6bc",
+      "bytes": 763413,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1fb3eeaa8d1fbfb6df4be1f8c4958b17884f26c1/datasets/eurostat-government-spending-lines-2026-12-02/raw/namq_10_gdp.json"
+    },
+    {
+      "path": "raw/gov_10a_exp.json",
+      "sha256": "a65451d3c23f4129707407a6d64afd0bff7c356f12f320ecec4b1f29c17799be",
+      "bytes": 406755,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1fb3eeaa8d1fbfb6df4be1f8c4958b17884f26c1/datasets/eurostat-government-spending-lines-2026-12-02/raw/gov_10a_exp.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "475ee7ff7ba35990943ebc027c320bd8184b1ac2d0f817eda73fdb2a6689477c",
+      "bytes": 3015,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1fb3eeaa8d1fbfb6df4be1f8c4958b17884f26c1/datasets/eurostat-government-spending-lines-2026-12-02/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "spending-line-multipliers/fetch.py",
+    "spending-line-multipliers/panel.py"
+  ]
+}

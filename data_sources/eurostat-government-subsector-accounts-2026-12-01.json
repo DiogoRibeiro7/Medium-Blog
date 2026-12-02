@@ -41,6 +41,8 @@
   ],
   "consumers": [
     "social-security-surplus/fetch.py",
-    "social-security-surplus/panel.py"
+    "social-security-surplus/panel.py",
+    "spending-line-multipliers/fetch.py",
+    "spending-line-multipliers/panel.py"
   ]
 }
