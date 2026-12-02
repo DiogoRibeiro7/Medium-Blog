@@ -151,3 +151,44 @@ restricted local outputs to the public repository or CI artifacts. Ordinary
 CI runs only the synthetic unit tests for this module. The frozen observational
 and synthetic publication outputs are unchanged.
 
+## Experimental recovery: construct-level covariance sensitivity
+
+`construct_dependence.py` combines only explicitly selected and harmonized
+endpoints within each report/cohort/construct using equal weights. It uses
+the root-mean-variance standardizer sqrt((s0²+s1²)/2); the result is
+uncorrected, not the historical bias-corrected estimator or delta_z.
+Under bivariate normal complete-pair data, a first-order delta method
+accounts for uncertainty in both the mean difference and its estimated
+standardizer. The supplied within-person r interval determines a quadratic
+plug-in variance sensitivity range. Neither a reconstructed r nor a
+scenario is an independently known population correlation.
+
+For fixed marginal standard errors and endpoint weights, arbitrary PSD
+cross-endpoint correlation matrices give sharp algebraic bounds on the
+SE of their weighted average (polygon inequality and triangle inequality).
+The code reports the independence benchmark, the PSD-only bounds and a
+conservative upper envelope over the supplied within-person r ranges.
+These are conditional first-order approximations, not exact confidence
+coverage guarantees or empirical estimates of cross-endpoint covariance.
+Do not interpret the lower SE bound as evidence of precision. The module
+does not pool cohorts, mix constructs, compute historical review weights,
+or apply clinical equivalence tests.
+
+The optional local CSV columns are
+`report_id,cohort_id,construct,endpoint_id,n_complete_assumed,mean_target,sd_target,mean_comparator,sd_comparator,rho_reference,rho_lower,rho_upper`.
+The caller must validate cohort linkage, select endpoints without using
+their observed direction, harmonize signs, and document complete-case n
+and correlation provenance. No default correlations or primary data are
+provided. Run locally on authorized inputs only:
+
+```bash
+python -m unittest discover -s tests -p test_construct_dependence.py -v
+python construct_dependence.py --source /path/to/authorized-local-endpoints.csv \
+  --output results/experimental_construct_audit.json
+```
+
+The local result includes a source SHA-256 and is created without
+overwriting existing evidence. Do not upload restricted results or private
+inputs to public CI. Only synthetic tests are run in ordinary CI. The
+frozen publication outputs and existing analysis pipeline are unchanged.
+
