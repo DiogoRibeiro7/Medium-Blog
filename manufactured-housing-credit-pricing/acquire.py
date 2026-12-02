@@ -5,12 +5,18 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import os
 import tempfile
+import zipfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import TextIO
+from urllib.error import HTTPError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -29,6 +35,8 @@ LAR_FIELDS = frozenset({
 })
 LENDER_FIELDS = frozenset({"YEAR", "LEI", "NAMET", "ORG", "NAMEOR"})
 BLOCK_SIZE = 1024 * 1024
+LAR_MEMBER = "2019_public_lar_three_year_pipe.txt"
+MAX_LAR_UNCOMPRESSED_BYTES = 16 * 1024 * BLOCK_SIZE
 
 
 @dataclass(frozen=True)
@@ -43,11 +51,12 @@ class Source:
 
 SOURCES = (
     Source(
-        "hmda-2019-manufactured.csv",
-        "https://ffiec.cfpb.gov/v2/data-browser-api/view/nationwide/csv"
-        "?years=2019&construction_methods=2",
-        "2019 three-year browser dataset; advertised freeze 2022-12-31",
-        600 * BLOCK_SIZE,
+        "2019_public_lar_three_year_pipe.zip",
+        # Exact URL in CFPB HMDA_Data_Science_Kit/download_scripts/download_hmda.sh.
+        "https://s3.amazonaws.com/cfpb-hmda-public/prod/three-year-data/2019/"
+        "2019_public_lar_three_year_pipe.zip",
+        "2019 three-year national LAR; advertised freeze 2022-12-31",
+        2048 * BLOCK_SIZE,
     ),
     Source(
         "avery-2018-2025.xlsx",
@@ -65,10 +74,38 @@ def sha256_file(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def lar_header(path: Path) -> dict[str, str]:
-    """Validate a CSV header and normalize the documented open-end alias."""
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        columns = next(csv.reader(stream), [])
+@contextmanager
+def lar_stream(
+    path: Path, *, archive: bool | None = None
+) -> Iterator[tuple[TextIO, str]]:
+    """Read the exact publisher archive member without extracting raw records.
+
+    Plain CSV is supported for small offline fixtures. Explicit archive=True
+    validates newly downloaded temporary files that do not yet have a suffix.
+    """
+    is_archive = path.suffix.lower() == ".zip" if archive is None else archive
+    if not is_archive:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            yield stream, ","
+        return
+    with zipfile.ZipFile(path) as zipped:
+        members = [member for member in zipped.infolist() if member.filename == LAR_MEMBER]
+        if len(members) != 1:
+            raise ValueError(f"Expected exactly one {LAR_MEMBER} in LAR archive")
+        member = members[0]
+        if member.is_dir() or not 0 < member.file_size <= MAX_LAR_UNCOMPRESSED_BYTES:
+            raise ValueError("Invalid LAR archive member size")
+        # No archive extraction; reading to EOF in analysis checks the ZIP CRC.
+        with zipped.open(member) as binary, io.TextIOWrapper(
+            binary, encoding="utf-8-sig", newline=""
+        ) as stream:
+            yield stream, "|"
+
+
+def lar_header(path: Path, *, archive: bool | None = None) -> dict[str, str]:
+    """Validate the public LAR header and normalize its open-end alias."""
+    with lar_stream(path, archive=archive) as (stream, delimiter):
+        columns = next(csv.reader(stream, delimiter=delimiter), [])
     if len(set(columns)) != len(columns):
         raise ValueError("Duplicate LAR columns")
     missing = LAR_FIELDS.difference(columns)
@@ -102,8 +139,10 @@ def validate_file(path: Path, source: Source) -> None:
     """Check size and expected format; full row validation is in analysis.py."""
     if not 0 < path.stat().st_size <= source.max_bytes:
         raise ValueError(f"Invalid source size: {source.filename}")
-    if source.filename.endswith(".csv"):
-        lar_header(path)
+    if source.filename.endswith(".zip"):
+        lar_header(path, archive=True)
+    elif source.filename.endswith(".csv"):
+        lar_header(path, archive=False)
     else:
         lender_sheet(path)
 
@@ -172,6 +211,8 @@ def acquire(cache: Path, source: Source, *, live: bool = False) -> dict:
                 "sha256": sha256_file(temp),
             }
         validate_file(temp, source)
+        if source.filename.endswith(".zip"):
+            receipt["archive_member"] = LAR_MEMBER
         receipt_temp.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         # A partial publication fails closed on subsequent verification.
         if path.exists() or receipt_file.exists():
@@ -179,6 +220,11 @@ def acquire(cache: Path, source: Source, *, live: bool = False) -> dict:
         temp.replace(path)
         receipt_temp.replace(receipt_file)
         return verify(cache, source)
+    except HTTPError as exc:
+        # Preserve provider status and asset identity; do not retry access denial.
+        raise RuntimeError(
+            f"{source.filename}: HTTP {exc.code} from {source.url}"
+        ) from exc
     finally:
         temp.unlink(missing_ok=True)
         receipt_temp.unlink(missing_ok=True)
@@ -190,6 +236,7 @@ def main() -> None:
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
     for source in SOURCES:
+        print(f"Acquiring or verifying {source.filename}: {source.url}", flush=True)
         result = acquire(args.cache, source, live=args.live)
         print(f"{source.filename}: {result['bytes']} bytes; SHA-256 {result['sha256']}")
 
