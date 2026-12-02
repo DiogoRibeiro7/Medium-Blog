@@ -1,4 +1,4 @@
-"""Draw the three figures of the article into figures/.
+"""Draw the three figures of the article and its featured image into figures/.
 
 Usage: python figures.py
 """
@@ -6,6 +6,7 @@ Usage: python figures.py
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import matplotlib
@@ -16,6 +17,10 @@ import numpy as np  # noqa: E402
 from mpmath import mp, mpf  # noqa: E402
 
 import xx_series_core as core  # noqa: E402
+
+# Each figure is drawn for two media: the Medium article (the default) and a printed page, when the book's figure
+# build sets BOOKFIG_MEDIA=print. Only placement that depends on the page size differs between the two.
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
 
 OUT = Path(__file__).resolve().parent / "figures"
 OUT.mkdir(exist_ok=True)
@@ -73,21 +78,18 @@ def figure1():
     x = np.linspace(1.004, 5.0, 2000)
     ax1.plot(x, S(x), color=INK, lw=2.0)
     ax1.set_yscale("log")
-    ax1.set_ylim(2, 1200)
+    ax1.set_ylim(*((1.2, 1500) if PRINT else (2, 1200)))
     ax1.set_xlim(1, 5)
     for lev in (3.0, ASTAR, 4.0, 49.0):
         ax1.axhline(lev, color=INK2, lw=0.9, ls=(0, (4, 3)))
     ax1.text(2.0, 49 * 1.08, "$a$ = 49: roots 1.021 and 3.723", fontsize=9.5, color=INK2, ha="left", va="bottom")
-    ax1.text(
-        4.95,
-        30,
-        "lower levels, bottom up:\n$a$ = 3, no solution\n$a = a^*$ ≈ 3.514, one double root\n$a$ = 4, roots 1.401 and 2",
-        fontsize=9.5,
-        color=INK2,
-        ha="right",
-        va="top",
-        linespacing=1.5,
-    )
+    lower = "lower levels, bottom up:\n$a$ = 3, no solution\n$a = a_0$ ≈ 3.514, one double root\n$a$ = 4, roots 1.401 and 2"
+    if PRINT:
+        # At print size the block would reach down to the three lower levels: it goes to the empty top left, and the
+        # axis gains room at both ends so that it clears the label of level 49 and the fold label clears level 3.
+        ax1.text(1.22, 1400, lower, fontsize=9.5, color=INK2, ha="left", va="top", linespacing=1.4)
+    else:
+        ax1.text(4.95, 30, lower, fontsize=9.5, color=INK2, ha="right", va="top", linespacing=1.5)
     for a, col in ((4.0, BLUE), (49.0, ORANGE)):
         r1, r2 = roots_float(a)
         ax1.plot([r1, r2], [a, a], "o", ms=8, color=col, mec=SURFACE, mew=2, zorder=5)
@@ -95,7 +97,7 @@ def figure1():
     ax1.annotate(
         "fold at $x_0$ ≈ 1.663",
         (X0, ASTAR),
-        xytext=(X0 + 0.35, 2.35),
+        xytext=(X0 + 0.35, 1.45 if PRINT else 2.35),
         fontsize=9.5,
         color=INK,
         arrowprops={"arrowstyle": "-", "color": INK2, "lw": 0.8},
@@ -119,11 +121,15 @@ def figure1():
     ax2.set_xscale("log")
     ax2.set_xlim(3, 1.2e6)
     ax2.set_ylim(0.9, 8.4)
-    ax2.text(ASTAR * 1.25, X0, "fold ($a^*$, $x_0$)", fontsize=9.5, color=INK, va="center")
+    ax2.text(ASTAR * 1.25, X0, "fold ($a_0$, $x_0$)", fontsize=9.5, color=INK, va="center")
     ax2.set_xlabel("$a$, log scale")
     ax2.set_ylabel("root")
     ax2.set_title("Two roots that meet at the fold", loc="left")
-    ax2.legend(loc="upper left", fontsize=9)
+    if PRINT:
+        # At print size the legend covers the curves wherever it sits inside the panel: it goes below the panel.
+        ax2.legend(loc="upper left", bbox_to_anchor=(0.0, -0.2), fontsize=9)
+    else:
+        ax2.legend(loc="upper left", fontsize=9)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     caption(fig, "Computed with mpmath; code: Medium-Blog/xx-series-without-w (figures.py).")
     fig.savefig(OUT / "fig1_fold_and_roots.png", dpi=200)
@@ -180,7 +186,7 @@ def figure2():
         color=ORANGE,
         label="Newton in $x$: the first step lands at $x \\leq 1$",
     )
-    ax.text(0.057, band + 0.55, "left the domain", color=INK, fontsize=9.5)
+    ax.text(0.057, band + (1.1 if PRINT else 0.55), "left the domain", color=INK, fontsize=9.5)
     ax.axvline(X0 - 1, color=INK2, lw=1.0, ls=(0, (4, 3)))
     ax.text((X0 - 1) * 1.05, 10.3, "fold $x_0$", color=INK, fontsize=9.5)
     for r, lab in ((x1, "$x_1$"), (x2, "$x_2$")):
@@ -192,7 +198,11 @@ def figure2():
     ax.set_xlabel("starting point, shown as $x_{\\mathrm{start}} - 1$ on a log scale")
     ax.set_ylabel("Newton steps to convergence")
     ax.set_title("$a = 49$: left of the fold, the coordinate decides whether Newton's method survives", loc="left")
-    ax.legend(loc="upper right", fontsize=9.5)
+    if PRINT:
+        # At print size the legend would sit on the row of crosses: it goes below the panel.
+        ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.2), fontsize=9.5)
+    else:
+        ax.legend(loc="upper right", fontsize=9.5)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     caption(
         fig,
@@ -213,7 +223,7 @@ def figure3():
     ax1.plot(a_fix[~att], x2s[~att] - 1, color=ORANGE, lw=1.4, ls=(0, (4, 3)), label="fixed point $x_2$, repelling")
     a_cyc = np.geomspace(APD * 1.0005, 1e8, 160)
     cyc = [core.two_cycle(a) for a in a_cyc]
-    ax1.plot(a_cyc, [float(p - 1) for p, _, _ in cyc], color=BLUE, label="two-cycle $p < q$")
+    ax1.plot(a_cyc, [float(p - 1) for p, _, _ in cyc], color=BLUE, label="two-cycle $u < v$")
     ax1.plot(a_cyc, [float(q - 1) for _, q, _ in cyc], color=BLUE)
     a_dots = np.geomspace(ASTAR * 1.01, 1e8, 70)
     for a in a_dots:
@@ -224,20 +234,24 @@ def figure3():
         ax1.plot([a, a], [x - 1, y - 1], "o", ms=3.2, color=INK, zorder=4)
     ax1.plot([], [], "o", ms=3.2, color=INK, label="iterates after 6,000 steps")
     ax1.axvline(APD, color=INK2, lw=1.0, ls=(0, (4, 3)))
-    ax1.text(APD * 1.3, 4e4, "$a_{PD}$ ≈ 63.91", color=INK, fontsize=9.5)
+    ax1.text(APD * 1.3, 4e4, "$a_p$ ≈ 63.91", color=INK, fontsize=9.5)
     ax1.set_xscale("log")
     ax1.set_yscale("log")
     ax1.set_xlabel("$a$, log scale")
     ax1.set_ylabel("$x - 1$, log scale")
-    ax1.set_title("$x \\leftarrow (a(x-1))^{1/x}$ settles on a two-cycle above $a_{PD}$", loc="left")
-    ax1.legend(loc="lower left", fontsize=8.8)
+    ax1.set_title("$x \\leftarrow (a(x-1))^{1/x}$ settles on a two-cycle above $a_p$", loc="left")
+    if PRINT:
+        # At print size a legend in the lower left covers the lower branch of the cycle: it goes below the panel.
+        ax1.legend(loc="upper left", bbox_to_anchor=(0.0, -0.2), fontsize=8.8)
+    else:
+        ax1.legend(loc="lower left", fontsize=8.8)
 
     a_m = np.geomspace(ASTAR * 1.0005, APD, 80)
     m_fix = [float(1 / (r - 1) - math.log(r)) for r in (roots_float(a)[1] for a in a_m)]
     a_c = np.geomspace(APD * 1.0005, 1e50, 200)
     m_c = [float(core.two_cycle(a)[2]) for a in a_c]
     ax2.plot(np.log(a_m), m_fix, color=ORANGE, label="fixed point $x_2$: $1/(x_2-1) - \\ln x_2$")
-    ax2.plot(np.log(a_c), m_c, color=BLUE, label="two-cycle: $(1/(p-1) - \\ln q)\\,(1/(q-1) - \\ln p)$")
+    ax2.plot(np.log(a_c), m_c, color=BLUE, label="two-cycle: $(1/(u-1) - \\ln v)\\,(1/(v-1) - \\ln u)$")
     a_as = np.geomspace(1e4, 1e50, 120)
     ax2.plot(
         np.log(a_as),
@@ -250,7 +264,7 @@ def figure3():
     ax2.axhline(-1, color=INK, lw=1.0)
     ax2.axhline(0, color=INK2, lw=0.8)
     ax2.axvline(math.log(APD), color=INK2, lw=1.0, ls=(0, (4, 3)))
-    ax2.text(math.log(APD) * 1.04, 0.86, "$a_{PD}$", color=INK, fontsize=9.5)
+    ax2.text(math.log(APD) / 1.04, 0.75, "$a_p$", color=INK, fontsize=9.5, ha="right")
     ax2.text(1.32, -1.08, "−1", color=INK, fontsize=9.5, va="top")
     ax2.set_xscale("log")
     ax2.set_xticks([1.5, 2, 3, 5, 10, 20, 50, 100])
@@ -264,7 +278,8 @@ def figure3():
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     caption(
         fig,
-        "Fixed point and cycle from Newton's method in 30-digit arithmetic; dots from iterating in double precision.",
+        "Fixed point from Newton's method in 30-digit arithmetic, two-cycle in 60-digit arithmetic, dots from iterating in double"
+        " precision.",
     )
     fig.savefig(OUT / "fig3_bifurcation.png", dpi=200)
     plt.close(fig)
@@ -272,6 +287,10 @@ def figure3():
 
 # ------------------------------------------------------------------ featured image (no text, dark ground)
 def featured():
+    if PRINT:
+        # The featured image is Medium's preview picture, not a figure of the argument: a printed page has no use for
+        # it, so the print build draws nothing here and the book keeps to figures 1 to 3.
+        return
     ground = "#0d1321"
     fig = plt.figure(figsize=(12, 6.75), facecolor=ground)
     ax = fig.add_axes((0, 0, 1, 1), facecolor=ground)

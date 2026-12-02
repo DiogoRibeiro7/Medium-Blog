@@ -8,7 +8,7 @@ from __future__ import annotations
 import math
 import random
 
-from mpmath import exp, findroot, iv, lambertw, log, mp, mpf, pi, sqrt
+from mpmath import exp, findroot, lambertw, log, mp, mpf, pi, sqrt
 
 import xx_series_core as core
 
@@ -315,7 +315,6 @@ for k, X in encl.items():
     print(f"{k:7s} {d[:52]}   ({len(d.replace('.', '')) - 1} digits shared by both ends)")
 for k, w in widths.items():
     print(f"widths {k:7s}", ", ".join(mp.nstr(t, 2) for t in w))
-iv.dps = 15
 
 # ------------------------------------------------------------------ 12. complex solutions
 section("12. Complex solutions of z^z = a(z - 1), a = 49")

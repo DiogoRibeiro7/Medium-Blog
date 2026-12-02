@@ -12,7 +12,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 
 **The fold.**
 - F is strictly convex on (1, ∞), with its minimum at x₀ = 1.66288612806066…, where (x₀ − 1)(1 + ln x₀) = 1.
-- The threshold is a₀ = S(x₀) = 3.51423074500409…: no solution for a < a₀ (and none for a ≤ 0), a double root at a₀, two roots x₁ < x₀ < x₂ above it.
+- The threshold is a₀ = S(x₀) = 3.51423074500409…. With the convention x > 0, under which the sum converges only for x > 1: no solution for a < a₀ (in particular none for a ≤ 0), a double root at a₀, two roots x₁ < x₀ < x₂ above it. Outside that convention, negative integers x = −m (m ≥ 2) give isolated convergent values S(−m) = (−1)^(m+1)/(m^m (m + 1)), printed in section 1 of the output.
 - a = 4 has the exact root x₂ = 2; at a = 49 the roots are 1.020842479151133 and 3.722774083278374.
 
 **Newton's method.**
@@ -20,7 +20,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 - In s = ln(x − 1) the function stays convex on the whole real line and Newton converges from every start left of the fold (0 failures; 5 steps from s = −40 at a = 49).
 - Theorem: Newton in s for the small root and in x for the large root converge globally with error bounds M₁ = 0.0110848 and M₂ = 0.103612 at a = 49; the guaranteed counts to 1e-16 (3 and 5 steps) are the true ones.
 
-**Rearrangements.** At a simple root r, a smooth rearrangement x = φ(x) with x − φ(x) = q(x)(F(x) − ln a) has multiplier 1 − q(r)F′(r). Every rearrangement whose q stays bounded at the fold, including g, G, ψ and χ below, has multiplier 1 there. Newton's method is the exception: its q = 1/F′ blows up at the fold, and at the double root its multiplier is 1/2.
+**Rearrangements.** At a simple root r, a smooth rearrangement x = φ(x) with x − φ(x) = q(x)(F(x) − ln a) has multiplier 1 − q(r)F′(r). As a comes down to a₀, every rearrangement whose q stays bounded near the fold, including g, G, ψ and χ below, has multipliers tending to 1 at both roots. Newton's method is the exception: its q = 1/F′ blows up at the fold, and at the double root its multiplier is 1/2.
 - g(x) = 1 + xˣ/a finds only the small root; its inverse G(x) = exp W(ln a + ln(x − 1)) finds only the large one.
 - χ(x) = (ln a + ln(x − 1))/ln x converges to the large root for every a > a₀.
 - ψ(x) = (a(x − 1))^(1/x) period-doubles at aₚ = 63.9065589… (xₚ = 3.8573348…, where F′ = 2). Its two-cycle has multiplier 0 at a = 407.53, −0.278 at 1000, −0.9906 at 10³⁰ and −0.9943 at 10⁵⁰, approaching −1 like −1 + 1/((3/2) ln a + (1/2) ln((3/2) ln a)) without reaching it on a grid up to 10¹⁵ and at 10²⁰, 10³⁰, 10⁵⁰.
@@ -33,7 +33,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 
 **Complex solutions of zᶻ = 49(z − 1).** The iteration z ← exp(W₀(ln a + Log(z − 1) + 2πim)) finds one solution per integer m; with the small real root they match the argument-principle counts in every rectangle tested (22 and 88; none in the left half-plane).
 
-**Corrections to the earlier article** (section 13 of the output): Proposition 3 holds for every k > 1 (argument-principle checks at k = 1.2 and 1.4); 62 terms of the Taylor series of W at 0.3 already give eight digits; at k = k_min(1 + 10⁻¹²) the factor for an error in ln k is 1/p ≈ 4.29 × 10⁵.
+**Corrections to the earlier article** (section 13 of the output): Proposition 3 holds for every k > 1. The proof is the sharpened last step of its proof, set out in the update note at the end of the published xˣ = 49 article; the argument-principle checks at k = 1.2 and 1.4, both in (1, e^(1/e)), agree with it; 62 terms of the Taylor series of W at 0.3 already give eight digits; at k = k_min(1 + 10⁻¹²) the factor for an error in ln k is 1/p ≈ 4.29 × 10⁵.
 
 ## Files
 

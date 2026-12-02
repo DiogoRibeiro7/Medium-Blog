@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mpmath import exp, iv, lambertw, log, mp, mpf  # noqa: E402
+from mpmath import exp, iv, lambertw, log, mp, mpc, mpf  # noqa: E402
 
 import xx_series_core as core  # noqa: E402
 
@@ -99,13 +99,20 @@ class TestSeriesOfTheSmallRoot(unittest.TestCase):
 
 class TestEnclosures(unittest.TestCase):
     def test_enclosures_contain_the_values(self):
+        before = iv.dps
         encl, _ = core.certified_constants()
+        self.assertEqual(iv.dps, before)  # the caller's interval precision is left as it was
         x0, astar = core.fold()
         xs, apd = core.period_doubling()
         x1, x2, _, _ = core.roots(49)
-        for key, val in (("x0", x0), ("a*", astar), ("x*", xs), ("a_PD", apd), ("x1(49)", x1), ("x2(49)", x2)):
-            self.assertIn(iv.mpf(val), encl[key] + iv.mpf([-1e-35, 1e-35]))
-        iv.dps = 15
+        with core.interval_dps(60):
+            for key, val in (("x0", x0), ("a*", astar), ("x*", xs), ("a_PD", apd), ("x1(49)", x1), ("x2(49)", x2)):
+                self.assertIn(iv.mpf(val), encl[key] + iv.mpf([-1e-35, 1e-35]))
+
+    def test_G_is_the_inverse_of_g_for_complex_points(self):
+        with mp.workdps(30):
+            z = mpc(2.5, 0.7)
+            self.assertLess(abs(core.g(core.G(z, 49), 49) - z), mpf(10) ** -25)
 
 
 class TestComplex(unittest.TestCase):

@@ -10,6 +10,7 @@ Everything here uses mpmath, so the printed numbers do not depend on the platfor
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from fractions import Fraction
 
 from mpmath import exp, findroot, inf, iv, lambertw, log, mp, mpc, mpf, nsum, pi, quad, sqrt
@@ -131,9 +132,14 @@ def g(x, a):
 
 
 def G(x, a, m=0):
-    """Inverse of g: x = exp(W(ln a + ln(x - 1) + 2 pi i m)). Attracts the large root (m = 0)."""
-    w = lambertw(log(a) + log(x - 1) + 2j * pi * m)
-    return exp(w) if m != 0 else exp(w.real)
+    """Inverse of g: x = exp(W(ln a + ln(x - 1) + 2 pi i m)). Attracts the large root (m = 0).
+
+    For real x > 1 with m = 0 and a real argument above -1/e the value is real; otherwise it is complex.
+    """
+    arg = log(a) + log(x - 1)
+    if m:
+        arg += 2j * pi * m
+    return exp(lambertw(arg))
 
 
 def psi(x, a):
@@ -165,7 +171,7 @@ def period_doubling():
 
 
 def two_cycle(a):
-    """The two-cycle p < q of psi for a > a_PD, and its multiplier."""
+    """The two-cycle p < q of psi for a > a_PD (u < v in the article), and its multiplier."""
     out_dps = mp.dps
     with mp.workdps(max(out_dps, 40) + 20):
         a = mpf(a)
@@ -276,8 +282,23 @@ def interval_newton(f, df, lo, hi, steps=8):
     return X, widths
 
 
+@contextmanager
+def interval_dps(dps):
+    """Set mpmath's interval precision for a block and restore the caller's afterwards."""
+    old = iv.dps
+    iv.dps = dps
+    try:
+        yield
+    finally:
+        iv.dps = old
+
+
 def certified_constants():
-    iv.dps = 60
+    with interval_dps(60):
+        return _certified_constants()
+
+
+def _certified_constants():
     one = iv.mpf(1)
     X0, w0 = interval_newton(lambda x: (x - 1) * (1 + iv.log(x)) - 1, lambda x: 2 + iv.log(x) - one / x, mpf("1.5"), mpf(2))
     Xs, ws = interval_newton(lambda x: iv.log(x) - one / (x - 1) - 1, lambda x: one / x + one / (x - 1) ** 2, mpf("3.5"), mpf("4.5"))
@@ -306,11 +327,11 @@ def to_mpf(t):
     return t
 
 
-def common_digits(X):
-    """Decimal digits shared by both ends of an interval."""
-    with mp.workdps(iv.dps + 10):
-        lo = mp.nstr(to_mpf(X.a), iv.dps, strip_zeros=False)
-        hi = mp.nstr(to_mpf(X.b), iv.dps, strip_zeros=False)
+def common_digits(X, dps=60):
+    """Decimal digits shared by both ends of an interval, compared at dps digits."""
+    with mp.workdps(dps + 10):
+        lo = mp.nstr(to_mpf(X.a), dps, strip_zeros=False)
+        hi = mp.nstr(to_mpf(X.b), dps, strip_zeros=False)
     k = 0
     while k < min(len(lo), len(hi)) and lo[k] == hi[k]:
         k += 1
