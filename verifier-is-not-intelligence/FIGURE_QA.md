@@ -7,3 +7,10 @@ Original [research workflow run](https://github.com/DiogoRibeiro7/Medium-Blog/ac
 - Review cost: 35 + 90q minutes; break-even with 60 minutes is q = 25/90 ≈ 27.8%. The parameters are illustrative.
 
 The analytical scenarios and CSV calculations are unchanged. The regenerated images must be reviewed before publication. This is a mathematical demonstration, not an empirical evaluation of current language models.
+
+## Repository standards correction
+
+The permanent Medium figures and CSVs are retained in figures/ and results/
+from the exact reviewed artifact, with a checksum manifest. No data are
+reacquired. The existing analysis now also supports the print layout convention
+through BOOKFIG_MEDIA. See the folder README for offline verification.

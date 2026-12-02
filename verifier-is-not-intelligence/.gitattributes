@@ -1,0 +1,2 @@
+# The small generated CSV tables are ordinary text; preserve the reviewed LF bytes.
+results/*.csv -filter -diff -merge -text
