@@ -278,7 +278,7 @@ def fig4() -> None:
     title(
         fig,
         "The big rooms of Ibiza, 1973-2025",
-        "Two of the oldest sites changed hands after closing and reopened under the Ushuaïa group of the Matutes family",
+        "The Ku and Space sites closed, changed hands and reopened under the Ushuaïa group of the Matutes family",
     )
     source(
         fig,
