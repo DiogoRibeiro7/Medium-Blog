@@ -21,7 +21,7 @@ python figures.py                # publication_figures/fig1 ... fig3
 Nothing is stored here. Two contracts pin six files by URL, size and SHA-256 at fixed commits of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data)):
 
 - [`../data_sources/detroit-berlin-techno-heritage-2026-12-02.json`](../data_sources/detroit-berlin-techno-heritage-2026-12-02.json): five tables compiled by hand on 2 December 2026 (dataset `detroit-berlin-techno-heritage-2026-12-02`, commit `2dc3af8`), every row with its source URL;
-- [`../data_sources/house-techno-origins-and-earnings-2026-12-01-detroit-population.json`](../data_sources/house-techno-origins-and-earnings-2026-12-01-detroit-population.json): Detroit's census population, reused from the house-and-techno dataset at its pinned commit `bccfde5` instead of being compiled again.
+- [`../data_sources/house-techno-origins-and-earnings-2026-12-01-detroit-population.json`](../data_sources/house-techno-origins-and-earnings-2026-12-01-detroit-population.json): Detroit's census population, reused from the house-and-techno dataset at registry commit `7efa169` (after its source-URL corrections) instead of being compiled again.
 
 ## Scripts
 
