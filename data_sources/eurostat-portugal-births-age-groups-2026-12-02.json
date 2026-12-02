@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-portugal-births-age-groups-2026-12-02",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "3161e1172102f78197a5c36156fdaa30e1a5b286",
+  "record": "datasets/eurostat-portugal-births-age-groups-2026-12-02/metadata.yaml",
+  "folder": "portugal-rave-decade",
+  "target": "portugal-rave-decade/data",
+  "files": [
+    {
+      "path": "raw/demo_pjangroup_pt.json",
+      "sha256": "91736b997663a543ba305ddb40f2ff34a7109c426ecb973aa0e219641353ebc3",
+      "bytes": 14316,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3161e1172102f78197a5c36156fdaa30e1a5b286/datasets/eurostat-portugal-births-age-groups-2026-12-02/raw/demo_pjangroup_pt.json"
+    },
+    {
+      "path": "raw/demo_gind_pt.json",
+      "sha256": "c8ad7422d26f9446b4721dff0de8a37d6347a02390b2c1830b0d065272e36796",
+      "bytes": 4811,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3161e1172102f78197a5c36156fdaa30e1a5b286/datasets/eurostat-portugal-births-age-groups-2026-12-02/raw/demo_gind_pt.json"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+name: Reproduce portugal-rave-decade
+
+on:
+  pull_request:
+    paths:
+      - 'portugal-rave-decade/**'
+      - 'data_sources/eurostat-portugal-births-age-groups-2026-12-02.json'
+      - 'data_sources/portugal-electronic-music-1990s-2026-12-02.json'
+      - '.github/workflows/portugal-rave-decade.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'portugal-rave-decade/**'
+      - 'data_sources/eurostat-portugal-births-age-groups-2026-12-02.json'
+      - 'data_sources/portugal-electronic-music-1990s-2026-12-02.json'
+      - '.github/workflows/portugal-rave-decade.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: portugal-rave-decade
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: portugal-rave-decade/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Fetch the pinned files from the data registry
+        run: python fetch.py
+
+      - name: Test the files
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=portugal-rave-decade/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_births fig2_population_20_29 fig3_age_profile fig4_timeline; do
+            test -s "publication_figures/$f.png"
+          done
