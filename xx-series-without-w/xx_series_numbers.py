@@ -142,6 +142,15 @@ print(f"Newton in x for a = 3: {outside} of 199 starts in (1, 4) leave the domai
 # ------------------------------------------------------------------ 6. rearrangements
 section("6. Rearrangements and their multipliers")
 mp.dps = 40
+with mp.workdps(60):
+    L0 = log(astar)
+    newton_map = lambda t: t - (core.F(t) - L0) / core.dF(t)  # noqa: E731
+    ratios = [(newton_map(x0 + h) - x0) / h for h in (mpf(10) ** -6, mpf(10) ** -12)]
+print(
+    "Newton's method at the double root (a = a0): (N(x0 + h) - x0)/h for h = 1e-6, 1e-12:",
+    ", ".join(s(r, 8) for r in ratios),
+    "(multiplier 1/2, not 1)",
+)
 xs_, apd = core.period_doubling()
 print(f"psi multiplier -1 at x* = {s(xs_, 25)}, a_PD = S(x*) = {s(apd, 25)}")
 for a in (mpf(4), mpf(49), mpf(1000)):
