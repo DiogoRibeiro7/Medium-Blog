@@ -1,0 +1,70 @@
+name: Reproduce psd-name-outlived-party
+
+on:
+  pull_request:
+    paths:
+      - 'psd-name-outlived-party/**'
+      - '.github/workflows/psd-name-outlived-party.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'psd-name-outlived-party/**'
+      - '.github/workflows/psd-name-outlived-party.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: psd-name-outlived-party
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: psd-name-outlived-party/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Offline tests on synthetic records
+        run: python -m unittest discover -s tests -v
+
+      - name: Download the pinned CHES file and compare the report
+        run: |
+          python psd_positions.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=psd-name-outlived-party/output.txt::psd_positions.py output differs from output.txt"
+            exit 1
+          fi
+
+      - name: Draw every figure
+        run: |
+          python figures.py
+          for f in fig1_psd_timeline fig2_portugal_positions fig3_centre_right_radical_right; do
+            test -s "publication_figures/$f.png"
+          done
+
+      - name: Publish the figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: psd-name-outlived-party-figures
+          path: psd-name-outlived-party/publication_figures/*.png
+          if-no-files-found: error
+          retention-days: 30

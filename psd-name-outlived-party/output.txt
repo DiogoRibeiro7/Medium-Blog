@@ -1,0 +1,114 @@
+PSD: the name and the position — CHES Europe trend file 1999-2024
+Source DOI 10.1016/j.electstud.2025.102981; SHA-256 254384ab9f542bbaa62ec7e0dc36f2d0cc0471629c2c9587d0ecaed34914a033
+Party-wave records: 1441; countries: 28; waves: 1999, 2002, 2006, 2010, 2014, 2019, 2024
+
+1. Portuguese parties by wave (lrecon, galtan, immigration; vote %; family code)
+  1999 CDS-PP  lrecon 8.20  galtan 8.40  immigration n/a  vote 8.3  family 2
+  1999 PS      lrecon 4.40  galtan 3.20  immigration n/a  vote 44.1  family 5
+  1999 PSD     lrecon 6.00  galtan 6.80  immigration n/a  vote 32.3  family 3
+  2002 CDS-PP  lrecon 8.14  galtan 9.14  immigration n/a  vote 8.7  family 2
+  2002 PS      lrecon 3.86  galtan 3.43  immigration n/a  vote 37.8  family 5
+  2002 PSD     lrecon 7.29  galtan 7.00  immigration n/a  vote 40.2  family 3
+  2006 CDS-PP  lrecon 8.30  galtan 8.90  immigration 7.90  vote 7.3  family 2
+  2006 PS      lrecon 4.80  galtan 3.80  immigration 4.90  vote 45.0  family 5
+  2006 PSD     lrecon 7.00  galtan 7.00  immigration 6.00  vote 28.8  family 3
+  2010 CDS-PP  lrecon 8.17  galtan 8.80  immigration 8.50  vote 10.4  family 2
+  2010 PS      lrecon 4.00  galtan 2.33  immigration 4.33  vote 36.6  family 5
+  2010 PSD     lrecon 7.00  galtan 6.83  immigration 6.00  vote 29.1  family 3
+  2014 CDS-PP  lrecon 7.00  galtan 7.33  immigration 8.00  vote 12.2  family 2
+  2014 PS      lrecon 4.67  galtan 3.17  immigration 4.00  vote 29.2  family 5
+  2014 PSD     lrecon 7.83  galtan 5.67  immigration 6.80  vote 40.3  family 3
+  2019 CDS-PP  lrecon 8.50  galtan 8.88  immigration 7.00  vote 4.4  family 2
+  2019 PS      lrecon 4.00  galtan 4.38  immigration 3.88  vote 38.2  family 5
+  2019 PSD     lrecon 6.50  galtan 7.00  immigration 5.38  vote 29.2  family 3
+  2024 CDS-PP  lrecon 7.36  galtan 8.09  immigration 7.36  vote 2.5  family 2
+  2024 PS      lrecon 4.18  galtan 2.82  immigration 2.45  vote 28.0  family 5
+  2024 PSD     lrecon 6.73  galtan 6.73  immigration 6.00  vote 28.8  family 3
+  2024 IL      lrecon 8.09  galtan 3.36  immigration 3.56  vote 4.9  family 3
+  2024 Chega   lrecon 8.09  galtan 9.64  immigration 9.73  vote 18.1  family 1
+
+2. CHES family code of the PSD in each wave
+  1999: 3 (liberal)
+  2002: 3 (liberal)
+  2006: 3 (liberal)
+  2010: 3 (liberal)
+  2014: 3 (liberal)
+  2019: 3 (liberal)
+  2024: 3 (liberal)
+  waves coded socialist/social democratic (5): 0
+  PS family codes: [5]
+
+3. Economic left-right (lrecon): PSD against PS and CDS-PP
+  1999: PSD 6.00  PS 4.40  CDS-PP 8.20  PSD-PS +1.60  CDS-PSD +2.20
+  2002: PSD 7.29  PS 3.86  CDS-PP 8.14  PSD-PS +3.43  CDS-PSD +0.85
+  2006: PSD 7.00  PS 4.80  CDS-PP 8.30  PSD-PS +2.20  CDS-PSD +1.30
+  2010: PSD 7.00  PS 4.00  CDS-PP 8.17  PSD-PS +3.00  CDS-PSD +1.17
+  2014: PSD 7.83  PS 4.67  CDS-PP 7.00  PSD-PS +3.17  CDS-PSD -0.83
+  2019: PSD 6.50  PS 4.00  CDS-PP 8.50  PSD-PS +2.50  CDS-PSD +2.00
+  2024: PSD 6.73  PS 4.18  CDS-PP 7.36  PSD-PS +2.55  CDS-PSD +0.64
+  PSD range 6.00-7.83; PS range 3.86-4.80; mean PSD-PS gap 2.63; PSD above midpoint 5 in 7 of 7 waves
+
+4. Immigration policy (0 = against restriction, 10 = for), Portugal 2024
+  PS      2.45
+  PSD     6.00
+  CDS-PP  7.36
+  IL      3.56
+  Chega   9.73
+  PSD to Chega 3.73; PSD to PS 3.55
+  PSD by wave: 2006 6.00, 2010 6.00, 2014 6.80, 2019 5.38, 2024 6.00
+
+5. Thirteen Western European centre-right parties in 2024 (rank 1 = lowest score)
+  Kokoomus       immigration 4.64  lrecon 8.00  galtan 5.27
+  Fine Gael      immigration 4.77  lrecon 6.15  galtan 3.92
+  PSD            immigration 6.00  lrecon 6.73  galtan 6.73
+  Forza Italia   immigration 6.47  lrecon 7.40  galtan 6.07
+  PP             immigration 7.00  lrecon 7.25  galtan 7.00
+  Venstre        immigration 7.09  lrecon 6.55  galtan 4.64
+  CDU            immigration 7.21  lrecon 6.58  galtan 6.56
+  ND             immigration 7.80  lrecon 7.40  galtan 5.40
+  ÖVP            immigration 8.25  lrecon 7.00  galtan 7.25
+  Conservatives  immigration 8.29  lrecon 7.43  galtan 7.14
+  LR             immigration 8.36  lrecon 7.82  galtan 7.18
+  Moderates      immigration 8.47  lrecon 7.89  galtan 6.47
+  VVD            immigration 8.58  lrecon 7.67  galtan 5.92
+  PSD rank: immigration 3 of 13 (median 7.21); lrecon 4 of 13 (median 7.40); galtan 9 of 13 (median 6.47)
+
+6. Centre-right against the largest radical-right party, immigration, 2006-2024
+  Portugal     2006 PSD        6.00  -      n/a  gap n/a
+  Portugal     2010 PSD        6.00  -      n/a  gap n/a
+  Portugal     2014 PSD        6.80  -      n/a  gap n/a
+  Portugal     2019 PSD        5.38  -      n/a  gap n/a
+  Portugal     2024 PSD        6.00  Chega  9.73  gap 3.73
+  Spain        2006 PP         6.80  -      n/a  gap n/a
+  Spain        2010 PP         7.18  -      n/a  gap n/a
+  Spain        2014 PP         8.10  -      n/a  gap n/a
+  Spain        2019 PP         7.60  Vox    9.80  gap 2.20
+  Spain        2024 PP         7.00  Vox    9.69  gap 2.69
+  Sweden       2006 Moderates  5.67  -      n/a  gap n/a
+  Sweden       2010 Moderates  5.36  SD     9.79  gap 4.43
+  Sweden       2014 Moderates  2.61  SD     9.78  gap 7.17
+  Sweden       2019 Moderates  8.00  SD     9.76  gap 1.76
+  Sweden       2024 Moderates  8.47  SD     9.95  gap 1.47
+  Netherlands  2006 VVD        8.00  PVV    9.40  gap 1.40
+  Netherlands  2010 VVD        8.45  PVV    10.00  gap 1.55
+  Netherlands  2014 VVD        7.50  PVV    9.88  gap 2.38
+  Netherlands  2019 VVD        7.92  PVV    9.92  gap 2.00
+  Netherlands  2024 VVD        8.58  PVV    9.83  gap 1.25
+  Germany      2006 CDU        7.71  -      n/a  gap n/a
+  Germany      2010 CDU        6.67  -      n/a  gap n/a
+  Germany      2014 CDU        5.73  NPD    9.00  gap 3.27
+  Germany      2019 CDU        6.00  AfD    9.90  gap 3.90
+  Germany      2024 CDU        7.21  AfD    9.95  gap 2.74
+  Austria      2006 ÖVP        8.33  FPO    9.83  gap 1.50
+  Austria      2010 ÖVP        8.07  FPO    9.50  gap 1.43
+  Austria      2014 ÖVP        6.11  FPO    9.89  gap 3.78
+  Austria      2019 ÖVP        8.60  FPO    9.80  gap 1.20
+  Austria      2024 ÖVP        8.25  FPO    9.83  gap 1.58
+  Change in the centre-right score, 2006 to 2024:
+    Portugal     PSD        6.00 -> 6.00 (+0.00)
+    Spain        PP         6.80 -> 7.00 (+0.20)
+    Sweden       Moderates  5.67 -> 8.47 (+2.80)
+    Netherlands  VVD        8.00 -> 8.58 (+0.58)
+    Germany      CDU        7.71 -> 7.21 (-0.50)
+    Austria      ÖVP        8.33 -> 8.25 (-0.08)
+  Gap in 2024, smallest first: Netherlands 1.25, Sweden 1.47, Austria 1.58, Spain 2.69, Germany 2.74, Portugal 3.73
