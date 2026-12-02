@@ -1,0 +1,30 @@
+name: Electoral fatigue - panel contract
+on:
+  pull_request:
+    paths:
+      - "electoral-fatigue-analysis/**"
+      - ".github/workflows/electoral-fatigue-analysis.yml"
+  push:
+    branches: [main]
+    paths:
+      - "electoral-fatigue-analysis/**"
+      - ".github/workflows/electoral-fatigue-analysis.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: electoral-fatigue-analysis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile typed panel builder
+        run: python -m compileall -q build_panel.py tests
+      - name: Run deterministic offline panel tests
+        run: python -m unittest discover -s tests -v
