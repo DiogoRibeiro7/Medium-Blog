@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-284 top-level folders: 77 belong to 24 series, 117 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
+285 top-level folders: 77 belong to 24 series, 118 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -350,6 +350,7 @@ Housing supply, prices and affordability.
 - [`housing-losses-inflation/`](housing-losses-inflation/) — Housing losses and inflation: how much of the loss never shows in the price
 - [`housing-supply-counterfactual/`](housing-supply-counterfactual/) — Construction, House Prices and the Missing Counterfactual
 - [`housing-vacancy-tax/`](housing-vacancy-tax/) — Taxing empty homes in Portugal: statutory rates, detection and expected cost
+- [`manufactured-housing-credit-pricing/`](manufactured-housing-credit-pricing/) — Manufactured housing credit pricing: 2019 pilot
 - [`portugal-building-ecosystem/`](portugal-building-ecosystem/) — Who builds Portugal's houses? The housebuilding sector measured layer by layer
 - [`portugal-housing-generations/`](portugal-housing-generations/) — Portugal's housing market, 2008–2025 (moved to its own repository)
 - [`portugal-infrastructure-saturation/`](portugal-infrastructure-saturation/) — Saturated rings and the polycentric alternative: population growth against housing, schools, transport and hospitals in Portugal's 308 municipalities, 2011–2025
