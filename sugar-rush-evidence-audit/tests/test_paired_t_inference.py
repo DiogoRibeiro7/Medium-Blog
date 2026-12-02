@@ -47,7 +47,7 @@ class PairedTInferenceTests(unittest.TestCase):
         self.assertEqual(signed_t_bounds("0.5", "1.0", "1.02"), (-0.55, 0.55))
 
     def test_rounding_envelope_and_threshold(self) -> None:
-        result = rounding_audit(0.25, (-0.255, -0.245), 32)
+        result = rounding_audit("0.25", "0.0", "1.0", 32)
         self.assertAlmostEqual(result["absolute_dz_nominal"], 0.25 / math.sqrt(32))
         self.assertLessEqual(result["minimum_margin_best_rounding"], result["minimum_margin_nominal"])
         self.assertGreaterEqual(
@@ -55,10 +55,16 @@ class PairedTInferenceTests(unittest.TestCase):
         )
         self.assertEqual(result["ci90_rounding_envelope"][0], dz_interval(-0.255, 32)[0])
 
+    def test_ambiguous_sign_does_not_allow_zero_magnitude(self) -> None:
+        result = rounding_audit("0.5", "1.0", "1.02", 25)
+        self.assertEqual(result["signed_t_rounding_bounds"], [-0.55, 0.55])
+        self.assertAlmostEqual(result["minimum_margin_best_rounding"], minimum_margin(0.45, 25))
+        self.assertGreater(result["minimum_margin_best_rounding"], minimum_margin(0, 25))
+
     def test_small_sample_equivalence_limit(self) -> None:
         # Even an exactly zero observed effect cannot demonstrate narrow equivalence.
         self.assertGreater(minimum_margin(0.0, 12), 0.3)
-        result = rounding_audit(0.0, (-0.005, 0.005), 12)
+        result = rounding_audit("0.00", "1.0", "1.0", 12)
         self.assertFalse(result["equivalence"]["0.30"]["any_rounding_value"])
 
     def test_zero_placeholder_and_valid_zero_differ(self) -> None:
@@ -82,7 +88,7 @@ class PairedTInferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             signed_t_bounds("-0.20", "1.0", "0.0")
         with self.assertRaises(ValueError):
-            rounding_audit(0.5, (0.8, 1.0), 16)
+            rounding_audit("-0.5", "1.0", "0.0", 16)
         with self.assertRaises(ValueError):
             audit_csv(b"id,n\nA,10\n")
         with self.assertRaises(ValueError):

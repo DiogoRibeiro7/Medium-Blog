@@ -114,23 +114,20 @@ def minimum_margin(statistic: float, n: int) -> float:
 
 
 def rounding_audit(
-    absolute_t: float, bounds: Interval, n: int
+    magnitude: str, mean_target: str, mean_comparator: str, n: int
 ) -> dict[str, Any]:
     """Report nominal and rounding-sensitive equivalence, not pooled evidence.
 
     For symmetric equivalence the threshold is even in t and increases with
     abs(t), since both inverted limits increase monotonically in observed t.
-    Thus closest and farthest feasible magnitudes suffice.
+    Keep the magnitude interval separate from the signed hull: unknown sign
+    does not make zero magnitude feasible for a nonzero printed abs(t).
     """
-    lo, hi = bounds
-    if not all(math.isfinite(x) for x in (absolute_t, lo, hi)):
-        raise ValueError("Non-finite t bounds")
-    if absolute_t < 0 or lo > hi:
-        raise ValueError("Invalid t bounds")
-    closest = 0.0 if lo <= 0 <= hi else min(abs(lo), abs(hi))
-    farthest = max(abs(lo), abs(hi))
-    if not closest - 1e-12 <= absolute_t <= farthest + 1e-12:
-        raise ValueError("Printed t magnitude outside rounding envelope")
+    statistic = _decimal(magnitude)
+    lo, hi = signed_t_bounds(magnitude, mean_target, mean_comparator)
+    absolute_t = float(statistic)
+    closest = float(max(Decimal(0), statistic - _half_unit(statistic)))
+    farthest = float(statistic + _half_unit(statistic))
     nominal = minimum_margin(absolute_t, n)
     best = minimum_margin(closest, n)
     worst = minimum_margin(farthest, n)
@@ -192,10 +189,10 @@ def audit_csv(payload: bytes) -> dict[str, Any]:
             continue
         if interpretation != "two-sided-reported" or max(sds) == 0:
             raise ValueError(f"{key}: not an interpretable paired t test")
-        bounds = signed_t_bounds(
-            row["t_abs_printed"], row["sucrose_mean"], row["aspartame_mean"]
+        audit = rounding_audit(
+            row["t_abs_printed"], row["sucrose_mean"], row["aspartame_mean"], n
         )
-        results.append({"id": key, **rounding_audit(float(statistic), bounds, n)})
+        results.append({"id": key, **audit})
     if not seen:
         raise ValueError("Empty source table")
     summary = {
