@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "dataset": "ibiza-tourism-clubs-history-2026-12-02",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "bfe7a33caaba394a65c633004bb70da0753f9d6f",
+  "record": "datasets/ibiza-tourism-clubs-history-2026-12-02/metadata.yaml",
+  "folder": "ibiza-history",
+  "target": "ibiza-history/data",
+  "files": [
+    {
+      "path": "raw/ibiza_town_share_1900_1978.csv",
+      "sha256": "c05e56be4c49de9f9381a03b1d39966ff730daa3c6038acffd676cb15372f5e8",
+      "bytes": 1713,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/ibiza_town_share_1900_1978.csv"
+    },
+    {
+      "path": "raw/island_population.csv",
+      "sha256": "bfa4c50bf59e14368e7b8c918a004fe47f7d1b8efc9f7406e62d1a661809c04e",
+      "bytes": 2005,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/island_population.csv"
+    },
+    {
+      "path": "raw/airport_passengers_2000_2025.csv",
+      "sha256": "b82512397585438395464d696d5c7bb5ca2421fa2531a18a8a7f8ed7db0bf6d5",
+      "bytes": 3422,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/airport_passengers_2000_2025.csv"
+    },
+    {
+      "path": "raw/lodging_structure_1960_2000.csv",
+      "sha256": "e1c8fdbbf464247b90c089d3122094ea766d8251d79949b6ccc6daf5514fffca",
+      "bytes": 3202,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/lodging_structure_1960_2000.csv"
+    },
+    {
+      "path": "raw/hotel_top5_companies_1970_2000.csv",
+      "sha256": "9d0c1dbafc5273faa2999127a8524a0beec8fb5e7f3393f0dbe54a04da14ee8a",
+      "bytes": 3047,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/hotel_top5_companies_1970_2000.csv"
+    },
+    {
+      "path": "raw/hotel_concentration_indices_1970_2000.csv",
+      "sha256": "1351e228718cc081fa8281ab9f94f5a2c5ecaa08c4b9be410e3ba3536d80c1cc",
+      "bytes": 899,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/hotel_concentration_indices_1970_2000.csv"
+    },
+    {
+      "path": "raw/club_ticketing_ims.csv",
+      "sha256": "29f89ad16fa632c9a53a86243b3915e011c87643582d8250e5f48e05e182e969",
+      "bytes": 1109,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/club_ticketing_ims.csv"
+    },
+    {
+      "path": "raw/tourism_pressure_indicators.csv",
+      "sha256": "87fba0f5529e0fbb556e8cc99bfa0c783f44e28973ae5de25e72f9462d289386",
+      "bytes": 2267,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/tourism_pressure_indicators.csv"
+    },
+    {
+      "path": "raw/timeline.csv",
+      "sha256": "da840368de9f78971d9b7addc10311b14daa5b9080d6f32bacfd5a8a291136e7",
+      "bytes": 5196,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bfe7a33caaba394a65c633004bb70da0753f9d6f/datasets/ibiza-tourism-clubs-history-2026-12-02/raw/timeline.csv"
+    }
+  ]
+}

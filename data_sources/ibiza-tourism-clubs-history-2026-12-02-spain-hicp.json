@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-services-relative-prices",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "61f630990532bd6bcf6793621d6646d50be23d5c",
+  "record": "datasets/eurostat-services-relative-prices/metadata.yaml",
+  "folder": "ibiza-history",
+  "target": "ibiza-history/data",
+  "files": [
+    {
+      "path": "raw/prc_hicp_aind.json",
+      "sha256": "7b27b52c329f77c998adce5edd687d76cb836b0fc278e196a2e1dc6603f5fc85",
+      "bytes": 563897,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/61f630990532bd6bcf6793621d6646d50be23d5c/datasets/eurostat-services-relative-prices/raw/prc_hicp_aind.json"
+    }
+  ]
+}
