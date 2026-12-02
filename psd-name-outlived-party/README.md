@@ -18,6 +18,7 @@ The article is a history essay with three figures. The numbers come from two pla
 
 - CHES scores are averages of expert placements on 0–10 scales. `lrecon`: 0 economic left, 10 economic right. `galtan`: 0 green-alternative-libertarian, 10 traditional-authoritarian-nationalist. `immigrate_policy`: 0 strongly opposes, 10 strongly favours a restrictive immigration policy; asked from 2006 on. The seven waves are not annual data. The 2024 wave was fielded between October and December 2024, before the Portuguese foreigners and nationality laws of 2025–26.
 - **Main centre-right party** of each country is fixed by hand and held constant across waves: ÖVP, Venstre, CDU, ND, PP, LR, Fine Gael, Forza Italia, VVD, Conservatives, PSD, Kokoomus, Moderates. Belgium is left out because its party system is split by language.
+- **Sensitivity of the comparison** (section 7 of `output.txt`): the hand-picked list is checked against (B) the largest-vote party per country among those CHES files as conservative, liberal or Christian democratic with an economic score right of the midpoint, and (C) every such party with at least 5% of the vote in the same thirteen countries.
 - **Largest radical-right party** in a country-wave is computed: the party CHES codes in family 1 (radical right) with the largest reported vote. In Germany in 2014 that is the NPD, because CHES had not yet coded the AfD as radical right.
 - Party family codes named in the text are CHES's own: 1 radical right, 2 conservative, 3 liberal, 4 Christian democratic, 5 socialist/social democratic.
 

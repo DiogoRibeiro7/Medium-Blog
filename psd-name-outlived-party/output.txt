@@ -112,3 +112,11 @@ Party-wave records: 1441; countries: 28; waves: 1999, 2002, 2006, 2010, 2014, 20
     Germany      CDU        7.71 -> 7.21 (-0.50)
     Austria      ÖVP        8.33 -> 8.25 (-0.08)
   Gap in 2024, smallest first: Netherlands 1.25, Sweden 1.47, Austria 1.58, Spain 2.69, Germany 2.74, Portugal 3.73
+
+7. Sensitivity of section 5 to the choice of comparison parties, 2024
+  Mainstream right = CHES family 2, 3 or 4 with lrecon above the midpoint.
+  A. fixed list (section 5): PSD immigration 3 of 13 (median 7.21); lrecon 4 of 13 (median 7.40); galtan 9 of 13 (median 6.47)
+  B. largest-vote mainstream-right party per country; changes: France LR -> RE, Ireland Fine Gael -> FF
+  B: PSD immigration 4 of 13 (median 7.09); lrecon 5 of 13 (median 7.25); galtan 10 of 13 (median 6.07)
+  C. every mainstream-right party with at least 5% in the same 13 countries: 26 parties
+  C: PSD immigration 10 of 26 (median 6.77); lrecon 11 of 26 (median 7.00); galtan 20 of 26 (median 5.65)

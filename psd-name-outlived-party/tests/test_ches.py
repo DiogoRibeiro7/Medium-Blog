@@ -84,6 +84,40 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(pp.rank({"a": 1.0, "b": 2.0, "c": 2.0, "d": 3.0}, "c"), 2)
 
 
+class SensitivityTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.rows = ches.parse(
+            csv(
+                "2024,6,609,LR,2,9.0,7.5,7.8,7.2,8.4",
+                "2024,6,626,RE,3,15.4,6.0,6.2,4.1,5.7",
+                "2024,6,601,PS,5,13.8,3.0,3.0,2.0,3.0",
+                "2024,6,650,LEFTLIB,3,20.0,4.0,4.5,2.0,2.0",
+                "2024,6,660,NOSCORE,2,30.0,7.0,7.0,7.0,",
+                "2024,6,670,SMALL,4,3.0,6.5,6.5,6.0,6.0",
+            )
+        )
+
+    def test_rule_picks_largest_scored_mainstream_right_party(self) -> None:
+        chosen = pp.rule_based_centre_right(self.rows, [6], 2024)
+        # LEFTLIB is liberal but left of the midpoint; NOSCORE lacks immigration.
+        self.assertEqual(chosen[6].party, "RE")
+
+    def test_rule_fails_without_a_candidate(self) -> None:
+        with self.assertRaises(ValueError):
+            pp.rule_based_centre_right(self.rows, [99], 2024)
+
+    def test_pool_applies_vote_floor_and_families(self) -> None:
+        pool = pp.mainstream_right_pool(self.rows, [6], 2024)
+        self.assertEqual(sorted(r.party for r in pool), ["LR", "RE"])
+        self.assertEqual(len(pp.mainstream_right_pool(self.rows, [6], 2024, min_vote=2.0)), 3)
+
+    def test_position_line_reports_rank_and_median(self) -> None:
+        pool = pp.mainstream_right_pool(self.rows, [6], 2024)
+        line = pp.position_line("C", pool, (6, 626))
+        self.assertIn("immigration 1 of 2 (median 7.05)", line)
+        self.assertIn("galtan 1 of 2", line)
+
+
 class TimelineTests(unittest.TestCase):
     def test_timeline_is_consistent_and_sourced(self) -> None:
         timeline.validate()

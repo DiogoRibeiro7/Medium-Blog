@@ -60,6 +60,12 @@ CENTRE_RIGHT: Final[dict[int, tuple[str, int, str]]] = {
 FOCUS: Final[tuple[int, ...]] = (12, 5, 16, 10, 3, 13)
 IMMIGRATION_WAVES: Final[tuple[int, ...]] = tuple(w for w in WAVES if w >= 2006)
 MIDPOINT: Final[float] = 5.0
+# Sensitivity checks on the hand-picked comparison: a mainstream-right party
+# is any party CHES files as conservative, liberal or Christian democratic
+# whose economic score is right of the midpoint.
+MAINSTREAM_RIGHT: Final[frozenset[int]] = frozenset({2, 3, 4})
+POOL_MIN_VOTE: Final[float] = 5.0
+SCALES: Final[tuple[str, ...]] = ("immigration", "lrecon", "galtan")
 
 
 @dataclass(frozen=True)
@@ -121,10 +127,76 @@ def pairs(rows: list[PartyWave], countries: Iterable[int], years: Iterable[int])
     return output
 
 
-def rank(values: dict[str, float], name: str) -> int:
+def rank[K](values: dict[K, float], name: K) -> int:
     """Rank of ``name`` from the lowest value (1) upwards; ties share a rank."""
     target = values[name]
     return 1 + sum(value < target for value in values.values())
+
+
+def is_mainstream_right(row: PartyWave) -> bool:
+    """Conservative, liberal or Christian democratic, economically right of the midpoint."""
+    return row.family in MAINSTREAM_RIGHT and row.lrecon is not None and row.lrecon > MIDPOINT
+
+
+def has_scores(row: PartyWave) -> bool:
+    """True when the party-wave has all three scales the comparison uses."""
+    return row.immigration is not None and row.lrecon is not None and row.galtan is not None
+
+
+def rule_based_centre_right(rows: Iterable[PartyWave], countries: Iterable[int], year: int) -> dict[int, PartyWave]:
+    """Largest-vote mainstream-right party with all three scores in each country.
+
+    Ties go to the lower party id. A country without such a party fails, so a
+    silent gap cannot shrink the comparison.
+    """
+    rows = list(rows)
+    chosen: dict[int, PartyWave] = {}
+    for country in countries:
+        candidates = [
+            r
+            for r in rows
+            if r.country == country and r.year == year and is_mainstream_right(r) and has_scores(r) and r.vote
+        ]
+        if not candidates:
+            raise ValueError(f"no mainstream-right party with scores in country {country}, {year}")
+        chosen[country] = min(candidates, key=lambda r: (-(r.vote or 0.0), r.party_id))
+    return chosen
+
+
+def mainstream_right_pool(
+    rows: Iterable[PartyWave], countries: Iterable[int], year: int, min_vote: float = POOL_MIN_VOTE
+) -> list[PartyWave]:
+    """Every mainstream-right party with all three scores and at least ``min_vote`` per cent."""
+    wanted = set(countries)
+    return [
+        r
+        for r in rows
+        if r.country in wanted
+        and r.year == year
+        and is_mainstream_right(r)
+        and has_scores(r)
+        and r.vote is not None
+        and r.vote >= min_vote
+    ]
+
+
+def score(row: PartyWave, scale: str) -> float:
+    """Return one of the three comparison scales; the row must have it."""
+    value = {"immigration": row.immigration, "lrecon": row.lrecon, "galtan": row.galtan}[scale]
+    if value is None:
+        raise ValueError(f"{row.party} {row.year} lacks {scale}")
+    return value
+
+
+def position_line(label: str, group: list[PartyWave], target: tuple[int, int]) -> str:
+    """Rank and median of the target party on each scale within ``group``."""
+    parts = []
+    for scale in SCALES:
+        values = {(r.country, r.party_id): score(r, scale) for r in group}
+        parts.append(
+            f"{scale} {rank(values, target)} of {len(values)} (median {statistics.median(values.values()):.2f})"
+        )
+    return f"  {label}: PSD " + "; ".join(parts)
 
 
 def fmt(value: float | None, digits: int = 2) -> str:
@@ -246,6 +318,29 @@ def report(rows: list[PartyWave]) -> tuple[str, dict[str, object]]:
         "  Gap in 2024, smallest first: "
         + ", ".join(f"{c} {g:.2f}" for c, g in sorted(gaps24.items(), key=lambda item: (item[1], item[0])))
     )
+
+    lines += [
+        "",
+        "7. Sensitivity of section 5 to the choice of comparison parties, 2024",
+        "  Mainstream right = CHES family 2, 3 or 4 with lrecon above the midpoint.",
+    ]
+    psd_key = (PORTUGAL, 1206)
+    fixed = [by_key[(country, 2024, pid)] for country, (_n, pid, _l) in CENTRE_RIGHT.items()]
+    lines.append(position_line("A. fixed list (section 5)", fixed, psd_key))
+    rule = rule_based_centre_right(rows, CENTRE_RIGHT, 2024)
+    swaps = [
+        f"{CENTRE_RIGHT[c][0]} {CENTRE_RIGHT[c][2]} -> {r.party}"
+        for c, r in rule.items()
+        if r.party_id != CENTRE_RIGHT[c][1]
+    ]
+    lines.append("  B. largest-vote mainstream-right party per country; changes: " + (", ".join(swaps) or "none"))
+    lines.append(position_line("B", list(rule.values()), psd_key))
+    pool = mainstream_right_pool(rows, CENTRE_RIGHT, 2024)
+    lines.append(
+        f"  C. every mainstream-right party with at least {POOL_MIN_VOTE:.0f}% in the same 13 countries: "
+        f"{len(pool)} parties"
+    )
+    lines.append(position_line("C", pool, psd_key))
 
     payload: dict[str, object] = {
         "portugal": table,
