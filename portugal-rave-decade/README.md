@@ -18,7 +18,7 @@ python figures.py                # publication_figures/fig1 ... fig4
 
 ## Data
 
-Nothing is stored here. Two contracts pin five files by URL, size and SHA-256 at a fixed commit of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), commit `3161e11`):
+Nothing is stored here. Two contracts pin five files by URL, size and SHA-256 at a fixed commit of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), commit `d34e2bc`):
 
 - [`../data_sources/eurostat-portugal-births-age-groups-2026-12-02.json`](../data_sources/eurostat-portugal-births-age-groups-2026-12-02.json): Eurostat's live births (`demo_gind`, indicator `LBIRTH`) and population on 1 January by five-year age group (`demo_pjangroup`, ages 15-64 and the total), Portugal, 1960-2025, retrieved on 2 December 2026.
 - [`../data_sources/portugal-electronic-music-1990s-2026-12-02.json`](../data_sources/portugal-electronic-music-1990s-2026-12-02.json): three tables compiled by hand on 2 December 2026, a dated timeline (28 rows), reported figures (14 rows) and Kaos Records catalogue milestones (7 rows), every row with its source URL.
