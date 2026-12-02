@@ -1,0 +1,148 @@
+1. THE ISLAND'S POPULATION, 1900-2025
+   Implied island population = Ibiza town / town's share (Valles table, 1979 guide):
+   1900   23,733   (town 6,377, 26.87%, rounding range 23,728-23,737)
+   1910   24,624   (town 6,225, 25.28%, rounding range 24,619-24,629)
+   1920   24,476   (town 6,168, 25.20%, rounding range 24,471-24,481)
+   1930   29,762   (town 7,616, 25.59%, rounding range 29,756-29,767)
+   1940   33,958   (town 9,644, 28.40%, rounding range 33,952-33,964)
+   1950   35,479   (town 12,283, 34.62%, rounding range 35,474-35,485)
+   1960   34,505   (town 11,259, 32.63%, rounding range 34,500-34,510)
+   1965   37,809   (town 13,445, 35.56%, rounding range 37,804-37,815)
+   1970   45,085   (town 16,943, 37.58%, rounding range 45,079-45,091)
+   1975   49,404   (town 20,552, 41.60%, rounding range 49,398-49,410)
+   1978   53,960   (town 23,629, 43.79%, rounding range 53,954-53,966)
+   Dated points from official sources:
+   1978   54,000   estimate           1978
+   1981   59,933   census_de_derecho  census 1981-03-01
+   2001   88,076   census_de_derecho  census 2001-11-01
+   2016  142,065   padron             padron 2016-01-01
+   2023  157,805   padron             padron 2023-01-01
+   2023  159,180   ine_annual_census  2023-01-01
+   2024  161,485   ine_annual_census  2024-01-01
+   2025  164,265   ine_annual_census  2025-01-01
+   check: implied 1978 53,960 against the guide's own estimate 54,000
+   1 January 2023: register 157,805 against INE 159,180, a gap of 1,375 people from the product alone
+   1900-1960: 23,733 -> 34,505, x1.45, 0.63% a year
+   falls between consecutive points: 1910-1920 -0.6%, 1950-1960 -2.7%
+   1950-1960: 35,479 -> 34,505, -2.7%
+   1960-1970: 34,505 -> 45,085, +30.7%
+   1960-2025: x4.76, 2.43% a year (implied census count to INE annual census)
+   1981-2001 (two censuses): 59,933 -> 88,076, +47.0%
+   2001-2025 (census to INE): 88,076 -> 164,265, +86.5%
+   2023-2025 (INE, same product): +3.19% in two years, +1.72% in 2024
+
+2. TOURIST LODGINGS AND BEDS, IBIZA AND FORMENTERA, 1960-2000 (Cirer Costa 2010, Table 1)
+   year  lodgings  beds (inns, apartments, hotels)        total  avg implied / printed
+   1960     11 ( 11)     530       0      74       604     54.9 / 55
+   1965     45 ( 45)   1,624       0   2,928     4,552    101.2 / 101
+   1970    229 (229)   5,650   1,404  27,930    34,984    152.8 / 152
+   1975    299 (299)   6,615   3,648  36,656    46,919    156.9 / 157
+   1980    355 (355)   6,862   8,099  37,170    52,131    146.8 / 147
+   1985    448 (448)   7,176  14,448  37,680    59,304    132.4 / 132
+   1990    598 (598)   7,406  24,108  45,617    77,131    129.0 / 129
+   1995    642 (642)   7,470  26,650  49,226    83,346    129.8 / 130
+   2000    669 (669)   7,560  27,280  51,040    85,880    128.4 / 128
+   1960-1970: 604 -> 34,984 beds, x58
+   1965-1970: 4,552 -> 34,984 beds, x7.7
+   1970-2000: 34,984 -> 85,880 beds, x2.45, 3.0% a year
+   1980-1990: 52,131 -> 77,131 beds, +48%, apartments 8,099 -> 24,108
+   1980-1990: 25,000 beds added, 16,009 of them in apartments (64%)
+   1990-2000: +11.3%
+   1960: 604 beds in Ibiza and Formentera against 34,505 residents of Ibiza: one bed per 57.1 residents, 0.02 beds per resident
+   1970: 34,984 beds in Ibiza and Formentera against 45,085 residents of Ibiza: one bed per 1.3 residents, 0.78 beds per resident
+   hotel share of beds 1970: 80%, 98 hotels averaging 285 beds
+   hotel share of beds 1980: 71%, 118 hotels averaging 315 beds
+   hotel share of beds 1990: 59%, 143 hotels averaging 319 beds
+   hotel share of beds 2000: 59%, 160 hotels averaging 319 beds
+   hotels: 1 in 1960, 16 in 1965, 98 in 1970, 160 in 2000
+
+3. WHO OWNED THE HOTEL BEDS, 1970-2000 (Cirer Costa 2010, Tables 2 and 3)
+   year  Fiesta  2nd     C5 sum/printed  sum of squares  HHI hotels / all   implied Fiesta beds   equivalent hotel firms 1/HHI
+   1970    15%   Carabela 7%    35 / 35          0.0335        0.044 / 0.029          4,190              22.7 (23)
+   1975    14%   Sirenis 7%    36 / 36          0.0326        0.042 / 0.027          5,132              23.8 (24)
+   1980    15%   Sirenis 7%    36 / 36          0.0342        0.043 / 0.025          5,576              23.3 (23)
+   1985    17%   Sirenis 7%    38 / 38          0.0406        0.049 / 0.028          6,406              20.4 (20)
+   1990    19%   Sirenis 7%    40 / 39          0.0476        0.054 / 0.026          8,667              18.5 (19)
+   1995    18%   Insotel 7%    40 / 39          0.0450        0.052 / 0.024          8,861              19.2 (19)
+   2000    18%   Sirenis 11%    43 / 42          0.0515        0.056 / 0.026          9,187              17.9 (18)
+   The squared shares exceed the all-lodgings HHI every year and stay below the hotel HHI: the shares are of hotel beds.
+   check, hotel beds = representative size x equivalent firms: 1970 27,945 vs 27,930, 1975 36,696 vs 36,656, 1980 36,478 vs 37,170, 1985 36,860 vs 37,680, 1990 46,759 vs 45,617, 1995 48,165 vs 49,226, 2000 51,480 vs 51,040
+   Fiesta's share over the second firm's: 1970 2.14, 1975 2.00, 1980 2.14, 1985 2.43, 1990 2.71, 1995 2.57, 2000 1.64
+   Fiesta ranks first in 7 of 7 years, share 14-19%
+   C5 printed: 35% (1970) -> 42% (2000)
+
+4. IBIZA AIRPORT, PASSENGERS 2000-2025 (Aena)
+   2000 4.48m, 2001 4.47m, 2002 4.09m, 2003 4.16m, 2004 4.17m, 2005 4.16m, 2006 4.46m, 2007 4.77m, 2008 4.65m, 2009 4.57m, 2010 5.04m, 2011 5.64m, 2012 5.56m, 2013 5.73m, 2014 6.21m, 2015 6.48m, 2016 7.42m, 2017 7.90m, 2018 8.10m, 2019 8.16m, 2020 2.11m, 2021 4.85m, 2022 8.16m, 2023 8.93m, 2024 9.07m, 2025 9.14m
+   2000-2009: +2.2% in nine years (flat)
+   2009-2019: +78.4%, 6.0% a year
+   2015-2016: +14.5%, the largest rise before the pandemic
+   largest pre-pandemic rise: 2016 +14.5%
+   2020: -74.1% on 2019; 2021: 59.5% of 2019; 2022: 8,156,708, +0.013% on 2019
+   2025: 9,138,224, +0.76% on 2024, +12.0% on 2019, x2.04 on 2000
+   2023-2025: +2.31% in two years
+   passengers per aircraft movement: 2000 85, 2019 108, 2025 107
+   passengers per resident, 2025: 55.6 (INE resident population 1 January 2025)
+   2025 by month: 2025-01 2,394,028, 2025-06 1,259,645, 2025-07 1,446,589, 2025-08 1,481,444, 2025-09 1,227,406, 2025-10 833,101, 2025-11 260,069, 2025-12 235,942 (2025-01 is January-May combined)
+   June-September: 5,415,084, 59.3% of the year in four months
+   August 1,481,444 against December 235,942: x6.3
+   August against the January-May monthly average (478,806): x3.1
+   November-December: 496,011, 5.4% of the year
+
+5. TOURISM AND HUMAN PRESSURE, 2023-2024
+   2024, Eivissa-Formentera (provisional): 3,667,320 tourists, 23,186,974 nights, 6.3 nights each, EUR 4,416.4 million
+   spending per tourist EUR 1,204, per night EUR 190; UK tourists 821,620 (22.4%)
+   tourist pressure, Ibiza: 2,123 visitors per 100 residents (2023), 2,028 (2024), -4.5%
+   busiest day 2023: 320,859 people on the island, 2.02 per resident on 1 January (INE 159,180)
+   busiest day 2024: 309,218 people on the island, 1.91 per resident on 1 January (INE 161,485)
+   record busiest day (series from 2016): 336,903 in 2017; 2024 is -8.2% below it
+
+6. CLUB TICKETING, 2019-2025 (IMS Business Reports, tickets only)
+   Spain HICP (2015 = 100): 2019 104.26, 2022 115.95, 2023 119.89, 2024 123.33, 2025 126.65; 2019-2025 +21.5%
+   2019  EUR   80m nominal  EUR   97.2m in 2025 euros   events per venue 123
+   2022  EUR  124m nominal  EUR  135.4m in 2025 euros   events per venue 
+   2023  EUR  141m nominal  EUR  149.0m in 2025 euros   events per venue 147
+   2024  EUR  150m nominal  EUR  154.0m in 2025 euros   events per venue 144
+   2025  EUR  160m nominal  EUR  160.0m in 2025 euros   events per venue 140
+   2019-2025: nominal x2.00 (+100%), real +64.6%
+   2023-2025: nominal +13.5%, real +7.4%
+   events per venue: 2019 123, 2023 147, 2024 144, 2025 140; 2023-2025 -4.8%, 2019-2025 +13.8%
+   real revenue per unit of events-per-venue (constant venue count assumed): 2019 0.790, 2025 1.143, +45%
+   average ticket: EUR 44 (2022) -> EUR 51 (2023), +15.9%, HICP +3.4%
+   revenue / tickets: 2019 EUR 40.0, 2022 EUR 49.6 (printed average for 2022: EUR 44, inconsistent)
+   2022 tickets x printed average price: 2.5m x EUR 44 = EUR 110m against EUR 124m printed
+   2024 tickets as a share of 2024 tourist spending in Eivissa-Formentera: 3.4% (tickets only, a lower bound for clubs)
+   2024 ticket revenue per tourist: EUR 41
+
+7. TIMELINE OF VENUES, OWNERS AND PUBLIC MEASURES, 1966-2025
+   27 dated events: closed 4, culture 2, opened 10, operator_change 1, policy 4, renamed 1, residency 3, sold 2
+   by decade: 1960s 3, 1970s 4, 1980s 5, 1990s 4, 2000s 2, 2010s 6, 2020s 3
+   1966  Ibiza airport: opened  [public (Spanish state)]
+   1968  Balearic special court: policy  [public (Franco regime)]
+   1969  More (film): culture
+   1973  Pacha Ibiza: opened  [Urgell family]
+   1975  Es Paradis: opened
+   1976  Amnesia: opened  [Escohotado (lease)]
+   1978  Ku: opened
+   1980  Cafe del Mar: opened
+   1983  Amnesia: residency
+   1986  Space: opened
+   1987  Amnesia: culture
+   1989  Space: operator_change  [Rosello]
+   1994  Manumission: residency  [McKay brothers and partners (promoters)]
+   1995  Privilege: renamed  [Jose Maria Etxaniz]
+   1999  DC10: residency  [Lara brothers with Circoloco promoters]
+   1999  Ibiza, Biodiversity and Culture: policy  [public]
+   2006  Manumission: closed
+   2008  DC10: closed
+   2011  Ushuaia Ibiza Beach Hotel: opened  [Matutes (Palladium) and Pissenem]
+   2016  Sustainable tourism tax: policy  [public (Balearic government)]
+   2016  Space: closed
+   2017  Hi Ibiza: opened  [Ushuaia Entertainment]
+   2017  Pacha Group: sold  [Trilantic]
+   2019  Privilege: closed
+   2020  West End decree: policy  [public (Balearic government)]
+   2023  Pacha Group: sold  [FIVE Holdings]
+   2025  [UNVRS]: opened  [Matutes and The Night League]
+   events with a Matutes-linked owner or operator: 2011 Ushuaia Ibiza Beach Hotel, 2017 Hi Ibiza, 2025 [UNVRS]
+   Space closed 2016, reopened as Hi Ibiza 2017; Privilege's last season 2019, reopened as [UNVRS] 2025 (5 summers dark)
+

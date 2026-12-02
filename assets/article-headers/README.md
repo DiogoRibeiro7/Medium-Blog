@@ -4,6 +4,7 @@ Original header illustrations for essays published on Medium. Each image is draw
 
 | Image | Article | Script |
 |---|---|---|
+| `ibiza-history.png` | Ibiza from 1960 to 2025, Measured in Beds, Flights and Club Tickets | `make_ibiza_history.py` |
 | `arday-burden-of-proof.png` | The Jason Arday Case and the Unequal Burden of Proof | `make_arday_burden_of_proof.py` |
 | `queer-dancefloor-house-music.png` | How Queer Dancefloors Shaped House Music | `make_queer_dancefloor_house_music.py` |
 | `house-music-goes-global.png` | From a Chicago Juice Bar to the World | `make_house_music_goes_global.py` |
@@ -20,9 +21,12 @@ cd assets/article-headers
 for name in arday_burden_of_proof queer_dancefloor_house_music house_music_goes_global house_techno_origins; do
   python "make_${name}.py"
 done
+python make_ibiza_history.py
 for svg in *.svg; do
   rsvg-convert -w 1600 -h 900 "$svg" -o "${svg%.svg}.png"
 done
 ```
 
 The SVG files are intermediate and are not committed.
+
+In `ibiza-history.png` the sun's reflection on the sea is drawn as 26 strokes, one per year from 2000 at the horizon to 2025 nearest the viewer, each as long as that year's passenger count at Ibiza airport as printed by the [`ibiza-history`](../../ibiza-history) companion (Aena). The two dim strokes near the bottom are 2020 and 2021.
