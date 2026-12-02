@@ -1,24 +1,25 @@
 {
   "schema_version": 1,
-  "dataset": "oecd-trade-union-density-eu12",
-  "layer": "external",
+  "dataset": "oecd-trade-union-density-eu12-2026-12-02",
+  "layer": "canonical",
   "repository": "DiogoRibeiro7/data",
-  "commit": "c6668588038b5c08399c372b1bfe0643cbd27866",
-  "record": "external/oecd-trade-union-density-eu12/metadata.yaml",
+  "commit": "3afb2bd1d6d53bc7ee563c37fc2e28676233caf7",
+  "record": "datasets/oecd-trade-union-density-eu12-2026-12-02/metadata.yaml",
   "folder": "europe-pay-ratchet",
   "target": "europe-pay-ratchet/data",
-  "retrieved": "2026-11-30",
-  "note": "The OECD serves only the current vintage; a hash mismatch means a revision (run fetch.py with --accept-revision to proceed and expect different numbers).",
-  "files": [
-    {
-      "path": "external/tud_europe12.csv",
-      "url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TUD_CBC@DF_TUD,1.0/AUT+BEL+DEU+DNK+ESP+FIN+FRA+GRC+ITA+NLD+PRT+SWE.TUD.PT_SAL?startPeriod=1960&endPeriod=2025&format=csvfile",
-      "bytes": 45765,
-      "sha256": "ccb844ba32755b29b829c547e0349a7edfec892c92631cacf13acabab639ba00"
-    }
-  ],
+  "retrieved": "2026-12-02",
+  "note": "Exact OECD SDMX responses stored in the data registry as oecd-trade-union-density-eu12-2026-12-02 and read at a fixed commit, so an OECD revision cannot change or stop this run. Until 2026-12-02 they came from the live API (source_url), retrieved on 2026-11-30, and on 2026-12-02 the live API still returned the same bytes.",
   "consumers": [
     "europe-pay-ratchet/fetch.py",
     "europe-pay-ratchet/panel.py"
+  ],
+  "files": [
+    {
+      "path": "external/tud_europe12.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3afb2bd1d6d53bc7ee563c37fc2e28676233caf7/datasets/oecd-trade-union-density-eu12-2026-12-02/raw/external/tud_europe12.csv",
+      "source_url": "https://sdmx.oecd.org/public/rest/data/OECD.ELS.SAE,DSD_TUD_CBC@DF_TUD,1.0/AUT+BEL+DEU+DNK+ESP+FIN+FRA+GRC+ITA+NLD+PRT+SWE.TUD.PT_SAL?startPeriod=1960&endPeriod=2025&format=csvfile",
+      "bytes": 45765,
+      "sha256": "ccb844ba32755b29b829c547e0349a7edfec892c92631cacf13acabab639ba00"
+    }
   ]
 }
