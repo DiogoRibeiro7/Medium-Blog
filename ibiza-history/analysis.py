@@ -144,6 +144,9 @@ def lodgings(t: dict[str, pd.DataFrame], implied: dict[int, int], out: dict) -> 
     print(
         f"   1980-1990: {b[1980]:,} -> {b[1990]:,} beds, {pct(b[1980], b[1990]):+.0f}%, apartments {beds.loc[1980, 'apartments']:,} -> {beds.loc[1990, 'apartments']:,}"
     )
+    added = b[1990] - b[1980]
+    apt_added = beds.loc[1990, "apartments"] - beds.loc[1980, "apartments"]
+    print(f"   1980-1990: {added:,} beds added, {apt_added:,} of them in apartments ({100 * apt_added / added:.0f}%)")
     print(f"   1990-2000: {pct(b[1990], b[2000]):+.1f}%")
     for y in (1960, 1970):
         print(
@@ -207,7 +210,7 @@ def airport(t: dict[str, pd.DataFrame], ine: pd.Series, out: dict) -> pd.Series:
     jumps = pax.pct_change().mul(100).loc[2001:2019]
     print(f"   largest pre-pandemic rise: {int(jumps.idxmax())} {jumps.max():+.1f}%")
     print(
-        f"   2020: {pct(pax[2019], pax[2020]):+.1f}% on 2019; 2021: {100 * pax[2021] / pax[2019]:.1f}% of 2019; 2022: {pct(pax[2019], pax[2022]):+.3f}% on 2019"
+        f"   2020: {pct(pax[2019], pax[2020]):+.1f}% on 2019; 2021: {100 * pax[2021] / pax[2019]:.1f}% of 2019; 2022: {pax[2022]:,}, {pct(pax[2019], pax[2022]):+.3f}% on 2019"
     )
     print(
         f"   2025: {pax[2025]:,}, {pct(pax[2024], pax[2025]):+.2f}% on 2024, {pct(pax[2019], pax[2025]):+.1f}% on 2019, x{pax[2025] / pax[2000]:.2f} on 2000"
@@ -287,6 +290,9 @@ def tickets(t: dict[str, pd.DataFrame], hicp: pd.Series, spend_2024: float, tour
     print(f"   average ticket: EUR {p22:.0f} (2022) -> EUR {p23:.0f} (2023), {pct(p22, p23):+.1f}%, HICP {pct(hicp[2022], hicp[2023]):+.1f}%")
     print(
         f"   revenue / tickets: 2019 EUR {rev[2019] / c.tickets_m[2019]:.1f}, 2022 EUR {rev[2022] / c.tickets_m[2022]:.1f} (printed average for 2022: EUR {p22:.0f}, inconsistent)"
+    )
+    print(
+        f"   2022 tickets x printed average price: {c.tickets_m[2022]:.1f}m x EUR {p22:.0f} = EUR {c.tickets_m[2022] * p22:.0f}m against EUR {rev[2022]:.0f}m printed"
     )
     print(
         f"   2024 tickets as a share of 2024 tourist spending in Eivissa-Formentera: {100 * rev[2024] / spend_2024:.1f}% (tickets only, a lower bound for clubs)"
