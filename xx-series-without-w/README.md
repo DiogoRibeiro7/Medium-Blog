@@ -20,7 +20,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 - In s = ln(x − 1) the function stays convex on the whole real line and Newton converges from every start left of the fold (0 failures; 5 steps from s = −40 at a = 49).
 - Theorem: Newton in s for the small root and in x for the large root converge globally with error bounds M₁ = 0.0110848 and M₂ = 0.103612 at a = 49; the guaranteed counts to 1e-16 (3 and 5 steps) are the true ones.
 
-**Rearrangements.** Every rearrangement x = φ(x) has multiplier 1 − q(r)F′(r), so all have multiplier 1 at the fold.
+**Rearrangements.** At a simple root r, a smooth rearrangement x = φ(x) with x − φ(x) = q(x)(F(x) − ln a) has multiplier 1 − q(r)F′(r). Every rearrangement whose q stays bounded at the fold, including g, G, ψ and χ below, has multiplier 1 there. Newton's method is the exception: its q = 1/F′ blows up at the fold, and at the double root its multiplier is 1/2.
 - g(x) = 1 + xˣ/a finds only the small root; its inverse G(x) = exp W(ln a + ln(x − 1)) finds only the large one.
 - χ(x) = (ln a + ln(x − 1))/ln x converges to the large root for every a > a₀.
 - ψ(x) = (a(x − 1))^(1/x) period-doubles at aₚ = 63.9065589… (xₚ = 3.8573348…, where F′ = 2). Its two-cycle has multiplier 0 at a = 407.53, −0.278 at 1000, −0.9906 at 10³⁰ and −0.9943 at 10⁵⁰, approaching −1 like −1 + 1/((3/2) ln a + (1/2) ln((3/2) ln a)) without reaching it on a grid up to 10¹⁵ and at 10²⁰, 10³⁰, 10⁵⁰.
@@ -39,7 +39,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 
 - `xx_series_core.py` — the function in both coordinates, Newton's method, the fold, the rearrangements, the two-cycle, the Lagrange coefficients, the interval enclosures and the complex solutions (mpmath throughout).
 - `xx_series_numbers.py` — prints every number of the article, in order. `output.txt` is its committed output.
-- `figures.py` — draws `figures/fig1_fold_and_roots.png`, `figures/fig2_newton_coordinates.png` and `figures/fig3_bifurcation.png`.
+- `figures.py` — draws `figures/fig1_fold_and_roots.png`, `figures/fig2_newton_coordinates.png`, `figures/fig3_bifurcation.png` and the text-free featured image `figures/featured.png`.
 - `tests/test_core.py` — checks on cases with a known answer (the root 2 at a = 4, the fold conditions, inverse maps, the first Lagrange coefficients, the enclosures, a one-zero contour).
 - The displayed equations of the article are rendered in [`medium-equations/science-and-mathematics/xx-series-without-w/`](../medium-equations/science-and-mathematics/xx-series-without-w/).
 
@@ -55,7 +55,17 @@ python figures.py
 
 The numbers take about 20 seconds and the figures about 15. Everything is computed with mpmath, so `output.txt` does not depend on the platform; the workflow `.github/workflows/xx-series-without-w.yml` reruns it and fails if it changes.
 
+## Methods
+
+All computations use mpmath, so the printed numbers do not depend on the platform; the figures use matplotlib.
+
+- Roots come from the two Newton iterations of the article's Theorem 1 in 40-digit arithmetic: in s = ln(x − 1) for the small root, in x for the large one. The theorem itself is a statement in exact arithmetic. The error table is computed in 420-digit arithmetic so that rounding plays no part, and the coordinate experiment runs each of 399 evenly spaced starts in 30-digit arithmetic.
+- The two-cycle of ψ is found by iterating ψ and then solving the two cycle equations by Newton's method in the variables ln(u − 1) and ln v, with 20 extra digits.
+- The Lagrange coefficients are computed exactly, as fractions, for the first twelve, and in 40-digit arithmetic up to n = 200. The sign pattern of the Taylor coefficients of (1 + ε)^(1 + ε) is checked up to ε²⁰⁰.
+- The enclosures use mpmath's interval arithmetic at 60 digits.
+- The contour integrals use tanh-sinh quadrature on each side of the rectangle, split into six or eight pieces.
+
 ## Notes
 
-- The two conjectures of the article are not proved here: that the two-cycle of ψ attracts almost every orbit for all a > aₚ, and that the listed complex solutions are complete for every a > a₀. The scripts give the numerical evidence only.
+- The two conjectures of the article are not proved here: that the two-cycle of ψ attracts almost every orbit for all a > aₚ, and that the listed complex solutions are complete for every a > a₀. The scripts give the numerical evidence only. A route to the first is the theory of one-humped maps with negative Schwarzian derivative, which limits how many attracting cycles such a map can have; whether ψ has that property on the interval its orbits end up in has not been checked.
 - The interval enclosures rely on mpmath's interval arithmetic rounding outward correctly.

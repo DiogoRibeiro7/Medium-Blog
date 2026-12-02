@@ -123,6 +123,7 @@ a = a*(1 + 1.0e-12): roots 1.66288529 and 1.66288696, gap 1.6675e-6 (predicted 1
 c_1 ... c_12 = 1, 1, 2, 9/2, 34/3, 121/4, 3373/40, 7273/30, 39971/56, 1079119/504, 65728181/10080, 8445287/420
 all of c_1..c_200 positive: True
 c_200/c_199 = 3.4879053, a*(1 - 3/(2*199)) = 3.4877416, a* = 3.5142307
+Taylor coefficients of (1+e)^(1+e) up to e^200: negative exactly at the odd powers from e^7: True; coefficient of e^7 = -0.00833333 (-1/120 = -0.00833333)
 C = sqrt(phi(tau)/(2 pi phi''(tau))) = 0.23519738; c_n n^1.5 / a*^n at n = 50, 100, 200: 0.2352878, 0.2352421, 0.2352196
 a = 49.0: 5 terms give 1.020842476833548, root 1.020842479151133, error 2.32e-9
 a = 49.0: 10 terms give 1.020842479151131, root 1.020842479151133, error 1.78e-15

@@ -59,6 +59,6 @@ jobs:
       - name: Check every figure is drawn
         run: |
           python figures.py
-          for f in fig1_fold_and_roots fig2_newton_coordinates fig3_bifurcation; do
+          for f in fig1_fold_and_roots fig2_newton_coordinates fig3_bifurcation featured; do
             test -s "figures/$f.png"
           done

@@ -259,7 +259,7 @@ def figure3():
     ax2.set_ylim(-1.25, 1.1)
     ax2.set_xlabel("$\\ln a$, log scale")
     ax2.set_ylabel("multiplier")
-    ax2.set_title("The cycle's multiplier tends to −1 and never reaches it", loc="left")
+    ax2.set_title("The cycle's multiplier approaches −1 in every case computed", loc="left")
     ax2.legend(loc="upper right", fontsize=8.8)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     caption(
@@ -270,8 +270,40 @@ def figure3():
     plt.close(fig)
 
 
+# ------------------------------------------------------------------ featured image (no text, dark ground)
+def featured():
+    ground = "#0d1321"
+    fig = plt.figure(figsize=(12, 6.75), facecolor=ground)
+    ax = fig.add_axes((0, 0, 1, 1), facecolor=ground)
+    ax.set_axis_off()
+    a_fix = np.geomspace(ASTAR * (1 + 1e-9), 1e7, 260)
+    pairs = [roots_float(a) for a in a_fix]
+    la = np.log(a_fix)
+    ax.plot(la, [math.log(p[0] - 1) for p in pairs], color=BLUE, lw=2.4, alpha=0.95)
+    att = a_fix <= APD
+    lx2 = np.array([math.log(p[1] - 1) for p in pairs])
+    ax.plot(la[att], lx2[att], color=ORANGE, lw=2.4)
+    ax.plot(la[~att], lx2[~att], color=ORANGE, lw=1.4, ls=(0, (4, 3)), alpha=0.7)
+    a_cyc = np.geomspace(APD * 1.0005, 1e7, 140)
+    cyc = [core.two_cycle(a) for a in a_cyc]
+    ax.plot(np.log(a_cyc), [math.log(float(u - 1)) for u, _, _ in cyc], color=AQUA, lw=2.4)
+    ax.plot(np.log(a_cyc), [math.log(float(v - 1)) for _, v, _ in cyc], color=AQUA, lw=2.4)
+    for a in np.geomspace(ASTAR * 1.02, 1e7, 90):
+        x = 3.0
+        for _ in range(3000):
+            x = math.exp((math.log(a) + math.log(x - 1)) / x)
+        y = math.exp((math.log(a) + math.log(x - 1)) / x)
+        ax.plot([math.log(a)] * 2, [math.log(x - 1), math.log(y - 1)], "o", ms=3.0, color="#e8ecf4", alpha=0.85)
+    ax.plot([math.log(ASTAR)], [math.log(X0 - 1)], "o", ms=11, color="#e8ecf4", mec=ground, mew=2.5)
+    ax.set_xlim(math.log(ASTAR) - 0.6, math.log(1e7) + 0.3)
+    ax.set_ylim(-17.5, 10.5)
+    fig.savefig(OUT / "featured.png", dpi=200, facecolor=ground)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     figure1()
     figure2()
     figure3()
+    featured()
     print("figures written to", OUT)

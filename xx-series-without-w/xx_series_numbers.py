@@ -247,6 +247,15 @@ mp.dps = 40
 c = core.lagrange_coefficients(200)
 print(f"all of c_1..c_200 positive: {all(t > 0 for t in c)}")
 print(f"c_200/c_199 = {s(c[-1] / c[-2], 8)}, a*(1 - 3/(2*199)) = {s(astar * (1 - mpf(3) / 398), 8)}, a* = {s(astar, 8)}")
+phi_c = [mpf(1)]
+P_ = [mpf(0), mpf(1)] + [mpf(-1) ** k / (k * (k - 1)) for k in range(2, 201)]
+for n in range(1, 201):
+    phi_c.append(sum(k * P_[k] * phi_c[n - k] for k in range(1, n + 1)) / n)
+neg = [k for k in range(201) if phi_c[k] < 0]
+print(
+    f"Taylor coefficients of (1+e)^(1+e) up to e^200: negative exactly at the odd powers from e^7:"
+    f" {neg == list(range(7, 201, 2))}; coefficient of e^7 = {s(phi_c[7], 6)} (-1/120 = {s(mpf(-1) / 120, 6)})"
+)
 C = core.coefficient_constant()
 print(
     f"C = sqrt(phi(tau)/(2 pi phi''(tau))) = {s(C, 8)}; c_n n^1.5 / a*^n at n = 50, 100, 200:"
