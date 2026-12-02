@@ -1,0 +1,322 @@
+1. Data
+   quarterly panel: 26 countries (Ireland left out), 2912 country-quarters, 1995Q1 to 2026Q2
+   Irish real GDP growth in 2015: 24.5%
+   share of primary expenditure, EU27, 2025 (%): Wages 21.7, Cash benefits 34.5, In-kind (market) 11.4, Intermediate 12.9, Subsidies 2.9, Investment 8.3, Other primary 8.3
+   cash benefits of social protection, EU27 2024: pensions (old age and survivors) 70.5%, unemployment 6.4%
+   pension share of cash benefits 2024, lowest NL 47.2%, highest EL 81.6%
+
+2. What was cut, 2009 to 2013: real change by line, % of 2009 GDP
+    D1PAY  D62PAY  D632PAY    P2  D3PAY  P51G  OTHER  primary
+IE  -1.33   -0.73     0.22 -1.11  -0.04 -1.90  -2.99    -7.89
+LT  -1.57   -3.02    -0.16 -0.27  -0.22 -0.25   0.44    -5.06
+EL  -3.76   -3.11    -1.13 -3.16   1.12 -3.31   9.00    -4.35
+PT  -1.93    1.35    -0.53 -0.67  -0.19 -2.02   0.18    -3.81
+HR  -0.99    0.04     0.10  0.10  -0.94 -1.72  -0.39    -3.80
+LV  -1.77   -1.49    -0.02  0.85  -0.21 -0.26  -0.68    -3.58
+ES  -1.02    1.43    -0.33 -0.54  -0.25 -2.88   0.04    -3.55
+RO  -1.95   -1.06     0.41 -0.22  -0.51 -1.52   1.41    -3.44
+CY  -1.16    1.27    -0.12 -1.26   0.45 -2.24  -0.10    -3.15
+EE  -0.38   -1.78     0.08  0.66   0.01 -0.20  -0.62    -2.22
+IT  -0.86    0.85    -0.27 -0.04   0.28 -1.16  -0.37    -1.57
+CZ   0.21    0.71     0.25 -0.68   0.62 -2.09   0.39    -0.59
+BG   0.44    0.88     0.46 -0.08   0.22 -1.26  -0.39     0.27
+HU  -0.71   -0.88    -0.48 -0.02   1.22  0.82   0.56     0.52
+NL  -0.05    1.47     0.53 -0.30  -0.34 -0.55  -0.19     0.56
+AT  -0.01    1.01     0.33  0.18  -0.05 -0.20   0.18     1.43
+DE   0.37   -0.41     0.67  0.68  -0.08 -0.00   0.36     1.59
+DK  -0.35    1.59    -0.11 -0.04   0.10  0.69  -0.04     1.84
+SK   1.14    1.55     0.01  0.40   0.34 -0.18  -0.98     2.28
+LU   0.76    0.89     0.66 -0.08   0.38 -0.53   0.32     2.40
+PL   0.91    1.88     0.07  0.22  -0.18  0.12  -0.13     2.90
+SI  -0.69    0.45    -0.07  0.06  -0.50 -0.85   4.90     3.30
+FR   0.51    1.73     0.43  0.30   0.61  0.00   0.31     3.91
+FI   0.57    2.20     0.25  0.99   0.00  0.47   0.20     4.70
+BE   0.87    1.47     0.58  0.10   0.87  0.19   0.69     4.79
+SE   1.14    0.88     0.72  1.03   0.16  0.57   0.69     5.19
+MT   1.17    1.31    -0.00  1.08   0.39  0.92   1.11     5.98
+   the eight largest real falls in primary spending: IE, LT, EL, PT, HR, LV, ES, RO
+   IE: primary -7.89, of which wages -1.33, cash benefits -0.73, intermediate -1.11, investment -1.90; wages and benefits 26% of the fall
+   LT: primary -5.06, of which wages -1.57, cash benefits -3.02, intermediate -0.27, investment -0.25; wages and benefits 91% of the fall
+   EL: primary -4.35, of which wages -3.76, cash benefits -3.11, intermediate -3.16, investment -3.31; wages and benefits 158% of the fall
+   PT: primary -3.81, of which wages -1.93, cash benefits 1.35, intermediate -0.67, investment -2.02; wages and benefits 15% of the fall
+   HR: primary -3.80, of which wages -0.99, cash benefits 0.04, intermediate 0.10, investment -1.72; wages and benefits 25% of the fall
+   LV: primary -3.58, of which wages -1.77, cash benefits -1.49, intermediate 0.85, investment -0.26; wages and benefits 91% of the fall
+   ES: primary -3.55, of which wages -1.02, cash benefits 1.43, intermediate -0.54, investment -2.88; wages and benefits -11% of the fall
+   RO: primary -3.44, of which wages -1.95, cash benefits -1.06, intermediate -0.22, investment -1.52; wages and benefits 87% of the fall
+   sum of the falls across the eight (share of all line falls, %): Wages 27, Cash benefits 18, In-kind (market) 4, Intermediate 11, Subsidies 5, Investment 27, Other primary 8
+   capital transfers paid (bank support sits here), EL: 3.1 bn euro in 2009, 22.0 bn in 2013
+   capital transfers paid (bank support sits here), SI: 0.2 bn euro in 2009, 2.7 bn in 2013
+
+3. Cumulative output multipliers by horizon (one line at a time), 90% bands in the figure
+   Wages            h0:0.24 h1:0.28 h3:0.33 h5:0.30 h7:0.15 h9:0.06 h11:-0.24
+   Cash benefits    h0:0.23 h1:0.26 h3:0.19 h5:0.07 h7:-0.09 h9:-0.21 h11:-0.27
+   In-kind (market) h0:0.08 h1:-0.04 h3:0.12 h5:0.10 h7:0.17 h9:0.44 h11:0.63
+   Intermediate     h0:0.15 h1:0.23 h3:0.42 h5:0.66 h7:0.85 h9:1.17 h11:1.36
+   Subsidies        h0:-0.02 h1:0.00 h3:0.13 h5:0.10 h7:0.07 h9:0.06 h11:0.04
+   Investment       h0:0.17 h1:0.28 h3:0.38 h5:0.41 h7:0.41 h9:0.29 h11:0.23
+   first year (four quarters) and two years (eight quarters):
+   Wages            1y  0.33 (se 0.16)  2y  0.15 (se 0.26) 95% [-0.36, 0.66]  first-stage F 550  n 2392
+   Cash benefits    1y  0.19 (se 0.21)  2y -0.09 (se 0.30) 95% [-0.68, 0.49]  first-stage F 190  n 2392
+   In-kind (market) 1y  0.12 (se 0.19)  2y  0.17 (se 0.30) 95% [-0.43, 0.76]  first-stage F 55  n 2392
+   Intermediate     1y  0.42 (se 0.26)  2y  0.85 (se 0.36) 95% [0.14, 1.57]  first-stage F 218  n 2392
+   Subsidies        1y  0.13 (se 0.11)  2y  0.07 (se 0.28) 95% [-0.48, 0.63]  first-stage F 256  n 2392
+   Investment       1y  0.38 (se 0.12)  2y  0.41 (se 0.25) 95% [-0.08, 0.91]  first-stage F 76  n 2392
+   all six together, two years: Wages  0.10 (se 0.28), Cash benefits -0.18 (se 0.28), In-kind (market)  0.16 (se 0.28), Intermediate  0.75 (se 0.40), Subsidies  0.04 (se 0.26), Investment  0.35 (se 0.24)
+   intermediate minus wages, two years: 0.70 (separate regressions)
+   intermediate minus wages, estimated together:  0.77 (se 0.49), z 1.56
+   intermediate minus cash benefits, estimated together:  1.03 (se 0.48), z 2.13
+
+4. Private consumption, cumulative multipliers
+   Wages            1y  0.21 (se 0.16)  2y -0.02 (se 0.26)
+   Cash benefits    1y  0.05 (se 0.14)  2y -0.11 (se 0.23)
+   In-kind (market) 1y -0.29 (se 0.17)  2y -0.42 (se 0.37)
+   Intermediate     1y -0.00 (se 0.15)  2y  0.10 (se 0.29)
+   Subsidies        1y  0.01 (se 0.13)  2y  0.06 (se 0.25)
+   Investment       1y  0.26 (se 0.08)  2y  0.27 (se 0.16)
+
+5. Robustness of the two-year output multiplier
+   Compensation of employees: range -0.24 to 0.51
+      main                                  0.15 (se 0.26) n 2392
+      Ireland included                     -0.02 (se 0.27) n 2470
+      mean seasonal factor                  0.01 (se 0.27) n 2392
+      raw data, country-quarter effects     0.09 (se 0.28) n 2392
+      output and consumption first         -0.24 (se 0.36) n 2392
+      same-quarter revenue controlled      -0.02 (se 0.25) n 2392
+      pandemic quarters included            0.42 (se 0.23) n 2600
+      outcomes before 2020 only             0.06 (se 0.26) n 1932
+      without 2008-2013                     0.36 (se 0.26) n 1768
+      2008 onwards                          0.51 (se 0.27) n 1526
+      all six lines together                0.10 (se 0.28) n 2392
+   Social benefits in cash: range -0.58 to 0.25
+      main                                 -0.09 (se 0.30) n 2392
+      Ireland included                     -0.27 (se 0.32) n 2470
+      mean seasonal factor                 -0.14 (se 0.29) n 2392
+      raw data, country-quarter effects    -0.21 (se 0.30) n 2392
+      output and consumption first         -0.58 (se 0.25) n 2392
+      same-quarter revenue controlled      -0.36 (se 0.30) n 2392
+      pandemic quarters included            0.03 (se 0.35) n 2600
+      outcomes before 2020 only            -0.22 (se 0.37) n 1932
+      without 2008-2013                     0.25 (se 0.24) n 1768
+      2008 onwards                         -0.19 (se 0.34) n 1526
+      all six lines together               -0.18 (se 0.28) n 2392
+   Social transfers in kind (market): range -0.28 to 0.46
+      main                                  0.17 (se 0.30) n 2392
+      Ireland included                     -0.06 (se 0.37) n 2470
+      mean seasonal factor                  0.18 (se 0.31) n 2392
+      raw data, country-quarter effects     0.25 (se 0.29) n 2392
+      output and consumption first          0.04 (se 0.28) n 2392
+      same-quarter revenue controlled      -0.10 (se 0.31) n 2392
+      pandemic quarters included            0.46 (se 0.35) n 2600
+      outcomes before 2020 only             0.36 (se 0.43) n 1932
+      without 2008-2013                     0.24 (se 0.28) n 1768
+      2008 onwards                         -0.28 (se 0.52) n 1526
+      all six lines together                0.16 (se 0.28) n 2392
+   Intermediate consumption: range 0.30 to 1.09
+      main                                  0.85 (se 0.36) n 2392
+      Ireland included                      0.87 (se 0.40) n 2470
+      mean seasonal factor                  0.81 (se 0.34) n 2392
+      raw data, country-quarter effects     0.97 (se 0.31) n 2392
+      output and consumption first          0.51 (se 0.27) n 2392
+      same-quarter revenue controlled       0.57 (se 0.42) n 2392
+      pandemic quarters included            1.05 (se 0.40) n 2600
+      outcomes before 2020 only             1.09 (se 0.41) n 1932
+      without 2008-2013                     0.30 (se 0.31) n 1768
+      2008 onwards                          1.09 (se 0.51) n 1526
+      all six lines together                0.75 (se 0.40) n 2392
+   Subsidies: range -0.19 to 0.32
+      main                                  0.07 (se 0.28) n 2392
+      Ireland included                      0.17 (se 0.29) n 2470
+      mean seasonal factor                  0.02 (se 0.31) n 2392
+      raw data, country-quarter effects     0.10 (se 0.30) n 2392
+      output and consumption first          0.13 (se 0.33) n 2392
+      same-quarter revenue controlled      -0.11 (se 0.33) n 2392
+      pandemic quarters included           -0.19 (se 0.22) n 2600
+      outcomes before 2020 only             0.24 (se 0.70) n 1932
+      without 2008-2013                     0.10 (se 0.18) n 1768
+      2008 onwards                          0.32 (se 0.34) n 1526
+      all six lines together                0.04 (se 0.26) n 2392
+   Gross fixed capital formation: range -0.22 to 0.57
+      main                                  0.41 (se 0.25) n 2392
+      Ireland included                      0.38 (se 0.25) n 2470
+      mean seasonal factor                  0.45 (se 0.24) n 2392
+      raw data, country-quarter effects     0.34 (se 0.25) n 2392
+      output and consumption first         -0.22 (se 0.20) n 2392
+      same-quarter revenue controlled       0.05 (se 0.30) n 2392
+      pandemic quarters included            0.57 (se 0.27) n 2600
+      outcomes before 2020 only             0.57 (se 0.33) n 1932
+      without 2008-2013                     0.01 (se 0.20) n 1768
+      2008 onwards                          0.48 (se 0.29) n 1526
+      all six lines together                0.35 (se 0.24) n 2392
+   leave one country out, Wages: 0.04 (without MT) to 0.42 (without RO)
+   leave one country out, Cash benefits: -0.23 (without EL) to 0.16 (without LT)
+   leave one country out, In-kind (market): 0.01 (without BE) to 0.42 (without BG)
+   leave one country out, Intermediate: 0.58 (without EL) to 1.15 (without RO)
+   leave one country out, Subsidies: -0.05 (without HR) to 0.31 (without LV)
+   leave one country out, Investment: 0.25 (without EL) to 0.50 (without MT)
+
+6. Cuts against increases, two years, five ways to define a cut
+   Compensation of employees: cut-side range -0.14 to 1.45; increase-side -0.55 to 0.25
+      real fall, adjusted (median factor)      cut  1.19 (se 0.44)  rise -0.06 (se 0.36)  share of quarters cut 0.36
+      nominal fall, adjusted (median factor)   cut  0.91 (se 0.39)  rise -0.09 (se 0.37)  share of quarters cut 0.25
+      nominal fall, adjusted (mean factor)     cut  1.45 (se 0.39)  rise -0.55 (se 0.43)  share of quarters cut 0.27
+      below a year earlier, adjusted           cut -0.14 (se 0.33)  rise  0.25 (se 0.26)  share of quarters cut 0.15
+      below a year earlier, raw data           cut  0.17 (se 0.27)  rise  0.08 (se 0.28)  share of quarters cut 0.15
+   Social benefits in cash: cut-side range 0.34 to 2.03; increase-side -0.54 to -0.28
+      real fall, adjusted (median factor)      cut  1.81 (se 0.88)  rise -0.28 (se 0.33)  share of quarters cut 0.37
+      nominal fall, adjusted (median factor)   cut  2.03 (se 0.79)  rise -0.54 (se 0.35)  share of quarters cut 0.25
+      nominal fall, adjusted (mean factor)     cut  1.30 (se 0.88)  rise -0.40 (se 0.33)  share of quarters cut 0.28
+      below a year earlier, adjusted           cut  1.54 (se 0.53)  rise -0.47 (se 0.30)  share of quarters cut 0.15
+      below a year earlier, raw data           cut  0.34 (se 0.44)  rise -0.31 (se 0.30)  share of quarters cut 0.15
+   Social transfers in kind (market): cut-side range -0.31 to 0.77; increase-side -0.01 to 0.37
+      real fall, adjusted (median factor)      cut  0.53 (se 0.96)  rise  0.07 (se 0.46)  share of quarters cut 0.39
+      nominal fall, adjusted (median factor)   cut  0.41 (se 0.87)  rise  0.08 (se 0.48)  share of quarters cut 0.31
+      nominal fall, adjusted (mean factor)     cut  0.77 (se 0.86)  rise -0.01 (se 0.49)  share of quarters cut 0.34
+      below a year earlier, adjusted           cut -0.31 (se 0.80)  rise  0.28 (se 0.37)  share of quarters cut 0.20
+      below a year earlier, raw data           cut -0.17 (se 0.59)  rise  0.37 (se 0.28)  share of quarters cut 0.20
+   Intermediate consumption: cut-side range 0.79 to 1.14; increase-side 0.65 to 0.96
+      real fall, adjusted (median factor)      cut  0.99 (se 0.60)  rise  0.80 (se 0.38)  share of quarters cut 0.42
+      nominal fall, adjusted (median factor)   cut  0.79 (se 0.60)  rise  0.89 (se 0.37)  share of quarters cut 0.34
+      nominal fall, adjusted (mean factor)     cut  1.14 (se 0.70)  rise  0.65 (se 0.40)  share of quarters cut 0.37
+      below a year earlier, adjusted           cut  0.86 (se 0.58)  rise  0.85 (se 0.33)  share of quarters cut 0.22
+      below a year earlier, raw data           cut  1.07 (se 0.30)  rise  0.96 (se 0.30)  share of quarters cut 0.22
+   Subsidies: cut-side range 0.10 to 0.47; increase-side -0.98 to 0.10
+      real fall, adjusted (median factor)      cut  0.18 (se 0.50)  rise -0.15 (se 0.66)  share of quarters cut 0.48
+      nominal fall, adjusted (median factor)   cut  0.13 (se 0.46)  rise -0.07 (se 0.64)  share of quarters cut 0.44
+      nominal fall, adjusted (mean factor)     cut  0.47 (se 0.52)  rise -0.98 (se 0.68)  share of quarters cut 0.44
+      below a year earlier, adjusted           cut  0.17 (se 0.37)  rise -0.04 (se 0.39)  share of quarters cut 0.42
+      below a year earlier, raw data           cut  0.10 (se 0.37)  rise  0.10 (se 0.30)  share of quarters cut 0.42
+   Gross fixed capital formation: cut-side range 0.35 to 0.55; increase-side 0.34 to 0.42
+      real fall, adjusted (median factor)      cut  0.42 (se 0.37)  rise  0.40 (se 0.24)  share of quarters cut 0.45
+      nominal fall, adjusted (median factor)   cut  0.41 (se 0.36)  rise  0.42 (se 0.25)  share of quarters cut 0.41
+      nominal fall, adjusted (mean factor)     cut  0.55 (se 0.39)  rise  0.34 (se 0.24)  share of quarters cut 0.42
+      below a year earlier, adjusted           cut  0.49 (se 0.33)  rise  0.36 (se 0.24)  share of quarters cut 0.35
+      below a year earlier, raw data           cut  0.35 (se 0.30)  rise  0.34 (se 0.24)  share of quarters cut 0.35
+   without Romania, Wages, nominal_qoq: cut  0.39 (se 0.38) rise  0.43 (se 0.34)
+   without Romania, Wages, nominal_yoy: cut  0.18 (se 0.30) rise  0.50 (se 0.28)
+   without Romania, Cash benefits, nominal_qoq: cut  1.11 (se 0.85) rise -0.39 (se 0.33)
+   without Romania, Cash benefits, nominal_yoy: cut  1.08 (se 0.56) rise -0.43 (se 0.31)
+   consumption, cut side:
+   Wages            cut-side range -0.05 to 0.78
+   Cash benefits    cut-side range 0.19 to 1.53
+   In-kind (market) cut-side range -0.84 to -0.47
+   Intermediate     cut-side range -0.22 to 0.28
+   Subsidies        cut-side range 0.07 to 0.64
+   Investment       cut-side range 0.24 to 0.37
+
+7. Forecast errors: the Commission's autumn forecasts, 2012-2019
+   208 country-years, 26 countries; mean growth error 0.36 pp, sd 1.82
+   sd of the planned real change (% of GDP): Wages 0.33, Cash benefits 0.37, In-kind (market) 0.11, Intermediate 0.20, Subsidies 0.12, Investment 0.40
+   share of country-years with a planned real cut: Wages 26%, Cash benefits 19%, In-kind (market) 28%, Intermediate 31%, Subsidies 41%, Investment 37%
+   one year, GDP: n 208, 26 countries
+      Wages             1.25 (se 0.78)  wild p 0.173
+      Cash benefits    -0.42 (se 0.32)  wild p 0.172
+      In-kind (market) -3.21 (se 1.11)  wild p 0.003
+      Intermediate      1.37 (se 0.99)  wild p 0.221
+      Subsidies        -0.64 (se 0.51)  wild p 0.209
+      Investment        0.38 (se 0.36)  wild p 0.295
+   one year, consumption: n 208, 26 countries
+      Wages             0.42 (se 0.91)
+      Cash benefits    -0.80 (se 0.38)
+      In-kind (market) -1.22 (se 1.01)
+      Intermediate      0.75 (se 0.82)
+      Subsidies         0.33 (se 0.89)
+      Investment        0.33 (se 0.26)
+   two years, GDP: n 182, 26 countries
+      Wages             2.41 (se 1.21)  wild p 0.081
+      Cash benefits    -0.64 (se 0.81)  wild p 0.466
+      In-kind (market) -3.39 (se 1.75)  wild p 0.096
+      Intermediate      2.02 (se 1.45)  wild p 0.211
+      Subsidies        -0.96 (se 1.44)  wild p 0.534
+      Investment        0.63 (se 0.45)  wild p 0.156
+   two years, consumption: n 182, 26 countries
+      Wages             0.78 (se 0.94)
+      Cash benefits    -0.97 (se 0.67)
+      In-kind (market) -0.76 (se 1.51)
+      Intermediate      0.41 (se 1.08)
+      Subsidies        -0.47 (se 1.92)
+      Investment        0.32 (se 0.43)
+   year effects only, span 1: Wages 0.90, Cash benefits -0.25, In-kind (market) -2.64, Intermediate 1.31, Subsidies -0.46, Investment 0.49
+   year effects only, span 2: Wages 1.27, Cash benefits -0.47, In-kind (market) -2.65, Intermediate 1.89, Subsidies -0.94, Investment 0.54
+   Ireland included, span 1: Wages 0.25, Cash benefits -0.50, In-kind (market) -3.32, Intermediate 0.74, Subsidies 0.39, Investment 0.20
+   Ireland included, span 2: Wages 0.49, Cash benefits -1.28, In-kind (market) -2.91, Intermediate 1.25, Subsidies -4.54, Investment 0.49
+   Wages planned cuts vs increases, span 1: cut  1.75 (se 0.98), increase  0.53 (se 0.90)
+   Wages planned cuts vs increases, span 2: cut  2.99 (se 1.26), increase  1.74 (se 1.55)
+   Cash benefits planned cuts vs increases, span 1: cut -0.03 (se 0.30), increase -0.76 (se 0.63)
+   Cash benefits planned cuts vs increases, span 2: cut  0.15 (se 0.48), increase -1.16 (se 1.26)
+   Intermediate planned cuts vs increases, span 1: cut  1.05 (se 1.31), increase  1.61 (se 1.16)
+   Intermediate planned cuts vs increases, span 2: cut  3.07 (se 2.44), increase  1.35 (se 1.58)
+   leave one country out, span 1: Wages 0.67 (without EL) to 1.57 (without LT), Cash benefits -0.67 (without EL) to -0.23 (without MT), In-kind (market) -3.92 (without NL) to -2.22 (without MT), Intermediate 0.53 (without MT) to 2.04 (without NL), Subsidies -0.84 (without PT) to -0.35 (without NL), Investment 0.25 (without EE) to 0.66 (without LV)
+   leave one country out, span 2: Wages 1.45 (without MT) to 2.93 (without LT), Cash benefits -1.24 (without EL) to -0.14 (without MT), In-kind (market) -4.31 (without NL) to -1.68 (without MT), Intermediate 0.82 (without MT) to 3.06 (without NL), Subsidies -1.29 (without CZ) to 0.17 (without MT), Investment 0.39 (without LT) to 1.04 (without HU)
+   partial correlation, wages, two years: 0.23
+   largest planned real wage-bill cuts (two years, % of GDP): PT 2012 -2.24, CY 2014 -1.85, PT 2014 -1.60, EL 2013 -1.29, EL 2012 -1.26, CY 2012 -1.01
+
+8. Annual data: pensions apart from the other cash benefits
+   26 countries, 669 country-years, 1995-2025
+   same year, gdp: n 539
+      Pensions (old age, survivors)        -0.07 (se 0.38)  F inf
+      Unemployment benefits                -2.33 (se 1.08)  F inf
+      Other cash benefits                  -0.99 (se 0.53)  F inf
+      Compensation of employees             1.30 (se 0.30)  F inf
+      Intermediate consumption              0.72 (se 0.38)  F inf
+      Social transfers in kind (market)     0.02 (se 0.68)  F inf
+      Gross fixed capital formation         0.72 (se 0.17)  F inf
+   same year, consumption: n 539
+      Pensions (old age, survivors)        -0.46 (se 0.24)  F inf
+      Unemployment benefits                -0.50 (se 0.65)  F inf
+      Other cash benefits                  -0.26 (se 0.42)  F inf
+      Compensation of employees             0.76 (se 0.23)  F inf
+      Intermediate consumption              0.37 (se 0.31)  F inf
+      Social transfers in kind (market)     0.21 (se 0.43)  F inf
+      Gross fixed capital formation         0.44 (se 0.15)  F inf
+   two years, gdp: n 513
+      Pensions (old age, survivors)        -0.13 (se 0.43)  F 608
+      Unemployment benefits                -2.63 (se 1.33)  F 84
+      Other cash benefits                  -0.96 (se 0.66)  F 221
+      Compensation of employees             1.48 (se 0.40)  F 186
+      Intermediate consumption              1.01 (se 0.55)  F 328
+      Social transfers in kind (market)    -0.20 (se 0.94)  F 62
+      Gross fixed capital formation         0.99 (se 0.22)  F 118
+   two years, consumption: n 513
+      Pensions (old age, survivors)        -0.42 (se 0.24)  F 608
+      Unemployment benefits                -0.61 (se 0.71)  F 84
+      Other cash benefits                  -0.31 (se 0.58)  F 221
+      Compensation of employees             0.88 (se 0.30)  F 186
+      Intermediate consumption              0.49 (se 0.47)  F 328
+      Social transfers in kind (market)     0.21 (se 0.65)  F 62
+      Gross fixed capital formation         0.66 (se 0.19)  F 118
+   two years, output first: Pensions -0.12, Unemployment benefits -0.57, Other cash benefits 0.14, Compensation of employees -0.17, Intermediate consumption 0.06, Social transfers in kind 0.24, Gross fixed capital formation -0.13
+   nominal falls in pension spending: 41 of 647 country-years: BG 1996, HU 1996, AT 1997, DK 1997, HR 1999, HU 1999, LT 2002, LV 2002, HR 2003, LV 2003, RO 2003, BG 2004, LT 2004, HR 2009, HU 2009, SE 2009, EL 2010, LT 2010, HR 2011, EL 2012, HR 2012, PT 2012, RO 2012, SI 2012, CZ 2013, EL 2013, CY 2014, CZ 2014, HU 2014, LV 2014, SE 2014, PL 2016, EL 2017, PT 2017, EL 2018, SE 2018, SE 2019, EL 2020, HU 2020, SE 2023, CZ 2024
+
+9. When a cut stops paying for itself
+   debt-ratio threshold 1/(revenue + debt), 2025: median 0.97, lowest EL 0.51, highest EE 1.48
+   deficit threshold 1/revenue: median 2.29, range 1.86-2.85
+      EL: revenue 49.8, debt 145.4, debt threshold 0.51
+      IT: revenue 48.0, debt 136.7, debt threshold 0.54
+      FR: revenue 52.2, debt 115.7, debt threshold 0.60
+      ES: revenue 42.9, debt 100.5, debt threshold 0.70
+      PT: revenue 43.0, debt 89.2, debt threshold 0.76
+      BE: revenue 49.2, debt 108.1, debt threshold 0.64
+      DE: revenue 47.2, debt 62.8, debt threshold 0.91
+      PL: revenue 43.6, debt 59.6, debt threshold 0.97
+      NL: revenue 43.6, debt 44.7, debt threshold 1.13
+      SE: revenue 47.8, debt 35.1, debt threshold 1.21
+      EE: revenue 43.6, debt 24.0, debt threshold 1.48
+      BG: revenue 38.1, debt 29.9, debt threshold 1.47
+   countries with a debt threshold below 1: 14 of 26
+   Wages            two-year multiplier 0.15 exceeds the debt threshold in 0 countries
+   Cash benefits    two-year multiplier -0.09 exceeds the debt threshold in 0 countries
+   In-kind (market) two-year multiplier 0.17 exceeds the debt threshold in 0 countries
+   Intermediate     two-year multiplier 0.85 exceeds the debt threshold in 9 countries
+   Subsidies        two-year multiplier 0.07 exceeds the debt threshold in 0 countries
+   Investment       two-year multiplier 0.41 exceeds the debt threshold in 0 countries
+   Wages            median cut-side estimate across the five definitions 0.91 exceeds the debt threshold in 10 countries; the largest (1.45) in 24, and the deficit threshold in 0
+   Cash benefits    median cut-side estimate across the five definitions 1.54 exceeds the debt threshold in 26 countries; the largest (2.03) in 26, and the deficit threshold in 6
+   IT: a cut of 1% of GDP at multiplier 0.15 moves the debt ratio by -0.73 points
+   IT: a cut of 1% of GDP at multiplier 0.85 moves the debt ratio by +0.58 points
+   IT: a cut of 1% of GDP at multiplier 1.00 moves the debt ratio by +0.85 points
+   DE: a cut of 1% of GDP at multiplier 0.15 moves the debt ratio by -0.84 points
+   DE: a cut of 1% of GDP at multiplier 0.85 moves the debt ratio by -0.06 points
+   DE: a cut of 1% of GDP at multiplier 1.00 moves the debt ratio by +0.10 points
+   EE: a cut of 1% of GDP at multiplier 0.15 moves the debt ratio by -0.90 points
+   EE: a cut of 1% of GDP at multiplier 0.85 moves the debt ratio by -0.42 points
+   EE: a cut of 1% of GDP at multiplier 1.00 moves the debt ratio by -0.32 points

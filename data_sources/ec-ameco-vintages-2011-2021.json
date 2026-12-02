@@ -132,6 +132,8 @@
   ],
   "consumers": [
     "portugal-realtime-output-gap/fetch_data.py",
-    "portugal-realtime-output-gap/build_data.py"
+    "portugal-realtime-output-gap/build_data.py",
+    "spending-line-multipliers/fetch.py",
+    "spending-line-multipliers/panel.py"
   ]
 }

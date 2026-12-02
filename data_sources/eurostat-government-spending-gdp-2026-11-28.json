@@ -32,5 +32,10 @@
       "bytes": 2497,
       "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/09351da319637ac0c5dc40793d707919949fbaf7/datasets/eurostat-government-spending-gdp-2026-11-28/raw/manifest.json"
     }
+  ],
+  "consumers": [
+    "government-spending-gdp-accounting/source_snapshot.py",
+    "spending-line-multipliers/fetch.py",
+    "spending-line-multipliers/panel.py"
   ]
 }
