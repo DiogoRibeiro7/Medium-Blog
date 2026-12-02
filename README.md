@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-279 top-level folders: 77 belong to 24 series, 114 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 31 not yet sorted.
+285 top-level folders: 77 belong to 24 series, 118 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -350,6 +350,7 @@ Housing supply, prices and affordability.
 - [`housing-losses-inflation/`](housing-losses-inflation/) — Housing losses and inflation: how much of the loss never shows in the price
 - [`housing-supply-counterfactual/`](housing-supply-counterfactual/) — Construction, House Prices and the Missing Counterfactual
 - [`housing-vacancy-tax/`](housing-vacancy-tax/) — Taxing empty homes in Portugal: statutory rates, detection and expected cost
+- [`manufactured-housing-credit-pricing/`](manufactured-housing-credit-pricing/) — Manufactured housing credit pricing: 2019 pilot
 - [`portugal-building-ecosystem/`](portugal-building-ecosystem/) — Who builds Portugal's houses? The housebuilding sector measured layer by layer
 - [`portugal-housing-generations/`](portugal-housing-generations/) — Portugal's housing market, 2008–2025 (moved to its own repository)
 - [`portugal-infrastructure-saturation/`](portugal-infrastructure-saturation/) — Saturated rings and the polycentric alternative: population growth against housing, schools, transport and hospitals in Portugal's 308 municipalities, 2011–2025
@@ -363,10 +364,12 @@ Housing supply, prices and affordability.
 Prices, labour, taxes, growth and elections.
 
 - [`civility-and-political-change/`](civility-and-political-change/) — When Power Calls for Civility
+- [`electoral-fatigue-analysis/`](electoral-fatigue-analysis/) — The Cost of Governing: Is Electoral Defeat a Mathematical Inevitability?
 - [`eu-okun-law/`](eu-okun-law/) — Okun's law revisited: an EU-27 empirical study
 - [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
 - [`fixed-or-variable/`](fixed-or-variable/) — Fixed or variable: euro-area mortgages replayed for every start month
+- [`food-vat-shares/`](food-vat-shares/) — Who gains from lower VAT on food: euros and budget shares by income fifth, EU 2015–2025
 - [`football-owner-of-last-resort/`](football-owner-of-last-resort/) — The owner of last resort: who controls Europe's football clubs, and how members lose them
 - [`franchise-relocation/`](franchise-relocation/) — Franchise relocation: US major leagues vs European football
 - [`gdp-life-outcomes/`](gdp-life-outcomes/) — GDP per Capita, Life Expectancy and Basic Services: What Cross-Country Correlations Can and Cannot Identify
@@ -395,6 +398,7 @@ Questions about the past, tested on historical records.
 
 - [`battle-numbers/`](battle-numbers/) — Numbers and victory in 660 battles, 1600 to 1982
 - [`estado-novo-legacy/`](estado-novo-legacy/) — Portugal at the tail of the EU: schooling under the Estado Novo and the income gap, 1900–2025
+- [`ibiza-history/`](ibiza-history/) — Ibiza from 1900 to 2025: population, beds, flights and club tickets
 
 #### Science and Mathematics
 
@@ -433,6 +437,7 @@ Add these folders to `projects.yml`.
 - [`auction-entry-boem/`](auction-entry-boem/) — One more bidder or a higher minimum bid: BOEM's Gulf lease sales, 2013–2026
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
 - [`debt-limit-who-pays/`](debt-limit-who-pays/) — Who pays when debt reaches its limit
+- [`decoding-loops/`](decoding-loops/) — Repetition loops in eight open language models: model size against the decoding rule
 - [`eu-funds-absorption/`](eu-funds-absorption/) — EU funds: the fiscal rules or the capacity to spend
 - [`eu-material-use/`](eu-material-use/) — Material use in the EU: decoupling, footprint and the recycling loop, 2000–2024
 - [`europe-industrial-regions/`](europe-industrial-regions/) — Regions, not countries? Industrialisation on the map of Europe, 1900-2021
@@ -456,6 +461,7 @@ Add these folders to `projects.yml`.
 - [`services-relative-prices/`](services-relative-prices/) — Why services get dearer: productivity, wages, margins and measurement in the EU, 1995–2025
 - [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`spending-line-multipliers/`](spending-line-multipliers/) — Spending-line multipliers: wages, pensions and the other lines
+- [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
 - [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence

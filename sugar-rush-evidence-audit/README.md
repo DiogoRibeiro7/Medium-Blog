@@ -106,3 +106,48 @@ studies. The historical dietary trial's outcome table and variance
 information remain missing. The existing observational and simulated
 publication outputs are unchanged.
 
+## Experimental recovery: direct paired-t equivalence audit
+
+`paired_t_inference.py` reconstructs inference for the population standardized
+paired difference, delta_z = mean(D)/SD(D), by inverting the noncentral Student
+t distribution (df=n−1, noncentrality=sqrt(n)*delta_z). No assumed correlation
+or marginal SD is needed if the original paired t statistic and complete-pair
+n are available. This is a different estimand from the marginal-SD standardized
+effects in the 1995 review. It is not a new experimental meta-analysis.
+
+The code records conservative signed t rounding bounds from the printed
+absolute t and condition means; a valid rounded zero t is distinct from an
+undefined all-zero test. Nominal significance, 90% and 95% confidence
+interval envelopes and illustrative symmetric equivalence classifications
+are exported. Equivalence is evaluated by the central 90% noncentral-t
+interval lying strictly inside the margin. The calculation is exact under iid
+normal paired differences and unrounded t, conditional on complete-pair n;
+rounding envelopes are sensitivity bounds, not sampling confidence levels.
+A reported zero t at n complete pairs has a 90% interval of
+±1.644854/sqrt(n) for delta_z. No such result alone can demonstrate
+equivalence at a narrower margin.
+
+Run the synthetic tests:
+
+```bash
+python -m unittest discover -s tests -p test_paired_t_inference.py -v
+```
+
+For a lawfully accessible local transcription with the columns
+`endpoint_record_id,n_paired_endpoint_assumed,sucrose_mean,aspartame_mean,sucrose_sd,aspartame_sd,t_abs_printed,p_interpretation`,
+the optional local CLI is:
+
+```bash
+python paired_t_inference.py --source /path/to/authorized-local-transcription.csv \
+  --output results/experimental_t_audit.json
+```
+
+The two accepted p_interpretation labels are `two-sided-reported` (an ordinary
+paired t test) and `all-zero-printed-undefined-test` (a degenerate zero
+placeholder, excluded). Input decimal precision is retained for rounding.
+The source is hashed, and the output must not already exist. No primary
+table, empirical result file or private URL is bundled. Do not upload
+restricted local outputs to the public repository or CI artifacts. Ordinary
+CI runs only the synthetic unit tests for this module. The frozen observational
+and synthetic publication outputs are unchanged.
+
