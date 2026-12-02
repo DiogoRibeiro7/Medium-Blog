@@ -4,13 +4,11 @@ import json
 import os
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
 def main() -> None:
+    plt.switch_backend("Agg")
     data = json.loads(Path("results/pilot.json").read_text(encoding="utf-8"))
     groups = data["primary_by_collateral"]
     print_media = os.environ.get("BOOKFIG_MEDIA") == "print"
