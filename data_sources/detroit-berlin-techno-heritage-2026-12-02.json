@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "dataset": "detroit-berlin-techno-heritage-2026-12-02",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "2dc3af847235479b9f2a2e06a689bb5c46103ca9",
+  "record": "datasets/detroit-berlin-techno-heritage-2026-12-02/metadata.yaml",
+  "folder": "detroit-berlin-techno-heritage",
+  "target": "detroit-berlin-techno-heritage/data",
+  "files": [
+    {
+      "path": "raw/berlin_tourism_1996_2025.csv",
+      "sha256": "5d4840b325eca8b49bca19bab8146905ab6caba70a466a05b96abb2b436b76ce",
+      "bytes": 1318,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2dc3af847235479b9f2a2e06a689bb5c46103ca9/datasets/detroit-berlin-techno-heritage-2026-12-02/raw/berlin_tourism_1996_2025.csv"
+    },
+    {
+      "path": "raw/berlin_club_culture_studies.csv",
+      "sha256": "653cdcb2336d5f0c1becac3bf4cddefc97c85228733aea3ecfaa59b52bb93530",
+      "bytes": 3647,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2dc3af847235479b9f2a2e06a689bb5c46103ca9/datasets/detroit-berlin-techno-heritage-2026-12-02/raw/berlin_club_culture_studies.csv"
+    },
+    {
+      "path": "raw/love_parade_attendance.csv",
+      "sha256": "05a2f59924f17caa727d4b4a726a82e13664c56b362fcdec0716ce0baefbface",
+      "bytes": 2266,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2dc3af847235479b9f2a2e06a689bb5c46103ca9/datasets/detroit-berlin-techno-heritage-2026-12-02/raw/love_parade_attendance.csv"
+    },
+    {
+      "path": "raw/movement_detroit_figures.csv",
+      "sha256": "bb445182a0a3962e0ce64be46a79d27bcc310905790b70f54ccb3ff758722dcf",
+      "bytes": 1285,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2dc3af847235479b9f2a2e06a689bb5c46103ca9/datasets/detroit-berlin-techno-heritage-2026-12-02/raw/movement_detroit_figures.csv"
+    },
+    {
+      "path": "raw/recognition_timeline.csv",
+      "sha256": "9879d9314426bdaac748534d4c63a509f126914d03be0d6c9a45bcb71989a866",
+      "bytes": 3918,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2dc3af847235479b9f2a2e06a689bb5c46103ca9/datasets/detroit-berlin-techno-heritage-2026-12-02/raw/recognition_timeline.csv"
+    }
+  ],
+  "consumers": [
+    "detroit-berlin-techno-heritage/fetch.py",
+    "detroit-berlin-techno-heritage/analysis.py"
+  ]
+}

@@ -228,6 +228,7 @@ folders:
   dependency-early-warning: {group: eu-import-dependence, part: 3}
   dependency-screen-design: {group: eu-import-dependence, part: 2}
   dependent-data-uncertainty-for-data-scientists: statistics-for-data-scientists
+  detroit-berlin-techno-heritage: history-measured
   DimensionReduction: archive
   Django-Charts: archive
   docs: {group: tooling, title: "Repository architecture"}

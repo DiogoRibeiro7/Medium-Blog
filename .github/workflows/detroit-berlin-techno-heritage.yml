@@ -1,0 +1,70 @@
+name: Reproduce detroit-berlin-techno-heritage
+
+on:
+  pull_request:
+    paths:
+      - 'detroit-berlin-techno-heritage/**'
+      - 'data_sources/detroit-berlin-techno-heritage-2026-12-02.json'
+      - 'data_sources/house-techno-origins-and-earnings-2026-12-01-detroit-population.json'
+      - '.github/workflows/detroit-berlin-techno-heritage.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'detroit-berlin-techno-heritage/**'
+      - 'data_sources/detroit-berlin-techno-heritage-2026-12-02.json'
+      - 'data_sources/house-techno-origins-and-earnings-2026-12-01-detroit-population.json'
+      - '.github/workflows/detroit-berlin-techno-heritage.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: detroit-berlin-techno-heritage
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: detroit-berlin-techno-heritage/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Fetch the pinned tables from the data registry
+        run: python fetch.py
+
+      - name: Test the tables
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=detroit-berlin-techno-heritage/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_love_parade fig2_berlin_guests fig3_recognition; do
+            test -s "publication_figures/$f.png"
+          done

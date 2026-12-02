@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "dataset": "house-techno-origins-and-earnings-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "bccfde59c724b1b75919db0fcb4a8b0555bee2a3",
+  "record": "datasets/house-techno-origins-and-earnings-2026-12-01/metadata.yaml",
+  "folder": "detroit-berlin-techno-heritage",
+  "target": "detroit-berlin-techno-heritage/data",
+  "files": [
+    {
+      "path": "raw/city_population.csv",
+      "sha256": "92e8265cf204d34f64898637a75241661a2894b008fb5f95ca341e2ea084b2bd",
+      "bytes": 1800,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/city_population.csv"
+    }
+  ],
+  "consumers": [
+    "detroit-berlin-techno-heritage/fetch.py",
+    "detroit-berlin-techno-heritage/analysis.py"
+  ]
+}
