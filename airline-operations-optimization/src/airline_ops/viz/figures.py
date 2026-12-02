@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import textwrap
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -34,6 +35,9 @@ from airline_ops.network.model import COUNT_LINE_UTC
 from airline_ops.regulation.ftl import OperatorTimes, max_fdp_minutes, min_rest_minutes
 
 LOG = get_logger("viz.figures")
+# Each figure is drawn for two media: the Medium article (the default) and a printed page, when the book's figure
+# build sets BOOKFIG_MEDIA=print. Only placement that depends on the page size differs between the two.
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
 FOLDER = Path(__file__).resolve().parents[3]
 
 TEXT = "#191919"
@@ -758,8 +762,9 @@ def fig06_buffer_curves(results: Path, out: Path) -> list[Path]:
         ax_c.plot(b, tot[:, 0], color=color, marker="o", markersize=4, label=lab)
         k = int(np.argmin(tot[:, 0]))
         ax_c.scatter([b[k]], [tot[k, 0]], s=130, facecolor="none", edgecolor=TEXT, linewidth=1.3, zorder=5)
-        ax_b.annotate(lab, (b[-1], op[-1, 0]), xytext=(4, 0), textcoords="offset points", fontsize=8,
-                      va="center", color=TEXT)  # fmt: skip
+        if not PRINT:  # in print the label runs into the next panel, and the legend below already names the lines
+            ax_b.annotate(lab, (b[-1], op[-1, 0]), xytext=(4, 0), textcoords="offset points", fontsize=8,
+                          va="center", color=TEXT)  # fmt: skip
     ax_b.set_title("Expected disruption cost")
     ax_c.set_title("Expected total cost")
     for a in (ax_a, ax_b, ax_c):
@@ -771,7 +776,8 @@ def fig06_buffer_curves(results: Path, out: Path) -> list[Path]:
     handles = [Line2D([0], [0], color=c, marker="o", lw=1.6, markersize=5) for c in (TEXT, BLUE, ORANGE)]
     body.legend(handles, ["Planned (same in every scenario)", "Baseline (S0)", "Stressed day (S5)"],
                 loc="outside lower center", ncol=3, fontsize=8.5)  # fmt: skip
-    ax_b.set_xlim(b.min() - 2, b.max() + 12)
+    if not PRINT:
+        ax_b.set_xlim(b.min() - 2, b.max() + 12)
     return _save(fig, out, "fig08_buffer_cost_curves")
 
 
@@ -811,9 +817,12 @@ def fig07_strategy_comparison(results: Path, out: Path) -> list[Path]:
     scen = list(ev["scenarios"])
     others = [p for p in PLAN_ORDER if p in ev["paired_vs_sequential"]]
     reps = ev["replications"]
+    # In print the row labels are wrapped and the canvas is narrower, so that the panels, not the labels, take the
+    # width of the page and the type prints at a readable size.
+    small = 8.0 if PRINT else 7.0
     fig, body = _figure(
-        11.0,
-        0.62 * len(scen) + 0.9,
+        6.4 if PRINT else 11.0,
+        (0.7 if PRINT else 0.62) * len(scen) + 0.9,
         "Each strategy against the sequential plan, by disruption scenario",
         f"Mean paired difference per day with 95% interval, {reps} replications with common random numbers. Left of "
         "zero is better than sequential. Each panel has its own scale, set by the integrated and robust plans; greedy "
@@ -838,20 +847,22 @@ def fig07_strategy_comparison(results: Path, out: Path) -> list[Path]:
                     edge = lim if m > 0 else -lim
                     ax.scatter([edge], [y], marker=">" if m > 0 else "<", s=26, color=PLAN_COLOR[p], zorder=4)
                     ax.annotate(_short(m), (edge, y), xytext=(-5 if m > 0 else 5, 0), textcoords="offset points",
-                                ha="right" if m > 0 else "left", va="center", fontsize=7, color=TEXT)  # fmt: skip
+                                ha="right" if m > 0 else "left", va="center", fontsize=small, color=TEXT)  # fmt: skip
             ax.axvline(0, color=TEXT, lw=0.8)
             ax.set_xlim(-lim, lim)
             ax.set_ylim(-0.7, len(others) - 0.3)
             ax.set_yticks([])
-            ax.set_xticks([-lim, 0, lim], [_short(-lim), "0", _short(lim)], fontsize=7)
+            ax.set_xticks([-lim, 0, lim], [_short(-lim), "0", _short(lim)], fontsize=small)
             ax.tick_params(axis="x", length=2, pad=1)
             ax.spines["left"].set_visible(False)
             _grid_x(ax)
             if i == 0:
                 ax.set_title(title, fontsize=9)
             if j == 0:
-                ax.set_ylabel(f"{sc}  {ev['scenarios'][sc]}", rotation=0, ha="right", va="center", fontsize=8.3,
-                              color=TEXT, labelpad=6)  # fmt: skip
+                row = f"{sc}  {ev['scenarios'][sc]}"
+                if PRINT:
+                    row = textwrap.fill(row, width=20)
+                ax.set_ylabel(row, rotation=0, ha="right", va="center", fontsize=8.3, color=TEXT, labelpad=6)
     handles = [Line2D([0], [0], color=PLAN_COLOR[p], marker="o", lw=1.6, markersize=5) for p in others]
     body.legend(handles, [f"{PLAN_LABEL[p]} − sequential" for p in others], loc="outside lower center",
                 ncol=len(others), fontsize=8.5)  # fmt: skip
@@ -942,8 +953,11 @@ def fig09_pareto(results: Path, out: Path) -> list[Path]:
     ax.plot([pts[k][0] for k in order], [pts[k][1] for k in order], color=TEXT, lw=1.3, zorder=3)
     for k in order:
         r = rows[k]
-        ax.annotate(f"b={r['buffer']}, w={r['weight']:g}", pts[k], xytext=(-6, -4), textcoords="offset points",
-                    ha="right", va="top", fontsize=7.8, color=TEXT)  # fmt: skip
+        # In print the space below and right of the frontier is full of other plans' intervals: the labels go to the
+        # left of their points, where the axis is widened to hold them.
+        ax.annotate(f"b={r['buffer']}, w={r['weight']:g}", pts[k], xytext=(-8, 0) if PRINT else (-6, -4),
+                    textcoords="offset points", ha="right", va="center" if PRINT else "top", fontsize=7.8,
+                    color=TEXT)  # fmt: skip
     refs: list[tuple[float, float, list[str]]] = []
     for p in ("sequential", "integrated", "robust"):
         x = plans[p]["planned_cost"]["total"]
@@ -955,9 +969,19 @@ def fig09_pareto(results: Path, out: Path) -> list[Path]:
                 break
         else:
             refs.append((x, y, [PLAN_LABEL[p]]))
-    for x, y, names in refs:
-        ax.annotate(" = ".join(names), (x, y), xytext=(8, 6), textcoords="offset points", ha="left",
-                    fontsize=8.5, color=TEXT)  # fmt: skip
+    if PRINT:
+        # The reference plans sit among the robust plans, where a name would cover their intervals: a legend names them.
+        handles = [Line2D([0], [0], marker="D", ls="", markersize=7, color=PLAN_COLOR[p], markeredgecolor="white")
+                   for p in ("sequential", "integrated", "robust")]  # fmt: skip
+        ax.legend(handles, [PLAN_LABEL[p] for p in ("sequential", "integrated", "robust")], loc="upper right",
+                  fontsize=8.5, handletextpad=0.3)  # fmt: skip
+        lo_x = min(p[0] for p in pts)
+        span = max(p[0] for p in pts) - lo_x
+        ax.set_xlim(lo_x - 0.22 * span, None)
+    else:
+        for x, y, names in refs:
+            ax.annotate(" = ".join(names), (x, y), xytext=(8, 6), textcoords="offset points", ha="left",
+                        fontsize=8.5, color=TEXT)  # fmt: skip
     ax.xaxis.set_major_locator(MultipleLocator(2000))
     ax.yaxis.set_major_locator(MultipleLocator(2000))
     ax.xaxis.set_major_formatter(_euro_k)

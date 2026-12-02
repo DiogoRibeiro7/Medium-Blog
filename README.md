@@ -39,6 +39,16 @@ python -m pip install -r requirements.txt
 
 then follow the folder's README.
 
+## Figures for two media
+
+A figure here is drawn for two media: the Medium article, and the printed books made from the articles (in research-articles-medium). By default a script writes the Medium version, a wide PNG with type at about 10 pt. When the environment variable `BOOKFIG_MEDIA` is `print`, which the books' figure build sets, the same script draws for a printed page instead: a column 117 mm wide with type at about 7 pt, saved as a PDF by the book's tools. The data, scales and panels are the same in both. What changes is placement that depends on the size of the page: a label written beside a point, a note at a fixed offset or a legend inside a panel can fit on the wide PNG and cover the data at print size. A script reads the medium once,
+
+```python
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
+```
+
+and places those elements for each medium, so that neither version is a resized copy of the other.
+
 ## Projects
 
 The list below is generated from [`projects.yml`](projects.yml) and the first heading of each folder's README. Do not edit it by hand.
