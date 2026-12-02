@@ -5,13 +5,13 @@
 
 Seven sections: the island's population (1900-2025), tourist lodgings and beds in Ibiza and Formentera
 (1960-2000), concentration of hotel beds and the place of Fiesta, the Matutes group (1970-2000), airport
-passengers (2000-2025), tourism and human pressure in 2023-2024, club ticketing (2019-2025) in current and
-constant euros, and the dated timeline of venues, owners and public measures.
+passengers (2000-2025, and by month in 2025), tourism and human pressure in 2023-2024, club ticketing
+(2019-2025) in current and constant euros, and the dated timeline of venues, owners and public measures.
 
 Nothing here is a causal estimate. The script prints the series type with every population figure, because
 the sources change from implied census counts to register counts to INE's annual census, and growth between
-rows of different types mixes a population change with a measurement change. Beds before 1978 and population
-before 1978 are implied by the source's own arithmetic, and the script says so.
+rows of different types mixes a population change with a measurement change. Population before 1978 and all
+tourist beds are implied by the sources' own arithmetic, and the script says so.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ TABLES = [
     "ibiza_town_share_1900_1978",
     "island_population",
     "airport_passengers_2000_2025",
+    "airport_monthly_2025",
     "lodging_structure_1960_2000",
     "hotel_top5_companies_1970_2000",
     "hotel_concentration_indices_1970_2000",
@@ -216,6 +217,19 @@ def airport(t: dict[str, pd.DataFrame], ine: pd.Series, out: dict) -> pd.Series:
         f"   passengers per aircraft movement: 2000 {pax[2000] / mov[2000]:.0f}, 2019 {pax[2019] / mov[2019]:.0f}, 2025 {pax[2025] / mov[2025]:.0f}"
     )
     print(f"   passengers per resident, 2025: {pax[2025] / ine[2025]:.1f} (INE resident population 1 January 2025)")
+    m = t["airport_monthly_2025"].set_index("period_start")
+    assert int(m.passengers.sum()) == int(pax[2025])
+    per_month = m.passengers / m.months
+    summer = int(m.loc[["2025-06", "2025-07", "2025-08", "2025-09"], "passengers"].sum())
+    print("   2025 by month: " + ", ".join(f"{k} {v:,}" for k, v in m.passengers.items()) + " (2025-01 is January-May combined)")
+    print(f"   June-September: {summer:,}, {100 * summer / pax[2025]:.1f}% of the year in four months")
+    print(
+        f"   August {m.passengers['2025-08']:,} against December {m.passengers['2025-12']:,}: x{m.passengers['2025-08'] / m.passengers['2025-12']:.1f}"
+    )
+    print(f"   August against the January-May monthly average ({per_month['2025-01']:,.0f}): x{m.passengers['2025-08'] / per_month['2025-01']:.1f}")
+    print(
+        f"   November-December: {int(m.loc[['2025-11', '2025-12'], 'passengers'].sum()):,}, {100 * m.loc[['2025-11', '2025-12'], 'passengers'].sum() / pax[2025]:.1f}% of the year"
+    )
     out["airport"] = {"years": [int(y) for y in pax.index], "passengers": [int(v) for v in pax.values]}
     print()
     return pax

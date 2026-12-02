@@ -94,6 +94,16 @@ class TestAirport(unittest.TestCase):
         self.assertEqual(int(a.loc[a.passengers.idxmin(), "year"]), 2020)
 
 
+class TestAirportMonthly(unittest.TestCase):
+    def test_months_add_up_to_the_printed_cumulative_totals(self) -> None:
+        m = read("airport_monthly_2025")
+        self.assertEqual(int(m.months.sum()), 12)
+        self.assertEqual(int(m.passengers.iloc[:5].sum()), 7_809_112)
+        self.assertEqual(int(m.passengers.iloc[:7].sum()), 8_902_282)
+        annual = read("airport_passengers_2000_2025").set_index("year").passengers[2025]
+        self.assertEqual(int(m.passengers.sum()), int(annual))
+
+
 class TestTickets(unittest.TestCase):
     def setUp(self) -> None:
         self.c = read("club_ticketing_ims").set_index("year")

@@ -2,13 +2,13 @@
 
 Reproduction code for the data section of the essay *Ibiza from 1960 to 2025, Measured in Beds, Flights and Club Tickets*.
 
-The essay tells the history of Ibiza from the hippie years of the 1960s through the Balearic beat, the superclubs, the closing of Space in 2016 and the hyperclub of 2025. Seven pieces of evidence are computed here: the island's population, 1900-2025, implied from Ibiza town's share before 1978 and from official counts after it; tourist lodgings and beds in Ibiza and Formentera, 1960-2000; who held the hotel beds, with the share of Fiesta (the Matutes group) and of the five largest firms checked against the source's own Herfindahl index; airport passengers, 2000-2025; tourists, spending and human pressure in 2023-2024; club ticket revenue, 2019-2025, in current euros and in 2025 euros, against events per venue; and a dated timeline of venues, owners and public measures.
+The essay tells the history of Ibiza from the hippie years of the 1960s through the Balearic beat, the superclubs, the closing of Space in 2016 and the hyperclub of 2025. Seven pieces of evidence are computed here: the island's population, 1900-2025, implied from Ibiza town's share before 1978 and from official counts after it; tourist lodgings and beds in Ibiza and Formentera, 1960-2000; who held the hotel beds, with the share of Fiesta (the Matutes group) and of the five largest firms checked against the source's own Herfindahl index; airport passengers, 2000-2025, and by month in 2025; tourists, spending and human pressure in 2023-2024; club ticket revenue, 2019-2025, in current euros and in 2025 euros, against events per venue; and a dated timeline of venues, owners and public measures.
 
 ## Run
 
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the ten pinned files into data/
+python fetch.py                  # downloads and checks the eleven pinned files into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig5
@@ -18,9 +18,9 @@ python figures.py                # publication_figures/fig1 ... fig5
 
 ## Data
 
-Nothing is stored here. Two contracts pin ten files by URL, size and SHA-256 at fixed commits of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data)):
+Nothing is stored here. Two contracts pin eleven files by URL, size and SHA-256 at fixed commits of the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data)):
 
-- [`../data_sources/ibiza-tourism-clubs-history-2026-12-02.json`](../data_sources/ibiza-tourism-clubs-history-2026-12-02.json): nine tables compiled by hand on 2 December 2026 (dataset `ibiza-tourism-clubs-history-2026-12-02`, commit `bfe7a33`), every row with its source URL.
+- [`../data_sources/ibiza-tourism-clubs-history-2026-12-02.json`](../data_sources/ibiza-tourism-clubs-history-2026-12-02.json): ten tables compiled by hand on 2 December 2026 (dataset `ibiza-tourism-clubs-history-2026-12-02`, commit `745bf0b`), every row with its source URL.
 - [`../data_sources/ibiza-tourism-clubs-history-2026-12-02-spain-hicp.json`](../data_sources/ibiza-tourism-clubs-history-2026-12-02-spain-hicp.json): Eurostat's annual HICP (`prc_hicp_aind`), reused from the `eurostat-services-relative-prices` snapshot at registry commit `61f6309` instead of being downloaded again. Only Spain's all-items index is read.
 
 The original providers are the INE and the island press for population, Joan Vilà Valentí and Rosa Vallès (1979) for Ibiza town's share of the island, Joan Carles Cirer Costa (2010, *Cuadernos de Turismo* 26) for lodgings and hotel concentration, Aena for airport traffic, AETIB, IBESTAT and IbizaPreservation for tourism and human pressure, the IMS Business Reports by MIDiA Research for club ticketing, and Eurostat for prices.
@@ -30,7 +30,7 @@ The original providers are the INE and the island press for population, Joan Vil
 - `fetch.py`: downloads the pinned files and stops on any mismatch.
 - `analysis.py`: prints `output.txt` in seven sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the five figures in `publication_figures/`.
-- `tests/test_data.py`: checks on the tables (the implied 1978 population matches the source's own estimate, lodging types add up to the printed totals and the implied beds reproduce the printed averages, Fiesta is first in every year, the top-five shares are consistent with the hotel Herfindahl index and not with the all-lodgings one, the IMS growth rates match the reports, spending per tourist matches AETIB).
+- `tests/test_data.py`: checks on the tables (the implied 1978 population matches the source's own estimate, lodging types add up to the printed totals and the implied beds reproduce the printed averages, Fiesta is first in every year, the top-five shares are consistent with the hotel Herfindahl index and not with the all-lodgings one, the 2025 monthly airport figures add up to Aena's printed cumulative totals, the IMS growth rates match the reports, spending per tourist matches AETIB).
 
 ## Choices that matter
 

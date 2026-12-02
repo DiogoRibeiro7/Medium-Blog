@@ -5,7 +5,7 @@
 Two contracts in ../data_sources give each file's URL at a fixed commit of the data registry
 (DiogoRibeiro7/data), its size and its SHA-256:
 
-- ibiza-tourism-clubs-history-2026-12-02.json: the nine tables compiled for this article,
+- ibiza-tourism-clubs-history-2026-12-02.json: the ten tables compiled for this article,
 - ibiza-tourism-clubs-history-2026-12-02-spain-hicp.json: Eurostat's annual HICP, reused from the
   services-relative-prices snapshot at its pinned commit to put club ticketing in constant euros.
 
