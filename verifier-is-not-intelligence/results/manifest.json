@@ -1,0 +1,20 @@
+{
+  "files_sha256": {
+    "figures/review_cost.png": "c6ffc3bc7a6f91108477fc89ec8ea3dff472306bcfeabb4264c7fa2ec1da0211",
+    "figures/serial_reliability.png": "16e6a2c7cc63a9c168a6427a21f4f02c7c3eefe180839ee77eb4143374e3879f",
+    "figures/verifier_selection.png": "3b3a0893250f07dd7f2dd119c1feebaddc6fe406aab32e91f2d71fe773de6405",
+    "results/review_cost.csv": "74fa50cf949f6081c95021aed3b00bb33859aedb2e71d616224c97d25d60f222",
+    "results/serial_reliability.csv": "2e6d46f2dcc08528b5868766355c4a1ce6f6beea3a6fa05912baadbb2e8f9ad5",
+    "results/verifier_selection.csv": "bd4d7aeff689a6677d9b9da3593eab78709cf868e86c7ffc0f998d0e8d5bdce8"
+  },
+  "kind": "synthetic analytic counterexamples; no external data dependencies",
+  "reviewed_archive_sha256": "a0b3ca7bc353dd0f1cee279e2b5f98bbdd53a956214eae95671241b9f5344ad1",
+  "reviewed_artifact_id": 15328206018,
+  "reviewed_research_commit": "2e65907c1d68dce9c5f436b25e555c713e190e2d",
+  "reviewed_workflow_run": 46306158953,
+  "rows": {
+    "review_cost": 101,
+    "serial_reliability": 300,
+    "verifier_selection": 40
+  }
+}
