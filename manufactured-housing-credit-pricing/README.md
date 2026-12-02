@@ -1,0 +1,110 @@
+# Manufactured housing credit pricing: 2019 pilot
+
+This project investigates whether manufactured-home lending costs and access to
+credit vary by collateral type, lender and market concentration. The pilot uses
+2019 public loan/application records. The eight-year analysis and risk-adjusted
+models are later stages, not results of this pilot.
+
+## Inputs and provenance
+
+The [data registry proposal](https://github.com/DiogoRibeiro7/data/blob/5bc185d683594ce71241aba4dadf38275c4066e2/docs/hmda-manufactured-housing-source-proposal.md)
+documents the source audit, storage decision and remaining acquisition questions.
+
+* [FFIEC 2019 browser](https://ffiec.cfpb.gov/data-browser/data/2019):
+  nationwide, construction method 2, all reported application outcomes and loan
+  purposes. The publisher identifies the three-year vintage (freeze date
+  2022-12-31). The API response bytes have not yet been verified. This is a
+  **filtered public browser extract**, not a national unfiltered LAR archive.
+* [Philadelphia Fed Avery File](https://www.philadelphiafed.org/surveys-and-data/consumer-finance-data/home-mortgage-disclosure-act-lender-file):
+  2018–2025 XLSX, advertised version 2026-07-15. Use YEAR, LEI, NAMET, ORG and
+  NAMEOR only; no tax identifiers or address data in outputs. The Fed's ORG
+  estimates group common ownership, not necessarily independently verified
+  ultimate corporate parents. Unmatched/unknown ORG uses a separate filer-level
+  fallback, not one shared "unknown" parent.
+* [CFPB May 2021 manufactured housing report](https://www.consumerfinance.gov/archive/newsroom/manufactured-housing-loan-borrowers-face-higher-interest-rates-risks-and-barriers-to-credit/):
+  published approximate comparison of 42% chattel among manufactured-home
+  purchase originations. The vintage and population differ; this is a
+  descriptive comparison, not a formal replication of confidential data.
+
+The registry has no verified compatible HMDA entry as of the source proposal.
+Before live acquisition, check the shared/local analytical catalogue where
+available. Hosted R2 was not accessible during planning. The workflow below
+uses the publisher's documented CSV download interface, not a model API.
+No raw LAR records or lender workbook are committed or uploaded as artifacts.
+Review provider terms and use authorized storage only.
+
+## Run
+
+Python 3.12:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+ruff check .
+# After checking for a compatible verified local/shared snapshot:
+python acquire.py --live
+python analysis.py
+python figures.py
+# Subsequent runs on the same cache, without HTTP:
+python acquire.py
+python analysis.py
+```
+
+By default acquisition is offline and verifies both cached files against the
+source receipts. For a first acquisition, --live is explicit; verified cached
+bytes are reused even with --live. Corrupt or mismatched cache entries fail
+closed; move them aside only after reviewing the discrepancy. The CLI writes
+bounded, streamed downloads to a temporary file before validating file
+structure and publishing the file and receipt. Receipt hashes identify the
+actual response bytes, not a publisher-issued immutable identifier. Compare the
+hashes and source metadata with the operator's approved source inventory before
+using them as article dependency pins. No fake hashes or canonical contracts.
+
+## Population and outcomes
+
+Primary sample: one-unit, first-lien, principal-residence, home-purchase
+manufactured housing records. Exclude known reverse, open-end and business
+loans; report excluded/exempt flags separately. Purchased loans are not
+originations. Unknown collateral codes remain explicit.
+
+Denial is action 3 divided by actions 1, 2 and 3 (originated, approved not
+accepted, denied). This is a **decided-application denial rate**, not the share
+of all applications denied. Other outcomes remain in the population count.
+The loan price medians are from originations with valid reported numbers, with
+nonmissing sample counts. The direct-landowner group is a subset, not an
+independent sample. Income is in USD thousands; interest rates and APR–APOR
+spreads are percentage points. Neither public LAR credit score type nor ORG
+identifies default risk or abusive conduct.
+
+The broader home-purchase benchmark is computed separately with construction
+method and purpose only (all lien/occupancy/unit categories); compare its
+known-collateral chattel fraction against the published approximate benchmark,
+not a significance test. Also report the denominator including unknown
+collateral to expose selection. HHI is computed from all eligible primary
+chattel originations by filer and estimated ORG. Missing mapping uses distinct
+filer IDs. Report counts and mapping coverage. Named Vanderbilt/21st
+Mortgage candidates are based on normalized lender names, not an independent
+ownership verification. Do not equate name matching or HHI with a causal
+market-power estimate.
+
+## Outputs
+
+* results/pilot.json: sample flow, median pricing and observed-data counts,
+  denial rates, benchmark, concentration and lender-name candidates.
+* results/source-receipts.json: URLs, response metadata, byte counts and
+  SHA-256 for the two inputs (generated only from verified cache).
+* figures/fig1_pilot_pricing.png: observed median interest rates and spreads.
+  Set BOOKFIG_MEDIA=print for the 117 mm PDF variant.
+
+Outputs are initially CI artifacts, not yet publication-ready committed results.
+The pull request workflow runs offline fixture tests; main/explicit dispatch
+also runs acquisition and analysis. If the provider is unavailable, the live
+job fails visibly. Download failure does not invalidate the offline tests or
+supply any substitute empirical results. No public raw data artifacts.
+
+Next: inspect live receipts and outputs; independently verify Berkshire
+affiliation, register reviewed external sources, then expand coverage, add
+site-built comparators, geographic concentration, common-support adjustment
+and sensitivity analyses. Public records do not contain individual credit
+scores, realized defaults or funding costs; residual differences are not
+proof of predation.
