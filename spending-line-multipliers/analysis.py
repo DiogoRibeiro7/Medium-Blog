@@ -309,6 +309,13 @@ def main() -> None:
         f"   quarterly panel: {f['geo'].nunique()} countries (Ireland left out), {len(f)} country-quarters, "
         f"{f['quarter'].min()} to {f['quarter'].max()}"
     )
+    starts = P.government_nsa()["D1PAY"].dropna().reset_index().groupby("geo")["quarter"].min()
+    print("   quarterly government data start: " + ", ".join(f"{q}: {' '.join(sorted(g.index))}" for q, g in starts.groupby(starts)))
+    es = P.government_nsa().loc["ES", "D1PAY"]
+    print(
+        f"   Spain, compensation of employees as published, fourth quarter: 2011 {es[pd.Period('2011Q4', 'Q')] / 1000:.1f} bn, "
+        f"2012 {es[pd.Period('2012Q4', 'Q')] / 1000:.1f} bn, 2013 {es[pd.Period('2013Q4', 'Q')] / 1000:.1f} bn"
+    )
     irl = P.national_accounts().loc["IE", "gdp"]
     irl_a = irl.groupby(irl.index.year).sum()
     print(f"   Irish real GDP growth in 2015: {100 * (irl_a[2015] / irl_a[2014] - 1):.1f}%")
@@ -321,6 +328,8 @@ def main() -> None:
         f"   cash benefits of social protection, EU27 2024: pensions (old age and survivors) {100 * tot['pensions'] / tot['social_protection']:.1f}%, "
         f"unemployment {100 * tot['unemployment'] / tot['social_protection']:.1f}%"
     )
+    first = P.cofog_benefits()["pensions"].dropna().reset_index().groupby("geo")["year"].min()
+    print("   pensions by function start: " + ", ".join(f"{y}: {' '.join(sorted(g.index))}" for y, g in first.groupby(first)))
     s24 = split.xs(2024, level="year")["pensions"]
     print(f"   pension share of cash benefits 2024, lowest {s24.idxmin()} {s24.min():.1f}%, highest {s24.idxmax()} {s24.max():.1f}%")
 
@@ -406,6 +415,13 @@ def main() -> None:
         for rule in ["nominal_qoq", "nominal_yoy"]:
             r = cut_split(line, rule=rule, drop="RO")
             print(f"   without Romania, {P.SHORT[line]}, {rule}: cut {fmt(r['cut'], r['cut_se'])} rise {fmt(r['rise'], r['rise_se'])}")
+    na = P.national_accounts().loc["RO", "gdp"]
+    na = na.groupby(na.index.year).sum()
+    ro = P.government_nsa().loc["RO", "D1PAY"]
+    ro = ro.groupby(ro.index.year).sum()
+    print(
+        f"   Romania 2010: real GDP {100 * (na[2010] / na[2009] - 1):+.1f}%, compensation of employees in euro {100 * (ro[2010] / ro[2009] - 1):+.1f}%"
+    )
     print("   consumption, cut side:")
     cc = cut_grid("consumption")
     for line in LINES:
@@ -457,6 +473,8 @@ def main() -> None:
                 for k in P.AMECO_LINES
             )
         )
+    mt = P.forecast_panel(1).set_index(["geo", "year"])["error"]
+    print("   Malta, one-year growth errors: " + ", ".join(f"{y} {mt[('MT', y)]:+.1f}" for y in [2013, 2015, 2017]))
     part = forecast_partial(2, "D1PAY")
     print(f"   partial correlation, wages, two years: {np.corrcoef(part['planned'], part['error'])[0, 1]:.2f}")
     print(

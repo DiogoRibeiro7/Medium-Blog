@@ -1,8 +1,11 @@
 1. Data
    quarterly panel: 26 countries (Ireland left out), 2912 country-quarters, 1995Q1 to 2026Q2
+   quarterly government data start: 1995Q1: BE CY ES FR RO SE, 1998Q1: LU, 1999Q1: BG CZ DK EL FI HR HU IT LT LV MT NL PL PT SI SK, 2001Q1: AT, 2002Q1: DE EE IE
+   Spain, compensation of employees as published, fourth quarter: 2011 33.9 bn, 2012 28.0 bn, 2013 31.6 bn
    Irish real GDP growth in 2015: 24.5%
    share of primary expenditure, EU27, 2025 (%): Wages 21.7, Cash benefits 34.5, In-kind (market) 11.4, Intermediate 12.9, Subsidies 2.9, Investment 8.3, Other primary 8.3
    cash benefits of social protection, EU27 2024: pensions (old age and survivors) 70.5%, unemployment 6.4%
+   pensions by function start: 1995: AT BG CY CZ DK EE ES FR HR HU IE LU NL SI, 1999: PT, 2000: LT, 2001: BE EL FI IT LV MT RO SE, 2010: SK, 2012: DE PL
    pension share of cash benefits 2024, lowest NL 47.2%, highest EL 81.6%
 
 2. What was cut, 2009 to 2013: real change by line, % of 2009 GDP
@@ -195,6 +198,7 @@ MT   1.17    1.31    -0.00  1.08   0.39  0.92   1.11     5.98
    without Romania, Wages, nominal_yoy: cut  0.18 (se 0.30) rise  0.50 (se 0.28)
    without Romania, Cash benefits, nominal_qoq: cut  1.11 (se 0.85) rise -0.39 (se 0.33)
    without Romania, Cash benefits, nominal_yoy: cut  1.08 (se 0.56) rise -0.43 (se 0.31)
+   Romania 2010: real GDP -3.9%, compensation of employees in euro -6.8%
    consumption, cut side:
    Wages            cut-side range -0.05 to 0.78
    Cash benefits    cut-side range 0.19 to 1.53
@@ -247,6 +251,7 @@ MT   1.17    1.31    -0.00  1.08   0.39  0.92   1.11     5.98
    Intermediate planned cuts vs increases, span 2: cut  3.07 (se 2.44), increase  1.35 (se 1.58)
    leave one country out, span 1: Wages 0.67 (without EL) to 1.57 (without LT), Cash benefits -0.67 (without EL) to -0.23 (without MT), In-kind (market) -3.92 (without NL) to -2.22 (without MT), Intermediate 0.53 (without MT) to 2.04 (without NL), Subsidies -0.84 (without PT) to -0.35 (without NL), Investment 0.25 (without EE) to 0.66 (without LV)
    leave one country out, span 2: Wages 1.45 (without MT) to 2.93 (without LT), Cash benefits -1.24 (without EL) to -0.14 (without MT), In-kind (market) -4.31 (without NL) to -1.68 (without MT), Intermediate 0.82 (without MT) to 3.06 (without NL), Subsidies -1.29 (without CZ) to 0.17 (without MT), Investment 0.39 (without LT) to 1.04 (without HU)
+   Malta, one-year growth errors: 2013 +4.7, 2015 +6.7, 2017 +9.3
    partial correlation, wages, two years: 0.23
    largest planned real wage-bill cuts (two years, % of GDP): PT 2012 -2.24, CY 2014 -1.85, PT 2014 -1.60, EL 2013 -1.29, EL 2012 -1.26, CY 2012 -1.01
 
