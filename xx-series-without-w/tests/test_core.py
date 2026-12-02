@@ -100,8 +100,12 @@ class TestSeriesOfTheSmallRoot(unittest.TestCase):
 class TestEnclosures(unittest.TestCase):
     def test_enclosures_contain_the_values(self):
         before = iv.dps
-        encl, _ = core.certified_constants()
-        self.assertEqual(iv.dps, before)  # the caller's interval precision is left as it was
+        iv.dps = 23  # a caller's precision that is neither the default nor the 60 digits used inside
+        try:
+            encl, _ = core.certified_constants()
+            self.assertEqual(iv.dps, 23)
+        finally:
+            iv.dps = before
         x0, astar = core.fold()
         xs, apd = core.period_doubling()
         x1, x2, _, _ = core.roots(49)
