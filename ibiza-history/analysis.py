@@ -108,6 +108,7 @@ def population(t: dict[str, pd.DataFrame], out: dict) -> pd.Series:
     print(f"   1981-2001 (two censuses): {census[1981]:,} -> {census[2001]:,}, {pct(census[1981], census[2001]):+.1f}%")
     print(f"   2001-2025 (census to INE): {census[2001]:,} -> {p2025:,}, {pct(census[2001], p2025):+.1f}%")
     print(f"   2023-2025 (INE, same product): {pct(ine[2023], ine[2025]):+.2f}% in two years, {pct(ine[2024], ine[2025]):+.2f}% in 2024")
+    out["_implied"] = {int(y): int(v) for y, v in implied.items()}
     out["population"] = {
         "implied_years": [int(y) for y in implied.index],
         "implied": [int(v) for v in implied.values],
@@ -119,7 +120,7 @@ def population(t: dict[str, pd.DataFrame], out: dict) -> pd.Series:
     return ine
 
 
-def lodgings(t: dict[str, pd.DataFrame], out: dict) -> pd.DataFrame:
+def lodgings(t: dict[str, pd.DataFrame], implied: dict[int, int], out: dict) -> pd.DataFrame:
     print("2. TOURIST LODGINGS AND BEDS, IBIZA AND FORMENTERA, 1960-2000 (Cirer Costa 2010, Table 1)")
     lt = t["lodging_structure_1960_2000"].copy()
     lt["beds"] = lt.lodgings * lt.average_beds
@@ -143,6 +144,10 @@ def lodgings(t: dict[str, pd.DataFrame], out: dict) -> pd.DataFrame:
         f"   1980-1990: {b[1980]:,} -> {b[1990]:,} beds, {pct(b[1980], b[1990]):+.0f}%, apartments {beds.loc[1980, 'apartments']:,} -> {beds.loc[1990, 'apartments']:,}"
     )
     print(f"   1990-2000: {pct(b[1990], b[2000]):+.1f}%")
+    for y in (1960, 1970):
+        print(
+            f"   {y}: {b[y]:,} beds in Ibiza and Formentera against {implied[y]:,} residents of Ibiza: one bed per {implied[y] / b[y]:.1f} residents, {b[y] / implied[y]:.2f} beds per resident"
+        )
     hotel_avg = lt.loc[lt.lodging_type == "hotels"].set_index("year")["average_beds"]
     for y in (1970, 1980, 1990, 2000):
         print(f"   hotel share of beds {y}: {100 * beds.loc[y, 'hotels'] / b[y]:.0f}%, {lodg.loc[y, 'hotels']} hotels averaging {hotel_avg[y]} beds")
@@ -309,7 +314,7 @@ def main() -> None:
     hicp = spain_hicp()
     out: dict = {}
     ine = population(t, out)
-    beds = lodgings(t, out)
+    beds = lodgings(t, out.pop("_implied"), out)
     concentration(t, beds, out)
     airport(t, ine, out)
     tp = tourism(t, ine, out)
