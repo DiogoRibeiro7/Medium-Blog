@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "dataset": "house-techno-origins-and-earnings-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "bccfde59c724b1b75919db0fcb4a8b0555bee2a3",
+  "record": "datasets/house-techno-origins-and-earnings-2026-12-01/metadata.yaml",
+  "folder": "house-techno-origins",
+  "target": "house-techno-origins/data",
+  "files": [
+    {
+      "path": "raw/city_population.csv",
+      "sha256": "92e8265cf204d34f64898637a75241661a2894b008fb5f95ca341e2ea084b2bd",
+      "bytes": 1800,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/city_population.csv"
+    },
+    {
+      "path": "raw/roland_machines.csv",
+      "sha256": "4fb83f747546fdfc56a820cb37622495cc27f5c2e1b58368327a667731217327",
+      "bytes": 724,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/roland_machines.csv"
+    },
+    {
+      "path": "raw/tb303_price_points.csv",
+      "sha256": "9fbd17963b5bdc86909f9e9d0d7d07cdaff0c89fb585d08ec506cf46ca69c8c7",
+      "bytes": 492,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/tb303_price_points.csv"
+    },
+    {
+      "path": "raw/forbes_top10_djs_2012_2019.csv",
+      "sha256": "960367e73066f13a776190c07f737c71f9aaf13bfb29e93d47f3365e6780a6e9",
+      "bytes": 7663,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/forbes_top10_djs_2012_2019.csv"
+    },
+    {
+      "path": "raw/djmag_number_one_1997_2026.csv",
+      "sha256": "2bb9c3a29c52c6c552dfa4017319d392640162eb3336e4e37f4ed292583c5946",
+      "bytes": 3857,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/djmag_number_one_1997_2026.csv"
+    },
+    {
+      "path": "raw/founding_figures.csv",
+      "sha256": "9a921dbecaf1c5e01cf53eec1395607240a3e3e8eb79d7be58df3a1fe2e4ae6c",
+      "bytes": 2240,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bccfde59c724b1b75919db0fcb4a8b0555bee2a3/datasets/house-techno-origins-and-earnings-2026-12-01/raw/founding_figures.csv"
+    }
+  ],
+  "consumers": [
+    "house-techno-origins/fetch.py",
+    "house-techno-origins/analysis.py"
+  ]
+}

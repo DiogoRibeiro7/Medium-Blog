@@ -1,0 +1,91 @@
+name: stock-buybacks-insider-sales-auto
+
+# Runs on every push to a branch named insider-sales-run/*. A branch name ending in -full uses the
+# S&P 500 list; any other name uses the 10-ticker list. A name containing 'recall' collects 10-K
+# program dates (recall.py) instead of building the event table. Results go to the throwaway branch
+# ci-results (never merged), so they can be read without downloading artifacts.
+on:
+  push:
+    branches: ['insider-sales-run/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insider-sales-auto-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    defaults:
+      run:
+        working-directory: stock-buybacks-insider-sales
+    env:
+      EDGAR_USER_AGENT: ${{ vars.EDGAR_USER_AGENT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - uses: actions/cache@v4
+        with:
+          path: stock-buybacks-insider-sales/cache
+          key: edgar-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: edgar-${{ matrix.shard }}-
+      - name: Run shard
+        run: |
+          LIST=config/tickers_example.txt
+          if [[ "${GITHUB_REF_NAME}" == *-full ]]; then LIST=config/sp500_2026-11-28.txt; fi
+          SCRIPT=src/run.py
+          if [[ "${GITHUB_REF_NAME}" == *recall* ]]; then SCRIPT=src/recall.py; fi
+          if [[ "${GITHUB_REF_NAME}" == *diagnose* ]]; then SCRIPT=src/diagnose.py; fi
+          python3 -I "$SCRIPT" --tickers "$LIST" --since 2010-01-01 --shard "${{ matrix.shard }}/16" --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: events-shard-${{ matrix.shard }}
+          path: stock-buybacks-insider-sales/out
+
+  combine:
+    if: ${{ always() }}
+    needs: fetch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r stock-buybacks-insider-sales/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: events-shard-*
+          path: stock-buybacks-insider-sales/shards
+      - run: |
+          if [[ "${GITHUB_REF_NAME}" == *diagnose* ]]; then python3 -I src/combine_recall.py shards out diagnosis.csv
+          elif [[ "${GITHUB_REF_NAME}" == *recall* ]]; then python3 -I src/combine_recall.py shards out; else python3 -I src/combine.py shards out; fi
+        working-directory: stock-buybacks-insider-sales
+      - name: Publish results to ci-results
+        run: |
+          set -e
+          mkdir -p /tmp/res && cp -r stock-buybacks-insider-sales/out/. /tmp/res/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin +refs/heads/ci-results:refs/remotes/origin/ci-results || true
+          if git rev-parse --verify origin/ci-results >/dev/null 2>&1; then
+            git checkout -q -f -B ci-results origin/ci-results
+          else
+            git checkout -q --orphan ci-results && git rm -rqf . && git clean -fdq
+          fi
+          DEST="${GITHUB_REF_NAME//\//_}"
+          rm -rf "$DEST" && mkdir -p "$DEST" && cp -r /tmp/res/. "$DEST"/
+          echo "run ${GITHUB_RUN_ID} commit ${GITHUB_SHA}" > "$DEST/RUN.txt"
+          git add "$DEST" && git commit -qm "results for ${GITHUB_REF_NAME} (${GITHUB_SHA::7})"
+          git push origin ci-results || { git fetch origin +refs/heads/ci-results:refs/remotes/origin/ci-results && git rebase origin/ci-results && git push origin ci-results; }

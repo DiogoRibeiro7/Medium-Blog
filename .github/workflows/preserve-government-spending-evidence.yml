@@ -1,0 +1,83 @@
+name: Preserve reviewed fiscal accounting publication evidence
+
+on:
+  push:
+    branches:
+      - research/government-spending-publication-evidence
+    paths:
+      - .github/workflows/preserve-government-spending-evidence.yml
+      - government-spending-gdp-accounting/publication.sha256
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: preserve-government-spending-evidence
+  cancel-in-progress: false
+
+jobs:
+  preserve:
+    if: github.ref == 'refs/heads/research/government-spending-publication-evidence'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Retrieve and verify exact reviewed evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd government-spending-gdp-accounting
+          reviewed="$(mktemp -d "$RUNNER_TEMP/fiscal-review.XXXXXXXX")"
+          gh run download 46203609239 --name government-spending-gdp-results --dir "$reviewed"
+          (
+            cd "$reviewed"
+            sha256sum --strict -c "$GITHUB_WORKSPACE/government-spending-gdp-accounting/publication.sha256"
+            diff <(find . -type f -printf '%P\n' | sort) <(awk '{print $2}' "$GITHUB_WORKSPACE/government-spending-gdp-accounting/publication.sha256" | sort)
+          )
+          python check_results.py "$reviewed"
+          # Restore only the six CSVs when repairing a prior LFS-filtered commit.
+          # The already-reviewed figures and metadata must remain byte-identical.
+          if [ -d publication ]; then
+            cp "$reviewed"/*.csv publication/
+          else
+            mkdir publication
+            cp -a "$reviewed"/. publication/
+          fi
+          (cd publication && sha256sum --strict -c ../publication.sha256)
+      - name: Commit only audited outputs to this review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add government-spending-gdp-accounting/publication
+          # Validate the staged Git blobs, not just the working-tree bytes.
+          # This catches LFS pointers and newline normalization before committing.
+          python - <<'PY'
+          import hashlib
+          import subprocess
+          from pathlib import Path
+
+          folder = Path("government-spending-gdp-accounting")
+          for line in (folder / "publication.sha256").read_text().splitlines():
+              expected, name = line.split(maxsplit=1)
+              path = folder / "publication" / name
+              raw = subprocess.check_output(["git", "show", f":{path.as_posix()}"])
+              if hashlib.sha256(raw).hexdigest() != expected:
+                  raise SystemExit(f"Staged Git blob does not match reviewed bytes: {path}")
+          PY
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "All reviewed files are already preserved."
+            exit 0
+          fi
+          git commit -m "Restore exact audited CSVs as regular Git blobs"
+          git push origin HEAD:refs/heads/research/government-spending-publication-evidence

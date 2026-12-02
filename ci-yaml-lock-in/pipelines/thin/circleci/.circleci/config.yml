@@ -1,0 +1,73 @@
+# CircleCI, thin style: the YAML wires workflow, matrix, cache, services and workspace;
+# every command is a step of ci.sh. Nightly: schedule trigger in Project Settings (UTC).
+version: 2.1
+
+tag-filter: &all-tags
+  filters:
+    tags:
+      only: /^v.*/
+
+release-only: &release-only
+  filters:
+    tags:
+      only: /^v.*/
+    branches:
+      ignore: /.*/
+
+jobs:
+  lint:
+    docker: [{ image: python:3.12-slim }]
+    steps:
+      - checkout
+      - run: sh ci.sh lint
+
+  test:
+    parameters:
+      py: { type: string }
+    docker: [{ image: "python:<< parameters.py >>-slim" }]
+    steps:
+      - checkout
+      - restore_cache:
+          keys: ["pip-<< parameters.py >>-{{ checksum \"requirements-dev.txt\" }}"]
+      - run: sh ci.sh test
+      - save_cache:
+          key: "pip-<< parameters.py >>-{{ checksum \"requirements-dev.txt\" }}"
+          paths: [~/.cache/pip]
+
+  integration:
+    docker:
+      - image: python:3.12-slim
+        environment:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
+      - image: postgres:16
+        environment:
+          POSTGRES_PASSWORD: postgres
+    steps:
+      - checkout
+      - run: sh ci.sh integration
+
+  build:
+    docker: [{ image: python:3.12-slim }]
+    steps:
+      - checkout
+      - run: sh ci.sh build
+      - persist_to_workspace: { root: ., paths: [dist] }
+
+  release:
+    docker: [{ image: python:3.12-slim }]
+    steps:
+      - checkout
+      - attach_workspace: { at: . }
+      - run: sh ci.sh release
+
+workflows:
+  ci:
+    jobs:
+      - lint: *all-tags
+      - test:
+          <<: *all-tags
+          matrix: { parameters: { py: ["3.11", "3.12", "3.13"] } }
+      - integration: { <<: *all-tags, requires: [lint] }
+      - build: { <<: *all-tags, requires: [test, integration] }
+      - hold: { <<: *release-only, type: approval, requires: [build] }
+      - release: { <<: *release-only, context: testpypi, requires: [hold] }

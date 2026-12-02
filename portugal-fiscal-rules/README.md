@@ -20,7 +20,7 @@ python -m unittest discover -s tests -v
 
 ## Data
 
-Everything comes from AMECO, the European Commission's annual macro-economic database, in its autumn 2026 release, registered in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-autumn-2026` and pinned in `data_sources/ec-ameco-autumn-2026.json` at the repository root. The series are Portugal's gross debt, primary balance, headline balance, interest, total revenue and primary expenditure (EDP basis, % of GDP), the output gap, nominal and real GDP, the GDP deflator and the long-term interest rate. AMECO's forecasts for 2026–2028 are dropped.
+Everything comes from AMECO, the European Commission's annual macro-economic database, in its autumn 2026 release, stored in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-autumn-2026-2026-11-27` (the 27 November re-issue) and pinned in `data_sources/ec-ameco-autumn-2026.json` at the repository root. The series are Portugal's gross debt, primary balance, headline balance, interest, total revenue and primary expenditure (EDP basis, % of GDP), the output gap, nominal and real GDP, the GDP deflator and the long-term interest rate. AMECO's forecasts for 2026–2028 are dropped.
 
 ## What the code does
 

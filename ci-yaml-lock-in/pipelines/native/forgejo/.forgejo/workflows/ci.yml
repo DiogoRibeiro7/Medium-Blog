@@ -1,0 +1,91 @@
+# Forgejo Actions, native style: GitHub-like syntax, actions resolved from DEFAULT_ACTIONS_URL
+# (data.forgejo.org by default), job containers instead of setup-python, Forgejo's fork of
+# upload/download-artifact v4 (the upstream v4+ actions refuse to run outside github.com).
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  schedule:
+    # Time zone as a TZ= prefix in the cron string, a Gitea/Forgejo extension (default is UTC).
+    - cron: "TZ=Europe/Berlin 17 3 * * *"
+  workflow_dispatch:
+
+# Honoured since Forgejo v14; older Forgejo versions ignore the block.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    runs-on: docker
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements-dev.txt -e .
+      - run: ruff check src tests
+      - run: ruff format --check src tests
+
+  test:
+    runs-on: docker
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ matrix.python }}-${{ hashFiles('requirements-dev.txt') }}
+      - run: pip install -r requirements-dev.txt -e .
+      - run: pytest -q --junitxml=reports/junit.xml
+
+  integration:
+    needs: lint
+    runs-on: docker
+    container: python:3.12-slim
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements-dev.txt -e '.[db]'
+      - run: pytest -q -m integration
+
+  build:
+    needs: [test, integration]
+    runs-on: docker
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install build twine
+      - run: python -m build --outdir dist
+      - run: twine check dist/*
+      - uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  # No environment protection rules to pause for approval: the tag push is the only gate.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: docker
+    container: python:3.12-slim
+    steps:
+      - uses: https://code.forgejo.org/forgejo/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: pip install twine
+      - run: twine upload --repository-url https://test.pypi.org/legacy/ -u __token__ -p "$PYPI_TOKEN" dist/*
+        env:
+          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}

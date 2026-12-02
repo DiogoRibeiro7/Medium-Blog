@@ -13,6 +13,12 @@ The INE API stamps every response with the time of extraction (``DataExtracao``)
 differ between two downloads of the same data. The contract therefore pins a content hash: the
 SHA-256 of the indicator code, INE's last-update date and the data block, serialised with sorted
 keys. Two downloads of the same vintage give the same content hash; a revision does not.
+
+Since 1 December 2026 the contract is canonical: each file's ``url`` is the exact response stored in the
+data registry (``datasets/ine-portugal-municipal-infrastructure-2026-12-01``) at a fixed commit, and
+``source_url`` is the live INE query. A revision on INE's side therefore cannot change or stop this run.
+``--record`` still writes the live queries, for a maintainer who wants to move to a new vintage (which then
+gets a new snapshot).
 """
 
 from __future__ import annotations
@@ -105,7 +111,7 @@ def main() -> int:
         if path.exists() and expected and content_hash(json.loads(path.read_bytes())) == expected:
             print(f"ok       {rel}")
             continue
-        body = download(url(code, dims))
+        body = download(pinned.get(rel, {}).get("url") or url(code, dims))
         got = content_hash(json.loads(body))
         tmp = path.with_suffix(".part")
         tmp.write_bytes(body)

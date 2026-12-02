@@ -16,7 +16,7 @@ python -m unittest discover -s tests -v
 
 ## Data
 
-Everything comes from AMECO, the European Commission's annual macro-economic database, in its autumn 2026 release. The data source is registered in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-autumn-2026`. The pinned contract is `data_sources/ec-ameco-autumn-2026.json` at the repository root: URL, bytes and SHA-256 of `ameco0.zip`, retrieved on 22 November 2026.
+Everything comes from AMECO, the European Commission's annual macro-economic database, in its autumn 2026 release. The exact file is stored in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as `ec-ameco-autumn-2026-2026-11-27` (the live-URL history is the record `ec-ameco-autumn-2026`). The pinned contract is `data_sources/ec-ameco-autumn-2026.json` at the repository root: URL at a fixed registry commit, bytes and SHA-256 of `ameco0.zip` as re-issued on 27 November 2026. The folder first used the issue of 16 November (retrieved 22 November); the results reproduce exactly on both.
 
 | Variable | AMECO code | Unit |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Everything comes from AMECO, the European Commission's annual macro-economic dat
 | GDP, current and 2020 prices; deflator | `UVGD`, `OVGD`, `PVGD` | |
 | Long-term interest rate | `ILN` | % |
 
-The general government series start in 1995, and AMECO's forecasts for 2026–2028 are dropped. For Portugal, the 2025 values match Eurostat's October 2026 EDP notification (debt 89.15%, primary balance 2.62%). AMECO is replaced at every Commission forecast. On a new release, `fetch_data.py` stops; `--accept-revision` continues.
+The general government series start in 1995, and AMECO's forecasts for 2026–2028 are dropped. For Portugal, the 2025 values match Eurostat's October 2026 EDP notification (debt 89.15%, primary balance 2.62%). AMECO is replaced at every Commission forecast, so the file is read from a snapshot stored in the data registry (`datasets/ec-ameco-autumn-2026-2026-11-27`) at a fixed commit, and a new release changes nothing here.
 
 ## What the code does
 

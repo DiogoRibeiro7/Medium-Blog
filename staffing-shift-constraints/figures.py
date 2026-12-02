@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 from pathlib import Path
 
 import matplotlib
@@ -30,6 +31,9 @@ LABEL = {
     "R4": "weekly tours (5 days on)",
 }
 FORECAST = {"two_weeks": "same hour two weeks earlier", "mean4": "mean of four weeks", "gbm": "LightGBM"}
+# Each figure is drawn for two media: the Medium article (the default) and a printed page, when the book's figure
+# build sets BOOKFIG_MEDIA=print. Only placement that depends on the page size differs between the two.
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
 CREDIT = "Diogo Ribeiro · github.com/DiogoRibeiro7/Medium-Blog · data: NYC Open Data, 311 Call Center Inquiry"
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
@@ -163,7 +167,11 @@ def fig3(res: Path, out: Path) -> None:
     ax.set_title("Which hours set the roster: positive shadow price, perfect forecast", loc="left")
     ax.set_xticks(range(0, 24, 2), [f"{x:02d}:00" for x in range(0, 24, 2)])
     ax.set_xlabel("hour of the day")
-    ax.legend(frameon=False, loc="center right")
+    if PRINT:
+        # At print size no gap between the bars is wide enough for the legend: it goes below the axis.
+        ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.32), ncols=2)
+    else:
+        ax.legend(frameon=False, loc="center right")
     ax.grid(axis="y", color=GRID, lw=0.6)
     ax.set_axisbelow(True)
     fig.tight_layout()

@@ -1,12 +1,13 @@
 """Download the AMECO bulk file and check it against the pinned contract.
 
-The contract (data_sources/ec-ameco-autumn-2026.json at the repository root, mirroring
-external/ec-ameco-autumn-2026 in DiogoRibeiro7/data) records the URL, bytes and SHA-256 of
-ameco0.zip as retrieved on 22 November 2026 (the autumn 2026 forecast release). AMECO is
-replaced at every Commission forecast, so a hash mismatch means a newer release.
+The contract (data_sources/ec-ameco-autumn-2026.json at the repository root) records the URL,
+bytes and SHA-256 of ameco0.zip, autumn 2026 release as re-issued on 27 November 2026. The URL
+is the stored snapshot datasets/ec-ameco-autumn-2026-2026-11-27 in DiogoRibeiro7/data at a
+fixed commit, not the Commission's live URL, so a new AMECO release cannot change or stop this
+run; a mismatch means a damaged download.
 
-    python fetch_data.py                   # fail on a newer release
-    python fetch_data.py --accept-revision # continue, and print the new hash
+    python fetch_data.py                   # stop on a mismatch
+    python fetch_data.py --accept-revision # continue anyway, and print the hash
 """
 
 from __future__ import annotations
@@ -48,10 +49,10 @@ def main() -> int:
         if not ok:
             revised.append({"path": item["path"], "sha256": digest, "bytes": out.stat().st_size})
     if revised:
-        print("\nAMECO has published a newer release than the pinned one:")
+        print("\nThe downloaded file does not match the pinned snapshot:")
         print(json.dumps(revised, indent=2))
         if not args.accept_revision:
-            print("Re-run with --accept-revision to continue on the new release.")
+            print("Re-run with --accept-revision to continue with it anyway.")
             return 2
     return 0
 

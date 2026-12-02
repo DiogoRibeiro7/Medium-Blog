@@ -1,54 +1,58 @@
 {
   "schema_version": 1,
-  "dataset": "eurostat-portugal-government-finance",
-  "layer": "external",
+  "dataset": "eurostat-portugal-government-finance-2026-12-01",
+  "layer": "canonical",
   "repository": "DiogoRibeiro7/data",
-  "commit": "22b220879efe18bfe440e2660678f279e4cf1f33",
-  "record": "external/eurostat-portugal-government-finance/metadata.yaml",
+  "commit": "bcbbbae5103b10c59f55fbc0549e345aa447dda6",
+  "record": "datasets/eurostat-portugal-government-finance-2026-12-01/metadata.yaml",
   "folder": "portugal-debt-2035-probability",
   "target": "portugal-debt-2035-probability",
-  "retrieved": "2026-11-22",
-  "note": "Eurostat serves only the latest vintage; a hash mismatch means a revision.",
+  "retrieved": "2026-12-01",
+  "note": "Exact responses stored in the data registry as eurostat-portugal-government-finance-2026-12-01 and read at a fixed commit, so a revision of the live API cannot change or stop this run. Until 2026-12-01 the files came from the live API (source_url); on that day 1 of 4 pinned responses had been revised or re-stamped, and the reference outputs were reproduced unchanged on the stored ones.",
+  "consumers": [
+    "portugal-debt-2035-probability/fetch_data.py",
+    "portugal-debt-2035-probability/build_data.py"
+  ],
   "files": [
     {
       "path": "raw/edp_pc.json",
       "dataset": "gov_10dd_edpt1",
       "doi": "10.2908/GOV_10DD_EDPT1",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=PT&unit=PC_GDP&sector=S13&na_item=GD&na_item=B9&na_item=D41PAY&format=JSON",
+      "provider_updated": "2026-10-21T11:00:00+0200",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/eurostat-portugal-government-finance-2026-12-01/raw/edp_pc.json",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=PT&unit=PC_GDP&sector=S13&na_item=GD&na_item=B9&na_item=D41PAY&format=JSON",
       "bytes": 4458,
-      "sha256": "93474c7b042499ed3da17814845ec67739bbdef9ba9bddaa414412fadaf12502",
-      "provider_updated": "2026-10-21T11:00:00+0200"
+      "sha256": "93474c7b042499ed3da17814845ec67739bbdef9ba9bddaa414412fadaf12502"
     },
     {
       "path": "raw/edp_mio.json",
       "dataset": "gov_10dd_edpt1",
       "doi": "10.2908/GOV_10DD_EDPT1",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=PT&unit=MIO_EUR&sector=S13&na_item=GD&na_item=B9&na_item=D41PAY&format=JSON",
+      "provider_updated": "2026-10-21T11:00:00+0200",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/eurostat-portugal-government-finance-2026-12-01/raw/edp_mio.json",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=PT&unit=MIO_EUR&sector=S13&na_item=GD&na_item=B9&na_item=D41PAY&format=JSON",
       "bytes": 4721,
-      "sha256": "c44fde7f921286053c015b198aa562b62da9459503b569e84130e2d8f80d317c",
-      "provider_updated": "2026-10-21T11:00:00+0200"
+      "sha256": "c44fde7f921286053c015b198aa562b62da9459503b569e84130e2d8f80d317c"
     },
     {
       "path": "raw/gdp.json",
       "dataset": "nama_10_gdp",
       "doi": "10.2908/NAMA_10_GDP",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?geo=PT&na_item=B1GQ&unit=CLV_PCH_PRE&unit=PD_PCH_PRE_EUR&unit=CP_MEUR&format=JSON",
+      "provider_updated": "2026-11-30T23:00:00+0100",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/eurostat-portugal-government-finance-2026-12-01/raw/gdp.json",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?geo=PT&na_item=B1GQ&unit=CLV_PCH_PRE&unit=PD_PCH_PRE_EUR&unit=CP_MEUR&format=JSON",
       "bytes": 5437,
-      "sha256": "730baffc6067f396d0b821adfeb8a83e492b1352722e5e8219edd4e509053c3f",
-      "provider_updated": "2026-11-11T23:00:00+0100"
+      "sha256": "e73747706c651e29903903da136983709f1e226e2870f77da476aa888c78933f"
     },
     {
       "path": "raw/yld.json",
       "dataset": "irt_lt_mcby_a",
       "doi": "10.2908/IRT_LT_MCBY_A",
-      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_a?geo=PT&format=JSON",
+      "provider_updated": "2026-02-25T23:00:00+0100",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/eurostat-portugal-government-finance-2026-12-01/raw/yld.json",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_a?geo=PT&format=JSON",
       "bytes": 4906,
-      "sha256": "462d5ff05537c4a25a9b5aad9c71277ad7815e34f702d7b5f9b5536bb92b8e2c",
-      "provider_updated": "2026-02-25T23:00:00+0100"
+      "sha256": "462d5ff05537c4a25a9b5aad9c71277ad7815e34f702d7b5f9b5536bb92b8e2c"
     }
-  ],
-  "consumers": [
-    "portugal-debt-2035-probability/fetch_data.py",
-    "portugal-debt-2035-probability/build_data.py"
   ]
 }

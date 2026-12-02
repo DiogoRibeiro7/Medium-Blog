@@ -246,14 +246,17 @@ def fig5_programme() -> None:
             xt.append(k)
             labs.append(str(row.year))
             k += 1
-        a1.text(k - 2.5, 3.6, f"{NAMES[g]}, {h['source'].iloc[0].split(',')[1].strip()}", ha="center", fontsize=9, color=COL[g], fontweight="bold")
+        # Two-line group labels, so the two groups' labels cannot run into each other in a narrow panel
+        a1.text(k - 2.5, 4.9, f"{NAMES[g]}\n{h['source'].iloc[0].split(',')[1].strip()}", ha="center", va="top", fontsize=9,
+                color=COL[g], fontweight="bold", linespacing=1.1)
         k += 0.8
     a1.axhline(0, color=MUTED, lw=0.8)
     a1.set_xticks(xt, labs)
-    a1.set_ylim(-11, 4.5)
+    a1.set_ylim(-11, 5.0)
     a1.set_ylabel("real GDP growth, %")
     a1.set_title("Programme projections against outturns")
-    a1.legend(loc="lower left", fontsize=8.5)
+    # Below the panel: inside it, any corner falls on a bar once the panel is narrow
+    a1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8.5)
     x = month_x(r["month"])
     sel = (x >= 2010) & (x < 2013.0)
     a2.axvspan(2011 + 3 / 12, 2011 + 10 / 12, color=SHADE, lw=0)

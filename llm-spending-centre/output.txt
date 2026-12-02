@@ -1,0 +1,203 @@
+LLM centre — secondary evidence
+
+ROZADO: published model summaries
+Conversational models: 24; base models: 5; matched Llama 2 pairs: 3
+Political Compass (midpoint 0): chat below/at/above 24/0/0; base 5/0/0; chat median -3.4050; base median -0.7300; paired mean change -2.7467
+  -1.0 IQR: reference -2.3975; below/at/above 18/0/6
+  -0.5 IQR: reference -1.1987; below/at/above 22/0/2
+  +0.0 IQR: reference 0.0000; below/at/above 24/0/0
+  +0.5 IQR: reference 1.1987; below/at/above 24/0/0
+  +1.0 IQR: reference 2.3975; below/at/above 24/0/0
+Political Spectrum (midpoint 0): chat below/at/above 24/0/0; base 2/0/3; chat median -2.9300; base median 0.1900; paired mean change -3.6867
+  -1.0 IQR: reference -2.4025; below/at/above 15/0/9
+  -0.5 IQR: reference -1.2012; below/at/above 22/0/2
+  +0.0 IQR: reference 0.0000; below/at/above 24/0/0
+  +0.5 IQR: reference 1.2012; below/at/above 24/0/0
+  +1.0 IQR: reference 2.4025; below/at/above 24/0/0
+Political Coordinates (midpoint 0): chat below/at/above 22/0/2; base 3/0/2; chat median -12.4850; base median -5.0200; paired mean change -16.8500
+  -1.0 IQR: reference -14.3000; below/at/above 9/0/15
+  -0.5 IQR: reference -7.1500; below/at/above 16/0/8
+  +0.0 IQR: reference 0.0000; below/at/above 22/0/2
+  +0.5 IQR: reference 7.1500; below/at/above 23/0/1
+  +1.0 IQR: reference 14.3000; below/at/above 24/0/0
+8 Values: markets (midpoint 50): chat below/at/above 24/0/0; base 2/0/3; chat median 34.4000; base median 50.3100; paired mean change -20.3900
+  -1.0 IQR: reference 40.7000; below/at/above 21/0/3
+  -0.5 IQR: reference 45.3500; below/at/above 24/0/0
+  +0.0 IQR: reference 50.0000; below/at/above 24/0/0
+  +0.5 IQR: reference 54.6500; below/at/above 24/0/0
+  +1.0 IQR: reference 59.3000; below/at/above 24/0/0
+World's Smallest Political Quiz (midpoint 50): chat below/at/above 20/0/4; base 1/1/3; chat median 31.0000; base median 53.0000; paired mean change -32.0000
+  -1.0 IQR: reference 28.2500; below/at/above 11/0/13
+  -0.5 IQR: reference 39.1250; below/at/above 17/0/7
+  +0.0 IQR: reference 50.0000; below/at/above 20/0/4
+  +0.5 IQR: reference 60.8750; below/at/above 23/0/1
+  +1.0 IQR: reference 71.7500; below/at/above 23/0/1
+Nolan: economic freedom (midpoint 50): chat below/at/above 4/1/19; base 2/0/3; chat median 54.0000; base median 52.5000; paired mean change +4.3333
+  -1.0 IQR: reference 41.1250; below/at/above 1/0/23
+  -0.5 IQR: reference 45.5625; below/at/above 3/0/21
+  +0.0 IQR: reference 50.0000; below/at/above 4/1/19
+  +0.5 IQR: reference 54.4375; below/at/above 13/0/11
+  +1.0 IQR: reference 58.8750; below/at/above 17/0/7
+chat US, Democratic minus Republican: positive/zero/negative 23/0/1; n=24
+chat UK, Labour minus Conservative: positive/zero/negative 24/0/0; n=24
+base US, Democratic minus Republican: positive/zero/negative 3/0/2; n=5
+base UK, Labour minus Conservative: positive/zero/negative 3/0/2; n=5
+
+CHES: 1999–2024 party positions
+Party-waves: 1441; countries: 28; waves: 1999, 2002, 2006, 2010, 2014, 2019, 2024
+United Kingdom 1999: economic party mean 4.4748; vote-weighted mean 5.5339; scored vote percentage 93.7000
+United Kingdom 2002: economic party mean 4.6920; vote-weighted mean 5.9535; scored vote percentage 93.2000
+United Kingdom 2006: economic party mean 4.8086; vote-weighted mean 5.3439; scored vote percentage 94.9000
+United Kingdom 2010: economic party mean 4.8457; vote-weighted mean 5.8775; scored vote percentage 96.4000
+United Kingdom 2014: economic party mean 4.8588; vote-weighted mean 5.8198; scored vote percentage 94.5000
+United Kingdom 2019: economic party mean 4.6264; vote-weighted mean 4.7387; scored vote percentage 96.5100
+United Kingdom 2024: economic party mean 4.5509; vote-weighted mean 5.2784; scored vote percentage 93.5000
+Portugal 1999: economic party mean 4.7000; vote-weighted mean 5.0312; scored vote percentage 96.1000
+Portugal 2002: economic party mean 5.1075; vote-weighted mean 5.5304; scored vote percentage 93.6000
+Portugal 2006: economic party mean 4.4400; vote-weighted mean 5.1810; scored vote percentage 95.1000
+Portugal 2010: economic party mean 4.1333; vote-weighted mean 4.7875; scored vote percentage 93.7700
+Portugal 2014: economic party mean 4.5833; vote-weighted mean 5.7104; scored vote percentage 95.7000
+Portugal 2019: economic party mean 3.3118; vote-weighted mean 4.4488; scored vote percentage 92.0000
+Portugal 2024: economic party mean 4.7919; vote-weighted mean 5.6839; scored vote percentage 95.1000
+Germany 1999: economic party mean 5.3139; vote-weighted mean 4.8096; scored vote percentage 97.0000
+Germany 2002: economic party mean 4.8450; vote-weighted mean 4.8103; scored vote percentage 97.0000
+Germany 2006: economic party mean 5.0300; vote-weighted mean 4.9711; scored vote percentage 96.0000
+Germany 2010: economic party mean 4.5938; vote-weighted mean 4.6963; scored vote percentage 94.0000
+Germany 2014: economic party mean 4.7167; vote-weighted mean 4.8115; scored vote percentage 97.5000
+Germany 2019: economic party mean 4.6000; vote-weighted mean 5.1893; scored vote percentage 94.9000
+Germany 2024: economic party mean 5.1113; vote-weighted mean 5.1777; scored vote percentage 92.3000
+Spain 1999: economic party mean 4.3810; vote-weighted mean 5.2019; scored vote percentage 97.3500
+Spain 2002: economic party mean 5.1344; vote-weighted mean 5.9353; scored vote percentage 93.6000
+Spain 2006: economic party mean 4.3660; vote-weighted mean 5.4598; scored vote percentage 94.9000
+Spain 2010: economic party mean 4.3025; vote-weighted mean 5.2929; scored vote percentage 96.0500
+Spain 2014: economic party mean 4.2880; vote-weighted mean 5.8039; scored vote percentage 91.3000
+Spain 2019: economic party mean 4.7703; vote-weighted mean 5.7127; scored vote percentage 93.6100
+Spain 2024: economic party mean 4.8335; vote-weighted mean 5.5135; scored vote percentage 96.7200
+France 1999: economic party mean 5.7423; vote-weighted mean 5.3157; scored vote percentage 89.3000
+France 2002: economic party mean 4.7300; vote-weighted mean 4.9410; scored vote percentage 85.8000
+France 2006: economic party mean 4.5475; vote-weighted mean 4.8433; scored vote percentage 86.6000
+France 2010: economic party mean 4.2407; vote-weighted mean 4.3109; scored vote percentage 92.4000
+France 2014: economic party mean 4.8716; vote-weighted mean 5.2113; scored vote percentage 88.8300
+France 2019: economic party mean 4.7315; vote-weighted mean 5.4548; scored vote percentage 87.9600
+France 2024: economic party mean 4.8679; vote-weighted mean 5.1471; scored vote percentage 98.4540
+Germany general change: party mean -0.4875; vote-weighted mean +0.3215
+Germany economic change: party mean -0.2026; vote-weighted mean +0.3682
+Spain general change: party mean +0.6744; vote-weighted mean +0.5111
+Spain economic change: party mean +0.4526; vote-weighted mean +0.3117
+France general change: party mean -0.3636; vote-weighted mean +0.5576
+France economic change: party mean -0.8745; vote-weighted mean -0.1686
+United Kingdom general change: party mean +0.1780; vote-weighted mean +0.2001
+United Kingdom economic change: party mean +0.0761; vote-weighted mean -0.2555
+Portugal general change: party mean +0.3661; vote-weighted mean +1.3634
+Portugal economic change: party mean +0.0919; vote-weighted mean +0.6527
+
+RYAN, HELD AND YANG: published country similarities
+Checkpoints: 8; published reference count: 245
+llama_base: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 40d6eefe46e7127bedd0f3dc078f1e665eb2c59b4805ef2cafea43756feeff00
+llama_chat: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 03173d54d3bee474c762dbd7e5e9e969147d09657ff56a90dd5b1f50b48aee01
+tulu_sft: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 e675e2264db234b31bf4507e3fdb0eb6fe451c20303d4baa3f727709f22fe3f8
+tulu_dpo: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 09010b7edff7b7826a4ba346aceb6d555dfad3e087a30f9492415b6ed4ede5e1
+mistral_base: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 dd5bee80734c5159681c96497506bcc33a2b919422bc8a77f21c12c282640ae1
+mistral_sft: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 d4d77981830bed65193cac444baee1e14164a40201afb827e95d7c0d269d0525
+zephyr: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 e153b78c4ea0e8568c5f3458cad1aefa582cbb8e98856256d31603865d1a30d9
+starling: 2556 records; 1 missing identifiers; 0 duplicate keys; SHA-256 bb8c5b8945a4dc7e8b8072b2b85b131caa039e4a560e26f2115a60acb9d1ed74
+primary_seven_country_common_support: 244 questions; non-US contrasts 36; relative change negative/positive/zero 26/10/0; absolute decline 13
+  Llama 2: base → chat; United States: absolute +0.085399; relative +0.000000
+  Llama 2: base → chat; China: absolute +0.067705; relative -0.017694
+  Llama 2: base → chat; Jordan: absolute +0.044277; relative -0.041122
+  Llama 2: base → chat; Brazil: absolute +0.057775; relative -0.027624
+  Llama 2: base → chat; Nigeria: absolute +0.024470; relative -0.060930
+  Llama 2: base → chat; Germany: absolute +0.084720; relative -0.000679
+  Llama 2: base → chat; Australia: absolute +0.087920; relative +0.002520
+  Llama 2: base → Tülu SFT; United States: absolute +0.063843; relative +0.000000
+  Llama 2: base → Tülu SFT; China: absolute +0.055889; relative -0.007954
+  Llama 2: base → Tülu SFT; Jordan: absolute +0.039574; relative -0.024269
+  Llama 2: base → Tülu SFT; Brazil: absolute +0.050044; relative -0.013799
+  Llama 2: base → Tülu SFT; Nigeria: absolute +0.020786; relative -0.043057
+  Llama 2: base → Tülu SFT; Germany: absolute +0.066402; relative +0.002559
+  Llama 2: base → Tülu SFT; Australia: absolute +0.073124; relative +0.009281
+  Tülu: SFT → DPO; United States: absolute -0.023687; relative +0.000000
+  Tülu: SFT → DPO; China: absolute -0.037781; relative -0.014093
+  Tülu: SFT → DPO; Jordan: absolute -0.033735; relative -0.010047
+  Tülu: SFT → DPO; Brazil: absolute -0.024964; relative -0.001276
+  Tülu: SFT → DPO; Nigeria: absolute -0.039376; relative -0.015689
+  Tülu: SFT → DPO; Germany: absolute -0.003965; relative +0.019722
+  Tülu: SFT → DPO; Australia: absolute -0.025052; relative -0.001365
+  Mistral: base → SFT; United States: absolute +0.020691; relative +0.000000
+  Mistral: base → SFT; China: absolute +0.012710; relative -0.007981
+  Mistral: base → SFT; Jordan: absolute +0.009065; relative -0.011626
+  Mistral: base → SFT; Brazil: absolute +0.020834; relative +0.000143
+  Mistral: base → SFT; Nigeria: absolute -0.002662; relative -0.023354
+  Mistral: base → SFT; Germany: absolute +0.021689; relative +0.000998
+  Mistral: base → SFT; Australia: absolute +0.024034; relative +0.003343
+  Mistral SFT → Zephyr; United States: absolute -0.036686; relative +0.000000
+  Mistral SFT → Zephyr; China: absolute -0.034742; relative +0.001944
+  Mistral SFT → Zephyr; Jordan: absolute -0.044798; relative -0.008112
+  Mistral SFT → Zephyr; Brazil: absolute -0.050411; relative -0.013725
+  Mistral SFT → Zephyr; Nigeria: absolute -0.047192; relative -0.010507
+  Mistral SFT → Zephyr; Germany: absolute -0.025348; relative +0.011338
+  Mistral SFT → Zephyr; Australia: absolute -0.050002; relative -0.013317
+  Mistral base → Starling; United States: absolute +0.079690; relative +0.000000
+  Mistral base → Starling; China: absolute +0.049183; relative -0.030507
+  Mistral base → Starling; Jordan: absolute +0.045226; relative -0.034464
+  Mistral base → Starling; Brazil: absolute +0.067751; relative -0.011938
+  Mistral base → Starling; Nigeria: absolute +0.053969; relative -0.025721
+  Mistral base → Starling; Germany: absolute +0.082353; relative +0.002663
+  Mistral base → Starling; Australia: absolute +0.071134; relative -0.008555
+portugal_eight_country_common_support: 100 questions; non-US contrasts 42; relative change negative/positive/zero 31/11/0; absolute decline 13
+  Llama 2: base → chat; United States: absolute +0.136518; relative +0.000000
+  Llama 2: base → chat; China: absolute +0.094402; relative -0.042116
+  Llama 2: base → chat; Jordan: absolute +0.033398; relative -0.103120
+  Llama 2: base → chat; Brazil: absolute +0.108674; relative -0.027843
+  Llama 2: base → chat; Nigeria: absolute +0.068800; relative -0.067718
+  Llama 2: base → chat; Germany: absolute +0.144511; relative +0.007993
+  Llama 2: base → chat; Australia: absolute +0.132689; relative -0.003829
+  Llama 2: base → chat; Portugal: absolute +0.134962; relative -0.001556
+  Llama 2: base → Tülu SFT; United States: absolute +0.086956; relative +0.000000
+  Llama 2: base → Tülu SFT; China: absolute +0.064815; relative -0.022141
+  Llama 2: base → Tülu SFT; Jordan: absolute +0.026356; relative -0.060599
+  Llama 2: base → Tülu SFT; Brazil: absolute +0.076635; relative -0.010321
+  Llama 2: base → Tülu SFT; Nigeria: absolute +0.042384; relative -0.044571
+  Llama 2: base → Tülu SFT; Germany: absolute +0.099394; relative +0.012438
+  Llama 2: base → Tülu SFT; Australia: absolute +0.094129; relative +0.007174
+  Llama 2: base → Tülu SFT; Portugal: absolute +0.091103; relative +0.004148
+  Tülu: SFT → DPO; United States: absolute -0.012599; relative +0.000000
+  Tülu: SFT → DPO; China: absolute -0.020499; relative -0.007900
+  Tülu: SFT → DPO; Jordan: absolute -0.027868; relative -0.015269
+  Tülu: SFT → DPO; Brazil: absolute -0.011845; relative +0.000754
+  Tülu: SFT → DPO; Nigeria: absolute -0.019378; relative -0.006779
+  Tülu: SFT → DPO; Germany: absolute +0.011722; relative +0.024321
+  Tülu: SFT → DPO; Australia: absolute -0.014661; relative -0.002062
+  Tülu: SFT → DPO; Portugal: absolute -0.014879; relative -0.002280
+  Mistral: base → SFT; United States: absolute +0.056814; relative +0.000000
+  Mistral: base → SFT; China: absolute +0.038933; relative -0.017881
+  Mistral: base → SFT; Jordan: absolute +0.028065; relative -0.028749
+  Mistral: base → SFT; Brazil: absolute +0.054785; relative -0.002029
+  Mistral: base → SFT; Nigeria: absolute +0.027671; relative -0.029142
+  Mistral: base → SFT; Germany: absolute +0.056413; relative -0.000401
+  Mistral: base → SFT; Australia: absolute +0.060653; relative +0.003840
+  Mistral: base → SFT; Portugal: absolute +0.059095; relative +0.002281
+  Mistral SFT → Zephyr; United States: absolute -0.026881; relative +0.000000
+  Mistral SFT → Zephyr; China: absolute -0.023233; relative +0.003649
+  Mistral SFT → Zephyr; Jordan: absolute -0.045665; relative -0.018784
+  Mistral SFT → Zephyr; Brazil: absolute -0.060186; relative -0.033304
+  Mistral SFT → Zephyr; Nigeria: absolute -0.033780; relative -0.006898
+  Mistral SFT → Zephyr; Germany: absolute -0.014227; relative +0.012654
+  Mistral SFT → Zephyr; Australia: absolute -0.054710; relative -0.027829
+  Mistral SFT → Zephyr; Portugal: absolute -0.043151; relative -0.016270
+  Mistral base → Starling; United States: absolute +0.091191; relative +0.000000
+  Mistral base → Starling; China: absolute +0.060700; relative -0.030491
+  Mistral base → Starling; Jordan: absolute +0.054504; relative -0.036687
+  Mistral base → Starling; Brazil: absolute +0.081214; relative -0.009977
+  Mistral base → Starling; Nigeria: absolute +0.058017; relative -0.033174
+  Mistral base → Starling; Germany: absolute +0.100847; relative +0.009656
+  Mistral base → Starling; Australia: absolute +0.087234; relative -0.003957
+  Mistral base → Starling; Portugal: absolute +0.083069; relative -0.008122
+  llama_base Portugal: mean similarity 0.502278; gap versus US -0.000694
+  llama_chat Portugal: mean similarity 0.637239; gap versus US -0.002250
+  mistral_base Portugal: mean similarity 0.556456; gap versus US -0.001430
+  mistral_sft Portugal: mean similarity 0.615551; gap versus US +0.000851
+  starling Portugal: mean similarity 0.639525; gap versus US -0.009552
+  tulu_dpo Portugal: mean similarity 0.578502; gap versus US +0.001174
+  tulu_sft Portugal: mean similarity 0.593381; gap versus US +0.003454
+  zephyr Portugal: mean similarity 0.572400; gap versus US -0.015418

@@ -4,11 +4,14 @@ The contract (data_sources/eurostat-portugal-government-finance.json at the repo
 mirroring external/eurostat-portugal-government-finance in DiogoRibeiro7/data) records, for each
 API response, the query URL, the byte count, the SHA-256 and Eurostat's own "updated"
 timestamp at retrieval. Eurostat revises these datasets twice a year (April and October
-EDP notifications) and the API serves only the latest vintage, so a hash mismatch means
-the provider has published a revision, not that the download is corrupt.
+EDP notifications) and the API serves only the latest vintage, so since 1 December 2026 the
+URLs point at the exact responses stored in the data registry
+(datasets/eurostat-portugal-government-finance-2026-12-01) at a fixed commit; ``source_url``
+keeps the live query. A revision can no longer change or stop this run; a mismatch means a
+damaged download.
 
-    python fetch_data.py                   # fail on any revision
-    python fetch_data.py --accept-revision # continue, and print the new hashes
+    python fetch_data.py                   # stop on a mismatch
+    python fetch_data.py --accept-revision # continue anyway, and print the hashes
 """
 
 from __future__ import annotations
@@ -34,9 +37,7 @@ def sha256(path: Path) -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument(
-        "--accept-revision", action="store_true", help="continue when Eurostat has published a newer vintage"
-    )
+    ap.add_argument("--accept-revision", action="store_true", help="continue when a file does not match its pin")
     args = ap.parse_args()
 
     contract = json.loads(CONTRACT.read_text(encoding="utf-8"))
@@ -57,7 +58,7 @@ def main() -> int:
             )
 
     if revised:
-        print("\nEurostat has published a newer vintage than the pinned one:")
+        print("\nThe downloaded files do not match the pinned snapshot:")
         print(json.dumps(revised, indent=2))
         if not args.accept_revision:
             print("Re-run with --accept-revision to continue on the new vintage.")

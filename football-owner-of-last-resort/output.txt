@@ -1,0 +1,89 @@
+1. WHO CONTROLS THE 114 FIRST-DIVISION CLUBS OF 2026/27
+clubs: 114; verified in 2025-2026 sources: 78; long-standing public record: 36
+group           members  dispersed  domestic private  corporate  foreign private  funds and investor groups  state funds  court
+league                                                                                                                         
+Premier League        0          0                 4          0                9                          5            2      0
+LaLiga                4          4                 5          1                3                          2            0      1
+Serie A               0          0                 8          0                7                          5            0      0
+Bundesliga           16          0                 0          2                0                          0            0      0
+Ligue 1               0          0                 5          0                6                          5            2      0
+Liga Portugal        10          0                 0          0                4                          4            0      0
+all leagues: members 30, dispersed 4, domestic private 22, corporate 3, foreign private 29, funds and investor groups 21, state funds 4, court 1
+big five (96 clubs): funds, investor groups or state funds in control: 21
+big five without the Bundesliga (78 clubs): controller foreign: 45
+  of which with a US controller (alone or jointly): 27
+member-controlled: 30 (LaLiga 4, Bundesliga 16, Liga Portugal 10)
+member-controlled outside Germany and Portugal: Athletic Club, Barcelona, Osasuna, Real Madrid
+
+2. WHEN THE CURRENT CONTROLLERS TOOK CONTROL, AND HOW
+clubs with a private, financial, state or court controller: 80; year of control known: 79
+  domestic private           n=22  median year 2008  earliest 1923  latest 2024  since 2020: 3
+  corporate                  n= 3  median year 2009  earliest 1904  latest 2020  since 2020: 1
+  foreign private            n=28  median year 2019  earliest 2005  latest 2026  since 2020: 13
+  funds and investor groups  n=21  median year 2023  earliest 2010  latest 2026  since 2020: 18
+  state funds                n= 4  median year 2016  earliest 2008  latest 2021  since 2020: 2
+  court                      n= 1  median year 2020  earliest 2020  latest 2020  since 2020: 1
+all: median year 2019; took control in 2020 or later: 38 of 79; in 2024 or later: 15
+domestic owners as drawn in Figure 2 (private, corporate, court): n=26, median year 2009
+funds and investor groups: 21; earliest 2010; took control in 2020 or later: 18
+current controllers that arrived through a distress route (lower bound): 11 of 80
+  Napoli (Serie A, 2004): refounded_after_bankruptcy
+  Torino (Serie A, 2005): refounded_after_bankruptcy
+  Liverpool (Premier League, 2010): creditor_forced_sale
+  Deportivo La Coruna (LaLiga, 2020): debt_to_equity
+  Malaga (LaLiga, 2020): court_administration
+  Lille (Ligue 1, 2020): creditor_forced_sale
+  Milan (Serie A, 2022): purchase_from_creditor
+  Genoa (Serie A, 2024): purchase_from_creditor
+  Inter (Serie A, 2024): creditor_takeover
+  Lyon (Ligue 1, 2026): administration_sale
+  Estrela da Amadora (Liga Portugal, 2026): purchase_after_revitalisation_process
+
+3. PORTUGAL: FOUNDING CLUBS AND INVESTORS
+founding club in control: 10 of 18 (single-shareholder SDUQ: 3; club majority in a SAD: 7)
+  of which with an investor minority on record: 5 (Benfica, Braga, FC Porto, Sporting CP, Vitoria SC)
+investor in control: 8; foreign: 8; control taken in 2025 or 2026: 3
+  Famalicao: Quantum Pacific (Idan Ofer), majority [2018]
+  Estoril Praia: Globalon group (David Blitzer; Avenue Sports Fund), 92.27% [2019]
+  Santa Clara: Bruno Vicintin (55.8%) [2022]
+  Rio Ave: Evangelos Marinakis (80%) [2024]
+  Moreirense: Black Knight Football Club (66.67%) [2025]
+  Alverca: Spanish-Brazilian investor group including Vinicius Junior (about 77%) [2025]
+  Estrela da Amadora: Consortium led by ADvantage and LEAD with KI Group (90%) [2026]
+  Academico de Viseu: German investor group (not identified in the sources found) []
+
+4. THE MEMBERS' MAJORITY AS A STOCK (Benfica SAD figures as the illustration)
+capital S0 = EUR 115m, founding club's share m0 = 67.0%, equity at start EUR 116m
+majority buffer (m0 - 1/2) x S0 = EUR 19.5m of nominal capital
+equity EUR  57.5m: reduction to EUR  57.5m (buffer left EUR  9.8m), issue EUR  57.5m; members' pro-rata share EUR  38.5m; to keep one half they must pay at least EUR  19.0m; with EUR 5m their share becomes 37.8%
+equity EUR  28.8m: reduction to EUR  28.8m (buffer left EUR  4.9m), issue EUR  86.2m; members' pro-rata share EUR  57.8m; to keep one half they must pay at least EUR  38.2m; with EUR 5m their share becomes 21.1%
+equity EUR   0.0m: reduction to EUR   1.2m (buffer left EUR  0.2m), issue EUR 115.0m; members' pro-rata share EUR  77.0m; to keep one half they must pay at least EUR  57.3m; with EUR 5m their share becomes 5.0%
+
+5. SIMULATION: RECURRING LOSSES, ONE-WAY DILUTION, OR INSOLVENCY
+20000 paths, 20 seasons, seed 20261201; Champions League money V = EUR 50m; trading noise sigma = EUR 35m; members' cash c = EUR 5m
+mu = yearly result without Champions League money; q = probability of a Champions League season; E[X] = mu + 50 q
+mu   -30 q 0.3 E[X]   -15: majority lost within 10 seasons 86.4%, within 20 96.1% (median season 4); members' median share after 20 5.8%; if they refuse every recapitalisation, insolvent within 10 49.7%, within 20 83.0%
+mu   -30 q 0.6 E[X]    +0: majority lost within 10 seasons 53.6%, within 20 66.2% (median season 9); members' median share after 20 23.4%; if they refuse every recapitalisation, insolvent within 10 14.7%, within 20 29.8%
+mu   -15 q 0.3 E[X]    +0: majority lost within 10 seasons 53.8%, within 20 66.2% (median season 9); members' median share after 20 25.0%; if they refuse every recapitalisation, insolvent within 10 13.5%, within 20 28.9%
+mu   -15 q 0.6 E[X]   +15: majority lost within 10 seasons 22.5%, within 20 24.9% (median season beyond 20); members' median share after 20 67.0%; if they refuse every recapitalisation, insolvent within 10 2.0%, within 20 3.4%
+mu    +0 q 0.3 E[X]   +15: majority lost within 10 seasons 20.3%, within 20 22.8% (median season beyond 20); members' median share after 20 67.0%; if they refuse every recapitalisation, insolvent within 10 1.5%, within 20 2.6%
+mu    +0 q 0.6 E[X]   +30: majority lost within 10 seasons 6.8%, within 20 6.9% (median season beyond 20); members' median share after 20 67.0%; if they refuse every recapitalisation, insolvent within 10 0.1%, within 20 0.1%
+break-even case (E[X] = 0): first recapitalisation and loss of the majority happen in the same season on 100.0% of the paths that lose it
+
+6. SENSITIVITY (break-even case: mu = -15, q = 0.3)
+members' cash               EUR 0m: majority lost within 20 seasons 66.2%; members' mean payment over 20 seasons EUR 0.0m
+members' cash               EUR 5m: majority lost within 20 seasons 66.2%; members' mean payment over 20 seasons EUR 6.6m
+members' cash              EUR 10m: majority lost within 20 seasons 66.2%; members' mean payment over 20 seasons EUR 13.0m
+members' cash              EUR 20m: majority lost within 20 seasons 64.6%; members' mean payment over 20 seasons EUR 25.8m
+members' cash  pays its full share: majority lost within 20 seasons 0.0%; members' mean payment over 20 seasons EUR 72.3m
+trading noise sigma EUR 20m: majority lost within 10 43.9%, within 20 58.4%; refuse: insolvent within 20 15.6%
+trading noise sigma EUR 50m: majority lost within 10 60.7%, within 20 71.5%; refuse: insolvent within 20 40.3%
+recapitalise only when equity turns negative (theta = 0): majority lost within 10 28.9%, within 20 45.5%
+members start with 85% (theta = 0.5): majority lost within 10 53.8%, within 20 66.2%
+
+7. THE CONTEST FOR A PLACE: SHARE OF THE PRIZE SPENT IN EQUILIBRIUM (Tullock)
+n = 2 clubs: r=0.5: 25.0%; r=1.0: 50.0%; r=1.5: 75.0%; r=2.0: 100.0%
+n = 3 clubs: r=0.5: 33.3%; r=1.0: 66.7%; r=1.5: 100.0%; r=2.0: 100.0% (no pure equilibrium; full dissipation)
+n = 4 clubs: r=0.5: 37.5%; r=1.0: 75.0%; r=1.5: 100.0% (no pure equilibrium; full dissipation); r=2.0: 100.0% (no pure equilibrium; full dissipation)
+three clubs, r = 1, prize EUR 50m: each spends EUR 11.1m, together EUR 33.3m; each expects to win EUR 16.7m, so expects to keep EUR 5.6m
+

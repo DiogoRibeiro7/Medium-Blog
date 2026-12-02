@@ -1,0 +1,21 @@
+when:
+  - event: push
+    branch: main
+  - event: [pull_request, cron, manual]
+  - event: tag
+    ref: refs/tags/v*
+
+depends_on: [lint]
+
+services:
+  - name: postgres
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+
+steps:
+  - name: integration
+    image: python:3.12-slim
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/postgres
+    commands: [sh ci.sh integration]

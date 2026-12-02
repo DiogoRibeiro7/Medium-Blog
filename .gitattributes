@@ -173,3 +173,6 @@ moderate-rent-ceiling/**/*.csv -filter -diff -merge text
 ambulance-tour-length/**/*.csv -filter -diff -merge text
 housing-vacancy-tax/**/*.csv -filter -diff -merge text
 productivity-hours-denominator/**/*.csv -filter -diff -merge text
+
+# Preserve the audited publication CSV bytes (including original line endings).
+government-spending-gdp-accounting/publication/*.csv -filter -diff -merge -text

@@ -1,0 +1,71 @@
+name: Reproduce portugal-procurement-thresholds
+
+on:
+  pull_request:
+    paths:
+      - 'portugal-procurement-thresholds/**'
+      - 'data_sources/portal-base-contracts-extract-2026-11-29.json'
+      - 'data_sources/ine-portugal-municipal-population-2023.json'
+      - 'data_sources/eurostat-government-ppp-off-balance-2026-12-01.json'
+      - '.github/workflows/portugal-procurement-thresholds.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'portugal-procurement-thresholds/**'
+      - 'data_sources/portal-base-contracts-extract-2026-11-29.json'
+      - 'data_sources/ine-portugal-municipal-population-2023.json'
+      - 'data_sources/eurostat-government-ppp-off-balance-2026-12-01.json'
+      - '.github/workflows/portugal-procurement-thresholds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: portugal-procurement-thresholds
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: portugal-procurement-thresholds/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned registry files
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=portugal-procurement-thresholds/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_pile_below_limit fig2_ratio_by_year fig3_who_piles_up fig4_value_of_a_bid fig5_repeat_suppliers fig6_material_criteria fig7_ppp_off_balance; do
+            test -s "publication_figures/$f.png"
+          done

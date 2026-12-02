@@ -4,20 +4,23 @@ on:
   pull_request:
     paths:
       - government-spending-gdp-accounting/**
+      - data_sources/eurostat-government-spending-gdp-2026-11-28.json
       - .github/workflows/government-spending-gdp-accounting.yml
   push:
     branches: [main]
     paths:
       - government-spending-gdp-accounting/**
+      - data_sources/eurostat-government-spending-gdp-2026-11-28.json
       - .github/workflows/government-spending-gdp-accounting.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  reproduce:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: government-spending-gdp-accounting
@@ -28,7 +31,31 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Compile
-        run: python -m compileall -q analyse.py tests
       - name: Known-answer tests
         run: python -m unittest discover -s tests -v
+      - name: Fetch canonical source bytes
+        run: python source_snapshot.py --output "$RUNNER_TEMP/eurostat-input"
+      - name: Reproduce actual results and figures
+        run: |
+          python analyse.py --input "$RUNNER_TEMP/eurostat-input" --output results --manifest-sha256 464eabbea0850dfa7d0114901286181fb64f94631cc6bb526b74725915979842
+          python check_results.py results
+      - name: Repeat offline and compare tables
+        run: |
+          python analyse.py --input "$RUNNER_TEMP/eurostat-input" --output "$RUNNER_TEMP/eurostat-repeat" --manifest-sha256 464eabbea0850dfa7d0114901286181fb64f94631cc6bb526b74725915979842
+          python check_results.py "$RUNNER_TEMP/eurostat-repeat"
+          diff -r --exclude=figures results "$RUNNER_TEMP/eurostat-repeat"
+      - name: Verify preserved publication evidence if present
+        shell: bash
+        run: |
+          if [ -d publication ]; then
+            (cd publication && sha256sum --strict -c ../publication.sha256)
+            python check_results.py publication
+            diff -r --exclude=figures results publication
+          fi
+      - name: Upload publication evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: government-spending-gdp-results
+          path: government-spending-gdp-accounting/results/
+          if-no-files-found: error
+          retention-days: 30

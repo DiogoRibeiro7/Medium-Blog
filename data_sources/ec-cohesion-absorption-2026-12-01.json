@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "dataset": "ec-cohesion-absorption-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "b41876fb412c475307715e1fffdfb95fbc55441a",
+  "record": "datasets/ec-cohesion-absorption-2026-12-01/metadata.yaml",
+  "folder": "eu-funds-absorption",
+  "target": "eu-funds-absorption/data/ec-cohesion-absorption-2026-12-01",
+  "files": [
+    {
+      "path": "raw/3git-md5z_planned_selected_spent_2021_2027.csv",
+      "sha256": "2e8080f9e2717d60f2e3b71d3393f564d6fe04537a52ab459b32744773d87de0",
+      "bytes": 114923,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/3git-md5z_planned_selected_spent_2021_2027.csv"
+    },
+    {
+      "path": "raw/99js-gm52_planned_selected_spent_2014_2020.csv",
+      "sha256": "ef755119056868fa6ff6c1a7f026aa62b2fa52ea669a0d9fe39e1a6a0b6320d7",
+      "bytes": 111676,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/99js-gm52_planned_selected_spent_2014_2020.csv"
+    },
+    {
+      "path": "raw/aqhg-azqx_programmes_2007_2013.csv",
+      "sha256": "cbcee4c85027f242dca9b598097db7c107b9fb04fa656466a9f5b0f5fc118bee",
+      "bytes": 163794,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/aqhg-azqx_programmes_2007_2013.csv"
+    },
+    {
+      "path": "raw/gayr-92qh_payments_2014_2020.csv",
+      "sha256": "bbe45d1357cf41bf9df17c7a941b7c9950ba9ed73d411adec2928e7575d95c07",
+      "bytes": 3826821,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/gayr-92qh_payments_2014_2020.csv"
+    },
+    {
+      "path": "raw/kk86-ceun_payments_2007_2013.csv",
+      "sha256": "e619ccc02c4c0cad8cdc48888b2dbbaa2da96e181f4a2b5beea65f0356d1625b",
+      "bytes": 79684,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/kk86-ceun_payments_2007_2013.csv"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "4f533a7cb2f01491f72071619b09f9dec7600990de3d40192912981fe5419728",
+      "bytes": 30165,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/manifest.json"
+    },
+    {
+      "path": "raw/pbbz-hmfu_payments_2021_2027.csv",
+      "sha256": "77cc38efd89c429ecda4b9c8620912a2f4d2bc19d3e8adbeb70d9ecd2016a6ea",
+      "bytes": 950096,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b41876fb412c475307715e1fffdfb95fbc55441a/datasets/ec-cohesion-absorption-2026-12-01/raw/pbbz-hmfu_payments_2021_2027.csv"
+    }
+  ],
+  "consumers": [
+    "eu-funds-absorption/fetch.py",
+    "eu-funds-absorption/panel.py"
+  ]
+}

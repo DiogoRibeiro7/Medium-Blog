@@ -50,6 +50,10 @@ def build_events(ed, ticker, cik, since):
             continue
         kind, snippet = events.classify(s["items"], raw.decode("utf-8", "ignore"))
         if kind is None:
+            flags, ctx = events.mentions_buyback(raw.decode("utf-8", "ignore"))
+            if ctx:
+                NEAR_MISS.append({"ticker": ticker, "date": s["filing_date"], "accession": s["accession"],
+                                  "items": s["items"], "flags": flags, "snippet": ctx[:400]})
             continue
         if kind.startswith("announcement"):
             amt = events.authorization_amount(snippet)
@@ -58,13 +62,14 @@ def build_events(ed, ticker, cik, since):
             if amt is not None and prev is not None and (day - prev).days < RESTATE_DAYS:
                 continue  # same amount seen within 300 days: a restatement, not a new authorization
             last_amount[amt] = day
-        stats = windows.window_stats(sales, s["filing_date"])
+        stats = {**windows.window_stats(sales, s["filing_date"]), **windows.daily_sellers(sales, s["filing_date"])}
         out.append({"ticker": ticker, "cik": cik, "date": s["filing_date"], "kind": kind,
                     "accession": s["accession"], "snippet": snippet[:400], **stats})
     return out + matched_placebos(out, sales)
 
 
 RESTATE_DAYS = 300
+NEAR_MISS = []  # 8.01/7.01 filings that mention buybacks but were not flagged, for a recall audit
 
 
 def matched_placebos(rows, sales):
@@ -96,7 +101,7 @@ def matched_placebos(rows, sales):
             used.add((a["accession"], p))
             out.append({"ticker": base["ticker"], "cik": base["cik"], "date": str(p.date()), "kind": "matched_placebo",
                         "accession": a["accession"], "snippet": f"matched to announcement {a['date']} (+{k}d)",
-                        **windows.window_stats(sales, p)})
+                        **windows.window_stats(sales, p), **windows.daily_sellers(sales, p)})
     return out
 
 
@@ -137,6 +142,8 @@ def main():
         aud = aud.sample(min(50, len(aud)), random_state=7) if len(aud) else aud
         aud[["ticker", "date", "kind", "accession", "snippet"]].to_csv(
             os.path.join(a.out, "announcement_audit_sample.csv"), index=False)
+    pd.DataFrame(NEAR_MISS, columns=["ticker", "date", "accession", "items", "flags", "snippet"]).to_csv(
+        os.path.join(a.out, "near_miss.csv"), index=False)
     with open(os.path.join(a.out, "summary.json"), "w") as f:
         json.dump(analysis.summary(ev) if len(ev) else {}, f, indent=2)
     print("done", len(ev), "events")

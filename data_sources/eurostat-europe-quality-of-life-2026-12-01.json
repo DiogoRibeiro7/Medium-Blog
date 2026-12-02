@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-europe-quality-of-life-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "86e052ae2508f6a3616581356bdf08b00be2ef5e",
+  "record": "datasets/eurostat-europe-quality-of-life-2026-12-01/metadata.yaml",
+  "folder": "portugal-quality-of-life",
+  "target": "portugal-quality-of-life/data",
+  "files": [
+    {
+      "path": "raw/prc_ppp_ind.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/prc_ppp_ind.json",
+      "bytes": 31904,
+      "sha256": "2c8d5bfd51a78f4e88f44e9b681ceaf7de88afb78c72cc141c3d25dda5f3e771"
+    },
+    {
+      "path": "raw/ilc_di03.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/ilc_di03.json",
+      "bytes": 8489,
+      "sha256": "89cf919f60b45f18ca412bd333e317c1998c7b79169517d6db76a83b37b11533"
+    },
+    {
+      "path": "raw/demo_mlexpec.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/demo_mlexpec.json",
+      "bytes": 7423,
+      "sha256": "29d23fb30d434e9a6f9b8f8c5f377cd30045aeb5078bbc07cb3d18291854c398"
+    },
+    {
+      "path": "raw/hlth_hlye.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/hlth_hlye.json",
+      "bytes": 14598,
+      "sha256": "b7f7e21dcb90e28cc2395998f5810cf5aa3c801a92feac7647a7b9f84d847621"
+    },
+    {
+      "path": "raw/crim_off_cat.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/crim_off_cat.json",
+      "bytes": 6685,
+      "sha256": "db5a6917d987912bbf85d79fe054750c11b309d61a5c4a97dbbe225e22a20624"
+    },
+    {
+      "path": "raw/ilc_mddw03.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/ilc_mddw03.json",
+      "bytes": 6546,
+      "sha256": "7af5848d9605f5a96fe761be894d39a161b89b580e2da54b7087a937e263848f"
+    },
+    {
+      "path": "raw/nrg_chdd_a.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/nrg_chdd_a.json",
+      "bytes": 21134,
+      "sha256": "da1b7d3f040568660250e7584dc2858de3d250e7ec53d76515aefade3d27c6c0"
+    },
+    {
+      "path": "raw/sdg_11_52.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/sdg_11_52.json",
+      "bytes": 8383,
+      "sha256": "35008ffd8329d69cb07baf516640c6882f2bc12d7c74cda7f5b0033613a182f5"
+    },
+    {
+      "path": "raw/ilc_pw01.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/ilc_pw01.json",
+      "bytes": 7148,
+      "sha256": "d19f9304b4d88c99c679d39d9bad687f85c839c5ea1a97bed68bfaaec98123f4"
+    },
+    {
+      "path": "raw/ilc_pw03.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/ilc_pw03.json",
+      "bytes": 7334,
+      "sha256": "8c16f34e3ba2fa29da8c3515c955470ff97e86e54181e9efe1ea64f071e1f8f7"
+    },
+    {
+      "path": "raw/demo_gind.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/demo_gind.json",
+      "bytes": 13306,
+      "sha256": "6b05bf1a061da0cea7100fdf27f952ed5504bc7a03a1b3a4c87a33ac33a633d9"
+    },
+    {
+      "path": "raw/tour_occ_ninat.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/tour_occ_ninat.json",
+      "bytes": 13792,
+      "sha256": "0aaac6f3cdadf05705b04af05e6d25aea2ae08a6fbacee2af175c892a8bf94c3"
+    },
+    {
+      "path": "raw/nrg_ind_ren.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/86e052ae2508f6a3616581356bdf08b00be2ef5e/datasets/eurostat-europe-quality-of-life-2026-12-01/raw/nrg_ind_ren.json",
+      "bytes": 13255,
+      "sha256": "98f5a10f1255de9cda77a916b8a6e6d9810588bce19ccb4de1c3e9959f26a7c7"
+    }
+  ]
+}

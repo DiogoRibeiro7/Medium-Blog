@@ -21,6 +21,8 @@ Two new external sources and one shared:
 
 - `ine-portugal-metro-ridership` (contract [`../data_sources/ine-portugal-metro-ridership.json`](../data_sources/ine-portugal-metro-ridership.json)): seven INE responses — metro passengers (`0000898`), passenger-km (`0000899`) and place-km (`0000900`), January 2004 to August 2026; Lisbon airport passengers embarked (`0000861`) and disembarked (`0000862`), January 2015 to August 2026; regular bus passengers by NUTS II region (`0013815`), 2023–2025; river-line passengers (`0000896`). Each query names its periods. INE's last-update date moves every month for the monthly series, so these pins are the SHA-256 of the indicator code and the data block.
 - `eurostat-regional-employment-pt` (contract [`../data_sources/eurostat-regional-employment-pt.json`](../data_sources/eurostat-regional-employment-pt.json)): employed persons 15–74 by NUTS 2 region (`lfst_r_lfe2emp`), pinned by SHA-256.
+
+Since 1 December 2026 all these responses are read from exact copies stored in the data registry (`datasets/<source>-2026-12-01` in DiogoRibeiro7/data) at a fixed commit, so a revision of the live APIs no longer changes or stops a run; each contract keeps the live query as `source_url`.
 - `ine-portugal-municipal-infrastructure`: the population responses `pop_est_2024` and `pop_est_2025`, checked against that contract.
 
 Figures no API publishes are in [`transcribed.py`](transcribed.py), each with its document: the metro's reports to the regulator (AMT) for 2019, 2024 and 2025; the concession-contract indicators for 2025 (by quarter) and January–June 2026 (by month); the company's counts by ticket type (press); the other operators' totals; the calendar of closures; motorway traffic from IMT's report for Q2 2026.

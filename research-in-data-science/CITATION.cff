@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Structural breaks and the reliability of common one-step forecasting methods: a pre-specified simulation study"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/research-in-data-science"
+references:
+  - type: article
+    title: "Using simulation studies to evaluate statistical methods"
+    authors:
+      - family-names: Morris
+        given-names: Tim P.
+      - family-names: White
+        given-names: Ian R.
+      - family-names: Crowther
+        given-names: Michael J.
+    year: 2019
+    journal: "Statistics in Medicine"
+    doi: "10.1002/sim.8086"
+  - type: article
+    title: "Selection of estimation window in the presence of breaks"
+    authors:
+      - family-names: Pesaran
+        given-names: M. Hashem
+      - family-names: Timmermann
+        given-names: Allan
+    year: 2007
+    journal: "Journal of Econometrics"
+    doi: "10.1016/j.jeconom.2006.03.010"
+  - type: article
+    title: "Tests for parameter instability and structural change with unknown change point"
+    authors:
+      - family-names: Andrews
+        given-names: Donald W. K.
+    year: 1993
+    journal: "Econometrica"
+    doi: "10.2307/2951764"

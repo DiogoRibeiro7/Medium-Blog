@@ -39,13 +39,23 @@ python -m pip install -r requirements.txt
 
 then follow the folder's README.
 
+## Figures for two media
+
+A figure here is drawn for two media: the Medium article, and the printed books made from the articles (in research-articles-medium). By default a script writes the Medium version, a wide PNG with type at about 10 pt. When the environment variable `BOOKFIG_MEDIA` is `print`, which the books' figure build sets, the same script draws for a printed page instead: a column 117 mm wide with type at about 7 pt, saved as a PDF by the book's tools. The data, scales and panels are the same in both. What changes is placement that depends on the size of the page: a label written beside a point, a note at a fixed offset or a legend inside a panel can fit on the wide PNG and cover the data at print size. A script reads the medium once,
+
+```python
+PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
+```
+
+and places those elements for each medium, so that neither version is a resized copy of the other.
+
 ## Projects
 
 The list below is generated from [`projects.yml`](projects.yml) and the first heading of each folder's README. Do not edit it by hand.
 
 <!-- projects:start -->
 
-260 top-level folders: 77 belong to 24 series, 105 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 21 not yet sorted.
+277 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 30 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -288,6 +298,7 @@ Method studies on public and simulated data.
 - [`agent-size-evaluation/`](agent-size-evaluation/) — Evaluating over-engineering in LLM coding agents
 - [`agreement-regimes/`](agreement-regimes/) — The p95 rule after a change of regime, and forward in time
 - [`Blood_Pressure_Missingness/`](Blood_Pressure_Missingness/) — Missing Data Is Not Empty Space: Statistical Analysis of an Irregular Blood-Pressure Tracker
+- [`ci-yaml-lock-in/`](ci-yaml-lock-in/) — One CI pipeline on ten providers: which parts port and which parts lock you in
 - [`context-map-database/`](context-map-database/) — A category-theoretic context map for LLM agents, built as a database
 - [`curvature-prior/`](curvature-prior/) — Curvature as a prior: flat and hyperbolic embeddings of hierarchies
 - [`deliberate-overfitting-diagnostics/`](deliberate-overfitting-diagnostics/) — Deliberate overfitting as a diagnostic
@@ -295,6 +306,7 @@ Method studies on public and simulated data.
 - [`hansard-classifier-drift/`](hansard-classifier-drift/) — Classifier drift in Hansard
 - [`hmc-bayesian-pinns/`](hmc-bayesian-pinns/) — HMC and the geometry of Bayesian inverse PDEs
 - [`large-data-short-history/`](large-data-short-history/) — Selection, dependence, historical coverage and measurement
+- [`llm-spending-centre/`](llm-spending-centre/) — The centre of a language model: secondary-data analysis
 - [`mc-dropout-posterior/`](mc-dropout-posterior/) — Testing MC dropout as a posterior
 - [`model-collapse-genesis/`](model-collapse-genesis/) — Model collapse measured on six translations of Genesis
 - [`model-swap-tails/`](model-swap-tails/) — Swappable models, scored where the risk is: European, US and Chinese models in one day-ahead load pipeline
@@ -352,8 +364,11 @@ Prices, labour, taxes, growth and elections.
 
 - [`civility-and-political-change/`](civility-and-political-change/) — When Power Calls for Civility
 - [`eu-okun-law/`](eu-okun-law/) — Okun's law revisited: an EU-27 empirical study
+- [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
 - [`fixed-or-variable/`](fixed-or-variable/) — Fixed or variable: euro-area mortgages replayed for every start month
+- [`football-owner-of-last-resort/`](football-owner-of-last-resort/) — The owner of last resort: who controls Europe's football clubs, and how members lose them
+- [`franchise-relocation/`](franchise-relocation/) — Franchise relocation: US major leagues vs European football
 - [`gdp-life-outcomes/`](gdp-life-outcomes/) — GDP per Capita, Life Expectancy and Basic Services: What Cross-Country Correlations Can and Cannot Identify
 - [`government-spending-gdp-accounting/`](government-spending-gdp-accounting/) — When 60% of GDP Is Not 60% of the Economy
 - [`heat-pump-price-ratio/`](heat-pump-price-ratio/) — The price ratio decides heat pumps: household electricity and gas prices in 25 European countries, 2007–2026
@@ -369,7 +384,9 @@ Prices, labour, taxes, growth and elections.
 - [`portugal-iva-zero/`](portugal-iva-zero/) — Pass-through of Portugal's zero VAT on 46 food products (IVA Zero) in official prices
 - [`portugal-labour-share/`](portugal-labour-share/) — Portugal's labour share under eighteen definitions
 - [`portugal-labour-share-industries/`](portugal-labour-share-industries/) — Portugal's labour share by industry, 1995–2024
+- [`portugal-quality-of-life/`](portugal-quality-of-life/) — Portugal against 29 European countries, beyond GDP per head
 - [`portugal-realtime-output-gap/`](portugal-realtime-output-gap/) — Real-Time Output Gaps and Fiscal Rules: Portugal and the EU, 2011–2022
+- [`social-contract-break-dates/`](social-contract-break-dates/) — Dating the end of the postwar social contract: trend breaks in American, British and European data
 - [`uk-innovation-ownership/`](uk-innovation-ownership/) — Who owns UK innovation: foreign ownership of inventions and ICT jobs, the UK against the EU, 1980–2021
 
 #### History, Measured
@@ -388,6 +405,7 @@ Questions from science and everyday life, checked with code.
 - [`imperfect-test-prevalence/`](imperfect-test-prevalence/) — Prevalence from an imperfect test: the Santa Clara serosurvey, worked through to two decisions
 - [`ranking-extremes/`](ranking-extremes/) — Small samples at both ends of a country ranking
 - [`rare-flags/`](rare-flags/) — What a flag means when the thing flagged is rare
+- [`sugar-rush-evidence-audit/`](sugar-rush-evidence-audit/) — Sugar-rush evidence audit
 - [`xx-equals-49/`](xx-equals-49/) — xˣ = 49
 
 ### Repository tooling
@@ -413,24 +431,33 @@ Add these folders to `projects.yml`.
 - [`ambulance-tour-length/`](ambulance-tour-length/) — Tour length and the hours that size an ambulance roster
 - [`auction-entry-boem/`](auction-entry-boem/) — One more bidder or a higher minimum bid: BOEM's Gulf lease sales, 2013–2026
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
+- [`debt-limit-who-pays/`](debt-limit-who-pays/) — Who pays when debt reaches its limit
+- [`eu-funds-absorption/`](eu-funds-absorption/) — EU funds: the fiscal rules or the capacity to spend
 - [`eu-material-use/`](eu-material-use/) — Material use in the EU: decoupling, footprint and the recycling loop, 2000–2024
 - [`europe-industrial-regions/`](europe-industrial-regions/) — Regions, not countries? Industrialisation on the map of Europe, 1900-2021
 - [`forecast-success-specification/`](forecast-success-specification/) — The success specification decides which forecast wins: a pre-registered test on M5 food sales
+- [`golden-rule-fixed-baseline/`](golden-rule-fixed-baseline/) — A golden rule for public investment with a fixed baseline, EU27, 1995-2025
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
+- [`house-techno-origins/`](house-techno-origins/) — House and techno: the cities, the machines and who earns now
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
 - [`loneliness-gdp-interpretation/`](loneliness-gdp-interpretation/) — Loneliness, GDP and the limits of interpretation
 - [`moderate-rent-ceiling/`](moderate-rent-ceiling/) — Where the EUR 2,300 "moderate rent" ceiling sat against real rents, Portugal 2017-2025
 - [`oecd-health-austerity/`](oecd-health-austerity/) — OECD health spending cuts and mortality: an event study
 - [`oecd-health-spending-outcomes/`](oecd-health-spending-outcomes/) — OECD health spending and outcomes
 - [`org-chart-blind-tester/`](org-chart-blind-tester/) — Blind testers, anchored testers and testers from another model family
+- [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
+- [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?
 - [`research/`](research/)
+- [`research-in-data-science/`](research-in-data-science/) — What research means in data science: structural breaks and the reliability of forecasting methods
 - [`services-energy-time/`](services-energy-time/) — The energy and the hours behind Europe's service economy, 1995–2024
 - [`services-relative-prices/`](services-relative-prices/) — Why services get dearer: productivity, wages, margins and measurement in the EU, 1995–2025
+- [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
 - [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
+- [`wealth-debt-demand/`](wealth-debt-demand/) — Wealth, consumption and debt in the euro area, with the United States as benchmark
 
 <!-- projects:end -->
 

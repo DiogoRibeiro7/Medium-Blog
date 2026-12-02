@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "dataset": "ec-ameco-autumn-2026-2026-11-27",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "572cdcfcfb36cef234c471f33108b89cd1983853",
+  "record": "datasets/ec-ameco-autumn-2026-2026-11-27/metadata.yaml",
+  "folder": "europe-pay-ratchet",
+  "target": "europe-pay-ratchet/data",
+  "retrieved": "2026-12-01",
+  "note": "Stored snapshot of AMECO's ameco0.zip (autumn 2026 release, re-issued 27 November 2026) in the data registry, read at a fixed commit, so a new Commission release cannot change or stop this run. Until 2026-12-01 this contract pinned the live Commission URL; the bytes are the same.",
+  "files": [
+    {
+      "path": "external/ameco0.zip",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/572cdcfcfb36cef234c471f33108b89cd1983853/datasets/ec-ameco-autumn-2026-2026-11-27/raw/ameco0.zip",
+      "bytes": 7358991,
+      "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+      "release": "Autumn 2026 economic forecast, re-issued (member AMECO16.TXT dated 2026-11-27)"
+    }
+  ],
+  "consumers": [
+    "europe-pay-ratchet/fetch.py",
+    "europe-pay-ratchet/panel.py",
+    "social-contract-break-dates/fetch.py",
+    "social-contract-break-dates/panel.py"
+  ]
+}

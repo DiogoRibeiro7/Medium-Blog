@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-government-spending-gdp-2026-11-28",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "09351da319637ac0c5dc40793d707919949fbaf7",
+  "record": "datasets/eurostat-government-spending-gdp-2026-11-28/metadata.yaml",
+  "folder": "government-spending-gdp-accounting",
+  "target": "government-spending-gdp-accounting/data/eurostat-government-spending-gdp-2026-11-28",
+  "files": [
+    {
+      "path": "raw/fiscal.json",
+      "sha256": "79b09a14b89cf193b4d228e7d598a81389e041e3f8b3ff85a3efe56e3e16addb",
+      "bytes": 110701,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/09351da319637ac0c5dc40793d707919949fbaf7/datasets/eurostat-government-spending-gdp-2026-11-28/raw/fiscal.json"
+    },
+    {
+      "path": "raw/growth.json",
+      "sha256": "86872573b552ba3cdb4ea4b61b3032fdd31bc3ac78a7b6ded8edbeccb8b3c463",
+      "bytes": 12642,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/09351da319637ac0c5dc40793d707919949fbaf7/datasets/eurostat-government-spending-gdp-2026-11-28/raw/growth.json"
+    },
+    {
+      "path": "raw/nominal_gdp.json",
+      "sha256": "2b6fe8c0aa069974f13cf582c34755d4227397638123b4cc7fe8d597b3be9a16",
+      "bytes": 16643,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/09351da319637ac0c5dc40793d707919949fbaf7/datasets/eurostat-government-spending-gdp-2026-11-28/raw/nominal_gdp.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "464eabbea0850dfa7d0114901286181fb64f94631cc6bb526b74725915979842",
+      "bytes": 2497,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/09351da319637ac0c5dc40793d707919949fbaf7/datasets/eurostat-government-spending-gdp-2026-11-28/raw/manifest.json"
+    }
+  ]
+}

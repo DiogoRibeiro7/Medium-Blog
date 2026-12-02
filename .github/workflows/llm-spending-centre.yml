@@ -1,0 +1,117 @@
+name: LLM centre source analysis
+
+on:
+  pull_request:
+    paths:
+      - 'llm-spending-centre/**'
+      - '.github/workflows/llm-spending-centre.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'llm-spending-centre/**'
+      - '.github/workflows/llm-spending-centre.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: llm-spending-centre
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run offline tests
+        run: python -m unittest discover -s tests -v
+      - name: Acquire and audit the pinned secondary data
+        run: python acquire.py
+      - name: Compute descriptive native-scale results
+        run: python analysis.py
+      - name: Analyse economic reference points and within-country party affinity
+        run: python reference_sensitivity.py
+      - name: Measure historical European party reference points
+        run: python historical_reference.py
+      - name: Reanalyse published cross-national alignment scores
+        run: python global_alignment.py
+      - name: Install pinned figure dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Reproduce numeric report and publication figures
+        run: |
+          python figures.py > "$RUNNER_TEMP/llm-centre-output.txt"
+          diff -u output.txt "$RUNNER_TEMP/llm-centre-output.txt"
+          python figures.py > "$RUNNER_TEMP/llm-centre-output-repeat.txt"
+          cmp "$RUNNER_TEMP/llm-centre-output.txt" "$RUNNER_TEMP/llm-centre-output-repeat.txt"
+          python - <<'PY'
+          from pathlib import Path
+          expected = {
+              "fig1_instruments.png", "fig2_reference_shift.png",
+              "fig3_portugal_history.png", "fig4_global_relative.png",
+              "fig5_portugal_alignment.png",
+          }
+          images = {p.name: p for p in Path("publication_figures").glob("*.png")}
+          assert set(images) == expected
+          for image in images.values():
+              assert image.read_bytes().startswith(b"\x89PNG\r\n\x1a\n"), image
+          PY
+      - name: Publish verified figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: llm-centre-publication-figures
+          path: llm-spending-centre/publication_figures/*.png
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish structural audit and aggregate results
+        uses: actions/upload-artifact@v4
+        with:
+          name: llm-centre-source-analysis
+          path: |
+            llm-spending-centre/.cache/audit.json
+            llm-spending-centre/.cache/descriptive-results.json
+            llm-spending-centre/.cache/reference-results.json
+            llm-spending-centre/.cache/ches-centres.json
+            llm-spending-centre/.cache/global-alignment-results.json
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
+
+  publish-figures:
+    # Only a reviewed merge to the trusted main branch can publish assets.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: llm-centre-publication-figures
+          path: llm-spending-centre/publication_figures
+      - name: Commit only the verified generated PNGs
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet "$SOURCE_SHA" HEAD -- llm-spending-centre .github/workflows/llm-spending-centre.yml ':(exclude)llm-spending-centre/publication_figures/**'; then
+            echo "Newer analysis inputs exist; the newer workflow will publish the figures."
+            exit 0
+          fi
+          git add -- llm-spending-centre/publication_figures/fig1_instruments.png llm-spending-centre/publication_figures/fig2_reference_shift.png llm-spending-centre/publication_figures/fig3_portugal_history.png llm-spending-centre/publication_figures/fig4_global_relative.png llm-spending-centre/publication_figures/fig5_portugal_alignment.png
+          if git diff --cached --quiet; then
+            echo "Figures are unchanged."
+            exit 0
+          fi
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          git commit -m "Publish verified LLM centre figures"
+          git push origin HEAD:main

@@ -1,0 +1,64 @@
+# Bitbucket Pipelines, thin style: the YAML wires triggers, parallel steps, cache, services and
+# artifacts; every command is a step of ci.sh. Nightly: schedule the `nightly` custom pipeline in the UI
+# (daily, an hour window rather than a minute).
+image: python:3.12-slim
+
+definitions:
+  caches:
+    pipdeps: ~/.cache/pip
+  services:
+    postgres:
+      image: postgres:16
+      variables:
+        POSTGRES_PASSWORD: postgres
+  steps:
+    - step: &test
+        name: test 3.12
+        caches: [pipdeps]
+        script: [sh ci.sh test]
+    - parallel: &checks
+        steps:
+          - step:
+              name: lint
+              script: [sh ci.sh lint]
+          - step:
+              <<: *test
+              name: test 3.11
+              image: python:3.11-slim
+          - step: *test
+          - step:
+              <<: *test
+              name: test 3.13
+              image: python:3.13-slim
+          - step:
+              name: integration
+              services: [postgres]
+              script:
+                - DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres sh ci.sh integration
+    - step: &build
+        name: build
+        script: [sh ci.sh build]
+        artifacts: [dist/**]
+
+pipelines:
+  branches:
+    main:
+      - parallel: *checks
+      - step: *build
+  pull-requests:
+    "**":
+      - parallel: *checks
+      - step: *build
+  tags:
+    "v*":
+      - parallel: *checks
+      - step: *build
+      - step:
+          name: release
+          deployment: testpypi
+          trigger: manual
+          script: [sh ci.sh release]
+  custom:
+    nightly:
+      - parallel: *checks
+      - step: *build

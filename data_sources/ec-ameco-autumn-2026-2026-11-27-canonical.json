@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "dataset": "ec-ameco-autumn-2026-2026-11-27",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "572cdcfcfb36cef234c471f33108b89cd1983853",
+  "record": "datasets/ec-ameco-autumn-2026-2026-11-27/metadata.yaml",
+  "folder": "wealth-debt-demand",
+  "target": "wealth-debt-demand/data/ec-ameco-autumn-2026-2026-11-27",
+  "files": [
+    {
+      "path": "raw/ameco0.zip",
+      "sha256": "c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd",
+      "bytes": 7358991,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/572cdcfcfb36cef234c471f33108b89cd1983853/datasets/ec-ameco-autumn-2026-2026-11-27/raw/ameco0.zip"
+    }
+  ],
+  "consumers": [
+    "wealth-debt-demand/fetch.py",
+    "wealth-debt-demand/panel.py",
+    "debt-limit-who-pays/fetch.py",
+    "debt-limit-who-pays/panel.py",
+    "eu-funds-absorption/fetch.py",
+    "eu-funds-absorption/panel.py"
+  ],
+  "note": "The canonical registry copy of the AMECO autumn 2026 file (re-issue of 27 November 2026), pinned at the commit that stored it. Same bytes as the external contract ec-ameco-autumn-2026-2026-11-27.json, which points at the Commission's live URL."
+}

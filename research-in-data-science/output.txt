@@ -1,0 +1,447 @@
+Companion numbers for the article on what research means in data science:
+structural breaks and the reliability of common one-step forecasting methods.
+Python 3.13.18, numpy 2.5.3; master seed 20261201
+design: 301 observations, burn-in 200, origins 240-299 (60 one-step forecasts), rolling window 40, trimming 15%, intervals 90% (z = 1.6449)
+replications per scenario 2,000; bootstrap resamples 2,000; no-break draws for the test 5,000
+
+================================================================================================
+1. The break test: critical value and size
+================================================================================================
+sup-F 95th percentile with 240 regression observations, 15% trimming: 5.997
+sup-F null median 2.783; 99th percentile 7.770
+rejection rate in the no-break scenario: first origin 4.3%, last 5.3%
+share of no-break replications rejected at one or more of the 60 origins: 13.7%
+with 15% trimming the last 36 of 240 regression observations cannot be a
+break date at the first origin; at the last origin the latest locatable date is observation 255
+
+================================================================================================
+2. A world without breaks: the simulation against theory
+================================================================================================
+naive: theory 2/(1+phi) = 1.2500; simulated relative MSFE 1.2485
+historical mean: theory 1/(1-phi^2) = 1.5625; simulated 1.5736
+oracle coverage of nominal 90% intervals: 90.16%
+expanding AR(1): relative MSFE 1.0082 (parameter estimation error with about
+240-300 observations; first-order theory 1 + 2/t gives 1.0074 at t = 270)
+rolling AR(1), window 40: 1.0560 (theory 1 + 2/w = 1.0500)
+
+================================================================================================
+3-6. Main design: accuracy, selection, calibration and mechanisms
+================================================================================================
+
+--- No break [none] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.249  [1.245, 1.252]
+  Historical mean               1.574  [1.559, 1.588]
+  AR(1), expanding window       1.008  [1.007, 1.009]
+  AR(1), rolling window         1.056  [1.054, 1.058]
+  Exponential smoothing         1.179  [1.175, 1.183]
+  AR(1) after a break test      1.013  [1.012, 1.015]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 46.9% of single backtests
+win shares: naive 0.1%, mean 0.7%, ar_expanding 46.9%, ar_rolling 11.1%, ses 1.5%, ar_break 39.8%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.014
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.9% / 89.9%; mean 89.6% / 89.6%; ar_expanding 89.9% / 89.9%; ar_rolling 88.3% / 88.3%; ses 89.8% / 89.8%; ar_break 89.7% / 89.7%; oracle 90.2% / 90.2%
+mean error at post-break targets: naive +0.000, mean +0.001, ar_expanding +0.000, ar_rolling -0.002, ses +0.000, ar_break -0.001, oracle -0.000
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.248, mean 0.001+1.573, ar_expanding 0.001+1.008, ar_rolling 0.001+1.055, ses 0.001+1.178, ar_break 0.001+1.012
+expanding AR(1) slope, mean at first / last origin: 0.589 / 0.591
+break test rejects at first / last origin: 4.3% / 5.3%
+
+--- Level shift 0.5, old [mean0.5_120] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.249  [1.245, 1.252]
+  Historical mean               1.630  [1.615, 1.644]
+  AR(1), expanding window       1.016  [1.015, 1.017]
+  AR(1), rolling window         1.057  [1.055, 1.059]
+  Exponential smoothing         1.183  [1.179, 1.186]
+  AR(1) after a break test      1.023  [1.022, 1.025]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 47.8% of single backtests
+win shares: naive 0.1%, mean 0.4%, ar_expanding 47.8%, ar_rolling 15.6%, ses 1.9%, ar_break 34.3%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.014
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.9% / 89.9%; mean 89.7% / 89.7%; ar_expanding 89.8% / 89.8%; ar_rolling 88.3% / 88.3%; ses 89.7% / 89.7%; ar_break 89.5% / 89.5%; oracle 90.0% / 90.0%
+mean error at post-break targets: naive -0.001, mean +0.237, ar_expanding +0.090, ar_rolling +0.003, ses -0.000, ar_break +0.057, oracle +0.005
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.248, mean 0.057+1.573, ar_expanding 0.009+1.008, ar_rolling 0.001+1.056, ses 0.001+1.182, ar_break 0.004+1.020
+expanding AR(1) slope, mean at first / last origin: 0.604 / 0.606
+break test rejects at first / last origin: 16.8% / 18.8%; median |estimated - true break date| at last origin 28
+
+--- Level shift 0.5, recent [mean0.5_220] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.251  [1.248, 1.255]
+  Historical mean               1.729  [1.713, 1.746]
+  AR(1), expanding window       1.033  [1.031, 1.035]
+  AR(1), rolling window         1.059  [1.057, 1.061]
+  Exponential smoothing         1.182  [1.178, 1.185]
+  AR(1) after a break test      1.041  [1.038, 1.043]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 39.8% of single backtests
+win shares: naive 0.2%, mean 0.2%, ar_expanding 39.8%, ar_rolling 27.7%, ses 3.1%, ar_break 29.0%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.016
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.9% / 89.9%; mean 88.2% / 88.2%; ar_expanding 89.5% / 89.5%; ar_rolling 88.2% / 88.2%; ses 89.7% / 89.7%; ar_break 89.1% / 89.1%; oracle 90.1% / 90.1%
+mean error at post-break targets: naive +0.000, mean +0.403, ar_expanding +0.157, ar_rolling +0.012, ses +0.000, ar_break +0.128, oracle -0.001
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.251, mean 0.164+1.565, ar_expanding 0.025+1.008, ar_rolling 0.001+1.058, ses 0.001+1.181, ar_break 0.017+1.024
+expanding AR(1) slope, mean at first / last origin: 0.593 / 0.602
+break test rejects at first / last origin: 5.8% / 15.8%; median |estimated - true break date| at last origin 22
+
+--- Level shift 0.5, in window [mean0.5_270] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.255  [1.252, 1.259]
+  Historical mean               1.688  [1.671, 1.704]
+  AR(1), expanding window       1.031  [1.029, 1.033]
+  AR(1), rolling window         1.068  [1.065, 1.070]
+  Exponential smoothing         1.187  [1.183, 1.191]
+  AR(1) after a break test      1.036  [1.034, 1.038]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets before the break (95% bootstrap interval):
+  Naive (last value)            1.253  [1.247, 1.258]
+  Historical mean               1.560  [1.540, 1.580]
+  AR(1), expanding window       1.008  [1.007, 1.009]
+  AR(1), rolling window         1.055  [1.051, 1.058]
+  Exponential smoothing         1.184  [1.179, 1.190]
+  AR(1) after a break test      1.014  [1.012, 1.016]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets at or after the break (95% bootstrap interval):
+  Naive (last value)            1.258  [1.252, 1.264]
+  Historical mean               1.809  [1.782, 1.836]
+  AR(1), expanding window       1.053  [1.049, 1.056]
+  AR(1), rolling window         1.080  [1.076, 1.084]
+  Exponential smoothing         1.190  [1.184, 1.196]
+  AR(1) after a break test      1.057  [1.053, 1.061]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 42.9% of single backtests
+win shares: naive 0.5%, mean 0.2%, ar_expanding 42.9%, ar_rolling 18.4%, ses 3.2%, ar_break 34.7%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.016
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.8% / 90.0%; mean 88.4% / 87.3%; ar_expanding 89.5% / 89.2%; ar_rolling 88.3% / 88.2%; ses 89.7% / 89.8%; ar_break 89.3% / 89.0%; oracle 90.0% / 90.0%
+mean error at post-break targets: naive +0.018, mean +0.484, ar_expanding +0.204, ar_rolling +0.130, ses +0.027, ar_break +0.198, oracle +0.003
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.010+1.248, mean 0.236+1.573, ar_expanding 0.045+1.007, ar_rolling 0.024+1.056, ses 0.011+1.179, ar_break 0.043+1.014
+expanding AR(1) slope, mean at first / last origin: 0.588 / 0.596
+break test rejects at first / last origin: 5.9% / 8.2%; median |estimated - true break date| at last origin 62
+
+--- Level shift 1, old [mean1_120] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.250  [1.246, 1.253]
+  Historical mean               1.758  [1.741, 1.777]
+  AR(1), expanding window       1.034  [1.032, 1.036]
+  AR(1), rolling window         1.057  [1.055, 1.059]
+  Exponential smoothing         1.181  [1.178, 1.185]
+  AR(1) after a break test      1.029  [1.027, 1.031]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1) after a break test; it wins 42.8% of single backtests
+win shares: naive 0.2%, mean 0.4%, ar_expanding 39.4%, ar_rolling 16.0%, ses 1.4%, ar_break 42.8%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.012
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.9% / 89.9%; mean 89.9% / 89.9%; ar_expanding 89.9% / 89.9%; ar_rolling 88.2% / 88.2%; ses 89.6% / 89.6%; ar_break 89.2% / 89.2%; oracle 89.9% / 89.9%
+mean error at post-break targets: naive -0.000, mean +0.439, ar_expanding +0.151, ar_rolling -0.003, ses -0.001, ar_break +0.023, oracle -0.003
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.249, mean 0.193+1.565, ar_expanding 0.023+1.010, ar_rolling 0.001+1.056, ses 0.001+1.181, ar_break 0.001+1.028
+expanding AR(1) slope, mean at first / last origin: 0.642 / 0.643
+break test rejects at first / last origin: 59.4% / 67.5%; median |estimated - true break date| at last origin 9
+
+--- Level shift 1, recent [mean1_220] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.249  [1.245, 1.253]
+  Historical mean               2.235  [2.209, 2.262]
+  AR(1), expanding window       1.100  [1.097, 1.104]
+  AR(1), rolling window         1.060  [1.058, 1.062]
+  Exponential smoothing         1.181  [1.177, 1.184]
+  AR(1) after a break test      1.092  [1.089, 1.096]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), rolling window; it wins 58.9% of single backtests
+win shares: naive 0.4%, mean 0.1%, ar_expanding 19.6%, ar_rolling 58.9%, ses 5.9%, ar_break 15.1%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.021
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.8% / 89.8%; mean 84.2% / 84.2%; ar_expanding 88.6% / 88.6%; ar_rolling 88.2% / 88.2%; ses 89.6% / 89.6%; ar_break 88.0% / 88.0%; oracle 89.8% / 89.8%
+mean error at post-break targets: naive -0.000, mean +0.818, ar_expanding +0.299, ar_rolling +0.024, ses -0.000, ar_break +0.164, oracle -0.001
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.249, mean 0.666+1.569, ar_expanding 0.090+1.011, ar_rolling 0.003+1.057, ses 0.000+1.180, ar_break 0.032+1.060
+expanding AR(1) slope, mean at first / last origin: 0.608 / 0.635
+break test rejects at first / last origin: 10.3% / 58.7%; median |estimated - true break date| at last origin 9
+
+--- Level shift 1, in window [mean1_270] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.264  [1.261, 1.268]
+  Historical mean               2.046  [2.023, 2.069]
+  AR(1), expanding window       1.094  [1.090, 1.097]
+  AR(1), rolling window         1.104  [1.101, 1.107]
+  Exponential smoothing         1.199  [1.195, 1.203]
+  AR(1) after a break test      1.095  [1.092, 1.099]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets before the break (95% bootstrap interval):
+  Naive (last value)            1.248  [1.243, 1.254]
+  Historical mean               1.584  [1.565, 1.602]
+  AR(1), expanding window       1.009  [1.008, 1.011]
+  AR(1), rolling window         1.057  [1.054, 1.061]
+  Exponential smoothing         1.182  [1.176, 1.187]
+  AR(1) after a break test      1.015  [1.013, 1.017]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets at or after the break (95% bootstrap interval):
+  Naive (last value)            1.279  [1.273, 1.285]
+  Historical mean               2.473  [2.431, 2.516]
+  AR(1), expanding window       1.172  [1.165, 1.179]
+  AR(1), rolling window         1.146  [1.141, 1.152]
+  Exponential smoothing         1.215  [1.209, 1.222]
+  AR(1) after a break test      1.170  [1.162, 1.176]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 32.1% of single backtests
+win shares: naive 1.5%, mean 0.1%, ar_expanding 32.1%, ar_rolling 32.2%, ses 7.5%, ar_break 26.6%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.014
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.7% / 89.4%; mean 84.9% / 80.5%; ar_expanding 88.5% / 87.0%; ar_rolling 87.8% / 87.3%; ses 89.5% / 89.1%; ar_break 88.4% / 87.0%; oracle 90.0% / 89.8%
+mean error at post-break targets: naive +0.030, mean +0.955, ar_expanding +0.389, ar_rolling +0.240, ses +0.047, ar_break +0.368, oracle +0.000
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.029+1.250, mean 0.908+1.565, ar_expanding 0.162+1.010, ar_rolling 0.083+1.064, ses 0.033+1.183, ar_break 0.148+1.022
+expanding AR(1) slope, mean at first / last origin: 0.590 / 0.614
+break test rejects at first / last origin: 5.3% / 17.3%; median |estimated - true break date| at last origin 30
+
+--- Level shift 2, old [mean2_120] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.251  [1.247, 1.254]
+  Historical mean               2.363  [2.333, 2.392]
+  AR(1), expanding window       1.090  [1.087, 1.092]
+  AR(1), rolling window         1.056  [1.053, 1.058]
+  Exponential smoothing         1.179  [1.175, 1.183]
+  AR(1) after a break test      1.017  [1.016, 1.019]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1) after a break test; it wins 72.9% of single backtests
+win shares: naive 0.1%, mean 0.1%, ar_expanding 11.8%, ar_rolling 13.2%, ses 1.9%, ar_break 72.9%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.018
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 90.2% / 90.2%; mean 91.3% / 91.3%; ar_expanding 90.3% / 90.3%; ar_rolling 88.2% / 88.2%; ses 90.1% / 90.1%; ar_break 89.7% / 89.7%; oracle 90.1% / 90.1%
+mean error at post-break targets: naive -0.000, mean +0.885, ar_expanding +0.214, ar_rolling -0.005, ses -0.000, ar_break -0.016, oracle -0.002
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.250, mean 0.796+1.567, ar_expanding 0.047+1.042, ar_rolling 0.001+1.055, ses 0.001+1.178, ar_break 0.001+1.016
+expanding AR(1) slope, mean at first / last origin: 0.747 / 0.744
+break test rejects at first / last origin: 99.8% / 100.0%; median |estimated - true break date| at last origin 2
+
+--- Level shift 2, recent [mean2_220] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.251  [1.248, 1.255]
+  Historical mean               4.246  [4.190, 4.298]
+  AR(1), expanding window       1.267  [1.262, 1.272]
+  AR(1), rolling window         1.065  [1.063, 1.067]
+  Exponential smoothing         1.180  [1.177, 1.184]
+  AR(1) after a break test      1.095  [1.092, 1.098]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), rolling window; it wins 64.1% of single backtests
+win shares: naive 0.6%, mean 0.0%, ar_expanding 0.9%, ar_rolling 64.1%, ses 7.0%, ar_break 27.4%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.019
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 90.2% / 90.2%; mean 72.8% / 72.8%; ar_expanding 87.0% / 87.0%; ar_rolling 88.9% / 88.9%; ses 90.0% / 90.0%; ar_break 88.3% / 88.3%; oracle 90.0% / 90.0%
+mean error at post-break targets: naive -0.000, mean +1.633, ar_expanding +0.481, ar_rolling +0.034, ses -0.000, ar_break +0.066, oracle +0.000
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.250, mean 2.685+1.561, ar_expanding 0.236+1.031, ar_rolling 0.007+1.059, ses 0.001+1.180, ar_break 0.025+1.070
+expanding AR(1) slope, mean at first / last origin: 0.655 / 0.725
+break test rejects at first / last origin: 36.5% / 99.7%; median |estimated - true break date| at last origin 2
+
+--- Level shift 2, in window [mean2_270] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.316  [1.312, 1.321]
+  Historical mean               3.439  [3.396, 3.482]
+  AR(1), expanding window       1.315  [1.309, 1.322]
+  AR(1), rolling window         1.225  [1.220, 1.229]
+  Exponential smoothing         1.264  [1.259, 1.269]
+  AR(1) after a break test      1.290  [1.285, 1.296]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets before the break (95% bootstrap interval):
+  Naive (last value)            1.249  [1.244, 1.254]
+  Historical mean               1.582  [1.563, 1.602]
+  AR(1), expanding window       1.009  [1.007, 1.010]
+  AR(1), rolling window         1.059  [1.055, 1.062]
+  Exponential smoothing         1.186  [1.180, 1.192]
+  AR(1) after a break test      1.015  [1.013, 1.017]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets at or after the break (95% bootstrap interval):
+  Naive (last value)            1.379  [1.371, 1.387]
+  Historical mean               5.172  [5.084, 5.256]
+  AR(1), expanding window       1.601  [1.588, 1.614]
+  AR(1), rolling window         1.380  [1.371, 1.388]
+  Exponential smoothing         1.336  [1.328, 1.345]
+  AR(1) after a break test      1.548  [1.537, 1.559]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), rolling window; it wins 52.8% of single backtests
+win shares: naive 5.1%, mean 0.0%, ar_expanding 6.2%, ar_rolling 52.8%, ses 30.6%, ar_break 5.3%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.026
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 89.3% / 88.8%; mean 73.6% / 58.6%; ar_expanding 85.4% / 81.2%; ar_rolling 87.3% / 86.3%; ses 88.8% / 88.1%; ar_break 85.8% / 82.2%; oracle 90.2% / 90.3%
+mean error at post-break targets: naive +0.064, mean +1.891, ar_expanding +0.722, ar_rolling +0.403, ses +0.098, ar_break +0.623, oracle -0.003
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.131+1.248, mean 3.601+1.571, ar_expanding 0.583+1.018, ar_rolling 0.286+1.093, ses 0.149+1.186, ar_break 0.476+1.072
+expanding AR(1) slope, mean at first / last origin: 0.588 / 0.664
+break test rejects at first / last origin: 4.8% / 59.3%; median |estimated - true break date| at last origin 18
+
+--- Variance x4, recent [var_220] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.253  [1.249, 1.256]
+  Historical mean               1.543  [1.530, 1.556]
+  AR(1), expanding window       1.008  [1.007, 1.009]
+  AR(1), rolling window         1.056  [1.053, 1.058]
+  Exponential smoothing         1.189  [1.186, 1.193]
+  AR(1) after a break test      1.028  [1.026, 1.030]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 64.0% of single backtests
+win shares: naive 0.0%, mean 0.5%, ar_expanding 64.0%, ar_rolling 7.8%, ses 1.4%, ar_break 26.3%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.014
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 68.9% / 68.9%; mean 69.0% / 69.0%; ar_expanding 69.0% / 69.0%; ar_rolling 86.9% / 86.9%; ses 68.6% / 68.6%; ar_break 70.8% / 70.8%; oracle 90.0% / 90.0%
+mean error at post-break targets: naive +0.000, mean -0.003, ar_expanding -0.001, ar_rolling +0.002, ses +0.001, ar_break -0.001, oracle -0.002
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.252, mean 0.001+1.542, ar_expanding 0.001+1.007, ar_rolling 0.001+1.055, ses 0.001+1.189, ar_break 0.001+1.027
+expanding AR(1) slope, mean at first / last origin: 0.587 / 0.587
+break test rejects at first / last origin: 11.1% / 17.8%; median |estimated - true break date| at last origin 22
+
+--- Variance x4, in window [var_270] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.242  [1.238, 1.246]
+  Historical mean               1.541  [1.527, 1.556]
+  AR(1), expanding window       1.006  [1.005, 1.007]
+  AR(1), rolling window         1.055  [1.053, 1.057]
+  Exponential smoothing         1.178  [1.174, 1.182]
+  AR(1) after a break test      1.015  [1.014, 1.017]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets before the break (95% bootstrap interval):
+  Naive (last value)            1.247  [1.242, 1.253]
+  Historical mean               1.582  [1.563, 1.602]
+  AR(1), expanding window       1.010  [1.008, 1.011]
+  AR(1), rolling window         1.059  [1.056, 1.063]
+  Exponential smoothing         1.179  [1.174, 1.185]
+  AR(1) after a break test      1.015  [1.013, 1.017]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+relative MSFE, targets at or after the break (95% bootstrap interval):
+  Naive (last value)            1.241  [1.236, 1.246]
+  Historical mean               1.532  [1.514, 1.549]
+  AR(1), expanding window       1.005  [1.004, 1.006]
+  AR(1), rolling window         1.054  [1.051, 1.057]
+  Exponential smoothing         1.178  [1.173, 1.183]
+  AR(1) after a break test      1.016  [1.014, 1.017]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: AR(1), expanding window; it wins 53.4% of single backtests
+win shares: naive 0.5%, mean 0.9%, ar_expanding 53.4%, ar_rolling 9.6%, ses 1.9%, ar_break 33.7%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.017
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 75.6% / 62.2%; mean 75.3% / 62.1%; ar_expanding 75.3% / 61.9%; ar_rolling 80.2% / 72.8%; ses 75.2% / 61.8%; ar_break 75.4% / 62.3%; oracle 89.9% / 90.0%
+mean error at post-break targets: naive -0.000, mean -0.016, ar_expanding -0.006, ar_rolling -0.008, ses +0.000, ar_break -0.005, oracle -0.004
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.001+1.240, mean 0.001+1.531, ar_expanding 0.000+1.005, ar_rolling 0.001+1.054, ses 0.001+1.177, ar_break 0.000+1.015
+expanding AR(1) slope, mean at first / last origin: 0.587 / 0.589
+break test rejects at first / last origin: 5.2% / 12.0%; median |estimated - true break date| at last origin 25
+
+--- Persistence 0.6 to 0.9, recent [phi_220] ---
+relative MSFE, all targets (95% bootstrap interval):
+  Naive (last value)            1.053  [1.051, 1.054]
+  Historical mean               4.969  [4.867, 5.074]
+  AR(1), expanding window       1.172  [1.166, 1.179]
+  AR(1), rolling window         1.078  [1.075, 1.081]
+  Exponential smoothing         1.101  [1.098, 1.105]
+  AR(1) after a break test      1.130  [1.125, 1.134]
+  Oracle (knows the process)    1.000  [1.000, 1.000]
+population best: Naive (last value); it wins 43.0% of single backtests
+win shares: naive 43.0%, mean 0.0%, ar_expanding 13.7%, ar_rolling 20.5%, ses 14.9%, ar_break 7.8%
+selection regret (expected relative MSFE of the backtest winner minus the best): 0.035
+coverage of nominal 90% intervals, all / post-break targets:
+  naive 92.2% / 92.2%; mean 71.0% / 71.0%; ar_expanding 87.8% / 87.8%; ar_rolling 87.8% / 87.8%; ses 90.7% / 90.7%; ar_break 87.6% / 87.6%; oracle 90.0% / 90.0%
+mean error at post-break targets: naive +0.000, mean -0.015, ar_expanding -0.004, ar_rolling -0.001, ses +0.001, ar_break -0.002, oracle -0.001
+post-break MSE split (bias^2 + variance, in oracle units): naive 0.000+1.052, mean 0.002+4.967, ar_expanding 0.001+1.172, ar_rolling 0.000+1.077, ses 0.000+1.101, ar_break 0.000+1.129
+expanding AR(1) slope, mean at first / last origin: 0.641 / 0.737
+break test rejects at first / last origin: 22.8% / 74.7%; median |estimated - true break date| at last origin 9
+
+Summary: population-best method and its margin over the expanding-window AR(1):
+  No break                           best AR(1), expanding window    1.008; expanding 1.008; naive 1.249; P(single backtest picks it) 46.9%; regret 0.014
+  Level shift 0.5, old               best AR(1), expanding window    1.016; expanding 1.016; naive 1.249; P(single backtest picks it) 47.8%; regret 0.014
+  Level shift 0.5, recent            best AR(1), expanding window    1.033; expanding 1.033; naive 1.251; P(single backtest picks it) 39.8%; regret 0.016
+  Level shift 0.5, in window         best AR(1), expanding window    1.031; expanding 1.031; naive 1.255; P(single backtest picks it) 42.9%; regret 0.016
+  Level shift 1, old                 best AR(1) after a break test   1.029; expanding 1.034; naive 1.250; P(single backtest picks it) 42.8%; regret 0.012
+  Level shift 1, recent              best AR(1), rolling window      1.060; expanding 1.100; naive 1.249; P(single backtest picks it) 58.9%; regret 0.021
+  Level shift 1, in window           best AR(1), expanding window    1.094; expanding 1.094; naive 1.264; P(single backtest picks it) 32.1%; regret 0.014
+  Level shift 2, old                 best AR(1) after a break test   1.017; expanding 1.090; naive 1.251; P(single backtest picks it) 72.9%; regret 0.018
+  Level shift 2, recent              best AR(1), rolling window      1.065; expanding 1.267; naive 1.251; P(single backtest picks it) 64.1%; regret 0.019
+  Level shift 2, in window           best AR(1), rolling window      1.225; expanding 1.315; naive 1.316; P(single backtest picks it) 52.8%; regret 0.026
+  Variance x4, recent                best AR(1), expanding window    1.008; expanding 1.008; naive 1.253; P(single backtest picks it) 64.0%; regret 0.014
+  Variance x4, in window             best AR(1), expanding window    1.006; expanding 1.006; naive 1.242; P(single backtest picks it) 53.4%; regret 0.017
+  Persistence 0.6 to 0.9, recent     best Naive (last value)         1.053; expanding 1.172; naive 1.053; P(single backtest picks it) 43.0%; regret 0.035
+
+Share of replications in which the rolling AR(1) beats the expanding AR(1) over the 60 targets:
+  No break                           11.9%
+  Level shift 0.5, old               18.2%
+  Level shift 0.5, recent            29.8%
+  Level shift 0.5, in window         20.8%
+  Level shift 1, old                 32.6%
+  Level shift 1, recent              69.1%
+  Level shift 1, in window           39.1%
+  Level shift 2, old                 66.6%
+  Level shift 2, recent              98.6%
+  Level shift 2, in window           84.6%
+  Variance x4, recent                9.2%
+  Variance x4, in window             11.8%
+  Persistence 0.6 to 0.9, recent     73.8%
+
+================================================================================================
+7. One replication read as a single analysis
+================================================================================================
+scenario Level shift 1, recent; replication 0; MSFE over 60 targets, best first:
+  AR(1), expanding window      1.116 (relative to the oracle in this replication 1.115)
+  AR(1) after a break test     1.116 (relative to the oracle in this replication 1.115)
+  AR(1), rolling window        1.117 (relative to the oracle in this replication 1.116)
+  Exponential smoothing        1.188 (relative to the oracle in this replication 1.186)
+  Naive (last value)           1.308 (relative to the oracle in this replication 1.306)
+  Historical mean              2.007 (relative to the oracle in this replication 2.005)
+this replication's winner, AR(1), expanding window, wins 19.6% of the 2,000 replications;
+the population best is AR(1), rolling window (relative MSFE 1.060); the winner's population relative MSFE is 1.100
+break test rejected at 0 of 60 origins in this replication; break-test forecasts identical to the expanding window: True
+rolling minus expanding MSFE in this replication, relative to expanding: 0.09%
+Diebold-Mariano, rolling vs expanding, this replication: statistic +0.01, p = 0.99
+Across replications of the same process (rolling vs expanding):
+  rolling has the lower MSFE in 69.1%;
+  DM rejects equal accuracy at 5% in favour of rolling in 3.8%,
+  in favour of expanding in 0.6%
+
+================================================================================================
+7b. Can one 60-step backtest tell the expanding and the rolling AR(1) apart?
+================================================================================================
+share of replications in which DM (5%, two-sided) rejects equal accuracy: favouring rolling / expanding
+  No break                           0.1% / 10.9%
+  Level shift 0.5, old               0.1% / 8.0%
+  Level shift 0.5, recent            0.5% / 5.7%
+  Level shift 0.5, in window         0.1% / 8.6%
+  Level shift 1, old                 0.3% / 3.8%
+  Level shift 1, recent              3.8% / 0.6%
+  Level shift 1, in window           1.7% / 3.8%
+  Level shift 2, old                 2.4% / 0.2%
+  Level shift 2, recent              28.0% / 0.0%
+  Level shift 2, in window           13.5% / 0.1%
+  Variance x4, recent                0.1% / 13.1%
+  Variance x4, in window             0.0% / 10.9%
+  Persistence 0.6 to 0.9, recent     9.8% / 0.8%
+
+================================================================================================
+8. Robustness: persistence, heavy tails, window length
+================================================================================================
+
+variant phi0.3: scenario changes {'phi': 0.3}, design changes none
+  No break                   best ar_expanding naive=1.544 mean=1.100 ar_expanding=1.008 ar_rolling=1.053 ses=1.118 ar_break=1.012 | P(pick best) 41.4%; coverage exp/roll 89.7%/88.2%; test rejects at first origin 4.1%
+  Level shift 1, recent      best ar_rolling   naive=1.542 mean=1.774 ar_expanding=1.278 ar_rolling=1.065 ses=1.129 ar_break=1.105 | P(pick best) 60.7%; coverage exp/roll 86.5%/88.6%; test rejects at first origin 25.6%
+  Level shift 1, in window   best ar_rolling   naive=1.551 mean=1.573 ar_expanding=1.231 ar_rolling=1.161 ses=1.215 ar_break=1.212 | P(pick best) 51.7%; coverage exp/roll 86.2%/87.4%; test rejects at first origin 4.4%
+    after the break: naive=1.567 mean=2.011 ar_expanding=1.439 ar_rolling=1.262 ses=1.299 ar_break=1.398
+  Variance x4, recent        best ar_expanding naive=1.535 mean=1.101 ar_expanding=1.007 ar_rolling=1.051 ses=1.132 ar_break=1.024 | P(pick best) 54.6%; coverage exp/roll 69.3%/87.0%; test rejects at first origin 9.0%
+
+variant phi0.9: scenario changes {'phi': 0.9}, design changes none
+  No break                   best ar_expanding naive=1.053 mean=5.245 ar_expanding=1.009 ar_rolling=1.072 ses=1.053 ar_break=1.021 | P(pick best) 45.8%; coverage exp/roll 89.6%/87.6%; test rejects at first origin 12.4%
+  Level shift 1, recent      best ar_expanding naive=1.053 mean=5.941 ar_expanding=1.015 ar_rolling=1.075 ses=1.053 ar_break=1.030 | P(pick best) 44.4%; coverage exp/roll 89.8%/87.8%; test rejects at first origin 12.6%
+  Level shift 1, in window   best ar_expanding naive=1.069 mean=5.816 ar_expanding=1.031 ar_rolling=1.095 ses=1.069 ar_break=1.042 | P(pick best) 44.0%; coverage exp/roll 89.5%/87.6%; test rejects at first origin 12.8%
+    after the break: naive=1.084 mean=6.353 ar_expanding=1.052 ar_rolling=1.115 ses=1.084 ar_break=1.062
+  Variance x4, recent        best ar_expanding naive=1.053 mean=5.021 ar_expanding=1.008 ar_rolling=1.072 ses=1.055 ar_break=1.043 | P(pick best) 62.4%; coverage exp/roll 68.9%/86.3%; test rejects at first origin 19.4%
+
+variant t5: scenario changes {'innovations': 't5'}, design changes none
+  No break                   best ar_expanding naive=1.248 mean=1.572 ar_expanding=1.008 ar_rolling=1.060 ses=1.183 ar_break=1.014 | P(pick best) 47.4%; coverage exp/roll 90.7%/89.0%; test rejects at first origin 6.2%
+  Level shift 1, recent      best ar_rolling   naive=1.250 mean=2.221 ar_expanding=1.098 ar_rolling=1.060 ses=1.182 ar_break=1.093 | P(pick best) 58.4%; coverage exp/roll 90.0%/89.2%; test rejects at first origin 10.4%
+  Level shift 1, in window   best ar_expanding naive=1.268 mean=2.039 ar_expanding=1.096 ar_rolling=1.110 ses=1.202 ar_break=1.100 | P(pick best) 30.6%; coverage exp/roll 90.0%/88.6%; test rejects at first origin 5.8%
+    after the break: naive=1.283 mean=2.470 ar_expanding=1.176 ar_rolling=1.155 ses=1.217 ar_break=1.178
+  Variance x4, recent        best ar_expanding naive=1.245 mean=1.574 ar_expanding=1.008 ar_rolling=1.060 ses=1.191 ar_break=1.027 | P(pick best) 63.6%; coverage exp/roll 74.7%/87.9%; test rejects at first origin 9.4%
+
+variant window20: scenario changes none, design changes {'rolling_window': 20}
+  No break                   best ar_expanding naive=1.249 mean=1.567 ar_expanding=1.008 ar_rolling=1.124 ses=1.179 ar_break=1.012 | P(pick best) 50.9%; coverage exp/roll 89.8%/86.1%; test rejects at first origin 4.8%
+  Level shift 1, recent      best ar_break     naive=1.251 mean=2.260 ar_expanding=1.106 ar_rolling=1.126 ses=1.182 ar_break=1.097 | P(pick best) 32.4%; coverage exp/roll 88.5%/86.1%; test rejects at first origin 10.0%
+  Level shift 1, in window   best ar_expanding naive=1.268 mean=2.041 ar_expanding=1.095 ar_rolling=1.162 ses=1.203 ar_break=1.096 | P(pick best) 39.4%; coverage exp/roll 88.4%/85.9%; test rejects at first origin 5.3%
+    after the break: naive=1.284 mean=2.496 ar_expanding=1.178 ar_rolling=1.193 ses=1.221 ar_break=1.176
+  Variance x4, recent        best ar_expanding naive=1.251 mean=1.548 ar_expanding=1.007 ar_rolling=1.125 ses=1.187 ar_break=1.027 | P(pick best) 69.3%; coverage exp/roll 69.1%/86.0%; test rejects at first origin 10.9%
+
+variant window80: scenario changes none, design changes {'rolling_window': 80}
+  No break                   best ar_expanding naive=1.251 mean=1.563 ar_expanding=1.009 ar_rolling=1.027 ses=1.180 ar_break=1.013 | P(pick best) 40.2%; coverage exp/roll 89.8%/89.1%; test rejects at first origin 5.1%
+  Level shift 1, recent      best ar_rolling   naive=1.252 mean=2.255 ar_expanding=1.104 ar_rolling=1.051 ses=1.185 ar_break=1.094 | P(pick best) 68.8%; coverage exp/roll 88.7%/89.4%; test rejects at first origin 11.5%
+  Level shift 1, in window   best ar_rolling   naive=1.266 mean=2.026 ar_expanding=1.093 ar_rolling=1.091 ses=1.200 ar_break=1.096 | P(pick best) 40.2%; coverage exp/roll 88.2%/88.2%; test rejects at first origin 4.5%
+    after the break: naive=1.280 mean=2.463 ar_expanding=1.172 ar_rolling=1.153 ses=1.217 ar_break=1.172
+  Variance x4, recent        best ar_expanding naive=1.253 mean=1.542 ar_expanding=1.007 ar_rolling=1.025 ses=1.189 ar_break=1.028 | P(pick best) 60.4%; coverage exp/roll 68.7%/81.8%; test rejects at first origin 12.2%

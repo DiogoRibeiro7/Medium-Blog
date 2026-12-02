@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-government-capital-subsectors-2026-12-01",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "9170420dc59d96418eab753726589bf7b2cdd5a7",
+  "record": "datasets/eurostat-government-capital-subsectors-2026-12-01/metadata.yaml",
+  "folder": "golden-rule-fixed-baseline",
+  "target": "golden-rule-fixed-baseline/data/eurostat-government-capital-subsectors-2026-12-01",
+  "files": [
+    {
+      "path": "raw/capital.json",
+      "sha256": "4136363e4cbbfb68ca4ddc77804fbfe838fc4d99f43285b84f07ae63a21c0a08",
+      "bytes": 30880,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9170420dc59d96418eab753726589bf7b2cdd5a7/datasets/eurostat-government-capital-subsectors-2026-12-01/raw/capital.json"
+    },
+    {
+      "path": "raw/subsector_balances.json",
+      "sha256": "eb8778be32196974d23c8ac252aa947a91b156d60d0405655641c40cb2e048c9",
+      "bytes": 41589,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9170420dc59d96418eab753726589bf7b2cdd5a7/datasets/eurostat-government-capital-subsectors-2026-12-01/raw/subsector_balances.json"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "e704639cef52467179eff97d94863c7cec826626e479a4599febf9c13cdc1f86",
+      "bytes": 1724,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/9170420dc59d96418eab753726589bf7b2cdd5a7/datasets/eurostat-government-capital-subsectors-2026-12-01/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "golden-rule-fixed-baseline/fetch.py",
+    "golden-rule-fixed-baseline/panel.py"
+  ]
+}

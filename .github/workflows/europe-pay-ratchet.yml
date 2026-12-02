@@ -1,0 +1,72 @@
+name: Reproduce europe-pay-ratchet
+
+on:
+  pull_request:
+    paths:
+      - 'europe-pay-ratchet/**'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27.json'
+      - 'data_sources/oecd-trade-union-density-eu12.json'
+      - '.github/workflows/europe-pay-ratchet.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'europe-pay-ratchet/**'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27.json'
+      - 'data_sources/oecd-trade-union-density-eu12.json'
+      - '.github/workflows/europe-pay-ratchet.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: europe-pay-ratchet
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: europe-pay-ratchet/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the estimators
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned external files
+        # AMECO comes from a snapshot in the data registry and cannot change; the OECD serves only its
+        # current vintage, so an OECD revision stops this step.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=europe-pay-ratchet/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_pay_productivity_unemployment fig2_gap_against_unemployment fig3_responses_rise_fall fig4_country_asymmetry fig5_recent_downswing; do
+            test -s "publication_figures/$f.png"
+          done

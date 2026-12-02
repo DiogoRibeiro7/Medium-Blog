@@ -1,382 +1,520 @@
 {
   "schema_version": 1,
-  "dataset": "ine-portugal-municipal-infrastructure",
-  "layer": "external",
+  "dataset": "ine-portugal-municipal-infrastructure-2026-12-01",
+  "layer": "canonical",
   "repository": "DiogoRibeiro7/data",
-  "commit": "0618920e36dc9da24c2d1814c09d6007b793351f",
-  "record": "external/ine-portugal-municipal-infrastructure/metadata.yaml",
+  "commit": "bcbbbae5103b10c59f55fbc0549e345aa447dda6",
+  "record": "datasets/ine-portugal-municipal-infrastructure-2026-12-01/metadata.yaml",
   "folder": "portugal-infrastructure-saturation",
   "target": "portugal-infrastructure-saturation",
-  "retrieved": "2026-11-23",
-  "note": "INE stamps each response with its extraction time, so the pin is a content hash of IndicadorCod, DataUltimoAtualizacao and Dados (sorted-key JSON); a mismatch means a revision.",
+  "retrieved": "2026-12-01",
+  "note": "Exact responses stored in the data registry as ine-portugal-municipal-infrastructure-2026-12-01 and read at a fixed commit, so a revision of the live API cannot change or stop this run. Until 2026-12-01 the files came from the live API (source_url); on that day 2 of 46 pinned responses had been revised or re-stamped, and the reference outputs were reproduced unchanged on the stored ones.",
   "files": [
     {
       "path": "data/raw/pop_est_2011.json",
       "indicator": "0008273",
       "about": "Resident population, 31 Dec 2011 (NUTS 2013)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0008273&Dim1=S7A2011&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-07-17",
-      "content_sha256": "66930de6ba4510282837f0ab429bf733b7e6c8dafc2db5702f0f67b52c8ad394"
+      "content_sha256": "66930de6ba4510282837f0ab429bf733b7e6c8dafc2db5702f0f67b52c8ad394",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2011.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0008273&Dim1=S7A2011&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 74990,
+      "sha256": "eea1b0f5b2e6654d02e882495faf1d38d633c3e8168fd8fe4c2af59c9565307d"
     },
     {
       "path": "data/raw/pop_est_2021_n13.json",
       "indicator": "0008273",
       "about": "Resident population, 31 Dec 2021 (NUTS 2013)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0008273&Dim1=S7A2021&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-07-17",
-      "content_sha256": "461b344ba84b4f8c685194d6b725e7ae0e97ff9fa8465796a8540a0677a58fc2"
+      "content_sha256": "461b344ba84b4f8c685194d6b725e7ae0e97ff9fa8465796a8540a0677a58fc2",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2021_n13.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0008273&Dim1=S7A2021&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 74980,
+      "sha256": "e17f4a83c7ee3bed7667b1d31e8bcad2423e69a45ab9d4f96a7c6524fe4beb51"
     },
     {
       "path": "data/raw/pop_est_2021.json",
       "indicator": "0012918",
       "about": "Resident population, 31 Dec 2021 (NUTS 2024)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2021&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-06-22",
-      "content_sha256": "1d6d68946df1447afbdd5a7242ddf79188436e80d96f25d7d8cd550c880eb5f1"
+      "content_sha256": "1d6d68946df1447afbdd5a7242ddf79188436e80d96f25d7d8cd550c880eb5f1",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2021.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2021&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 75659,
+      "sha256": "c6f7abd71379c9d76d2a6153acd20081a90721405059dd6001db1cba0b55fec0"
     },
     {
       "path": "data/raw/pop_est_2022.json",
       "indicator": "0012918",
       "about": "Resident population, 31 Dec 2022 (NUTS 2024)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2022&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-06-22",
-      "content_sha256": "0465367b3a7bad10baf39645d37498a044d66ebcebe0ba1a1ed8fd03a60b8ebf"
+      "content_sha256": "0465367b3a7bad10baf39645d37498a044d66ebcebe0ba1a1ed8fd03a60b8ebf",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2022.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2022&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 75665,
+      "sha256": "aa506c4fec01ec7bd1a7396f26704b1eeaf9c271d493434bb35b97cdf4507f13"
     },
     {
       "path": "data/raw/pop_est_2023.json",
       "indicator": "0012918",
       "about": "Resident population, 31 Dec 2023 (NUTS 2024)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2023&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-06-22",
-      "content_sha256": "db4924b9c6e9196c8b18c2383e4218f225cf3bbf38bb172b59658f82764a3f99"
+      "content_sha256": "db4924b9c6e9196c8b18c2383e4218f225cf3bbf38bb172b59658f82764a3f99",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2023.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2023&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 75665,
+      "sha256": "7b7832a896bc51efca2f596adb7f5ff8b489fe28b227cfd5ff72e0cd6ac8bd2a"
     },
     {
       "path": "data/raw/pop_est_2024.json",
       "indicator": "0012918",
       "about": "Resident population, 31 Dec 2024 (NUTS 2024)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2024&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-06-22",
-      "content_sha256": "59a30fe5844330678bb536fd08e73951f6cf9c117cc366fcf820f9d4dd23d5a3"
+      "content_sha256": "59a30fe5844330678bb536fd08e73951f6cf9c117cc366fcf820f9d4dd23d5a3",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2024&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 75667,
+      "sha256": "86f47e43da91c99efc15f96df0f255141f2f7caefa43dda1deb3afd56b6bbedb"
     },
     {
       "path": "data/raw/pop_est_2025.json",
       "indicator": "0012918",
       "about": "Resident population, 31 Dec 2025 (NUTS 2024)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2025&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-06-22",
-      "content_sha256": "fe13e84f2ed3d6e85ec5bfab04d5ce28014424f1c5fa62d6c12c7c8ca035c1b7"
+      "content_sha256": "fe13e84f2ed3d6e85ec5bfab04d5ce28014424f1c5fa62d6c12c7c8ca035c1b7",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/pop_est_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012918&Dim1=S7A2025&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 75667,
+      "sha256": "4a66cbafa65ac4fd2025adcd676b3d887ec5c901707bed0960f263676df0e3ab"
     },
     {
       "path": "data/raw/births_2022.json",
       "indicator": "0012450",
       "about": "Live births by mother's residence, 2022",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2022&Dim3=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "b6cf34fe2be5bb1ff6822875ddac3c0bc366d629db51e59f3715db136e4be474"
+      "content_sha256": "b6cf34fe2be5bb1ff6822875ddac3c0bc366d629db51e59f3715db136e4be474",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/births_2022.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2022&Dim3=T&lang=PT",
+      "bytes": 644639,
+      "sha256": "13e5db9caab711cb0e6018dd13543b91db66c13133a30a7f7dc8282bdf6c4413"
     },
     {
       "path": "data/raw/births_2023.json",
       "indicator": "0012450",
       "about": "Live births by mother's residence, 2023",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2023&Dim3=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "e46e62275b1cc9afc872f78c81c489eccadf834455e630fe54c32a0c205c8b73"
+      "content_sha256": "e46e62275b1cc9afc872f78c81c489eccadf834455e630fe54c32a0c205c8b73",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/births_2023.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2023&Dim3=T&lang=PT",
+      "bytes": 644634,
+      "sha256": "c3ea507f28aad3fec3fb994bbcd49bfb061aee7b12aaa672fbfa493529cfb11b"
     },
     {
       "path": "data/raw/births_2024.json",
       "indicator": "0012450",
       "about": "Live births by mother's residence, 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2024&Dim3=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "a26eea6c8ede80692d1cdf9e2ff43020b55a336428188a335fa14a7c545663f5"
+      "content_sha256": "a26eea6c8ede80692d1cdf9e2ff43020b55a336428188a335fa14a7c545663f5",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/births_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2024&Dim3=T&lang=PT",
+      "bytes": 644590,
+      "sha256": "a4ea047f7998bc57403d25107f0202412e6c204861d6e5642108f5b0591a0b67"
     },
     {
       "path": "data/raw/births_2025.json",
       "indicator": "0012450",
       "about": "Live births by mother's residence, 2025",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2025&Dim3=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "b07bb9572e1023a7fb0c0262c3ded16812531189d705eb554015d8565ad78c9e"
+      "content_sha256": "b07bb9572e1023a7fb0c0262c3ded16812531189d705eb554015d8565ad78c9e",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/births_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012450&Dim1=S7A2025&Dim3=T&lang=PT",
+      "bytes": 644781,
+      "sha256": "7f9ea1e834b7e3c920129c3840d9d8691f4934ed4ce607bf08a09763dbcc4ced"
     },
     {
       "path": "data/raw/deaths_2022.json",
       "indicator": "0012538",
       "about": "Deaths by residence, 2022",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2022&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "36140521c9c8d3e3f3eae3146b3d6e2987a3743a7112df52483ede883ca80d9b"
+      "content_sha256": "36140521c9c8d3e3f3eae3146b3d6e2987a3743a7112df52483ede883ca80d9b",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/deaths_2022.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2022&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 76119,
+      "sha256": "e99e45fad150cfa7b1872a61dbd51050594e549ce70330c24e441de5f20c8dc1"
     },
     {
       "path": "data/raw/deaths_2023.json",
       "indicator": "0012538",
       "about": "Deaths by residence, 2023",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2023&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "fae56765994863f3f8270117445c9d0330266c35ac323ad48706bf04cc3df61b"
+      "content_sha256": "fae56765994863f3f8270117445c9d0330266c35ac323ad48706bf04cc3df61b",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/deaths_2023.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2023&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 76090,
+      "sha256": "87799d92a293b3e9b188e5e738d2ce6d4dfc935775063891ac9d8934458af1fc"
     },
     {
       "path": "data/raw/deaths_2024.json",
       "indicator": "0012538",
       "about": "Deaths by residence, 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2024&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "6c61878b203b347756dd5e7347d070f9a6a8eb9ee6170fe2d2c3b26f0cf5a968"
+      "content_sha256": "6c61878b203b347756dd5e7347d070f9a6a8eb9ee6170fe2d2c3b26f0cf5a968",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/deaths_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2024&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 76086,
+      "sha256": "f81f0919e18bef2ebfc2d094f44c266fe4d90c3b7db046bdecf34ffae95bc19b"
     },
     {
       "path": "data/raw/deaths_2025.json",
       "indicator": "0012538",
       "about": "Deaths by residence, 2025",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2025&Dim3=T&Dim4=T&lang=PT",
       "ine_last_updated": "2026-04-30",
-      "content_sha256": "bddc7e7ab3e60ba559cf20dd1ad2bf05cfbac51645af0822bda1a18a834771f2"
+      "content_sha256": "bddc7e7ab3e60ba559cf20dd1ad2bf05cfbac51645af0822bda1a18a834771f2",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/deaths_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012538&Dim1=S7A2025&Dim3=T&Dim4=T&lang=PT",
+      "bytes": 76100,
+      "sha256": "6b366a8142117c71168f64af46df66410f31f63432e2ede8a3090999a564eff1"
     },
     {
       "path": "data/raw/census21_pop_age.json",
       "indicator": "0014630",
       "about": "Census 2021 residents by life-cycle age group",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014630&Dim1=S7A2021&Dim3=T&lang=PT",
       "ine_last_updated": "2026-02-05",
-      "content_sha256": "1255a61a09483cce0fb0d7da01da230b2f132803a268217e5a5824362d122dd6"
+      "content_sha256": "1255a61a09483cce0fb0d7da01da230b2f132803a268217e5a5824362d122dd6",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census21_pop_age.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014630&Dim1=S7A2021&Dim3=T&lang=PT",
+      "bytes": 4053608,
+      "sha256": "75e76656d8bcbdd13372a712978786979fdad07eb1a221dbb5bb3a136bf44d38"
     },
     {
       "path": "data/raw/census21_migration.json",
       "indicator": "0011631",
       "about": "Census 2021 residents by place of residence one year before",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011631&Dim1=S7A2021&Dim3=T&lang=PT",
       "ine_last_updated": "2022-11-23",
-      "content_sha256": "83cf966730f5976f2b9aff32eb5f5b8310c37799f9aea047b272f581037db183"
+      "content_sha256": "83cf966730f5976f2b9aff32eb5f5b8310c37799f9aea047b272f581037db183",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census21_migration.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011631&Dim1=S7A2021&Dim3=T&lang=PT",
+      "bytes": 6671341,
+      "sha256": "c5d15d4b3e1809dad4ccc3f7b3a54a31cab80c1499612c10197497b660600abb"
     },
     {
       "path": "data/raw/census21_density.json",
       "indicator": "0011613",
       "about": "Census 2021 population density (per km2)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011613&Dim1=S7A2021&Dim3=T&lang=PT",
       "ine_last_updated": "2025-04-08",
-      "content_sha256": "f25a1cf3776389af1d74e54670a4104cf2f893df4150a54c47170e2a3a9e7c73"
+      "content_sha256": "f25a1cf3776389af1d74e54670a4104cf2f893df4150a54c47170e2a3a9e7c73",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census21_density.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011613&Dim1=S7A2021&Dim3=T&lang=PT",
+      "bytes": 608632,
+      "sha256": "395dcdedf6122162bdeed9cfa4fa46dcf68212c95f61abbf82a59a5591f13743"
     },
     {
       "path": "data/raw/census21_dwellings_occupancy.json",
       "indicator": "0014624",
       "about": "Census 2021 classic dwellings by form of occupancy",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014624&Dim1=S7A2021&Dim4=T&lang=PT",
       "ine_last_updated": "2026-02-05",
-      "content_sha256": "54112b6ec44c5abecb4223fd28c3de4e7aee065a81ee19568594fa87edc9812d"
+      "content_sha256": "54112b6ec44c5abecb4223fd28c3de4e7aee065a81ee19568594fa87edc9812d",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census21_dwellings_occupancy.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014624&Dim1=S7A2021&Dim4=T&lang=PT",
+      "bytes": 4269192,
+      "sha256": "684f4869955c6dc9644e64b91ad871f47da3a36d9288f9c3a011d19dd9304b5f"
     },
     {
       "path": "data/raw/census21_households_tenure.json",
       "indicator": "0014622",
       "about": "Census 2021 main-residence classic dwellings by tenure",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014622&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2026-02-05",
-      "content_sha256": "5ff7f09df5cc366c800aee1d14beb79b47610e5c62b08e8c314d8d9f94541c97"
+      "content_sha256": "5ff7f09df5cc366c800aee1d14beb79b47610e5c62b08e8c314d8d9f94541c97",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census21_households_tenure.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014622&Dim1=S7A2021&lang=PT",
+      "bytes": 2713277,
+      "sha256": "fbe511453deaaad1c73230a406eff22df0ba7e75fda2dee164f668667cdec4c6"
     },
     {
       "path": "data/raw/census21_crowding.json",
       "indicator": "0012507",
       "about": "Census 2021 main-residence classic dwellings by crowding level",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012507&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2024-03-19",
-      "content_sha256": "0b142e147fcc81dcd3556ba1bbf39fea48cc6dc5146682cb3be765e91b31297c"
+      "content_sha256": "0b142e147fcc81dcd3556ba1bbf39fea48cc6dc5146682cb3be765e91b31297c",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census21_crowding.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012507&Dim1=S7A2021&lang=PT",
+      "bytes": 5917515,
+      "sha256": "a944a00b09dcc72a73d89a4c0295e1c3ad962b36ead4e06a0b36da972b9de7cb"
     },
     {
       "path": "data/raw/census_dwellings_change.json",
       "indicator": "0012534",
       "about": "Change in family dwellings, 2011-2021 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012534&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2024-03-19",
-      "content_sha256": "bfb522c0b650e3f2c33924dc624d7895e34f0f87d79607a4911260e06fb00bca"
+      "content_sha256": "253beb68ec655c8c600791ec85dfe70b5651063cb437093e417a9d17cb09b278",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census_dwellings_change.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012534&Dim1=S7A2021&lang=PT",
+      "bytes": 447087,
+      "sha256": "20d5f3db46202a5b2af9ed43eb5e40a33aedfddbc9ad4f5acd82f422190da702"
     },
     {
       "path": "data/raw/census_households_change.json",
       "indicator": "0012488",
       "about": "Change in private households, 2011-2021 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012488&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2024-03-19",
-      "content_sha256": "de7563878e33c906e318ec87caaa1947e634781c773e35deef9d300238e125b9"
+      "content_sha256": "734d9234483cf96b10db18092813d801ea9a50ff155333e6e844779418a2b34f",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/census_households_change.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012488&Dim1=S7A2021&lang=PT",
+      "bytes": 450884,
+      "sha256": "fdaf1201be32d27d3dc805321453218646fc4327e51ba357969532348dc17cf6"
     },
     {
       "path": "data/raw/sale_price_2019.json",
       "indicator": "0012255",
       "about": "Median sale price of dwellings, EUR/m2, 2019",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2019&Dim3=H1&lang=PT",
       "ine_last_updated": "2026-04-24",
-      "content_sha256": "d7d8a2e97ca25c1543d95b369ca45a4005a64a7382ed4bead7bb96988eabe34a"
+      "content_sha256": "d7d8a2e97ca25c1543d95b369ca45a4005a64a7382ed4bead7bb96988eabe34a",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/sale_price_2019.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2019&Dim3=H1&lang=PT",
+      "bytes": 184408,
+      "sha256": "a02892a3a76f6ea350bfdf0e3d9c45d70ccf275f86a05491529883165572ef0c"
     },
     {
       "path": "data/raw/sale_price_2021.json",
       "indicator": "0012255",
       "about": "Median sale price of dwellings, EUR/m2, 2021",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2021&Dim3=H1&lang=PT",
       "ine_last_updated": "2026-04-24",
-      "content_sha256": "eb7b64922bf2f0cc2d151c89ee5f3159477fb1a5271e707d2d0744852365cd02"
+      "content_sha256": "eb7b64922bf2f0cc2d151c89ee5f3159477fb1a5271e707d2d0744852365cd02",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/sale_price_2021.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2021&Dim3=H1&lang=PT",
+      "bytes": 182832,
+      "sha256": "4db0b2df333365eb5a9b491177724a25fb2b095613e92311eb000e472f25f51a"
     },
     {
       "path": "data/raw/sale_price_2024.json",
       "indicator": "0012255",
       "about": "Median sale price of dwellings, EUR/m2, 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2024&Dim3=H1&lang=PT",
       "ine_last_updated": "2026-04-24",
-      "content_sha256": "8a9a59390b3251bf2cc43a4511a9578c8a8aaf7dd540ac1589a003978877ff6d"
+      "content_sha256": "8a9a59390b3251bf2cc43a4511a9578c8a8aaf7dd540ac1589a003978877ff6d",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/sale_price_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2024&Dim3=H1&lang=PT",
+      "bytes": 182637,
+      "sha256": "b3231d9ed085897246543200581079eff0de8435d83fd07ca73d03059df67e97"
     },
     {
       "path": "data/raw/sale_price_2025.json",
       "indicator": "0012255",
       "about": "Median sale price of dwellings, EUR/m2, 2025",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2025&Dim3=H1&lang=PT",
       "ine_last_updated": "2026-04-24",
-      "content_sha256": "d1d1ed8a8465c68004ff2432108092e3012fc4d6380ec0eed637ef3815639a4d"
+      "content_sha256": "d1d1ed8a8465c68004ff2432108092e3012fc4d6380ec0eed637ef3815639a4d",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/sale_price_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012255&Dim1=S7A2025&Dim3=H1&lang=PT",
+      "bytes": 181911,
+      "sha256": "df303e1579c633919cbbfd324baa6bbb4a15a538361ace45c8c3643e07ec4f18"
     },
     {
       "path": "data/raw/new_rent_2021.json",
       "indicator": "0014698",
       "about": "Median rent of new leases, EUR/m2/month, 2021",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014698&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2026-09-29",
-      "content_sha256": "cca939a15fca14ebabc22e78b5d1413eb0c5f9abcd177002e6c40dc53f4dd25d"
+      "content_sha256": "cca939a15fca14ebabc22e78b5d1413eb0c5f9abcd177002e6c40dc53f4dd25d",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/new_rent_2021.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014698&Dim1=S7A2021&lang=PT",
+      "bytes": 92915,
+      "sha256": "2b27f9b81ed0c11e45a6a980ee0f5eb701244ce09ee08a69efeb12c466853c83"
     },
     {
       "path": "data/raw/new_rent_2025.json",
       "indicator": "0014698",
       "about": "Median rent of new leases, EUR/m2/month, 2025",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014698&Dim1=S7A2025&lang=PT",
       "ine_last_updated": "2026-09-29",
-      "content_sha256": "f7420fc3a51d92d391fbf55d4cfabfadcbe5c8f0f254142562e7fa12d6e3889a"
+      "content_sha256": "f7420fc3a51d92d391fbf55d4cfabfadcbe5c8f0f254142562e7fa12d6e3889a",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/new_rent_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0014698&Dim1=S7A2025&lang=PT",
+      "bytes": 91363,
+      "sha256": "542865f60356c8e57cd712efe810739dfa8bbb3088f02c2db5f097009197b0be"
     },
     {
       "path": "data/raw/income_2019.json",
       "indicator": "0012741",
       "about": "Median declared income net of IRS per tax household, EUR, 2019",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012741&Dim1=S7A2019&lang=PT",
       "ine_last_updated": "2026-07-24",
-      "content_sha256": "c0f5630301db31d022af32a2f436520738c22ac4f394c08e928326056c017454"
+      "content_sha256": "c0f5630301db31d022af32a2f436520738c22ac4f394c08e928326056c017454",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/income_2019.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012741&Dim1=S7A2019&lang=PT",
+      "bytes": 594093,
+      "sha256": "a4be08180d52a31d3acdf94ff1e6e625bbe0bfac697c003d37c3250604e8cba7"
     },
     {
       "path": "data/raw/income_2021.json",
       "indicator": "0012741",
       "about": "Median declared income net of IRS per tax household, EUR, 2021",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012741&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2026-07-24",
-      "content_sha256": "f72feed0309b4f7e8d182dafd0b58fdb65f0f44a690990bd7b044db4356b3952"
+      "content_sha256": "f72feed0309b4f7e8d182dafd0b58fdb65f0f44a690990bd7b044db4356b3952",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/income_2021.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012741&Dim1=S7A2021&lang=PT",
+      "bytes": 593679,
+      "sha256": "d5277b797e0cffaa2d60017777ee1a3a625305acc9a0c6c44f1d0c27a0296d16"
     },
     {
       "path": "data/raw/income_2024.json",
       "indicator": "0012741",
       "about": "Median declared income net of IRS per tax household, EUR, 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012741&Dim1=S7A2024&lang=PT",
       "ine_last_updated": "2026-07-24",
-      "content_sha256": "2541911f20dfa9ed35b1fd5d41dc774b39a02b2882abc320cb1710a40fe0e1b9"
+      "content_sha256": "2541911f20dfa9ed35b1fd5d41dc774b39a02b2882abc320cb1710a40fe0e1b9",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/income_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012741&Dim1=S7A2024&lang=PT",
+      "bytes": 590965,
+      "sha256": "1f222974dcc75cdb6ecb5d0d1887da644fbcdcb3d6782268ba7db7f9c6ad980e"
     },
     {
       "path": "data/raw/commute_time_collective.json",
       "indicator": "0011794",
       "about": "Census 2021 mean commute (min), public transport users",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011794&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2023-03-30",
-      "content_sha256": "1076b42aa0bd152a9690007ec0621f4b44a27c2226a95174b0f69b824a190a6f"
+      "content_sha256": "1076b42aa0bd152a9690007ec0621f4b44a27c2226a95174b0f69b824a190a6f",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/commute_time_collective.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011794&Dim1=S7A2021&lang=PT",
+      "bytes": 451538,
+      "sha256": "46935e5457ca3fd95d70b3ba01764124317da1228079929771c0d1bf8e18f746"
     },
     {
       "path": "data/raw/commute_time_individual.json",
       "indicator": "0011795",
       "about": "Census 2021 mean commute (min), private transport users",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011795&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2023-03-30",
-      "content_sha256": "e25f4ddfef86cd15e94c963a067edd376053215523cabed73aff0731c2994d5b"
+      "content_sha256": "e25f4ddfef86cd15e94c963a067edd376053215523cabed73aff0731c2994d5b",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/commute_time_individual.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011795&Dim1=S7A2021&lang=PT",
+      "bytes": 451553,
+      "sha256": "b21b5d20b0e7d932ea4b60f346b4788781fa0cad55c15a6093b44e591b2b59a3"
     },
     {
       "path": "data/raw/commute_out_share.json",
       "indicator": "0011655",
       "about": "Census 2021 share of residents commuting out of the municipality (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011655&Dim1=S7A2021&lang=PT",
       "ine_last_updated": "2022-11-23",
-      "content_sha256": "843d08ccfbd1c7b964703a294ec945a6d652c2df71eab136fdda47452392ca87"
+      "content_sha256": "843d08ccfbd1c7b964703a294ec945a6d652c2df71eab136fdda47452392ca87",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/commute_out_share.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0011655&Dim1=S7A2021&lang=PT",
+      "bytes": 41748,
+      "sha256": "d1839cd5782a6b8df6e12f38a9b6d3af887084ae7ae1579edd2b6f5d87671125"
     },
     {
       "path": "data/raw/commute_pairs_lisboa.json",
       "indicator": "0012340",
       "about": "Census 2021 work/study interactions with Lisboa",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012340&Dim1=S7A2021&Dim2=1106&lang=PT",
       "ine_last_updated": "2024-03-19",
-      "content_sha256": "251240ddd0aacde871df2a33b6cbdd6d35bff8687e38f553abc64d17cace48ec"
+      "content_sha256": "251240ddd0aacde871df2a33b6cbdd6d35bff8687e38f553abc64d17cace48ec",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/commute_pairs_lisboa.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012340&Dim1=S7A2021&Dim2=1106&lang=PT",
+      "bytes": 58684,
+      "sha256": "64ff528520415ba12089ab143e2a344de901c3587366435c0dd282219454a2bf"
     },
     {
       "path": "data/raw/commute_pairs_porto.json",
       "indicator": "0012340",
       "about": "Census 2021 work/study interactions with Porto",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012340&Dim1=S7A2021&Dim2=1312&lang=PT",
       "ine_last_updated": "2024-03-19",
-      "content_sha256": "3912eeab4d3531ab8e37e175484b047113f89756c574c66c6c1ff08f2b26b82d"
+      "content_sha256": "3912eeab4d3531ab8e37e175484b047113f89756c574c66c6c1ff08f2b26b82d",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/commute_pairs_porto.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012340&Dim1=S7A2021&Dim2=1312&lang=PT",
+      "bytes": 57995,
+      "sha256": "09f56473f1154507bd6ee2ae0cc836f43be9d11a60e57aa48de9f84325d0f2a9"
     },
     {
       "path": "data/raw/school_pre_2012.json",
       "indicator": "0009550",
       "about": "Gross pre-school enrolment rate, 2011/12 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009550&Dim1=7A2012_3&Dim3=T&lang=PT",
       "ine_last_updated": "2026-07-14",
-      "content_sha256": "832300cc25a05755cb3071d9fc6ad154818167ac7a1f80c0540d698a745e43ed"
+      "content_sha256": "832300cc25a05755cb3071d9fc6ad154818167ac7a1f80c0540d698a745e43ed",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/school_pre_2012.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009550&Dim1=7A2012_3&Dim3=T&lang=PT",
+      "bytes": 57805,
+      "sha256": "7979aab69ded3f2f249e3f85b5f4996b0facbf36a8c7d89cbc14c60fe0cd5ead"
     },
     {
       "path": "data/raw/school_basic_2012.json",
       "indicator": "0009552",
       "about": "Gross basic-education enrolment rate, 2011/12 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009552&Dim1=7A2012_3&Dim3=T&lang=PT",
       "ine_last_updated": "2026-07-14",
-      "content_sha256": "2064f1863e80659d3f8b6d7f2e4b065cca3adad59b2eb21f3910fd35f5d99112"
+      "content_sha256": "2064f1863e80659d3f8b6d7f2e4b065cca3adad59b2eb21f3910fd35f5d99112",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/school_basic_2012.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009552&Dim1=7A2012_3&Dim3=T&lang=PT",
+      "bytes": 58118,
+      "sha256": "ff3fcf816927648c58418c11d4aa6b00fb0e48ede07466665c4ab3b4251ee47a"
     },
     {
       "path": "data/raw/school_sec_2012.json",
       "indicator": "0009555",
       "about": "Gross secondary enrolment rate, 2011/12 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009555&Dim1=7A2012_3&Dim3=T&lang=PT",
       "ine_last_updated": "2026-07-14",
-      "content_sha256": "3e5c93b2720b93c3396e30bb549f240e3efabf322cffa73be25aebf5156100b6"
+      "content_sha256": "3e5c93b2720b93c3396e30bb549f240e3efabf322cffa73be25aebf5156100b6",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/school_sec_2012.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0009555&Dim1=7A2012_3&Dim3=T&lang=PT",
+      "bytes": 58444,
+      "sha256": "9ede773d734b2f1583c67e1e5407cee383554530a3bde90be175c4c138522b9f"
     },
     {
       "path": "data/raw/school_pre_2025.json",
       "indicator": "0012616",
       "about": "Gross pre-school enrolment rate, 2024/25 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012616&Dim1=7A2025_3&Dim3=T&lang=PT",
       "ine_last_updated": "2026-07-14",
-      "content_sha256": "ee4fb1c682d86a39b158ab77130056ac541ada6d591880f834b057492246f5e7"
+      "content_sha256": "ee4fb1c682d86a39b158ab77130056ac541ada6d591880f834b057492246f5e7",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/school_pre_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012616&Dim1=7A2025_3&Dim3=T&lang=PT",
+      "bytes": 58395,
+      "sha256": "24a32e025a4352c8f686d95b54bfd36416793cd4dbc312bf1956fd06957238dc"
     },
     {
       "path": "data/raw/school_basic_2025.json",
       "indicator": "0012614",
       "about": "Gross basic-education enrolment rate, 2024/25 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012614&Dim1=7A2025_3&Dim3=T&lang=PT",
       "ine_last_updated": "2026-07-14",
-      "content_sha256": "90f6e2c1b0daef9dbeaec0e1e312c317d61e72c84ae00e3fe4b4b9cff4ff3612"
+      "content_sha256": "90f6e2c1b0daef9dbeaec0e1e312c317d61e72c84ae00e3fe4b4b9cff4ff3612",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/school_basic_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012614&Dim1=7A2025_3&Dim3=T&lang=PT",
+      "bytes": 58518,
+      "sha256": "504ba5206e56a71ade9ab51f9681d6860e758adb92b73c50fe5e8fb76adeb477"
     },
     {
       "path": "data/raw/school_sec_2025.json",
       "indicator": "0012615",
       "about": "Gross secondary enrolment rate, 2024/25 (%)",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012615&Dim1=7A2025_3&Dim3=T&lang=PT",
       "ine_last_updated": "2026-07-14",
-      "content_sha256": "ee6f582fbb2065c24c96459537f1e595c1101cf864ae2f956214ce35f33af435"
+      "content_sha256": "ee6f582fbb2065c24c96459537f1e595c1101cf864ae2f956214ce35f33af435",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/school_sec_2025.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012615&Dim1=7A2025_3&Dim3=T&lang=PT",
+      "bytes": 59658,
+      "sha256": "d8c27ed05e8e1c2004464ade7efe6e5aee7d42ad669e1c5a6688930d25bc3169"
     },
     {
       "path": "data/raw/hospitals_2024.json",
       "indicator": "0012885",
       "about": "Hospitals, 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012885&Dim1=S7A2024&Dim3=T&lang=PT",
       "ine_last_updated": "2026-04-02",
-      "content_sha256": "8578ceef9b249a101d507514e817735dc10aa5999b110a4885851ba30b965b33"
+      "content_sha256": "8578ceef9b249a101d507514e817735dc10aa5999b110a4885851ba30b965b33",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/hospitals_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012885&Dim1=S7A2024&Dim3=T&lang=PT",
+      "bytes": 82706,
+      "sha256": "a2d41a78d25104a2be914dcbb2281e3477fe912e39441b725acd58cd995b3998"
     },
     {
       "path": "data/raw/hospital_beds_sns_2024.json",
       "indicator": "0012893",
       "about": "Beds in public universal-access and PPP hospitals, 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012893&Dim1=S7A2024&Dim3=T&lang=PT",
       "ine_last_updated": "2026-04-02",
-      "content_sha256": "64c32f1aa4c120e279dccd277c179bd87b4e427e795a329cce36344d531b62b8"
+      "content_sha256": "64c32f1aa4c120e279dccd277c179bd87b4e427e795a329cce36344d531b62b8",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/hospital_beds_sns_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012893&Dim1=S7A2024&Dim3=T&lang=PT",
+      "bytes": 83109,
+      "sha256": "a624a61de1cc9703886f601d9342d29dc6cd5b7225402dd4c6251800bcb93086"
     },
     {
       "path": "data/raw/hospital_bed_occupancy_2024.json",
       "indicator": "0012892",
       "about": "Hospital bed occupancy rate (%), 2024",
-      "url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012892&Dim1=S7A2024&lang=PT",
       "ine_last_updated": "2026-04-02",
-      "content_sha256": "aac2ad329dbbba9147ace7aee676dbb59747f893fc9396cbbbd1a57c06f9e59a"
+      "content_sha256": "aac2ad329dbbba9147ace7aee676dbb59747f893fc9396cbbbd1a57c06f9e59a",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bcbbbae5103b10c59f55fbc0549e345aa447dda6/datasets/ine-portugal-municipal-infrastructure-2026-12-01/raw/hospital_bed_occupancy_2024.json",
+      "source_url": "https://www.ine.pt/ine/json_indicador/pindica.jsp?op=2&varcd=0012892&Dim1=S7A2024&lang=PT",
+      "bytes": 62654,
+      "sha256": "c684dd3c6e61797cd0e4f1e4ce3716ce2cb1a69d8bf0f7bc8f30aa6824d8b907"
     }
   ]
 }

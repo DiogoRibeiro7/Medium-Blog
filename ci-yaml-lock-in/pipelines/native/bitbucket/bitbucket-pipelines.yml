@@ -1,0 +1,89 @@
+# Bitbucket Pipelines, native style: logic inline, a Bitbucket pipe for the upload.
+# No matrix keyword: the three Python versions are three parallel steps.
+# The nightly run is a daily schedule on the `nightly` custom pipeline, created in the Pipelines UI;
+# Bitbucket picks the hour, not the minute, and may start the run at any point within it.
+image: python:3.12-slim
+
+definitions:
+  caches:
+    pipdeps:
+      key:
+        files: [requirements-dev.txt]
+      path: ~/.cache/pip
+  services:
+    postgres:
+      image: postgres:16
+      variables:
+        POSTGRES_PASSWORD: postgres
+  steps:
+    - step: &lint
+        name: lint
+        max-time: 10
+        caches: [pipdeps]
+        script:
+          - pip install -r requirements-dev.txt -e .
+          - ruff check src tests
+          - ruff format --check src tests
+    - step: &test
+        name: test 3.12
+        max-time: 15
+        caches: [pipdeps]
+        script:
+          - pip install -r requirements-dev.txt -e .
+          - pytest -q --junitxml=test-results/junit.xml
+    - step: &integration
+        name: integration
+        services: [postgres]
+        caches: [pipdeps]
+        script:
+          - export DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres
+          - pip install -r requirements-dev.txt -e '.[db]'
+          - pytest -q -m integration
+    - step: &build
+        name: build
+        script:
+          - pip install build twine
+          - python -m build --outdir dist
+          - twine check dist/*
+        artifacts: [dist/**]
+    - parallel: &checks
+        steps:
+          - step: *lint
+          - step:
+              <<: *test
+              name: test 3.11
+              image: python:3.11-slim
+          - step: *test
+          - step:
+              <<: *test
+              name: test 3.13
+              image: python:3.13-slim
+          - step: *integration
+
+pipelines:
+  branches:
+    main:
+      - parallel: *checks
+      - step: *build
+  pull-requests:
+    "**":
+      - parallel: *checks
+      - step: *build
+  tags:
+    "v*":
+      - parallel: *checks
+      - step: *build
+      - step:
+          name: release
+          deployment: testpypi
+          trigger: manual
+          script:
+            - pipe: atlassian/pypi-publish:0.3.1
+              variables:
+                PYPI_USERNAME: __token__
+                PYPI_PASSWORD: $PYPI_TOKEN
+                REPOSITORY: https://test.pypi.org/legacy/
+  custom:
+    nightly:
+      - parallel: *checks
+      - step: *build

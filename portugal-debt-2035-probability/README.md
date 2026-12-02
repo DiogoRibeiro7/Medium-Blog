@@ -29,7 +29,7 @@ Registered in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) as the
 | `raw/gdp.json` | `nama_10_gdp` ([10.2908/NAMA_10_GDP](https://doi.org/10.2908/NAMA_10_GDP)) | Real growth, deflator growth, nominal GDP |
 | `raw/yld.json` | `irt_lt_mcby_a` ([10.2908/IRT_LT_MCBY_A](https://doi.org/10.2908/IRT_LT_MCBY_A)) | 10-year convergence-criterion bond yield |
 
-Eurostat serves only its latest vintage. After the April or October EDP notification the hashes change; `fetch_data.py` then stops and prints the new hashes. `python fetch_data.py --accept-revision` continues on the new vintage. Reuse follows Eurostat's free re-use policy (Commission Decision 2011/833/EU) with attribution.
+Eurostat serves only its latest vintage, so since 1 December 2026 the four responses are read from exact copies stored in the data registry (`datasets/eurostat-portugal-government-finance-2026-12-01` in DiogoRibeiro7/data) at a fixed commit; a new EDP notification no longer changes or stops a run. The contract keeps each live query as `source_url`. Reuse follows Eurostat's free re-use policy (Commission Decision 2011/833/EU) with attribution.
 
 Figures from the 2027 State Budget, the Commission's autumn 2026 forecast and the CFP are inputs to the scenarios, not downloaded data; they are cited in the article and set in `debt_model.py`.
 

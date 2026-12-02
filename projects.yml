@@ -202,6 +202,7 @@ folders:
   change_point: archive
   china-capital-deepening: {group: europe-low-wage-path, part: 102}
   china-manufacturing-labour-costs: {group: europe-low-wage-path, part: 2}
+  ci-yaml-lock-in: ml-and-statistical-methods
   civil-rights-great-society: {group: us-political-economy, part: 4}
   civility-and-political-change: economics-and-society
   clima_portugal: archive
@@ -247,6 +248,7 @@ folders:
   eu-wheat-weather: {group: eu-crops-and-weather, part: 1}
   euro-crisis-ledger: {group: euro-crisis, part: 1}
   europe-deindustrialisation: {group: eu-import-dependence, part: 1}
+  europe-pay-ratchet: economics-and-society
   excess-zeros: {group: overcoming-data-challenges, part: 7}
   extreme-value-theory-for-data-scientists: statistics-for-data-scientists
   extreme-weather-warning-decisions: operations-and-decisions
@@ -258,9 +260,11 @@ folders:
   Finance: archive
   financialization-before-2008: {group: us-political-economy, part: 6}
   fixed-or-variable: economics-and-society
+  football-owner-of-last-resort: economics-and-society
   forecast-horizon: science-and-mathematics
   france-repeat-sales-floor: housing
   france-spread-2026: {group: euro-crisis, part: 2}
+  franchise-relocation: economics-and-society
   gaussian-graphical-models-for-data-scientists: statistics-for-data-scientists
   gdp-life-outcomes: economics-and-society
   german-public-investment: {group: euro-crisis, part: 3}
@@ -292,6 +296,7 @@ folders:
   learned-branching-variability: operations-and-decisions
   "Levenshtein Distance": archive
   lisbon-metro-ridership: economics-and-society
+  llm-spending-centre: ml-and-statistical-methods
   long-horizon-stock-risk: economics-and-society
   manufacturing_data_science: archive
   lump-sum-vs-spreading: economics-and-society
@@ -337,6 +342,7 @@ folders:
   portugal-iva-zero: economics-and-society
   portugal-labour-share: economics-and-society
   portugal-labour-share-industries: economics-and-society
+  portugal-quality-of-life: economics-and-society
   portugal-realtime-output-gap: economics-and-society
   portugal-wage-counterfactual: {group: portugal-wages-and-living-costs, part: 1}
   portugal_data: archive
@@ -370,6 +376,7 @@ folders:
   short_time_series: archive
   significance-selection-winners-curse: statistics-for-data-scientists
   simpsons-paradox: {group: simpsons-paradox, part: 1}
+  social-contract-break-dates: economics-and-society
   spectral_methods: archive
   spurious-regression-cointegration: statistics-for-data-scientists
   staffing-shift-constraints: operations-and-decisions
@@ -380,6 +387,7 @@ folders:
   storm-clustering-portugal: operations-and-decisions
   storm-train-recovery: operations-and-decisions
   storm-wind-extremes-portugal: operations-and-decisions
+  sugar-rush-evidence-audit: science-and-mathematics
   survival-analysis-for-data-scientists: survival-analysis-for-data-scientists
   survival_analysis: archive
   synthetic-data-evaluation: ml-and-statistical-methods

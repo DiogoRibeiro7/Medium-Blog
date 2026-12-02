@@ -1,0 +1,307 @@
+
+====================================================================================================
+1. Data
+====================================================================================================
+Countries (12): Austria, Belgium, Germany, Denmark, Spain, Finland, France, Greece, Italy, Netherlands, Portugal, Sweden
+Years: 1960-2025 (AMECO outturns); local projections use shock years 1973-2019 with outcomes up to 2019
+Identity g = s + 100 ln(Py/Pc) + constant: largest deviation 5.01e-04 log points
+Missing values in p, y, s, u for 1960-2025: 0
+
+====================================================================================================
+2. Twelve-country average (log points relative to 1970; unemployment in per cent)
+====================================================================================================
+year     pay   prod    gap  wshare  wedge   unemp
+1960   -55.8  -50.6   -5.2     0.6   -5.8     2.3
+1970     0.0    0.0    0.0     0.0    0.0     2.2
+1973    14.9   13.5    1.3    -0.2    1.6     2.5
+1976    26.8   19.8    7.0     5.6    1.4     4.5
+1979    33.1   28.0    5.1     3.1    2.1     5.5
+1982    34.1   31.4    2.7     2.3    0.4     8.5
+1985    34.9   37.2   -2.3    -2.6    0.3     8.3
+1990    44.9   46.6   -1.7    -5.0    3.3     6.7
+1992    48.7   50.1   -1.4    -4.3    2.9     8.3
+1994    49.0   54.3   -5.3    -7.4    2.1    10.8
+1995    50.1   56.1   -6.0    -8.4    2.4    10.5
+2001    57.7   65.3   -7.7   -10.3    2.7     7.0
+2005    61.9   70.2   -8.3   -11.5    3.1     8.2
+2007    63.3   73.1   -9.9   -13.1    3.2     7.0
+2008    64.0   72.5   -8.5   -11.3    2.9     6.8
+2013    63.9   72.2   -8.2    -9.8    1.6    12.1
+2019    66.5   75.0   -8.5   -11.6    3.2     7.8
+2020    66.4   70.5   -4.2    -8.6    4.4     8.3
+2021    68.2   74.4   -6.2   -10.6    4.4     8.0
+2022    65.3   75.2   -9.9   -13.0    3.2     6.9
+2023    65.0   74.5   -9.4   -12.4    3.0     6.9
+2024    67.4   75.4   -8.0   -11.6    3.6     6.9
+2025    68.7   76.0   -7.3   -11.0    3.7     7.0
+1970-1979: pay +33.1, productivity +28.0, gap +5.1 (wage share +3.1, price wedge +2.1); unemployment 2.2 -> 5.5
+1979-2019: pay +33.4, productivity +47.0, gap -13.6 (wage share -14.7, price wedge +1.1); unemployment 5.5 -> 7.8
+1970-2019: pay +66.5, productivity +75.0, gap -8.5 (wage share -11.6, price wedge +3.2); unemployment 2.2 -> 7.8
+2019-2025: pay +2.2, productivity +1.1, gap +1.1 (wage share +0.6, price wedge +0.5); unemployment 7.8 -> 7.0
+1970-2025: pay +68.7, productivity +76.0, gap -7.3 (wage share -11.0, price wedge +3.7); unemployment 2.2 -> 7.0
+Lowest average unemployment since 1980: 1980 (5.85%)
+Five lowest years since 1980: 1980 5.85, 1990 6.73, 2008 6.83, 2023 6.85, 2022 6.91
+Peak of the gap: 1976 (+7.0); lowest: 2007 (-9.9)
+
+====================================================================================================
+3. Country changes (log points)
+====================================================================================================
+country      1970-2019: pay   prod    gap  wshare wedge | u1970 u2019 | 1979-2019 gap wshare
+Austria                 69.2   78.3   -9.1   -9.9   0.8 |   1.1   4.8 |       -17.0  -15.3
+Belgium                 85.3   77.2    8.1    6.1   2.0 |   1.8   5.5 |       -11.0   -9.6
+Germany                 59.7   64.9   -5.1   -5.0  -0.2 |   0.5   2.9 |        -8.3   -7.8
+Denmark                 66.5   71.9   -5.4   -9.9   4.5 |   0.6   5.0 |        -5.5   -9.4
+Spain                   65.2   80.2  -15.0  -15.7   0.7 |   2.6  14.1 |       -22.5  -20.7
+Finland                 90.4  103.5  -13.1  -15.5   2.4 |   1.8   6.8 |       -12.3  -15.2
+France                  71.2   77.6   -6.4   -9.0   2.5 |   2.6   8.5 |       -12.3  -13.1
+Greece                  44.0   44.8   -0.9  -12.5  11.6 |   4.3  17.9 |        -5.5   -7.7
+Italy                   36.3   52.1  -15.8  -16.9   1.0 |   5.2   9.9 |       -19.2  -19.9
+Netherlands             39.8   56.9  -17.0  -14.8  -2.2 |   1.2   4.4 |       -26.8  -20.3
+Portugal                99.1  117.6  -18.5  -31.4  12.8 |   3.0   6.6 |       -13.3  -27.0
+Sweden                  71.5   74.7   -3.2   -5.2   2.1 |   1.9   6.9 |        -9.2  -10.2
+Countries with a negative gap change 1970-2019: 11 of 12; with a falling wage share: 11 of 12
+
+====================================================================================================
+4. Phases of the average unemployment rate (zigzag, moves of at least 1 point)
+====================================================================================================
+Turning points: trough 1970, peak 1982, trough 1990, peak 1994, trough 2001, peak 2005, trough 2008, peak 2013, trough 2019
+upswing   1970-1982: unemployment +6.2 points; gap +2.7 (wage share +2.3, wedge +0.4); pay +34.1, productivity +31.4
+downswing 1982-1990: unemployment -1.7 points; gap -4.4 (wage share -7.3, wedge +2.9); pay +10.8, productivity +15.1
+upswing   1990-1994: unemployment +4.1 points; gap -3.6 (wage share -2.4, wedge -1.2); pay +4.1, productivity +7.7
+downswing 1994-2001: unemployment -3.9 points; gap -2.4 (wage share -3.0, wedge +0.6); pay +8.7, productivity +11.0
+upswing   2001-2005: unemployment +1.2 points; gap -0.7 (wage share -1.1, wedge +0.5); pay +4.2, productivity +4.9
+downswing 2005-2008: unemployment -1.4 points; gap -0.1 (wage share +0.1, wedge -0.3); pay +2.1, productivity +2.2
+upswing   2008-2013: unemployment +5.3 points; gap +0.2 (wage share +1.5, wedge -1.3); pay -0.0, productivity -0.3
+downswing 2013-2019: unemployment -4.3 points; gap -0.2 (wage share -1.8, wedge +1.6); pay +2.6, productivity +2.8
+Sum over up   years (25): unemployment +16.7, gap -1.3, wage share +0.2, wedge -1.6
+Sum over down years (24): unemployment -11.2, gap -7.1, wage share -11.9, wedge +4.8
+
+By country (each country's own phases; 1971-2019):
+country      up yrs  du_up   gap_up  ws_up | down yrs du_down gap_down ws_down
+Austria         37     8.3     -6.1   -7.1 |    10    -4.4     -5.0    -2.6
+Belgium         23    17.6     12.0    8.1 |    25   -13.8     -7.1    -5.8
+Germany         26    13.9    -12.5   -6.8 |    23   -12.5      7.4     1.8
+Denmark         21    20.0     -1.2   -1.5 |    28   -15.6     -4.3    -8.4
+Spain           26    45.5    -14.9   -7.7 |    23   -34.0     -0.2    -8.0
+Finland         16    22.3    -11.0    0.7 |    29   -17.1     -6.0   -16.4
+France          29    13.7      7.1    5.8 |    20    -7.8    -13.6   -14.7
+Greece          27    30.5      1.0   -3.1 |    22   -16.9     -1.9    -9.4
+Italy           28    14.9    -17.3  -19.2 |    19   -11.1     -3.0    -1.4
+Netherlands     25    23.6      2.6    2.8 |    24   -20.4    -19.6   -17.6
+Portugal        24    25.8    -29.2  -30.3 |    25   -22.2     10.7    -1.1
+Sweden          21    17.5    -23.3  -10.8 |    27   -12.9     21.2     6.9
+Countries whose gap fell over their downswing years: 9 of 12
+Countries whose gap fell over their upswing years: 8 of 12
+Wage share rose in 2009 in 12 of 12 countries; average change +3.25
+Average unemployment change 2009: +1.96; gap change 2009: +4.56
+
+====================================================================================================
+5. Local projections: responses to a one-point rise and a one-point fall in unemployment
+====================================================================================================
+Pooled within countries, shock years 1973-2011 at the longest horizon, two lags of the unemployment change and of the outcome's own change.
+Intervals: moving-block bootstrap over years (blocks of 6 years, all countries together), 999 draws, 90%.
+Observations per horizon (gap): h0 564, h1 552, h2 540, h3 528, h4 516, h5 504, h6 492, h7 480, h8 468
+-- unemployment rate (points)
+   h=0: rise +1.00 [+1.00, +1.00]   fall -1.00 [-1.00, -1.00]
+   h=1: rise +1.58 [+1.45, +1.73]   fall -1.78 [-1.96, -1.48]
+   h=2: rise +1.59 [+1.36, +1.86]   fall -2.38 [-2.72, -1.70]
+   h=3: rise +1.52 [+1.22, +1.84]   fall -2.59 [-3.10, -1.67]
+   h=4: rise +1.38 [+1.00, +1.76]   fall -2.38 [-2.98, -1.24]
+   h=5: rise +1.05 [+0.63, +1.47]   fall -2.25 [-2.90, -0.89]
+   h=6: rise +0.67 [+0.28, +1.08]   fall -2.34 [-3.02, -0.41]
+   h=7: rise +0.33 [-0.10, +0.77]   fall -2.62 [-3.30, -0.60]
+   h=8: rise +0.15 [-0.27, +0.71]   fall -2.83 [-3.41, -0.83]
+-- pay-productivity gap
+   h=0: rise +0.07 [-0.55, +0.51]   fall -0.60 [-0.94, -0.27]
+   h=1: rise -0.55 [-1.23, +0.03]   fall -0.52 [-0.84, +0.22]
+   h=2: rise -1.21 [-1.78, -0.51]   fall -0.10 [-0.42, +1.15]
+   h=3: rise -1.46 [-1.88, -0.83]   fall +0.39 [-0.11, +1.94]
+   h=4: rise -1.55 [-1.94, -0.91]   fall +0.64 [-0.09, +2.38]
+   h=5: rise -1.64 [-2.11, -0.90]   fall +0.68 [-0.15, +2.74]
+   h=6: rise -1.54 [-1.95, -0.77]   fall +0.30 [-0.78, +2.57]
+   h=7: rise -1.36 [-1.86, -0.47]   fall +0.43 [-0.84, +2.77]
+   h=8: rise -1.57 [-1.93, -0.72]   fall +0.78 [-0.44, +2.94]
+-- wage share
+   h=0: rise +0.33 [-0.14, +0.64]   fall -0.41 [-0.81, -0.04]
+   h=1: rise -0.07 [-0.49, +0.38]   fall -0.34 [-0.73, +0.36]
+   h=2: rise -0.64 [-1.15, +0.06]   fall +0.04 [-0.39, +1.23]
+   h=3: rise -0.90 [-1.38, -0.24]   fall +0.36 [-0.27, +1.83]
+   h=4: rise -1.05 [-1.50, -0.41]   fall +0.57 [-0.29, +2.44]
+   h=5: rise -1.20 [-1.80, -0.42]   fall +0.64 [-0.32, +2.80]
+   h=6: rise -1.13 [-1.68, -0.38]   fall +0.18 [-0.92, +2.64]
+   h=7: rise -0.99 [-1.57, -0.12]   fall +0.26 [-0.95, +2.74]
+   h=8: rise -1.22 [-1.66, -0.36]   fall +0.41 [-0.70, +2.78]
+-- price wedge
+   h=0: rise -0.29 [-0.46, -0.11]   fall -0.19 [-0.30, -0.03]
+   h=1: rise -0.54 [-0.79, -0.34]   fall -0.15 [-0.35, +0.09]
+   h=2: rise -0.65 [-0.82, -0.51]   fall -0.14 [-0.46, +0.29]
+   h=3: rise -0.68 [-0.86, -0.52]   fall +0.02 [-0.37, +0.50]
+   h=4: rise -0.62 [-0.80, -0.42]   fall +0.06 [-0.42, +0.59]
+   h=5: rise -0.56 [-0.73, -0.31]   fall +0.04 [-0.46, +0.54]
+   h=6: rise -0.54 [-0.73, -0.23]   fall +0.14 [-0.44, +0.71]
+   h=7: rise -0.49 [-0.74, -0.17]   fall +0.23 [-0.37, +0.73]
+   h=8: rise -0.48 [-0.72, -0.21]   fall +0.44 [-0.17, +0.87]
+-- real pay
+   h=0: rise -0.53 [-0.84, -0.21]   fall -0.50 [-0.75, -0.21]
+   h=1: rise -1.11 [-1.45, -0.64]   fall -0.72 [-1.01, -0.07]
+   h=2: rise -1.66 [-1.95, -1.06]   fall -0.66 [-1.02, +0.38]
+   h=3: rise -1.87 [-2.15, -1.05]   fall -0.53 [-1.06, +0.90]
+   h=4: rise -1.98 [-2.31, -0.96]   fall -0.37 [-1.05, +1.41]
+   h=5: rise -2.11 [-2.51, -0.92]   fall -0.44 [-1.26, +1.64]
+   h=6: rise -2.23 [-2.72, -0.86]   fall -0.79 [-1.78, +1.62]
+   h=7: rise -2.21 [-2.77, -0.65]   fall -0.98 [-2.05, +1.40]
+   h=8: rise -2.16 [-2.78, -0.50]   fall -1.08 [-2.21, +1.16]
+-- productivity
+   h=0: rise -0.60 [-0.86, -0.14]   fall -0.04 [-0.21, +0.30]
+   h=1: rise -0.50 [-0.95, +0.20]   fall -0.42 [-0.80, +0.13]
+   h=2: rise -0.30 [-0.92, +0.60]   fall -0.83 [-1.52, -0.17]
+   h=3: rise -0.20 [-0.83, +0.87]   fall -1.22 [-1.89, -0.39]
+   h=4: rise -0.20 [-0.91, +1.01]   fall -1.25 [-1.89, -0.39]
+   h=5: rise -0.16 [-0.97, +1.18]   fall -1.34 [-2.18, -0.29]
+   h=6: rise -0.28 [-1.10, +1.11]   fall -1.30 [-2.51, +0.11]
+   h=7: rise -0.40 [-1.42, +1.25]   fall -1.57 [-2.84, +0.06]
+   h=8: rise +0.00 [-1.03, +1.36]   fall -1.97 [-3.31, -0.35]
+
+====================================================================================================
+6. Losses and gains per point-year of extra unemployment (horizon 8)
+====================================================================================================
+Base: pay-productivity gap at h=8: after a rise -1.57, after a fall +0.78; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.169 / -0.039; recovery ratio 0.23
+    90% interval, after a rise: [-1.925, -0.719]
+    90% interval, after a fall: [-0.440, +2.941]
+    90% interval, per point-year, rise: [-0.215, -0.075]
+    90% interval, per point-year, fall: [-0.211, +0.026]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.130, 90% interval [-0.109, +0.215], bootstrap p = 0.197
+    share of draws with recovery ratio below 1: 0.812; below 0.5: 0.591
+Base: wage share at h=8: after a rise -1.22, after a fall +0.41; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.131 / -0.020; recovery ratio 0.15
+    90% interval, after a rise: [-1.663, -0.363]
+    90% interval, after a fall: [-0.703, +2.776]
+    90% interval, per point-year, rise: [-0.194, -0.038]
+    90% interval, per point-year, fall: [-0.215, +0.041]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.111, 90% interval [-0.145, +0.197], bootstrap p = 0.281
+    share of draws with recovery ratio below 1: 0.743; below 0.5: 0.582
+Base: price wedge at h=8: after a rise -0.48, after a fall +0.44; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.051 / -0.022; recovery ratio 0.43
+    90% interval, after a rise: [-0.715, -0.206]
+    90% interval, after a fall: [-0.173, +0.874]
+    90% interval, per point-year, rise: [-0.076, -0.024]
+    90% interval, per point-year, fall: [-0.045, +0.014]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.029, 90% interval [-0.014, +0.076], bootstrap p = 0.268
+    share of draws with recovery ratio below 1: 0.875; below 0.5: 0.595
+Base: real pay at h=8: after a rise -2.16, after a fall -1.08; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.232 / +0.054
+Base: productivity at h=8: after a rise +0.00, after a fall -1.97; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year +0.000 / +0.098
+
+Alternative inference: resampling countries with replacement (999 draws)
+Countries resampled: pay-productivity gap at h=8: after a rise -1.57, after a fall +0.78; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.169 / -0.039; recovery ratio 0.23
+    90% interval, after a rise: [-2.396, -0.861]
+    90% interval, after a fall: [-0.452, +2.513]
+    90% interval, per point-year, rise: [-0.243, -0.096]
+    90% interval, per point-year, fall: [-0.142, +0.024]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.130, 90% interval [-0.022, +0.240], bootstrap p = 0.098
+    share of draws with recovery ratio below 1: 0.931; below 0.5: 0.776
+Countries resampled: wage share at h=8: after a rise -1.22, after a fall +0.41; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.131 / -0.020; recovery ratio 0.15
+    90% interval, after a rise: [-2.078, -0.511]
+    90% interval, after a fall: [-0.649, +2.005]
+    90% interval, per point-year, rise: [-0.216, -0.054]
+    90% interval, per point-year, fall: [-0.120, +0.032]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.111, 90% interval [-0.035, +0.214], bootstrap p = 0.155
+    share of draws with recovery ratio below 1: 0.882; below 0.5: 0.732
+
+Moving-block bootstrap with blocks of 4 years
+Blocks of 4: pay-productivity gap at h=8: after a rise -1.57, after a fall +0.78; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.169 / -0.039; recovery ratio 0.23
+    90% interval, after a rise: [-1.973, -0.619]
+    90% interval, after a fall: [-0.600, +2.725]
+    90% interval, per point-year, rise: [-0.224, -0.066]
+    90% interval, per point-year, fall: [-0.181, +0.033]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.130, 90% interval [-0.092, +0.227], bootstrap p = 0.189
+    share of draws with recovery ratio below 1: 0.835; below 0.5: 0.621
+
+Moving-block bootstrap with blocks of 10 years
+Blocks of 10: pay-productivity gap at h=8: after a rise -1.57, after a fall +0.78; unemployment at h=8: +0.15 / -2.83; point-years +9.3 / -20.2; per point-year -0.169 / -0.039; recovery ratio 0.23
+    90% interval, after a rise: [-1.848, -0.710]
+    90% interval, after a fall: [-0.397, +2.326]
+    90% interval, per point-year, rise: [-0.196, -0.080]
+    90% interval, per point-year, fall: [-0.211, +0.023]
+    difference per point-year (fall minus rise; 0 if symmetric): +0.130, 90% interval [-0.116, +0.197], bootstrap p = 0.187
+    share of draws with recovery ratio below 1: 0.819; below 0.5: 0.635
+
+====================================================================================================
+7. Robustness of the point estimates (gap and wage share, horizon 8)
+====================================================================================================
+one lag: pay-productivity gap at h=8: after a rise -1.46, after a fall +0.80; unemployment at h=8: +0.30 / -2.92; point-years +10.0 / -21.0; per point-year -0.147 / -0.038; recovery ratio 0.26
+one lag: wage share at h=8: after a rise -1.15, after a fall +0.38; unemployment at h=8: +0.30 / -2.92; point-years +10.0 / -21.0; per point-year -0.115 / -0.018; recovery ratio 0.16
+three lags: pay-productivity gap at h=8: after a rise -1.58, after a fall +0.78; unemployment at h=8: +0.12 / -2.78; point-years +9.3 / -19.6; per point-year -0.170 / -0.040; recovery ratio 0.23
+three lags: wage share at h=8: after a rise -1.23, after a fall +0.42; unemployment at h=8: +0.12 / -2.78; point-years +9.3 / -19.6; per point-year -0.133 / -0.022; recovery ratio 0.16
+shocks from 1980: pay-productivity gap at h=8: after a rise -1.56, after a fall +0.66; unemployment at h=8: +0.23 / -2.04; point-years +10.4 / -16.8; per point-year -0.151 / -0.039; recovery ratio 0.26
+shocks from 1980: wage share at h=8: after a rise -1.31, after a fall +0.42; unemployment at h=8: +0.23 / -2.04; point-years +10.4 / -16.8; per point-year -0.126 / -0.025; recovery ratio 0.20
+shocks from 1986: pay-productivity gap at h=8: after a rise -1.47, after a fall +0.80; unemployment at h=8: +0.28 / -2.16; point-years +10.8 / -18.0; per point-year -0.136 / -0.045; recovery ratio 0.33
+shocks from 1986: wage share at h=8: after a rise -1.19, after a fall +0.06; unemployment at h=8: +0.28 / -2.16; point-years +10.8 / -18.0; per point-year -0.111 / -0.004; recovery ratio 0.03
+year fixed effects: pay-productivity gap at h=8: after a rise -1.88, after a fall +1.01; unemployment at h=8: +0.62 / -2.03; point-years +10.4 / -17.9; per point-year -0.180 / -0.057; recovery ratio 0.32
+year fixed effects: wage share at h=8: after a rise -1.22, after a fall +0.48; unemployment at h=8: +0.62 / -2.03; point-years +10.4 / -17.9; per point-year -0.117 / -0.027; recovery ratio 0.23
+without Spain, Greece, Portugal: pay-productivity gap at h=8: after a rise -1.68, after a fall +0.86; unemployment at h=8: +0.28 / -2.53; point-years +9.3 / -16.4; per point-year -0.180 / -0.052; recovery ratio 0.29
+without Spain, Greece, Portugal: wage share at h=8: after a rise -1.34, after a fall +0.69; unemployment at h=8: +0.28 / -2.53; point-years +9.3 / -16.4; per point-year -0.144 / -0.042; recovery ratio 0.29
+Leaving out one country at a time (gap): after a rise -1.82 to -1.20; after a fall +0.27 to +1.26; recovery ratio 0.07 (Sweden out) to 0.46 (Finland out)
+
+Union density (OECD), same sample with and without it as a control (lags 0-2 of its change):
+   observations at h=8: 428 (base 468); countries 12
+union sample, no control: pay-productivity gap at h=8: after a rise -1.18, after a fall +1.11; unemployment at h=8: +0.20 / -2.50; point-years +9.6 / -18.8; per point-year -0.124 / -0.059; recovery ratio 0.48
+union sample, no control: wage share at h=8: after a rise -0.84, after a fall +0.65; unemployment at h=8: +0.20 / -2.50; point-years +9.6 / -18.8; per point-year -0.088 / -0.034; recovery ratio 0.39
+union sample, union control: pay-productivity gap at h=8: after a rise -1.17, after a fall +1.11; unemployment at h=8: +0.12 / -2.48; point-years +9.1 / -18.7; per point-year -0.129 / -0.059; recovery ratio 0.46
+union sample, union control: wage share at h=8: after a rise -0.86, after a fall +0.67; unemployment at h=8: +0.12 / -2.48; point-years +9.1 / -18.7; per point-year -0.094 / -0.036; recovery ratio 0.38
+   average union density 1980: 46.3% (11 countries)
+   average union density 1990: 40.5% (12 countries)
+   average union density 2000: 40.3% (11 countries)
+   average union density 2010: 35.0% (12 countries)
+   average union density 2019: 30.9% (12 countries)
+
+====================================================================================================
+8. Country by country: distributed lags of the yearly change on rises and falls (k = 4)
+====================================================================================================
+Change five years after a lasting one-point step in unemployment (1975-2019); Newey-West errors, 4 lags.
+country        gap: rise (se)    fall (se)   p(sym) | wage share: rise (se)  fall (se)   p(sym)
+Austria       -1.81 (1.71)   +1.10 (1.29)  0.781 |  -1.67 (1.73)   +2.49 (1.20)  0.748   n=45
+Belgium       -0.20 (1.05)   +0.29 (1.48)  0.967 |  -0.08 (0.76)   -0.66 (1.12)  0.659   n=45
+Germany       -0.81 (1.23)   +0.56 (0.89)  0.897 |  -1.00 (0.78)   +0.55 (0.53)  0.718   n=45
+Denmark       -2.13 (0.45)   -1.00 (0.73)  0.001 |  -1.32 (0.33)   -0.16 (0.38)  0.016   n=45
+Spain         -1.75 (0.36)   -0.90 (0.45)  0.000 |  -1.03 (0.29)   -0.72 (0.47)  0.006   n=45
+Finland       -1.45 (0.18)   -1.44 (0.90)  0.002 |  -1.13 (0.19)   -0.93 (0.99)  0.052   n=45
+France        -0.62 (1.18)   -1.74 (1.43)  0.290 |  +0.45 (0.84)   -0.55 (1.01)  0.951   n=45
+Greece        -0.49 (0.39)   +0.01 (1.30)  0.758 |  -0.26 (0.34)   +0.35 (1.07)  0.948   n=45
+Italy         -0.15 (0.95)   +1.57 (1.15)  0.482 |  +0.22 (0.77)   +2.32 (1.01)  0.138   n=45
+Netherlands   -0.37 (0.57)   +0.08 (0.58)  0.731 |  +0.13 (0.52)   +0.27 (0.60)  0.633   n=45
+Portugal      -3.38 (1.19)   +0.35 (0.70)  0.049 |  -3.40 (1.27)   +0.22 (0.74)  0.065   n=45
+Sweden        -1.11 (0.58)   +1.24 (1.49)  0.948 |  -0.54 (0.48)   +1.01 (1.03)  0.739   n=45
+Average       -0.77 (0.53)   -0.85 (1.01)  0.218 |  -0.33 (0.55)   -0.32 (0.90)  0.618   n=45
+Gap lower after a lasting rise: 12 of 12. Gain after a fall smaller than the loss after a rise: 9 of 12.
+Gap also lower after a lasting fall: 4 of 12. Symmetry rejected at 5%: 4 (Denmark, Spain, Finland, Portugal)
+Sample from 1966 instead: gap lower after a rise in 12 of 12; gain smaller than loss in 11; symmetry rejected at 5% in 5
+Sign test, 9 of 12 (one-sided, as if countries were independent): p = 0.073
+
+====================================================================================================
+9. 2019-2025: the downswing after the pandemic
+====================================================================================================
+Twelve-country average by year (log points relative to 2019):
+2019: unemployment 7.77; pay +0.0, productivity +0.0, gap +0.0, wage share +0.0, wedge +0.0
+2020: unemployment 8.31; pay -0.1, productivity -4.5, gap +4.3, wage share +3.0, wedge +1.3
+2021: unemployment 7.98; pay +1.7, productivity -0.6, gap +2.3, wage share +1.0, wedge +1.2
+2022: unemployment 6.91; pay -1.2, productivity +0.2, gap -1.4, wage share -1.4, wedge -0.0
+2023: unemployment 6.85; pay -1.5, productivity -0.5, gap -1.0, wage share -0.7, wedge -0.2
+2024: unemployment 6.92; pay +0.9, productivity +0.4, gap +0.5, wage share +0.1, wedge +0.4
+2025: unemployment 6.98; pay +2.2, productivity +1.1, gap +1.1, wage share +0.6, wedge +0.5
+
+country       u2019 u2025  min(year)   gap  wshare  wedge    pay   prod   (2019-2025, log points)
+Austria        4.8   5.7   4.8 (2019)    3.7    3.9   -0.2    3.0   -0.7
+Belgium        5.5   6.2   5.5 (2019)   -2.3    0.6   -3.0    1.2    3.6
+Germany        2.9   3.8   2.9 (2019)    2.5    0.7    1.8    2.0   -0.5
+Denmark        5.0   6.4   4.5 (2022)   -2.6   -2.9    0.3    2.6    5.2
+Spain         14.1  10.5  10.5 (2025)    4.6    3.4    1.1    3.8   -0.8
+Finland        6.8   9.7   6.8 (2019)    1.5    1.7   -0.2   -0.2   -1.7
+France         8.5   7.7   7.3 (2022)    0.2    1.7   -1.6   -1.0   -1.1
+Greece        17.9   8.9   8.9 (2025)    1.2   -3.0    4.2    0.8   -0.3
+Italy          9.9   6.1   6.1 (2025)   -3.1   -2.4   -0.6   -1.5    1.6
+Netherlands    4.4   3.9   3.5 (2022)    0.6    0.8   -0.2    1.7    1.1
+Portugal       6.6   6.0   6.0 (2025)   11.8    6.3    5.5   14.9    3.2
+Sweden         6.9   8.8   6.9 (2019)   -4.5   -3.4   -1.0   -1.2    3.3
+Unemployment lower in 2025 than in 2019: 6 of 12 (Spain, France, Greece, Italy, Netherlands, Portugal)
+   of these, wage share higher in 2025: 4; gap higher: 5
+Correlation across countries, change in unemployment vs change in gap: -0.10; vs change in wage share: +0.21
+Without Portugal: -0.18 and +0.24
+For scale: the local projections give +0.78 log points of gap eight years after a one-point fall, and +1.57 for the mirror image of a rise
