@@ -22,10 +22,10 @@ Nothing is stored here. Four contracts in [`../data_sources`](../data_sources) p
 
 - `owid-datasets-inequality-and-trust.json`: WID pre-tax top 1% income shares, the 2018 World Wealth and Income Database fiscal-income shares (a check) and the GSS interpersonal-trust series, from the Our World in Data datasets repository at one commit.
 - `ec-ameco-autumn-2026-2026-11-27.json`: AMECO (European Commission), autumn 2026 release as re-issued on 27 November 2026; adjusted wage share `ALCD0` and unemployment rate `ZUTN`, West Germany up to 1990. (The folder first pinned the 24 November re-issue, which the Commission no longer serves; the two series are identical in both.)
-- `oecd-union-density-life-expectancy.json`: OECD trade union density (`DF_TUD`) and life expectancy at birth (`DF_LE`), retrieved 28 November 2026.
+- `oecd-union-density-life-expectancy.json`: OECD trade union density (`DF_TUD`) and life expectancy at birth (`DF_LE`), retrieved 28 November 2026 and read from the stored snapshot `datasets/oecd-union-density-life-expectancy-2026-12-02`.
 - `anes-time-series-cumulative-1948-2016.json`: the ANES cumulative file 1948-2016, as packaged in the `anesr` R package at one commit.
 
-AMECO is read from a snapshot stored in the data registry at a fixed commit, so a new Commission release changes nothing here. The OECD serves only its current vintage. When it changes, `fetch.py` stops; `fetch.py --accept-revision` keeps the new file, and the numbers will then differ from `output.txt`.
+AMECO and the two OECD files are read from snapshots stored in the data registry at fixed commits, so a new Commission or OECD release changes nothing here.
 
 ## Scripts
 
