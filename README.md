@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-277 top-level folders: 77 belong to 24 series, 113 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 30 not yet sorted.
+278 top-level folders: 77 belong to 24 series, 114 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 30 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -407,6 +407,7 @@ Questions from science and everyday life, checked with code.
 - [`rare-flags/`](rare-flags/) — What a flag means when the thing flagged is rare
 - [`sugar-rush-evidence-audit/`](sugar-rush-evidence-audit/) — Sugar-rush evidence audit
 - [`xx-equals-49/`](xx-equals-49/) — xˣ = 49
+- [`xx-series-without-w/`](xx-series-without-w/) — Solving xˣ = a(x − 1) without the Lambert W function
 
 ### Repository tooling
 
