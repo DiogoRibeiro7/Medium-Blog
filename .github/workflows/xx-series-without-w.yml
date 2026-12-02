@@ -1,0 +1,64 @@
+name: Reproduce xx-series-without-w
+
+on:
+  pull_request:
+    paths:
+      - 'xx-series-without-w/**'
+      - '.github/workflows/xx-series-without-w.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'xx-series-without-w/**'
+      - '.github/workflows/xx-series-without-w.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: xx-series-without-w
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: xx-series-without-w/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods on cases with a known answer
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python xx_series_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=xx-series-without-w/output.txt::output of xx_series_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_fold_and_roots fig2_newton_coordinates fig3_bifurcation featured; do
+            test -s "figures/$f.png"
+          done

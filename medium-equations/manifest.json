@@ -3610,5 +3610,75 @@
    "name": "eq04",
    "tex": "\\operatorname{MSFE}(w)=\\sigma^2\\Bigl(1+\\frac{1}{w}\\Bigr)+\\delta^2\\Bigl(\\frac{w-k}{w}\\Bigr)^2,\\qquad w\\ge k."
   }
+ ],
+ "science-and-mathematics/xx-series-without-w": [
+  {
+   "name": "eq01",
+   "tex": "S(x)=\\sum_{n=1}^{\\infty}x^{\\,x-n}=x^{x}\\sum_{n=1}^{\\infty}x^{-n}=\\frac{x^{x}}{x-1},\\qquad x>1."
+  },
+  {
+   "name": "eq02",
+   "tex": "S(x)=a\\iff x^{x}=a\\,(x-1)\\iff F(x):=x\\ln x-\\ln(x-1)=\\ln a."
+  },
+  {
+   "name": "eq03",
+   "tex": "F'(x)=\\ln x+1-\\frac{1}{x-1},\\qquad F''(x)=\\frac{1}{x}+\\frac{1}{(x-1)^{2}}>0."
+  },
+  {
+   "name": "eq04",
+   "tex": "F'(x_0)=0\\iff (x_0-1)(1+\\ln x_0)=1,\\qquad a_0=S(x_0)=\\frac{x_0^{\\,x_0}}{x_0-1}."
+  },
+  {
+   "name": "eq05",
+   "tex": "H(s)=F\\bigl(1+e^{s}\\bigr)=\\bigl(1+e^{s}\\bigr)\\ln\\bigl(1+e^{s}\\bigr)-s,\\qquad s=\\ln(x-1)."
+  },
+  {
+   "name": "eq06",
+   "tex": "H''(s)=e^{s}\\bigl(\\ln(1+e^{s})+1\\bigr)+\\frac{e^{2s}}{1+e^{s}}>0."
+  },
+  {
+   "name": "eq07",
+   "tex": "\\begin{aligned}0&\\le \\sigma_1-s[n+1]\\le M_1\\,\\bigl(\\sigma_1-s[n]\\bigr)^{2}, & M_1&=\\frac{H''(\\sigma_1)}{2\\,\\lvert H'(\\sigma_1)\\rvert},\\\\ 0&\\le x[n+1]-x_2\\le M_2\\,\\bigl(x[n]-x_2\\bigr)^{2}, & M_2&=\\frac{F''(x_2)}{2\\,F'(x_2)}.\\end{aligned}"
+  },
+  {
+   "name": "eq08",
+   "tex": "x-\\varphi(x)=q(x)\\,\\bigl(F(x)-\\ln a\\bigr)\\quad\\Longrightarrow\\quad \\varphi'(r)=1-q(r)\\,F'(r)."
+  },
+  {
+   "name": "eq09",
+   "tex": "\\begin{aligned}g(x)&=1+\\frac{x^{x}}{a}, & g'(r)&=(r-1)(1+\\ln r),\\\\ G(x)&=\\exp W\\bigl(\\ln a+\\ln(x-1)\\bigr), & G'(r)&=\\frac{1}{(r-1)(1+\\ln r)},\\\\ \\psi(x)&=\\bigl(a\\,(x-1)\\bigr)^{1/x}, & \\psi'(r)&=\\frac{1}{r-1}-\\ln r,\\\\ \\chi(x)&=\\frac{\\ln a+\\ln(x-1)}{\\ln x}, & \\chi'(r)&=\\frac{2-r}{(r-1)\\ln r}.\\end{aligned}"
+  },
+  {
+   "name": "eq10",
+   "tex": "\\psi'(x_2)=-1\\iff \\ln x_2-\\frac{1}{x_2-1}=1\\iff x_2=x_p\\approx 3.8573,\\qquad a_p=S(x_p)\\approx 63.907."
+  },
+  {
+   "name": "eq11",
+   "tex": "v^{u}=a\\,(u-1),\\qquad u^{v}=a\\,(v-1),\\qquad \\mu=\\Bigl(\\frac{1}{u-1}-\\ln v\\Bigr)\\Bigl(\\frac{1}{v-1}-\\ln u\\Bigr)."
+  },
+  {
+   "name": "eq12",
+   "tex": "\\mu=-1+\\frac{1}{(u-1)(v-1)}+\\text{smaller terms},\\qquad (u-1)(v-1)\\approx\\tfrac{3}{2}\\ln a+\\tfrac{1}{2}\\ln\\!\\bigl(\\tfrac{3}{2}\\ln a\\bigr)."
+  },
+  {
+   "name": "eq13",
+   "tex": "\\frac{dx}{da}=\\frac{1}{a\\,F'(x)},\\qquad x_{1,2}\\approx x_0\\mp\\sqrt{\\frac{2\\ln(a/a_0)}{F''(x_0)}}."
+  },
+  {
+   "name": "eq14",
+   "tex": "x_1=1+\\varepsilon,\\quad \\varepsilon=\\frac{1}{a}\\,(1+\\varepsilon)^{1+\\varepsilon}=\\sum_{n\\ge 1}c_n\\,a^{-n},\\quad c_n=\\frac{1}{n}\\,\\bigl[\\varepsilon^{\\,n-1}\\bigr]\\,(1+\\varepsilon)^{n(1+\\varepsilon)}."
+  },
+  {
+   "name": "eq15",
+   "tex": "c_n\\sim C\\,n^{-3/2}\\,a_0^{\\,n},\\qquad C=\\sqrt{\\frac{\\Phi(\\tau)}{2\\pi\\,\\Phi''(\\tau)}}\\approx 0.23520,\\qquad \\Phi(\\varepsilon)=(1+\\varepsilon)^{1+\\varepsilon},\\ \\ \\tau=x_0-1."
+  },
+  {
+   "name": "eq16",
+   "tex": "e^{W(\\ln a)}<x_2<y_{+}(a),\\qquad y_{+}(a)^{\\,y_{+}(a)-1}=a,\\qquad a>4."
+  },
+  {
+   "name": "eq17",
+   "tex": "z\\;\\leftarrow\\;\\exp\\Bigl(W_0\\bigl(\\ln a+\\operatorname{Log}(z-1)+2\\pi i m\\bigr)\\Bigr),\\qquad m=0,\\pm1,\\pm2,\\dots"
+  }
  ]
 }
