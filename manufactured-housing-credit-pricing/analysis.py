@@ -14,7 +14,7 @@ from statistics import median
 
 from openpyxl import load_workbook
 
-from acquire import CACHE, SOURCES, lar_header, lender_sheet, verify
+from acquire import CACHE, SOURCES, lar_header, lar_stream, lender_sheet, verify
 
 CATEGORIES = ("home_and_land", "chattel", "unknown_collateral")
 PRICE_FIELDS = ("interest_rate", "rate_spread", "income", "loan_amount", "loan_term")
@@ -151,13 +151,24 @@ def analyze(path: Path, lenders: dict[str, Lender]) -> dict:
     groups = {name: Group() for name in CATEGORIES}
     landowners = {name: Group() for name in CATEGORIES}
     unknown_flags: Counter[str] = Counter()
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        reader = csv.DictReader(stream)
-        for row in reader:
-            if None in row or any(value is None for value in row.values()):
-                raise ValueError(f"Malformed CSV row {reader.line_num}")
-            if row["activity_year"] != "2019" or row["construction_method"] != "2":
-                raise ValueError(f"Unexpected year/construction method at row {reader.line_num}")
+    with lar_stream(path) as (stream, delimiter):
+        reader = csv.reader(stream, delimiter=delimiter)
+        header = next(reader)
+        year_index = header.index("activity_year")
+        construction_index = header.index("construction_method")
+        for values in reader:
+            if len(values) != len(header):
+                raise ValueError(f"Malformed LAR row {reader.line_num}")
+            if values[year_index] != "2019":
+                raise ValueError(f"Unexpected year at row {reader.line_num}")
+            construction = values[construction_index]
+            if construction not in {"1", "2"}:
+                raise ValueError(f"Unexpected construction method at row {reader.line_num}")
+            flow["national_input_records"] += 1
+            if construction != "2":
+                # Avoid building dictionaries for millions of site-built rows.
+                continue
+            row = dict(zip(header, values, strict=True))
             if row["action_taken"] not in {"1", "2", "3", "4", "5", "6", "7", "8"}:
                 raise ValueError(f"Invalid action code at row {reader.line_num}")
             flow["input_records"] += 1
@@ -220,7 +231,11 @@ def analyze(path: Path, lenders: dict[str, Lender]) -> dict:
     chattel_primary = sum(filers.values())
     return {
         "activity_year": 2019,
-        "source_scope": "nationwide public browser extract; construction method 2",
+        "source_scope": (
+            "2019 three-year national public LAR; construction method 2 selected locally"
+            if path.suffix.lower() == ".zip"
+            else "local CSV fixture; construction method 2 selected locally"
+        ),
         "population_flow": dict(sorted(flow.items())),
         "uncertain_flag_counts_nonexclusive": dict(sorted(unknown_flags.items())),
         "primary_by_collateral": {k: v.report() for k, v in groups.items()},

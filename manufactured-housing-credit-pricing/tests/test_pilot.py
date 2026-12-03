@@ -1,15 +1,17 @@
 """Deterministic offline tests for acquisition and population definitions."""
 
 import csv
+import io
 import json
 import tempfile
 import unittest
+import zipfile
 from collections import Counter
 from pathlib import Path
 
 from openpyxl import Workbook
 
-from acquire import LAR_FIELDS, SOURCES, acquire, lar_header, receipt_path, sha256_file
+from acquire import LAR_FIELDS, LAR_MEMBER, SOURCES, acquire, lar_header, receipt_path, sha256_file
 from analysis import Lender, analyze, hhi, load_lenders, number
 
 A = "A" * 20
@@ -40,7 +42,48 @@ def write_lar(path: Path, rows: list[dict[str, str]]) -> None:
         writer.writerows(rows)
 
 
+def write_archive(path: Path, rows: list[dict[str, str]]) -> None:
+    """Create the exact static-release layout without any real borrower data."""
+    stream = io.StringIO(newline="")
+    writer = csv.DictWriter(stream, fieldnames=sorted(rows[0]), delimiter="|")
+    writer.writeheader()
+    writer.writerows(rows)
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as zipped:
+        zipped.writestr(LAR_MEMBER, stream.getvalue())
+
+
 class PilotTests(unittest.TestCase):
+    def test_static_archive_matches_csv_and_filters_site_built(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "national.zip"
+            fixture = root / "manufactured.csv"
+            rows = [
+                record(),
+                record(manufactured_home_secured_property_type="1", interest_rate="5"),
+                record(action_taken="3"),
+            ]
+            write_lar(fixture, rows)
+            write_archive(path, [record(construction_method="1", interest_rate="99"), *rows])
+            observed = analyze(path, {})
+            expected = analyze(fixture, {})
+            self.assertEqual(observed["population_flow"]["national_input_records"], 4)
+            self.assertEqual(observed["population_flow"]["input_records"], 3)
+            for key in ("primary_by_collateral", "broad_purchase_originations",
+                        "direct_landowners_by_collateral", "primary_chattel_concentration"):
+                self.assertEqual(observed[key], expected[key])
+
+    def test_archive_rejects_missing_member_and_invalid_zip(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lar.zip"
+            with zipfile.ZipFile(path, "w") as zipped:
+                zipped.writestr("unexpected.txt", "not the LAR")
+            with self.assertRaisesRegex(ValueError, "Expected exactly one"):
+                lar_header(path)
+            path.write_bytes(b"not a zip")
+            with self.assertRaises(zipfile.BadZipFile):
+                lar_header(path)
+
     def test_numeric_and_hhi(self) -> None:
         self.assertIsNone(number("Exempt"))
         self.assertIsNone(number("NaN"))
@@ -96,7 +139,7 @@ class PilotTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 acquire(cache, source)
             path = cache / source.filename
-            write_lar(path, [record()])
+            write_archive(path, [record()])
             receipt = {"filename": source.filename, "url": source.url,
                        "advertised_release": source.release, "bytes": path.stat().st_size,
                        "sha256": sha256_file(path)}

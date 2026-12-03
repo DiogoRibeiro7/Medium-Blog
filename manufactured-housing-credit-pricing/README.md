@@ -10,11 +10,17 @@ models are later stages, not results of this pilot.
 The [data registry proposal](https://github.com/DiogoRibeiro7/data/blob/5bc185d683594ce71241aba4dadf38275c4066e2/docs/hmda-manufactured-housing-source-proposal.md)
 documents the source audit, storage decision and remaining acquisition questions.
 
-* [FFIEC 2019 browser](https://ffiec.cfpb.gov/data-browser/data/2019):
-  nationwide, construction method 2, all reported application outcomes and loan
-  purposes. The publisher identifies the three-year vintage (freeze date
-  2022-12-31). The API response bytes have not yet been verified. This is a
-  **filtered public browser extract**, not a national unfiltered LAR archive.
+* [FFIEC 2019 three-year national LAR](https://ffiec.cfpb.gov/data-publication/three-year-national-loan-level-dataset/2019):
+  official pipe-delimited national ZIP, freeze date 2022-12-31. The exact
+  [download URL](https://s3.amazonaws.com/cfpb-hmda-public/prod/three-year-data/2019/2019_public_lar_three_year_pipe.zip)
+  and member name are documented in the CFPB's own
+  [download script](https://github.com/cfpb/HMDA_Data_Science_Kit/blob/master/download_scripts/download_hmda.sh)
+  and [unzip script](https://github.com/cfpb/HMDA_Data_Science_Kit/blob/master/download_scripts/unzip_and_rename_lar.sh).
+  The previous filtered Data Browser request failed with HTTP 403 in
+  [run 46992130367](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46992130367).
+  Use the separately published national static dataset instead. Stream the
+  named member without extraction; select construction method 2 locally.
+  The source archive bytes have not yet been verified.
 * [Philadelphia Fed Avery File](https://www.philadelphiafed.org/surveys-and-data/consumer-finance-data/home-mortgage-disclosure-act-lender-file):
   2018–2025 XLSX, advertised version 2026-07-15. Use YEAR, LEI, NAMET, ORG and
   NAMEOR only; no tax identifiers or address data in outputs. The Fed's ORG
@@ -29,7 +35,7 @@ documents the source audit, storage decision and remaining acquisition questions
 The registry has no verified compatible HMDA entry as of the source proposal.
 Before live acquisition, check the shared/local analytical catalogue where
 available. Hosted R2 was not accessible during planning. The workflow below
-uses the publisher's documented CSV download interface, not a model API.
+uses the publisher's documented static archive, not the rejected API endpoint.
 No raw LAR records or lender workbook are committed or uploaded as artifacts.
 Review provider terms and use authorized storage only.
 
@@ -59,6 +65,16 @@ structure and publishing the file and receipt. Receipt hashes identify the
 actual response bytes, not a publisher-issued immutable identifier. Compare the
 hashes and source metadata with the operator's approved source inventory before
 using them as article dependency pins. No fake hashes or canonical contracts.
+
+The compressed national LAR download is bounded at 2 GiB and the named
+uncompressed member at 16 GiB. Analysis scans the archive in streaming mode
+and retains only the aggregate state for manufactured housing. The receipt
+pins the original compressed bytes and named member. Full row iteration
+checks the member's ZIP CRC; the row-count flow distinguishes all national
+rows from the manufactured subset. No automatic alternate host or retries
+after access denial. If the public static source is unavailable, obtain an
+authorized reviewed copy from the publisher or a documented archive before
+running again.
 
 ## Population and outcomes
 
