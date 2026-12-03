@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-286 top-level folders: 77 belong to 24 series, 119 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
+286 top-level folders: 77 belong to 24 series, 120 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 32 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -319,6 +319,7 @@ Method studies on public and simulated data.
 - [`statistical-evidence-and-decisions/`](statistical-evidence-and-decisions/) — Statistical evidence and decisions
 - [`synthetic-data-evaluation/`](synthetic-data-evaluation/) — Evaluating synthetic tabular data: fidelity, utility, privacy and valid inference
 - [`tenure-by-age-at-hire/`](tenure-by-age-at-hire/) — How long new hires stay, by age at hire
+- [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
 
 #### Operations and Decisions
 
@@ -465,7 +466,6 @@ Add these folders to `projects.yml`.
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
-- [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
 - [`wealth-debt-demand/`](wealth-debt-demand/) — Wealth, consumption and debt in the euro area, with the United States as benchmark
 
 <!-- projects:end -->
