@@ -32,7 +32,12 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   pilot:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # Validate live acquisition before merging a same-repository source fix.
+    # No secrets and read-only permissions; do not run it for external forks.
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name != 'pull_request' && github.ref == 'refs/heads/main')
     needs: offline
     runs-on: ubuntu-latest
     timeout-minutes: 45

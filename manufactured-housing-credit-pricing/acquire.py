@@ -52,8 +52,9 @@ class Source:
 SOURCES = (
     Source(
         "2019_public_lar_three_year_pipe.zip",
-        # Exact URL in CFPB HMDA_Data_Science_Kit/download_scripts/download_hmda.sh.
-        "https://s3.amazonaws.com/cfpb-hmda-public/prod/three-year-data/2019/"
+        # Current production host and path from the CFPB HMDA frontend.
+        # See README for the pinned frontend configuration and release definition.
+        "https://files.ffiec.cfpb.gov/static-data/three-year/2019/"
         "2019_public_lar_three_year_pipe.zip",
         "2019 three-year national LAR; advertised freeze 2022-12-31",
         2048 * BLOCK_SIZE,

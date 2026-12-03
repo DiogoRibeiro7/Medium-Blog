@@ -12,15 +12,21 @@ documents the source audit, storage decision and remaining acquisition questions
 
 * [FFIEC 2019 three-year national LAR](https://ffiec.cfpb.gov/data-publication/three-year-national-loan-level-dataset/2019):
   official pipe-delimited national ZIP, freeze date 2022-12-31. The exact
-  [download URL](https://s3.amazonaws.com/cfpb-hmda-public/prod/three-year-data/2019/2019_public_lar_three_year_pipe.zip)
-  and member name are documented in the CFPB's own
-  [download script](https://github.com/cfpb/HMDA_Data_Science_Kit/blob/master/download_scripts/download_hmda.sh)
-  and [unzip script](https://github.com/cfpb/HMDA_Data_Science_Kit/blob/master/download_scripts/unzip_and_rename_lar.sh).
-  The previous filtered Data Browser request failed with HTTP 403 in
-  [run 46992130367](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46992130367).
-  Use the separately published national static dataset instead. Stream the
-  named member without extraction; select construction method 2 locally.
-  The source archive bytes have not yet been verified.
+  [download URL](https://files.ffiec.cfpb.gov/static-data/three-year/2019/2019_public_lar_three_year_pipe.zip)
+  is constructed from the current official [production configuration](https://github.com/cfpb/hmda-frontend/blob/74517df860ffe3b8758ddf682a93f112420078b4/src/common/constants/prod-config.json)
+  and [three-year release definition](https://github.com/cfpb/hmda-frontend/blob/74517df860ffe3b8758ddf682a93f112420078b4/src/data-publication/constants/three-year-datasets.jsx).
+  The [file-serving documentation](https://ffiec.cfpb.gov/documentation/api/file-serving/)
+  confirms the new production host. The original archive member name is
+  documented in the CFPB's [unzip script](https://github.com/cfpb/HMDA_Data_Science_Kit/blob/master/download_scripts/unzip_and_rename_lar.sh).
+  The filtered Data Browser request failed with HTTP 403 in
+  [run 46992130367](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46992130367);
+  the legacy direct S3 archive URL also failed with HTTP 403 in
+  [run 47099735252](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47099735252).
+  Use the current separately published national static dataset URL, not
+  repeated attempts against the retired route. Stream the named member
+  without extraction; select construction method 2 locally. The current
+  frontend establishes the intended URL and vintage; it does not establish
+  that an actual download will succeed or that the bytes are verified.
 * [Philadelphia Fed Avery File](https://www.philadelphiafed.org/surveys-and-data/consumer-finance-data/home-mortgage-disclosure-act-lender-file):
   2018–2025 XLSX, advertised version 2026-07-15. Use YEAR, LEI, NAMET, ORG and
   NAMEOR only; no tax identifiers or address data in outputs. The Fed's ORG
@@ -74,7 +80,11 @@ checks the member's ZIP CRC; the row-count flow distinguishes all national
 rows from the manufactured subset. No automatic alternate host or retries
 after access denial. If the public static source is unavailable, obtain an
 authorized reviewed copy from the publisher or a documented archive before
-running again.
+running again. A candidate alternative is the
+[DataLumos V2 preserved HMDA release](https://doi.org/10.3886/E220146V2),
+which lists a 2019 national archive (935.7 MB). The archive's exact vintage,
+inner files, access terms and SHA-256 must be reviewed before any substitution;
+it is not an automatic fallback and no archive bytes have been verified.
 
 ## Population and outcomes
 
@@ -113,9 +123,13 @@ market-power estimate.
   Set BOOKFIG_MEDIA=print for the 117 mm PDF variant.
 
 Outputs are initially CI artifacts, not yet publication-ready committed results.
-The pull request workflow runs offline fixture tests; main/explicit dispatch
-also runs acquisition and analysis. If the provider is unavailable, the live
-job fails visibly. Download failure does not invalidate the offline tests or
+The workflow runs offline fixture tests on all relevant PRs. The live pilot
+also runs on same-repository PRs, as well as main pushes and explicit main
+dispatches. It uses no secrets, read-only repository permissions, and
+publishes only the existing aggregate artifacts. Require the live pilot to
+pass before merging an acquisition fix; do not infer source availability
+from successful fixture tests. External-fork PRs run offline only. If the
+provider is unavailable, the live job fails visibly. Download failure does not invalidate the offline tests or
 supply any substitute empirical results. No public raw data artifacts.
 
 Next: inspect live receipts and outputs; independently verify Berkshire
