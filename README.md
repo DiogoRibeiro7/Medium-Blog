@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-286 top-level folders: 77 belong to 24 series, 120 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 32 not yet sorted.
+287 top-level folders: 77 belong to 24 series, 120 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -456,6 +456,7 @@ Add these folders to `projects.yml`.
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
+- [`psd-name-outlived-party/`](psd-name-outlived-party/) — The PSD: the name and the position
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?
 - [`research/`](research/)
 - [`research-in-data-science/`](research-in-data-science/) — What research means in data science: structural breaks and the reliability of forecasting methods
