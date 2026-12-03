@@ -1,0 +1,58 @@
+name: classico-pass-networks — WhoScored fetch probe
+
+# Can a GitHub-hosted runner get past WhoScored's bot check?
+# Fetches the 2026/27 Clássico into the runner's temp folder, prints a summary and keeps nothing:
+# the files are WhoScored/Opta data and are never committed or uploaded as an artifact.
+
+on:
+  push:
+    branches: [classico-pass-networks]
+    paths:
+      - 'classico-pass-networks/fetch_classicos.py'
+      - '.github/workflows/classico-pass-networks-fetch-probe.yml'
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: 'soccerdata season codes, space separated'
+        default: '2627'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: classico-pass-networks/requirements.txt
+      - name: Virtual display for a non-headless Chrome
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb python3-tk
+      - name: Install dependencies
+        run: python -m pip install -r classico-pass-networks/requirements.txt pyautogui python-xlib
+      - name: Fetch into the runner's temp folder
+        shell: bash  # pipefail, so a failed fetch fails the step despite tee
+        env:
+          SOCCERDATA_DIR: ${{ runner.temp }}/soccerdata
+          SEASONS: ${{ inputs.seasons || '2627' }}
+        run: |
+          google-chrome --version
+          xvfb-run -a --server-args="-screen 0 1920x1080x24" \
+            python classico-pass-networks/fetch_classicos.py --seasons $SEASONS --out "$RUNNER_TEMP/out" \
+            | tee "$RUNNER_TEMP/probe.log"
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### WhoScored fetch probe"
+            if grep -q "^Downloaded:" "$RUNNER_TEMP/probe.log" 2>/dev/null; then
+              echo "A GitHub-hosted runner got through. Nothing was kept."
+              echo '```'; sed -n '/^Downloaded:/,/^$/p' "$RUNNER_TEMP/probe.log"; echo '```'
+            else
+              echo "No match data: WhoScored probably blocked this runner. Run fetch_classicos.py from a home connection instead."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
