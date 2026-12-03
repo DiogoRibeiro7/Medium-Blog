@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-287 top-level folders: 77 belong to 24 series, 120 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
+288 top-level folders: 77 belong to 24 series, 121 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -398,6 +398,7 @@ Prices, labour, taxes, growth and elections.
 Questions about the past, tested on historical records.
 
 - [`battle-numbers/`](battle-numbers/) — Numbers and victory in 660 battles, 1600 to 1982
+- [`detroit-berlin-techno-heritage/`](detroit-berlin-techno-heritage/) — Detroit and Berlin: techno's visitors, money and recognition
 - [`estado-novo-legacy/`](estado-novo-legacy/) — Portugal at the tail of the EU: schooling under the Estado Novo and the income gap, 1900–2025
 - [`ibiza-history/`](ibiza-history/) — Ibiza from 1900 to 2025: population, beds, flights and club tickets
 - [`portugal-rave-decade/`](portugal-rave-decade/) — Portugal's rave decade, 1993-2001: births, young adults and the dated record
