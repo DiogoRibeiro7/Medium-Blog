@@ -77,7 +77,8 @@ def sha256_file(path: Path) -> str:
 
 @contextmanager
 def lar_stream(
-    path: Path, *, archive: bool | None = None
+    path: Path, *, archive: bool | None = None,
+    archive_member: str = LAR_MEMBER, archive_delimiter: str = "|",
 ) -> Iterator[tuple[TextIO, str]]:
     """Read the exact publisher archive member without extracting raw records.
 
@@ -89,10 +90,12 @@ def lar_stream(
         with path.open(encoding="utf-8-sig", newline="") as stream:
             yield stream, ","
         return
+    if archive_delimiter not in {"|", ","}:
+        raise ValueError("Unsupported LAR delimiter")
     with zipfile.ZipFile(path) as zipped:
-        members = [member for member in zipped.infolist() if member.filename == LAR_MEMBER]
+        members = [member for member in zipped.infolist() if member.filename == archive_member]
         if len(members) != 1:
-            raise ValueError(f"Expected exactly one {LAR_MEMBER} in LAR archive")
+            raise ValueError(f"Expected exactly one {archive_member} in LAR archive")
         member = members[0]
         if member.is_dir() or not 0 < member.file_size <= MAX_LAR_UNCOMPRESSED_BYTES:
             raise ValueError("Invalid LAR archive member size")
@@ -100,12 +103,18 @@ def lar_stream(
         with zipped.open(member) as binary, io.TextIOWrapper(
             binary, encoding="utf-8-sig", newline=""
         ) as stream:
-            yield stream, "|"
+            yield stream, archive_delimiter
 
 
-def lar_header(path: Path, *, archive: bool | None = None) -> dict[str, str]:
+def lar_header(
+    path: Path, *, archive: bool | None = None,
+    archive_member: str = LAR_MEMBER, archive_delimiter: str = "|",
+) -> dict[str, str]:
     """Validate the public LAR header and normalize its open-end alias."""
-    with lar_stream(path, archive=archive) as (stream, delimiter):
+    with lar_stream(
+        path, archive=archive, archive_member=archive_member,
+        archive_delimiter=archive_delimiter,
+    ) as (stream, delimiter):
         columns = next(csv.reader(stream, delimiter=delimiter), [])
     if len(set(columns)) != len(columns):
         raise ValueError("Duplicate LAR columns")
