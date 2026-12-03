@@ -117,6 +117,19 @@ class TestMatches(unittest.TestCase):
         self.assertEqual((s["n_events"], s["n_passes"]), (3, 2))
 
 
+class TestCache(unittest.TestCase):
+    def test_purges_only_empty_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "events").mkdir()
+            (root / "tiers.json").write_text("null")
+            (root / "matches.html").write_text("")
+            (root / "events" / "1.json").write_text(json.dumps(MATCH))
+            self.assertEqual(fc.purge_empty_cache(root), 2)
+            self.assertEqual([f.name for f in root.rglob("*") if f.is_file()], ["1.json"])
+            self.assertEqual(fc.purge_empty_cache(root / "missing"), 0)
+
+
 class TestCollect(unittest.TestCase):
     def test_copies_non_empty_matches_and_zips_them(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -4,12 +4,10 @@ name: classico-pass-networks — WhoScored fetch probe
 # Fetches the 2026/27 Clássico into the runner's temp folder, prints a summary and keeps nothing:
 # the files are WhoScored/Opta data and are never committed or uploaded as an artifact.
 
+# First run, 3 Dec 2026: blocked. WhoScored answered with a CAPTCHA and returned no data.
+# Kept as a manual check only.
+
 on:
-  push:
-    branches: [classico-pass-networks]
-    paths:
-      - 'classico-pass-networks/fetch_classicos.py'
-      - '.github/workflows/classico-pass-networks-fetch-probe.yml'
   workflow_dispatch:
     inputs:
       seasons:

@@ -22,9 +22,10 @@ the files stay in `data/` on the machine that fetched them and are never committ
 requested seasons and saves its full match-centre JSON, a `manifest.json` and a zip of both. A match missing from the
 fixture lists can be fetched by URL with `--url`.
 
-WhoScored checks visitors for bots, so the script drives a real Chrome window and works best from a home connection.
-The workflow `classico-pass-networks-fetch-probe.yml` tests whether a GitHub-hosted runner gets through; it fetches the
-2026/27 match, prints a summary and keeps nothing.
+WhoScored checks visitors for bots, so the script drives a real Chrome window and needs a home connection. A
+GitHub-hosted runner does not get through: on 3 December 2026 the manual workflow `classico-pass-networks-fetch-probe.yml`
+was answered with a CAPTCHA and received no data. The workflow fetches into the runner's temp folder and keeps nothing,
+so it can be rerun safely if WhoScored changes its check.
 
 ## Run
 

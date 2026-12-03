@@ -161,6 +161,22 @@ def summarise_match(data: dict) -> dict:
     }
 
 
+def purge_empty_cache(cache_dir: Path) -> int:
+    """Delete cached WhoScored pages that hold no data.
+
+    When the bot check wins, soccerdata caches 'null' and would reuse it on the
+    next call and the next run. Removing those files makes every retry real.
+    """
+    removed = 0
+    if not cache_dir.is_dir():
+        return 0
+    for f in cache_dir.rglob("*"):
+        if f.is_file() and f.suffix in {".json", ".html"} and f.read_bytes().strip() in {b"", b"null"}:
+            f.unlink()
+            removed += 1
+    return removed
+
+
 def close_reader(reader) -> None:
     """Quit the Chrome window a soccerdata reader opened."""
     driver = getattr(reader, "_driver", None)
@@ -274,8 +290,10 @@ def run(args: argparse.Namespace) -> int:
     manifest: list[dict] = []
     files: list[Path] = []
 
+    cache_dir = soccerdata_dir() / "data" / "WhoScored"
     for key in competitions:
         print(f"\n== {key}: seasons {', '.join(args.seasons)}")
+        purge_empty_cache(cache_dir)
         ws = None
         try:
             ws = sd.WhoScored(leagues=key, seasons=args.seasons, headless=args.headless)
@@ -283,6 +301,8 @@ def run(args: argparse.Namespace) -> int:
             _collect(ws, key, schedule, now_utc, args, events_dir, files, manifest)
         except Exception as e:  # noqa: BLE001
             print(f"  skipped {key}: {e}")
+            if purge_empty_cache(cache_dir):
+                print("  (WhoScored returned no data, probably its bot check; empty cache files removed)")
         finally:
             close_reader(ws)
 
