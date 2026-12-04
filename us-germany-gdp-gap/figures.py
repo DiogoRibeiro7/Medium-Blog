@@ -256,7 +256,7 @@ def fig5(r: dict) -> None:
     plt.close(fig)
 
 
-def fig6(r: dict) -> None:
+def fig7(r: dict) -> None:
     fig, ax = plt.subplots(figsize=(8.6, 5.0))
     fig.subplots_adjust(top=0.84, bottom=0.14, right=0.76)
     ax.axhline(0, color=MUTED, lw=0.8)
@@ -277,11 +277,11 @@ def fig6(r: dict) -> None:
     source(
         fig, "Sources: AMECO (autumn 2026), Shiller via Datahub. Static accounting, with no feedback from spending to income. Author's calculations."
     )
-    fig.savefig(OUT / "fig6_level_counterfactuals.png")
+    fig.savefig(OUT / "fig7_level_counterfactuals.png")
     plt.close(fig)
 
 
-def fig7(r: dict) -> None:
+def fig6(r: dict) -> None:
     d = r["contribution"]
     years = np.array(d["years"])
     us_c = 100 * np.array(d["USA"])
@@ -311,7 +311,7 @@ def fig7(r: dict) -> None:
         fig,
         "Sources: AMECO (autumn 2026), OECD share prices and consumer prices. Coefficients from the 1982-2024 US regression. Author's calculations.",
     )
-    fig.savefig(OUT / "fig7_share_price_term.png")
+    fig.savefig(OUT / "fig6_share_price_term.png")
     plt.close(fig)
 
 

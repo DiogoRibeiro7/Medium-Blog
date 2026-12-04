@@ -323,12 +323,23 @@ def main() -> None:
             "gross": gross.loc[START:last].round(4).tolist(),
             "rate": s.loc[START:last].round(3).tolist(),
         }
+    gross_us = methods.saving_counterfactual(m["usa_saving_rate_gross"], m["usa_disp_income"], m["usa_gdp_nominal"], START).loc[START:2024]
+    gross_de = methods.saving_counterfactual(m["deu_saving_rate_gross"], m["deu_disp_income"], m["deu_gdp_nominal"], START).loc[START:2024]
+    print(
+        f"Germany's gross-saving measure peaks at {gross_de.max():+.2f}% of GDP ({gross_de.idxmax()}); US at {gross_us.max():+.2f}% ({gross_us.idxmax()})"
+    )
     cons_share_us = m["usa_cons_nominal"] / m["usa_gdp_nominal"]
     val = methods.valuation_level_effect(cape_sum[0], sh["cape"], START, cons_share_us)
     for y in (2000, 2007, 2009, 2019, 2021, 2022):
         print(f"  CAPE {sh.at[START, 'cape']:.1f} ({START}) -> {sh.at[y, 'cape']:.1f} ({y}): consumption {val.loc[y]:+.2f}% of GDP")
     lo, hi = cape_sum[0] - 1.96 * cape_sum[1], cape_sum[0] + 1.96 * cape_sum[1]
     print(f"Interval for the CAPE elasticity: {lo:.3f} to {hi:.3f}")
+    for name, series in (("US saving-rate measure", gross_us), ("US valuation measure", val.loc[START:2022])):
+        x = series.loc[1995:]
+        share = float(((x >= 1.5) & (x <= 4.5)).mean())
+        print(
+            f"{name}, 1995-{x.index.max()}: between 1.5% and 4.5% of GDP in {share:.0%} of years; min {x.min():+.2f}% ({x.idxmin()}), max {x.max():+.2f}% ({x.idxmax()})"
+        )
     out["valuation"] = {"years": list(range(START, 2023)), "pct_gdp": val.loc[START:2022].round(4).tolist()}
     share24 = float(cons_share_us.loc[2024])
     print(f"Scenarios (CAPE readings are external inputs; elasticity {cape_sum[0]:.4f}; US consumption share of GDP {share24:.3f} in 2024):")
