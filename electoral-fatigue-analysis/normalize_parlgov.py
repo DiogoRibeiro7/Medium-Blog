@@ -10,7 +10,6 @@ import hashlib
 import json
 import sqlite3
 from collections import Counter, defaultdict
-from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -122,7 +121,7 @@ def normalize(connection: sqlite3.Connection) -> tuple[list[dict[str, Any]], dic
 
     result_rows: dict[int, list[sqlite3.Row]] = defaultdict(list)
     for row in query(connection, """
-        SELECT id,election_id,party_id,alliance_id,vote_share,seats
+        SELECT id,election_id,party_id,alliance_id,vote_share,seats,data_json
         FROM election_result ORDER BY election_id,party_id,id
     """):
         result_rows[row["election_id"]].append(row)
@@ -183,13 +182,20 @@ def normalize(connection: sqlite3.Connection) -> tuple[list[dict[str, Any]], dic
             # Mark both the members and target of each alliance relation.
             linked = {r["id"] for r in source if r["alliance_id"] is not None}
             linked.update(r["alliance_id"] for r in source if r["alliance_id"] is not None)
+            # Nested alliance records require a separately reviewed crosswalk.
+            for row in source:
+                if row["data_json"]:
+                    detail = json.loads(row["data_json"])
+                    if isinstance(detail, dict) and detail.get("alliance_alliance_id") is not None:
+                        linked.add(row["id"])
+                        diagnostics["nested_alliance_result_rows"] += 1
             if not linked.issubset({r["id"] for r in source}):
                 raise ValueError("Cross-election alliance reference")
             results = []
             for row in source:
                 p = party(cid, row["party_id"])
                 comparable = (
-                    p["family_id"] not in (12, 27, 200)
+                    p["family_id"] not in (12, 27, 80, 81, 101, 102, 118)
                     and p["name_short"] not in TECHNICAL
                     and row["id"] not in linked
                 )
