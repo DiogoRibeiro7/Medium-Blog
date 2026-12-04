@@ -1,0 +1,181 @@
+US and German GDP: what the dollar chart measures
+Inputs: AMECO autumn 2026 (2026-2028 forecasts), OECD share prices and CPI, OECD financial dashboard, Shiller.
+
+1. The chart's numbers
+----------------------
+1991: US GDP $6.16 trillion, Germany $1.88 trillion (EUR 1.59 trillion at 1.182 dollars per euro); ratio 3.27
+2025: US GDP $30.86 trillion, Germany $5.12 trillion (EUR 4.53 trillion at 1.130 dollars per euro); ratio 6.03
+2026 (Commission forecast): US GDP $32.72 trillion, Germany $5.43 trillion (EUR 4.72 trillion at 1.151 dollars per euro); ratio 6.03
+Ratio at purchasing power standards: 3.67 in 1991, 4.84 in 2025
+GDP per head at purchasing power standards, US / Germany: 1.156 in 1991, 1.181 in 2025
+Real GDP per head (national constant prices), US relative to Germany, 1991 = 1: 1.217 in 2025
+Population: US 253.5 million -> 341.9 million; Germany 80.0 million -> 83.5 million
+Dollars per euro (Deutsche Mark in euro units before 1999): 1991 1.182, low 0.896 (2001), high 1.471 (2008), 2025 1.130
+Dollar ratio range 1991-2025: low 2.95 (1995), high 6.19 (2024)
+Ratio at purchasing power standards, 2000-2026: between 4.34 (2020) and 4.89 (2005)
+Growth 1991-2025: population x1.349 US, x1.044 Germany; GDP deflator x2.124 US, x1.896 Germany
+Year by year (dollar ratio, PPS ratio, dollars per euro unit; dollars per Deutsche Mark before 1999):
+  1991: 3.27, 3.67, 1.182, 0.604 per DM
+  1992: 3.03, 3.72, 1.257, 0.643 per DM
+  1993: 3.30, 3.86, 1.183, 0.605 per DM
+  1994: 3.28, 3.91, 1.209, 0.618 per DM
+  1995: 2.95, 3.96, 1.365, 0.698 per DM
+  1996: 3.22, 4.08, 1.301, 0.665 per DM
+  1997: 3.86, 4.24, 1.129, 0.577 per DM
+  1998: 4.02, 4.34, 1.114, 0.569 per DM
+  1999: 4.35, 4.42, 1.066
+  2000: 5.21, 4.54, 0.924
+  2001: 5.38, 4.48, 0.896
+  2002: 5.20, 4.49, 0.946
+  2003: 4.52, 4.58, 1.131
+  2004: 4.28, 4.66, 1.244
+  2005: 4.51, 4.89, 1.244
+  2006: 4.54, 4.83, 1.256
+  2007: 4.15, 4.77, 1.370
+  2008: 3.88, 4.68, 1.471
+  2009: 4.16, 4.71, 1.395
+  2010: 4.34, 4.63, 1.324
+  2011: 4.08, 4.48, 1.391
+  2012: 4.52, 4.57, 1.284
+  2013: 4.43, 4.56, 1.328
+  2014: 4.44, 4.53, 1.327
+  2015: 5.33, 4.60, 1.109
+  2016: 5.30, 4.42, 1.107
+  2017: 5.19, 4.37, 1.129
+  2018: 5.07, 4.40, 1.180
+  2019: 5.41, 4.35, 1.119
+  2020: 5.39, 4.34, 1.141
+  2021: 5.41, 4.52, 1.182
+  2022: 6.18, 4.47, 1.052
+  2023: 6.05, 4.58, 1.081
+  2024: 6.19, 4.69, 1.082
+  2025: 6.03, 4.84, 1.130
+  2026: 6.03, 4.89, 1.151
+
+2. Decomposition of the change in the dollar ratio, 1991-2025
+-------------------------------------------------------------
+Ratio 3.27 -> 6.03: x1.84, +61.1 log points
+  real_per_head  +19.6 log points, 32.1% of the change
+  population     +25.6 log points, 41.9% of the change
+  prices         +11.4 log points, 18.6% of the change
+  exchange_rate  +4.5 log points, 7.3% of the change
+To 2026 (forecast): total +61.1; real per head +20.2, population +26.0, prices +12.2, exchange rate +2.7
+
+3. Start year and periods
+-------------------------
+From 1991 (ratio 3.27): total +61.1; real per head +19.6, population +25.6, prices +11.4, exchange rate +4.5
+From 1995 (ratio 2.95): total +71.6; real per head +15.3, population +22.2, prices +15.2, exchange rate +18.9
+From 2000 (ratio 5.21): total +14.6; real per head +9.6, population +16.6, prices +8.5, exchange rate -20.2
+From 2002 (ratio 5.20): total +14.8; real per head +10.1, population +14.8, prices +7.7, exchange rate -17.8
+From 2008 (ratio 3.88): total +44.1; real per head +10.9, population +8.2, prices -1.4, exchange rate +26.4
+From 2013 (ratio 4.43): total +30.8; real per head +12.6, population +3.9, prices -1.8, exchange rate +16.1
+From 2019 (ratio 5.41): total +10.9; real per head +11.8, population +1.8, prices -1.8, exchange rate -0.9
+Exchange-rate term across start years 1991-2020: from -23.2 (2001) to +26.4 (2008)
+Real-per-head term across start years 1991-2020: from +4.7 (2005) to +19.6 (1991)
+1991-2007: real GDP per head 2.12%/yr US, 1.45%/yr Germany (gap +0.67); real GDP 3.21% and 1.53%
+2007-2019: real GDP per head 0.91%/yr US, 1.15%/yr Germany (gap -0.24); real GDP 1.67% and 1.28%
+2019-2025: real GDP per head 1.85%/yr US, -0.12%/yr Germany (gap +1.97); real GDP 2.41% and 0.14%
+1991-2025: real GDP per head 1.65%/yr US, 1.07%/yr Germany (gap +0.58); real GDP 2.53% and 1.20%
+
+4. Household balance sheets (OECD financial dashboard, % of gross disposable income unless a share)
+---------------------------------------------------------------------------------------------------
+USA 1995: deposits 12.7% of financial assets, equity 32.9%, funds 7.7%, pensions 28.5%, life insurance 6.4%; financial assets 412% of income, equity and funds 167% of income, net worth 448%, debt 90%
+USA 2007: deposits 11.4% of financial assets, equity 34.3%, funds 12.1%, pensions 26.8%, life insurance 6.3%; financial assets 504% of income, equity and funds 234% of income, net worth 520%, debt 136%
+USA 2024: deposits 11.0% of financial assets, equity 41.0%, funds 14.6%, pensions 22.2%, life insurance 5.0%; financial assets 576% of income, equity and funds 320% of income, net worth 634%, debt 92%
+DEU 1995: deposits 44.2% of financial assets, equity 11.5%, funds 7.4%, pensions 10.9%, life insurance 13.6%; financial assets 203% of income, equity and funds 38% of income, net worth 295%, debt 92%
+DEU 2007: deposits 35.7% of financial assets, equity 13.6%, funds 10.6%, pensions 12.0%, life insurance 15.7%; financial assets 269% of income, equity and funds 65% of income, net worth 373%, debt 94%
+DEU 2024: deposits 36.7% of financial assets, equity 19.9%, funds 13.5%, pensions 13.4%, life insurance 13.4%; financial assets 330% of income, equity and funds 110% of income, net worth 513%, debt 75%
+DEU 2025: deposits 36.4% of financial assets, equity 20.1%, funds 14.5%, pensions 13.2%, life insurance 12.7%; financial assets 335% of income, equity and funds 116% of income, net worth nan%, debt 74%
+USA 2024: pension and life insurance entitlements 27.2% of financial assets
+DEU 2024: pension and life insurance entitlements 26.7% of financial assets
+DEU equity share of financial assets: 10.3% in 2015, 15.6% in 2016
+Equity and funds to income, US / Germany: 4.4 times in 1995, 2.9 times in 2024
+A 10% fall in share prices in 2024 removes about 32% of a year's disposable income from USA households' directly held equity and funds
+A 10% fall in share prices in 2024 removes about 11% of a year's disposable income from DEU households' directly held equity and funds
+
+5. Real consumption growth on real disposable income growth and real share price changes (HAC, 2 lags)
+------------------------------------------------------------------------------------------------------
+US (1982-2024, n=43): income 0.147 (se 0.199); share prices same year 0.0700 (se 0.0237), previous year 0.0339 (se 0.0121); sum 0.1039 (se 0.0288, t 3.6); R2 0.33
+Germany (1982-2024, n=43): income 0.847 (se 0.112); share prices same year 0.0028 (se 0.0103), previous year 0.0008 (se 0.0086); sum 0.0036 (se 0.0079, t 0.5); R2 0.48
+US (1972-2024, n=53): income 0.284 (se 0.216); share prices same year 0.0597 (se 0.0186), previous year 0.0281 (se 0.0121); sum 0.0877 (se 0.0236, t 3.7); R2 0.36
+US (1992-2024, n=33): income 0.024 (se 0.216); share prices same year 0.0785 (se 0.0360), previous year 0.0295 (se 0.0185); sum 0.1080 (se 0.0332, t 3.3); R2 0.33
+Germany (1992-2024, n=33): income 1.155 (se 0.296); share prices same year 0.0013 (se 0.0124), previous year 0.0051 (se 0.0080); sum 0.0064 (se 0.0091, t 0.7); R2 0.38
+Checks:
+  US without 2020-2021 (1982-2024, n=41): income 0.277 (se 0.168); share prices same year 0.0472 (se 0.0159), previous year 0.0351 (se 0.0144); sum 0.0823 (se 0.0195, t 4.2); R2 0.48
+  Germany without 2020-2021 (1982-2024, n=41): income 0.766 (se 0.061); share prices same year -0.0005 (se 0.0116), previous year -0.0001 (se 0.0087); sum -0.0006 (se 0.0086, t -0.1); R2 0.67
+  US, December-to-December prices (1982-2024, n=43): income 0.166 (se 0.193); share prices same year 0.0230 (se 0.0096), previous year 0.0420 (se 0.0118); sum 0.0651 (se 0.0175, t 3.7); R2 0.19
+  Germany, December-to-December prices (1982-2024, n=43): income 0.875 (se 0.141); share prices same year 0.0032 (se 0.0067), previous year -0.0040 (se 0.0075); sum -0.0008 (se 0.0105, t -0.1); R2 0.48
+  Germany on US share prices (1982-2024, n=43): income 0.813 (se 0.111); share prices same year 0.0074 (se 0.0138), previous year 0.0102 (se 0.0142); sum 0.0176 (se 0.0142, t 1.2); R2 0.48
+Implied US spending per dollar of share wealth: 4.0 cents (equity and funds, 2.27 x income), 2.5 cents (adding all pension entitlements, 3.63 x income); consumption / disposable income 0.89
+
+6. US consumption on valuation (CAPE) and ten-year real earnings (Shiller), 1972-2022
+-------------------------------------------------------------------------------------
+US, Shiller real price (1972-2022, n=51): income 0.301 (se 0.224); share prices same year 0.0440 (se 0.0148), previous year 0.0257 (se 0.0139); sum 0.0698 (se 0.0222, t 3.1); R2 0.31
+Split (n=51, R2 0.36): CAPE same year 0.0454 (se 0.0161), previous 0.0358 (se 0.0184), sum 0.0811 (se 0.0287); ten-year earnings sum -0.0830 (se 0.1010); income 0.288
+Variance of yearly log changes, 1972-2022: CAPE 0.0190, ten-year earnings 0.0010 (ratio 19)
+  CAPE 1991: 17.9
+  CAPE 1999: 42.1
+  CAPE 2000: 41.7
+  CAPE 2002: 25.9
+  CAPE 2007: 26.8
+  CAPE 2009: 16.9
+  CAPE 2019: 29.4
+  CAPE 2021: 36.8
+  CAPE 2022: 31.0
+
+7. Consumption growth associated with share prices, and its contribution to GDP growth
+--------------------------------------------------------------------------------------
+1992-2000 (9 yrs): US real share prices +90.3 log points; share-price term +0.69 pp of US GDP growth a year (Germany +0.02); real GDP growth US 3.77%, Germany 1.66%; per head gap +1.11 pp
+2001-2007 (7 yrs): US real share prices +16.3 log points; share-price term +0.13 pp of US GDP growth a year (Germany -0.00); real GDP growth US 2.49%, Germany 1.36%; per head gap +0.10 pp
+2008-2019 (12 yrs): US real share prices +7.8 log points; share-price term +0.07 pp of US GDP growth a year (Germany +0.00); real GDP growth US 1.67%, Germany 1.28%; per head gap -0.24 pp
+2020-2024 (5 yrs): US real share prices +15.5 log points; share-price term +0.15 pp of US GDP growth a year (Germany -0.00); real GDP growth US 2.43%, Germany 0.12%; per head gap +2.06 pp
+1992-2024 (33 yrs): US real share prices +130.0 log points; share-price term +0.26 pp of US GDP growth a year (Germany +0.00); real GDP growth US 2.53%, Germany 1.22%; per head gap +0.55 pp
+
+8. Level counterfactuals, % of GDP
+----------------------------------
+USA: gross saving rate 14.0% in 1991, min 8.3% (2005), 11.6% in 2024; net 9.2% -> 5.7% (min 2.3% in 2005)
+  2005: spending above the 1991 gross saving rate +4.22% of GDP (net saving rate and net income +4.75%)
+  2007: spending above the 1991 gross saving rate +3.93% of GDP (net saving rate and net income +4.56%)
+  2019: spending above the 1991 gross saving rate +0.75% of GDP (net saving rate and net income +1.22%)
+  2024: spending above the 1991 gross saving rate +1.87% of GDP (net saving rate and net income +2.56%)
+DEU: gross saving rate 18.1% in 1991, min 15.5% (2000), 19.6% in 2024; net 12.9% -> 11.0% (min 9.4% in 2013)
+  2005: spending above the 1991 gross saving rate +1.21% of GDP (net saving rate and net income +1.51%)
+  2007: spending above the 1991 gross saving rate +0.84% of GDP (net saving rate and net income +1.33%)
+  2019: spending above the 1991 gross saving rate +0.28% of GDP (net saving rate and net income +1.49%)
+  2024: spending above the 1991 gross saving rate -0.95% of GDP (net saving rate and net income +1.12%)
+Germany's gross-saving measure peaks at +1.75% of GDP (2000); US at +4.22% (2005)
+  CAPE 17.9 (1991) -> 41.7 (2000): consumption +4.52% of GDP
+  CAPE 17.9 (1991) -> 26.8 (2007): consumption +2.21% of GDP
+  CAPE 17.9 (1991) -> 16.9 (2009): consumption -0.32% of GDP
+  CAPE 17.9 (1991) -> 29.4 (2019): consumption +2.70% of GDP
+  CAPE 17.9 (1991) -> 36.8 (2021): consumption +3.96% of GDP
+  CAPE 17.9 (1991) -> 31.0 (2022): consumption +3.01% of GDP
+Interval for the CAPE elasticity: 0.025 to 0.137
+US saving-rate measure, 1995-2024: between 1.5% and 4.5% of GDP in 83% of years; min -5.55% (2020), max +4.22% (2005)
+US valuation measure, 1995-2022: between 1.5% and 4.5% of GDP in 68% of years; min -0.32% (2009), max +4.52% (2000)
+Scenarios (CAPE readings are external inputs; elasticity 0.0811; US consumption share of GDP 0.675 in 2024):
+  1991 level 17.9 -> 40: consumption +4.40% of GDP
+  40 -> 27.9 (twenty-year average): consumption -1.97% of GDP (interval -3.34 to -0.61)
+  40 -> 17.0 (long-run average): consumption -4.68% of GDP (interval -7.93 to -1.44)
+
+9. Years when real share prices fell (annual averages): consumption against each country's model
+------------------------------------------------------------------------------------------------
+United States, falls of more than 10 log points, model 1972-2024:
+1973: real share prices -10.7 log points; US consumption +4.8% (model +3.2%, surprise +1.6 pp); US household debt change over the five years before n/a; German consumption +2.8%
+1974: real share prices -37.1 log points; US consumption -0.8% (model -0.8%, surprise +0.0 pp); US household debt change over the five years before n/a; German consumption -0.2%
+1982: real share prices -13.2 log points; US consumption +1.5% (model +1.6%, surprise -0.1 pp); US household debt change over the five years before n/a; German consumption -1.0%
+1988: real share prices -11.6 log points; US consumption +4.1% (model +3.0%, surprise +1.1 pp); US household debt change over the five years before n/a; German consumption +2.6%
+2002: real share prices -15.3 log points; US consumption +2.5% (model +1.7%, surprise +0.8 pp); US household debt change over the five years before +10 points of income; German consumption -0.6%
+2008: real share prices -22.0 log points; US consumption +0.1% (model +1.4%, surprise -1.2 pp); US household debt change over the five years before +29 points of income; German consumption +0.1%
+2009: real share prices -27.4 log points; US consumption -1.3% (model -0.3%, surprise -1.0 pp); US household debt change over the five years before +15 points of income; German consumption +0.4%
+2022: real share prices -12.4 log points; US consumption +2.9% (model +0.2%, surprise +2.7 pp); US household debt change over the five years before -8 points of income; German consumption +6.1%
+US model 1972-2024: residual standard deviation 1.59 pp
+Germany, falls of more than 20 log points, model 1982-2024:
+2001: German real share prices -30.1 log points; German consumption +1.0% (model +2.0%), real disposable income +2.2%
+2002: German real share prices -28.0 log points; German consumption -0.6% (model -0.4%), real disposable income -0.6%
+2003: German real share prices -26.5 log points; German consumption +0.7% (model +0.9%), real disposable income +1.0%
+2008: German real share prices -25.4 log points; German consumption +0.1% (model +0.3%), real disposable income +0.2%
+2009: German real share prices -28.8 log points; German consumption +0.4% (model -0.1%), real disposable income -0.2%
+2022: German real share prices -22.3 log points; German consumption +6.1% (model +2.2%), real disposable income +2.5%
+Real share prices 1991 -> 2024 (annual averages): US x3.67, Germany x2.16
+Monthly series end 2025-12; US annual average for 2025 unavailable: 11 of 12 months

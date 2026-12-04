@@ -1,0 +1,75 @@
+name: Reproduce us-germany-gdp-gap
+
+on:
+  pull_request:
+    paths:
+      - 'us-germany-gdp-gap/**'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/oecd-share-prices-bond-yields-cpi.json'
+      - 'data_sources/oecd-household-balance-sheets-usa-deu-2026-12-04.json'
+      - 'data_sources/shiller-sp-composite-monthly.json'
+      - '.github/workflows/us-germany-gdp-gap.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'us-germany-gdp-gap/**'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/oecd-share-prices-bond-yields-cpi.json'
+      - 'data_sources/oecd-household-balance-sheets-usa-deu-2026-12-04.json'
+      - 'data_sources/shiller-sp-composite-monthly.json'
+      - '.github/workflows/us-germany-gdp-gap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: us-germany-gdp-gap
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: us-germany-gdp-gap/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned input files
+        # Every file is read from a registry snapshot or a mirror at a fixed commit, so the bytes cannot change.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=us-germany-gdp-gap/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_three_rulers fig2_decomposition_path fig3_start_year fig4_household_exposure fig5_consumption_share_prices fig6_share_price_term fig7_level_counterfactuals; do
+            test -s "publication_figures/$f.png"
+          done
