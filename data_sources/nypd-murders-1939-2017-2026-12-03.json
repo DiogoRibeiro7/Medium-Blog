@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset": "nypd-murders-1939-2017-2026-12-03",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "83ac6af93292f7520abaeb4c4d637ae31295fad3",
+  "record": "datasets/nypd-murders-1939-2017-2026-12-03/metadata.yaml",
+  "folder": "new-york-dance-clubs",
+  "target": "new-york-dance-clubs/data",
+  "files": [
+    {
+      "path": "raw/nypd_murders_1939_2017.csv",
+      "sha256": "0a7dd7a4435f521a4df866d621f362d28f700f1aa93065faf75c27697200007d",
+      "bytes": 1759,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/83ac6af93292f7520abaeb4c4d637ae31295fad3/datasets/nypd-murders-1939-2017-2026-12-03/raw/nypd_murders_1939_2017.csv"
+    }
+  ]
+}

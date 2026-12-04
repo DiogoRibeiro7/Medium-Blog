@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "dataset": "new-york-dance-clubs-1977-2018-2026-12-03",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "83ac6af93292f7520abaeb4c4d637ae31295fad3",
+  "record": "datasets/new-york-dance-clubs-1977-2018-2026-12-03/metadata.yaml",
+  "folder": "new-york-dance-clubs",
+  "target": "new-york-dance-clubs/data",
+  "files": [
+    {
+      "path": "raw/venues.csv",
+      "sha256": "8f78b9926ca4fa80d38e3cc992cb177dd5c93dc849e89e7f0573b4d089f66dfb",
+      "bytes": 6885,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/83ac6af93292f7520abaeb4c4d637ae31295fad3/datasets/new-york-dance-clubs-1977-2018-2026-12-03/raw/venues.csv"
+    },
+    {
+      "path": "raw/events.csv",
+      "sha256": "e3de87de5dae7aab5b1c10a31401320ccb53d2a41a5a834961f73163cafc7d78",
+      "bytes": 4750,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/83ac6af93292f7520abaeb4c4d637ae31295fad3/datasets/new-york-dance-clubs-1977-2018-2026-12-03/raw/events.csv"
+    },
+    {
+      "path": "raw/reported_figures.csv",
+      "sha256": "0d27562caf526624fda5d8f0ca252eeebb0071ececcb829dceb43bf7f85da4e3",
+      "bytes": 3182,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/83ac6af93292f7520abaeb4c4d637ae31295fad3/datasets/new-york-dance-clubs-1977-2018-2026-12-03/raw/reported_figures.csv"
+    }
+  ]
+}
