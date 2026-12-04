@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-household-balance-sheets-usa-deu-2026-12-04",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "d68dc8eb604aff70e1b153fef0da6ad72a7b160c",
+  "record": "datasets/oecd-household-balance-sheets-usa-deu-2026-12-04/metadata.yaml",
+  "folder": "us-germany-gdp-gap",
+  "target": "us-germany-gdp-gap/data/oecd-household-balance-sheets-usa-deu-2026-12-04",
+  "retrieved": "2026-12-04",
+  "note": "One OECD SDMX-CSV response (financial dashboard DSD_FIN_DASH@DF_FIN_DASH, every measure, United States and Germany, 1995-2025), stored in the data registry and read at a fixed commit, so an OECD revision cannot change this run.",
+  "files": [
+    {
+      "path": "raw/financial_dashboard_usa_deu.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d68dc8eb604aff70e1b153fef0da6ad72a7b160c/datasets/oecd-household-balance-sheets-usa-deu-2026-12-04/raw/financial_dashboard_usa_deu.csv",
+      "bytes": 1416586,
+      "sha256": "6f0018133b56308a871ef664151c5f5a270cca318b919618e32901b897b8f661"
+    }
+  ],
+  "consumers": [
+    "us-germany-gdp-gap/fetch.py",
+    "us-germany-gdp-gap/panel.py"
+  ]
+}
