@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-288 top-level folders: 77 belong to 24 series, 121 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
+289 top-level folders: 77 belong to 24 series, 122 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -401,6 +401,7 @@ Questions about the past, tested on historical records.
 - [`detroit-berlin-techno-heritage/`](detroit-berlin-techno-heritage/) — Detroit and Berlin: techno's visitors, money and recognition
 - [`estado-novo-legacy/`](estado-novo-legacy/) — Portugal at the tail of the EU: schooling under the Estado Novo and the income gap, 1900–2025
 - [`ibiza-history/`](ibiza-history/) — Ibiza from 1900 to 2025: population, beds, flights and club tickets
+- [`new-york-dance-clubs/`](new-york-dance-clubs/) — New York dance clubs, 1987-2001: venues, murders and rents
 - [`portugal-rave-decade/`](portugal-rave-decade/) — Portugal's rave decade, 1993-2001: births, young adults and the dated record
 
 #### Science and Mathematics
