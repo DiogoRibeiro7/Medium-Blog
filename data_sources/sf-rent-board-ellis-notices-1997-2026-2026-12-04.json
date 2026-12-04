@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset": "sf-rent-board-ellis-notices-1997-2026-2026-12-04",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "d0b18df8f643aa6e95cd330d8f0ea77656564106",
+  "record": "datasets/sf-rent-board-ellis-notices-1997-2026-2026-12-04/metadata.yaml",
+  "folder": "san-francisco-dance-floor",
+  "target": "san-francisco-dance-floor/data",
+  "files": [
+    {
+      "path": "raw/sf_eviction_notices_1997_2026.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d0b18df8f643aa6e95cd330d8f0ea77656564106/datasets/sf-rent-board-ellis-notices-1997-2026-2026-12-04/raw/sf_eviction_notices_1997_2026.csv",
+      "bytes": 7005,
+      "sha256": "333e6ac46523610ea637e85e5a6c45853c5a47496b338972154c9829ca419a81"
+    }
+  ]
+}

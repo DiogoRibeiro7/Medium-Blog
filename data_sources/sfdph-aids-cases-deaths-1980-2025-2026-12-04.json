@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "dataset": "sfdph-aids-cases-deaths-1980-2025-2026-12-04",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "d0b18df8f643aa6e95cd330d8f0ea77656564106",
+  "record": "datasets/sfdph-aids-cases-deaths-1980-2025-2026-12-04/metadata.yaml",
+  "folder": "san-francisco-dance-floor",
+  "target": "san-francisco-dance-floor/data",
+  "files": [
+    {
+      "path": "raw/sf_aids_by_year_1980_2025.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d0b18df8f643aa6e95cd330d8f0ea77656564106/datasets/sfdph-aids-cases-deaths-1980-2025-2026-12-04/raw/sf_aids_by_year_1980_2025.csv",
+      "bytes": 879,
+      "sha256": "5f32ceb5c1c7cecddc1f38931c91bf70fea2d5a951f24528aefd6ecf5cd77a7f"
+    }
+  ]
+}
