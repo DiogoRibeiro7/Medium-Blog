@@ -123,6 +123,19 @@ def main() -> None:
     )
     r = m.loc[START:END, "ratio_usd"]
     print(f"Dollar ratio range {START}-{END}: low {r.min():.2f} ({r.idxmin()}), high {r.max():.2f} ({r.idxmax()})")
+    pps_since = m.loc[2000:2026, "ratio_pps"]
+    print(
+        f"Ratio at purchasing power standards, 2000-2026: between {pps_since.min():.2f} ({pps_since.idxmin()}) and {pps_since.max():.2f} ({pps_since.idxmax()})"
+    )
+    print(
+        f"Growth {START}-{END}: population x{m.at[END, 'usa_population'] / m.at[START, 'usa_population']:.3f} US, "
+        f"x{m.at[END, 'deu_population'] / m.at[START, 'deu_population']:.3f} Germany; GDP deflator x{m.at[END, 'usa_gdp_deflator'] / m.at[START, 'usa_gdp_deflator']:.3f} US, "
+        f"x{m.at[END, 'deu_gdp_deflator'] / m.at[START, 'deu_gdp_deflator']:.3f} Germany"
+    )
+    print("Year by year (dollar ratio, PPS ratio, dollars per euro unit; dollars per Deutsche Mark before 1999):")
+    for t in range(START, 2027):
+        dm = f", {m.at[t, 'usd_per_deu'] / 1.95583:.3f} per DM" if t < 1999 else ""
+        print(f"  {t}: {m.at[t, 'ratio_usd']:.2f}, {m.at[t, 'ratio_pps']:.2f}, {m.at[t, 'usd_per_deu']:.3f}{dm}")
     out["ratios"] = {
         "years": list(range(START, 2027)),
         "usd": m.loc[START:2026, "ratio_usd"].round(4).tolist(),
@@ -191,6 +204,12 @@ def main() -> None:
                 f"pensions {x['pension_share']:.1f}%, life insurance {x['life_share']:.1f}%; financial assets {x['fin_assets_to_income']:.0f}% of income, "
                 f"equity and funds {x['equity_funds_to_income']:.0f}% of income, net worth {x['net_worth_to_income']:.0f}%, debt {x['debt_to_income']:.0f}%"
             )
+    for area in ("USA", "DEU"):
+        x = hh.loc[2024, area]
+        print(f"{area} 2024: pension and life insurance entitlements {x['pension_share'] + x['life_share']:.1f}% of financial assets")
+    print(
+        f"DEU equity share of financial assets: {hh.at[2015, ('DEU', 'equity_share')]:.1f}% in 2015, {hh.at[2016, ('DEU', 'equity_share')]:.1f}% in 2016"
+    )
     eu = hh[("USA", "equity_funds_to_income")]
     ed = hh[("DEU", "equity_funds_to_income")]
     print(
