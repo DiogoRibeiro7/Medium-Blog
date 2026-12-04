@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-289 top-level folders: 77 belong to 24 series, 122 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 33 not yet sorted.
+290 top-level folders: 77 belong to 24 series, 122 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -469,6 +469,7 @@ Add these folders to `projects.yml`.
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
+- [`us-germany-gdp-gap/`](us-germany-gdp-gap/) — US and German GDP since 1991: decomposing the dollar ratio and testing the stock-market channel
 - [`wealth-debt-demand/`](wealth-debt-demand/) — Wealth, consumption and debt in the euro area, with the United States as benchmark
 
 <!-- projects:end -->
