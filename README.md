@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-290 top-level folders: 77 belong to 24 series, 122 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
+291 top-level folders: 77 belong to 24 series, 123 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -403,6 +403,7 @@ Questions about the past, tested on historical records.
 - [`ibiza-history/`](ibiza-history/) — Ibiza from 1900 to 2025: population, beds, flights and club tickets
 - [`new-york-dance-clubs/`](new-york-dance-clubs/) — New York dance clubs, 1987-2001: venues, murders and rents
 - [`portugal-rave-decade/`](portugal-rave-decade/) — Portugal's rave decade, 1993-2001: births, young adults and the dated record
+- [`san-francisco-dance-floor/`](san-francisco-dance-floor/) — San Francisco dance floors, 1977-2025: AIDS deaths, rents, Ellis Act evictions and the desert
 
 #### Science and Mathematics
 
