@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "san-francisco-dance-floor-1966-2025-2026-12-04",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "d0b18df8f643aa6e95cd330d8f0ea77656564106",
+  "record": "datasets/san-francisco-dance-floor-1966-2025-2026-12-04/metadata.yaml",
+  "folder": "san-francisco-dance-floor",
+  "target": "san-francisco-dance-floor/data",
+  "files": [
+    {
+      "path": "raw/venues.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d0b18df8f643aa6e95cd330d8f0ea77656564106/datasets/san-francisco-dance-floor-1966-2025-2026-12-04/raw/venues.csv",
+      "bytes": 4564,
+      "sha256": "2f24ed976eb7c701e043da777e5ddb39e53ee179be84a80e72bbd991b2cdd634"
+    },
+    {
+      "path": "raw/events.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d0b18df8f643aa6e95cd330d8f0ea77656564106/datasets/san-francisco-dance-floor-1966-2025-2026-12-04/raw/events.csv",
+      "bytes": 6698,
+      "sha256": "abef6c1f90dfb3691205992a0f10c687b828725116055d969d65167c440ce215"
+    },
+    {
+      "path": "raw/burning_man_population.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d0b18df8f643aa6e95cd330d8f0ea77656564106/datasets/san-francisco-dance-floor-1966-2025-2026-12-04/raw/burning_man_population.csv",
+      "bytes": 3226,
+      "sha256": "2a25c3a6f6530fd79ce7f7fcafe73d80f01230161839d51f6a25acf0ff755db0"
+    },
+    {
+      "path": "raw/reported_figures.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d0b18df8f643aa6e95cd330d8f0ea77656564106/datasets/san-francisco-dance-floor-1966-2025-2026-12-04/raw/reported_figures.csv",
+      "bytes": 2056,
+      "sha256": "4f7bf1e1811536494623b0101caf472441eb1dcc5c5abe693ea59d00ec14551a"
+    }
+  ]
+}

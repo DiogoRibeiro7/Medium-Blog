@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "dataset": "bls-cpi-rent-us-metros",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "547c25d42b5607c6c29fc60918b8fb74b42d5b2e",
+  "record": "datasets/bls-cpi-rent-us-metros/metadata.yaml",
+  "folder": "san-francisco-dance-floor",
+  "target": "san-francisco-dance-floor/data",
+  "files": [
+    {
+      "path": "raw/CPIAUCNS.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/547c25d42b5607c6c29fc60918b8fb74b42d5b2e/datasets/bls-cpi-rent-us-metros/raw/CPIAUCNS.csv",
+      "bytes": 24922,
+      "sha256": "2f72ee1766c487a1ab631bfcf161ef6743858e59a331b57da36d89c5496f7fa0"
+    },
+    {
+      "path": "raw/CUUR0000SEHA.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/547c25d42b5607c6c29fc60918b8fb74b42d5b2e/datasets/bls-cpi-rent-us-metros/raw/CUUR0000SEHA.csv",
+      "bytes": 22961,
+      "sha256": "62795a0ad3241321ea98ce53732950e2ba35551ff044699749f2ef088f6376ba"
+    },
+    {
+      "path": "raw/CUUSA422SEHA.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/547c25d42b5607c6c29fc60918b8fb74b42d5b2e/datasets/bls-cpi-rent-us-metros/raw/CUUSA422SEHA.csv",
+      "bytes": 1626,
+      "sha256": "b24494606a4f34cf582174a581c8001ceec1245428fca182e556ae13a95113d9"
+    }
+  ]
+}
