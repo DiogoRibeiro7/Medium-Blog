@@ -73,13 +73,14 @@ pilot; do not report an economic model from that output.
 
 ## Reproduction
 
-After canonical registration, use the
-[manual pilot workflow](../.github/workflows/electoral-fatigue-pilot.yml)
-with the exact **merged** registry commit containing both canonical
-datasets. The workflow checks the Git checkout and original file hashes,
+The [pilot workflow](../.github/workflows/electoral-fatigue-pilot.yml)
+now runs on relevant PRs and supports manual dispatch, using the exact
+merged registry commit `b05ff640b1cd94121822be4b7b1b8b0322ca3fb0` containing
+both canonical datasets. The workflow checks the Git checkout and original file hashes,
 runs the tests and produces normalized.json, panel.csv, audit.json,
 source-audit.json and the exact registry and companion commit IDs. It
-does not publish a dataset, fit a regression or generate article claims.
+also generates audited descriptive tables; it does not publish a dataset,
+fit a regression or establish causal claims.
 
 Local equivalent, using a verified canonical checkout or cached original
 files with the same hashes:
@@ -93,12 +94,10 @@ python normalize_parlgov.py \
   --output /path/to/new-pilot-directory
 ```
 
-The registry's registration implementation [PR #346](https://github.com/DiogoRibeiro7/data/pull/346)
-is merged and passed staged registration validation. At the time of this
-adapter PR the actual canonical registration branch was absent; the pilot
-workflow therefore remains manually gated on a real registry commit.
-The source inspection was performed on the recovered artifact, but no
-empirical pilot output or fitted result has been produced by this adapter
-yet. Review missingness, formation-link exceptions and institutional/party
+Canonical registration [PR #350](https://github.com/DiogoRibeiro7/data/pull/350)
+is merged and passed validation. The pilot workflow uses that exact merged
+snapshot without new external acquisition. Source inspection was performed
+on the recovered artifact; review the first complete empirical workflow
+output before accepting its descriptive results. Review missingness, formation-link exceptions and institutional/party
 coding before treating the output as evidence. Register a canonical
 consumer only after a verified run and actual immutable registry commit.
