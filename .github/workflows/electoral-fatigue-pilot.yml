@@ -1,15 +1,17 @@
 name: Electoral fatigue - canonical ParlGov pilot
 
 on:
+  pull_request:
+    paths:
+      - "electoral-fatigue-analysis/**"
+      - ".github/workflows/electoral-fatigue-pilot.yml"
   workflow_dispatch:
-    inputs:
-      registry_commit:
-        description: "Exact merged data registry commit containing ParlGov and WDI snapshots"
-        required: true
-        type: string
 
 permissions:
   contents: read
+
+env:
+  REGISTRY_COMMIT: b05ff640b1cd94121822be4b7b1b8b0322ca3fb0
 
 jobs:
   pilot:
@@ -17,15 +19,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Validate registry pin
-        env:
-          REGISTRY_COMMIT: ${{ inputs.registry_commit }}
-        run: |
-          [[ "$REGISTRY_COMMIT" =~ ^[0-9a-f]{40}$ ]]
       - uses: actions/checkout@v4
         with:
           repository: DiogoRibeiro7/data
-          ref: ${{ inputs.registry_commit }}
+          ref: ${{ env.REGISTRY_COMMIT }}
           path: registry-inputs
           sparse-checkout: |
             datasets/parlgov-2024-v1
@@ -34,8 +31,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Confirm checked-out source identity
-        env:
-          REGISTRY_COMMIT: ${{ inputs.registry_commit }}
         run: |
           test "$(git -C registry-inputs rev-parse HEAD)" = "$REGISTRY_COMMIT"
           test -f registry-inputs/datasets/parlgov-2024-v1/metadata.yaml
@@ -44,8 +39,6 @@ jobs:
         working-directory: electoral-fatigue-analysis
         run: python -m unittest discover -s tests -v
       - name: Build source-coded pilot with pinned canonical inputs
-        env:
-          REGISTRY_COMMIT: ${{ inputs.registry_commit }}
         run: |
           python electoral-fatigue-analysis/normalize_parlgov.py \
             --database registry-inputs/datasets/parlgov-2024-v1/raw/parlgov-experimental.db \
@@ -54,7 +47,13 @@ jobs:
           printf '%s\n' "$REGISTRY_COMMIT" > "$RUNNER_TEMP/parlgov-pilot/registry-commit.txt"
           git rev-parse HEAD > "$RUNNER_TEMP/parlgov-pilot/companion-commit.txt"
           cat "$RUNNER_TEMP/parlgov-pilot/audit.json"
-      - uses: actions/upload-artifact@v4
+      - name: Reconcile empirical coverage and generate descriptive evidence
+        run: |
+          python electoral-fatigue-analysis/describe_pilot.py \
+            --pilot "$RUNNER_TEMP/parlgov-pilot" \
+            --output "$RUNNER_TEMP/parlgov-pilot/descriptive"
+      - name: Upload validated panel and descriptive tables
+        uses: actions/upload-artifact@v4
         with:
           name: parlgov-pilot-panel
           path: ${{ runner.temp }}/parlgov-pilot/
