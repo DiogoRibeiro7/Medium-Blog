@@ -5,7 +5,18 @@ on:
     paths:
       - "electoral-fatigue-analysis/**"
       - ".github/workflows/electoral-fatigue-pilot.yml"
+  push:
+    branches: [main]
+    paths:
+      - "electoral-fatigue-analysis/render_figures.py"
+      - "electoral-fatigue-analysis/results/publication-summary.json"
+      - ".github/workflows/electoral-fatigue-pilot.yml"
   workflow_dispatch:
+    inputs:
+      stage_publication:
+        description: "Stage reviewed images on the dedicated review branch (main only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -68,6 +79,18 @@ jobs:
           python electoral-fatigue-analysis/robustness.py \
             --pilot "$RUNNER_TEMP/parlgov-pilot" \
             --output "$RUNNER_TEMP/parlgov-pilot/robustness"
+      - name: Verify the reviewed evidence and render both publication layouts
+        run: |
+          python electoral-fatigue-analysis/render_figures.py \
+            --pilot "$RUNNER_TEMP/parlgov-pilot" \
+            --output "$RUNNER_TEMP/parlgov-pilot/figures" --media both
+      - name: Retain the publication image package
+        uses: actions/upload-artifact@v4
+        with:
+          name: electoral-fatigue-publication-figures
+          path: ${{ runner.temp }}/parlgov-pilot/figures/
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload validated panel, models and robustness evidence
         uses: actions/upload-artifact@v4
         with:
@@ -75,3 +98,77 @@ jobs:
           path: ${{ runner.temp }}/parlgov-pilot/
           if-no-files-found: error
           retention-days: 30
+
+  stage-publication:
+    # Only trusted main-branch code can prepare a review branch. PR jobs
+    # remain read-only, and this job never writes directly to main.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.stage_publication == true)
+    needs: pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TARGET_BRANCH: publication/electoral-fatigue-assets-2026-12-05
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: electoral-fatigue-publication-figures
+          path: ${{ runner.temp }}/electoral-publication
+      - name: Verify the exact figure inventory and hashes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "electoral-publication"
+          manifest = json.loads((root / "figure-manifest.json").read_bytes())
+          source = Path("electoral-fatigue-analysis/results/publication-summary.json")
+          renderer = Path("electoral-fatigue-analysis/render_figures.py")
+          assert manifest["reviewed_run"] == 47552091649
+          assert manifest["evidence_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+          assert manifest["renderer_sha256"] == hashlib.sha256(renderer.read_bytes()).hexdigest()
+          assert manifest["fresh_pipeline_summary_hashes"]
+          stems = [
+              "01-coverage", "02-retention", "03-historical-effects",
+              "04-economic-effects", "05-nonlinear-tenure", "06-country-influence",
+              "07-forward-loss", "08-paired-loss",
+          ]
+          expected = {f"medium/{stem}.png" for stem in stems}
+          expected |= {f"print/{stem}.{ext}" for stem in stems for ext in ("png", "svg")}
+          assert len(manifest["files"]) == len(expected)
+          assert {row["path"] for row in manifest["files"]} == expected
+          assert {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} == expected | {"figure-manifest.json"}
+          for entry in manifest["files"]:
+              path = root / entry["path"]
+              assert not path.is_symlink()
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"]
+          PY
+      - name: Stage assets on a fresh review branch, never main
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin "$TARGET_BRANCH" >/dev/null; then
+            echo "::error::Publication branch already exists; inspect it rather than overwrite."
+            exit 1
+          else
+            status=$?
+            test "$status" -eq 2
+          fi
+          target=electoral-fatigue-analysis/figures
+          test ! -e "$target"
+          mkdir "$target"
+          cp -R "$RUNNER_TEMP/electoral-publication/." "$target/"
+          git add -- "$target"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --stat
+          git commit -m "Archive reviewed electoral-fatigue publication figures"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          echo "Review branch: $TARGET_BRANCH" >> "$GITHUB_STEP_SUMMARY"
