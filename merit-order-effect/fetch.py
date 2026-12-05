@@ -8,9 +8,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
-import json
-import re
-import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -44,7 +41,7 @@ ERCOT_DL = "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId={
 
 
 def probe(out: Path) -> None:
-    """Second probe: ERCOT archives, EIA-930 repeatability, Open-Meteo yearly requests, forecast coverage."""
+    """Third probe: layouts of the ERCOT fuel-mix, native-load and day-ahead price files."""
     out.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
 
@@ -52,75 +49,77 @@ def probe(out: Path) -> None:
         print(s, flush=True)
         lines.append(s)
 
-    # EIA-930: the same file as in the first probe, to see whether it is regenerated
-    st, body, _, hdr = get(EIA930.format(y=2019, h="Jan_Jun"))
-    log(
-        f"EIA930 2019 Jan_Jun: {st}, {len(body)} bytes, sha {sha(body)[:16]} (first probe 02548d6bc49f3cff), "
-        f"last-modified {hdr.get('Last-Modified')}"
-    )
+    def dump_book(name: str, data: bytes, sheets: list[str], rows: int = 6) -> None:
+        import pandas as pd
 
-    # ERCOT: generation and load archive pages, every link to a data file
-    for page in ["https://www.ercot.com/gridinfo/generation", "https://www.ercot.com/gridinfo/load/load_hist"]:
-        st, body, _, _ = get(page)
-        log(f"\n## {page}: {st}")
-        for m in sorted(set(re.findall(r'href="([^"]+)"', body.decode("utf-8", "replace")))):
-            if re.search(r"\.(zip|xlsx?|csv)$", m, re.I):
-                log("  " + m)
+        engine = "xlrd" if name.endswith(".xls") else "openpyxl"
+        book = pd.read_excel(io.BytesIO(data), sheet_name=None, header=None, engine=engine)
+        log(f"\n### {name}: sheets {list(book)}")
+        for sh in sheets:
+            if sh not in book:
+                continue
+            df = book[sh]
+            log(f"-- sheet {sh}: shape {df.shape}")
+            for r in df.head(rows).itertuples(index=False):
+                log("  " + repr(list(r)[:7] + ["..."] + list(r)[-4:]))
+            fuels = df.iloc[:, 1].astype(str).value_counts().head(20).to_dict() if df.shape[1] > 1 else {}
+            log(f"  column 1 values: {fuels}")
+            n_cols = df.notna().sum(axis=1).value_counts().head(5).to_dict()
+            log(f"  non-empty cells per row: {n_cols}")
+
     st, z, _, _ = get("https://www.ercot.com/files/docs/2021/03/10/FuelMixReport_PreviousYears.zip")
-    log(f"\nFuelMixReport_PreviousYears.zip: {st}, {len(z)} bytes")
-    try:
-        with zipfile.ZipFile(io.BytesIO(z)) as zf:
-            for i in zf.infolist():
-                log(f"  {i.filename} {i.file_size}")
-    except Exception as e:  # noqa: BLE001
-        log(f"  not a zip {e!r}")
-    for y in [2021, 2022, 2023, 2024]:
-        st, b, _, _ = get(f"https://www.ercot.com/gridinfo/generation?year={y}")
-        hits = sorted(set(re.findall(r'href="([^"]*IntGenbyFuel[^"]*)"', b.decode("utf-8", "replace"))))
-        log(f"generation?year={y}: {st} {hits}")
+    with zipfile.ZipFile(io.BytesIO(z)) as zf:
+        for m in ["IntGenByFuel2015.xls", "IntGenbyFuel2019.xlsx", "IntGenbyFuel2024.xlsx"]:
+            data = zf.read(m)
+            log(f"member {m}: {len(data)} bytes, sha {sha(data)[:16]}")
+            dump_book(m, data, ["Mar", "Nov", "Jun"])
     st, b, _, _ = get("https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx")
-    log(f"IntGenbyFuel2025.xlsx: {st}, {len(b)} bytes, sha {sha(b)[:16]}")
-    try:
-        import openpyxl
+    dump_book("IntGenbyFuel2025.xlsx", b, ["Mar", "Sep", "Summary"])
 
-        wb = openpyxl.load_workbook(io.BytesIO(b), read_only=True)
-        log(f"  sheets {wb.sheetnames}")
-        ws = wb[wb.sheetnames[1]]
-        for r in list(ws.iter_rows(max_row=4, values_only=True)):
-            log("  " + repr(r[:8]))
-    except Exception as e:  # noqa: BLE001
-        log(f"  read failed {e!r}")
+    for url in [
+        "https://www.ercot.com/files/docs/2016/01/07/native_load_2015.xls",
+        "https://www.ercot.com/files/docs/2021/01/12/Native_Load_2020.zip",
+        "https://www.ercot.com/files/docs/2025/02/11/Native_Load_2025.zip",
+    ]:
+        st, b, _, hdr = get(url)
+        log(f"\n## {url}: {st}, {len(b)} bytes, last-modified {hdr.get('Last-Modified')}")
+        if url.endswith(".zip"):
+            with zipfile.ZipFile(io.BytesIO(b)) as zf:
+                for i in zf.infolist():
+                    log(f"  member {i.filename} {i.file_size}")
+                    import pandas as pd
 
-    # Energy-Charts day-ahead forecasts: first year with data
-    for y in [2015, 2016, 2018]:
-        st, b, _, _ = get(
-            f"{EC}/public_power_forecast?country=de&production_type=wind_onshore"
-            f"&forecast_type=day-ahead&start={y}-01-01&end={y}-12-31"
-        )
-        try:
-            j = json.loads(b)
-            v = [x for x in j.get("forecast_values", []) if x is not None]
-            log(
-                f"EC wind_onshore forecast {y}: {st}, {len(j.get('unix_seconds', []))} stamps, {len(v)} values, "
-                f"keys {list(j)}"
-            )
-        except Exception as e:  # noqa: BLE001
-            log(f"EC forecast {y}: {st} {e!r} {b[:200]!r}")
-        time.sleep(30)
+                    df = pd.read_excel(io.BytesIO(zf.read(i.filename)), header=None)
+                    log(f"  shape {df.shape}")
+                    for r in df.head(4).itertuples(index=False):
+                        log("  " + repr(list(r)))
+                    log("  ... " + repr(list(df.iloc[-1])))
+        else:
+            import pandas as pd
 
-    # Open-Meteo: one point, one year per request, three years
-    for y in [2016, 2020, 2024]:
-        q = (
-            f"?latitude=53.0&longitude=13.75&start_date={y}-01-01&end_date={y}-12-31"
-            "&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms"
-            "&timezone=GMT&format=csv"
-        )
-        t0 = time.time()
-        st, b, _, hdr = get(OM + q, timeout=120)
-        log(f"OM {y}: {st}, {len(b)} bytes, {time.time() - t0:.1f}s, {b[-120:]!r}")
-        time.sleep(3)
+            df = pd.read_excel(io.BytesIO(b), header=None, engine="xlrd")
+            log(f"  shape {df.shape}")
+            for r in df.head(4).itertuples(index=False):
+                log("  " + repr(list(r)))
 
-    (out / "report2.txt").write_text("\n".join(lines) + "\n")
+    for doc in ["751351545", "1177667469"]:
+        st, b, _, hdr = get(ERCOT_DL.format(doc=doc))
+        log(f"\n## DAM doc {doc}: {st}, {len(b)} bytes, {hdr.get('Content-Disposition')}")
+        with zipfile.ZipFile(io.BytesIO(b)) as zf:
+            for i in zf.infolist():
+                log(f"  member {i.filename} {i.file_size}")
+            data = zf.read(zf.infolist()[0].filename)
+        import pandas as pd
+
+        book = pd.read_excel(io.BytesIO(data), sheet_name=None)
+        log(f"  sheets {list(book)}")
+        df = next(iter(book.values()))
+        log(f"  columns {list(df.columns)}; rows {len(df)}")
+        log(df.head(3).to_string())
+        log(f"  settlement points {sorted(df.iloc[:, 3].unique())}")
+        log(f"  repeated-hour flags {df.iloc[:, 2].value_counts().to_dict()}")
+
+    (out / "report3.txt").write_text("\n".join(lines) + "\n")
 
 
 def main() -> None:
