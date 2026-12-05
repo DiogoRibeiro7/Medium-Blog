@@ -89,6 +89,8 @@ RULE_MC_EVALS = (10, 30, 100, 300, 1000, 3000, 10000)
 RULE_MC_SEEDS = 400
 RULE_RANGE = 8.0  # trapezoid and Simpson integrate b over +-RULE_RANGE * sigma
 RULE_MAX_NODES = 300  # Gauss-Hermite weights underflow beyond this
+FLOOR = 1e-12  # errors below this are rounding noise and are printed as such
+TIE_TOL = 1e-3  # a fit counts as below the reference only if sigma is lower by more than this
 CHECK_REPS = 10  # data sets of the two sigma = 4 cells with the smallest and largest clusters, refitted with 50 nodes
 
 
@@ -698,6 +700,11 @@ def run_replicate(task: tuple[int, int, int, float]) -> dict:
 # --------------------------------------------------------------------------------------------
 
 
+def small(x: float, spec: str = ".1e") -> str:
+    """Format an error, printing values below FLOOR as '<1e-12': they are rounding noise and differ between machines."""
+    return f"<{FLOOR:.0e}" if x < FLOOR else format(x, spec)
+
+
 def fmt(x: float, d: int = 3) -> str:
     return f"{x:.{d}f}"
 
@@ -735,8 +742,8 @@ def summarise_cell(reps: list[dict], key: str) -> dict:
     out["treatment_minus_reference_mean"] = float(np.mean(tr))
     ref_sd = float(np.std(ref, ddof=1))
     out["sigma_minus_reference_in_sd"] = float(np.mean(sig - ref) / ref_sd) if ref_sd > 0 else 0.0
-    out["below_reference"] = int(np.sum(sig < ref))
-    out["equal_at_zero"] = int(np.sum(np.isclose(sig, ref, atol=1e-6) & (ref < 1e-2)))
+    out["below_reference"] = int(np.sum(sig < ref - TIE_TOL))
+    out["equal_at_zero"] = int(np.sum((np.abs(sig - ref) <= TIE_TOL) & (ref < 1e-2)))
     treat_se = np.array([np.nan if r["fits"][key]["se"][1] is None else r["fits"][key]["se"][1] for r in reps])
     out["treatment_se_mean"] = float(np.nanmean(treat_se))
     out["treatment_sd"] = float(np.std([r["fits"][key]["theta"][1] for r in reps], ddof=1))
@@ -777,7 +784,7 @@ def print_report(real: list[dict], cells: list[dict], reps: list[dict], cfg: dic
         print_fit(d["reference"], coef)
         print(
             f"   reference rule against adaptive Gauss-Kronrod at the reference estimates: max |difference| "
-            f"{d['reference_vs_exact_max_abs']:.2e}"
+            f"{small(d['reference_vs_exact_max_abs'], '.2e')}"
         )
         at = d["loglik_at_laplace_estimates"]
         print(
@@ -847,7 +854,7 @@ def print_report(real: list[dict], cells: list[dict], reps: list[dict], cfg: dic
                 )
                 for rule in ("aghq", "ghq", "trapezoid", "simpson"):
                     pairs = [
-                        f"{k}:{v:.1e}"
+                        f"{k}:{small(v)}"
                         for k, v in zip(rec["evals"], rec["rules"][rule], strict=True)
                         if v is not None and k in (1, 3, 5, 7, 10, 15, 20, 30, 50, 100, 200, 1000)
                     ]
@@ -876,7 +883,8 @@ def print_report(real: list[dict], cells: list[dict], reps: list[dict], cfg: dic
                 f"{s['treatment_minus_reference_mean']:+.3f}"
             )
             print(
-                f"   {'':8} sigma below reference in {s['below_reference']} (both at zero in {s['equal_at_zero']}), "
+                f"   {'':8} sigma below reference by more than {TIE_TOL} in {s['below_reference']} "
+                f"(both at zero in {s['equal_at_zero']}), "
                 f"mean shift {s['sigma_minus_reference_in_sd']:+.2f} reference SDs;  treatment shift "
                 f"{s['treatment_minus_reference_in_se']:+.2f} reference SEs, mean SE {s['treatment_se_mean']:.3f} "
                 f"against SD of estimates {s['treatment_sd']:.3f}"

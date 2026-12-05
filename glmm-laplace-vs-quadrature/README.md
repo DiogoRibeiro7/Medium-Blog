@@ -9,7 +9,7 @@ All numbers below are from `output.txt`.
 - **Toenail trial** (294 patients, 1,908 visits). Laplace: *σ* 4.571 (SE 0.720), intercept −2.523, log-likelihood −627.81. Maximum likelihood (adaptive quadrature, 50 nodes): *σ* 4.007 (SE 0.380), intercept −1.618, log-likelihood −625.40. The treatment × month interaction is −0.137 under both. Adaptive quadrature is within 0.01 of the reference in *σ* from 20 nodes, non-adaptive quadrature within 0.02 only from 30, and non-adaptive quadrature also moves the interaction (−0.075 with 3 nodes, −0.124 with 10).
 - **Where the Laplace error is, and what moves the fit.** At the maximum-likelihood estimates the Laplace error of each patient's log-likelihood is largest for patients with one event (about −0.062) or seven (about −0.073) and smallest for patients with none. Between the two fits the summed error of the patients without events changes from +0.20 to +5.95, and that of all the others by less than half a unit: the no-event patients tilt the approximate likelihood.
 - **Contraception survey** (60 districts, 1,934 women) and **CBPP herds** (15 herds, 56 herd-periods): Laplace and the reference agree to the third decimal in every fixed effect (*σ* 0.475 against 0.479, and 0.642 against 0.648). The CBPP Laplace fit reproduces lme4's published estimates to within 0.0005.
-- **Single integrals.** For a toenail patient with one event in seven visits, the error in log *L* is 0.062 with Laplace, 0.0017 with 7 adaptive nodes and below 10⁻¹⁰ with 50. Gauss–Hermite on the prior still errs by 7 × 10⁻⁵ at 100 nodes. The trapezoid on ±8*σ* reaches 8 × 10⁻¹³ at 100 points, Simpson 1.2 × 10⁻⁵, Monte Carlo 0.0071 with 10,000 draws.
+- **Single integrals.** For a toenail patient with one event in seven visits, the error in log *L* is 0.062 with Laplace, 0.0017 with 7 adaptive nodes and below 10⁻¹⁰ with 50. Gauss–Hermite on the prior still errs by 7 × 10⁻⁵ at 100 nodes. The trapezoid on ±8*σ* is below 10⁻¹² at 100 points, Simpson at 1.2 × 10⁻⁵, Monte Carlo at 0.0071 with 10,000 draws.
 - **Simulations** (200 groups, group sizes 2, 5, 10, 30, *σ* 0.5, 1, 2, 4, 200 data sets per cell). Laplace puts *σ* below maximum likelihood in nearly every data set, by up to 1.22 sampling standard deviations (groups of two, *σ* = 4) and 0.45 with groups of thirty. Seven adaptive nodes close 56% to 62% of that gap at *σ* = 4 and match maximum likelihood to 0.003 at *σ* ≤ 2 with five or more observations per group. Ten non-adaptive nodes underestimate *σ* by 37% with groups of thirty at *σ* = 4, and their 95% intervals for the treatment effect cover it in 24.5% of data sets.
 
 ## Data
@@ -31,7 +31,7 @@ python analysis.py --quick                # 3 simulated data sets per cell, writ
 python analysis.py --from-results         # reprint the report from results/ without refitting
 ```
 
-`analysis.py --workers N` sets the number of processes; results do not depend on it. The workflow `.github/workflows/glmm-laplace-vs-quadrature.yml` runs the tests, reruns the study and fails if the output changes, then draws every figure.
+`analysis.py --workers N` sets the number of processes; results do not depend on it. The workflow `.github/workflows/glmm-laplace-vs-quadrature.yml` runs the tests, reruns the study and compares it with `output.txt` through `check_output.py`, then draws every figure. The comparison allows for rounding: different processors and BLAS builds change the last digits, and a few non-adaptive fits on rugged surfaces end at slightly different optima. Decimals must agree within 0.02, integers within 2 and numbers in scientific notation within 5%. Errors below 10⁻¹² are printed as `<1e-12`, and a fit counts as below the reference only if its *σ* is lower by more than 0.001.
 
 ## Design
 
@@ -45,5 +45,6 @@ python analysis.py --from-results         # reprint the report from results/ wit
 
 - **`analysis.py`**: downloads and checks, the data, the integration rules, the exact integrals, the fits, the single-patient comparison, the simulation and the report.
 - **`figures.py`**: the five figures.
-- **`tests/test_analysis.py`**: padding and response patterns, posterior modes and curvature, adaptive and non-adaptive quadrature and Monte Carlo against direct integration, Laplace as one-node adaptive quadrature, the *σ* → 0 limit, recovery of known parameters, invariance to column scaling, the CBPP Laplace fit against lme4 and the digest check.
+- **`check_output.py`**: the tolerant comparison of a rerun with `output.txt` that CI uses.
+- **`tests/test_analysis.py`**: padding and response patterns, posterior modes and curvature, adaptive and non-adaptive quadrature and Monte Carlo against direct integration, Laplace as one-node adaptive quadrature, the *σ* → 0 limit, recovery of known parameters, invariance to column scaling, the CBPP Laplace fit against lme4, the digest check and the output comparison.
 - **`output.txt`**: the printed report.
