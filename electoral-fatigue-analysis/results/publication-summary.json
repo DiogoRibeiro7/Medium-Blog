@@ -1,0 +1,497 @@
+{
+  "archive_sha256": "58e38d9b9443072ca872dce1d3d69a131c1f1fa105d80b5f5b3c73d217b68a64",
+  "bootstrap": [
+    {
+      "bootstrap_p": 0.001,
+      "clusters": 34,
+      "contrast": "post1990_tenure",
+      "draws": 1999,
+      "n": 481,
+      "sample": "historical",
+      "seed": 20261205
+    },
+    {
+      "bootstrap_p": 0.0085,
+      "clusters": 34,
+      "contrast": "era_interaction",
+      "draws": 1999,
+      "n": 481,
+      "sample": "historical",
+      "seed": 20261205
+    },
+    {
+      "bootstrap_p": 0.005,
+      "clusters": 28,
+      "contrast": "tenure",
+      "draws": 1999,
+      "n": 189,
+      "sample": "economic_common",
+      "seed": 20261205
+    },
+    {
+      "bootstrap_p": 0.0265,
+      "clusters": 28,
+      "contrast": "gdp",
+      "draws": 1999,
+      "n": 189,
+      "sample": "economic_common",
+      "seed": 20261205
+    }
+  ],
+  "coverage": {
+    "complete_gdp_model": 189,
+    "countries": 34,
+    "elections_by_era": {
+      "post1990": 325,
+      "pre1990": 246
+    },
+    "first_election": "1952-06-25",
+    "known_retention": 536,
+    "known_tenure": 493,
+    "known_tenure_and_retention": 481,
+    "last_election": "2023-06-25",
+    "seat_change_observed": 438,
+    "total_elections": 571,
+    "vote_change_observed": 438
+  },
+  "economic": [
+    {
+      "ci95_high": 0.023908187,
+      "ci95_low": -0.092545994,
+      "clusters": 28,
+      "contrast": "tenure_increment",
+      "estimate": -0.034318904,
+      "model": "economic_pooled_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": 0.026150252,
+      "ci95_low": -0.001836762,
+      "clusters": 28,
+      "contrast": "gdp_increment",
+      "estimate": 0.012156745,
+      "model": "economic_pooled_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": -0.061596893,
+      "ci95_low": -0.180173476,
+      "clusters": 28,
+      "contrast": "tenure_increment",
+      "estimate": -0.120885184,
+      "model": "economic_gdp_country_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": 0.038001455,
+      "ci95_low": 0.004286672,
+      "clusters": 28,
+      "contrast": "gdp_increment",
+      "estimate": 0.021144063,
+      "model": "economic_gdp_country_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": -0.062185049,
+      "ci95_low": -0.181054737,
+      "clusters": 28,
+      "contrast": "tenure_increment",
+      "estimate": -0.121619893,
+      "model": "economic_per_capita_country_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": 0.037207229,
+      "ci95_low": 0.004387388,
+      "clusters": 28,
+      "contrast": "gdp_pc_increment",
+      "estimate": 0.020797309,
+      "model": "economic_per_capita_country_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": -0.049880073,
+      "ci95_low": -0.175549273,
+      "clusters": 28,
+      "contrast": "tenure_increment",
+      "estimate": -0.112714673,
+      "model": "economic_decade_lpm",
+      "n": 189
+    },
+    {
+      "ci95_high": 0.041441633,
+      "ci95_low": 0.012136112,
+      "clusters": 28,
+      "contrast": "gdp_increment",
+      "estimate": 0.026788873,
+      "model": "economic_decade_lpm",
+      "n": 189
+    }
+  ],
+  "historical": [
+    {
+      "ci95_high": 0.075877447,
+      "ci95_low": 0.020917952,
+      "clusters": 34,
+      "contrast": "tenure_pre1990",
+      "estimate": 0.048397699,
+      "model": "historical_pooled_lpm",
+      "n": 481
+    },
+    {
+      "ci95_high": 0.023317192,
+      "ci95_low": -0.033553783,
+      "clusters": 34,
+      "contrast": "tenure_post1990",
+      "estimate": -0.005118295,
+      "model": "historical_pooled_lpm",
+      "n": 481
+    },
+    {
+      "ci95_high": 0.031934494,
+      "ci95_low": -0.031675763,
+      "clusters": 34,
+      "contrast": "tenure_pre1990",
+      "estimate": 0.000129365,
+      "model": "historical_country_lpm",
+      "n": 481
+    },
+    {
+      "ci95_high": -0.02545487,
+      "ci95_low": -0.11048713,
+      "clusters": 34,
+      "contrast": "tenure_post1990",
+      "estimate": -0.067971,
+      "model": "historical_country_lpm",
+      "n": 481
+    },
+    {
+      "ci95_high": 0.032201189,
+      "ci95_low": -0.033702752,
+      "clusters": 23,
+      "contrast": "tenure_pre1990",
+      "estimate": -0.000750782,
+      "model": "historical_both_eras_lpm",
+      "n": 399
+    },
+    {
+      "ci95_high": -0.025447922,
+      "ci95_low": -0.12197341,
+      "clusters": 23,
+      "contrast": "tenure_post1990",
+      "estimate": -0.073710666,
+      "model": "historical_both_eras_lpm",
+      "n": 399
+    },
+    {
+      "ci95_high": 0.022430891,
+      "ci95_low": -0.046094283,
+      "clusters": 34,
+      "contrast": "tenure_pre1990",
+      "estimate": -0.011831696,
+      "model": "historical_decade_lpm",
+      "n": 481
+    },
+    {
+      "ci95_high": -0.027314748,
+      "ci95_low": -0.115688218,
+      "clusters": 34,
+      "contrast": "tenure_post1990",
+      "estimate": -0.071501483,
+      "model": "historical_decade_lpm",
+      "n": 481
+    },
+    {
+      "ci95_high": 0.045893358,
+      "ci95_low": -0.043420455,
+      "clusters": 34,
+      "contrast": "probability_tenure_plus_one_pre1990",
+      "estimate": 0.001236452,
+      "model": "historical_country_logit",
+      "n": 481
+    },
+    {
+      "ci95_high": -0.023759816,
+      "ci95_low": -0.116103955,
+      "clusters": 34,
+      "contrast": "probability_tenure_plus_one_post1990",
+      "estimate": -0.069931886,
+      "model": "historical_country_logit",
+      "n": 481
+    }
+  ],
+  "influence": [
+    {
+      "contrast": "post1990_tenure",
+      "estimate": -0.067971,
+      "max_country": "NZL",
+      "maximum": -0.062492894,
+      "min_country": "JPN",
+      "minimum": -0.082375075,
+      "omissions": 34,
+      "sample": "historical"
+    },
+    {
+      "contrast": "tenure",
+      "estimate": -0.120885184,
+      "max_country": "SWE",
+      "maximum": -0.112512823,
+      "min_country": "BGR",
+      "minimum": -0.141109568,
+      "omissions": 28,
+      "sample": "economic_common"
+    }
+  ],
+  "metrics": [
+    {
+      "auc": 0.69027027,
+      "brier": 0.248922218,
+      "log_loss": 0.690346487,
+      "model": "country_gdp",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.638378378,
+      "brier": 0.257065128,
+      "log_loss": 0.707297008,
+      "model": "country_only",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.615675676,
+      "brier": 0.255161695,
+      "log_loss": 0.703560909,
+      "model": "country_tenure",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.613513514,
+      "brier": 0.249431676,
+      "log_loss": 0.691361224,
+      "model": "country_tenure_gdp",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.556216216,
+      "brier": 0.261819733,
+      "log_loss": 0.716903596,
+      "model": "gdp_only",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.442162162,
+      "brier": 0.267299602,
+      "log_loss": 0.72801534,
+      "model": "historical_rate",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.504324324,
+      "brier": 0.263021693,
+      "log_loss": 0.719492485,
+      "model": "tenure_gdp",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.448648649,
+      "brier": 0.267233575,
+      "log_loss": 0.728019473,
+      "model": "tenure_only",
+      "n": 62,
+      "sample": "economic_common"
+    },
+    {
+      "auc": 0.568142903,
+      "brier": 0.248498274,
+      "log_loss": 0.690167595,
+      "model": "country_only",
+      "n": 294,
+      "sample": "historical"
+    },
+    {
+      "auc": 0.570433616,
+      "brier": 0.249934348,
+      "log_loss": 0.696244853,
+      "model": "country_tenure",
+      "n": 294,
+      "sample": "historical"
+    },
+    {
+      "auc": 0.46295525,
+      "brier": 0.256362149,
+      "log_loss": 0.706071044,
+      "model": "historical_rate",
+      "n": 294,
+      "sample": "historical"
+    },
+    {
+      "auc": 0.462446203,
+      "brier": 0.258878954,
+      "log_loss": 0.715443614,
+      "model": "tenure_only",
+      "n": 294,
+      "sample": "historical"
+    }
+  ],
+  "nonlinear": [
+    {
+      "ci95_high": 0.269973656,
+      "ci95_low": -0.080810186,
+      "contrast": "1_vs_0",
+      "era": 0,
+      "estimate": 0.094581735
+    },
+    {
+      "ci95_high": 0.087982074,
+      "ci95_low": -0.378627325,
+      "contrast": "2_vs_0",
+      "era": 0,
+      "estimate": -0.145322625
+    },
+    {
+      "ci95_high": 0.187032473,
+      "ci95_low": -0.143171351,
+      "contrast": "3+_vs_0",
+      "era": 0,
+      "estimate": 0.021930561
+    },
+    {
+      "ci95_high": 0.054618933,
+      "ci95_low": -0.23465652,
+      "contrast": "1_vs_0",
+      "era": 1,
+      "estimate": -0.090018794
+    },
+    {
+      "ci95_high": -0.054759805,
+      "ci95_low": -0.517162406,
+      "contrast": "2_vs_0",
+      "era": 1,
+      "estimate": -0.285961106
+    },
+    {
+      "ci95_high": -0.141215636,
+      "ci95_low": -0.59762102,
+      "contrast": "3+_vs_0",
+      "era": 1,
+      "estimate": -0.369418328
+    }
+  ],
+  "paired": [
+    {
+      "candidate": "country_tenure",
+      "ci95_high": 0.005082842,
+      "ci95_low": -0.002171468,
+      "difference": 0.001436073,
+      "n": 294,
+      "reference": "country_only",
+      "sample": "historical"
+    },
+    {
+      "candidate": "country_tenure_gdp",
+      "ci95_high": 0.009861842,
+      "ci95_low": -0.009910428,
+      "difference": 0.000509458,
+      "n": 62,
+      "reference": "country_gdp",
+      "sample": "economic_common"
+    }
+  ],
+  "provenance": {
+    "companion_commit": "dee6f2d23b1bac4f150587a8c29556514c3cb841",
+    "normalized_sha256": "d0a6a42c32047fbc874f62b2522ac1f5679e02d93be914e14f8368c4e96430eb",
+    "panel_audit_sha256": "0df2e1acf45e556e332377b0c5d4c9aa1e7ca30a66bf2aedfb62c518288d98df",
+    "panel_sha256": "1c9a94065b429d7e1ba82d3b881c0716c6617dd67fe85b75866235e5f71367a8",
+    "registry_commit": "b05ff640b1cd94121822be4b7b1b8b0322ca3fb0",
+    "source_audit_sha256": "1a78125090cfa12a741f37a2304f8639cbaf8bb760b36aaee9517540814fe786"
+  },
+  "retention": [
+    {
+      "era": "pre1990",
+      "prior_elections": "0",
+      "retained": 49,
+      "retention_n": 91,
+      "retention_rate": 0.538461538,
+      "wilson95_high": 0.637245661,
+      "wilson95_low": 0.436561723
+    },
+    {
+      "era": "pre1990",
+      "prior_elections": "1",
+      "retained": 33,
+      "retention_n": 46,
+      "retention_rate": 0.717391304,
+      "wilson95_high": 0.826757976,
+      "wilson95_low": 0.574514388
+    },
+    {
+      "era": "pre1990",
+      "prior_elections": "2",
+      "retained": 13,
+      "retention_n": 26,
+      "retention_rate": 0.5,
+      "wilson95_high": 0.679394065,
+      "wilson95_low": 0.320605935
+    },
+    {
+      "era": "pre1990",
+      "prior_elections": "3+",
+      "retained": 19,
+      "retention_n": 24,
+      "retention_rate": 0.791666667,
+      "wilson95_high": 0.907551746,
+      "wilson95_low": 0.595295467
+    },
+    {
+      "era": "post1990",
+      "prior_elections": "0",
+      "retained": 79,
+      "retention_n": 158,
+      "retention_rate": 0.5,
+      "wilson95_high": 0.57703236,
+      "wilson95_low": 0.42296764
+    },
+    {
+      "era": "post1990",
+      "prior_elections": "1",
+      "retained": 39,
+      "retention_n": 74,
+      "retention_rate": 0.527027027,
+      "wilson95_high": 0.636612931,
+      "wilson95_low": 0.414773568
+    },
+    {
+      "era": "post1990",
+      "prior_elections": "2",
+      "retained": 15,
+      "retention_n": 33,
+      "retention_rate": 0.454545455,
+      "wilson95_high": 0.620140615,
+      "wilson95_low": 0.298429385
+    },
+    {
+      "era": "post1990",
+      "prior_elections": "3+",
+      "retained": 14,
+      "retention_n": 29,
+      "retention_rate": 0.482758621,
+      "wilson95_high": 0.655689781,
+      "wilson95_low": 0.313860902
+    }
+  ],
+  "reviewed_artifact": 15946103292,
+  "reviewed_run": 47552091649,
+  "schema_version": 1,
+  "source_hashes": {
+    "descriptive/descriptive-summary.json": "c7c3646c6dc02636d43d8c00a5ce8dccd0495439837c4a81021b1726ac1f2125",
+    "models/model-summary.json": "68014db901ac82ca3f834657364441c17630a8018289a33f99f5f0aa8ca89a59",
+    "robustness/robustness-summary.json": "5fc6ce65af450e9e89ded1eb0a5daa992961f0f584cf52eceb6e228fb410dc2b"
+  }
+}

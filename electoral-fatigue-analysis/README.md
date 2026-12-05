@@ -5,12 +5,15 @@ relationship between incumbency, economic performance and electoral outcomes in
 parliamentary democracies. This public companion contains the research design;
 the eventual long-form manuscript stays in the private editorial repository.
 
-**Status: baseline models reproduced; robustness and forward validation implemented.**
+**Status: empirical and robustness analyses reproduced; publication figures implemented.**
 [Run 47546574559](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47546574559)
 verified 571 elections, 481 known tenure/outcome rows and 189 complete GDP rows.
 [Baseline run 47550403511](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47550403511)
-passed 26 tests and reproduced all 16 baseline specifications. The new
-robustness runner requires its own CI and artifact review.
+passed 26 tests and reproduced all 16 baseline specifications.
+[Robustness run 47552091649](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47552091649)
+passed 32 tests and reproduced the sensitivity and forward-validation results.
+The reviewed publication projection and figure renderer now exist; the image
+registration branch follows successful scoped CI.
 
 - [Research protocol](PROTOCOL.md): population, estimands, coding rules,
   model comparisons, validation, uncertainty and publication acceptance gates.
@@ -95,3 +98,16 @@ skipped folds, unseen countries, calibration and paired loss differences.
 All outputs remain retrospective, conditional on the frozen source-defined
 pilot and revised GDP observations. Publication figures and the manuscript
 follow successful reproduction and review.
+
+## Publication package
+
+See [figure inventory and reproduction instructions](FIGURES.md),
+[frozen publication evidence](results/publication-summary.json),
+[renderer](render_figures.py) and [notebook](publication.ipynb).
+Eight original figures cover sample denominators, descriptive retention,
+historical and economic estimates, nonlinear and country-deletion
+sensitivity, held-out losses and paired predictive-loss intervals.
+Both the Medium and print layouts have been rendered locally using the
+reviewed workflow artifact. The canonical pilot CI verifies the projected
+numbers before rendering; a separate main-branch job prepares the
+permanent figure assets on a dedicated review branch.
