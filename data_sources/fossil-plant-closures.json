@@ -11,15 +11,8 @@
   "folder": "fossil-plant-closures",
   "target": "fossil-plant-closures/.cache",
   "retrieved": "2026-12-05",
-  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The EIA-860 2025 file is the one already pinned for wind-farm-ageing. EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its power plant list several times a year (the version parameter of the URL changes), so the 2025 and BNetzA pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null).",
+  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The EIA-860 files for 2011 to 2025 are all needed, because a plant whose last generator retires drops out of later files; the 2025 file is the one already pinned for wind-farm-ageing. EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its power plant list several times a year (the version parameter of the URL changes), so the 2025 and BNetzA pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null).",
   "files": [
-    {
-      "path": "eia8602001.zip",
-      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602001.zip",
-      "bytes": 705867,
-      "sha256": "7b712f2535b7858e8b5e68e0fb903f598e9f5eed9c424d1c03f0a149665c95a2",
-      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2001"
-    },
     {
       "path": "eia8602011.zip",
       "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602011.zip",

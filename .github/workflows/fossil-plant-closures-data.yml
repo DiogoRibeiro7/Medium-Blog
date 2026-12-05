@@ -42,13 +42,19 @@ jobs:
         uses: actions/cache@v4
         with:
           path: fossil-plant-closures/.cache
-          key: fossil-plant-closures-${{ hashFiles('data_sources/fossil-plant-closures.json') }}
+          key: fossil-plant-closures-sources-v1
+
+      - name: Download every source and record its size and SHA-256
+        working-directory: fossil-plant-closures
+        run: python fetch.py pin --out derived
 
       - name: Build the tables
+        continue-on-error: true
         working-directory: fossil-plant-closures
         run: python fetch.py build --out derived
 
       - name: Hand the tables over on the transfer branch
+        if: always()
         run: |
           tmp="$RUNNER_TEMP/transfer"
           mkdir -p "$tmp/fossil-plant-closures"

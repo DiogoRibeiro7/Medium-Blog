@@ -1,13 +1,14 @@
 """Download the sources for the fossil-plant closure study, check them against the pinned contract, build the tables.
 
-    python fetch.py build      # writes derived/ (EIA-860 generator tables for 2001, 2011 and 2025, the BNetzA list)
-    python fetch.py probe      # lists the files, sheets and first rows (used once, to learn the layouts)
+    python fetch.py build      # writes derived/ (EIA-860 generators for every year 2011-2025, the BNetzA list)
+    python fetch.py pin        # downloads every source and writes its size and SHA-256 to derived/pins.json
 
 Sources (nothing is committed to this repository), pinned in ../data_sources/fossil-plant-closures.json:
 
-- United States: EIA-860, Annual Electric Generator Report, for 2001 (dBase files), 2011 and 2025 (Excel), with
-  the generators that were operable, and those retired, at each date. 2001 gives each unit's fuel at the start of
-  the window, so that a coal unit later converted to gas is still counted as coal.
+- United States: EIA-860, Annual Electric Generator Report, every year from 2011 to 2025, with the generators that
+  were operable, and those retired, in each year. Every year is needed: a plant whose last generator has retired
+  drops out of later files altogether, so a single recent file misses many retirements. 2011 gives each unit's fuel
+  at the start of the window, so that a coal unit later converted to gas is still counted as coal.
 - Germany: Bundesnetzagentur, Kraftwerksliste (data from the Marktstammdatenregister, 5 November 2026): every
   generating unit at a site of 10 MW or more, in operation, in reserve or closed since 2011, with its year of
   commissioning and its year of closure.
@@ -19,7 +20,6 @@ import argparse
 import hashlib
 import io
 import json
-import struct
 import sys
 import time
 import urllib.request
@@ -59,6 +59,36 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
+EIA860_URL = "https://www.eia.gov/electricity/data/eia860/{folder}/eia860{y}.zip"
+EIA_YEARS = range(2011, 2026)
+BNETZA = {
+    "bnetza_kraftwerksliste_2026-11-05.xlsx": (
+        "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/"
+        "Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste.xlsx?__blob=publicationFile&v=18"
+    )
+}
+
+
+def sources() -> dict[str, str]:
+    """Every file the study uses: the current EIA year sits under /xls/, earlier years under /archive/xls/."""
+    eia = {f"eia860{y}.zip": EIA860_URL.format(folder="xls" if y == 2025 else "archive/xls", y=y) for y in EIA_YEARS}
+    return {**eia, **BNETZA}
+
+
+def pin(out: Path) -> int:
+    """Download every source and record its size and SHA-256, for the contract."""
+    entries = []
+    for name, url in sources().items():
+        dest = CACHE / name
+        if not dest.exists():
+            download(url, dest)
+        entries.append({"path": name, "url": url, "bytes": dest.stat().st_size, "sha256": sha256(dest)})
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "pins.json").write_text(json.dumps(entries, indent=2) + "\n")
+    print(json.dumps(entries, indent=2))
+    return 0
+
+
 def fetch_all(log: list[str]) -> dict[str, Path]:
     """Download every pinned file that is not already cached, and check size and SHA-256 of all of them."""
     contract = json.loads(CONTRACT.read_text())
@@ -78,31 +108,6 @@ def fetch_all(log: list[str]) -> dict[str, Path]:
     return paths
 
 
-def read_dbf(data: bytes) -> pd.DataFrame:
-    """Read a dBase III table (the format of the EIA-860 files before 2004) into text and numeric columns."""
-    nrec, hlen, rlen = struct.unpack("<IHH", data[4:12])
-    fields, pos = [], 32
-    while data[pos] != 0x0D:
-        name = data[pos : pos + 11].split(b"\0")[0].decode("ascii", "replace")
-        fields.append((name, chr(data[pos + 11]), data[pos + 16]))
-        pos += 32
-    rows = []
-    for i in range(nrec):
-        rec = data[hlen + i * rlen : hlen + (i + 1) * rlen]
-        if rec[:1] == b"*":
-            continue
-        p, row = 1, []
-        for _, _, length in fields:
-            row.append(rec[p : p + length].decode("latin-1").strip())
-            p += length
-        rows.append(row)
-    df = pd.DataFrame(rows, columns=[f[0] for f in fields])
-    for name, kind, _ in fields:
-        if kind in "NF":
-            df[name] = pd.to_numeric(df[name], errors="coerce")
-    return df
-
-
 def read_sheet(data: bytes, sheet: str, marker: str) -> pd.DataFrame:
     """Read an Excel sheet whose header is the first row containing ``marker``."""
     raw = pd.read_excel(io.BytesIO(data), sheet_name=sheet, header=None, dtype=str)
@@ -112,31 +117,61 @@ def read_sheet(data: bytes, sheet: str, marker: str) -> pd.DataFrame:
     return df.dropna(how="all").reset_index(drop=True)
 
 
-def eia2001(path: Path, log: list[str]) -> pd.DataFrame:
-    with zipfile.ZipFile(path) as z:
-        g = read_dbf(z.read("GENY01.dbf"))
-    log.append(f"EIA-860 2001 GENY01: {len(g)} generators, fields {list(g.columns)}")
-    for c in g.columns:
-        if g[c].dtype == object and g[c].nunique() < 60:
-            log.append(f"  {c}: {g[c].value_counts().head(40).to_dict()}")
-    return g
+FIELDS = {
+    "plant": ("PLANT_CODE", "PLANT_ID", "PLNTCODE"),
+    "gen": ("GENERATOR_ID", "GENCODE", "GEN_ID"),
+    "status": ("STATUS",),
+    "op_year": ("OPERATING_YEAR", "INSVYEAR"),
+    "op_month": ("OPERATING_MONTH", "INSVMONTH"),
+    "ret_year": ("RETIREMENT_YEAR", "RETIREYEAR"),
+    "ret_month": ("RETIREMENT_MONTH", "RETIREMNTH"),
+    "planned_ret_year": ("PLANNED_RETIREMENT_YEAR",),
+    "fuel": ("ENERGY_SOURCE_1", "ENSOURCE1"),
+    "pm": ("PRIME_MOVER", "PRIMEMOVER"),
+    "tech": ("TECHNOLOGY",),
+    "mw": ("NAMEPLATE_CAPACITY_MW", "NAMEPLATE"),
+}
 
 
-def eia2011(path: Path, log: list[str]) -> pd.DataFrame:
+def norm(c: object) -> str:
+    return "_".join("".join(ch if ch.isalnum() else " " for ch in str(c).upper()).split())
+
+
+def eia_year(path: Path, year: int, log: list[str]) -> pd.DataFrame:
+    """Every generator in one year's EIA-860 generator file, operable or retired, in common column names."""
     with zipfile.ZipFile(path) as z:
-        data = z.read("GeneratorY2011.xlsx")
+        names = [n for n in z.namelist() if n.lower().endswith((".xlsx", ".xls")) and "generator" in n.lower()]
+        if not names:
+            raise RuntimeError(f"{path.name}: no generator workbook among {z.namelist()}")
+        data = z.read(names[0])
     parts = []
-    for sheet in ("operable", "retired & canceled"):
-        d = read_sheet(data, sheet, "PLANT_CODE")
-        d["sheet"] = sheet
-        parts.append(d)
-        log.append(f"EIA-860 2011 {sheet}: {len(d)} generators")
-    keep = [
-        "PLANT_CODE", "GENERATOR_ID", "PRIME_MOVER", "STATUS", "NAMEPLATE", "OPERATING_MONTH", "OPERATING_YEAR",
-        "RETIREMENT_MONTH", "RETIREMENT_YEAR", "ENERGY_SOURCE_1", "PLANNED_RETIREMENT_YEAR", "sheet",
-    ]  # fmt: skip
-    g = pd.concat(parts, ignore_index=True)
-    return g[[c for c in keep if c in g.columns]]
+    book = pd.ExcelFile(io.BytesIO(data))
+    for sheet in book.sheet_names:
+        kind = sheet.lower()
+        if "propos" in kind or not any(k in kind for k in ("operable", "exist", "retire")):
+            continue
+        raw = book.parse(sheet, header=None, dtype=str)
+        hdr = next(
+            (i for i in range(min(10, len(raw))) if {"PLANT_CODE", "PLANT_ID"} & {norm(c) for c in raw.iloc[i]}),
+            None,
+        )
+        if hdr is None:
+            log.append(f"  {year} {sheet}: no header row found")
+            continue
+        d = raw.iloc[hdr + 1 :].copy()
+        d.columns = [norm(c) for c in raw.iloc[hdr]]
+        out = pd.DataFrame({"year": year, "sheet": "retired" if "retire" in kind else "operable"}, index=d.index)
+        for field, options in FIELDS.items():
+            col = next((o for o in options if o in d.columns), None)
+            out[field] = d[col] if col else pd.NA
+            if col is None and field not in ("tech", "planned_ret_year", "ret_year", "ret_month"):
+                log.append(f"  {year} {sheet}: no column for {field}")
+        out = out[out.plant.notna()]
+        parts.append(out)
+        log.append(
+            f"  {year} {sheet} ({names[0]}): {len(out)} generators, status {out.status.value_counts().to_dict()}"
+        )
+    return pd.concat(parts, ignore_index=True)
 
 
 def eia2025(path: Path, log: list[str]) -> pd.DataFrame:
@@ -175,8 +210,8 @@ def build(out: Path) -> int:
     log: list[str] = []
     paths = fetch_all(log)
     out.mkdir(parents=True, exist_ok=True)
-    eia2001(paths["eia8602001.zip"], log).to_csv(out / "us_eia860_2001.csv.gz", index=False)
-    eia2011(paths["eia8602011.zip"], log).to_csv(out / "us_eia860_2011.csv.gz", index=False)
+    history = pd.concat([eia_year(paths[f"eia860{y}.zip"], y, log) for y in EIA_YEARS], ignore_index=True)
+    history.to_csv(out / "us_eia860_history.csv.gz", index=False)
     eia2025(paths["eia8602025.zip"], log).to_csv(out / "us_eia860_2025.csv.gz", index=False)
     bnetza(paths["bnetza_kraftwerksliste_2026-11-05.xlsx"], log).to_csv(out / "de_kraftwerksliste.csv.gz", index=False)
     (out / "build_log.txt").write_text("\n".join(log) + "\n")
@@ -184,32 +219,12 @@ def build(out: Path) -> int:
     return 0
 
 
-def probe(out: Path) -> int:
-    """Sheets and first rows of every pinned file (kept to document how the layouts were learned)."""
-    log: list[str] = []
-    paths = fetch_all(log)
-    for name, p in paths.items():
-        log.append(f"FILE {name}")
-        if zipfile.is_zipfile(p) and not name.endswith(".xlsx"):
-            with zipfile.ZipFile(p) as z:
-                log.extend(f"  entry {i.filename} {i.file_size}" for i in z.infolist())
-        else:
-            for sheet, df in pd.read_excel(p, sheet_name=None, header=None, nrows=10).items():
-                log.append(f"  SHEET {sheet}: " + " / ".join(" | ".join(map(str, r))[:300] for r in df.values[:8]))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "probe.txt").write_text("\n".join(log) + "\n")
-    print("\n".join(log))
-    return 0
-
-
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["build", "probe"])
-    ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("command", choices=["build", "pin"])
+    ap.add_argument("--out", type=Path, default=HERE / "derived")
     a = ap.parse_args(argv)
-    if a.command == "build":
-        return build(a.out or HERE / "derived")
-    return probe(a.out or HERE / "probe")
+    return build(a.out) if a.command == "build" else pin(a.out)
 
 
 if __name__ == "__main__":
