@@ -1,0 +1,52 @@
+name: Tag companion versions
+
+# Every push to main tags each companion folder it changed (a top-level folder with an output.txt, or one named
+# by a changed data contract) as <folder>-vN, at the pushed commit. Manuscripts pin figure and code links to these
+# tags. The first push of this workflow also tags every companion merged before it existed. Run it by hand with
+# a list of folders, or "all", to tag companions at the current main.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      folders:
+        description: 'Companion folders to tag at the current main, separated by spaces, or "all"'
+        required: true
+        default: all
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-companions
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main with its history and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Tag the companions that changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          FOLDERS: ${{ inputs.folders }}
+        run: |
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # shellcheck disable=SC2086
+            python scripts/tag_companions.py --folders $FOLDERS
+          else
+            python scripts/tag_companions.py --before "$BEFORE"
+          fi
