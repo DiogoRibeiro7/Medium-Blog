@@ -102,13 +102,15 @@ Episodes documented: 5; with the population effect on GDP stated separately: 0
 ====================================================================================================
 Mean nominal GDP growth: 1961-1984 16.7%, 1999-2024 3.8%
 Mean deflator growth: 1961-1984 11.6%, 1999-2024 2.6%
+Vintages: World Bank 2024 289.8 bn, 2025 306.8 bn | Eurostat (after INE's September 2026 revision) 2024 291.2 bn, 2025 308.5 bn
+  The nowcast is built on the World Bank history and scored against the World Bank outturn.
 Back-test 2010-2024, full history: mean absolute error 5.9%, coverage of the 90% interval 80% (12 of 15), mean interval width 20.3% of GDP; misses [2011, 2012, 2020]
   excluding 2011, 2012, 2020, 2022, 2023: coverage 100% (10 years), mean absolute error 4.5%
-  2025 conditional nowcast: median 314.9 bn [285.4, 347.5], width 62.1 bn, error against 308.5 bn +2.1%, inside True; deflator drawn 6.5% (sd 6.0 pp)
+  2025 conditional nowcast: median 314.9 bn [285.4, 347.5], width 62.1 bn, error against 306.8 bn +2.6%, inside True; deflator drawn 6.5% (sd 6.0 pp)
 Back-test 2010-2024, euro era (1999-): mean absolute error 3.9%, coverage of the 90% interval 67% (10 of 15), mean interval width 10.3% of GDP; misses [2011, 2012, 2020, 2022, 2023]
   excluding 2011, 2012, 2020, 2022, 2023: coverage 100% (10 years), mean absolute error 2.0%
-  2025 conditional nowcast: median 302.3 bn [293.3, 311.8], width 18.5 bn, error against 308.5 bn -2.0%, inside True; deflator drawn 2.4% (sd 1.8 pp)
-Realised 2025 deflator implied by nominal GDP and real growth: 4.5%
+  2025 conditional nowcast: median 302.3 bn [293.3, 311.8], width 18.5 bn, error against 306.8 bn -1.4%, inside True; deflator drawn 2.4% (sd 1.8 pp)
+Realised 2025 deflator implied by World Bank nominal GDP and INE's real growth: 3.9%
 
 ====================================================================================================
 8. THE PRE-REGISTERED FORECAST OF THE MARCH 2027 REBENCHMARK
@@ -118,5 +120,5 @@ wage_drift_trend   phi 0.44 [0.10, 0.83] | GDP 318,579 [311,079, 326,320] M EUR 
 wage_drift_level   phi 0.88 [0.55, 0.99] | GDP 310,914 [307,075, 317,280] M EUR (+0.8%) | index 77.8 [76.6, 79.5] | employment 5,794 [5,696, 5,922] thousand | nominal growth 6.0% [5.3, 6.6]
 pure_denominator   phi 1.00 [1.00, 1.00] | GDP 308,553 [305,708, 311,408] M EUR (+0.0%) | index 77.1 [76.2, 78.1] | employment 5,794 [5,696, 5,922] thousand | nominal growth 6.0% [5.4, 6.6]
 no_capture         phi 0.00 [0.00, 0.00] | GDP 326,665 [321,680, 332,346] M EUR (+5.9%) | index 81.7 [80.2, 83.3] | employment 5,794 [5,696, 5,922] thousand | nominal growth 5.8% [5.2, 6.5]
-Current nominal growth 2025: 6.5%
+Current nominal growth 2025 (Eurostat, same vintage as the forecast inputs): 6.0%
 Current employment 2025: 5,399 thousand

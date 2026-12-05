@@ -248,6 +248,16 @@ def main() -> None:
     deflator = wb["gdp_deflator_pct"]
     print(f"Mean nominal GDP growth: 1961-1984 {nominal.loc[1961:1984].mean():.1f}%, 1999-{TARGET - 1} {nominal.loc[1999 : TARGET - 1].mean():.1f}%")
     print(f"Mean deflator growth: 1961-1984 {deflator.loc[1961:1984].mean():.1f}%, 1999-{TARGET - 1} {deflator.loc[1999 : TARGET - 1].mean():.1f}%")
+    # The history, the 2024 base and the 2025 outturn must share a vintage. The World Bank
+    # series predates INE's September 2026 revision; Eurostat's current series includes it.
+    wb_target = float(wb.loc[TARGET, "gdp_current_eur"])
+    wb_previous = float(wb.loc[PREVIOUS, "gdp_current_eur"])
+    es_previous = float(pps.loc[PREVIOUS, "gdp_meur"]) * 1e6
+    print(
+        f"Vintages: World Bank {PREVIOUS} {wb_previous / 1e9:.1f} bn, {TARGET} {wb_target / 1e9:.1f} bn | "
+        f"Eurostat (after INE's September 2026 revision) {PREVIOUS} {es_previous / 1e9:.1f} bn, {TARGET} {gdp / 1e9:.1f} bn"
+    )
+    print("  The nowcast is built on the World Bank history and scored against the World Bank outturn.")
     windows = {"full history": None, "euro era (1999-)": 1999}
     nowcast_rows = {}
     for label, start in windows.items():
@@ -279,12 +289,12 @@ def main() -> None:
         lo, med, hi = np.quantile(s, [0.05, 0.5, 0.95])
         print(
             f"  {TARGET} conditional nowcast: median {med / 1e9:.1f} bn [{lo / 1e9:.1f}, {hi / 1e9:.1f}], width {(hi - lo) / 1e9:.1f} bn, "
-            f"error against {gdp / 1e9:.1f} bn {(med / gdp - 1) * 100:+.1f}%, inside {lo <= gdp <= hi}; "
+            f"error against {wb_target / 1e9:.1f} bn {(med / wb_target - 1) * 100:+.1f}%, inside {lo <= wb_target <= hi}; "
             f"deflator drawn {np.mean(nowcast.deflator_growth_samples) * 100:.1f}% (sd {np.std(nowcast.deflator_growth_samples) * 100:.1f} pp)"
         )
         nowcast_rows[label] = bt[["year", "actual", "predicted_median", "q_low", "q_high", "in_interval"]].to_dict("list")
-    realised_deflator = (gdp / float(wb.loc[PREVIOUS, "gdp_current_eur"])) / (1 + anchor("real_gdp_growth")) - 1
-    print(f"Realised {TARGET} deflator implied by nominal GDP and real growth: {realised_deflator * 100:.1f}%")
+    realised_deflator = (wb_target / wb_previous) / (1 + anchor("real_gdp_growth")) - 1
+    print(f"Realised {TARGET} deflator implied by World Bank nominal GDP and INE's real growth: {realised_deflator * 100:.1f}%")
     out["backtest"] = nowcast_rows
 
     # ------------------------------------------------------------------------------------------------
@@ -311,7 +321,7 @@ def main() -> None:
             f"employment {emp[1]:,.0f} [{emp[0]:,.0f}, {emp[2]:,.0f}] thousand | nominal growth {gr[1]:.1f}% [{gr[0]:.1f}, {gr[2]:.1f}]"
         )
         registered[name] = {"phi": forecast["phi"], "index": ix, "gdp": g}
-    print(f"Current nominal growth {TARGET}: {(gdp / float(wb.loc[PREVIOUS, 'gdp_current_eur']) - 1) * 100:.1f}%")
+    print(f"Current nominal growth {TARGET} (Eurostat, same vintage as the forecast inputs): {(gdp / es_previous - 1) * 100:.1f}%")
     print(f"Current employment {TARGET}: {float(result.na_employment.set_index('year').loc[TARGET, 'na_employment']) / 1e3:,.0f} thousand")
     out["registered"] = registered
 
