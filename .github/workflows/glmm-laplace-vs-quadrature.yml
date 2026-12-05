@@ -50,8 +50,9 @@ jobs:
       - name: Rerun the study and compare with the committed output
         run: |
           python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
-          if ! diff -u output.txt "$RUNNER_TEMP/output.txt"; then
-            echo "::error file=glmm-laplace-vs-quadrature/output.txt::rerun output differs from the committed output.txt"
+          if ! python check_output.py output.txt "$RUNNER_TEMP/output.txt"; then
+            diff -u output.txt "$RUNNER_TEMP/output.txt" || true
+            echo "::error file=glmm-laplace-vs-quadrature/output.txt::rerun output differs from the committed output.txt beyond rounding"
             exit 1
           fi
 
