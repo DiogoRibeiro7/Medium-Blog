@@ -5,10 +5,10 @@ relationship between incumbency, economic performance and electoral outcomes in
 parliamentary democracies. This public companion contains the research design;
 the eventual long-form manuscript stays in the private editorial repository.
 
-**Status: canonical inputs registered; empirical panel and descriptive validation implemented.**
-The workflow executes the pinned source-defined pilot and produces its evidence
-as an artifact. Its first successful run and review are required before treating
-the tables as accepted empirical results. No econometric model has been fitted.
+**Status: empirical pilot reproduced; baseline econometric models implemented.**
+[Run 47546574559](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47546574559)
+verified 571 elections, 481 known tenure/outcome rows and 189 complete GDP rows.
+Baseline model CI and review remain necessary before accepting model evidence.
 
 - [Research protocol](PROTOCOL.md): population, estimands, coding rules,
   model comparisons, validation, uncertainty and publication acceptance gates.
@@ -35,11 +35,13 @@ the tables as accepted empirical results. No econometric model has been fitted.
 6. Only after independent verification, freeze the companion commit and
    dependency manifest for the private manuscript.
 
-The builder and its tests use the Python 3.12 standard library only.
+The panel builder uses Python 3.12 and the standard library. The baseline
+models and their tests use the pinned dependencies in `requirements.txt`;
+install them before running the full test suite.
 Source acquisition lives in the [data registry](https://github.com/DiogoRibeiro7/data/pull/338).
 Run the offline contract tests with `python -m unittest discover -s tests -v`
-from this directory. The ParlGov normalization adapter now exists; execute the pinned canonical pilot
-and inspect real outputs before estimation. REPDEM normalization remains pending.
+from this directory. The canonical pilot has passed; the model runner freezes
+its reviewed hashes. REPDEM normalization remains pending.
 No data are mirrored and no hosted resources are created.
 
 ## Empirical pilot and descriptive evidence
@@ -62,3 +64,19 @@ Wilson intervals are descriptive independent-binomial intervals, not
 country-clustered inference. These results remain a source-defined pilot;
 missing GDP, unknown tenure and missing outcomes are not zero-filled.
 
+## Baseline econometric models
+
+[Baseline model specification](BASELINE_MODELS.md) and
+[implementation](fit_baseline.py) fit pooled and country fixed-effects
+linear probability models, the prespecified 1990 interaction,
+country/time-effect and common-cohort sensitivities, and pooled and
+country-dummy logistic models. GDP specifications use identical complete-case
+rows, with an explicit overlap sample for country logistic regression.
+Country-clustered inference and standardized logistic probability contrasts
+are reported separately; the secondary vote-share outcome has its own sample.
+
+The verified historical panel lacks GDP observations before 1990.
+Do not interpret the era interaction as an economic-adjusted structural
+break, and do not interpret fitted values as out-of-sample predictions.
+The workflow retains machine-readable models and row-level fits;
+robustness, predictive validation and publication figures follow review.

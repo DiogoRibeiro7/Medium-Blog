@@ -35,6 +35,9 @@ jobs:
           test "$(git -C registry-inputs rev-parse HEAD)" = "$REGISTRY_COMMIT"
           test -f registry-inputs/datasets/parlgov-2024-v1/metadata.yaml
           test -f registry-inputs/datasets/world-bank-wdi-gdp-resilience-2026-11-26/metadata.yaml
+      - name: Install pinned analysis dependencies
+        working-directory: electoral-fatigue-analysis
+        run: python -m pip install -r requirements.txt
       - name: Run offline tests
         working-directory: electoral-fatigue-analysis
         run: python -m unittest discover -s tests -v
@@ -52,7 +55,12 @@ jobs:
           python electoral-fatigue-analysis/describe_pilot.py \
             --pilot "$RUNNER_TEMP/parlgov-pilot" \
             --output "$RUNNER_TEMP/parlgov-pilot/descriptive"
-      - name: Upload validated panel and descriptive tables
+      - name: Fit baseline models on the frozen reviewed pilot
+        run: |
+          python electoral-fatigue-analysis/fit_baseline.py \
+            --pilot "$RUNNER_TEMP/parlgov-pilot" \
+            --output "$RUNNER_TEMP/parlgov-pilot/models"
+      - name: Upload validated panel, descriptive tables and model evidence
         uses: actions/upload-artifact@v4
         with:
           name: parlgov-pilot-panel
