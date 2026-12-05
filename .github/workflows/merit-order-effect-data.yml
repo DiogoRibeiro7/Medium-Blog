@@ -1,0 +1,53 @@
+name: Merit-order effect — probe the sources on a runner
+
+# Energy-Charts, SMARD, EIA, ERCOT and Open-Meteo are reached from a GitHub
+# runner. Raw files stay on the runner; only the text report is committed to this branch.
+
+on:
+  push:
+    branches: [merit-order-effect]
+    paths:
+      - 'merit-order-effect/fetch.py'
+      - '.github/workflows/merit-order-effect-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: merit-order-effect-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r merit-order-effect/requirements.txt
+
+      - name: Probe the sources
+        working-directory: merit-order-effect
+        run: python fetch.py probe --out probe
+
+      - name: Commit the probe report
+        run: |
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          git add merit-order-effect/probe
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Merit-order effect: probe of the sources"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
