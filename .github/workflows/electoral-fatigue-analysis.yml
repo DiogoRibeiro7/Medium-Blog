@@ -15,7 +15,7 @@ permissions:
 jobs:
   panel:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: electoral-fatigue-analysis
@@ -24,7 +24,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile typed panel builder
-        run: python -m compileall -q build_panel.py tests
+      - name: Install pinned analysis dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile source and tests
+        run: python -m compileall -q build_panel.py normalize_parlgov.py describe_pilot.py fit_baseline.py tests
       - name: Run deterministic offline panel tests
         run: python -m unittest discover -s tests -v
