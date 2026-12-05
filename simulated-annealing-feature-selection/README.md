@@ -31,7 +31,7 @@ python figures.py                          # figures/fig1 to fig5, from results/
 python analysis.py --quick                 # 2 splits and small budgets, writes results/quick/
 ```
 
-`analysis.py --workers N` sets the number of processes; results do not depend on it. The workflow `.github/workflows/simulated-annealing-feature-selection.yml` runs the tests, reruns the full study and fails if `output.txt` changes, then draws every figure.
+`analysis.py --workers N` sets the number of processes; results do not depend on it. The workflow `.github/workflows/simulated-annealing-feature-selection.yml` runs the tests, reruns the full study and compares it with `output.txt` through `check_output.py`, then draws every figure. The comparison allows for rounding: on a different processor the ridge scores differ in the last bits, an annealing run that meets two nearly equal AUCs can accept a different move, and averages over 30 splits move in the third decimal (the GitHub runner gets 0.963 for a test AUC printed here as 0.962, for example). Decimals must agree within 0.02 or 2%, integers within 2.
 
 ## Design
 
@@ -45,5 +45,6 @@ python analysis.py --quick                 # 2 splits and small budgets, writes 
 
 - **`analysis.py`**: data download and checks, splits, model, searches, the study and the printed report.
 - **`figures.py`**: the five figures.
-- **`tests/test_analysis.py`**: AUC against scikit-learn with ties and with a single class, the Hanley–McNeil formula against simulation under exponential scores (where it is exact), the subset ridge solve, the Metropolis rule, annealing on a toy objective, the starting density, forward stepwise, split and preprocessing hygiene, and the digest check on downloads.
+- **`check_output.py`**: the tolerant comparison of a rerun with `output.txt` that CI uses.
+- **`tests/test_analysis.py`**: AUC against scikit-learn with ties and with a single class, the Hanley–McNeil formula against simulation under exponential scores (where it is exact), the subset ridge solve, the Metropolis rule, annealing on a toy objective, the starting density, forward stepwise, split and preprocessing hygiene, the digest check on downloads, and the output comparison.
 - **`output.txt`**: the report printed by `analysis.py`.
