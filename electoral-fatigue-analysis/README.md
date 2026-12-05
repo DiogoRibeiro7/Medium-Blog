@@ -5,10 +5,12 @@ relationship between incumbency, economic performance and electoral outcomes in
 parliamentary democracies. This public companion contains the research design;
 the eventual long-form manuscript stays in the private editorial repository.
 
-**Status: empirical pilot reproduced; baseline econometric models implemented.**
+**Status: baseline models reproduced; robustness and forward validation implemented.**
 [Run 47546574559](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47546574559)
 verified 571 elections, 481 known tenure/outcome rows and 189 complete GDP rows.
-Baseline model CI and review remain necessary before accepting model evidence.
+[Baseline run 47550403511](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47550403511)
+passed 26 tests and reproduced all 16 baseline specifications. The new
+robustness runner requires its own CI and artifact review.
 
 - [Research protocol](PROTOCOL.md): population, estimands, coding rules,
   model comparisons, validation, uncertainty and publication acceptance gates.
@@ -80,3 +82,16 @@ Do not interpret the era interaction as an economic-adjusted structural
 break, and do not interpret fitted values as out-of-sample predictions.
 The workflow retains machine-readable models and row-level fits;
 robustness, predictive validation and publication figures follow review.
+
+## Robustness and forward validation
+
+[Robustness protocol](ROBUSTNESS.md) and [implementation](robustness.py)
+evaluate leave-one-country-out influence, nonlinear election tenure,
+calendar-duration sensitivity, restricted wild-cluster bootstrap-t, and
+expanding-window prediction. Train-only scaling and ridge-logistic country
+offsets avoid using future outcomes or estimating country effects from
+held-out rows. The comparison records cabinet-formation label embargoes,
+skipped folds, unseen countries, calibration and paired loss differences.
+All outputs remain retrospective, conditional on the frozen source-defined
+pilot and revised GDP observations. Publication figures and the manuscript
+follow successful reproduction and review.
