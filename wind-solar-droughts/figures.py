@@ -72,7 +72,7 @@ def save(fig, name: str, medium: bool) -> None:
         fig.savefig(OUT_MEDIUM / f"{name}.png")
     else:
         OUT_PRINT.mkdir(parents=True, exist_ok=True)
-        fig.savefig(OUT_PRINT / f"{name}.pdf")
+        fig.savefig(OUT_PRINT / f"{name}.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
 

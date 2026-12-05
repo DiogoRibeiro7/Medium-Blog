@@ -26,12 +26,12 @@ US solar: 180 region-days filled by interpolation (leap-year ends)
 US48_fleet wind: 20 region-days filled by interpolation (leap-year ends)
 US48_fleet solar: 20 region-days filled by interpolation (leap-year ends)
 2. MEANS AND THE SEASONAL CYCLE
-Europe: mean wind CF median region 0.322 (range 0.164-0.472), solar 0.124 (0.091-0.177)
+Europe: mean wind CF median region 0.322 (range 0.164 Romania-0.472 Norway), solar 0.124 (0.091 Finland-0.177 Portugal)
   pooled (equal capacity per region): wind 0.314, solar 0.129; wind peak month 1 (0.406) low 7 (0.222); solar peak 6 (0.221) low 12 (0.036)
   pooled combined output by month: max 3 (0.243), min 8 (0.203), ratio max/min 1.20
   drought days (theta 0.5): median region 13.0% of days (range 4.8%-24.9%); share falling in Nov-Feb, median region 59.4%
   median region's drought-day share by month: 1:22% 2:18% 3:10% 4:3% 5:2% 6:1% 7:2% 8:7% 9:16% 10:21% 11:24% 12:24%
-US: mean wind CF median region 0.345 (range 0.251-0.399), solar 0.206 (0.140-0.231)
+US: mean wind CF median region 0.345 (range 0.251 Southwest-0.399 Midwest), solar 0.206 (0.140 New York-0.231 Southwest)
   pooled (equal capacity per region): wind 0.327, solar 0.187; wind peak month 3 (0.381) low 8 (0.228); solar peak 4 (0.225) low 12 (0.131)
   pooled combined output by month: max 4 (0.302), min 8 (0.215), ratio max/min 1.40
   drought days (theta 0.5): median region 3.1% of days (range 1.1%-13.3%); share falling in Nov-Feb, median region 30.0%
@@ -42,14 +42,20 @@ Europe: Spearman wind-solar, raw daily: median -0.35 (range -0.42 to -0.16); wit
   joint lowest-decile days relative to independence (q=0.10): median 0.37 (range 0.12-0.65); regions with 90% interval above 1: 0 of 28, below 1: 28
   Gaussian copula with the same normal-scores correlation: median 0.46; empirical/Gaussian median 0.83
   at q=0.05: empirical median 0.18, Gaussian median 0.34
-  Ireland: ratio 0.12 [0.07, 0.16], within-month rho -0.25
-  Poland: ratio 0.65 [0.52, 0.78], within-month rho -0.13
+  regions where the observed ratio is below the Gaussian one: 24 of 28 at q=0.10, 25 at q=0.05
+  Ireland: ratio 0.12 [0.07, 0.16], Gaussian 0.37; at q=0.05 0.03 against Gaussian 0.25; within-month rho -0.25
+  Italy: ratio 0.12 [0.07, 0.17], Gaussian 0.46; at q=0.05 0.03 against Gaussian 0.34; within-month rho -0.21
+  Latvia: ratio 0.60 [0.47, 0.72], Gaussian 0.54; at q=0.05 0.44 against Gaussian 0.42; within-month rho -0.17
+  Poland: ratio 0.65 [0.52, 0.78], Gaussian 0.61; at q=0.05 0.38 against Gaussian 0.50; within-month rho -0.13
 US: Spearman wind-solar, raw daily: median -0.01 (range -0.26 to +0.54); within month: median +0.12 (-0.10 to +0.20)
   joint lowest-decile days relative to independence (q=0.10): median 1.26 (range 0.70-2.05); regions with 90% interval above 1: 6 of 9, below 1: 1
   Gaussian copula with the same normal-scores correlation: median 1.41; empirical/Gaussian median 0.91
   at q=0.05: empirical median 1.40, Gaussian median 1.61
-  Midwest: ratio 0.70 [0.57, 0.84], within-month rho -0.10
-  Central: ratio 2.05 [1.81, 2.31], within-month rho +0.14
+  regions where the observed ratio is below the Gaussian one: 6 of 9 at q=0.10, 7 at q=0.05
+  Midwest: ratio 0.70 [0.57, 0.84], Gaussian 0.74; at q=0.05 0.60 against Gaussian 0.66; within-month rho -0.10
+  New York: ratio 0.94 [0.81, 1.07], Gaussian 0.82; at q=0.05 0.63 against Gaussian 0.76; within-month rho -0.06
+  Texas: ratio 1.66 [1.44, 1.89], Gaussian 1.32; at q=0.05 2.49 against Gaussian 1.47; within-month rho +0.08
+  Central: ratio 2.05 [1.81, 2.31], Gaussian 1.51; at q=0.05 2.66 against Gaussian 1.76; within-month rho +0.14
 
 4. HOW LONG DROUGHTS LAST, AND WHETHER A ONE-DAY-MEMORY CHAIN KNOWS IT
 Europe: drought days per year, median region 47.4 (range 17.3-90.8); spells per year median 25.1; mean spell length median 1.84 days

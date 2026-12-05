@@ -114,9 +114,14 @@ def main() -> None:
         pool_w, pool_s = w.mean(axis=1), s.mean(axis=1)
         pool_e = (pool_w + pool_s) / 2
         mw, ms = w.mean(), s.mean()
+
+        def nm(code: str, cont: str = cont) -> str:
+            return EU_CENTRES[code][0] if cont == "Europe" else US_NAMES[code]
+
         print(
-            f"{cont}: mean wind CF median region {mw.median():.3f} (range {mw.min():.3f}-{mw.max():.3f}),"
-            f" solar {ms.median():.3f} ({ms.min():.3f}-{ms.max():.3f})"
+            f"{cont}: mean wind CF median region {mw.median():.3f} (range {mw.min():.3f} {nm(mw.idxmin())}-"
+            f"{mw.max():.3f} {nm(mw.idxmax())}), solar {ms.median():.3f} ({ms.min():.3f} {nm(ms.idxmin())}-"
+            f"{ms.max():.3f} {nm(ms.idxmax())})"
         )
         month = e.index.month
         mon_w = pool_w.groupby(month).mean()
@@ -203,11 +208,19 @@ def main() -> None:
             f"  at q=0.05: empirical median {t.ratio_q05.median():.2f}, Gaussian median"
             f" {t.ratio_gauss_q05.median():.2f}"
         )
-        for r in t.sort_values("ratio_q10").index[[0, -1]]:
+        below10 = int((t.ratio_q10 < t.ratio_gauss_q10).sum())
+        below05 = int((t.ratio_q05 < t.ratio_gauss_q05).sum())
+        print(
+            f"  regions where the observed ratio is below the Gaussian one: {below10} of {len(t)} at q=0.10,"
+            f" {below05} at q=0.05"
+        )
+        for r in t.sort_values("ratio_q10").index[[0, 1, -2, -1]]:
             nm = EU_CENTRES[r][0] if cont == "Europe" else US_NAMES[r]
             print(
                 f"  {nm}: ratio {t.loc[r, 'ratio_q10']:.2f} [{t.loc[r, 'ratio_q10_lo']:.2f},"
-                f" {t.loc[r, 'ratio_q10_hi']:.2f}], within-month rho {t.loc[r, 'spearman_within_month']:+.2f}"
+                f" {t.loc[r, 'ratio_q10_hi']:.2f}], Gaussian {t.loc[r, 'ratio_gauss_q10']:.2f}; at q=0.05"
+                f" {t.loc[r, 'ratio_q05']:.2f} against Gaussian {t.loc[r, 'ratio_gauss_q05']:.2f};"
+                f" within-month rho {t.loc[r, 'spearman_within_month']:+.2f}"
             )
     print()
 
