@@ -50,7 +50,8 @@ def gaussian_joint_low(rho: float, q: float) -> float:
     """P(U <= q, V <= q) under a Gaussian copula with correlation ``rho``."""
     z = stats.norm.ppf(q)
     cov = np.array([[1.0, rho], [rho, 1.0]])
-    return float(stats.multivariate_normal(mean=[0.0, 0.0], cov=cov).cdf([z, z]))
+    # the CDF is computed by randomised quasi-Monte Carlo, so it gets a fixed seed to be reproducible
+    return float(stats.multivariate_normal(mean=[0.0, 0.0], cov=cov, seed=0).cdf([z, z]))
 
 
 def block_bootstrap_ci(
@@ -146,6 +147,61 @@ def long_run_excess(flag: np.ndarray, k: int, n_sim: int, rng: np.random.Generat
     }
 
 
+def transition_probs(flag: np.ndarray, month: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Day-by-day P(drought | no drought yesterday) and P(drought | drought yesterday).
+
+    Without ``month`` the two probabilities are constant (a homogeneous chain). With it they are estimated
+    separately for each calendar month of the current day, so the chain carries the seasonal cycle of
+    drought risk but still has a memory of one day only.
+    """
+    f = np.asarray(flag, dtype=bool)
+    n = len(f)
+    if month is None:
+        m = fit_markov2(f)
+        return np.full(n, m.p01), np.full(n, m.p11)
+    p01, p11 = np.zeros(n), np.zeros(n)
+    prev, cur, mon = f[:-1], f[1:], np.asarray(month)[1:]
+    for mm in np.unique(month):
+        sel = mon == mm
+        n0, n1 = np.sum(sel & ~prev), np.sum(sel & prev)
+        a = np.sum(sel & ~prev & cur) / n0 if n0 else 0.0
+        b = np.sum(sel & prev & cur) / n1 if n1 else 0.0
+        p01[np.asarray(month) == mm], p11[np.asarray(month) == mm] = a, b
+    return p01, p11
+
+
+def simulate_chain(p01: np.ndarray, p11: np.ndarray, first: float, n_sim: int, rng: np.random.Generator) -> np.ndarray:
+    """``n_sim`` paths (rows) of a two-state chain with day-varying transition probabilities."""
+    n = len(p01)
+    out = np.empty((n_sim, n), dtype=bool)
+    out[:, 0] = rng.random(n_sim) < first
+    u = rng.random((n_sim, n))
+    for t in range(1, n):
+        out[:, t] = u[:, t] < np.where(out[:, t - 1], p11[t], p01[t])
+    return out
+
+
+def long_run_test(
+    flag: np.ndarray, ks: list[int], n_sim: int, rng: np.random.Generator, month: np.ndarray | None = None
+) -> dict[int, dict]:
+    """Observed runs of length >= k against a one-day-memory chain fitted to the same days (seasonal if
+    ``month`` is given); returns, for each k, the observed count, the simulated mean and a one-sided p-value."""
+    f = np.asarray(flag, dtype=bool)
+    p01, p11 = transition_probs(f, month)
+    sims = simulate_chain(p01, p11, float(f.mean()), n_sim, rng)
+    _, obs_lens = runs(f)
+    counts = np.array([[np.sum(runs(s)[1] >= k) for k in ks] for s in sims])
+    res = {}
+    for j, k in enumerate(ks):
+        obs = int(np.sum(obs_lens >= k))
+        res[k] = {
+            "observed": obs,
+            "chain_mean": float(counts[:, j].mean()),
+            "p_value": float((1 + np.sum(counts[:, j] >= obs)) / (1 + n_sim)),
+        }
+    return res
+
+
 # --------------------------------------------------------------------------------------------------
 # Extremes of multi-day output
 # --------------------------------------------------------------------------------------------------
@@ -204,11 +260,15 @@ def haversine_km(lat1, lon1, lat2, lon2) -> np.ndarray:
     return 2 * r * np.arcsin(np.sqrt(a))
 
 
-def fit_exp_decay(dist_km: np.ndarray, y: np.ndarray) -> tuple[float, float]:
-    """Least-squares fit of y = a * exp(-d / L); returns (a, L in km)."""
+def fit_exp_decay(dist_km: np.ndarray, y: np.ndarray, floor: float = 0.0) -> tuple[float, float]:
+    """Least-squares fit of y = floor + a * exp(-d / L); returns (a, L in km).
+
+    ``floor`` is the value at infinite distance: q for a tail coefficient at level q, the value it takes
+    when the two regions are independent, so that L measures how fast the excess over independence decays.
+    """
     from scipy.optimize import curve_fit
 
-    (a, L), _ = curve_fit(lambda d, a, L: a * np.exp(-d / L), dist_km, y, p0=(float(np.max(y)), 1000.0))
+    (a, L), _ = curve_fit(lambda d, a, L: floor + a * np.exp(-d / L), dist_km, y, p0=(float(np.max(y)) - floor, 1000.0))
     return float(a), float(L)
 
 

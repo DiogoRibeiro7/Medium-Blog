@@ -66,6 +66,17 @@ class TestRuns(unittest.TestCase):
         res = dc.long_run_excess(x, 5, 200, rng)
         self.assertGreater(res["p_value"], 0.01)
 
+    def test_seasonal_chain_explains_seasonal_long_runs(self):
+        rng = np.random.default_rng(9)
+        month = np.tile(np.repeat(np.arange(1, 13), 30), 40)
+        p11 = np.where(np.isin(month, [12, 1, 2]), 0.85, 0.3)  # long spells in winter only
+        p01 = np.where(np.isin(month, [12, 1, 2]), 0.15, 0.03)
+        x = dc.simulate_chain(p01, p11, 0.1, 1, rng)[0]
+        hom = dc.long_run_test(x, [10], 200, rng)
+        sea = dc.long_run_test(x, [10], 200, rng, month=month)
+        self.assertLess(hom[10]["p_value"], 0.05)  # a homogeneous chain is fooled by the seasons
+        self.assertGreater(sea[10]["p_value"], 0.05)  # a seasonal chain is not
+
 
 class TestExtremes(unittest.TestCase):
     def test_rolling_mean(self):
@@ -94,6 +105,9 @@ class TestGeography(unittest.TestCase):
         a, L = dc.fit_exp_decay(d, 0.8 * np.exp(-d / 700))
         self.assertAlmostEqual(a, 0.8, places=3)
         self.assertAlmostEqual(L, 700, delta=1)
+        a, L = dc.fit_exp_decay(d, 0.1 + 0.3 * np.exp(-d / 900), floor=0.1)
+        self.assertAlmostEqual(a, 0.3, places=3)
+        self.assertAlmostEqual(L, 900, delta=1)
 
     def test_pooling_reduces_independent_droughts(self):
         rng = np.random.default_rng(7)

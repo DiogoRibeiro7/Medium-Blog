@@ -26,6 +26,7 @@ THETA = 0.5  # a drought day: output below half of the region's own long-run mea
 THETAS = (0.3, 0.4, 0.5, 0.6)
 Q = 0.1
 SEED = 20261205
+MIN_GW = 0.25  # US regions need at least this much of each technology
 
 
 def ratio(a: float, b: float) -> str:
@@ -52,16 +53,18 @@ def load() -> dict[str, dict]:
     out["Europe"]["unmapped"] = unmapped
     us_all = out["US"]
     out["US48_fleet"] = {"wind": us_all["wind"].pop("US48"), "solar": us_all["solar"].pop("US48")}
-    centres = {}
-    for code in out["Europe"]["wind"].columns:
-        _, lat, lon = EU_CENTRES[code]
-        centres[code] = (lat, lon)
-    for r, g in us_meta.groupby("region"):
-        if r == "US48":
-            continue
-        wts = g.capacity_mw.to_numpy()
-        centres[r] = (float(np.average(g.lat, weights=wts)), float(np.average(g.lon, weights=wts)))
-    out["centres"] = centres
+    # A region enters the comparison only if it has at least MIN_GW of both wind and solar in the 2020 fleet
+    cap = us_meta.pivot(index="region", columns="tech", values="capacity_mw").fillna(0) / 1e3
+    keep = [r for r in us_all["wind"].columns if r in cap.index and cap.loc[r].min() >= MIN_GW]
+    out["US"]["dropped"] = sorted(set(us_all["solar"].columns) - set(keep))
+    us_all["wind"], us_all["solar"] = us_all["wind"][keep], us_all["solar"][keep]
+    # Codes overlap between the two lists (SE is Sweden and the US Southeast), so centres are kept per continent
+    out["Europe"]["centres"] = {c: EU_CENTRES[c][1:] for c in out["Europe"]["wind"].columns}
+    out["US"]["centres"] = {
+        r: (float(np.average(g.lat, weights=g.capacity_mw)), float(np.average(g.lon, weights=g.capacity_mw)))
+        for r, g in us_meta.groupby("region")
+        if r != "US48"
+    }
     out["us_meta"] = us_meta
     return out
 
@@ -83,6 +86,7 @@ def main() -> None:
             f" missing region-days {n_missing}"
         )
     print(f"Europe labels not mapped to a country: {d['Europe']['unmapped']}")
+    print(f"US regions left out (under {MIN_GW} GW of wind or of solar): {d['US']['dropped']}")
     meta = d["us_meta"]
     cap = meta.groupby("tech").capacity_mw.sum()
     print(f"US fleet (EIA-860 2020): wind {cap['wind'] / 1e3:.1f} GW, solar {cap['solar'] / 1e3:.1f} GW")
@@ -92,13 +96,15 @@ def main() -> None:
         print(f"  {r:5s} {US_NAMES.get(r, r):14s} {row.get('wind', 0) / 1e3:6.1f} {row.get('solar', 0) / 1e3:6.1f}")
     print()
 
-    # Fill the rare missing days by the region's mean for that calendar day-of-year so runs are not broken
-    for cont in ("Europe", "US"):
+    # The PNNL files hold 8,760 hours a year, so in leap years the last one or two US days are incomplete;
+    # they are filled by linear interpolation in time so that runs are not broken.
+    for cont in ("Europe", "US", "US48_fleet"):
         for tech in ("wind", "solar"):
             x = d[cont][tech]
-            if x.isna().any().any():
-                clim = x.groupby(x.index.dayofyear).transform("mean")
-                d[cont][tech] = x.fillna(clim)
+            n = int(x.isna().sum().sum())
+            if n:
+                d[cont][tech] = x.interpolate(limit=3, limit_direction="both")
+                print(f"{cont} {tech}: {n} region-days filled by interpolation (leap-year ends)")
 
     print("2. MEANS AND THE SEASONAL CYCLE")
     res["means"] = {}
@@ -205,70 +211,73 @@ def main() -> None:
             )
     print()
 
-    print("4. HOW LONG DROUGHTS LAST, AND WHETHER A MARKOV CHAIN KNOWS IT")
+    print("4. HOW LONG DROUGHTS LAST, AND WHETHER A ONE-DAY-MEMORY CHAIN KNOWS IT")
     res["runs"] = {}
+    ks_test = [3, 5, 7, 10]
+    ks = np.arange(1, 16)
     for cont in ("Europe", "US"):
         w, s = d[cont]["wind"], d[cont]["solar"]
         e = (w + s) / 2
-        rows = []
-        all_lens = []
+        month = e.index.month.to_numpy()
+        rows, all_lens, hom_lens, sea_lens = [], [], [], []
         for r in e.columns:
             flag = (e[r] < THETA * e[r].mean()).to_numpy()
-            _, lens = dc.runs(flag)
+            starts, lens = dc.runs(flag)
             all_lens.append(lens)
-            m = dc.fit_markov2(flag)
-            ex3 = dc.long_run_excess(flag, 3, 300, rng)
-            ex5 = dc.long_run_excess(flag, 5, 300, rng)
-            starts, _ = dc.runs(flag)
+            hom = dc.long_run_test(flag, ks_test, 300, rng)
+            sea = dc.long_run_test(flag, ks_test, 300, rng, month=month)
+            for store, mon in ((hom_lens, None), (sea_lens, month)):
+                p01, p11 = dc.transition_probs(flag, mon)
+                for path in dc.simulate_chain(p01, p11, float(flag.mean()), 40, rng):
+                    store.append(dc.runs(path)[1])
             i = int(np.argmax(lens)) if len(lens) else 0
-            rows.append(
-                {
-                    "region": r,
-                    "days_per_year": float(flag.mean() * 365.25),
-                    "events_per_year": float(len(lens) / 40),
-                    "mean_len": float(lens.mean()) if len(lens) else 0.0,
-                    "max_len": int(lens.max()) if len(lens) else 0,
-                    "max_start": str(e.index[starts[i]].date()) if len(lens) else "",
-                    "p11": m.p11,
-                    "runs3_obs": ex3["observed"],
-                    "runs3_markov": ex3["markov_mean"],
-                    "runs3_p": ex3["p_value"],
-                    "runs5_obs": ex5["observed"],
-                    "runs5_markov": ex5["markov_mean"],
-                    "runs5_p": ex5["p_value"],
-                }
-            )
+            row = {
+                "region": r,
+                "days_per_year": float(flag.mean() * 365.25),
+                "events_per_year": float(len(lens) / 40),
+                "mean_len": float(lens.mean()) if len(lens) else 0.0,
+                "max_len": int(lens.max()) if len(lens) else 0,
+                "max_start": str(e.index[starts[i]].date()) if len(lens) else "",
+                "p11": dc.fit_markov2(flag).p11,
+            }
+            for k in ks_test:
+                row[f"obs{k}"] = hom[k]["observed"]
+                row[f"hom{k}"] = hom[k]["chain_mean"]
+                row[f"hom_p{k}"] = hom[k]["p_value"]
+                row[f"sea{k}"] = sea[k]["chain_mean"]
+                row[f"sea_p{k}"] = sea[k]["p_value"]
+            rows.append(row)
         t = pd.DataFrame(rows).set_index("region")
         t.round(4).to_csv(RESULTS / f"runs_{cont.lower()}.csv")
         lens = np.concatenate(all_lens)
-        ks = np.arange(1, 16)
+        hl, sl = np.concatenate(hom_lens), np.concatenate(sea_lens)
         surv = [float(np.mean(lens >= k)) for k in ks]
-        p11_pool = float(np.average(t.p11, weights=t.events_per_year))
         res["runs"][cont] = {
             "table": t.round(4).reset_index().to_dict(orient="records"),
             "survival_k": ks.tolist(),
             "survival_obs": surv,
-            "survival_markov": [p11_pool ** (k - 1) for k in ks],
+            "survival_hom": [float(np.mean(hl >= k)) for k in ks],
+            "survival_sea": [float(np.mean(sl >= k)) for k in ks],
         }
         print(
             f"{cont}: drought days per year, median region {t.days_per_year.median():.1f}"
-            f" (range {t.days_per_year.min():.1f}-{t.days_per_year.max():.1f}); events per year median"
-            f" {t.events_per_year.median():.1f}; mean length median {t.mean_len.median():.2f} days"
+            f" (range {t.days_per_year.min():.1f}-{t.days_per_year.max():.1f}); spells per year median"
+            f" {t.events_per_year.median():.1f}; mean spell length median {t.mean_len.median():.2f} days"
         )
+        i = t.max_len.idxmax()
+        nm = EU_CENTRES[i][0] if cont == "Europe" else US_NAMES[i]
         print(
             f"  longest single drought: median region {t.max_len.median():.0f} days, longest anywhere"
-            f" {t.max_len.max()} days ({t.max_len.idxmax()}, from {t.loc[t.max_len.idxmax(), 'max_start']})"
+            f" {t.max_len.max()} days ({nm}, from {t.loc[i, 'max_start']})"
         )
-        print(
-            f"  runs of 3+ days: observed {int(t.runs3_obs.sum())}, Markov {t.runs3_markov.sum():.0f}"
-            f" (ratio {ratio(t.runs3_obs.sum(), t.runs3_markov.sum())});"
-            f" regions with p<0.05: {int((t.runs3_p < 0.05).sum())} of {len(t)}"
-        )
-        print(
-            f"  runs of 5+ days: observed {int(t.runs5_obs.sum())}, Markov {t.runs5_markov.sum():.0f}"
-            f" (ratio {ratio(t.runs5_obs.sum(), t.runs5_markov.sum())});"
-            f" regions with p<0.05: {int((t.runs5_p < 0.05).sum())} of {len(t)}"
-        )
+        for k in ks_test:
+            print(
+                f"  spells of {k}+ days, all regions: observed {int(t[f'obs{k}'].sum())};"
+                f" homogeneous chain {t[f'hom{k}'].sum():.0f} (ratio {ratio(t[f'obs{k}'].sum(), t[f'hom{k}'].sum())},"
+                f" regions p<0.05 {int((t[f'hom_p{k}'] < 0.05).sum())} of {len(t)});"
+                f" seasonal chain {t[f'sea{k}'].sum():.0f} (ratio {ratio(t[f'obs{k}'].sum(), t[f'sea{k}'].sum())},"
+                f" regions p<0.05 {int((t[f'sea_p{k}'] < 0.05).sum())})"
+            )
         print(
             "  share of drought spells lasting at least k days (all regions): "
             + " ".join(f"{k}:{pct(v)}" for k, v in zip(ks[:10], surv[:10], strict=True))
@@ -291,7 +300,7 @@ def main() -> None:
         pairs = []
         for i, a in enumerate(regs):
             for b in regs[i + 1 :]:
-                (la, oa), (lb, ob) = d["centres"][a], d["centres"][b]
+                (la, oa), (lb, ob) = d[cont]["centres"][a], d[cont]["centres"][b]
                 dist = float(dc.haversine_km(la, oa, lb, ob))
                 pairs.append(
                     {
@@ -305,8 +314,8 @@ def main() -> None:
                 )
         pt = pd.DataFrame(pairs)
         pt.round(4).to_csv(RESULTS / f"pairs_{cont.lower()}.csv", index=False)
-        a_e, L_e = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_e.to_numpy())
-        a_w, L_w = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_w.to_numpy())
+        a_e, L_e = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_e.to_numpy(), floor=Q)
+        a_w, L_w = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_w.to_numpy(), floor=Q)
         near = pt[pt.km < 1000].lambda_e.mean()
         far = pt[pt.km > 2500].lambda_e.mean()
         print(
@@ -314,8 +323,18 @@ def main() -> None:
             f" combined output at q=0.10 (0.10 = independence): under 1000 km {near:.2f}, over 2500 km {far:.2f}"
         )
         print(
-            f"  exponential fit lambda = a exp(-d/L): combined a={a_e:.2f} L={L_e:.0f} km; wind alone a={a_w:.2f}"
+            f"  exponential fit lambda = {Q} + a exp(-d/L): combined a={a_e:.2f} L={L_e:.0f} km; wind alone a={a_w:.2f}"
             f" L={L_w:.0f} km"
+        )
+        bins = [0, 500, 1000, 1500, 2500, 10000]
+        binned = pt.groupby(pd.cut(pt.km, bins), observed=True).lambda_e.agg(["mean", "count"])
+        print(
+            "  tail coefficient by distance band (mean, pairs): "
+            + "; ".join(f"{iv.left:.0f}-{iv.right:.0f} km {m:.2f} ({int(n)})" for iv, (m, n) in binned.iterrows())
+        )
+        print(
+            f"  excess over independence halves every {L_e * np.log(2):.0f} km (combined), {L_w * np.log(2):.0f} km"
+            f" (wind); nearest pair {pt.km.min():.0f} km, median pair {pt.km.median():.0f} km"
         )
         pool_sizes = list(range(1, len(regs) + 1))
         curve = dc.pooling_curve(e.to_numpy(), THETA, pool_sizes, 200, rng)

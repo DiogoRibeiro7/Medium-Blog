@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "dataset": "wind-solar-droughts-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/reading-era5-country-energy-1979-2019/metadata.yaml",
+    "external/pnnl-tgw-wind-solar-plant-profiles/metadata.yaml"
+  ],
+  "folder": "wind-solar-droughts",
+  "target": "wind-solar-droughts/.cache",
+  "retrieved": "2026-12-05",
+  "note": "Both archives are too large for the registry's canonical snapshots (573 MB and 3.1 GB), so they are pinned here by URL, size and SHA-256 and downloaded at each run. The two external records in DiogoRibeiro7/data are not yet created; commit is null until they are.",
+  "files": [
+    {
+      "path": "reading_ERA5_energy_hourly.zip",
+      "url": "https://researchdata.reading.ac.uk/272/1/ERA5_energy_hourly.zip",
+      "bytes": 573085772,
+      "sha256": "dc4732fd79d127f3b7511e0239b6d96adabf42ebb16a7bd6ffa361d3f381dbdf",
+      "source": "Bloomfield, H., Brayshaw, D. and Charlton-Perez, A. (2020). ERA5 derived time series of European country-aggregate electricity demand, wind power generation and solar power generation: hourly data from 1979-2019. University of Reading. doi:10.17864/1947.272"
+    },
+    {
+      "path": "pnnl_tgw-gen-historical_v1.2.0.zip",
+      "url": "https://zenodo.org/api/records/16414713/files/tgw-gen-historical.zip/content",
+      "bytes": 3103649963,
+      "sha256": "14057df192ead2fc8b07a4a62108ce1d79889b9a3716ea8dee7b7abb9a3291cf",
+      "source": "Pacific Northwest National Laboratory. Hourly wind and solar generation profiles for every EIA 2020 plant in the CONUS, version 1.2.0, Zenodo record 16414713, doi:10.5281/zenodo.16414713, CC0 1.0. Described in Campbell, Bracken, Underwood and Voisin (2024), Scientific Data 11, doi:10.1038/s41597-024-03894-w"
+    }
+  ],
+  "consumers": [
+    "wind-solar-droughts/fetch.py"
+  ]
+}
