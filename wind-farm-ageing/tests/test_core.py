@@ -13,10 +13,32 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import ageing_core as ac  # noqa: E402
 
 
+class TestAnchored(unittest.TestCase):
+    def test_anchor_separates_ageing_from_a_period_trend(self):
+        rng = np.random.default_rng(3)
+        d = ac.simulate_panel(500, (2001, 2022), -0.008, 0.0, 0.10, 0.02, rng, period_trend=-0.006)
+        # no ageing over ages 3-5, so the anchor's assumption holds; decline from age 5 on
+        a = d["age"].clip(lower=5)
+        d["log_pr"] = d["log_pr"] - (-0.008) * d["age"] + (-0.008) * (a - 5)
+        prof, slope = ac.anchored_age_profile(d, "log_pr", 15, flat=(3, 5))
+        self.assertAlmostEqual(slope, -0.008, delta=0.0015)
+        within = ac.within_slope(d.log_pr.to_numpy(), d.age.to_numpy(), d.unit.to_numpy())
+        self.assertLess(within, -0.010)  # without year effects the period trend is read as ageing
+
+
 class TestBasics(unittest.TestCase):
     def test_capacity_factor(self):
         cf = ac.capacity_factor(np.array([8760.0, 8784.0]), np.array([1.0, 1.0]), np.array([2023, 2024]))
         np.testing.assert_allclose(cf, [1.0, 1.0])
+
+    def test_lifetime_effect(self):
+        self.assertEqual(ac.lifetime_effect(0.0, 20, 0.05), (0.0, 0.0))
+        lost, uplift = ac.lifetime_effect(-0.02, 2, 0.0)
+        self.assertAlmostEqual(lost, (1 - np.exp(-0.02)) / 2)
+        self.assertAlmostEqual(uplift, 2 / (1 + np.exp(-0.02)) - 1)
+        # discounting puts more weight on the early, healthier years, so the cost rises less than output falls
+        lost, uplift = ac.lifetime_effect(-0.02, 25, 0.05)
+        self.assertLess(uplift, lost / (1 - lost))
 
     def test_apc_rank_is_one_short(self):
         rng = np.random.default_rng(1)

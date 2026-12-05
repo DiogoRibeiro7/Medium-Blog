@@ -1,6 +1,7 @@
-"""Download the sources for the wind-farm ageing study and look inside them (probe), or build the panels.
+"""Download the sources for the wind-farm ageing study, check them against the pinned contract, build the tables.
 
-    python fetch.py probe --out probe
+    python fetch.py build      # writes derived/ (Danish register files, EIA tables, PNNL plant years, weather index)
+    python fetch.py probe      # lists the files, sheets and first rows (used once, to learn the layouts)
 
 Sources (nothing is committed to this repository):
 
@@ -277,18 +278,27 @@ def dk_weather_index(log: list[str]):
     return out
 
 
+CONTRACT = HERE.parent / "data_sources" / "wind-farm-ageing.json"
+
+
 def build(out: Path) -> int:
+    import json
     import shutil
 
     import pandas as pd
 
     log: list[str] = []
     out.mkdir(parents=True, exist_ok=True)
+    pins = {f["path"]: f for f in json.loads(CONTRACT.read_text())["files"]}
     for name, url in {**ENS, **EIA}.items():
         dest = CACHE / name
-        if not dest.exists() or dest.stat().st_size < 100_000:
+        pin = pins[name]
+        if not (dest.exists() and dest.stat().st_size == pin["bytes"]):
             download(url, dest)
-        log.append(f"FILE {name}: {dest.stat().st_size} bytes, sha256 {sha256(dest)}, url {url}")
+        size, digest = dest.stat().st_size, sha256(dest)
+        log.append(f"FILE {name}: {size} bytes, sha256 {digest}, url {url}")
+        if size != pin["bytes"] or digest != pin["sha256"]:
+            raise RuntimeError(f"{name} differs from the pinned contract ({pin['bytes']} bytes, {pin['sha256']})")
     # Danish register: raw files go along unchanged (4 MB in all), with the head of each sheet in the log
     for name in ENS:
         shutil.copy(CACHE / name, out / name)

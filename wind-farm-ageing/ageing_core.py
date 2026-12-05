@@ -59,8 +59,8 @@ def fit_mixed(df: pd.DataFrame, formula: str, group: str = "unit", re_formula: s
     blups = pd.DataFrame(res.random_effects).T
     blups.columns = ["intercept", "slope"][: blups.shape[1]]
     return MixedFit(
-        slope=float(res.fe_params["age"]),
-        slope_se=float(res.bse_fe["age"]),
+        slope=float(res.fe_params.get("age", np.nan)),
+        slope_se=float(res.bse_fe.get("age", np.nan)),
         intercept_sd=float(sd[0]),
         slope_sd=float(sd[1]) if len(sd) > 1 else 0.0,
         corr=corr,
@@ -134,6 +134,34 @@ def age_profile_with_year_effects(df: pd.DataFrame, y: str, max_age: int) -> pd.
     return pd.Series(prof - np.polyval(line, ages), index=ages)
 
 
+def anchored_age_profile(
+    df: pd.DataFrame, y: str, max_age: int, flat: tuple[int, int] = (3, 5)
+) -> tuple[pd.Series, float]:
+    """Age effects with unit and year fixed effects, identified by assuming no change over the ages in ``flat``.
+
+    Year effects absorb anything common to all units in a calendar year (curtailment, market rules, a drifting
+    weather baseline), and the restriction that a band of ages shares one effect pins down the trend that the
+    age-period-cohort identity would otherwise leave free. Returns the profile (ages 1..max_age, the band set to
+    zero) and the least-squares slope through it from the end of the band to ``max_age``.
+    """
+    lo, hi = flat
+    d = df[(df.age >= 1) & (df.age <= max_age)].copy()
+    d["age_c"] = np.where((d["age"] >= lo) & (d["age"] <= hi), lo, d["age"]).astype(int)
+    g = d["unit"].to_numpy()
+    yv = (d[y] - d.groupby("unit")[y].transform("mean")).to_numpy()
+    Yd = pd.get_dummies(d["year"].astype(int), prefix="y", drop_first=True, dtype=float)
+    Ad = pd.get_dummies(d["age_c"], prefix="a", dtype=float).drop(columns=f"a_{lo}")
+    X = pd.concat([Yd, Ad], axis=1)
+    Xd = (X - X.groupby(g).transform("mean")).to_numpy()
+    beta, *_ = np.linalg.lstsq(Xd, yv, rcond=None)
+    coef = pd.Series(beta, index=X.columns)
+    ages = np.arange(1, max_age + 1)
+    prof = pd.Series([0.0 if lo <= a <= hi else coef.get(f"a_{a}", np.nan) for a in ages], index=ages)
+    tail = prof.loc[hi:].dropna()
+    slope = float(np.polyfit(tail.index, tail.values, 1)[0])
+    return prof, slope
+
+
 def step_at(df: pd.DataFrame, y: str, at: int, window: int = 3) -> tuple[float, float]:
     """Within-unit jump in ``y`` when age crosses ``at``: the coefficient of an indicator for age >= ``at`` in a
     regression on ages at-window..at+window-1 with unit effects, year effects and a linear age term. Returns the
@@ -192,3 +220,16 @@ def simulate_panel(
                 }
             )
     return pd.DataFrame(rows)
+
+
+def lifetime_effect(b: float, life_years: int, rate: float) -> tuple[float, float]:
+    """Output lost over a life, and the rise in levelised cost, for a constant log age slope b.
+
+    Output in year t (t = 0, ..., life - 1) is exp(b t) times the first year's. Levelised cost is
+    discounted cost over discounted energy, so with the same costs it rises by the ratio of
+    discounted energy without and with the decline.
+    """
+    t = np.arange(life_years)
+    decay = np.exp(b * t)
+    disc = (1 + rate) ** -(t + 1)
+    return float(1 - decay.mean()), float(disc.sum() / (disc * decay).sum() - 1)
