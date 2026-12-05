@@ -161,11 +161,20 @@ def eia923_wind(path: Path, year: int, log: list[str]):
 
     with zipfile.ZipFile(path) as z:
         names = [n for n in z.namelist() if n.lower().endswith((".xls", ".xlsx"))]
-        cand = [n for n in names if "schedule_2_3_4_5" in n.lower().replace(" ", "_") or "f906920" in n.lower()]
-        cand = cand or [n for n in names if "923" in n]
-        name = sorted(cand, key=len)[0]
-        book = pd.ExcelFile(io.BytesIO(z.read(name)))
-    sheet = next(sh for sh in book.sheet_names if "generation and fuel" in sh.lower())
+        # the generation-and-fuel workbook: first by its usual names, then any workbook with that sheet
+        pref = [n for n in names if "2_3_4_5" in n.replace(" ", "_") or "f906920" in n.lower() or "eia923" in n.lower()]
+        book, name, sheet = None, None, None
+        for n in sorted(pref, key=len) + [n for n in names if n not in pref]:
+            try:
+                b = pd.ExcelFile(io.BytesIO(z.read(n)))
+            except Exception:
+                continue
+            sh = [x for x in b.sheet_names if "generation" in x.lower() and "fuel" in x.lower()]
+            if sh:
+                book, name, sheet = b, n, sh[0]
+                break
+        if book is None:
+            raise ValueError(f"no generation-and-fuel sheet in {names}")
     raw = book.parse(sheet, header=None, nrows=15)
     h = find_header(raw)
     df = book.parse(sheet, header=h)
