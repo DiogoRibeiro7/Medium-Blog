@@ -45,11 +45,11 @@ jobs:
       - name: Lint
         run: ruff check . && ruff format --check .
 
-      - name: Test the panel
-        run: python -m unittest discover -s tests -v
-
       - name: Fetch the pinned panel from the data registry
         run: python fetch.py
+
+      - name: Test the panel
+        run: python -m unittest discover -s tests -v
 
       - name: Rerun the analysis and compare with the committed output
         run: |
