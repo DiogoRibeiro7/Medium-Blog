@@ -1,0 +1,1748 @@
+[
+  {
+    "path": "ec_price_DE-AT-LU_2015.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-AT-LU&start=2015-01-01&end=2015-12-31",
+    "bytes": 147943,
+    "sha256": "42dcb2787c0f3827b48a5538d7d1ee8e3817edd554293f7061027d5e977a87c8"
+  },
+  {
+    "path": "ec_power_2015.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2015-01-01&end=2015-12-31",
+    "bytes": 5446308,
+    "sha256": "82df146b341a39b6426b1129b41f5d4f502abc6b01fab552f3d448fd015b7e4c"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2015.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2015-01-01&end=2015-12-31",
+    "bytes": 639034,
+    "sha256": "872d1002576ae002df58e83878d664e10cdff74f8cb9a4ccc37479bb787dfa00"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2015.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2015-01-01&end=2015-12-31",
+    "bytes": 597092,
+    "sha256": "f0f18540b4941f4db1122ef6d1bf2d9fa906b9206d789d8fb6502edeaea055ad"
+  },
+  {
+    "path": "ec_fc_solar_2015.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2015-01-01&end=2015-12-31",
+    "bytes": 583546,
+    "sha256": "c0d2819b0bafb405a52c3abdbcdf0b56ab7d1d23b1532c995a6f7867b690ad15"
+  },
+  {
+    "path": "ec_fc_load_2015.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2015-01-01&end=2015-12-31",
+    "bytes": 665794,
+    "sha256": "d8b75cc4b7f770b65a0c50bf6a145caed9f83a1532c3721c5ee10ced13b8b81a"
+  },
+  {
+    "path": "ercot_dam_2015.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=505281022",
+    "bytes": 1765691,
+    "sha256": "5b26a3932f9e3b6092e1a48153fea855c503d92154fe012fe4b8efbfdf7e928a"
+  },
+  {
+    "path": "ercot_native_load_2015.xls",
+    "url": "https://www.ercot.com/files/docs/2016/01/07/native_load_2015.xls",
+    "bytes": 1799680,
+    "sha256": "d1ceb649236e02bc7ca08a3934c1a5f39bfc1df9c007e4d5288038e753d4dcc3"
+  },
+  {
+    "path": "om_de_sh_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276510,
+    "sha256": "a3244c9711eed75644be4417203ea52ce594cd1fec5914fe7655ccdb25b7e911"
+  },
+  {
+    "path": "om_de_ni_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276354,
+    "sha256": "3b6367798ba8d3193115e4d3454945a0a614b551cda1ff8b1a558d9d87fd8502"
+  },
+  {
+    "path": "om_de_bb_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275899,
+    "sha256": "a0419de2701400d84e9d332e322b852a0bdaced00608ba1d835ee1e47ad98385"
+  },
+  {
+    "path": "om_de_st_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275944,
+    "sha256": "3d6ecf7644998ec1956402a225c15a202a604e0ba859fc8c92249afa925e8d39"
+  },
+  {
+    "path": "om_de_nw_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276170,
+    "sha256": "73012585e49fb3c79e04741f543f19322afe73113eb12570c33ab0af487f72b6"
+  },
+  {
+    "path": "om_de_ns_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279398,
+    "sha256": "c285e80877c5495bf30b6d752d7d5c31291640f3b7503d51c42ffbd9f6c08de3"
+  },
+  {
+    "path": "om_de_by_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275990,
+    "sha256": "3700423fabd7c80663a0b729f4543e6ff34db09dd28c47feb73fac90b1e178a6"
+  },
+  {
+    "path": "om_de_bw_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275951,
+    "sha256": "9f8db64b2df976e6f5e09d23a38d04702dbe8f07f3e614b2e0b4eae52c8929e8"
+  },
+  {
+    "path": "om_dk_jy_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277281,
+    "sha256": "0add595002b8a9df4c9f1b16f68202e87f7b698ed31f6bad679507e1c7091f2d"
+  },
+  {
+    "path": "om_nl_fl_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277046,
+    "sha256": "6939c18632bf6a19e940fbe21f6a27a6a85262fdefcecb12073e3753de256270"
+  },
+  {
+    "path": "om_tx_wc_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279759,
+    "sha256": "ac47f071ababcfa3dd0b49d42fa4a4d49bf2f65d3535a5e47adb49374069b08b"
+  },
+  {
+    "path": "om_tx_pb_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279749,
+    "sha256": "8da5cee5c4cd25e99042688595b875000986be619ef8a43b0a762c5f0044e4cb"
+  },
+  {
+    "path": "om_tx_ph_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279237,
+    "sha256": "36e3656c9ed42f5709c864e2d3357c2b15cc627f2d16cec85f6c94a358604f74"
+  },
+  {
+    "path": "om_tx_nc_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279612,
+    "sha256": "7024791e30d396a105af9e8a7e7997a17ee501d224c7ff6b9f3d2439c525e015"
+  },
+  {
+    "path": "om_tx_cs_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279535,
+    "sha256": "5211e20fffbe5d9bf8a16256dd76367b8a6d57c4adc545198e3f5225a286921f"
+  },
+  {
+    "path": "om_tx_dfw_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278754,
+    "sha256": "6e245e87ce5d5f5c19acbd07fef52370a9c9eb219beb321d4f2a8fbf0ca2a366"
+  },
+  {
+    "path": "om_tx_hou_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278744,
+    "sha256": "9e60aabcc49821046bd0af44351dccab9fb5ab78bc7e5dd656c3109d18061c7a"
+  },
+  {
+    "path": "om_tx_sa_2015.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278571,
+    "sha256": "bef0f3c3f80c6b67b25e6276b455bffa45a64b0f9f7f0cd7227ec212a6525d71"
+  },
+  {
+    "path": "ec_price_DE-AT-LU_2016.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-AT-LU&start=2016-01-01&end=2016-12-31",
+    "bytes": 148222,
+    "sha256": "97cb82ee703639aeb72d8268b9280a378f70408bddadbab7b808879cbce422e9"
+  },
+  {
+    "path": "ec_power_2016.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2016-01-01&end=2016-12-31",
+    "bytes": 5504867,
+    "sha256": "f104acb6e9f3f2d3141ebaf393e6928ba661ea03811d1008a196e34a00c9d52e"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2016.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2016-01-01&end=2016-12-31",
+    "bytes": 639349,
+    "sha256": "ba3a9cb9ce9073b209112f56e191277a83611e3f144d827549dd2332e677b763"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2016.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2016-01-01&end=2016-12-31",
+    "bytes": 615767,
+    "sha256": "87b6bf11332aef6ab1befd3c4fa615449eeb0df2e98e394451c7eb64c730a2e4"
+  },
+  {
+    "path": "ec_fc_solar_2016.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2016-01-01&end=2016-12-31",
+    "bytes": 584936,
+    "sha256": "91c192dc33e4d62200606dbce29b54acee6698ab722e75bf130c95f53f948163"
+  },
+  {
+    "path": "ec_fc_load_2016.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2016-01-01&end=2016-12-31",
+    "bytes": 667694,
+    "sha256": "1449386efaf340ed708d54973209e1458140921d1af74b8c5af3392642044fc5"
+  },
+  {
+    "path": "ercot_dam_2016.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=547013266",
+    "bytes": 1779055,
+    "sha256": "ed15d8a9f10f6f1efe82119963975923278662913858359dbaa5061fa9a1137c"
+  },
+  {
+    "path": "ercot_native_load_2016.zip",
+    "url": "https://www.ercot.com/files/docs/2017/01/10/native_Load_2016.zip",
+    "bytes": 1122112,
+    "sha256": "419bfd7ddb8a496273febab70e8958c0e6c51fbd638cc300e109d4e9c470d5e3"
+  },
+  {
+    "path": "om_de_sh_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276717,
+    "sha256": "ce47ec6ef08a86b482279366ff00593741d615d5d3325255529078a19e603d6f"
+  },
+  {
+    "path": "om_de_ni_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276518,
+    "sha256": "f36ee47b476725b5a5c2178f162094032d34b5542d23a003d0fa006cf5375f05"
+  },
+  {
+    "path": "om_de_bb_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276314,
+    "sha256": "9aa886892b47d89828890f1d8d8de5172426e0973163afaf554402fc14337511"
+  },
+  {
+    "path": "om_de_st_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276458,
+    "sha256": "274ef88c24e4b0040b836ea1fe14b39be74f0542e92639a3acc0885184f4f67e"
+  },
+  {
+    "path": "om_de_nw_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276238,
+    "sha256": "93e2dd0f4063894d58d129eb4c318d6262b679a6e1f80148a2b11ae5f0965ede"
+  },
+  {
+    "path": "om_de_ns_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279233,
+    "sha256": "b4e46c55f47abfe7c024f5a328f96ab5be27d9985b1c47c3126007cb64fe43fb"
+  },
+  {
+    "path": "om_de_by_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276335,
+    "sha256": "66acd3a0b3ceaf5bd784d6f047f63c2e8a797a2f554e27a9f7521ef18937ba44"
+  },
+  {
+    "path": "om_de_bw_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276282,
+    "sha256": "77ad8f7eb5f32ba39d02b29c7746111a6b0d255502f4c1d879279d37d8962a3c"
+  },
+  {
+    "path": "om_dk_jy_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277451,
+    "sha256": "ae5b0a9aba69df6634c5bb82d9478027f435ad14e3ec1adad050621204dee3d3"
+  },
+  {
+    "path": "om_nl_fl_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276916,
+    "sha256": "03dd7eb24b1e59cc8966889692ed04a743d7ce882423e7394f4434c114adefd7"
+  },
+  {
+    "path": "om_tx_wc_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280919,
+    "sha256": "88a1e2216e5eb11b6af1bbcabdf964a1e57f7e76e5659d6a08c327c0db03aaee"
+  },
+  {
+    "path": "om_tx_pb_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280738,
+    "sha256": "1addaa536c8ad6a0746926b9b1311cacc24f7c2b661459132892ba7c42d33f3f"
+  },
+  {
+    "path": "om_tx_ph_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280379,
+    "sha256": "0366ee60de8de58bd9e49ceb9712dd0411df911cef7e7beb22d48552e69ede5a"
+  },
+  {
+    "path": "om_tx_nc_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280910,
+    "sha256": "f38fa513c8feae6366c1c30dcfad175ddc67005f884c6e153cd452a28fe062e4"
+  },
+  {
+    "path": "om_tx_cs_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280719,
+    "sha256": "711c60e3ad53d46673bab38ec4d775890e412b86b59ab6e26c463d3de014810b"
+  },
+  {
+    "path": "om_tx_dfw_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280056,
+    "sha256": "7b8e4c1e5b50a36920fa5809e6e5f4b62f018890a9a48228858c708f365486c3"
+  },
+  {
+    "path": "om_tx_hou_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279981,
+    "sha256": "2f1a810713d8ebce2f3c17f35ba67e58f571e252c92ea55cdf756cd4374e6119"
+  },
+  {
+    "path": "om_tx_sa_2016.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279880,
+    "sha256": "cfdadeb7cb9d150f0cf5f51dcefbc9952026031efe7fdcc8a5e5ea941b34cc50"
+  },
+  {
+    "path": "ec_price_DE-AT-LU_2017.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-AT-LU&start=2017-01-01&end=2017-12-31",
+    "bytes": 147683,
+    "sha256": "ac3b43fb4b5898bdb4d0bb5ac69e5de6b0c090801b5b6faf3949a9978d919670"
+  },
+  {
+    "path": "ec_power_2017.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2017-01-01&end=2017-12-31",
+    "bytes": 5486006,
+    "sha256": "cf960f44f37519016ad9a1188f166229aa8cec0bdd380e4b4a5c2fb52c27b00b"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2017.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2017-01-01&end=2017-12-31",
+    "bytes": 642965,
+    "sha256": "3d8000cec4867b01b430dabf4b894c319701489c88b6c1d297e54fbf0ab34e2e"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2017.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2017-01-01&end=2017-12-31",
+    "bytes": 618294,
+    "sha256": "b5373c8766075e0f6e517fd108133e8c50c2fcdeff4a1d6e6bb3fa1ea133f174"
+  },
+  {
+    "path": "ec_fc_solar_2017.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2017-01-01&end=2017-12-31",
+    "bytes": 582989,
+    "sha256": "260aaf8f8f59583bf5a77aa6289b5f22fcf4499e632740eba1f8eab9d0f83326"
+  },
+  {
+    "path": "ec_fc_load_2017.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2017-01-01&end=2017-12-31",
+    "bytes": 665870,
+    "sha256": "3ed57a0eeb616143eaec501fd0c0d8f0b6c7cec7a52caf11059813c5edaa705c"
+  },
+  {
+    "path": "ercot_dam_2017.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=592990685",
+    "bytes": 1773462,
+    "sha256": "6530cbee60922fff3441c5c8b384db6903273234abd748527bd3b0423bfa2d64"
+  },
+  {
+    "path": "ercot_native_load_2017.zip",
+    "url": "https://www.ercot.com/files/docs/2018/01/09/native_load_2017.zip",
+    "bytes": 1119759,
+    "sha256": "6daf8e47e8145a1bce2ad41aecbfcadf59b2d0441f51e1b23c252e19d1e7bd28"
+  },
+  {
+    "path": "om_de_sh_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276262,
+    "sha256": "b8076041ee5697c74d8989fc885bc3349c16a7bc1b374521804e92546999e19f"
+  },
+  {
+    "path": "om_de_ni_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276144,
+    "sha256": "e31947662f478f6a5af088889dd33b0ba0da596ece3e6181b2bf1b6449947978"
+  },
+  {
+    "path": "om_de_bb_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275923,
+    "sha256": "b33ee70a9c5a422e033d4d48a9984eeed3e84f5806e4c3abf8d75e62f4b8711f"
+  },
+  {
+    "path": "om_de_st_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275992,
+    "sha256": "df9125d57b0c8225deb6c28ce40d5091b077bc593d5f96be6b1e2e596c32f1ec"
+  },
+  {
+    "path": "om_de_nw_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275967,
+    "sha256": "a088180f19427c9a8be9d309ae38a4e66f413e48a1b6bab7cb01dd6151b93588"
+  },
+  {
+    "path": "om_de_ns_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278892,
+    "sha256": "58cdfb3798946d4930c489cbda42dce79b63d974bfa502cebedd73452b82eb0e"
+  },
+  {
+    "path": "om_de_by_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276226,
+    "sha256": "6f0c84167770a9c462ab15730ca8043dc8da99ccd45c5ec5bd254442f02dd8de"
+  },
+  {
+    "path": "om_de_bw_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276145,
+    "sha256": "b6233c3155f932589d3ea58ad5ca0d17a4645d939e9dfe32f6bc46b585fcf3b0"
+  },
+  {
+    "path": "om_dk_jy_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277084,
+    "sha256": "e713c3b2c8927a3af63748acce8e020ea591603bbd1e6a4616871fc52190a9c7"
+  },
+  {
+    "path": "om_nl_fl_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276912,
+    "sha256": "730ee873a5671fdd07b325c4f9926ff09d6b03811630993779b37c897c4b2fad"
+  },
+  {
+    "path": "om_tx_wc_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280233,
+    "sha256": "acdd2e6b50459a2351b56f94df5ae6ffdf190359dd9b5663a5c923bd366fd481"
+  },
+  {
+    "path": "om_tx_pb_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280131,
+    "sha256": "5532d7f2f49bef81603288503d379f8247ef715f6e07760e44e8c0ebe920e907"
+  },
+  {
+    "path": "om_tx_ph_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279558,
+    "sha256": "1a0b3dd69c807baaa2897aa02fc8a11cdad1bcabe5b4a7dc49f84a0de5a34bc4"
+  },
+  {
+    "path": "om_tx_nc_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280196,
+    "sha256": "864f622d8f7a0700a2def797063f8177fafe0fab6a21934315d42b8ba5546314"
+  },
+  {
+    "path": "om_tx_cs_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280298,
+    "sha256": "4f2e5fdd62099cbe59fc76a05a444bcea2f3d22f71634c0a83d6603b6fa69039"
+  },
+  {
+    "path": "om_tx_dfw_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279385,
+    "sha256": "77b1202dd6883f79ee577492b28840ddec90a387eecfbf6edb4691d2c563932c"
+  },
+  {
+    "path": "om_tx_hou_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279430,
+    "sha256": "7bd22cd4cf1000fc75e46656bb46d5b59f6327e10bacc75681634738a3528047"
+  },
+  {
+    "path": "om_tx_sa_2017.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279165,
+    "sha256": "3345a32469c7fa6663be0ccbee5a33f6afcceefa4876d4714643709ca3e436b0"
+  },
+  {
+    "path": "ec_price_DE-AT-LU_2018.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-AT-LU&start=2018-01-01&end=2018-12-31",
+    "bytes": 110586,
+    "sha256": "1edbd8e9c16f11e372cffcd835e2594b1e631799def4ecc8e8ec70c1c64e57d2"
+  },
+  {
+    "path": "ec_price_DE-LU_2018.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2018-01-01&end=2018-12-31",
+    "bytes": 37413,
+    "sha256": "4e0e4b94b119cb6865ba47dd45cf69034c045abb9a905b6b4377d6ebcd1292bb"
+  },
+  {
+    "path": "ec_power_2018.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2018-01-01&end=2018-12-31",
+    "bytes": 5467543,
+    "sha256": "76afe0c3372072d1f3cc59ca6de4b3b20283ad348a6a3d55bf8b02c771e3f06b"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2018.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2018-01-01&end=2018-12-31",
+    "bytes": 643636,
+    "sha256": "fe3800262caaf92cdd6d2bd114af92305fa1954a5e6f1bc6ec83e44bceab3eae"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2018.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2018-01-01&end=2018-12-31",
+    "bytes": 620223,
+    "sha256": "a16e82671b8bc568fe5abe0df7496c76b03d5ebf17aab7e09e4f64938ff22149"
+  },
+  {
+    "path": "ec_fc_solar_2018.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2018-01-01&end=2018-12-31",
+    "bytes": 584397,
+    "sha256": "e7be97b27893e5cefa7c1874df7407681b573aaa835a4dda6d1abde911b1607d"
+  },
+  {
+    "path": "ec_fc_load_2018.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2018-01-01&end=2018-12-31",
+    "bytes": 665870,
+    "sha256": "610dc7bfe4228b4509aac652fade7360f5959c7eb459bff397de703e1fc38417"
+  },
+  {
+    "path": "ercot_dam_2018.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=642564845",
+    "bytes": 1765054,
+    "sha256": "2c1b63c36d64341c25650a3eeb579cad981c9ac7030804e6bbd6f026ab91bb01"
+  },
+  {
+    "path": "ercot_native_load_2018.zip",
+    "url": "https://www.ercot.com/files/docs/2019/01/07/native_load_2018.zip",
+    "bytes": 1093121,
+    "sha256": "c57da4b5927a920eb8e160cf8927ec0e8f6a11f5e02962f4c9850787f13e2474"
+  },
+  {
+    "path": "om_de_sh_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276541,
+    "sha256": "a0bbe386ac23dbad9ff4225b741ce8fc4ed3f280c93088f682abcd90828e8ee0"
+  },
+  {
+    "path": "om_de_ni_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276422,
+    "sha256": "b642ae2a6b48cfba3bbcea60fe05a6700994f85ec030367717012dc0a1a77f4f"
+  },
+  {
+    "path": "om_de_bb_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276440,
+    "sha256": "fe5d5e8260ee6b70bed735b32df6508a89a59f76d6ba7bd1b1ed4d9a17127970"
+  },
+  {
+    "path": "om_de_st_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276418,
+    "sha256": "bdc2792ef7cc4ca34b2e6efd91166ed53653034d6dca434b6a31718fd2fb2f7e"
+  },
+  {
+    "path": "om_de_nw_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276487,
+    "sha256": "0affec8efbd958f551d4ad507f254627b03246392e4575afb5ec44496e995f8a"
+  },
+  {
+    "path": "om_de_ns_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279015,
+    "sha256": "b5610c80154ed57b6daaa6137af2f7d26485b3cb6cab3bdc85eca255d221918b"
+  },
+  {
+    "path": "om_de_by_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276591,
+    "sha256": "075abc443cbc0f6fb48c8907eb8588a8575922d5042588576684e70e229044e3"
+  },
+  {
+    "path": "om_de_bw_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276454,
+    "sha256": "91903529b05e55a2eebcf816e875ef02046b478a69c497fdb07532a4bf4e4419"
+  },
+  {
+    "path": "om_dk_jy_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277449,
+    "sha256": "0967b05ef4a7e8e31eae1d7b1a7cb753f0b88e660f0959ec1da10f3e0aebad18"
+  },
+  {
+    "path": "om_nl_fl_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276992,
+    "sha256": "5e57df76fdaa7260dc48e9a99d51ee325889b837b0327fb968b2193534cc83ea"
+  },
+  {
+    "path": "om_tx_wc_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280013,
+    "sha256": "80a832e41533bfb9aea2b5228a16483a54e378e67bd197c034be8d4beba13c0b"
+  },
+  {
+    "path": "om_tx_pb_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280113,
+    "sha256": "afcc14bdb186ea7b655fbbb7d1c23ade3d86f52e238f9be6883fa7d97ac9017f"
+  },
+  {
+    "path": "om_tx_ph_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279538,
+    "sha256": "fc833b6c3b7f6e4c831ed87b680ca4e685c2b90d825d70622ec3ad0542595554"
+  },
+  {
+    "path": "om_tx_nc_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279973,
+    "sha256": "9d7b7e3e4f1825271561b95d5476f845e322e8823165e7e1c205e03455d729c1"
+  },
+  {
+    "path": "om_tx_cs_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280055,
+    "sha256": "8ef257a719eaa6475ed639025d168fd1ed717243fbe2b9aa3ea7126ffbc1404e"
+  },
+  {
+    "path": "om_tx_dfw_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279021,
+    "sha256": "218ff820709de2e5539cc0fb9e9624ad8ea3f974ab779ea0ae4d53b6e7ee9334"
+  },
+  {
+    "path": "om_tx_hou_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278884,
+    "sha256": "32136ea38e30c6dc54ce654df49fef220aa4d6197e0d8677a213104ddc558812"
+  },
+  {
+    "path": "om_tx_sa_2018.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278752,
+    "sha256": "4fd1cb5b29471ab554f7fc4ef30ae2c43430fd1da66051320f5f6b6d314801d0"
+  },
+  {
+    "path": "ec_price_DE-LU_2019.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2019-01-01&end=2019-12-31",
+    "bytes": 147671,
+    "sha256": "e20e3a8079b25e942040d7e387696fcfda4a0fcd05d523fcae58b8fcb5bd8f6f"
+  },
+  {
+    "path": "ec_power_2019.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2019-01-01&end=2019-12-31",
+    "bytes": 5449874,
+    "sha256": "8ded22989e75c25c2640adce2353cbbf8711a17af0a7d7a8ebf60c5e206d3efd"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2019.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+    "bytes": 645859,
+    "sha256": "d9e7b1c483f9a66bd282231374eca6900d5dc4e59fb0d2eaa6a8698220df1e52"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2019.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+    "bytes": 624199,
+    "sha256": "88c99786e5f17af0a699bd40896517baf375c4d68d7979652a654824eb6b6cae"
+  },
+  {
+    "path": "ec_fc_solar_2019.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+    "bytes": 584124,
+    "sha256": "f2321c56c87f792c4f6ce61556251b1ecc8ad4678dc139ac562af82ba47d44c3"
+  },
+  {
+    "path": "ec_fc_load_2019.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+    "bytes": 665870,
+    "sha256": "2eb54d5b5c15ec3111956dff109e855d620a4209a3138bda6714ce54d1ec23cc"
+  },
+  {
+    "path": "ercot_dam_2019.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=694281912",
+    "bytes": 2013424,
+    "sha256": "736f7f933d5a59f8ccd3814cd124722b5f45651934e9084b2e0bb46ff84cf2d4"
+  },
+  {
+    "path": "ercot_native_load_2019.zip",
+    "url": "https://www.ercot.com/files/docs/2020/01/09/Native_Load_2019.zip",
+    "bytes": 1092646,
+    "sha256": "f99a5a9ed299523c23935487761f5e446ec4dddf0be0e1da931487be09681654"
+  },
+  {
+    "path": "om_de_sh_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276139,
+    "sha256": "c2ee29603c8cc6621404c12beb5dfab4a5811450f714da3664ef9db70df9f808"
+  },
+  {
+    "path": "om_de_ni_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276004,
+    "sha256": "05fce27d1845192baad939e31c5995d315a54c8722f7f38da11849e92aca9ea1"
+  },
+  {
+    "path": "om_de_bb_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275782,
+    "sha256": "3e162e098890c187eed64b6db35e295f056af8f495763544b1cefc6cca9e983d"
+  },
+  {
+    "path": "om_de_st_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275830,
+    "sha256": "77acbd09b39ebcc4e1229e89434cb2e5f892d9ef1ab0c93d25de03bd0ad6ea32"
+  },
+  {
+    "path": "om_de_nw_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275922,
+    "sha256": "a18f409e08ec706486e18d63c60f9994329d61d52c59f55bf05034a7b17b2643"
+  },
+  {
+    "path": "om_de_ns_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278631,
+    "sha256": "73d24a53dfa14e4a97febdf42964b38bcb380b4309988a43cf7a298bf50e3642"
+  },
+  {
+    "path": "om_de_by_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276137,
+    "sha256": "413a5404e8dfc24c9d41e8d0d84659ef9dfeedbe097ec48c5297769fbcb98eae"
+  },
+  {
+    "path": "om_de_bw_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276090,
+    "sha256": "72645bc825d71854197f3f2701b7259749aabbc8fa42841c7fb461877822e7c9"
+  },
+  {
+    "path": "om_dk_jy_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276689,
+    "sha256": "2e86ac36115f9092a2548b6e29c5c6cd4841b53aa36a4a8892b2400ca579998f"
+  },
+  {
+    "path": "om_nl_fl_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276670,
+    "sha256": "fc5b0021b7a06b7da1fdf514cf997ddb9bf13c5fefb784901c7541bb43377c8b"
+  },
+  {
+    "path": "om_tx_wc_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279907,
+    "sha256": "8f46a0a550f8b5a226b08ad0bc9eb0e783d6aa1cc131ab4a9015cc538fc214fb"
+  },
+  {
+    "path": "om_tx_pb_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279873,
+    "sha256": "acb0e6b8271ed79c08d9252cddf4c83c72035f1dc70ee7561da8999b28ff4743"
+  },
+  {
+    "path": "om_tx_ph_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279102,
+    "sha256": "0ab3312c7bd8019a5db4c8249eb06229e8348dfb75d894f83f0750789832f3f9"
+  },
+  {
+    "path": "om_tx_nc_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279758,
+    "sha256": "1d6c4f75fdd12af0a7c5de964c9115ec1395fe7d8001c893ebdc294ed07ffbb0"
+  },
+  {
+    "path": "om_tx_cs_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280154,
+    "sha256": "afb08f1a9f490fa3343bbcca1378908e0a65b0c2a6095e37e1a912bcc22035a2"
+  },
+  {
+    "path": "om_tx_dfw_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278717,
+    "sha256": "ac355b7afb93fd5b1dbec59b9e1af3bad16a0bf6572053b535412e575f438919"
+  },
+  {
+    "path": "om_tx_hou_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278926,
+    "sha256": "c7ac8ed0fe0ecc6cec90ff3224a9be618a4f40697a645af21ee8474b759f362e"
+  },
+  {
+    "path": "om_tx_sa_2019.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278757,
+    "sha256": "bcb30ad4f59aecae6169236f9fe85e76bf0a8d90962ae80ed3a9bf29f5419c10"
+  },
+  {
+    "path": "ec_price_DE-LU_2020.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2020-01-01&end=2020-12-31",
+    "bytes": 147642,
+    "sha256": "7c04edadff402e1963b73c1a17e181b929be4714ad2747024c500a4580aa58ef"
+  },
+  {
+    "path": "ec_power_2020.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2020-01-01&end=2020-12-31",
+    "bytes": 5289169,
+    "sha256": "4a0bb3e7283b3c8bf4489e6ce8ab66039bdb808dfa576b59a25a635c62552f86"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2020.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+    "bytes": 648037,
+    "sha256": "3d82c13d832275ea8d2ba53940d65dab6e1f3c7c0d1e7026d978b7130bf563a5"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2020.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+    "bytes": 624909,
+    "sha256": "1910350e4553b0459b641472670a4b8d38f7be2c976bb50bf13d05452644ae20"
+  },
+  {
+    "path": "ec_fc_solar_2020.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+    "bytes": 586911,
+    "sha256": "111295e15615ffe940b184fc4be147f5ac57ec1b7a9dccf191483aed6d248904"
+  },
+  {
+    "path": "ec_fc_load_2020.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+    "bytes": 667694,
+    "sha256": "6a551e44cde0b52e9eefa8cfa8a8e19dc7ef6d29e5862883454a0e7b2cb2b498"
+  },
+  {
+    "path": "ercot_dam_2020.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=751351545",
+    "bytes": 2021142,
+    "sha256": "0d07c345750ef48322002badff0497136ffee6fc8bb2c27919c3c795eba06844"
+  },
+  {
+    "path": "ercot_native_load_2020.zip",
+    "url": "https://www.ercot.com/files/docs/2021/01/12/Native_Load_2020.zip",
+    "bytes": 1099986,
+    "sha256": "a02195b9a8b79540d78362039cca30c95922e485828908dcd25c50c2dae4489a"
+  },
+  {
+    "path": "om_de_sh_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276549,
+    "sha256": "5f4f944f79976cc2255333754b08a624d5994e9141dbc295e0c5a714f992d6d5"
+  },
+  {
+    "path": "om_de_ni_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276741,
+    "sha256": "f2ca68760667989d32a2c55cb9b096dc8e1e6590cf57efbbf50d2f0e2c8da358"
+  },
+  {
+    "path": "om_de_bb_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276121,
+    "sha256": "4e9d11b190d921495b774d8e675fde4f4757a6a9cc7aa45ab5949e1459d3ccb9"
+  },
+  {
+    "path": "om_de_st_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276393,
+    "sha256": "c1fe2d9e6859464d19f8ebd3551b96606cf6189fc80a1ba14b8d29e7148678f9"
+  },
+  {
+    "path": "om_de_nw_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276798,
+    "sha256": "9802c847d47daba705ccf7a3f5e1f4846c663e0ea0e45d2f24a6ab397fbf53e2"
+  },
+  {
+    "path": "om_de_ns_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279882,
+    "sha256": "3c9fe48f53d32e2cea5156298064536f8ed0cf0134b2d424f7d60296539f9c04"
+  },
+  {
+    "path": "om_de_by_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276768,
+    "sha256": "c19f41f1672b6991b28b3fab4b44be527b3c677fafbacf7f5a7bc8ba7716d49a"
+  },
+  {
+    "path": "om_de_bw_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276821,
+    "sha256": "8a8cc69ef742910508c0e6f6e473c20ff98d870ca316812c1d1b6d408e947e10"
+  },
+  {
+    "path": "om_dk_jy_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277672,
+    "sha256": "522cf48a068e9336bdcb865f7a576d34c4df3ff53e27e9ffd96d774b74baf110"
+  },
+  {
+    "path": "om_nl_fl_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277833,
+    "sha256": "56513a796f1b9e23e8c0e160ba0f63dff368fed6182fc334c4bab8b5b5640c0c"
+  },
+  {
+    "path": "om_tx_wc_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280804,
+    "sha256": "7cb1e7244c4bc501d75bd7d1d05b73d813d3e7221b524ce3edade58697919180"
+  },
+  {
+    "path": "om_tx_pb_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280980,
+    "sha256": "a9161ce88fe0b27100f89016b0bbccaa722661bccc5fa29fe07f1947ab69a98f"
+  },
+  {
+    "path": "om_tx_ph_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280021,
+    "sha256": "b4b04d06b898283e97d1604b0ba65095cf39bbc52e781f0f330a8e7ba471d8e4"
+  },
+  {
+    "path": "om_tx_nc_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280524,
+    "sha256": "6220b3af717c0f81a66c18946bc0e14f16489ee98300ba8750c1632ca2e6f89f"
+  },
+  {
+    "path": "om_tx_cs_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280955,
+    "sha256": "c412ba2ad3f4b17db46469dc559b066cb624fb65d1f55b3bd4b3ffbe5e1ac9f1"
+  },
+  {
+    "path": "om_tx_dfw_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279705,
+    "sha256": "647a0ac285275684c9efcd86cddfe4b226f25356df6c8462746458fe508d6b7c"
+  },
+  {
+    "path": "om_tx_hou_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279892,
+    "sha256": "f140f805b8e94b66fb7255958a088bbac667bc7de9abb8abe78e37abd0e9ea51"
+  },
+  {
+    "path": "om_tx_sa_2020.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279792,
+    "sha256": "43a66976252823c14d6061d1fe15eaaa060ffc290f30960fd25e1381d350e3c7"
+  },
+  {
+    "path": "ec_price_DE-LU_2021.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2021-01-01&end=2021-12-31",
+    "bytes": 150122,
+    "sha256": "0c787301f45f146874a25eba5e6755522cce6e239777ebc68f9bf39e2dca9800"
+  },
+  {
+    "path": "ec_power_2021.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2021-01-01&end=2021-12-31",
+    "bytes": 5250156,
+    "sha256": "678e23c710dd52958cd70f4e8e8f40b3d6dfd5efa4d6b0816cea0a55ee1d91eb"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2021.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+    "bytes": 643067,
+    "sha256": "460d3bad5a5890fe2457b6be9c6c838b61bb7aa22ffca8b1a29b255aa1eca9f0"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2021.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+    "bytes": 620801,
+    "sha256": "5bf8c502c7a22375547db50ce3ee483d14b21ea25809e165ce74ebb934f19393"
+  },
+  {
+    "path": "ec_fc_solar_2021.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+    "bytes": 585534,
+    "sha256": "566a1fc1a0586c3ac357d2dd24d53908cfacf32c93a3d93d9e58d1dd729461cd"
+  },
+  {
+    "path": "ec_fc_load_2021.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+    "bytes": 665870,
+    "sha256": "d9a57b8eb480e6fe6741a4b3e56d64adce867fd5acd8414e7f21823c7ab27a77"
+  },
+  {
+    "path": "ercot_dam_2021.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=814918746",
+    "bytes": 1997884,
+    "sha256": "c9e8b92fbbb3b82232d578cb8679751511600fc895eca760cf993835f079d435"
+  },
+  {
+    "path": "ercot_native_load_2021.zip",
+    "url": "https://www.ercot.com/files/docs/2021/11/12/Native_Load_2021.zip",
+    "bytes": 1094567,
+    "sha256": "63d77e711fbcf838aff1666df475cd86a1fa939ad8aecd60a1bfe5039c4e5b91"
+  },
+  {
+    "path": "om_de_sh_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276352,
+    "sha256": "1b71d15dc13c505cb2eafbb6304b71e5e22b0beec3c52066bf6c769b8ecee58b"
+  },
+  {
+    "path": "om_de_ni_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275899,
+    "sha256": "2fa34c9827f73fbd0a4fb1c13bf1ab6478a417b240d3e03d3ceb438881c25f55"
+  },
+  {
+    "path": "om_de_bb_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275805,
+    "sha256": "e2f9c2a0112cb68787e4a6a6ec459817c2aa3180f947bf5cf09f57cd6bf9e5d2"
+  },
+  {
+    "path": "om_de_st_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275711,
+    "sha256": "6226dd2e9bd6644d6e1f861dc4f127e3733184a223d7727e0a8915014165cbb2"
+  },
+  {
+    "path": "om_de_nw_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275749,
+    "sha256": "c7668a24afc0c5018bc2d4a541981994188f409aa49dd3befdad9f6a7709ebd3"
+  },
+  {
+    "path": "om_de_ns_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278293,
+    "sha256": "9c72b1986b9aa4481b8bedba0a109c995c5c643d70a4558d993b329d0694cc3a"
+  },
+  {
+    "path": "om_de_by_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275776,
+    "sha256": "1f2842af82120ea0eeafd4430d2c8090ccab3809bbaf1f71ee2fb912f776d8a8"
+  },
+  {
+    "path": "om_de_bw_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 275552,
+    "sha256": "4582423f5f64044e2be89c1a5462e2c6a1125539664efbc9bc12f0eba46c62f8"
+  },
+  {
+    "path": "om_dk_jy_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276948,
+    "sha256": "2e141b13ace792a4a0961636759311f17eaec0f6c850a6dd20046e400e9631ac"
+  },
+  {
+    "path": "om_nl_fl_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276432,
+    "sha256": "5eb84374c2ff0348497f31d9a85a603629d502e766c9dfa2a6b48c9228ca6feb"
+  },
+  {
+    "path": "om_tx_wc_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280334,
+    "sha256": "63e044130c43aa57e3e5d690dbcc8574b54eb84a59bec04a2d458408593d64d8"
+  },
+  {
+    "path": "om_tx_pb_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280202,
+    "sha256": "721773a514161fd6c2385fcd04bd51ec95200c4396a084202927979232bc8e80"
+  },
+  {
+    "path": "om_tx_ph_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279533,
+    "sha256": "22c9a5032bf68644162f514dd39fb1437ea03dc15d26e6c73e7028a4363b3cea"
+  },
+  {
+    "path": "om_tx_nc_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280171,
+    "sha256": "3f170092ab6a90256f59d78a6c519523dba3232913597e8ff515abeab5d0dff0"
+  },
+  {
+    "path": "om_tx_cs_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280114,
+    "sha256": "8b0e140ecb0a0e55985e9eceb1fd1a4cc999156f08d3bd94ee1a55449179591b"
+  },
+  {
+    "path": "om_tx_dfw_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279464,
+    "sha256": "58c284cb46cf034d2de6c76787857d79705080461ed2ef8384cca2410dd71c37"
+  },
+  {
+    "path": "om_tx_hou_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279103,
+    "sha256": "4c98e85f7afe9788a6adb39f893acbff665efc5b58c622f81c1118e8705eb696"
+  },
+  {
+    "path": "om_tx_sa_2021.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279189,
+    "sha256": "08d49e294fc8fda4d786fdd467cf57020f0e716a44e9cbcbd680e6c373d861bc"
+  },
+  {
+    "path": "ec_price_DE-LU_2022.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2022-01-01&end=2022-12-31",
+    "bytes": 154853,
+    "sha256": "98a75a415e1e885bc815568bfaf441e74121072fd3ef423f8c14e7b994252a25"
+  },
+  {
+    "path": "ec_power_2022.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2022-01-01&end=2022-12-31",
+    "bytes": 5257249,
+    "sha256": "320be916f9fd21d8bc517be625a33bbd35886f581e864cf6c5d172f6dd0e6f1a"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2022.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+    "bytes": 644780,
+    "sha256": "8feb201fbf3e9f219688a4221aa9fe9b72ce2a540250943d4eca8a59793294be"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2022.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+    "bytes": 621587,
+    "sha256": "d4a1b5212275c8a176b5f3860c923a482bddd312599ab15e72777f26eeb1aa6c"
+  },
+  {
+    "path": "ec_fc_solar_2022.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+    "bytes": 586934,
+    "sha256": "6a2415cca65706d06fa7d5d6addc02406ac35c05124a9c2f19e7e7475349dfcf"
+  },
+  {
+    "path": "ec_fc_load_2022.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+    "bytes": 665870,
+    "sha256": "f6e17f0ff98215f5a6a29c01fa3753087b9097f17b8c0f121dd5f13181b1dce2"
+  },
+  {
+    "path": "ercot_dam_2022.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=886627599",
+    "bytes": 2106454,
+    "sha256": "c71656e45a865bdec7166defa1cde1ac875219655be20425a08265e34fd641b8"
+  },
+  {
+    "path": "ercot_native_load_2022.zip",
+    "url": "https://www.ercot.com/files/docs/2022/02/08/Native_Load_2022.zip",
+    "bytes": 1093481,
+    "sha256": "a90335ab621a5ad719bc885b27d7fd7ed0c90de0ad3f72736c30c26ada89a2ce"
+  },
+  {
+    "path": "om_de_sh_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276582,
+    "sha256": "9cb6420ae577ec0fe884e79b01701fae20e55211eeb37b9d7b7b0e37d2d30c83"
+  },
+  {
+    "path": "om_de_ni_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276436,
+    "sha256": "f77cff06aa8932eb722bb9f8ab595f6d81aa5c8d34909d514c2136d355458f29"
+  },
+  {
+    "path": "om_de_bb_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276214,
+    "sha256": "7f35984e1df67a58b351d5a3f2ada8164f08a52bc89be201acc33342fbeaac7f"
+  },
+  {
+    "path": "om_de_st_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276193,
+    "sha256": "1e219369cadd55bdc712968f89b634ab58801718de81d23f807d917ef0916995"
+  },
+  {
+    "path": "om_de_nw_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276271,
+    "sha256": "b0a2cf0d7fa3367d4f70aaf7faa4e636d403abff2efd5acb2fb4a0a1e28f991f"
+  },
+  {
+    "path": "om_de_ns_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278947,
+    "sha256": "84c9d332236075475990e592f6e7f0af896744d432808d75fab6bf020c74744b"
+  },
+  {
+    "path": "om_de_by_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276446,
+    "sha256": "52e0e6adb3d97c2d606c039036efdf466c4f85df84b0bc1fdd8df8333e245f81"
+  },
+  {
+    "path": "om_de_bw_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276412,
+    "sha256": "c8e205942e71c24435b5587e620561c85163da9e0f8a817be8074de8b62a134e"
+  },
+  {
+    "path": "om_dk_jy_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277500,
+    "sha256": "02400cb362a815391c28c8bce7add4ca2f2177452e086a3b38a713b2cbcaba17"
+  },
+  {
+    "path": "om_nl_fl_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277172,
+    "sha256": "b028a4abfd856751ea5032df792de5b45e07043c924ea7d1d97da35e5ce1d84f"
+  },
+  {
+    "path": "om_tx_wc_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280352,
+    "sha256": "da4c22b522ed57518743830607c5526778db1f16892626cb33b99076cc7a17d0"
+  },
+  {
+    "path": "om_tx_pb_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280045,
+    "sha256": "165ccb8887c3bcdf1395168ff4d18d5c4bc94f1073945139bba85f2534fb4ca9"
+  },
+  {
+    "path": "om_tx_ph_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280032,
+    "sha256": "dc633275964f82d9dc6a9c763bd7dc7b5cbb1eab34db6681878311b4bd0bcb41"
+  },
+  {
+    "path": "om_tx_nc_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280337,
+    "sha256": "38ac83b7bd48a53350ff0e1739bb08da3e0e0ea0094bbb229d9d62bdf179a26a"
+  },
+  {
+    "path": "om_tx_cs_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280099,
+    "sha256": "7a7369801510d47eb581727d81660d7308b38642481a83603db51ea9cb47fdf7"
+  },
+  {
+    "path": "om_tx_dfw_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279602,
+    "sha256": "d8675e4d722a03c184a864a392c700af93b7bc18097b03f8144017c9ff1656ff"
+  },
+  {
+    "path": "om_tx_hou_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278933,
+    "sha256": "f6b0611d87bfac604b00f69ef0f8cbe3725a579e8eecb31a3418d50776cd4b2a"
+  },
+  {
+    "path": "om_tx_sa_2022.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278873,
+    "sha256": "a113904bf46c71d39a21c43211eba795b0ae49e7dadda62b493f1eeb83d03dc4"
+  },
+  {
+    "path": "ec_price_DE-LU_2023.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2023-01-01&end=2023-12-31",
+    "bytes": 151456,
+    "sha256": "3f8b1d9620a02a83ed86a1d37f5b8dccc2999f3b4a88f4d67b2e5d876201840b"
+  },
+  {
+    "path": "ec_power_2023.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2023-01-01&end=2023-12-31",
+    "bytes": 5386481,
+    "sha256": "d137d55084d079be3a7bf14e29661af0a79e02feb328387b82271ce70ce28cb4"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2023.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+    "bytes": 648542,
+    "sha256": "f4084efd27e2ee331dacd283932a2a10db7c14457514d4f45805611ff3420977"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2023.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+    "bytes": 621686,
+    "sha256": "79c978a65e8e6d8d4718d8d6f38934b76a3d1d63f830dafd92f3553ebdf4a1e6"
+  },
+  {
+    "path": "ec_fc_solar_2023.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+    "bytes": 586834,
+    "sha256": "0d0544806706d6839b01b77c6b63b4b800994f5170adbe01675cdc9c066bbf4b"
+  },
+  {
+    "path": "ec_fc_load_2023.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+    "bytes": 665870,
+    "sha256": "db79356bdd16ddc66faf587e64895a6d0d38efae8b13d525dd5252381c63dfae"
+  },
+  {
+    "path": "ercot_dam_2023.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=969803138",
+    "bytes": 2081453,
+    "sha256": "dd704eeeb794ba1d1ebfc52acdec55836a0409283ff8357e3561b555f0d94d79"
+  },
+  {
+    "path": "ercot_native_load_2023.zip",
+    "url": "https://www.ercot.com/files/docs/2023/02/09/Native_Load_2023.zip",
+    "bytes": 1091030,
+    "sha256": "34e7067d3273f56be42ce469e23747cff0db736d668519070ad63674c3ddecd4"
+  },
+  {
+    "path": "om_de_sh_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276429,
+    "sha256": "3971de603ac5e100ee1d81e97dbbabcf1d9233ca0b82d3d90bf88b07c27d080f"
+  },
+  {
+    "path": "om_de_ni_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276627,
+    "sha256": "d39f216f52f3e01c4e006237f0691283015d70f40b09f63c42921e534bc5c7ce"
+  },
+  {
+    "path": "om_de_bb_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276104,
+    "sha256": "9004c81451d4d450c74ca4484bcf9c861a5b6c81a02bfd7aff2e01704334abc0"
+  },
+  {
+    "path": "om_de_st_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276234,
+    "sha256": "02008590dd2d11268abf77f521befa8691a81b60806fe40a01485e5c30e6d519"
+  },
+  {
+    "path": "om_de_nw_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276497,
+    "sha256": "937fc03c7c86f02f7663acd0a4ca85ec5e08a8ab41036134af99ff1e0206be89"
+  },
+  {
+    "path": "om_de_ns_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 278646,
+    "sha256": "93ba5c3d4e57c65d502f0c391b3f45e46c62115c61adccc7023b9f33917c6539"
+  },
+  {
+    "path": "om_de_by_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276513,
+    "sha256": "d0d44de73c7d3b4f6cee45cf13015e3cbc6299ab0229d02335e6501bd7c1d2f8"
+  },
+  {
+    "path": "om_de_bw_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276497,
+    "sha256": "24620952493feff6905800b99ff4a248ee4b58cf8ed45b85cb75b185717bcabc"
+  },
+  {
+    "path": "om_dk_jy_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276838,
+    "sha256": "85aeda84caac746ad5f8ae33a9318f2d403f87e0e0bc236cbc567ed8875862a5"
+  },
+  {
+    "path": "om_nl_fl_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277299,
+    "sha256": "f1cca7d1f70def7025d7d87094ce84ba937fc8019e83b0dfeef367fa49b01492"
+  },
+  {
+    "path": "om_tx_wc_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279914,
+    "sha256": "4e90e49bf1ea87fcab59bad87d28382601dea037293feac20af167c9c32df1a8"
+  },
+  {
+    "path": "om_tx_pb_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280119,
+    "sha256": "d511550246498e7a9b32ef2344b313d613300e35170756978d3206aab5238d43"
+  },
+  {
+    "path": "om_tx_ph_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279349,
+    "sha256": "d3eddbd365120afbd864bee67edda5752045f92e92d8b33fe0f1fcaf30bd30c5"
+  },
+  {
+    "path": "om_tx_nc_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279780,
+    "sha256": "71f0c69fdafa5ba3e83a4744a42e102bfbf780f537b80ac0b35d5c78fa034e1f"
+  },
+  {
+    "path": "om_tx_cs_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280109,
+    "sha256": "6022b04a264dc007ef5a8e0c68715c68154442657a608f2b0dc19efb1971e386"
+  },
+  {
+    "path": "om_tx_dfw_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279208,
+    "sha256": "d764904c3638efa31d2b7d8db0242014c58dd2427a7aaa898247ed715092a3f3"
+  },
+  {
+    "path": "om_tx_hou_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279179,
+    "sha256": "437bef30aa81fff69fb97a38099a09e5921e38bb0aec03d4229062991166e0fd"
+  },
+  {
+    "path": "om_tx_sa_2023.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279100,
+    "sha256": "d258cf7e2c7b61bf3f03b13bc2ad5bae6c3a02af1a1e523ebaba3476e14f5bc1"
+  },
+  {
+    "path": "ec_price_DE-LU_2024.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2024-01-01&end=2024-12-31",
+    "bytes": 150150,
+    "sha256": "50e26375364124d9e863beea8f459966806d7a5ac33e5282680c02cf7f92e863"
+  },
+  {
+    "path": "ec_power_2024.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2024-01-01&end=2024-12-31",
+    "bytes": 5191401,
+    "sha256": "54d5e2e74bf980c4b4334aef3aeeb4dd2d39c7747795444b18bdd58c7e2385cd"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2024.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+    "bytes": 649044,
+    "sha256": "9b4be5ced3b65eb65baed160e10e590a210895a237504f69c050e8fb011f4e01"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2024.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+    "bytes": 625419,
+    "sha256": "78486f46544da02e5a094c34eb8758b885e1ea8054574540ce2c005012a29139"
+  },
+  {
+    "path": "ec_fc_solar_2024.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+    "bytes": 589603,
+    "sha256": "9051b7fa118b51a4096a46b3f539a9fa250ceca56f8cfd1b3265592a4983d68f"
+  },
+  {
+    "path": "ec_fc_load_2024.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+    "bytes": 667694,
+    "sha256": "8552f81587a0ca8dedb5697b7160a8d8f26f185ea755dfaffcfcd3ac4484d388"
+  },
+  {
+    "path": "ercot_dam_2024.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1065468714",
+    "bytes": 2110124,
+    "sha256": "b9fd0b9aa9ec83376c6385c91416174857ca6ba556c6df08e942a2f98b89af65"
+  },
+  {
+    "path": "ercot_native_load_2024.zip",
+    "url": "https://www.ercot.com/files/docs/2024/02/06/Native_Load_2024.zip",
+    "bytes": 1088476,
+    "sha256": "fe6dacd721ae66bdef63f9d755c4219ab6bc06361ef2044627fb45424c427198"
+  },
+  {
+    "path": "om_de_sh_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277029,
+    "sha256": "ec8eba3e30645e37418cc95e7645916ffe5070206a222ab08d228b7cd2e7a915"
+  },
+  {
+    "path": "om_de_ni_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276892,
+    "sha256": "38ef16b8bbf91d49d16a62954962813c44273e489cfa6f5badcd9d6cb5124d7d"
+  },
+  {
+    "path": "om_de_bb_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276713,
+    "sha256": "3a40fb34acc3ace48efbd22bc06d32ce85b1087db119660ceaace08cf6d67446"
+  },
+  {
+    "path": "om_de_st_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276862,
+    "sha256": "051c6d8d21c83dd7e2ef4ed35c8826bfba7f5f568e38cd15c90b55912e53614d"
+  },
+  {
+    "path": "om_de_nw_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276996,
+    "sha256": "f38ff3f5e53090cf11d7136880ef67e5d10ad74b3c24ddcc9651693662ecf34c"
+  },
+  {
+    "path": "om_de_ns_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280058,
+    "sha256": "0b8fddd45e9211eca18179780d10a4b349091e1da2a6a21b58af8e0af60645da"
+  },
+  {
+    "path": "om_de_by_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276974,
+    "sha256": "d6d841e4ff6a139b2fd0302663eea3840889a492cc56ffff7184634cbccc868e"
+  },
+  {
+    "path": "om_de_bw_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 276934,
+    "sha256": "a154cd9283e99e131b51bcdfd50237a6f4b15b317ed9e9134c83aeb72c95d573"
+  },
+  {
+    "path": "om_dk_jy_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277994,
+    "sha256": "a995ef1964f6788b18a6611201cced3020ee653fe6bc013e1fc0c4bd98f20403"
+  },
+  {
+    "path": "om_nl_fl_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 277632,
+    "sha256": "a462e4e14f5745c7ea8c03511831b9c8e3383c99ae31203516ccd82ac44de38b"
+  },
+  {
+    "path": "om_tx_wc_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280895,
+    "sha256": "833134681e6021758afa192401a7eca37f164b3ca75d2a1d9c1f6bc6bfb31758"
+  },
+  {
+    "path": "om_tx_pb_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280937,
+    "sha256": "b09fdc532c39b79dae1cec433c5e068c8eaf8a0fd82234984ce5387fbba7995c"
+  },
+  {
+    "path": "om_tx_ph_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280216,
+    "sha256": "8f88baafd224c6b61954d5a3f78c3bf5dd5ddc5ee3d29346409dbe6f43e6b65c"
+  },
+  {
+    "path": "om_tx_nc_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280845,
+    "sha256": "fa255aeb870c197036a5a23b6bbd3a741d3b76f02fd05dd96896e1bd7bf46919"
+  },
+  {
+    "path": "om_tx_cs_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 281039,
+    "sha256": "e354146012c6aa4fe14d911524871788739048a298216c64693e0263c4625cc4"
+  },
+  {
+    "path": "om_tx_dfw_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280168,
+    "sha256": "a6212128c3bd0876c278e88d3bf5048a1247f09152a2170aa583dec6d9c54833"
+  },
+  {
+    "path": "om_tx_hou_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 280163,
+    "sha256": "f34e7b46748f3cb43f8cd8b0c3c0a45e1e3076b6f25bdc081a55c2fde0a43594"
+  },
+  {
+    "path": "om_tx_sa_2024.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 279997,
+    "sha256": "a1c145974b3b4ac7e6de228d92433ab369d5effa44b318cd81d83e9332a1df67"
+  },
+  {
+    "path": "ec_price_DE-LU_2025.json",
+    "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2025-01-01&end=2025-09-30",
+    "bytes": 112879,
+    "sha256": "10108c051c1014a57b015b27f1459dc848bcc6e2aee3012d32997442a382f0d6"
+  },
+  {
+    "path": "ec_power_2025.json",
+    "url": "https://api.energy-charts.info/public_power?country=de&start=2025-01-01&end=2025-09-30",
+    "bytes": 3854918,
+    "sha256": "45f3b17529e9d28efcf2bb4f1b39c4a19d02da9dbd8d0fa0e972cde6a57c22ec"
+  },
+  {
+    "path": "ec_fc_wind_onshore_2025.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+    "bytes": 482523,
+    "sha256": "aa4c6d3062e237f04d95609f7777d9709441b31bb153c31d995635481dc71910"
+  },
+  {
+    "path": "ec_fc_wind_offshore_2025.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+    "bytes": 464931,
+    "sha256": "cab0b6017578c261b2897efa3a2061581d3a8aa3e8dd3aba250cbcf27d61fdaa"
+  },
+  {
+    "path": "ec_fc_solar_2025.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+    "bytes": 445615,
+    "sha256": "3fa993a2df31d1b7be81ee6686121415cfb1e3d0205624afa0f15c9b3d17893c"
+  },
+  {
+    "path": "ec_fc_load_2025.json",
+    "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+    "bytes": 497986,
+    "sha256": "b719561fcfa9ae6bd421aa8fdd9b063c0219999b5f631275262f75ea1e7d2492"
+  },
+  {
+    "path": "ercot_dam_2025.zip",
+    "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1177667469",
+    "bytes": 2050483,
+    "sha256": "30df71ebb306bbe8c6cc075598d2e5bd47079b8ab9e0442979f3331353618320"
+  },
+  {
+    "path": "ercot_native_load_2025.zip",
+    "url": "https://www.ercot.com/files/docs/2025/02/11/Native_Load_2025.zip",
+    "bytes": 1085085,
+    "sha256": "20f6699f4d1f577561e9581ce370a39b0b7af339c2c263c99c7b7fd605580854"
+  },
+  {
+    "path": "om_de_sh_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.5&longitude=9.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207698,
+    "sha256": "156296af653d6065de695a2f06662646e62a573159dbdca1b2985258c5c5b007"
+  },
+  {
+    "path": "om_de_ni_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.75&longitude=7.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207794,
+    "sha256": "938b55a96efbf30ffb82933b65d9758fc6355e56cd8a040afabdf4c79ee67716"
+  },
+  {
+    "path": "om_de_bb_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.0&longitude=13.75&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207533,
+    "sha256": "a637d9763f90c449fe62f27a17ce4d53c41a347ca58663172b525256188b5ce3"
+  },
+  {
+    "path": "om_de_st_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0&longitude=11.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207700,
+    "sha256": "f2b95b8ce4b46e51588e7d4d92d4f90ade46d7462e81b0e485e1ee68efdb4e41"
+  },
+  {
+    "path": "om_de_nw_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.75&longitude=8.75&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207729,
+    "sha256": "de0bba300e13b0e3d60dfec431f055f724669b82e6768aebb7d9735e670ca48d"
+  },
+  {
+    "path": "om_de_ns_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=54.25&longitude=6.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 208867,
+    "sha256": "32bd4f024d8739ec58bae10d46b5c20f8ea49213e355df7e2ef64480d169913c"
+  },
+  {
+    "path": "om_de_by_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.5&longitude=11.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207626,
+    "sha256": "b6205390e2f2b2aed6ee6355b55c3a8609d13ef1d3140a8231ed4c3525ccef4e"
+  },
+  {
+    "path": "om_de_bw_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=48.75&longitude=9.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 207551,
+    "sha256": "cea8beb1f7df507ce531de31f0b6b06847280037a925f1bc55d811370278a880"
+  },
+  {
+    "path": "om_dk_jy_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=56.0&longitude=8.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 208140,
+    "sha256": "fbfccf75baca29e0c450ce40b2b61a7c6fa6487d9774b87fc19420b5583cc3d7"
+  },
+  {
+    "path": "om_nl_fl_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.5&longitude=5.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 208074,
+    "sha256": "ba65af37f8c5dcb75a5eba0fdea3e52ef4731b8a2d86b62aba3dcd130196cb46"
+  },
+  {
+    "path": "om_tx_wc_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 210193,
+    "sha256": "b15f7bf75aaa8546f023423950fcd0ae826f32e0cec48e0b6bcc55c31b7ae25d"
+  },
+  {
+    "path": "om_tx_pb_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 210164,
+    "sha256": "be96d5b1d8981762a1f3fa86db44d18d04453edb590ef33ec7f9a0aaa28010b2"
+  },
+  {
+    "path": "om_tx_ph_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 209843,
+    "sha256": "1db3297ff75102ceddf1beef66b1fde3923e0bc897ab67833f7518d08b11ea8f"
+  },
+  {
+    "path": "om_tx_nc_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 210103,
+    "sha256": "6db7a86363fe33a78032b7918fc544e8cea9d8856459d40d2dec508457409bd9"
+  },
+  {
+    "path": "om_tx_cs_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 209787,
+    "sha256": "f95d3162ad12f2d72d5fdbbcca46d8e7d30555166ac3b6be4e9072e323aac234"
+  },
+  {
+    "path": "om_tx_dfw_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 209488,
+    "sha256": "19b3f704b000defcf0a751fcd0724a56a79c850a2200732a9401cc84522ebc2e"
+  },
+  {
+    "path": "om_tx_hou_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 209192,
+    "sha256": "7d855ac74fb2adbc50114d7f71d616ffc17bcf41cb4932fd4137935ce525bbd2"
+  },
+  {
+    "path": "om_tx_sa_2025.csv",
+    "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+    "bytes": 209064,
+    "sha256": "9a43ca5e2a82fda3ae041f2db2e0e86623af088174145e06280e4b88360cf35a"
+  },
+  {
+    "path": "ercot_fuelmix_previous_years.zip",
+    "url": "https://www.ercot.com/files/docs/2021/03/10/FuelMixReport_PreviousYears.zip",
+    "bytes": 50971482,
+    "sha256": "51a933f745d1a8a8e87cc74f8807adf193f349127fa86715671880e0705aeb30",
+    "members": {
+      "IntGenByFuel2015.xls": "463e4a1bf85bfe982477e940f357514379b715b8eb307563dc7ea40ccad3d0bb",
+      "IntGenByFuel2016.xlsx": "dc0e50ccb62044e881d695ec7a22d4e831dcf240c7a8644d2b53046db1a9aca0",
+      "IntGenbyFuel2017.xlsx": "2321911cc04c64eadcdc7d0ef33f3424f682b957bed9de7165e77090314fca78",
+      "IntGenbyFuel2018.xlsx": "5e92f54bd893d9317091a3f75dc13b4d15330ee33035c9569b59c5378f41c6a0",
+      "IntGenbyFuel2019.xlsx": "40b319543fecfe3ef412173f3db00b9794829802e3acc23d9018ac3f39c32c62",
+      "IntGenbyFuel2020.xlsx": "9091acf360c60cc38573e3d33d64239facdd778a335ec6386ad909a46e3192de",
+      "IntGenbyFuel2021.xlsx": "4490666a3f8bd94867f5f66e681acb3ebfbe9f61f770ae36ee05c22fdaf4a5c1",
+      "IntGenbyFuel2022.xlsx": "63f1faccafa855ae90be0f4a2a6f3aa5f657eac1e745b83ec221c591e1159bd8",
+      "IntGenbyFuel2023.xlsx": "29d00f5445eca8952085bc817a3c45583e1fff3b9ce62f83f300108a10e279a7",
+      "IntGenbyFuel2024.xlsx": "a133270fe2ae7f72513b20feec7dd32646fa1c5f44653aaddef37e5ed6c71af9"
+    }
+  },
+  {
+    "path": "ercot_fuelmix_2025.xlsx",
+    "url": "https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx",
+    "bytes": 3048958,
+    "sha256": "bb534618700ff3500eee36b62fa2a9ab07b0923ed536f6d049868101189cfc54"
+  }
+]
