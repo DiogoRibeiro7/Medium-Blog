@@ -1,0 +1,62 @@
+name: Electoral fatigue - canonical ParlGov pilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      registry_commit:
+        description: "Exact merged data registry commit containing ParlGov and WDI snapshots"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate registry pin
+        env:
+          REGISTRY_COMMIT: ${{ inputs.registry_commit }}
+        run: |
+          [[ "$REGISTRY_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+      - uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data
+          ref: ${{ inputs.registry_commit }}
+          path: registry-inputs
+          sparse-checkout: |
+            datasets/parlgov-2024-v1
+            datasets/world-bank-wdi-gdp-resilience-2026-11-26
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm checked-out source identity
+        env:
+          REGISTRY_COMMIT: ${{ inputs.registry_commit }}
+        run: |
+          test "$(git -C registry-inputs rev-parse HEAD)" = "$REGISTRY_COMMIT"
+          test -f registry-inputs/datasets/parlgov-2024-v1/metadata.yaml
+          test -f registry-inputs/datasets/world-bank-wdi-gdp-resilience-2026-11-26/metadata.yaml
+      - name: Run offline tests
+        working-directory: electoral-fatigue-analysis
+        run: python -m unittest discover -s tests -v
+      - name: Build source-coded pilot with pinned canonical inputs
+        env:
+          REGISTRY_COMMIT: ${{ inputs.registry_commit }}
+        run: |
+          python electoral-fatigue-analysis/normalize_parlgov.py \
+            --database registry-inputs/datasets/parlgov-2024-v1/raw/parlgov-experimental.db \
+            --wdi-dir registry-inputs/datasets/world-bank-wdi-gdp-resilience-2026-11-26/raw \
+            --output "$RUNNER_TEMP/parlgov-pilot"
+          printf '%s\n' "$REGISTRY_COMMIT" > "$RUNNER_TEMP/parlgov-pilot/registry-commit.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/parlgov-pilot/companion-commit.txt"
+          cat "$RUNNER_TEMP/parlgov-pilot/audit.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parlgov-pilot-panel
+          path: ${{ runner.temp }}/parlgov-pilot/
+          if-no-files-found: error
+          retention-days: 30

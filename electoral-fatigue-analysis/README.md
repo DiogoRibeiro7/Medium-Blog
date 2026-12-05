@@ -5,7 +5,7 @@ relationship between incumbency, economic performance and electoral outcomes in
 parliamentary democracies. This public companion contains the research design;
 the eventual long-form manuscript stays in the private editorial repository.
 
-**Status: reviewed-history panel builder implemented; empirical input pending.**
+**Status: ParlGov source-specific adapter implemented; canonical pilot execution pending.**
 No real-source election panel has been built, no model fitted, no results or
 figures produced and no cloud dataset verified. The motivating numerical
 assertions remain hypotheses, not findings of this project.
@@ -18,6 +18,7 @@ assertions remain hypotheses, not findings of this project.
   explicit missingness, pre-election feature timing and reproduction commands.
 - [Panel builder](build_panel.py) and [offline tests](tests/test_build_panel.py):
   deterministic transformations of reviewed normalized input.
+- [ParlGov source adapter](normalize_parlgov.py) and [source-specific decisions](PARLGOV_NORMALIZATION.md): verified release identity, source-coded pilot, existing WDI reuse and execution instructions.
 
 ## Reproduction roadmap
 
@@ -37,5 +38,6 @@ assertions remain hypotheses, not findings of this project.
 The builder and its tests use the Python 3.12 standard library only.
 Source acquisition lives in the [data registry](https://github.com/DiogoRibeiro7/data/pull/338).
 Run the offline contract tests with `python -m unittest discover -s tests -v`
-from this directory. Raw source normalization and verification remain pending.
+from this directory. The ParlGov normalization adapter now exists; execute the pinned canonical pilot
+and inspect real outputs before estimation. REPDEM normalization remains pending.
 No data are mirrored and no hosted resources are created.
