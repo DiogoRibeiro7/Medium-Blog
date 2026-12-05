@@ -19,8 +19,10 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
+from scipy.integrate import quad
 from scipy.optimize import brentq
-from scipy.stats import nct, t
+from scipy.special import ndtr
+from scipy.stats import chi2, nct, t
 
 Interval = tuple[float, float]
 MARGINS = (0.10, 0.20, 0.30, 0.50, 0.60, 0.80)
@@ -74,6 +76,28 @@ def signed_t_bounds(
     return -hi, hi
 
 
+def _noncentral_cdf(statistic: float, df: int, noncentrality: float) -> float:
+    """Evaluate the noncentral-t CDF, with a checked quadrature fallback.
+
+    If the fast SciPy CDF fails, use T=(Z+lambda)/sqrt(V/df), with
+    independent standard normal Z and chi-square V. Integration in the
+    uniform quantile of V avoids missing the mass of high-df densities.
+    No probability is clipped or substituted by a normal approximation.
+    """
+    value = float(nct.cdf(statistic, df, noncentrality))
+    if math.isfinite(value) and 0 <= value <= 1:
+        return value
+
+    def integrand(u: float) -> float:
+        scale = math.sqrt(float(chi2.ppf(u, df)) / df)
+        return float(ndtr(statistic * scale - noncentrality))
+
+    value, error = quad(integrand, 0.0, 1.0, epsabs=1e-11, epsrel=1e-11, limit=200)
+    if not math.isfinite(value) or not 0 <= value <= 1 or error > 1e-9:
+        raise ArithmeticError("Noncentral-t CDF quadrature failed")
+    return float(value)
+
+
 def dz_interval(statistic: float, n: int, level: float = 0.90) -> Interval:
     """Invert the noncentral-t CDF for the population standardized difference.
 
@@ -85,14 +109,15 @@ def dz_interval(statistic: float, n: int, level: float = 0.90) -> Interval:
         raise ValueError("Complete-pair n must be an integer >= 2")
     if not math.isfinite(statistic) or not 0 < level < 1:
         raise ValueError("Invalid t or confidence level")
+    # Reflection avoids known numerical issues in negative-tail CDF evaluation.
+    if statistic < 0:
+        lower, upper = dz_interval(-statistic, n, level)
+        return -upper, -lower
     tail = (1 - level) / 2
 
     def invert(probability: float) -> float:
         def objective(noncentrality: float) -> float:
-            value = float(nct.cdf(statistic, n - 1, noncentrality))
-            if not math.isfinite(value):
-                raise ArithmeticError("Noncentral-t CDF failed")
-            return value - probability
+            return _noncentral_cdf(statistic, n - 1, noncentrality) - probability
 
         bound = max(8.0, 2 * abs(statistic) + 8.0)
         for _ in range(12):
