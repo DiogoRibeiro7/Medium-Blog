@@ -35,6 +35,17 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: ruff check .
       - run: python -m unittest discover -s tests -v
+      - name: Reproduce published aggregate analysis offline
+        run: python published_benchmarks.py --check --figures figures/published-benchmarks
+      - name: Upload published benchmark figures (not live pilot evidence)
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufactured-housing-published-benchmarks
+          path: |
+            manufactured-housing-credit-pricing/published-benchmarks/results.json
+            manufactured-housing-credit-pricing/figures/published-benchmarks/*.png
+          if-no-files-found: error
+          retention-days: 30
 
   pilot:
     # External access is blocked. Require an explicit attempt, not a

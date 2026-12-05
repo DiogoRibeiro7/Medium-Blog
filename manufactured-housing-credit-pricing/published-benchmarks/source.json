@@ -1,0 +1,138 @@
+{
+  "source": "Consumer Financial Protection Bureau, Manufactured Housing Finance: New Insights from the Home Mortgage Disclosure Act Data",
+  "publication_date": "2021-05-27",
+  "activity_year": 2019,
+  "url": "https://files.consumerfinance.gov/f/documents/cfpb_manufactured-housing-finance-new-insights-hmda_report_2021-05.pdf",
+  "extraction": "Manual transcription of published numeric labels checked against report page images; no loan-level data or workbook download.",
+  "page_references": {
+    "pricing": "Table 6, printed p.25",
+    "borrowers": "Table 7, printed p.33",
+    "direct_owners": "Table 8, printed p.38",
+    "decisions": "Figure 2, printed p.16; Figure 3 denominator, printed p.17",
+    "superprime_approval": "Section 4.1, printed p.16",
+    "credit_buckets": "Figure 13, printed p.39",
+    "lenders": "Table 10, printed p.46; group definitions printed p.45",
+    "clayton": "Section 5.4, printed p.44 and Figure 17, printed p.45"
+  },
+  "pricing": {
+    "chattel": {
+      "interest_pct": 8.6,
+      "spread_pp": 5.2,
+      "hpml_pct": 93.8,
+      "hoepa_pct": 0.7
+    },
+    "mh_mortgage": {
+      "interest_pct": 4.9,
+      "spread_pp": 1.6,
+      "hpml_pct": 52.4,
+      "hoepa_pct": 0.2
+    },
+    "site_built": {
+      "interest_pct": 4.1,
+      "spread_pp": 0.4,
+      "hpml_pct": 11.1,
+      "hoepa_pct": 0.1
+    }
+  },
+  "borrowers": {
+    "chattel": {
+      "score": 676,
+      "income_usd": 52000,
+      "cltv_pct": 87,
+      "dti_pct": 35.7
+    },
+    "mh_mortgage": {
+      "score": 691,
+      "income_usd": 53000,
+      "cltv_pct": 96.5,
+      "dti_pct": 38.9
+    },
+    "site_built": {
+      "score": 739,
+      "income_usd": 83000,
+      "cltv_pct": 95,
+      "dti_pct": 38.7
+    }
+  },
+  "direct_owners": {
+    "chattel": {
+      "score": 688,
+      "income_usd": 55000,
+      "cltv_pct": 90.8,
+      "dti_pct": 35.5,
+      "term_years": 23,
+      "loan_usd": 70731
+    },
+    "mh_mortgage": {
+      "score": 691,
+      "income_usd": 53000,
+      "cltv_pct": 96.5,
+      "dti_pct": 39,
+      "term_years": 30,
+      "loan_usd": 127200
+    }
+  },
+  "decisions": {
+    "chattel": {
+      "originated": 48029,
+      "approved_not_accepted": 20310,
+      "denied": 117644,
+      "denial_all_pct": 50.1
+    },
+    "mh_mortgage": {
+      "originated": 60547,
+      "approved_not_accepted": 7131,
+      "denied": 56345,
+      "denial_all_pct": 32.7
+    },
+    "site_built": {
+      "originated": 3738179,
+      "approved_not_accepted": null,
+      "denied": 373125,
+      "denial_all_pct": 7.4
+    }
+  },
+  "superprime_approval_pct": {
+    "chattel": 63,
+    "mh_mortgage": 80,
+    "site_built": 95
+  },
+  "direct_owner_chattel_pct_by_credit_bucket": {
+    "missing": 15,
+    "deep_subprime": 34,
+    "subprime": 27,
+    "near_prime": 15,
+    "prime": 14,
+    "superprime": 18
+  },
+  "lender_categories": {
+    "specialty": {
+      "lenders": 45,
+      "mh_loans": 52765,
+      "chattel_pct": 79.8,
+      "direct_owner_chattel_pct": 53.5,
+      "direct_owner_chattel_n": 11348
+    },
+    "mixed": {
+      "lenders": 288,
+      "mh_loans": 8788,
+      "chattel_pct": 31.8,
+      "direct_owner_chattel_pct": 11.3,
+      "direct_owner_chattel_n": 947
+    },
+    "traditional": {
+      "lenders": 2052,
+      "mh_loans": 53444,
+      "chattel_pct": 5.8,
+      "direct_owner_chattel_pct": 2,
+      "direct_owner_chattel_n": 462
+    }
+  },
+  "clayton": {
+    "combined_chattel_share_pct_rounded": 56,
+    "chattel_originations": 48029,
+    "twenty_first_chattel_count_rounded": 17900,
+    "vanderbilt_chattel_count_rounded": 9000,
+    "figure_count_rounding_unit": 100
+  }
+}
