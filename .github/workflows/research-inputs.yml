@@ -1,0 +1,44 @@
+name: Shared research inputs
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/research_inputs.py'
+      - 'scripts/research_inputs_tests/**'
+      - 'data_sources/**'
+      - '.github/workflows/research-inputs.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_inputs.py'
+      - 'scripts/research_inputs_tests/**'
+      - 'data_sources/**'
+      - '.github/workflows/research-inputs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shared-resolver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the pinned platform client
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: d7abf65b0cb0a5dd7dfb4aa4e2ee4c7eced96e69
+          path: .dpl-platform
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Test real contract layouts and verified offline reuse
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-platform/python/src
+        run: python -m unittest discover -s scripts/research_inputs_tests -v

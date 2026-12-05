@@ -5,6 +5,7 @@ on:
     paths:
       - 'house-techno-origins/**'
       - 'data_sources/house-techno-origins-and-earnings-2026-12-01.json'
+      - 'scripts/research_inputs.py'
       - '.github/workflows/house-techno-origins.yml'
   push:
     branches:
@@ -12,6 +13,7 @@ on:
     paths:
       - 'house-techno-origins/**'
       - 'data_sources/house-techno-origins-and-earnings-2026-12-01.json'
+      - 'scripts/research_inputs.py'
       - '.github/workflows/house-techno-origins.yml'
   workflow_dispatch:
 
@@ -32,6 +34,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out the pinned platform client
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: d7abf65b0cb0a5dd7dfb4aa4e2ee4c7eced96e69
+          path: .dpl-platform
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -45,8 +55,22 @@ jobs:
       - name: Lint
         run: ruff check . && ruff format --check .
 
-      - name: Fetch the pinned tables from the data registry
-        run: python fetch.py
+      # This cache contains only public, checksum-pinned canonical registry bytes.
+      # Never put private R2 credentials or restricted data in a public CI cache.
+      - name: Restore shared public input cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/dpl/public-ci-raw
+          key: ${{ runner.os }}-dpl-public-raw-v1-${{ hashFiles('data_sources/house-techno-origins-and-earnings-2026-12-01.json') }}
+          restore-keys: |
+            ${{ runner.os }}-dpl-public-raw-v1-
+
+      - name: Resolve verified inputs through the shared platform
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-platform/python/src
+        run: |
+          python fetch.py --backend registry-bootstrap
+          python fetch.py --backend offline --cache-root "$HOME/.cache/dpl/public-ci-raw"
 
       - name: Test the tables
         run: python -m unittest discover -s tests -v
