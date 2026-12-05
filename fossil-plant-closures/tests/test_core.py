@@ -46,6 +46,13 @@ class TestProductLimit(unittest.TestCase):
             self.assertAlmostEqual(cc.surv_at(t, age), truth[age], delta=0.03)
         self.assertGreater(cc.surv_at(naive, 50) - truth[50], 0.1)
 
+    def test_conditional_and_closure_probability(self):
+        t = cc.product_limit(np.array([1, 1, 1, 1]), np.array([1, 2, 3, 3]), np.array([1, 0, 1, 0]))
+        c = cc.conditional(t, 2)
+        np.testing.assert_allclose(c.surv.to_numpy(), [1.0, 0.5])
+        p = cc.closure_probability(pd.Series([0.1, 0.2], index=[1, 2]), np.array([0, 5]), 2)
+        np.testing.assert_allclose(p, [1 - 0.9 * 0.8, 1 - 0.8 * 0.8])
+
     def test_weights(self):
         t = cc.product_limit(np.array([1, 1]), np.array([1, 2]), np.array([1, 0]), weight=np.array([3.0, 1.0]))
         self.assertAlmostEqual(t.surv.iloc[0], 0.25)

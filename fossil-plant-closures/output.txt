@@ -1,0 +1,78 @@
+FOSSIL-PLANT CLOSURES: US GENERATORS AND GERMAN UNITS, CLOSURES IN 2012-2025
+
+1. DATA
+US generators burning coal or gas when first seen operable, 2011-2025: 9406
+  dropped, no year of first operation: 0 units
+  dropped, retired before 2012: 87 units
+  dropped, renamed in the file for 2012 (the new name carries on): 95 units
+  dropped, first seen operable in 2025, so never at risk inside the window: 137 units
+  dropped, closes before it is first at risk: 3 units
+  renamed later in the window (censored, not closed): 1; vanished without a record: 89
+German coal and gas units in the list: 1353
+  dropped, outside Germany (connected to the German grid): 0 units
+  dropped, no year of commissioning: 63 units
+  dropped, closed, with no year of closure: 0 units
+  dropped, closed before 2012: 5 units
+  dropped, no capacity: 0 units
+  units of 25 MW or more kept: US 5227 of 9084, Germany 463 of 1258
+  US coal: 1080 units, 345.4 GW; built 1943-2016 (median 1969); closed in the window 702 (167.0 GW); median age on entering the window 43
+  German hard coal: 103 units, 33.0 GW; built 1957-2020 (median 1983); closed in the window 65 (17.9 GW); median age on entering the window 29
+  German lignite: 62 units, 22.6 GW; built 1936-2012 (median 1974); closed in the window 35 (7.9 GW); median age on entering the window 38
+  US gas, combined cycle: 1910 units, 334.9 GW; built 1949-2024 (median 2002); closed in the window 136 (14.7 GW); median age on entering the window 10
+  US gas, combustion turbine: 1869 units, 161.6 GW; built 1965-2024 (median 2001); closed in the window 232 (12.7 GW); median age on entering the window 11
+  US gas, steam turbine: 365 units, 80.8 GW; built 1945-2023 (median 1964); closed in the window 188 (35.0 GW); median age on entering the window 48
+  German gas, combined cycle: 90 units, 11.7 GW; built 1954-2024 (median 2007); closed in the window 4 (0.2 GW); median age on entering the window 5
+  German gas, gas turbine with heat recovery: 79 units, 6.3 GW; built 1974-2023 (median 2005); closed in the window 4 (0.3 GW); median age on entering the window 7
+  German gas, open-cycle gas turbine: 30 units, 2.0 GW; built 1971-2023 (median 2004); closed in the window 0 (0.0 GW); median age on entering the window 8
+  German gas, steam turbine: 68 units, 7.5 GW; built 1964-2023 (median 1992); closed in the window 4 (0.3 GW); median age on entering the window 20
+  US coal ways out: retired 543, converted to another fuel 157 (to gas 139), vanished from the files 2, open at the end of 2025 378
+  German coal ways out: coal phase-out law (KVBG) 28, closure notified under § 13b EnWG 41, other final closure 31, open, in reserve or temporarily closed at the end of 2025 65
+  US coal retirements 2012-2025 found in the annual files: 543 units, 132.2 GW; listed in the 2025 file alone: 409 units, 98.2 GW (24.7% of units, 25.7% of capacity missing)
+
+2. LEFT TRUNCATION
+  simulated fleet (Weibull lifetimes, true median 45 years, seen only in 2012-2025): median with delayed entry 44, ignoring it 56; share open at 60: true 0.178, delayed entry 0.169, ignoring it 0.398
+  US coal, open at 40: median age at closure 50 with delayed entry, 58 ignoring it; open at 60: 13.3% against 38.7%
+  German coal, open at 40: median age at closure 49 with delayed entry, 51 ignoring it; open at 60: 5.2% against 10.5%
+
+3. CLOSURE RATES BY AGE (closures per unit-year, and per MW-year, in 2012-2025)
+  US coal: 20-29 5.8% (47 of 811; 2.4% of MW); 30-39 2.6% (53 of 2061; 2.0% of MW); 40-49 5.8% (152 of 2617; 4.3% of MW); 50-59 11.6% (247 of 2123; 9.5% of MW); 60+ 17.0% (197 of 1160; 13.8% of MW)
+  German hard coal: 20-29 1.3% (3 of 230; 0.5% of MW); 30-39 5.3% (17 of 319; 5.3% of MW); 40-49 12.0% (24 of 200; 11.1% of MW); 50-59 14.7% (14 of 95; 11.8% of MW); 60+ 50.0% (1 of 2; 43.4% of MW)
+  German lignite: 20-29 0.8% (1 of 133; 0.1% of MW); 30-39 4.2% (5 of 120; 3.1% of MW); 40-49 4.2% (7 of 166; 2.4% of MW); 50-59 20.4% (19 of 93; 18.9% of MW); 60+ 8.7% (2 of 23; 12.7% of MW)
+  US gas, combined cycle: 20-29 0.7% (40 of 6135; 0.5% of MW); 30-39 2.4% (40 of 1668; 2.1% of MW); 40-49 1.3% (10 of 775; 0.8% of MW); 50-59 1.3% (4 of 313; 0.6% of MW); 60+ 3.1% (7 of 225; 4.7% of MW)
+  US gas, combustion turbine: 20-29 0.7% (42 of 5914; 0.5% of MW); 30-39 1.1% (18 of 1598; 1.0% of MW); 40-49 4.4% (100 of 2259; 3.6% of MW); 50-59 9.5% (46 of 484; 9.3% of MW); 60+ 0.0% (0 of 1; 0.0% of MW)
+  US gas, steam turbine: 20-29 0.0% (0 of 23; 0.0% of MW); 30-39 2.3% (5 of 215; 2.1% of MW); 40-49 3.8% (43 of 1132; 3.6% of MW); 50-59 5.0% (69 of 1378; 4.3% of MW); 60+ 9.0% (69 of 769; 7.3% of MW)
+  German gas, combined cycle: 20-29 0.5% (1 of 218; 0.2% of MW); 30-39 0.0% (0 of 28; 0.0% of MW); 40-49 0.0% (0 of 110; 0.0% of MW); 50-59 5.7% (2 of 35; 3.0% of MW); 60+ 0.0% (0 of 22; 0.0% of MW)
+  German gas, gas turbine with heat recovery: 20-29 0.0% (0 of 260; 0.0% of MW); 30-39 1.1% (1 of 89; 0.8% of MW); 40-49 3.5% (2 of 57; 5.7% of MW); 50-59 0.0% (0 of 2; 0.0% of MW)
+  German gas, open-cycle gas turbine: 20-29 0.0% (0 of 39; 0.0% of MW); 30-39 0.0% (0 of 82; 0.0% of MW); 40-49 0.0% (0 of 73; 0.0% of MW); 50-59 0.0% (0 of 12; 0.0% of MW)
+  German gas, steam turbine: 20-29 0.0% (0 of 127; 0.0% of MW); 30-39 0.6% (1 of 158; 0.2% of MW); 40-49 0.9% (2 of 218; 0.5% of MW); 50-59 1.2% (1 of 84; 0.4% of MW); 60+ 0.0% (0 of 2; 0.0% of MW)
+  US coal, open at 40: median age at closure 50 (capacity 52); open at 60 13.3% (19.3% of MW), at 70 2.6% (5.3% of MW)
+  German hard coal, open at 40: median age at closure 46 (capacity 46); open at 60 3.2% (4.1% of MW), at 70 3.2% (4.1% of MW)
+  German lignite, open at 40: median age at closure 50 (capacity 53); open at 60 7.6% (3.9% of MW), at 70 5.1% (1.8% of MW)
+
+4. CLOSURE RATES BY CALENDAR YEAR
+  US coal: 2012 7.4% (3.5% of MW); 2013 5.6% (2.4% of MW); 2014 4.5% (1.5% of MW); 2015 13.7% (6.7% of MW); 2016 10.8% (4.7% of MW); 2017 5.3% (3.8% of MW); 2018 6.5% (6.1% of MW); 2019 10.2% (6.3% of MW); 2020 8.3% (5.4% of MW); 2021 5.9% (3.5% of MW); 2022 9.9% (9.2% of MW); 2023 5.8% (5.7% of MW); 2024 3.7% (3.2% of MW); 2025 2.8% (2.4% of MW)
+  German coal: 2012 10.5% (4.7% of MW); 2013 4.3% (1.6% of MW); 2014 5.2% (4.7% of MW); 2015 3.1% (1.6% of MW); 2016 3.1% (2.5% of MW); 2017 5.5% (5.1% of MW); 2018 5.0% (2.8% of MW); 2019 4.4% (2.9% of MW); 2020 0.9% (0.8% of MW); 2021 10.1% (12.8% of MW); 2022 6.1% (3.4% of MW); 2023 3.3% (0.7% of MW); 2024 23.6% (16.3% of MW); 2025 4.4% (1.8% of MW)
+
+5. HAZARD MODELS (log hazard ratios; age bands and calendar years in the discrete-time model)
+  US coal: 9417 unit-years, 702 closures; Cox 1080 units, 702 closures
+    log_mw (per doubling of capacity): hazard ratio 0.74 (se of log 0.03) discrete-time; 0.78 (se 0.03) Cox; proportional-hazards check rho +0.06 (p 0.09)
+    bituminous (yes vs no): hazard ratio 1.64 (se of log 0.08) discrete-time; 1.55 (se 0.08) Cox; proportional-hazards check rho -0.11 (p 0.01)
+    largest year effects against 2012: 2015 x2.13 (se of log 0.14); 2016 x1.84 (se of log 0.16); 2022 x1.76 (se of log 0.19)
+  German coal: 1614 unit-years, 100 closures; Cox 165 units, 100 closures
+    log_mw (per doubling of capacity): hazard ratio 0.81 (se of log 0.09) discrete-time; 0.82 (se 0.09) Cox; proportional-hazards check rho +0.18 (p 0.07)
+    lignite (yes vs no): hazard ratio 0.90 (se of log 0.23) discrete-time; 0.80 (se 0.23) Cox; proportional-hazards check rho +0.17 (p 0.08)
+    chp (yes vs no): hazard ratio 0.62 (se of log 0.24) discrete-time; 0.77 (se 0.23) Cox; proportional-hazards check rho +0.12 (p 0.24)
+    largest year effects against 2012: 2024 x2.48 (se of log 0.36); 2021 x0.95 (se of log 0.41); 2022 x0.55 (se of log 0.49)
+
+6. ROUTES OUT OF THE FLEET (cumulative incidence for units open at 40)
+  US coal, by age 60: retired 63.8%; converted 22.6%; vanished 0.3%; still open 13.3%
+  US coal, by age 70: retired 73.5%; converted 23.7%; vanished 0.3%; still open 2.6%
+  German coal, by age 60: KVBG 22.6%; 13b EnWG 39.2%; other 33.0%; still open 5.2%
+  German coal, by age 70: KVBG 24.3%; 13b EnWG 39.2%; other 33.0%; still open 3.5%
+
+7. WHAT 2012-2025 CLOSURE RATES IMPLY FOR THE UNITS STILL OPEN
+  US coal units of 25 MW or more open at the end of 2025: 378, 178.4 GW, median age 46; with a planned retirement year: 94 units, 46.7 GW
+  share of that capacity closed by 2030: announced 17.5%; at 2012-2025 rates 28.7%; at 2021-2025 rates 25.4%
+  share of that capacity closed by 2035: announced 25.0%; at 2012-2025 rates 52.8%; at 2021-2025 rates 48.9%
+  German coal units of 25 MW or more open (including reserves) at the end of 2025: 65, 29.7 GW, median age 36; share closed by 2030 at 2012-2025 rates 21.9%, by 2038 49.9% (the law requires all of it by 2038)
+

@@ -8,9 +8,10 @@ Every unit is described by three integers and an outcome:
 - ``exit``: the last calendar year it is observed (the year it closed, or the window's last year);
 - ``event``: 0 if it is still open at ``exit`` (censored), otherwise the code of the way it closed.
 
-Age in calendar year *t* is *t* − ``born``. A unit is at risk at age *a* if ``entry`` − ``born`` ≤ *a* ≤ ``exit`` − ``born``.
-A unit that started before the window enters the risk set late, at its age in the window's first year: this is left
-truncation, and ignoring it is the single largest error available in this kind of data.
+Age in calendar year *t* is *t* − ``born``. A unit is at risk at age *a* if
+``entry`` − ``born`` ≤ *a* ≤ ``exit`` − ``born``. A unit that started before the window enters the risk set late, at
+its age in the window's first year: this is left truncation, and ignoring it is the single largest error available
+in this kind of data.
 """
 
 from __future__ import annotations
@@ -60,6 +61,34 @@ def surv_at(table: pd.DataFrame, age: int) -> float:
     """Survival after ``age`` (the last value at or before it)."""
     t = table[table.age <= age]
     return float(t.surv.iloc[-1]) if len(t) else 1.0
+
+
+def conditional(table: pd.DataFrame, from_age: int) -> pd.DataFrame:
+    """Survival from ``from_age`` on, for units open at that age: S(*a*) / S(``from_age`` − 1), *a* ≥ ``from_age``."""
+    base = surv_at(table, from_age - 1)
+    t = table[table.age >= from_age].copy()
+    t["surv"] = t.surv / base
+    t["se"] = t.se / base
+    return t
+
+
+def band_hazard(table: pd.DataFrame, width: int = 5) -> pd.DataFrame:
+    """Closures per unit-year at risk (or per MW-year, if the table is weighted) in bands of age."""
+    t = table.assign(band=(table.age // width) * width)
+    g = t.groupby("band").agg(at_risk=("at_risk", "sum"), closed=("closed", "sum"))
+    g["rate"] = g.closed / g.at_risk
+    return g.reset_index()
+
+
+def closure_probability(rate_by_age: pd.Series, age_now: np.ndarray, years: int) -> np.ndarray:
+    """Probability of closing within ``years`` for units now aged ``age_now``, if each future year of age carries
+    the yearly closure rate ``rate_by_age`` (indexed by age; ages beyond the index take its last value)."""
+    last = float(rate_by_age.iloc[-1])
+    out = []
+    for a in np.asarray(age_now, int):
+        r = [float(rate_by_age.get(a + k, last)) for k in range(1, years + 1)]
+        out.append(1 - np.prod(1 - np.array(r)))
+    return np.array(out)
 
 
 def cumulative_incidence(
