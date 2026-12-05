@@ -98,7 +98,8 @@ def reading_zip(log: list[str]) -> Path:
     p = Links()
     p.feed(page)
     log.append(f"reading page {READING_PAGE}: {len(p.hrefs)} links")
-    cands = [h for h, t in p.hrefs if "zip" in h.lower() or "download all" in t.lower()]
+    # the dataset's own archive, not the "Download all" request page
+    cands = [h for h, _ in p.hrefs if h.lower().endswith(".zip")]
     for h, t in p.hrefs:
         if "272" in h or "zip" in h.lower():
             log.append(f"  link {h!r} text={t!r}")
@@ -187,12 +188,221 @@ def probe(out: Path) -> int:
     return 0
 
 
+# --------------------------------------------------------------------------------------------------
+# Daily tables
+# --------------------------------------------------------------------------------------------------
+
+# EIA Hourly Electric Grid Monitor regions (EIA-930), by balancing authority.
+EIA_REGION_BY_BA = {
+    **dict.fromkeys(["BANC", "CISO", "IID", "LDWP", "TIDC"], "CAL"),
+    **dict.fromkeys(["CPLE", "CPLW", "DUK", "SC", "SCEG", "YAD"], "CAR"),
+    **dict.fromkeys(["SPA", "SWPP"], "CENT"),
+    **dict.fromkeys(["FMPP", "FPC", "FPL", "GVL", "HST", "JEA", "NSB", "SEC", "TAL", "TEC"], "FLA"),
+    "PJM": "MIDA",
+    **dict.fromkeys(["AECI", "EEI", "LGEE", "MISO"], "MIDW"),
+    "ISNE": "NE",
+    "NYIS": "NY",
+    **dict.fromkeys(
+        [
+            "AVA",
+            "AVRN",
+            "BPAT",
+            "CHPD",
+            "DOPD",
+            "GCPD",
+            "GRID",
+            "GWA",
+            "IPCO",
+            "NEVP",
+            "NWMT",
+            "PACE",
+            "PACW",
+            "PGE",
+            "PSCO",
+            "PSEI",
+            "SCL",
+            "TPWR",
+            "WACM",
+            "WAUW",
+            "WWA",
+        ],
+        "NW",
+    ),
+    **dict.fromkeys(["SEPA", "SOCO"], "SE"),
+    **dict.fromkeys(["AZPS", "DEAA", "EPE", "GRIF", "GRMA", "HGMA", "PNM", "SRP", "TEPC", "WALC"], "SW"),
+    "TVA": "TEN",
+    "ERCO": "TEX",
+}
+# Used only for plants whose balancing authority is not in the table above.
+EIA_REGION_BY_STATE = {
+    **dict.fromkeys(["CA"], "CAL"),
+    **dict.fromkeys(["NC", "SC"], "CAR"),
+    **dict.fromkeys(["KS", "OK", "NE"], "CENT"),
+    "FL": "FLA",
+    **dict.fromkeys(["PA", "NJ", "MD", "DE", "DC", "VA", "WV", "OH"], "MIDA"),
+    **dict.fromkeys(["MN", "IA", "MO", "WI", "IL", "IN", "MI", "ND", "SD", "AR", "LA", "MS", "KY"], "MIDW"),
+    **dict.fromkeys(["ME", "NH", "VT", "MA", "RI", "CT"], "NE"),
+    "NY": "NY",
+    **dict.fromkeys(["WA", "OR", "ID", "MT", "WY", "UT", "NV", "CO"], "NW"),
+    **dict.fromkeys(["GA", "AL"], "SE"),
+    **dict.fromkeys(["AZ", "NM"], "SW"),
+    "TN": "TEN",
+    "TX": "TEX",
+}
+US_DAY_OFFSET_H = 7  # US days run from 07:00 UTC (midnight MST), so every local solar day falls in one day
+
+
+def pnnl_daily(z, log: list[str]):
+    """Capacity-weighted hourly capacity factors by EIA region, averaged to days; plus region metadata."""
+    import numpy as np
+    import pandas as pd
+
+    names = z.namelist()
+    out, meta = {}, []
+    for tech in ("wind", "solar"):
+        cfg_name = next(n for n in names if n.endswith(f"/{tech}/eia_{tech}_configs.csv"))
+        with z.open(cfg_name) as fh:
+            cfg = pd.read_csv(fh, usecols=["plant_code_unique", "ba", "state", "system_capacity", "lat", "lon"])
+        cfg["plant_code_unique"] = cfg["plant_code_unique"].astype(str)
+        dup = cfg["plant_code_unique"].duplicated()
+        if dup.any():
+            log.append(f"{tech}: {int(dup.sum())} duplicated plant codes dropped")
+            cfg = cfg[~dup]
+        region = cfg["ba"].map(EIA_REGION_BY_BA)
+        fallback = region.isna()
+        region[fallback] = cfg.loc[fallback, "state"].map(EIA_REGION_BY_STATE)
+        cfg["region"] = region
+        log.append(
+            f"{tech}: {len(cfg)} plants, {cfg.system_capacity.sum() / 1e3:.0f} MW; "
+            f"{int(fallback.sum())} placed by state; unplaced {int(cfg.region.isna().sum())}; "
+            f"BAs by state: {sorted(cfg.loc[fallback, 'ba'].dropna().unique().tolist())}"
+        )
+        cfg = cfg.dropna(subset=["region"])
+        cap = cfg.set_index("plant_code_unique")["system_capacity"].astype(float)
+        reg = cfg.set_index("plant_code_unique")["region"]
+        for r, g in cfg.groupby("region"):
+            w = g.system_capacity.astype(float)
+            meta.append(
+                {
+                    "region": r,
+                    "tech": tech,
+                    "capacity_mw": float(w.sum() / 1e3),
+                    "plants": int(len(g)),
+                    "lat": float(np.average(g.lat, weights=w)),
+                    "lon": float(np.average(g.lon, weights=w)),
+                }
+            )
+        bc = [n for n in names if re.search(rf"/{tech}/historical_bc/{tech}_gen_cf_\d{{4}}_bc\.csv$", n)]
+        raw = [n for n in names if re.search(rf"/{tech}/historical/{tech}_gen_cf_\d{{4}}\.csv$", n)]
+        files = sorted(bc) if bc else sorted(raw)
+        log.append(f"{tech}: {'bias-corrected' if bc else 'uncorrected'} files, {len(files)} years")
+        frames = []
+        for n in files:
+            with z.open(n) as fh:
+                df = pd.read_csv(fh, index_col=0)
+            df.columns = df.columns.astype(str)
+            keep = [c for c in df.columns if c in cap.index]
+            missing = len(cap) - len(keep)
+            if missing:
+                log.append(f"  {n.rsplit('/', 1)[-1]}: {missing} configured plants not in the file")
+            t = pd.to_datetime(df.index, utc=True) - pd.Timedelta(hours=1)  # hour-ending stamps
+            day = (t - pd.Timedelta(hours=US_DAY_OFFSET_H)).tz_localize(None).normalize()
+            x = df[keep].to_numpy(dtype=np.float32)
+            w = cap[keep].to_numpy()
+            rg = reg[keep].to_numpy()
+            ok = ~np.isnan(x)
+            x0 = np.where(ok, x, 0.0)
+            cols = {}
+            for r in [*sorted(set(rg)), "US48"]:
+                m = np.ones(len(rg), bool) if r == "US48" else rg == r
+                den = ok[:, m] @ w[m]
+                cols[r] = np.where(den > 0.5 * w[m].sum(), (x0[:, m] @ w[m]) / np.maximum(den, 1e-9), np.nan)
+            frames.append(pd.DataFrame(cols, index=day))
+        h = pd.concat(frames)
+        g = h.groupby(level=0)
+        out[tech] = g.mean().where(g.count() >= 20)  # a day needs most of its hours
+    long = out["wind"].stack().rename("wind_cf").to_frame().join(out["solar"].stack().rename("solar_cf"), how="outer")
+    long.index.names = ["date", "region"]
+    return long.reset_index(), pd.DataFrame(meta)
+
+
+def reading_daily(z, log: list[str]):
+    """Country hourly capacity factors (UTC) averaged to UTC days."""
+    import pandas as pd
+
+    names = z.namelist()
+    tables = {}
+    for tech, pat in (("wind", r"wind.*capacity.*fa?ctor"), ("solar", r"solar.*capacity.*fa?ctor")):
+        cands = [n for n in names if re.search(pat, n, re.I) and n.lower().endswith(".csv")]
+        hourly = [n for n in cands if "hourly" in n.lower() and "3hourly" not in n.lower()]
+        cands = hourly or cands
+        log.append(f"europe {tech}: candidates {cands}")
+        n = sorted(cands, key=len)[0]
+        with z.open(n) as fh:
+            df = pd.read_csv(fh)
+        log.append(f"europe {tech}: {n} shape {df.shape}; columns {list(df.columns)[:40]}")
+        tcol = df.columns[0]
+        t = pd.to_datetime(df[tcol], dayfirst=False, errors="coerce")
+        if t.isna().mean() > 0.01:
+            t = pd.to_datetime(df[tcol], dayfirst=True, errors="coerce")
+        log.append(f"europe {tech}: first stamps {df[tcol].iloc[:3].tolist()} -> {t.iloc[:3].tolist()}")
+        df = df.drop(columns=[tcol]).apply(pd.to_numeric, errors="coerce")
+        df.index = t.dt.normalize()
+        tables[tech] = df.groupby(level=0).mean()
+    long = (
+        tables["wind"]
+        .stack()
+        .rename("wind_cf")
+        .to_frame()
+        .join(tables["solar"].stack().rename("solar_cf"), how="outer")
+    )
+    long.index.names = ["date", "region"]
+    return long.reset_index()
+
+
+def build(out: Path) -> int:
+    log: list[str] = []
+    out.mkdir(parents=True, exist_ok=True)
+    status = 0
+    try:
+        rz = reading_zip(log)
+        with zipfile.ZipFile(rz) as z:
+            for i in z.infolist():
+                log.append(f"  reading entry {i.filename} {i.file_size}")
+            for i in z.infolist():
+                if i.filename.lower().endswith(".csv") and i.file_size > 0:
+                    log.append(f"  HEAD {i.filename}")
+                    log += head_of(z, i.filename, lines=3, width=300)
+            eu = reading_daily(z, log)
+        eu.to_csv(out / "eu_daily.csv.gz", index=False, float_format="%.5f")
+        log.append(f"eu_daily: {len(eu)} rows, {eu.region.nunique()} regions, {eu.date.min()} to {eu.date.max()}")
+    except Exception as e:
+        log.append(f"EUROPE failed: {type(e).__name__}: {e}")
+        status = 1
+    try:
+        pz, meta = pnnl_zip(log)
+        with zipfile.ZipFile(pz) as z:
+            us, regions = pnnl_daily(z, log)
+        us.to_csv(out / "us_daily.csv.gz", index=False, float_format="%.5f")
+        regions.to_csv(out / "us_regions.csv", index=False, float_format="%.4f")
+        log.append(f"us_daily: {len(us)} rows, {us.region.nunique()} regions, {us.date.min()} to {us.date.max()}")
+        log.append(f"pnnl record {meta['id']} version {meta['metadata'].get('version')}")
+    except Exception as e:
+        import traceback
+
+        log.append(f"US failed: {type(e).__name__}: {e}\n{traceback.format_exc()}")
+        status = 1
+    (out / "build_log.txt").write_text("\n".join(log) + "\n")
+    print("\n".join(log)[:30000])
+    return status
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("action", choices=["probe"])
+    ap.add_argument("action", choices=["probe", "build"])
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
-    return probe(a.out)
+    return probe(a.out) if a.action == "probe" else build(a.out)
 
 
 if __name__ == "__main__":

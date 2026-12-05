@@ -43,20 +43,33 @@ jobs:
           path: wind-solar-droughts/.cache
           key: wind-solar-droughts-sources-v1
 
-      - name: Probe the sources
-        run: python fetch.py probe --out probe
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
 
-      - name: Commit the probe report
+      - name: Build the daily tables
+        id: build
+        continue-on-error: true
+        run: python fetch.py build --out derived
+
+      # The daily tables go to a separate branch that only carries them from the runner to the analysis;
+      # nothing under derived/ is committed to this branch.
+      - name: Hand the daily tables over on a transfer branch
+        if: always()
         run: |
           git config user.name "Diogo Ribeiro"
           git config user.email "diogo_dj@hotmail.com"
-          git add probe
-          if git diff --cached --quiet; then
-            echo "Nothing new."
-          else
-            git commit -m "Wind and solar droughts: probe of the sources"
-            for i in 1 2 3; do
-              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
-              sleep 5
-            done
-          fi
+          tmp="$RUNNER_TEMP/transfer"
+          mkdir -p "$tmp"
+          cp -r derived/. "$tmp/"
+          cd "$tmp"
+          git init -q -b wind-solar-droughts-transfer
+          git add -A
+          git commit -q -m "Wind and solar droughts: daily tables built on the runner"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            HEAD:wind-solar-droughts-transfer
+
+      - name: Fail if the build failed
+        if: steps.build.outcome == 'failure'
+        run: |
+          cat derived/build_log.txt || true
+          exit 1
