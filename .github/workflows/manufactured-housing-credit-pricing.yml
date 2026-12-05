@@ -11,6 +11,11 @@ on:
       - 'manufactured-housing-credit-pricing/**'
       - '.github/workflows/manufactured-housing-credit-pricing.yml'
   workflow_dispatch:
+    inputs:
+      run_live:
+        description: 'Explicitly attempt official downloads (hosted routes returned 403)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,7 +37,9 @@ jobs:
       - run: python -m unittest discover -s tests -v
 
   pilot:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    # External access is blocked. Require an explicit attempt, not a
+    # misleading automatic pass or repeated requests after a 403.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.run_live
     needs: offline
     runs-on: ubuntu-latest
     timeout-minutes: 45

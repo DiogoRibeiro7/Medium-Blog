@@ -14,7 +14,7 @@ from statistics import median
 
 from openpyxl import load_workbook
 
-from acquire import CACHE, SOURCES, lar_header, lar_stream, lender_sheet, verify
+from acquire import CACHE, LAR_MEMBER, SOURCES, lar_header, lar_stream, lender_sheet, verify
 
 CATEGORIES = ("home_and_land", "chattel", "unknown_collateral")
 PRICE_FIELDS = ("interest_rate", "rate_spread", "income", "loan_amount", "loan_term")
@@ -139,9 +139,15 @@ def hhi(counts: Counter[str]) -> float | None:
     return 10_000 * sum((count / total) ** 2 for count in counts.values())
 
 
-def analyze(path: Path, lenders: dict[str, Lender]) -> dict:
+def analyze(
+    path: Path, lenders: dict[str, Lender], *,
+    archive_member: str = LAR_MEMBER, archive_delimiter: str = "|",
+    source_scope: str | None = None,
+) -> dict:
     """Validate all input rows and aggregate the prespecified pilot populations."""
-    aliases = lar_header(path)
+    aliases = lar_header(
+        path, archive_member=archive_member, archive_delimiter=archive_delimiter
+    )
     flow: Counter[str] = Counter()
     broad: Counter[str] = Counter()
     filers: Counter[str] = Counter()
@@ -151,7 +157,9 @@ def analyze(path: Path, lenders: dict[str, Lender]) -> dict:
     groups = {name: Group() for name in CATEGORIES}
     landowners = {name: Group() for name in CATEGORIES}
     unknown_flags: Counter[str] = Counter()
-    with lar_stream(path) as (stream, delimiter):
+    with lar_stream(
+        path, archive_member=archive_member, archive_delimiter=archive_delimiter
+    ) as (stream, delimiter):
         reader = csv.reader(stream, delimiter=delimiter)
         header = next(reader)
         year_index = header.index("activity_year")
@@ -231,7 +239,7 @@ def analyze(path: Path, lenders: dict[str, Lender]) -> dict:
     chattel_primary = sum(filers.values())
     return {
         "activity_year": 2019,
-        "source_scope": (
+        "source_scope": source_scope or (
             "2019 three-year national public LAR; construction method 2 selected locally"
             if path.suffix.lower() == ".zip"
             else "local CSV fixture; construction method 2 selected locally"
