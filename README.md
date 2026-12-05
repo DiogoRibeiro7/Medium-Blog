@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-291 top-level folders: 77 belong to 24 series, 123 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
+292 top-level folders: 77 belong to 24 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -385,6 +385,7 @@ Prices, labour, taxes, growth and elections.
 - [`portugal-debt-2035-probability/`](portugal-debt-2035-probability/) — Portugal's 2035 debt target as a probability
 - [`portugal-fiscal-reaction/`](portugal-fiscal-reaction/) — How Portugal's Budget Responds to Its Debt: A Fiscal Reaction Function and the 2035 Target
 - [`portugal-fiscal-rules/`](portugal-fiscal-rules/) — A Decision Analysis of Fiscal Rules for Portugal
+- [`portugal-gdp-population-revision-precision/`](portugal-gdp-population-revision-precision/) — Portugal's GDP per capita after the 2026 population revision: five estimates and their precision
 - [`portugal-iva-zero/`](portugal-iva-zero/) — Pass-through of Portugal's zero VAT on 46 food products (IVA Zero) in official prices
 - [`portugal-labour-share/`](portugal-labour-share/) — Portugal's labour share under eighteen definitions
 - [`portugal-labour-share-industries/`](portugal-labour-share-industries/) — Portugal's labour share by industry, 1995–2024
