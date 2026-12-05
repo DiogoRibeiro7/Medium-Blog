@@ -38,7 +38,7 @@ jobs:
 
       - name: Probe the sources
         working-directory: fossil-plant-closures
-        run: python fetch.py probe --out probe
+        run: python fetch.py probe-eia-history --out probe
 
       - name: Commit the probe report
         run: |

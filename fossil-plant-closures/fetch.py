@@ -226,6 +226,38 @@ def get_and_report(name: str, url: str, rep: list[str]) -> None:
         rep.append(f"FILE {name} failed: {type(e).__name__}: {e}")
 
 
+EIA860_ARCHIVE = "https://www.eia.gov/electricity/data/eia860/archive/xls/eia860{y}.zip"
+
+
+def probe_eia_history(out: Path) -> int:
+    """Layouts of earlier EIA-860 generator files, to classify each unit's fuel at the start of the window."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    rep: list[str] = []
+    for y in (2001, 2002, 2011):
+        name, url = f"eia860{y}.zip", EIA860_ARCHIVE.format(y=y)
+        try:
+            data, final, ctype = fetch_bytes(url)
+            rep.append(f"FILE {name}: {len(data)} bytes, sha256 {sha256b(data)}, from {final} ({ctype})")
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                for i in z.infolist():
+                    rep.append(f"  entry {i.filename} {i.file_size}")
+                for i in z.infolist():
+                    fn = i.filename.lower()
+                    if "gen" in fn and fn.endswith((".xls", ".xlsx")):
+                        rep.append(f"  EXCEL {i.filename}")
+                        rep.extend(excel_report(z.read(i.filename), i.filename, rows=6))
+                    elif "gen" in fn and fn.endswith((".csv", ".txt")):
+                        rep.extend(csv_report(z.read(i.filename), i.filename))
+                    elif "gen" in fn and fn.endswith(".dbf"):
+                        rep.append(f"  DBF {i.filename}: first bytes {z.read(i.filename)[:600]!r}")
+        except Exception as e:
+            rep.append(f"FILE {name} failed: {type(e).__name__}: {e}")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "probe_eia_history.txt").write_text("\n".join(rep) + "\n")
+    print("\n".join(rep))
+    return 0
+
+
 def probe(out: Path) -> int:
     CACHE.mkdir(parents=True, exist_ok=True)
     rep: list[str] = []
@@ -266,10 +298,10 @@ def probe(out: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["probe"])
+    ap.add_argument("command", choices=["probe", "probe-eia-history"])
     ap.add_argument("--out", type=Path, default=HERE / "probe")
     a = ap.parse_args(argv)
-    return probe(a.out)
+    return probe(a.out) if a.command == "probe" else probe_eia_history(a.out)
 
 
 if __name__ == "__main__":
