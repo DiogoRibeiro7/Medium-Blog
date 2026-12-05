@@ -15,7 +15,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from inputs import build_work_tree, forbid_network, frozen_forecast, price_level_index
+from inputs import (
+    EUROSTAT,
+    WORLD_BANK,
+    build_work_tree,
+    forbid_network,
+    frozen_forecast,
+    price_level_index,
+    require_one_release,
+)
 
 HERE = Path(__file__).resolve().parent
 TARGET = 2025
@@ -250,6 +258,12 @@ def main() -> None:
     print(f"Mean deflator growth: 1961-1984 {deflator.loc[1961:1984].mean():.1f}%, 1999-{TARGET - 1} {deflator.loc[1999 : TARGET - 1].mean():.1f}%")
     # The history, the 2024 base and the 2025 outturn must share a vintage. The World Bank
     # series predates INE's September 2026 revision; Eurostat's current series includes it.
+    # The base year and the outturn must come from one release of one series.
+    require_one_release(
+        "nowcast base and outturn",
+        (WORLD_BANK, "NY.GDP.MKTP.CN.json"),
+        (WORLD_BANK, "NY.GDP.DEFL.KD.ZG.json"),
+    )
     wb_target = float(wb.loc[TARGET, "gdp_current_eur"])
     wb_previous = float(wb.loc[PREVIOUS, "gdp_current_eur"])
     es_previous = float(pps.loc[PREVIOUS, "gdp_meur"]) * 1e6
@@ -325,6 +339,7 @@ def main() -> None:
         p_fall = float(np.interp(computed_index, values, levels, left=0.0, right=1.0))
         print(f"{'':18s} P(index below the current {computed_index:.2f}), read from the stored quantiles: {p_fall:.3f}")
         registered[name] = {"phi": forecast["phi"], "index": ix, "gdp": g, "p_fall": p_fall}
+    require_one_release("current growth and index inputs", (EUROSTAT, "nama_10_gdp_pt.json"), (EUROSTAT, "nama_10_pc_pt_eu27.json"))
     print(f"Current nominal growth {TARGET} (Eurostat, same vintage as the forecast inputs): {(gdp / es_previous - 1) * 100:.1f}%")
     print(f"Current employment {TARGET}: {float(result.na_employment.set_index('year').loc[TARGET, 'na_employment']) / 1e3:,.0f} thousand")
     out["registered"] = registered
