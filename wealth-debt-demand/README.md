@@ -14,7 +14,7 @@ Companion code for Part 4 of the series *Public Investment, Debt and the Rules*.
 
 ## Data
 
-No data are committed here. `fetch.py` downloads four pinned datasets of the registry [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), each checked by size and SHA-256 against the contracts in `../data_sources/`:
+No data are committed here. `fetch.py` resolves four pinned datasets of the registry [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), each checked by size and SHA-256 against the contracts in `../data_sources/`:
 
 * `ecb-distributional-wealth-accounts-2026-12-01`: ECB DWA, households by wealth group.
 * `oecd-household-distribution-sector-debt-2026-12-01`: OECD financial dashboard, distributional household accounts by income quintile, wealth distribution database.
@@ -32,11 +32,17 @@ No data are committed here. `fetch.py` downloads four pinned datasets of the reg
 
 ```bash
 pip install -r requirements.txt
-python fetch.py
+python fetch.py --backend r2  # verified shared cache / private registry mirror
 python -m unittest discover -s tests
 python analysis.py > output.txt   # about ten seconds; must match the committed file
 python figures.py
 ```
+
+Configure the shared platform interpreter and private mirror using the
+[shared research data guide](../docs/shared-research-data.md). The default
+`python fetch.py` is offline/cache-only. Public reproduction uses the
+explicit `python fetch.py --backend registry` option with the pinned platform
+checkout documented in that guide.
 
 The workflow `.github/workflows/wealth-debt-demand.yml` runs the same steps on every change and fails if `output.txt` differs.
 

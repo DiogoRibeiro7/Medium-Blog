@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Measuring the Barabási–Albert attachment rule on arXiv citations: rich-get-richer and fit-get-richer fit the same data"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/preferential-attachment-citations"
+references:
+  - type: data
+    title: "High-energy physics citation networks (cit-HepPh, cit-HepTh)"
+    authors:
+      - family-names: Leskovec
+        given-names: Jure
+      - family-names: Kleinberg
+        given-names: Jon
+      - family-names: Faloutsos
+        given-names: Christos
+    year: 2005
+    url: "https://snap.stanford.edu/data/cit-HepPh.html"
+  - type: article
+    title: "Overview of the 2003 KDD Cup"
+    authors:
+      - family-names: Gehrke
+        given-names: Johannes
+      - family-names: Ginsparg
+        given-names: Paul
+      - family-names: Kleinberg
+        given-names: Jon
+    year: 2003
+    journal: "SIGKDD Explorations"
+    doi: "10.1145/980972.980992"
+  - type: article
+    title: "Joint estimation of preferential attachment and node fitness in growing complex networks"
+    authors:
+      - family-names: Pham
+        given-names: Thong
+      - family-names: Sheridan
+        given-names: Paul
+      - family-names: Shimodaira
+        given-names: Hidetoshi
+    year: 2016
+    journal: "Scientific Reports"
+    doi: "10.1038/srep32558"

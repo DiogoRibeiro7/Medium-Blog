@@ -1,0 +1,72 @@
+# Shared research data
+
+Migrated studies use the original canonical contracts in `data_sources/`.
+Analytical scripts, local data paths and source vintages are unchanged.
+The [Data Platform Lab](https://github.com/DiogoRibeiro7/data-platform-lab)
+resolver checks every byte and materializes independent local copies,
+reusing a content-addressed cache across projects.
+
+## Internal research
+
+Use the installed platform Python environment independently of the pinned
+analysis dependencies. Set the path to its interpreter:
+
+```bash
+export DPL_PLATFORM_PYTHON=/path/to/data-platform-lab/python/.venv/bin/python
+cd eu-funds-absorption
+python fetch.py              # offline/cache-only by default
+python fetch.py --backend r2 # populate missing objects from the private mirror
+python fetch.py              # reuse verified objects
+```
+
+Set `DPL_MIRROR_BUCKET`, `DPL_MIRROR_ENDPOINT`, `AWS_ACCESS_KEY_ID`
+and `AWS_SECRET_ACCESS_KEY` privately in the process environment.
+Use the registry mirror's bucket-scoped read-only token, not the curated
+archive token. See the [platform runbook](https://github.com/DiogoRibeiro7/data-platform-lab/blob/1312d5f39bb38afa570fdd708a5a69140188de5c/docs/raw-registry-mirror.md).
+
+The default shared cache is `~/.cache/dpl/raw`; override with
+`--cache-root PATH`. Matching workspace files are reused, and cache misses
+use only the selected backend. Corruption or missing objects fail closed.
+After investigating a corrupt local file, remove it explicitly and resolve
+again. Keep the cache private. The report preserves original contract
+hashes, source and destination paths, object pins and actual transports.
+
+## Public reproduction
+
+Public CI explicitly uses `--backend registry` to resolve the same
+immutable canonical snapshots without private credentials. This uses
+the platform's standard-library resolver, not the original providers.
+For local reproduction, obtain the pinned platform checkout once:
+
+```bash
+git clone https://github.com/DiogoRibeiro7/data-platform-lab.git /path/to/data-platform-lab
+git -C /path/to/data-platform-lab checkout 1312d5f39bb38afa570fdd708a5a69140188de5c
+export PYTHONPATH="/path/to/data-platform-lab/python/src"
+unset DPL_PLATFORM_PYTHON
+cd eu-funds-absorption
+python -m pip install -r requirements.txt
+python fetch.py --backend registry
+python analysis.py
+```
+
+Public mode permits only validated, pinned registry commit/path pairs,
+refuses redirects, and applies the same size and digest checks. An
+explicit public read can seed the shared cache. It is not a fallback
+for an R2 failure.
+
+## Migrated consumers (first batch)
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `eu-funds-absorption` | data/dataset/raw | 17 |
+| `wealth-debt-demand` | data/dataset/raw | 10 |
+| `debt-limit-who-pays` | data/dataset/raw | 11 |
+| `house-techno-origins` | flat data | 6 |
+| `new-york-dance-clubs` | flat data | 7 |
+
+49 unique objects serve 51 local destinations. AMECO is reused by three
+studies. Historical pins are unchanged: an older object might not yet be
+present in the private mirror. Report that for controlled historical
+backfill rather than silently repinning or using an implicit fallback.
+This migration does not certify live R2 coverage or migrate external and
+restricted inputs.

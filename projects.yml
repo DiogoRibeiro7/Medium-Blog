@@ -269,6 +269,7 @@ folders:
   food-vat-shares: economics-and-society
   football-owner-of-last-resort: economics-and-society
   forecast-horizon: science-and-mathematics
+  fossil-plant-closures: {group: energy-chain, part: 3}
   france-repeat-sales-floor: housing
   france-spread-2026: {group: euro-crisis, part: 2}
   franchise-relocation: economics-and-society
@@ -422,6 +423,7 @@ folders:
   wealth-origin-sectors: {group: wealth-concentration, part: 3}
   wealth-origin-successions: {group: wealth-concentration, part: 5}
   wealth-origin-synthesis: {group: wealth-concentration, part: 6, title: "What five studies established about inherited billionaire wealth and growth"}
+  wind-farm-ageing: {group: energy-chain, part: 2}
   wind-solar-droughts: {group: energy-chain, part: 1}
   "Web Scrapper": archive
   "work force model": archive

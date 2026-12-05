@@ -12,7 +12,7 @@ The code, data, results and figures behind my articles on [Medium](https://mediu
 
 ## How the articles link here
 
-Recent articles link to their folder at a pinned commit or tag, so their figures and numbers keep pointing at the code that produced them after the folder changes. After every merge, [`tag-companions`](.github/workflows/tag-companions.yml) tags each folder the merge changed as `<folder>-v<N>` (`-v1` first, then `-v2`, and so on). New articles pin that tag, for example `https://raw.githubusercontent.com/DiogoRibeiro7/Medium-Blog/<folder>-v1/<folder>/publication_figures/fig1.png`: a tag survives squash merges and branch deletion, and a new version is one string in the article. A manual run of the workflow tags a folder merged before it existed. Two rules still apply to links that pin commits:
+Recent articles link to their folder at a pinned commit or tag, so their figures and numbers keep pointing at the code that produced them after the folder changes. After every merge, [`tag-companions`](.github/workflows/tag-companions.yml) tags each companion folder (a folder with an `output.txt`) whose files or data contract the merge changed as `<folder>-v<N>` (`-v1` first, then `-v2`, and so on). New articles pin that tag, for example `https://raw.githubusercontent.com/DiogoRibeiro7/Medium-Blog/<folder>-v1/<folder>/publication_figures/fig1.png`: a tag survives squash merges and branch deletion, and a new version is one string in the article. Folders merged before the workflow existed got their `-v1` on its first run. Two rules still apply to links that pin commits:
 
 - Merge pull requests with a merge commit, not a squash or a rebase, so the commit an article pins stays in the history of `main`.
 - Do not rewrite the history of `main` or rename a folder an article links to. Older folders keep their original names, spaces included, for this reason. If a folder has to move, leave a README in its place that says where it went, as [`portugal-housing-generations/`](portugal-housing-generations/) does.
@@ -29,6 +29,10 @@ Each folder stands on its own: there is no repository-wide environment or packag
 - `tests/` that check the methods on cases with a known answer;
 - the data, either downloaded and checked against a pinned digest or committed as a snapshot. Where a source cannot be reached from where the analysis was written, a separate `<folder>-data.yml` workflow downloads it on GitHub's runners and commits it;
 - its own workflow, `.github/workflows/<folder>.yml`, which runs only when that folder changes. It lints the code, runs the tests and reruns the analysis against the committed results.
+
+Migrated research consumers share the platform's verified raw cache and private
+R2 mirror. See the [shared research data guide](docs/shared-research-data.md)
+for the explicit offline, R2 and public-registry modes and supported studies.
 
 To rerun a project:
 
@@ -55,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-293 top-level folders: 78 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
+298 top-level folders: 80 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -160,6 +164,8 @@ Fit against prediction in an election model.
 One method per problem, from the resource to the grid and the household, in Europe and the US.
 
 - [`wind-solar-droughts/`](wind-solar-droughts/) — Wind and solar droughts in Europe and the contiguous US, 1980–2019
+- [`wind-farm-ageing/`](wind-farm-ageing/) — Wind-farm ageing in Denmark and the United States: mixed-effects models
+- [`fossil-plant-closures/`](fossil-plant-closures/) — Coal and gas plant closures in the United States and Germany: survival analysis with left truncation
 
 ### Series: economics and economic history
 
@@ -454,6 +460,7 @@ Add these folders to `projects.yml`.
 - [`eu-material-use/`](eu-material-use/) — Material use in the EU: decoupling, footprint and the recycling loop, 2000–2024
 - [`europe-industrial-regions/`](europe-industrial-regions/) — Regions, not countries? Industrialisation on the map of Europe, 1900-2021
 - [`forecast-success-specification/`](forecast-success-specification/) — The success specification decides which forecast wins: a pre-registered test on M5 food sales
+- [`glmm-laplace-vs-quadrature/`](glmm-laplace-vs-quadrature/) — Numerical integration for logistic mixed models: Laplace against adaptive Gauss–Hermite quadrature
 - [`golden-rule-fixed-baseline/`](golden-rule-fixed-baseline/) — A golden rule for public investment with a fixed baseline, EU27, 1995-2025
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
 - [`house-techno-origins/`](house-techno-origins/) — House and techno: the cities, the machines and who earns now
@@ -465,6 +472,7 @@ Add these folders to `projects.yml`.
 - [`org-chart-blind-tester/`](org-chart-blind-tester/) — Blind testers, anchored testers and testers from another model family
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
+- [`preferential-attachment-citations/`](preferential-attachment-citations/) — Measuring the Barabási–Albert attachment rule on arXiv citations
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
 - [`psd-name-outlived-party/`](psd-name-outlived-party/) — The PSD: the name and the position
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?
@@ -472,6 +480,7 @@ Add these folders to `projects.yml`.
 - [`research-in-data-science/`](research-in-data-science/) — What research means in data science: structural breaks and the reliability of forecasting methods
 - [`services-energy-time/`](services-energy-time/) — The energy and the hours behind Europe's service economy, 1995–2024
 - [`services-relative-prices/`](services-relative-prices/) — Why services get dearer: productivity, wages, margins and measurement in the EU, 1995–2025
+- [`simulated-annealing-feature-selection/`](simulated-annealing-feature-selection/) — Simulated annealing for feature selection, tested against stepwise selection and the lasso on rows it never saw
 - [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`spending-line-multipliers/`](spending-line-multipliers/) — Spending-line multipliers: wages, pensions and the other lines
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data

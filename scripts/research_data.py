@@ -1,0 +1,240 @@
+"""Resolve reviewed research inputs through the shared data-platform cache.
+
+Explicit public reproduction uses the same verifier with immutable registry
+URLs. Neither transport contacts the original data providers.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import time
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass, replace
+from email.message import Message
+from functools import cache
+from pathlib import Path, PurePosixPath
+from typing import BinaryIO, cast
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from data_platform_lab.research.raw import (
+    RawDataError,
+    RawMirror,
+    RawPin,
+    RawResolver,
+    ResolvedRaw,
+)
+from data_platform_lab.research.raw_contracts import (
+    RawContract,
+    read_raw_contract,
+    resolve_raw_contracts,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+AMECO = "ec-ameco-autumn-2026-2026-11-27-canonical.json"
+REGISTRY_BASE = "https://raw.githubusercontent.com/DiogoRibeiro7/data"
+PROJECTS: dict[str, tuple[str, ...]] = {
+    "eu-funds-absorption": (
+        "ec-cohesion-absorption-2026-12-01.json",
+        "eurostat-rrf-government-flows-2026-12-01.json",
+        "world-bank-wgi-2026-12-01.json",
+        AMECO,
+    ),
+    "wealth-debt-demand": (
+        "ecb-distributional-wealth-accounts-2026-12-01.json",
+        "oecd-household-distribution-sector-debt-2026-12-01.json",
+        "eurostat-income-consumption-wealth-2026-12-01.json",
+        AMECO,
+    ),
+    "debt-limit-who-pays": (
+        "eurostat-debt-adjustment-incidence-2026-12-01.json",
+        AMECO,
+    ),
+    "house-techno-origins": ("house-techno-origins-and-earnings-2026-12-01.json",),
+    "new-york-dance-clubs": (
+        "new-york-dance-clubs-1977-2018-2026-12-03.json",
+        "nypd-murders-1939-2017-2026-12-03.json",
+        "new-york-dance-clubs-bls-rent.json",
+    ),
+}
+FLAT_LAYOUT = frozenset({"house-techno-origins", "new-york-dance-clubs"})
+
+
+def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
+    """Retain original contract identities while rebasing local destinations."""
+    if project not in PROJECTS:
+        raise RawDataError("Unknown migrated research project.")
+    contracts: list[RawContract] = []
+    for name in PROJECTS[project]:
+        contract = read_raw_contract(root / "data_sources" / name)
+        files = []
+        prefix = PurePosixPath("datasets") / contract.dataset
+        for item in contract.files:
+            relative = item.source_path.relative_to(prefix)
+            # Other aliases need their own reviewed mapping.
+            if item.destination.parts[-len(relative.parts) :] != relative.parts:
+                raise RawDataError("A local file alias requires an explicit layout mapping.")
+            destination = PurePosixPath(project) / "data"
+            if project in FLAT_LAYOUT:
+                destination /= relative.name
+            else:
+                destination = destination / contract.dataset / relative
+            files.append(replace(item, destination=destination))
+        contracts.append(replace(contract, files=tuple(files)))
+    return tuple(contracts)
+
+
+@dataclass(frozen=True, slots=True)
+class RegistryObject:
+    """Immutable public registry location bound to an exact raw pin."""
+
+    url: str
+    pin: RawPin
+
+
+class NoRedirect(HTTPRedirectHandler):
+    """Refuse redirects to other sources."""
+
+    def redirect_request(
+        self,
+        req: Request,
+        fp: BinaryIO,
+        code: int,
+        msg: str,
+        headers: Message,
+        newurl: str,
+    ) -> Request | None:
+        return None
+
+
+class PublicRegistryMirror:
+    """Read only the registry objects selected by validated contracts."""
+
+    def __init__(self, contracts: tuple[RawContract, ...]) -> None:
+        self.objects: dict[str, RegistryObject] = {}
+        for contract in contracts:
+            for item in contract.files:
+                path = quote(item.source_path.as_posix(), safe="/")
+                url = f"{REGISTRY_BASE}/{contract.commit}/{path}"
+                source = RegistryObject(url, item.pin)
+                previous = self.objects.setdefault(item.pin.key, source)
+                if previous.pin != item.pin:
+                    raise RawDataError("Conflicting public registry object pins.")
+        self.opener = build_opener(NoRedirect())
+
+    @contextmanager
+    def open_reader(self, key: str) -> Iterator[tuple[int, BinaryIO]]:
+        """Open an immutable object; retry only transient connection failures.
+
+        The shared resolver validates the entire stream before publication.
+        """
+        source = self.objects.get(key)
+        if source is None:
+            raise RawDataError("Unselected public registry object.")
+        request = Request(
+            source.url,
+            headers={"User-Agent": "Medium-Blog reproducibility", "Accept-Encoding": "identity"},
+        )
+        for attempt in range(4):
+            try:
+                response = self.opener.open(request, timeout=300)
+            except HTTPError as exc:
+                transient = exc.code == 429 or 500 <= exc.code < 600
+                exc.close()
+                if not transient or attempt == 3:
+                    raise RawDataError("Pinned public registry object is unavailable.") from None
+            except (URLError, TimeoutError, ConnectionError):
+                if attempt == 3:
+                    raise RawDataError("Public registry connection failed.") from None
+            else:
+                break
+            time.sleep(2**attempt)
+        else:
+            raise RawDataError("Public registry connection failed.")
+        with response:
+            if response.geturl() != source.url or response.status != 200:
+                raise RawDataError("Unexpected public registry response.")
+            if response.headers.get("Content-Encoding", "identity") != "identity":
+                raise RawDataError("Unexpected public registry transfer encoding.")
+            length = response.headers.get("Content-Length")
+            size = source.pin.size_bytes if length is None else int(length)
+            yield size, cast(BinaryIO, response)
+
+
+class PublicRegistryResolver(RawResolver):
+    """Preserve accurate public-registry transport evidence."""
+
+    def resolve(self, pin: RawPin) -> ResolvedRaw:
+        result = super().resolve(pin)
+        return replace(result, transport="registry") if result.transport == "r2" else result
+
+
+def resolve_project(
+    root: Path,
+    project: str,
+    *,
+    backend: str,
+    cache_root: Path,
+) -> dict[str, object]:
+    """Resolve all inputs or fail closed; never switch transport after failure."""
+    contracts = project_contracts(root, project)
+    if backend == "registry":
+        resolver: RawResolver = PublicRegistryResolver(
+            cache_root, mirror_factory=lambda: PublicRegistryMirror(contracts)
+        )
+    elif backend == "r2":
+
+        @cache
+        def open_mirror() -> RawMirror:
+            # Offline and public modes do not import optional cloud clients.
+            from data_platform_lab.research.raw_cli import open_registry_mirror
+
+            return open_registry_mirror(None, None, os.environ)
+
+        resolver = RawResolver(cache_root, mirror_factory=open_mirror)
+    elif backend == "offline":
+        resolver = RawResolver(cache_root)
+    else:
+        raise RawDataError("Unsupported research data backend.")
+    report = resolve_raw_contracts(resolver, contracts, root)
+    report["backend"] = backend
+    report["project"] = project
+    report["registry_downloads"] = (
+        cast(int, report["unique_destinations"])
+        - cast(int, report["workspace_reused"])
+        - cast(int, report["cache_hits"])
+        - cast(int, report["r2_downloads"])
+    )
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Resolve one project's inputs, emitting provenance and safe errors."""
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("project", choices=sorted(PROJECTS))
+    parser.add_argument("--backend", choices=("offline", "r2", "registry"), default="offline")
+    parser.add_argument("--cache-root", type=Path, default=Path.home() / ".cache/dpl/raw")
+    args = parser.parse_args(argv)
+    try:
+        report = resolve_project(
+            ROOT,
+            args.project,
+            backend=args.backend,
+            cache_root=args.cache_root,
+        )
+    except Exception:
+        parser.exit(
+            1,
+            "Research data resolution failed. Check pinned contracts, local files, "
+            "cache and the explicitly selected backend. No fallback was attempted.\n",
+        )
+    print(json.dumps(report, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

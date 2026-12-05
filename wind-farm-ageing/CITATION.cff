@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Wind-farm ageing in Denmark and the United States: mixed-effects models of output by age"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/wind-farm-ageing"
+references:
+  - type: data
+    title: "Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+    authors:
+      - name: Energistyrelsen (Danish Energy Agency)
+    year: 2026
+    url: "https://ens.dk/media/8746/download"
+  - type: data
+    title: "Form EIA-923 and predecessor forms EIA-906/920, and Form EIA-860"
+    authors:
+      - name: U.S. Energy Information Administration
+    year: 2026
+    url: "https://www.eia.gov/electricity/data/eia923/"
+  - type: data
+    title: "ERA5 derived time series of European country-aggregate electricity demand, wind power generation and solar power generation: hourly data from 1979-2019"
+    authors:
+      - family-names: Bloomfield
+        given-names: Hannah
+      - family-names: Brayshaw
+        given-names: David
+      - family-names: Charlton-Perez
+        given-names: Andrew
+    year: 2020
+    publisher:
+      name: University of Reading
+    doi: 10.17864/1947.272
+  - type: data
+    title: "Hourly wind and solar generation profiles for every EIA 2020 plant in the CONUS, v1.2.0"
+    authors:
+      - name: Pacific Northwest National Laboratory
+    year: 2025
+    doi: 10.5281/zenodo.16414713
+  - type: article
+    title: "A Multi-Decadal Hourly Coincident Wind and Solar Power Production Dataset for the Contiguous United States"
+    authors:
+      - family-names: Campbell
+        given-names: Allison M.
+      - family-names: Bracken
+        given-names: Cameron
+      - family-names: Underwood
+        given-names: Scott
+      - family-names: Voisin
+        given-names: Nathalie
+    year: 2024
+    journal: "Scientific Data"
+    volume: 11
+    doi: 10.1038/s41597-024-03894-w

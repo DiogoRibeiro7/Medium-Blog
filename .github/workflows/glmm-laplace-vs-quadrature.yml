@@ -1,0 +1,63 @@
+name: Reproduce glmm-laplace-vs-quadrature
+
+on:
+  pull_request:
+    paths:
+      - 'glmm-laplace-vs-quadrature/**'
+      - '.github/workflows/glmm-laplace-vs-quadrature.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'glmm-laplace-vs-quadrature/**'
+      - '.github/workflows/glmm-laplace-vs-quadrature.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: glmm-laplace-vs-quadrature
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: glmm-laplace-vs-quadrature/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the integration rules and the fits on cases with a known answer
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the study and compare with the committed output
+        run: |
+          python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt"; then
+            echo "::error file=glmm-laplace-vs-quadrature/output.txt::rerun output differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_integrands fig2_rules fig3_toenail_nodes fig4_cluster_errors fig5_simulation; do
+            test -s "figures/$f.png"
+          done

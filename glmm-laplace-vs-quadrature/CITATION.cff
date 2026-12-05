@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Numerical integration for logistic mixed models: Laplace approximation against adaptive Gauss–Hermite quadrature"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/glmm-laplace-vs-quadrature"
+references:
+  - type: article
+    title: "Twelve weeks of continuous oral therapy for toenail onychomycosis caused by dermatophytes: a double-blind comparative trial of terbinafine 250 mg/day versus itraconazole 200 mg/day"
+    authors:
+      - family-names: De Backer
+        given-names: M.
+      - family-names: De Vroey
+        given-names: C.
+      - family-names: Lesaffre
+        given-names: E.
+      - family-names: Scheys
+        given-names: I.
+      - family-names: De Keyser
+        given-names: P.
+    year: 1998
+    journal: "Journal of the American Academy of Dermatology"
+    doi: "10.1016/S0190-9622(98)70486-4"
+  - type: article
+    title: "On the effect of the number of quadrature points in a logistic random-effects model: an example"
+    authors:
+      - family-names: Lesaffre
+        given-names: Emmanuel
+      - family-names: Spiessens
+        given-names: Bart
+    year: 2001
+    journal: "Journal of the Royal Statistical Society Series C (Applied Statistics)"
+    doi: "10.1111/1467-9876.00237"
+  - type: report
+    title: "Bangladesh Fertility Survey 1989 (Main Report)"
+    authors:
+      - family-names: Huq
+        given-names: N. M.
+      - family-names: Cleland
+        given-names: J.
+    year: 1990
+    publisher:
+      name: "National Institute of Population Research and Training, Dhaka"
+  - type: article
+    title: "Within-herd spread of contagious bovine pleuropneumonia in Ethiopian highlands"
+    authors:
+      - family-names: Lesnoff
+        given-names: Matthieu
+      - name: "and others"
+    year: 2004
+    journal: "Preventive Veterinary Medicine"
+    doi: "10.1016/j.prevetmed.2004.03.005"
+  - type: article
+    title: "Fitting linear mixed-effects models using lme4"
+    authors:
+      - family-names: Bates
+        given-names: Douglas
+      - family-names: Mächler
+        given-names: Martin
+      - family-names: Bolker
+        given-names: Ben
+      - family-names: Walker
+        given-names: Steve
+    year: 2015
+    journal: "Journal of Statistical Software"
+    doi: "10.18637/jss.v067.i01"

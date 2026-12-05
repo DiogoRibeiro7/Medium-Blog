@@ -1,23 +1,20 @@
-name: tag-companions
+name: Tag companion versions
 
-# After every merge to main, tags each article folder the merge changed as <folder>-v<N>.
-# Articles pin these tags in figure and code links instead of commit hashes: a tag survives squash
-# merges and branch deletion, and a new version of a companion is one string in the article.
-# Manual runs tag a named folder at a chosen commit (for example to tag a companion that was
-# merged before this workflow existed). Details in scripts/tag_companions.py.
+# Every push to main tags each companion folder it changed (a top-level folder with an output.txt, or one named
+# by a changed data contract) as <folder>-vN, at the pushed commit. Manuscripts pin figure and code links to these
+# tags. The first push of this workflow also tags every companion merged before it existed. Run it by hand with
+# a list of folders, or "all", to tag companions at the current main.
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
     inputs:
-      folder:
-        description: "Folder to tag (listed in projects.yml)"
+      folders:
+        description: 'Companion folders to tag at the current main, separated by spaces, or "all"'
         required: true
-      ref:
-        description: "Commit or branch to tag"
-        required: false
-        default: main
+        default: all
 
 permissions:
   contents: write
@@ -30,36 +27,26 @@ jobs:
   tag:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out main with its history and tags
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: '3.13'
 
-      - name: Install
-        run: python -m pip install pyyaml==6.0.2
-
-      - name: Test the tagger
-        run: python -m unittest scripts.tests.test_tag_companions -v
-
-      - name: Tag changed folders
-        if: github.event_name == 'push'
+      - name: Tag the companions that changed
         env:
           BEFORE: ${{ github.event.before }}
+          FOLDERS: ${{ inputs.folders }}
         run: |
           git config user.name "Diogo Ribeiro"
           git config user.email "diogo_dj@hotmail.com"
-          python scripts/tag_companions.py --before "$BEFORE" --after "$GITHUB_SHA" --push --summary "$GITHUB_STEP_SUMMARY"
-
-      - name: Tag the requested folder
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          FOLDER: ${{ inputs.folder }}
-          REF: ${{ inputs.ref }}
-        run: |
-          git config user.name "Diogo Ribeiro"
-          git config user.email "diogo_dj@hotmail.com"
-          sha="$(git rev-parse --verify --quiet "origin/$REF" || git rev-parse --verify "$REF")"
-          python scripts/tag_companions.py --folder "$FOLDER" --after "$sha" --push --summary "$GITHUB_STEP_SUMMARY"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            # shellcheck disable=SC2086
+            python scripts/tag_companions.py --folders $FOLDERS
+          else
+            python scripts/tag_companions.py --before "$BEFORE"
+          fi

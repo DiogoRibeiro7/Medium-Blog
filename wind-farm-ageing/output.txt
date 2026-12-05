@@ -1,0 +1,92 @@
+WIND-FARM AGEING: DANISH TURBINES 1979-2019, US PLANTS 2001-2022
+
+1. DATA
+Denmark: 3600 decommissioned turbines in the register; 251 with estimated (repeated) yearly values and 14 offshore left out; 206 turbine-years with a capacity factor outside 0.02-0.75 dropped
+  panel: 2995 turbines, 50552 turbine-years, 1979-2019; commissioned 1978-2018 (median 1988); decommissioned 1999-2022 (median 2007); capacity median 150 kW (max 8900); ages 1-37
+  years per turbine: median 16; mean capacity factor 0.219
+United States: 1426 wind plants and 18274 plant-years in EIA-923, 2001-2025
+  dropped, after 2022 (PNNL's 2023-2024 files give near-zero output for a third of plants): 4009 plant-years
+  dropped, not every generator on line all year: 1138 plant-years
+  dropped, commissioning year: 94 plant-years
+  dropped, built in more than one phase: 770 plant-years
+  dropped, no PNNL simulation (not in the 2020 fleet): 674 plant-years
+  dropped, capacity differs from the 2020 fleet by over 2%: 428 plant-years
+  dropped, capacity factor outside 0.02-0.75: 74 plant-years
+  dropped, plant whose median ratio to its simulation is outside 0.5-2: 447 plant-years
+  plants with a sustained rise of more than 0.15 in log performance ratio (probable repowering): 165 of 1027, left out of the main sample
+    year of the rise: 2005-2020, median 2016; 48 in 2020, the last year a three-year window can test; median age at the rise 8
+    placebo: 315 plants show a sustained fall of the same size. Of the 804 plants with six or more years, noise alone around each plant's own straight line (robust scale, 40 simulations) flags 108 rises and 240 falls
+  main panel: 862 plants, 8037 plant-years, 2001-2022; commissioned 1984-2020 (median 2012); median capacity 97 MW; ages 1-38; mean capacity factor 0.326
+
+2. THE WEATHER
+Denmark: year-to-year changes in the yearly means of within-unit log output and log weather index correlate at 0.93 (slope 1.25); the weather index explains 19% of the within-unit variance of log output, 21% once each unit's own linear age trend is removed
+US: year-to-year changes in the yearly means of within-unit log output and log weather index correlate at 0.87 (slope 1.06); the weather index explains 4% of the within-unit variance of log output, 8% once each unit's own linear age trend is removed
+
+3. FOUR ESTIMATES OF THE SAME AGE SLOPE
+Denmark:
+  pooled least squares, no weather, no unit effects: -1.43% a year
+  within each unit, no weather: -1.34% a year
+  within each unit, with the weather index: -1.15% a year
+  mixed model (random intercept and age slope), with the weather index: -1.10% a year (95% interval -1.15% to -1.05%)
+  weather elasticity 1.23 (se 0.01); SD of unit intercepts 0.314, SD of unit slopes 0.0122 (+1.22%), correlation -0.15, residual SD 0.142; 2995 units, 50552 unit-years
+US:
+  pooled least squares, no weather, no unit effects: -2.49% a year
+  within each unit, no weather: -1.96% a year
+  within each unit, with the weather index: -2.03% a year
+  mixed model (random intercept and age slope), with the weather index: -1.70% a year (95% interval -1.92% to -1.48%)
+  weather elasticity 0.58 (se 0.02); SD of unit intercepts 0.220, SD of unit slopes 0.0257 (+2.57%), correlation -0.46, residual SD 0.136; 862 units, 8037 unit-years
+  US including the probable repowerings: -1.48% a year (95% interval -1.67% to -1.28%)
+
+4. PARTIAL POOLING: ONE SLOPE PER UNIT
+Denmark: 2936 units with 6+ years
+  unit-by-unit least squares slopes: SD 0.0179, 5th-95th percentile -3.25% to +0.41%, declining 90%
+  mixed-model slopes (fixed + unit deviation): SD 0.0104, 5th-95th percentile -2.83% to -0.07%, declining 96%
+  shrinkage: the mixed slopes' SD is 58% of the separate slopes' SD
+US: 639 units with 6+ years
+  unit-by-unit least squares slopes: SD 0.0312, 5th-95th percentile -5.86% to +0.80%, declining 80%
+  mixed-model slopes (fixed + unit deviation): SD 0.0221, 5th-95th percentile -5.14% to +0.20%, declining 92%
+  shrinkage: the mixed slopes' SD is 71% of the separate slopes' SD
+
+5. COHORTS
+  Denmark, commissioned before 1986 (557 units): age slope: -1.05% a year (95% interval -1.16% to -0.93%)
+  Denmark, commissioned 1986-1990 (1474 units): age slope: -1.12% a year (95% interval -1.19% to -1.04%)
+  Denmark, commissioned 1991-1995 (471 units): age slope: -1.19% a year (95% interval -1.32% to -1.06%)
+  Denmark, commissioned 1996 and later (493 units): age slope: -1.02% a year (95% interval -1.16% to -0.89%)
+  US, commissioned before 2008 (122 units): age slope: -2.56% a year (95% interval -3.01% to -2.10%)
+  US, commissioned 2008-2012 (356 units): age slope: -1.64% a year (95% interval -1.93% to -1.35%)
+  US, commissioned 2013 and later (384 units): age slope: -0.76% a year (95% interval -1.23% to -0.29%)
+  US oldest age observed by cohort: {'before 2008': 38, '2008-2012': 14, '2013 and later': 9}
+  US, all plants, commissioned before 2008 (212 units): age slope: -1.81% a year (95% interval -2.13% to -1.49%)
+  US, all plants, commissioned 2008-2012 (427 units): age slope: -1.26% a year (95% interval -1.53% to -0.99%)
+  US, all plants, commissioned 2013 and later (388 units): age slope: -0.69% a year (95% interval -1.28% to -0.11%)
+
+6. AGE, PERIOD AND COHORT
+Denmark: design with unit effects, year effects and a linear age term has rank 3035 of 3036 columns
+US: design with unit effects, year effects and a linear age term has rank 883 of 884 columns
+  with year effects, the linear part of the age profile is not identified; bends and steps are.
+  Denmark, unit and year effects, no change assumed over ages 3-5: slope over ages 5-25: -1.07% a year; age 1 -2.95%, age 25 -19.53%
+  Denmark, unit and year effects, no change assumed over ages 2-4: slope over ages 4-25: -1.29% a year; age 1 -2.23%, age 25 -23.99%
+  Denmark, unit and year effects, no change assumed over ages 4-6: slope over ages 6-25: -0.96% a year; age 1 -3.42%, age 25 -16.97%
+  US, unit and year effects, no change assumed over ages 3-5: slope over ages 5-18: -2.03% a year; age 1 -4.03%, age 18 -27.12%
+  US, unit and year effects, no change assumed over ages 2-4: slope over ages 4-18: -2.30% a year; age 1 -3.01%, age 18 -31.75%
+  US, unit and year effects, no change assumed over ages 4-6: slope over ages 6-18: -1.85% a year; age 1 -5.32%, age 18 -23.48%
+  step in log output when a plant turns 10 (unit and year effects, linear age, ages 7-12): US -0.65% (se 1.01 points), Denmark +0.32% (se 0.32 points)
+  the same step, US with all plants: -0.81% (se 1.27 points)
+  US, mixed model with a break at 10: slope before -0.81% a year, step -2.41% (se 0.62 points), slope after -5.42% a year
+  US with all plants, mixed model with a break at 10: slope before -0.47% a year, step -2.35% (se 0.81 points), slope after -3.93% a year
+
+7. SURVIVORSHIP: TURBINES ON THEIR WAY OUT
+  Denmark, output in the last three full years before decommissioning, relative to the turbine's own trend: 3 years before -3.85%, 2 years -4.66%, final year -7.73% (se 0.32 points)
+  age slope with the last three years separated: -0.80% a year (95% interval -0.86% to -0.75%)
+  age slope with the last three years dropped: -0.84% a year (95% interval -0.90% to -0.79%)
+  turbines that lasted 0-14 years (529): within-turbine age slope: -1.12% a year
+  turbines that lasted 15-19 years (1467): within-turbine age slope: -0.88% a year
+  turbines that lasted 20-59 years (999): within-turbine age slope: -1.29% a year
+
+8. WHAT A SLOPE MEANS OVER A LIFETIME
+  share of lifetime output lost against a unit that kept its first-year output, constant log slope; levelised cost uplift at a 5% real discount rate
+  Denmark, mixed model (-1.10% a year): 20 years: 9.8% lost, cost +8.9%; 25 years: 12.2% lost, cost +10.8%; 30 years: 14.4% lost, cost +12.5%
+  US, mixed model (-1.70% a year): 20 years: 14.6% lost, cost +14.0%; 25 years: 17.9% lost, cost +16.9%; 30 years: 21.1% lost, cost +19.5%
+  US, built before 2008 (-2.56% a year): 20 years: 21.0% lost, cost +21.5%; 25 years: 25.4% lost, cost +26.0%; 30 years: 29.6% lost, cost +30.0%
+  US, built 2013 and later (-0.76% a year): 20 years: 6.9% lost, cost +6.1%; 25 years: 8.6% lost, cost +7.4%; 30 years: 10.3% lost, cost +8.5%
+

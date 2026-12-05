@@ -3680,5 +3680,83 @@
    "name": "eq17",
    "tex": "z\\;\\leftarrow\\;\\exp\\Bigl(W_0\\bigl(\\ln a+\\operatorname{Log}(z-1)+2\\pi i m\\bigr)\\Bigr),\\qquad m=0,\\pm1,\\pm2,\\dots"
   }
+ ],
+ "ml-and-statistical-methods/simulated-annealing-feature-selection": [
+  {
+   "name": "eq01",
+   "tex": "P\\left(\\text{move from } S \\text{ to } S'\\right) = \\min\\left\\{1,\\ \\exp\\!\\left(\\frac{f(S') - f(S)}{T_k}\\right)\\right\\}"
+  },
+  {
+   "name": "eq02",
+   "tex": "T_k = T_0 \\left(\\frac{T_{\\mathrm{end}}}{T_0}\\right)^{k/(K-1)}, \\qquad T_0 = \\frac{\\operatorname{median}(\\text{losses in 50 trial flips})}{\\ln 2}, \\qquad T_{\\mathrm{end}} = 0.01\\, T_0"
+  },
+  {
+   "name": "eq03",
+   "tex": "\\mathbb{E}\\big[\\,|S_t|\\,\\big] - \\frac{p}{2} = \\left(|S_0| - \\frac{p}{2}\\right)\\left(1 - \\frac{2}{p}\\right)^{t}"
+  },
+  {
+   "name": "eq04",
+   "tex": "\\hat\\beta_S = \\left(G_{SS} + \\lambda I\\right)^{-1} b_S"
+  },
+  {
+   "name": "eq05",
+   "tex": "\\mathrm{AUC} = \\frac{1}{n_1 n_0} \\sum_{i:\\, y_i = 1}\\ \\sum_{j:\\, y_j = 0} \\left( \\mathbf{1}[s_i > s_j] + \\tfrac{1}{2}\\, \\mathbf{1}[s_i = s_j] \\right)"
+  },
+  {
+   "name": "eq06",
+   "tex": "\\text{optimism}(\\hat S) = \\text{criterion}(\\hat S) - \\mathrm{AUC}_{\\text{test}}(\\hat S)"
+  },
+  {
+   "name": "eq07",
+   "tex": "\\operatorname{SE}(A)^2 = \\frac{A(1-A) + (n_1 - 1)\\left(Q_1 - A^2\\right) + (n_0 - 1)\\left(Q_2 - A^2\\right)}{n_1\\, n_0}, \\qquad Q_1 = \\frac{A}{2 - A}, \\quad Q_2 = \\frac{2A^2}{1 + A}"
+  }
+ ],
+ "ml-and-statistical-methods/preferential-attachment-citations": [
+  {
+   "name": "eq01",
+   "tex": "\\Pi(k_i) = \\frac{k_i}{\\sum_j k_j}"
+  },
+  {
+   "name": "eq02",
+   "tex": "P(k) = \\frac{2m(m+1)}{k(k+1)(k+2)} \\;\\approx\\; 2m^2 k^{-3}"
+  },
+  {
+   "name": "eq03",
+   "tex": "\\lambda(t \\mid k) = \\frac{k + a}{b + t}"
+  },
+  {
+   "name": "eq04",
+   "tex": "P(\\text{paper } j \\text{ is cited} \\mid \\text{month } t) = \\frac{A(k_{jt})\\, R(a_{jt})\\, \\eta_j}{\\sum_{l} A(k_{lt})\\, R(a_{lt})\\, \\eta_l}"
+  },
+  {
+   "name": "eq05",
+   "tex": "A_b \\leftarrow \\frac{\\text{citations received by papers in bin } b}{\\sum_t m_t \\,\\dfrac{\\sum_{j \\in b} R(a_{jt})\\, \\eta_j}{\\sum_l A(k_{lt})\\, R(a_{lt})\\, \\eta_l}}"
+  }
+ ],
+ "ml-and-statistical-methods/glmm-laplace-vs-quadrature": [
+  {
+   "name": "eq01",
+   "tex": "\\operatorname{logit} P(y_{ij} = 1 \\mid b_i) = x_{ij}^{\\top}\\beta + b_i, \\qquad b_i \\sim N(0, \\sigma^2)"
+  },
+  {
+   "name": "eq02",
+   "tex": "L(\\beta, \\sigma) = \\prod_{i=1}^{m} \\int_{-\\infty}^{\\infty} \\prod_{j=1}^{n_i} f(y_{ij} \\mid b)\\, \\frac{1}{\\sigma}\\,\\phi\\!\\left(\\frac{b}{\\sigma}\\right) db"
+  },
+  {
+   "name": "eq03",
+   "tex": "L_i \\approx \\sqrt{\\frac{2\\pi}{H_i}}\\; \\exp\\{h_i(\\hat b_i)\\}"
+  },
+  {
+   "name": "eq04",
+   "tex": "L_i \\approx \\frac{1}{\\sqrt{\\pi}} \\sum_{k=1}^{Q} w_k \\prod_{j=1}^{n_i} f\\big(y_{ij} \\mid \\sqrt{2}\\,\\sigma z_k\\big)"
+  },
+  {
+   "name": "eq05",
+   "tex": "L_i \\approx \\sqrt{2}\\, s_i \\sum_{k=1}^{Q} w_k\\, e^{z_k^2}\\, \\exp\\{h_i(\\hat b_i + \\sqrt{2}\\, s_i z_k)\\}"
+  },
+  {
+   "name": "eq06",
+   "tex": "L_i \\approx \\frac{1}{R} \\sum_{r=1}^{R} \\prod_{j=1}^{n_i} f(y_{ij} \\mid \\sigma u_{ir})"
+  }
  ]
 }
