@@ -192,3 +192,6 @@ overwriting existing evidence. Do not upload restricted results or private
 inputs to public CI. Only synthetic tests are run in ordinary CI. The
 frozen publication outputs and existing analysis pipeline are unchanged.
 
+## Numerical stability of paired-t inversion
+
+The full-table local verification exposed a non-finite SciPy CDF during inversion for a negative fractional t statistic. The inversion now uses exact sign reflection for negative t and a checked quadrature fallback for a non-finite or out-of-range CDF. The fallback evaluates the expectation of the standard-normal CDF over the chi-square denominator of the noncentral t distribution. It does not replace the noncentral-t distribution by a normal approximation or silently clip probabilities. Two synthetic regression tests cover reflected fractional statistics and an explicitly forced CDF failure. Local private-input verification remains separate from the public CI and frozen publication evidence.
