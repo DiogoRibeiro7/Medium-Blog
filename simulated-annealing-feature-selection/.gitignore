@@ -1,0 +1,6 @@
+# pinned source files, downloaded by analysis.py and checked against their SHA-256 digests
+.cache/
+# JSON written by analysis.py for figures.py
+results/
+results_run.log
+timing.log
