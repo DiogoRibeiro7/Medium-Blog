@@ -66,6 +66,8 @@ jobs:
           tmp="$RUNNER_TEMP/transfer"
           mkdir -p "$tmp/merit-order-effect"
           cp -r merit-order-effect/derived/. "$tmp/merit-order-effect/" || true
+          mkdir -p "$tmp/merit-order-effect/raw"
+          cp merit-order-effect/.cache/ercot_* "$tmp/merit-order-effect/raw/" || true
           cd "$tmp"
           git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"

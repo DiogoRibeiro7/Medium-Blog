@@ -350,7 +350,7 @@ def ercot_load(p: Path, log: list[str]) -> pd.Series:
     raw = pd.read_excel(io.BytesIO(data), engine="xlrd" if data[:4] == b"\xd0\xcf\x11\xe0" else None)
     raw.columns = [str(c).strip() for c in raw.columns]
     stamp, total = raw.iloc[:, 0], pd.to_numeric(raw["ERCOT"], errors="coerce")
-    if np.issubdtype(stamp.dtype, np.datetime64):
+    if pd.api.types.is_datetime64_any_dtype(stamp):
         t = stamp.dt.round("h")
         day = (t - pd.Timedelta(hours=1)).dt.normalize()
         he = ((t - day) / pd.Timedelta(hours=1)).astype(int)
