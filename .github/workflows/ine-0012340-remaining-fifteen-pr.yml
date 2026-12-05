@@ -1,0 +1,53 @@
+# One-time, branch-gated collection of the 15 missing official INE slices.
+# Delete this workflow after inspection; no scheduled or regular push requests.
+name: INE 0012340 — remaining 15 official municipality slices
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ine-0012340-remaining-fifteen-pr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    if: >-
+      github.event.pull_request.head.ref == 'research/ine-0012340-remaining-fifteen-capture' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        start_index: [2, 5, 8, 11, 14]
+    defaults:
+      run:
+        working-directory: urban-affordability-cascade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: urban-affordability-cascade/requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify source partition validation without network
+        run: python -m unittest discover -s tests -p 'test_ine_commuting_partitioned_capture.py' -v
+      - name: Capture three missing DICO municipality slices from INE
+        run: |
+          python ine_commuting_partitioned_capture.py \
+            --start-index "\${{ matrix.start_index }}" \
+            --count 3 \
+            --dimension Dim2 \
+            --output "\${{ runner.temp }}/ine-0012340-slices"
+      - name: Preserve official response bytes, SHA-256 and failure manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ine-0012340-dim2-batch-\${{ matrix.start_index }}
+          path: \${{ runner.temp }}/ine-0012340-slices/
+          if-no-files-found: warn
+          retention-days: 30
