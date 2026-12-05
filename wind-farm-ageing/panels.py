@@ -83,15 +83,11 @@ def denmark(derived: Path = DERIVED) -> tuple[pd.DataFrame, dict]:
     return d.reset_index(drop=True), n
 
 
-def _sustained_jump(s: pd.Series, k: int = 3) -> tuple[float, float]:
-    """Largest rise between the mean of k consecutive values and the mean of the k before them; and its year."""
-    v, idx = s.to_numpy(float), s.index.to_numpy()
-    best, at = 0.0, np.nan
-    for i in range(k, len(v) - k + 1):
-        jump = v[i : i + k].mean() - v[i - k : i].mean()
-        if jump > best:
-            best, at = jump, idx[i]
-    return best, at
+def _sustained_jump(s: pd.Series, k: int = 3, sign: int = 1) -> tuple[float, float]:
+    """Largest rise (or fall, sign=-1) between the mean of k consecutive values and the mean of the k before
+    them; and the year the later window starts."""
+    best, i = ac.max_window_change(s.to_numpy(float), k, sign)
+    return best, (float(s.index[i]) if i >= 0 else np.nan)
 
 
 def united_states(derived: Path = DERIVED) -> tuple[pd.DataFrame, dict, pd.DataFrame]:
@@ -169,10 +165,11 @@ def united_states(derived: Path = DERIVED) -> tuple[pd.DataFrame, dict, pd.DataF
     d = d[~d.plant.isin(mismatch)]
     jumps = {}
     for pl, s in d.set_index("year").sort_index().groupby("plant").log_pr:
-        jumps[pl] = _sustained_jump(s)
-    jt = pd.DataFrame(jumps, index=["jump", "jump_year"]).T
+        jumps[pl] = (*_sustained_jump(s), _sustained_jump(s, sign=-1)[0])
+    jt = pd.DataFrame(jumps, index=["jump", "jump_year", "fall"]).T
     d["repower_flag"] = d.plant.map(jt.jump > US_JUMP)
     d["jump_year"] = d.plant.map(jt.jump_year)
+    d["fall"] = d.plant.map(jt.fall)
     d["start_year"] = d["first"]
     d["hub_m"] = d.plant.map(hub)
     d["unit"] = "us" + d.plant.astype(int).astype(str)

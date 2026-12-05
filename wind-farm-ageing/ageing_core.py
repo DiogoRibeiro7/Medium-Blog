@@ -233,3 +233,40 @@ def lifetime_effect(b: float, life_years: int, rate: float) -> tuple[float, floa
     decay = np.exp(b * t)
     disc = (1 + rate) ** -(t + 1)
     return float(1 - decay.mean()), float(disc.sum() / (disc * decay).sum() - 1)
+
+
+def max_window_change(v: np.ndarray, k: int = 3, sign: int = 1) -> tuple[float, int]:
+    """Largest change (rise for sign=1, fall for sign=-1) between the mean of k consecutive values and the mean
+    of the k values before them, as a positive number, and the position where the later window starts.
+    Returns (0.0, -1) if no change in that direction or fewer than 2k values."""
+    v = np.asarray(v, float)
+    best, at = 0.0, -1
+    for i in range(k, len(v) - k + 1):
+        change = sign * (v[i : i + k].mean() - v[i - k : i].mean())
+        if change > best:
+            best, at = change, i
+    return best, at
+
+
+def noise_flag_counts(
+    series: list[np.ndarray], threshold: float, reps: int, rng: np.random.Generator, k: int = 3
+) -> tuple[float, float]:
+    """How many series a sustained-change rule would flag if each were its own straight line plus noise.
+
+    Each series is replaced by its least-squares line in position plus independent normal noise with the
+    robust scale (1.4826 times the median absolute deviation) of its residuals. Returns the mean number of
+    series with a rise, and with a fall, larger than ``threshold`` over ``reps`` simulations.
+    """
+    fits = []
+    for v in series:
+        t = np.arange(len(v), dtype=float)
+        b = np.polyfit(t, v, 1)
+        r = v - np.polyval(b, t)
+        fits.append((t, b, 1.4826 * float(np.median(np.abs(r - np.median(r))))))
+    up = dn = 0
+    for _ in range(reps):
+        for t, b, scale in fits:
+            sim = np.polyval(b, t) + rng.normal(0.0, scale, len(t))
+            up += max_window_change(sim, k, 1)[0] > threshold
+            dn += max_window_change(sim, k, -1)[0] > threshold
+    return up / reps, dn / reps

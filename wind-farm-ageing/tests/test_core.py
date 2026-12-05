@@ -40,6 +40,17 @@ class TestBasics(unittest.TestCase):
         lost, uplift = ac.lifetime_effect(-0.02, 25, 0.05)
         self.assertLess(uplift, lost / (1 - lost))
 
+    def test_window_change_and_noise_null(self):
+        v = np.r_[np.zeros(5), np.ones(5)]
+        self.assertEqual(ac.max_window_change(v, 3, 1), (1.0, 5))
+        self.assertEqual(ac.max_window_change(v, 3, -1), (0.0, -1))
+        # pure noise around a flat line flags rises and falls about equally often
+        rng = np.random.default_rng(0)
+        series = [rng.normal(0, 0.1, 12) for _ in range(300)]
+        up, dn = ac.noise_flag_counts(series, 0.15, 5, rng)
+        self.assertGreater(up, 0)
+        self.assertLess(abs(up - dn) / (up + dn), 0.15)
+
     def test_apc_rank_is_one_short(self):
         rng = np.random.default_rng(1)
         d = ac.simulate_panel(40, (2001, 2020), -0.005, 0.0, 0.1, 0.05, rng)

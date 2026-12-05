@@ -99,6 +99,7 @@ def age_profile(d: pd.DataFrame, fit: ac.MixedFit, max_age: int) -> pd.DataFrame
 
 
 DISCOUNT = 0.05
+NULL_REPS, NULL_SEED = 40, 20261205
 
 
 def _within(d: pd.DataFrame, col: str) -> pd.Series:
@@ -162,6 +163,15 @@ def main() -> None:
         f" {(fl.jy == last_jump).sum()} in {last_jump}, the last year a three-year window can test;"
         f" median age at the rise {(fl.jy - fl.start).median():.0f}"
     )
+    by_plant = us_all.sort_values("year").groupby("plant")
+    series = [g.log_pr.to_numpy(float) for _, g in by_plant if len(g) >= 6]
+    falls = (by_plant.fall.first() > panels.US_JUMP).sum()
+    null_up, null_dn = ac.noise_flag_counts(series, panels.US_JUMP, NULL_REPS, np.random.default_rng(NULL_SEED))
+    print(
+        f"    placebo: {falls} plants show a sustained fall of the same size. Of the {len(series)} plants with six"
+        f" or more years, noise alone around each plant's own straight line (robust scale, {NULL_REPS}"
+        f" simulations) flags {null_up:.0f} rises and {null_dn:.0f} falls"
+    )
     print(
         f"  main panel: {us.plant.nunique()} plants, {len(us)} plant-years, {us.year.min()}-{us.year.max()};"
         f" commissioned {us.start_year.min():.0f}-{us.start_year.max():.0f} (median"
@@ -205,6 +215,7 @@ def main() -> None:
     for label, d, cuts, names in (
         ("Denmark", dk, [0, 1985, 1990, 1995, 2100], ["before 1986", "1986-1990", "1991-1995", "1996 and later"]),
         ("US", us, [0, 2007, 2012, 2100], ["before 2008", "2008-2012", "2013 and later"]),
+        ("US_all", us_all, [0, 2007, 2012, 2100], ["before 2008", "2008-2012", "2013 and later"]),
     ):
         e = d.copy()
         e["cohort"] = pd.cut(e.start_year, cuts, labels=[f"c{i}" for i in range(len(names))], right=True)
@@ -215,7 +226,8 @@ def main() -> None:
             b, se = float(f.params[k]), float(f.bse[k])
             n_u = int(e[e.cohort == f"c{i}"].unit.nunique())
             rows.append({"cohort": nm, "slope": b, "se": se, "units": n_u})
-            print(f"  {label}, commissioned {nm} ({n_u} units): " + slope_line("age slope", b, se))
+            shown = "US, all plants" if label == "US_all" else label
+            print(f"  {shown}, commissioned {nm} ({n_u} units): " + slope_line("age slope", b, se))
         res[f"{label}_cohorts"] = rows
         if label == "US":
             ages = e.groupby("cohort", observed=True).age.max()
@@ -250,15 +262,18 @@ def main() -> None:
         f" {PTC_AGE - 3}-{PTC_AGE + 2}): US {pct(np.expm1(jump_us))} (se {100 * se_us:.2f} points),"
         f" Denmark {pct(np.expm1(jump_dk))} (se {100 * se_dk:.2f} points)"
     )
-    e = us.copy()
-    e["post"] = (e.age >= PTC_AGE).astype(float)
-    e["after"] = np.maximum(e.age - PTC_AGE, 0)
-    f = ac.fit_mixed(e, "log_cf ~ age + post + after + log_w", group="unit")
-    print(
-        f"  US mixed model with a break at {PTC_AGE}: slope before {pct(np.expm1(f.params['age']))} a year, step"
-        f" {pct(np.expm1(f.params['post']))} (se {100 * f.bse['post']:.2f} points), slope after"
-        f" {pct(np.expm1(f.params['age'] + f.params['after']))} a year"
-    )
+    jump_all, se_all = ac.step_at(us_all, "log_cf", PTC_AGE)
+    print(f"  the same step, US with all plants: {pct(np.expm1(jump_all))} (se {100 * se_all:.2f} points)")
+    for name, d in (("US", us), ("US with all plants", us_all)):
+        e = d.copy()
+        e["post"] = (e.age >= PTC_AGE).astype(float)
+        e["after"] = np.maximum(e.age - PTC_AGE, 0)
+        f = ac.fit_mixed(e, "log_cf ~ age + post + after + log_w", group="unit")
+        print(
+            f"  {name}, mixed model with a break at {PTC_AGE}: slope before {pct(np.expm1(f.params['age']))} a year,"
+            f" step {pct(np.expm1(f.params['post']))} (se {100 * f.bse['post']:.2f} points), slope after"
+            f" {pct(np.expm1(f.params['age'] + f.params['after']))} a year"
+        )
     res["profiles"] = {
         "us_year_fe": {"age": prof_us.index.tolist(), "v": prof_us.round(4).tolist()},
         "dk_year_fe": {"age": prof_dk.index.tolist(), "v": prof_dk.round(4).tolist()},

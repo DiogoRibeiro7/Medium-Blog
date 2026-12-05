@@ -15,6 +15,7 @@ United States: 1426 wind plants and 18274 plant-years in EIA-923, 2001-2025
   dropped, plant whose median ratio to its simulation is outside 0.5-2: 447 plant-years
   plants with a sustained rise of more than 0.15 in log performance ratio (probable repowering): 165 of 1027, left out of the main sample
     year of the rise: 2005-2020, median 2016; 48 in 2020, the last year a three-year window can test; median age at the rise 8
+    placebo: 315 plants show a sustained fall of the same size. Of the 804 plants with six or more years, noise alone around each plant's own straight line (robust scale, 40 simulations) flags 108 rises and 240 falls
   main panel: 862 plants, 8037 plant-years, 2001-2022; commissioned 1984-2020 (median 2012); median capacity 97 MW; ages 1-38; mean capacity factor 0.326
 
 2. THE WEATHER
@@ -55,6 +56,9 @@ US: 639 units with 6+ years
   US, commissioned 2008-2012 (356 units): age slope: -1.64% a year (95% interval -1.93% to -1.35%)
   US, commissioned 2013 and later (384 units): age slope: -0.76% a year (95% interval -1.23% to -0.29%)
   US oldest age observed by cohort: {'before 2008': 38, '2008-2012': 14, '2013 and later': 9}
+  US, all plants, commissioned before 2008 (212 units): age slope: -1.81% a year (95% interval -2.13% to -1.49%)
+  US, all plants, commissioned 2008-2012 (427 units): age slope: -1.26% a year (95% interval -1.53% to -0.99%)
+  US, all plants, commissioned 2013 and later (388 units): age slope: -0.69% a year (95% interval -1.28% to -0.11%)
 
 6. AGE, PERIOD AND COHORT
 Denmark: design with unit effects, year effects and a linear age term has rank 3035 of 3036 columns
@@ -67,7 +71,9 @@ US: design with unit effects, year effects and a linear age term has rank 883 of
   US, unit and year effects, no change assumed over ages 2-4: slope over ages 4-18: -2.30% a year; age 1 -3.01%, age 18 -31.75%
   US, unit and year effects, no change assumed over ages 4-6: slope over ages 6-18: -1.85% a year; age 1 -5.32%, age 18 -23.48%
   step in log output when a plant turns 10 (unit and year effects, linear age, ages 7-12): US -0.65% (se 1.01 points), Denmark +0.32% (se 0.32 points)
-  US mixed model with a break at 10: slope before -0.81% a year, step -2.41% (se 0.62 points), slope after -5.42% a year
+  the same step, US with all plants: -0.81% (se 1.27 points)
+  US, mixed model with a break at 10: slope before -0.81% a year, step -2.41% (se 0.62 points), slope after -5.42% a year
+  US with all plants, mixed model with a break at 10: slope before -0.47% a year, step -2.35% (se 0.81 points), slope after -3.93% a year
 
 7. SURVIVORSHIP: TURBINES ON THEIR WAY OUT
   Denmark, output in the last three full years before decommissioning, relative to the turbine's own trend: 3 years before -3.85%, 2 years -4.66%, final year -7.73% (se 0.32 points)
