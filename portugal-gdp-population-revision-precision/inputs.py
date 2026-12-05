@@ -135,6 +135,32 @@ def world_bank_series(path: Path) -> pd.DataFrame:
     return pd.DataFrame.from_records(records).sort_values("year").reset_index(drop=True)
 
 
+SOURCES = HERE.parent / "data_sources"
+
+
+def release_stamp(dataset: str, filename: str) -> str | None:
+    """Provider's release stamp of one pinned file, as recorded in its data_sources contract."""
+
+    contract = json.loads((SOURCES / f"{dataset}.json").read_text(encoding="utf-8"))
+    for entry in contract["files"]:
+        if entry["path"].rsplit("/", 1)[-1] == filename:
+            return entry.get("source_updated")
+    raise KeyError(f"{filename} is not pinned in {dataset}")
+
+
+def require_one_release(label: str, *files: tuple[str, str]) -> str:
+    """Refuse a comparison whose inputs come from different provider releases.
+
+    Each file is ``(dataset, filename)``. Every file must carry a stamp and all stamps must agree,
+    so a growth rate can never divide one release's level by another's.
+    """
+
+    stamps = {f"{dataset}/{name}": release_stamp(dataset, name) for dataset, name in files}
+    if None in stamps.values() or len(set(stamps.values())) != 1:
+        raise ValueError(f"{label}: inputs come from different or unknown releases: {stamps}")
+    return next(iter(stamps.values()))
+
+
 def build_work_tree(work: Path = WORK) -> Path:
     """Write ``work/data`` (curated tables) and ``work/data/raw`` (the cache) and return ``work``."""
     if work.exists():

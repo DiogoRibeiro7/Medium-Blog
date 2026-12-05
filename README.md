@@ -12,7 +12,7 @@ The code, data, results and figures behind my articles on [Medium](https://mediu
 
 ## How the articles link here
 
-Recent articles link to their folder at a pinned commit, so their figures and numbers keep pointing at the code that produced them after the folder changes. Two rules follow from that:
+Recent articles link to their folder at a pinned commit or tag, so their figures and numbers keep pointing at the code that produced them after the folder changes. After every merge, [`tag-companions`](.github/workflows/tag-companions.yml) tags each folder the merge changed as `<folder>-v<N>` (`-v1` first, then `-v2`, and so on). New articles pin that tag, for example `https://raw.githubusercontent.com/DiogoRibeiro7/Medium-Blog/<folder>-v1/<folder>/publication_figures/fig1.png`: a tag survives squash merges and branch deletion, and a new version is one string in the article. A manual run of the workflow tags a folder merged before it existed. Two rules still apply to links that pin commits:
 
 - Merge pull requests with a merge commit, not a squash or a rebase, so the commit an article pins stays in the history of `main`.
 - Do not rewrite the history of `main` or rename a folder an article links to. Older folders keep their original names, spaces included, for this reason. If a folder has to move, leave a README in its place that says where it went, as [`portugal-housing-generations/`](portugal-housing-generations/) does.

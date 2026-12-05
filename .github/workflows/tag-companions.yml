@@ -1,0 +1,65 @@
+name: tag-companions
+
+# After every merge to main, tags each article folder the merge changed as <folder>-v<N>.
+# Articles pin these tags in figure and code links instead of commit hashes: a tag survives squash
+# merges and branch deletion, and a new version of a companion is one string in the article.
+# Manual runs tag a named folder at a chosen commit (for example to tag a companion that was
+# merged before this workflow existed). Details in scripts/tag_companions.py.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Folder to tag (listed in projects.yml)"
+        required: true
+      ref:
+        description: "Commit or branch to tag"
+        required: false
+        default: main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tag-companions
+  cancel-in-progress: false
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: python -m pip install pyyaml==6.0.2
+
+      - name: Test the tagger
+        run: python -m unittest scripts.tests.test_tag_companions -v
+
+      - name: Tag changed folders
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          python scripts/tag_companions.py --before "$BEFORE" --after "$GITHUB_SHA" --push --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Tag the requested folder
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          FOLDER: ${{ inputs.folder }}
+          REF: ${{ inputs.ref }}
+        run: |
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          sha="$(git rev-parse --verify --quiet "origin/$REF" || git rev-parse --verify "$REF")"
+          python scripts/tag_companions.py --folder "$FOLDER" --after "$sha" --push --summary "$GITHUB_STEP_SUMMARY"
