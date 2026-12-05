@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "dataset": "fossil-plant-closures-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/eia-860-generators/metadata.yaml",
+    "external/bnetza-kraftwerksliste/metadata.yaml"
+  ],
+  "folder": "fossil-plant-closures",
+  "target": "fossil-plant-closures/.cache",
+  "retrieved": "2026-12-05",
+  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The EIA-860 2025 file is the one already pinned for wind-farm-ageing. EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its power plant list several times a year (the version parameter of the URL changes), so the 2025 and BNetzA pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null).",
+  "files": [
+    {
+      "path": "eia8602001.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602001.zip",
+      "bytes": 705867,
+      "sha256": "7b712f2535b7858e8b5e68e0fb903f598e9f5eed9c424d1c03f0a149665c95a2",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2001"
+    },
+    {
+      "path": "eia8602011.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602011.zip",
+      "bytes": 11051815,
+      "sha256": "f246724d305879e26cba16cae68ece7e721f622034f132328fddf692d21682a6",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2011"
+    },
+    {
+      "path": "eia8602025.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
+      "bytes": 23622347,
+      "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025"
+    },
+    {
+      "path": "bnetza_kraftwerksliste_2026-11-05.xlsx",
+      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste.xlsx?__blob=publicationFile&v=18",
+      "bytes": 392569,
+      "sha256": "b27a4ada1b89957b40a974d901910ac1c997e4ea4159fc3ce2ecc9c973957267",
+      "source": "Bundesnetzagentur, Kraftwerksliste (data from the Marktstammdatenregister, 5 November 2026)"
+    }
+  ],
+  "consumers": [
+    "fossil-plant-closures/fetch.py"
+  ]
+}

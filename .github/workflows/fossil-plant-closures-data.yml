@@ -1,13 +1,15 @@
-name: Fossil-plant closures — probe the sources on a runner
+name: Fossil-plant closures — download the sources on a runner
 
-# EIA, Bundesnetzagentur, Beyond Fossil Fuels, Zenodo and Open Power System Data are reached from a GitHub
-# runner. Raw files stay on the runner; only the text report is committed to this branch.
+# EIA and Bundesnetzagentur files are reached from a GitHub runner. Raw files stay in the Actions cache, and the
+# extracted tables go to the energy-chain-transfer branch, which carries them to the analysis and is deleted
+# afterwards.
 
 on:
   push:
     branches: [fossil-plant-closures]
     paths:
       - 'fossil-plant-closures/fetch.py'
+      - 'data_sources/fossil-plant-closures.json'
       - '.github/workflows/fossil-plant-closures-data.yml'
   workflow_dispatch:
 
@@ -36,18 +38,26 @@ jobs:
       - name: Install pinned dependencies
         run: python -m pip install -r fossil-plant-closures/requirements.txt
 
-      - name: Probe the sources
-        working-directory: fossil-plant-closures
-        run: python fetch.py probe-eia-history --out probe
+      - name: Restore the downloaded sources
+        uses: actions/cache@v4
+        with:
+          path: fossil-plant-closures/.cache
+          key: fossil-plant-closures-${{ hashFiles('data_sources/fossil-plant-closures.json') }}
 
-      - name: Commit the probe report
+      - name: Build the tables
+        working-directory: fossil-plant-closures
+        run: python fetch.py build --out derived
+
+      - name: Hand the tables over on the transfer branch
         run: |
+          tmp="$RUNNER_TEMP/transfer"
+          mkdir -p "$tmp/fossil-plant-closures"
+          cp -r fossil-plant-closures/derived/. "$tmp/fossil-plant-closures/"
+          cd "$tmp"
+          git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"
           git config user.email "diogo_dj@hotmail.com"
-          git add fossil-plant-closures/probe
-          if git diff --cached --quiet; then
-            echo "Nothing new."
-          else
-            git commit -m "Fossil-plant closures: probe of the sources"
-            git push origin HEAD:"${GITHUB_REF_NAME}"
-          fi
+          git add -A
+          git commit -q -m "Fossil-plant closures: tables built on the runner (temporary)"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q -f origin energy-chain-transfer
