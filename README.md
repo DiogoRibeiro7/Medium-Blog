@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-296 top-level folders: 79 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 36 not yet sorted.
+297 top-level folders: 80 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 36 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -165,6 +165,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 
 - [`wind-solar-droughts/`](wind-solar-droughts/) — Wind and solar droughts in Europe and the contiguous US, 1980–2019
 - [`wind-farm-ageing/`](wind-farm-ageing/) — Wind-farm ageing in Denmark and the United States: mixed-effects models
+- [`fossil-plant-closures/`](fossil-plant-closures/) — Coal and gas plant closures in the United States and Germany: survival analysis with left truncation
 
 ### Series: economics and economic history
 
