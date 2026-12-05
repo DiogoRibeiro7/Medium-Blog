@@ -58,6 +58,11 @@ ERCOT: 93242 hours, 562 weeks
   first stage ERCOT 2016: weather index 0.05 -> wind 1.9 GW, 0.50 -> 9.6 GW
   first stage ERCOT 2024: weather index 0.05 -> wind 4.1 GW, 0.50 -> 20.2 GW
 
+2d. One instrument, one year (Germany 2024): reduced form / first stage = 2SLS
+  reduced form, price on the wind index: -111.24 (12.68) EUR/MWh per unit of the index
+  first stage, wind output on the wind index: 43.29 (1.62) GW per unit of the index
+  ratio -2.57; 2SLS -2.57 (0.25)
+
 3. Year by year: OLS and 2SLS coefficients, and the 2SLS wind effect as % of the mean price
 
 Germany

@@ -172,6 +172,23 @@ def main() -> None:
             print(f"  first stage {NAMES[m]} {y}: weather index 0.05 -> wind {lo:.1f} GW, 0.50 -> {hi:.1f} GW")
         res["first_stage"][m] = out
 
+    # 2d. The ratio behind 2SLS, with one instrument: Germany 2024, onshore-and-offshore wind instrumented by the
+    # onshore weather index alone, irradiance held as an exogenous control
+    print("\n2d. One instrument, one year (Germany 2024): reduced form / first stage = 2SLS")
+    g = main_sample["de"][main_sample["de"]["year"] == 2024]
+    one = {"endog": ("wind",), "inst": ("wind_idx",), "extra_exog": ("solar_idx",), "by_year": False}
+    rf = fit(g, Spec(endog=("wind_idx",), inst=("wind_idx",), extra_exog=("solar_idx",), by_year=False, method="ols"))
+    fs = fit(
+        g,
+        Spec(y="wind", endog=("wind_idx",), inst=("wind_idx",), extra_exog=("solar_idx",), by_year=False, method="ols"),
+    )
+    iv1 = fit(g, Spec(**one))
+    b_rf, b_fs = rf.get("wind_idx")[0], fs.get("wind_idx")[0]
+    print(f"  reduced form, price on the wind index: {fmt(rf, 'wind_idx').strip()} EUR/MWh per unit of the index")
+    print(f"  first stage, wind output on the wind index: {fmt(fs, 'wind_idx').strip()} GW per unit of the index")
+    print(f"  ratio {b_rf / b_fs:.2f}; 2SLS {fmt(iv1, 'wind').strip()}")
+    res["wald_2024"] = {"rf": rf.get("wind_idx"), "fs": fs.get("wind_idx"), "iv": iv1.get("wind")}
+
     # 3. Year by year
     print("\n3. Year by year: OLS and 2SLS coefficients, and the 2SLS wind effect as % of the mean price")
     res["by_year"] = {}
