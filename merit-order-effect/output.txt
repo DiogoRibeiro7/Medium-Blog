@@ -1,0 +1,163 @@
+Merit-order effect of wind and solar, Germany and ERCOT, 1 January 2015 to 30 September 2025
+Coefficients are price changes per GW of hourly output; standard errors clustered by week in brackets.
+
+1. Hours, prices and output by year
+
+Germany (EUR/MWh, GW)
+ year  hours  price  median  neg.share  wind  solar  load  wind/load
+ 2015   8759    31.6    30.5      0.014    9.0    4.0  57.3      0.158
+ 2016   8784    29.0    28.2      0.011    8.9    3.9  57.4      0.156
+ 2017   8760    34.2    33.8      0.017   11.8    4.0  57.9      0.205
+ 2018   8760    44.5    45.1      0.015   12.3    4.7  58.1      0.212
+ 2019   8760    37.7    38.1      0.024   14.1    4.8  56.8      0.248
+ 2020   8784    30.5    31.0      0.034   14.8    5.2  55.3      0.267
+ 2021   8760    96.8    75.5      0.016   13.0    5.2  57.6      0.226
+ 2022   8760   235.4   208.3      0.008   13.9    6.2  55.1      0.253
+ 2023   8760    95.2    98.0      0.034   15.9    6.2  52.3      0.304
+ 2024   8784    78.5    79.6      0.052   15.5    6.8  53.0      0.293
+ 2025   6551    88.0    94.2      0.080   13.2    9.6  52.1      0.253
+
+ERCOT (USD/MWh, GW)
+ year  hours  price  median  neg.share  wind  solar  load  wind/load
+ 2015   8712    25.7    21.7      0.000    4.7    0.0  39.7      0.117
+ 2016   8736    22.4    19.7      0.000    6.0    0.1  40.1      0.151
+ 2017   8712    25.0    22.4      0.000    7.1    0.3  40.8      0.174
+ 2018   8712    33.1    24.5      0.000    8.0    0.4  43.0      0.185
+ 2019   8712    37.7    20.5      0.000    8.7    0.5  43.9      0.199
+ 2020   8736    21.8    17.4      0.000    9.9    1.0  43.5      0.228
+ 2021   8448    33.9    27.2      0.000   11.0    1.8  44.7      0.247
+ 2022   8712    64.5    48.1      0.000   12.2    2.8  49.1      0.249
+ 2023   8712    56.1    22.6      0.000   12.3    3.7  50.8      0.243
+ 2024   8736    28.1    19.8      0.002   12.7    5.5  52.6      0.242
+ 2025   6528    33.3    27.5      0.002   13.1    8.0  57.1      0.229
+ set aside, 10-20 February 2021: 264 hours, mean price 3742
+
+2. Pooled over every year: OLS and 2SLS, wind and solar (instruments and controls interacted with year)
+
+Germany: 94222 hours, 562 weeks
+  OLS, load controls:            wind    -2.27 (0.10)  solar    -3.83 (0.15)
+  2SLS, load controls:           wind    -2.37 (0.11)  solar    -4.34 (0.18)
+  2SLS, temperature controls:    wind    -2.26 (0.11)  solar    -4.05 (0.19)
+  first stage, Sanderson-Windmeijer F: wind 883, solar 253; 33 excluded instruments
+  Hansen J 323.0 on 31 df, p = 2.51e-50
+
+ERCOT: 93242 hours, 562 weeks
+  OLS, load controls:            wind    -2.15 (0.18)  solar    -2.69 (0.23)
+  2SLS, load controls:           wind    -2.07 (0.16)  solar    -3.04 (0.31)
+  2SLS, temperature controls:    wind    -2.02 (0.16)  solar    -3.48 (0.47)
+  first stage, Sanderson-Windmeijer F: wind 679, solar 824; 22 excluded instruments
+  Hansen J 81.6 on 20 df, p = 2.07e-09
+
+2b. Pooled, with the price expressed as % of its own year's mean (coefficients in % per GW)
+  Germany: wind    -3.26 (0.08)  solar    -3.96 (0.13)
+  ERCOT: wind    -5.51 (0.37)  solar    -8.66 (0.73)
+
+2c. First stage: mean wind output at two values of the weather index, 2016 and 2024
+  first stage Germany 2016: weather index 0.05 -> wind 3.9 GW, 0.50 -> 19.3 GW
+  first stage Germany 2024: weather index 0.05 -> wind 6.0 GW, 0.50 -> 30.0 GW
+  first stage ERCOT 2016: weather index 0.05 -> wind 1.9 GW, 0.50 -> 9.6 GW
+  first stage ERCOT 2024: weather index 0.05 -> wind 4.1 GW, 0.50 -> 20.2 GW
+
+3. Year by year: OLS and 2SLS coefficients, and the 2SLS wind effect as % of the mean price
+
+Germany
+ year   OLS wind          2SLS wind         OLS solar         2SLS solar      F wind  F solar  %/GW
+ 2015     -1.06 (0.04)     -1.09 (0.04)     -1.08 (0.06)     -1.08 (0.07)    2277     223  -3.44
+ 2016     -0.92 (0.10)     -0.97 (0.11)     -0.90 (0.11)     -0.94 (0.13)    1554     411  -3.35
+ 2017     -1.24 (0.08)     -1.30 (0.09)     -1.15 (0.13)     -1.04 (0.11)    1624     465  -3.80
+ 2018     -1.21 (0.06)     -1.28 (0.07)     -0.96 (0.09)     -1.00 (0.10)     836     269  -2.89
+ 2019     -1.02 (0.07)     -1.12 (0.09)     -0.86 (0.11)     -0.86 (0.13)    1142     425  -2.97
+ 2020     -1.03 (0.05)     -1.13 (0.06)     -0.90 (0.10)     -0.92 (0.11)     840     275  -3.70
+ 2021     -2.71 (0.38)     -2.80 (0.38)     -1.86 (0.32)     -1.81 (0.36)    1386     378  -2.89
+ 2022     -6.86 (0.59)     -7.08 (0.61)     -6.13 (0.51)     -6.22 (0.54)    1270     305  -3.01
+ 2023     -2.53 (0.13)     -2.79 (0.15)     -2.50 (0.16)     -2.54 (0.21)     942     457  -2.93
+ 2024     -2.62 (0.29)     -2.68 (0.25)     -2.74 (0.24)     -2.94 (0.25)     719     322  -3.41
+ 2025     -2.71 (0.15)     -2.95 (0.15)     -2.91 (0.20)     -3.50 (0.32)     528     234  -3.35
+
+ERCOT
+ year   OLS wind          2SLS wind         OLS solar         2SLS solar      F wind  F solar  %/GW
+ 2015     -0.43 (0.13)     -0.43 (0.15)      2.81 (10.90)     13.43 (14.86)     598     663  -1.68
+ 2016     -0.77 (0.07)     -0.82 (0.06)     -0.04 (2.64)      3.94 (5.40)    3015     174  -3.65
+ 2017     -0.66 (0.04)     -0.73 (0.05)      2.35 (1.40)      1.20 (1.97)    1236     337  -2.91
+ 2018     -1.61 (0.43)     -1.46 (0.33)     -4.23 (4.49)     -6.38 (10.06)    1322     202  -4.40
+ 2019     -2.22 (0.75)     -1.62 (0.43)      8.63 (9.36)     21.34 (13.77)    1567     267  -4.30
+ 2020     -1.01 (0.22)     -0.95 (0.12)      0.13 (1.26)      1.86 (1.51)     717     197  -4.34
+ 2021     -1.62 (0.26)     -1.69 (0.24)     -0.76 (0.52)     -1.90 (1.02)     222      97  -4.97
+ 2022     -3.09 (0.77)     -2.94 (0.68)     -3.25 (1.59)     -2.73 (1.92)     343     355  -4.56
+ 2023     -3.66 (0.99)     -3.53 (0.91)     -2.65 (1.24)     -4.44 (2.19)     590     240  -6.28
+ 2024     -2.30 (0.40)     -2.26 (0.37)     -2.00 (0.67)     -1.86 (0.68)     913     481  -8.05
+ 2025     -1.70 (0.17)     -1.79 (0.17)     -1.35 (0.16)     -1.51 (0.23)     283     594  -5.37
+
+4. Germany: realised output against the day-ahead forecast the auction saw
+  forecast error of wind (realised - forecast): mean 0.03 GW, sd 1.70 GW
+  correlation of realised and forecast wind: 0.985
+  OLS on the forecast:   wind    -2.37 (0.11)  solar    -3.95 (0.15)
+  2SLS, forecast instrumented by weather: wind    -2.40 (0.11)  solar    -4.37 (0.17)
+  2015: OLS forecast    -1.10 (0.05), 2SLS forecast    -1.12 (0.05)
+  2016: OLS forecast    -0.99 (0.10), 2SLS forecast    -1.01 (0.11)
+  2017: OLS forecast    -1.34 (0.09), 2SLS forecast    -1.35 (0.09)
+  2018: OLS forecast    -1.25 (0.06), 2SLS forecast    -1.30 (0.06)
+  2019: OLS forecast    -1.09 (0.08), 2SLS forecast    -1.15 (0.09)
+  2020: OLS forecast    -1.10 (0.05), 2SLS forecast    -1.15 (0.06)
+  2021: OLS forecast    -2.76 (0.37), 2SLS forecast    -2.79 (0.37)
+  2022: OLS forecast    -6.60 (0.57), 2SLS forecast    -6.53 (0.55)
+  2023: OLS forecast    -2.56 (0.11), 2SLS forecast    -2.67 (0.13)
+  2024: OLS forecast    -2.57 (0.27), 2SLS forecast    -2.55 (0.24)
+  2025: OLS forecast    -2.79 (0.12), 2SLS forecast    -2.88 (0.12)
+
+5. One grid cell at a time as the wind instrument (solar instrumented as before)
+  Germany  de_sh  wind    -2.40 (0.11)  F 268
+  Germany  de_ni  wind    -2.36 (0.11)  F 358
+  Germany  de_bb  wind    -2.35 (0.12)  F 222
+  Germany  de_st  wind    -2.28 (0.11)  F 277
+  Germany  de_nw  wind    -2.32 (0.11)  F 365
+  Germany  de_ns  wind    -2.37 (0.12)  F 155
+  ERCOT    tx_wc  wind    -2.03 (0.16)  F 586
+  ERCOT    tx_pb  wind    -1.89 (0.17)  F 221
+  ERCOT    tx_ph  wind    -2.15 (0.17)  F 243
+  ERCOT    tx_nc  wind    -2.00 (0.15)  F 462
+  ERCOT    tx_cs  wind    -2.40 (0.42)  F 46
+
+6. Checks on the exclusion restriction
+  Germany, holding Danish and Dutch wind fixed: wind    -2.21 (0.11)  solar    -4.38 (0.18)
+  Germany, net imports (GW) per GW: wind    -0.36 (0.01)  solar    -0.49 (0.01)
+  Germany, price on this hour's weather (reduced form): wind_idx -73.42 (4.09), off_idx -11.74 (1.39), solar_idx -67.91 (6.39)
+  Germany, price on the weather one week later (placebo): wind_idx 4.80 (2.34), off_idx 0.39 (1.26), solar_idx -11.27 (5.63)
+  ERCOT, price on this hour's weather (reduced form): wind_idx -35.07 (2.80), solar_idx -20.71 (5.38)
+  ERCOT, price on the weather one week later (placebo): wind_idx 0.21 (2.03), solar_idx -4.52 (5.51)
+  ERCOT with 10-20 February 2021 kept: wind    -3.17 (1.52)  solar    -3.29 (0.50)
+
+7. Realised wind minus the mean output of hours with the same weather, by day-ahead price band
+   (same weather: same twentieth of the weather index within the year; in brackets, the same tenth
+   within the month and year)
+  Germany: 2503 hours with a negative price (2.7% of 94222)
+    price in [-inf, -10.0):    815 hours, shortfall -3.33 GW (-1.45)
+    price in [-10.0, 0.0):   1688 hours, shortfall -1.47 GW (-0.63)
+    price in [0.0, 10.0):   3041 hours, shortfall +0.22 GW (+0.58)
+    price in [10.0, 20.0):   5057 hours, shortfall +0.43 GW (+0.51)
+    price in [20.0, 40.0):  29936 hours, shortfall +0.06 GW (+0.04)
+    price in [40.0, 80.0):  26409 hours, shortfall +0.06 GW (-0.03)
+    price in [80.0, inf):  27276 hours, shortfall -0.03 GW (-0.09)
+  ERCOT: 32 hours with a negative price (0.0% of 93243)
+    price in [-10.0, 0.0):     32 hours, shortfall +0.11 GW (-0.14)
+    price in [0.0, 10.0):   3590 hours, shortfall +0.06 GW (+0.13)
+    price in [10.0, 20.0):  30602 hours, shortfall +0.16 GW (+0.17)
+    price in [20.0, 40.0):  43316 hours, shortfall -0.07 GW (-0.06)
+    price in [40.0, 80.0):  11880 hours, shortfall -0.12 GW (-0.17)
+    price in [80.0, inf):   3823 hours, shortfall -0.22 GW (-0.31)
+
+8. 2SLS wind effect by load quintile within year, 2023 to 2025
+  Germany load  30.9- 44.2 GW: wind    -3.03 (0.13)  solar    -5.33 (0.73)
+  Germany load  43.4- 49.6 GW: wind    -2.83 (0.11)  solar    -3.43 (0.29)
+  Germany load  48.9- 56.3 GW: wind    -2.61 (0.11)  solar    -3.10 (0.23)
+  Germany load  55.2- 61.4 GW: wind    -2.93 (0.14)  solar    -3.07 (0.22)
+  Germany load  59.7- 75.5 GW: wind    -2.67 (0.21)  solar    -3.23 (0.41)
+  ERCOT load  33.3- 47.5 GW: wind    -1.27 (0.06)  solar    -1.25 (0.11)
+  ERCOT load  41.6- 52.5 GW: wind    -1.29 (0.07)  solar    -1.18 (0.09)
+  ERCOT load  45.1- 57.9 GW: wind    -1.51 (0.17)  solar    -1.04 (0.21)
+  ERCOT load  49.8- 67.7 GW: wind    -2.04 (0.27)  solar    -1.45 (0.24)
+  ERCOT load  60.0- 85.5 GW: wind   -10.22 (2.66)  solar     6.98 (3.86)
+
+9. ERCOT: the same 2SLS at the West and Houston hubs
+  price_west: wind    -2.79 (0.16)  solar    -3.56 (0.32)
+  price_houston: wind    -1.72 (0.16)  solar    -2.77 (0.30)

@@ -25,6 +25,7 @@ from where the wind and solar fleets and the load centres are.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import io
 import json
@@ -381,12 +382,22 @@ def fuel_mix_book(data: bytes, name: str, log: list[str]) -> pd.DataFrame:
     for sheet, raw in book.items():
         if sheet[:3] not in MONTHS:
             continue
-        hdr = [i for i in range(min(10, len(raw))) if {"Date", "Fuel"} <= set(raw.iloc[i].astype(str).str.strip())]
+        hdr = [
+            i
+            for i in range(min(10, len(raw)))
+            if {"Date", "Fuel"} <= set(raw.iloc[i].astype(str).str.strip()) or raw.iloc[i, 0] == "Date-Fuel"
+        ]
         if not hdr:
             log.append(f"{name} {sheet}: no header row; first rows {raw.head(3).to_numpy().tolist()}")
             continue
         df = raw.iloc[hdr[0] + 1 :].copy()
-        df.columns = [str(c).strip() for c in raw.iloc[hdr[0]]]
+        df.columns = [
+            f"{c.hour}:{c.minute:02d}" if isinstance(c, dt.time) else str(c).strip() for c in raw.iloc[hdr[0]]
+        ]
+        if "Date-Fuel" in df.columns:  # 2015 and 2016: one column "06/01/15_Wind"
+            date_fuel = df["Date-Fuel"].astype(str).str.split("_", n=1, expand=True)
+            df["Date"] = pd.to_datetime(date_fuel[0], format="%m/%d/%y", errors="coerce")
+            df["Fuel"] = date_fuel[1]
         df = df[df["Fuel"].astype(str).str.strip().isin(["Wind", "Solar"])]
         if "Settlement Type" in df.columns:
             df = df.sort_values("Settlement Type").drop_duplicates(["Date", "Fuel"], keep="last")

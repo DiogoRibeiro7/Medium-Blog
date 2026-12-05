@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy import stats
+from scipy import sparse, stats
 
 
 def as_2d(a: np.ndarray) -> np.ndarray:
@@ -23,27 +23,35 @@ def group_codes(g: np.ndarray) -> np.ndarray:
     return np.unique(np.asarray(g), return_inverse=True)[1].ravel()
 
 
-def absorb(a: np.ndarray, groups: list[np.ndarray], tol: float = 1e-9, max_iter: int = 2000) -> np.ndarray:
+def indicators(groups: list[np.ndarray]) -> sparse.csr_matrix:
+    """Sparse 0/1 matrix with one column for each level of each grouping."""
+    blocks = []
+    for g in groups:
+        c = group_codes(g)
+        n = len(c)
+        blocks.append(sparse.csr_matrix((np.ones(n), (np.arange(n), c)), shape=(n, c.max() + 1)))
+    return sparse.hstack(blocks).tocsr()
+
+
+def absorb(a: np.ndarray, groups: list[np.ndarray]) -> np.ndarray:
     """Remove the fixed effects of every grouping in ``groups`` from each column of ``a``.
 
-    Alternating projections (the method of Guimaraes and Portugal, 2010): subtract the group means of one grouping
-    after another until no grouping has a mean left larger than ``tol`` times the column's scale. With one
-    grouping this is the ordinary within transformation and ends after one pass.
+    The residuals of a least-squares regression on every group dummy, computed through the normal equations of
+    the sparse dummy matrix: the cross-product is only as large as the number of groups (about a thousand here),
+    so this is exact and fast, where alternating projections converge slowly when groupings overlap, as weeks and
+    months do.
     """
-    out = as_2d(a).copy()
-    codes = [group_codes(g) for g in groups]
-    counts = [np.bincount(c) for c in codes]
-    scale = np.maximum(np.abs(out).max(axis=0), 1.0)
-    for _ in range(max_iter):
-        worst = 0.0
-        for c, n in zip(codes, counts, strict=True):
-            for j in range(out.shape[1]):
-                means = np.bincount(c, weights=out[:, j], minlength=len(n)) / n
-                worst = max(worst, float(np.abs(means).max() / scale[j]))
-                out[:, j] -= means[c]
-        if worst < tol or len(codes) == 1:
-            return out
-    raise RuntimeError(f"fixed effects did not converge in {max_iter} sweeps (largest mean {worst:.2e})")
+    out = as_2d(a)
+    d = indicators(groups)
+    gram = (d.T @ d).toarray()
+    coef = np.linalg.lstsq(gram, d.T @ out, rcond=None)[0]
+    return out - d @ coef
+
+
+def fe_rank(groups: list[np.ndarray]) -> int:
+    """Number of independent fixed effects in ``groups`` (for the small-sample factor)."""
+    d = indicators(groups)
+    return int(np.linalg.matrix_rank((d.T @ d).toarray()))
 
 
 def residualise(a: np.ndarray, w: np.ndarray | None) -> np.ndarray:

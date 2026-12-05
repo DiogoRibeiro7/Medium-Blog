@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "The merit-order effect of wind and solar in Germany and ERCOT: instrumental variables with weather"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/merit-order-effect"
+references:
+  - type: data
+    title: "Energy-Charts API: day-ahead prices, public net generation and load, and day-ahead forecasts for Germany, 2015-2025"
+    authors:
+      - name: Fraunhofer Institute for Solar Energy Systems ISE
+    year: 2026
+    url: "https://api.energy-charts.info"
+  - type: data
+    title: "Day-ahead market prices, Germany (SMARD)"
+    authors:
+      - name: Bundesnetzagentur
+    year: 2026
+    url: "https://www.smard.de"
+  - type: data
+    title: "Historical DAM Load Zone and Hub Prices (NP4-180-ER), Fuel Mix Report and hourly native load, 2015-2025"
+    authors:
+      - name: Electric Reliability Council of Texas
+    year: 2026
+    url: "https://www.ercot.com/gridinfo"
+  - type: data
+    title: "ERA5 hourly data on single levels from 1940 to present"
+    authors:
+      - family-names: Hersbach
+        given-names: Hans
+    year: 2020
+    doi: "10.24381/cds.adbb2d47"
+  - type: data
+    title: "Open-Meteo historical weather API"
+    authors:
+      - name: Open-Meteo
+    year: 2026
+    url: "https://open-meteo.com/en/docs/historical-weather-api"

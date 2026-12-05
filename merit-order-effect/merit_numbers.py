@@ -22,7 +22,7 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 NAMES = {"de": "Germany", "tx": "ERCOT"}
 UNIT = {"de": "EUR/MWh", "tx": "USD/MWh"}
-TEMP_BIN = 2.0  # degrees C
+TEMP_KNOTS = (0.0, 8.0, 16.0, 22.0, 27.0, 31.0)  # degrees C, hinges of a piecewise-linear temperature effect
 
 
 @dataclass
@@ -47,14 +47,11 @@ def control_matrix(d: pd.DataFrame, kind: str, years: list[int]) -> list[np.ndar
             m = (yr == y).astype(float)
             cols += [load * m, load**2 * m]
     elif kind == "temp":
-        b = np.floor(d["temp"].to_numpy() / TEMP_BIN).astype(int)
-        levels = np.unique(b)
+        t = d["temp"].to_numpy()
+        basis = [t] + [np.maximum(t - k, 0.0) for k in TEMP_KNOTS]
         for y in years:
-            m = yr == y
-            for lv in levels[1:]:
-                col = ((b == lv) & m).astype(float)
-                if col.sum() > 0:
-                    cols.append(col)
+            m = (yr == y).astype(float)
+            cols += [b * m for b in basis]
     return cols
 
 
@@ -76,7 +73,7 @@ def fit(d: pd.DataFrame, s: Spec) -> ic.IVFit:
     hm = d["hour"].to_numpy() * 100 + d["month"].to_numpy()
     hd = d["hour"].to_numpy() * 10 + d["daytype"].to_numpy()
     groups = [d["week"].to_numpy(), hm, hd]
-    k_abs = sum(len(np.unique(g)) for g in groups) - 2
+    k_abs = ic.fe_rank(groups)
     arr = np.column_stack([d[s.y].to_numpy(), d[list(s.endog)].to_numpy(), *z, *w])
     a = ic.absorb(arr, groups)
     ne, nz = len(s.endog), len(z)
@@ -152,6 +149,28 @@ def main() -> None:
             "iv_temp": [ivt.get("wind"), ivt.get("solar")],
             "sw_f": iv.sw_f,
         }
+
+    print("\n2b. Pooled, with the price expressed as % of its own year's mean (coefficients in % per GW)")
+    res["pooled_rel"] = {}
+    for m, d in main_sample.items():
+        d = d.assign(price_rel=100 * d["price"] / d.groupby("year")["price"].transform("mean"))
+        rel = fit(d, Spec(y="price_rel", inst=full_inst[m]))
+        print(f"  {NAMES[m]}: wind {fmt(rel, 'wind')}  solar {fmt(rel, 'solar')}")
+        res["pooled_rel"][m] = [rel.get("wind"), rel.get("solar")]
+
+    # 2c. The first stage as a picture: wind output against the weather index, early and late
+    print("\n2c. First stage: mean wind output at two values of the weather index, 2016 and 2024")
+    res["first_stage"] = {}
+    for m, d in main_sample.items():
+        out = {}
+        for y in (2016, 2024):
+            g = d[d["year"] == y].dropna(subset=["wind", "wind_idx"])
+            q = pd.qcut(g["wind_idx"].rank(method="first"), 20, labels=False)
+            b = g.groupby(q)[["wind_idx", "wind"]].mean()
+            out[str(y)] = {"idx": b["wind_idx"].round(4).tolist(), "wind": b["wind"].round(3).tolist()}
+            lo, hi = (np.interp(x, b["wind_idx"], b["wind"]) for x in (0.05, 0.5))
+            print(f"  first stage {NAMES[m]} {y}: weather index 0.05 -> wind {lo:.1f} GW, 0.50 -> {hi:.1f} GW")
+        res["first_stage"][m] = out
 
     # 3. Year by year
     print("\n3. Year by year: OLS and 2SLS coefficients, and the 2SLS wind effect as % of the mean price")
@@ -243,38 +262,44 @@ def main() -> None:
     res["checks"]["tx_with_uri"] = uri.get("wind")
 
     # 7. Curtailment: output short of what the weather predicts, by price
-    print("\n7. Realised wind minus the wind the weather predicts (first-stage residual), by day-ahead price band")
+    print("\n7. Realised wind minus the mean output of hours with the same weather, by day-ahead price band")
+    print("   (same weather: same twentieth of the weather index within the year; in brackets, the same tenth")
+    print("   within the month and year)")
     res["shortfall"] = {}
+    bands = [-np.inf, -10, 0, 10, 20, 40, 80, np.inf]
     for m, d in main_sample.items():
-        g = d.dropna(subset=["price", "wind", "wind_idx", "solar_idx"]).copy()
-        X = np.column_stack(
-            [g["wind_idx"] * (g["year"] == y) for y in sorted(g["year"].unique())]
-            + [pd.get_dummies(g["year"]).to_numpy(float)]
-        )
-        coef, *_ = np.linalg.lstsq(X, g["wind"].to_numpy(), rcond=None)
-        g["resid"] = g["wind"].to_numpy() - X @ coef
-        bands = [-np.inf, -10, 0, 10, 20, 40, 80, np.inf]
+        g = d.dropna(subset=["price", "wind", "wind_idx"]).copy()
+        rank = g["wind_idx"].rank(method="first")
+        g["v20"] = rank.groupby(g["year"]).transform(lambda r: pd.qcut(r, 20, labels=False))
+        g["v10"] = rank.groupby([g["year"], g["month"]]).transform(lambda r: pd.qcut(r, 10, labels=False))
+        g["resid"] = g["wind"] - g.groupby(["year", "v20"])["wind"].transform("mean")
+        g["resid_m"] = g["wind"] - g.groupby(["year", "month", "v10"])["wind"].transform("mean")
         g["band"] = pd.cut(g["price"], bands, right=False)
-        tab = g.groupby("band", observed=True)["resid"].agg(["mean", "count"])
-        print(f"  {NAMES[m]}:")
+        tab = (
+            g.groupby("band", observed=True)[["resid", "resid_m"]]
+            .mean()
+            .join(g.groupby("band", observed=True).size().rename("count"))
+        )
+        neg = (g["price"] < 0).sum()
+        print(f"  {NAMES[m]}: {neg} hours with a negative price ({100 * neg / len(g):.1f}% of {len(g)})")
         rows = []
         for b, r in tab.iterrows():
-            print(f"    price in {b}: {r['count']:6.0f} hours, mean shortfall {r['mean']:+.2f} GW")
-            rows.append({"band": str(b), "hours": int(r["count"]), "resid": float(r["mean"])})
+            print(f"    price in {b}: {r['count']:6.0f} hours, shortfall {r['resid']:+.2f} GW ({r['resid_m']:+.2f})")
+            rows.append({"band": str(b), "hours": int(r["count"]), "resid": float(r["resid"])})
         res["shortfall"][m] = rows
 
     # 8. Where in the load distribution
-    print("\n8. 2SLS wind effect by load tercile within year, 2023 to 2025")
+    print("\n8. 2SLS wind effect by load quintile within year, 2023 to 2025")
     res["load_bands"] = {}
     for m, d in main_sample.items():
         g = d[d["year"] >= 2023].copy()
-        g["tercile"] = g.groupby("year")["load"].transform(lambda s: pd.qcut(s, 3, labels=False))
+        g["band"] = g.groupby("year")["load"].transform(lambda s: pd.qcut(s, 5, labels=False))
         rows = []
-        for t in range(3):
-            v = fit(g[g["tercile"] == t], Spec(inst=full_inst[m]))
-            lo, hi = g.loc[g["tercile"] == t, "load"].quantile([0.0, 1.0])
+        for t in range(5):
+            v = fit(g[g["band"] == t], Spec(inst=full_inst[m]))
+            lo, hi = g.loc[g["band"] == t, "load"].quantile([0.0, 1.0])
             print(f"  {NAMES[m]} load {lo:5.1f}-{hi:5.1f} GW: wind {fmt(v, 'wind')}  solar {fmt(v, 'solar')}")
-            rows.append({"tercile": t, "lo": float(lo), "hi": float(hi), "iv": v.get("wind"), "solar": v.get("solar")})
+            rows.append({"band": t, "lo": float(lo), "hi": float(hi), "iv": v.get("wind"), "solar": v.get("solar")})
         res["load_bands"][m] = rows
 
     # 9. ERCOT hubs
