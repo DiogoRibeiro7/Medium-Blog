@@ -9,7 +9,6 @@ on:
   push:
     branches:
       - main
-      - merit-order-effect
     paths:
       - 'merit-order-effect/**'
       - 'data_sources/merit-order-effect.json'

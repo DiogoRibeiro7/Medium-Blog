@@ -1,4 +1,4 @@
-"""Estimators for the merit-order study: fixed effects by alternating projections, OLS and two-stage least squares
+"""Estimators for the merit-order study: fixed effects by sparse normal equations, OLS and two-stage least squares
 with standard errors clustered by week, first-stage strength and the Hansen J test.
 
 Every function works on plain NumPy arrays, so the tests can check it against a reference implementation
