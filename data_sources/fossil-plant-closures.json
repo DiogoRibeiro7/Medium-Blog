@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "dataset": "fossil-plant-closures-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/eia-860-generators/metadata.yaml",
+    "external/bnetza-kraftwerksliste/metadata.yaml"
+  ],
+  "folder": "fossil-plant-closures",
+  "target": "fossil-plant-closures/.cache",
+  "retrieved": "2026-12-05",
+  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The EIA-860 files for 2011 to 2025 are all needed, because a plant whose last generator retires drops out of later files; the 2025 file is the one already pinned for wind-farm-ageing. EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its power plant list several times a year (the version parameter of the URL changes), so the 2025 and BNetzA pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null).",
+  "files": [
+    {
+      "path": "eia8602011.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602011.zip",
+      "bytes": 11051815,
+      "sha256": "f246724d305879e26cba16cae68ece7e721f622034f132328fddf692d21682a6",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2011"
+    },
+    {
+      "path": "eia8602012.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602012.zip",
+      "bytes": 12014782,
+      "sha256": "278caba46fff28753b8d964b8a053d387de3d11a1bf92c2fbb05e6b456936cad",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2012"
+    },
+    {
+      "path": "eia8602013.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602013.zip",
+      "bytes": 14408647,
+      "sha256": "654f19d965b228ef34d3914a9677a1ae5cd184217c01f18f6edc86b2b9378eb3",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2013"
+    },
+    {
+      "path": "eia8602014.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602014.zip",
+      "bytes": 15378365,
+      "sha256": "9b4dfeb589523ad069c0b54362a64b0222d2983ca4e6a819d066ca1d98e868a2",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2014"
+    },
+    {
+      "path": "eia8602015.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602015.zip",
+      "bytes": 15360751,
+      "sha256": "d93225cc01f24f8eaf4b8b447b83c2b527608391b12a573819b1b2b6e2888334",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2015"
+    },
+    {
+      "path": "eia8602016.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602016.zip",
+      "bytes": 16740095,
+      "sha256": "27d17d22b9cf0da8167579a05ae04383ba3b3432f53080af84a99427b9020124",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2016"
+    },
+    {
+      "path": "eia8602017.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602017.zip",
+      "bytes": 16181258,
+      "sha256": "da9f1a1f8528324ff47019229d0f3648efe8c5997f18449f10d6aad2daa68e5c",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2017"
+    },
+    {
+      "path": "eia8602018.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602018.zip",
+      "bytes": 18295827,
+      "sha256": "46864f69f190da9a0d1096964984219d7728b4c626c3bc8a48767507632b18df",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2018"
+    },
+    {
+      "path": "eia8602019.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602019.zip",
+      "bytes": 18767416,
+      "sha256": "6fe0d37858359c50772fbcb1a6cfca0a3fbf442423ddf4e0d33df929caa1ea7b",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2019"
+    },
+    {
+      "path": "eia8602020.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602020.zip",
+      "bytes": 19670508,
+      "sha256": "ce519fd0b02c74b8c4231dc023bf07f922ae5f2a018fcaf88914502f61aa89ea",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2020"
+    },
+    {
+      "path": "eia8602021.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602021.zip",
+      "bytes": 20114180,
+      "sha256": "ac35e582335ed5f82c1177361d6e8e82cff083ae85a5ec668815d21e0aef3ee5",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2021"
+    },
+    {
+      "path": "eia8602022.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602022.zip",
+      "bytes": 20646976,
+      "sha256": "a6f6b00f480ccfb7436804f5cb9984f27c3e0c20cfcbe9b4ed057285b5a68980",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2022"
+    },
+    {
+      "path": "eia8602023.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602023.zip",
+      "bytes": 21237983,
+      "sha256": "1447e23e608bea1523961542a90eb93ea86715067a37f211282541461049b46f",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2023"
+    },
+    {
+      "path": "eia8602024.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/archive/xls/eia8602024.zip",
+      "bytes": 22100342,
+      "sha256": "0aaae04812cd4ab87a3e346bdf93848a3cc15053fd4dc2a4cf82d2aeac95f12b",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2024"
+    },
+    {
+      "path": "eia8602025.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
+      "bytes": 23622347,
+      "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025"
+    },
+    {
+      "path": "bnetza_kraftwerksliste_2026-11-05.xlsx",
+      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste.xlsx?__blob=publicationFile&v=18",
+      "bytes": 392569,
+      "sha256": "b27a4ada1b89957b40a974d901910ac1c997e4ea4159fc3ce2ecc9c973957267",
+      "source": "Bundesnetzagentur, Kraftwerksliste (data from the Marktstammdatenregister, 5 November 2026)"
+    }
+  ],
+  "consumers": [
+    "fossil-plant-closures/fetch.py"
+  ]
+}

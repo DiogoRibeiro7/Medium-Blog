@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Coal and gas plant closures in the United States and Germany: survival analysis with left truncation"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/fossil-plant-closures"
+references:
+  - type: data
+    title: "Form EIA-860, Annual Electric Generator Report, 2011-2025"
+    authors:
+      - name: U.S. Energy Information Administration
+    year: 2026
+    url: "https://www.eia.gov/electricity/data/eia860/"
+  - type: data
+    title: "Kraftwerksliste (power plant list), data from the Marktstammdatenregister, 5 November 2026"
+    authors:
+      - name: Bundesnetzagentur
+    year: 2026
+    url: "https://www.bundesnetzagentur.de/EN/Areas/Energy/SecurityOfSupply/GeneratingCapacity/PowerPlantList/start.html"
