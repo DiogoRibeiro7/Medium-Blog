@@ -60,7 +60,15 @@ jobs:
           python electoral-fatigue-analysis/fit_baseline.py \
             --pilot "$RUNNER_TEMP/parlgov-pilot" \
             --output "$RUNNER_TEMP/parlgov-pilot/models"
-      - name: Upload validated panel, descriptive tables and model evidence
+      - name: Evaluate robustness and strictly forward validation
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python electoral-fatigue-analysis/robustness.py \
+            --pilot "$RUNNER_TEMP/parlgov-pilot" \
+            --output "$RUNNER_TEMP/parlgov-pilot/robustness"
+      - name: Upload validated panel, models and robustness evidence
         uses: actions/upload-artifact@v4
         with:
           name: parlgov-pilot-panel
