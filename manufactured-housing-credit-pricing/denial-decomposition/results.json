@@ -1,0 +1,222 @@
+{
+  "unc_period": "2018–2019 pooled",
+  "unc_raw_denial_pct": {
+    "site_built": 7.420878,
+    "mh_mortgage": 39.94017,
+    "chattel": 64.093996
+  },
+  "chattel_minus_baseline": {
+    "mh_mortgage": {
+      "size": {
+        "raw_gap_pp": 24.153827,
+        "within_stratum_component_pp": 21.499759,
+        "composition_component_pp": 2.654068,
+        "a_common_weight_rate_pct": 63.513661,
+        "b_common_weight_rate_pct": 42.013902,
+        "strata": {
+          "at_least_150k": {
+            "a_rate_pct": 59.014723,
+            "b_rate_pct": 25.937703,
+            "a_weight_pct": 3.221005,
+            "b_weight_pct": 25.336097,
+            "a_applications": 8830,
+            "b_applications": 49376
+          },
+          "under_150k": {
+            "a_rate_pct": 64.263045,
+            "b_rate_pct": 44.691701,
+            "a_weight_pct": 96.778995,
+            "b_weight_pct": 74.663903,
+            "a_applications": 265308,
+            "b_applications": 145508
+          }
+        }
+      },
+      "agency": {
+        "raw_gap_pp": 24.153827,
+        "within_stratum_component_pp": 8.818224,
+        "composition_component_pp": 15.335603,
+        "a_common_weight_rate_pct": 55.704451,
+        "b_common_weight_rate_pct": 46.886227,
+        "strata": {
+          "conventional": {
+            "a_rate_pct": 64.38779,
+            "b_rate_pct": 54.072245,
+            "a_weight_pct": 99.398113,
+            "b_weight_pct": 64.420373,
+            "a_applications": 272488,
+            "b_applications": 125545
+          },
+          "fha": {
+            "a_rate_pct": 14.020029,
+            "b_rate_pct": 14.02762,
+            "a_weight_pct": 0.509962,
+            "b_weight_pct": 27.606679,
+            "a_applications": 1398,
+            "b_applications": 53801
+          },
+          "usda": {
+            "a_rate_pct": 50,
+            "b_rate_pct": 32.140446,
+            "a_weight_pct": 0.007296,
+            "b_weight_pct": 0.759939,
+            "a_applications": 20,
+            "b_applications": 1481
+          },
+          "va": {
+            "a_rate_pct": 21.982759,
+            "b_rate_pct": 13.7227,
+            "a_weight_pct": 0.084629,
+            "b_weight_pct": 7.213009,
+            "a_applications": 232,
+            "b_applications": 14057
+          }
+        }
+      }
+    },
+    "site_built": {
+      "size": {
+        "raw_gap_pp": 56.673119,
+        "within_stratum_component_pp": 53.758395,
+        "composition_component_pp": 2.914724,
+        "a_common_weight_rate_pct": 62.309805,
+        "b_common_weight_rate_pct": 8.55141,
+        "strata": {
+          "at_least_150k": {
+            "a_rate_pct": 59.014723,
+            "b_rate_pct": 6.463519,
+            "a_weight_pct": 3.221005,
+            "b_weight_pct": 71.211929,
+            "a_applications": 8830,
+            "b_applications": 4181066
+          },
+          "under_150k": {
+            "a_rate_pct": 64.263045,
+            "b_rate_pct": 9.789059,
+            "a_weight_pct": 96.778995,
+            "b_weight_pct": 28.788071,
+            "a_applications": 265308,
+            "b_applications": 1690234
+          }
+        }
+      },
+      "agency": {
+        "raw_gap_pp": 56.673119,
+        "within_stratum_component_pp": 48.235208,
+        "composition_component_pp": 8.43791,
+        "a_common_weight_rate_pct": 55.032933,
+        "b_common_weight_rate_pct": 6.797725,
+        "strata": {
+          "conventional": {
+            "a_rate_pct": 64.38779,
+            "b_rate_pct": 6.152228,
+            "a_weight_pct": 99.398113,
+            "b_weight_pct": 59.164086,
+            "a_applications": 272488,
+            "b_applications": 3473701
+          },
+          "fha": {
+            "a_rate_pct": 14.020029,
+            "b_rate_pct": 10.485212,
+            "a_weight_pct": 0.509962,
+            "b_weight_pct": 26.266602,
+            "a_applications": 1398,
+            "b_applications": 1542191
+          },
+          "usda": {
+            "a_rate_pct": 50,
+            "b_rate_pct": 9.943965,
+            "a_weight_pct": 0.007296,
+            "b_weight_pct": 3.541039,
+            "a_applications": 20,
+            "b_applications": 207905
+          },
+          "va": {
+            "a_rate_pct": 21.982759,
+            "b_rate_pct": 6.118273,
+            "a_weight_pct": 0.084629,
+            "b_weight_pct": 11.028273,
+            "a_applications": 232,
+            "b_applications": 647503
+          }
+        }
+      }
+    }
+  },
+  "pricing_benchmarks_not_harmonized": [
+    {
+      "year": 2019,
+      "source": "CFPB",
+      "rates": {
+        "site_built": 4.1,
+        "mh_mortgage": 4.9,
+        "chattel": 8.6
+      },
+      "chattel_minus_mh_pp": 3.7
+    },
+    {
+      "year": 2021,
+      "source": "GAO",
+      "rates": {
+        "site_built": 3,
+        "mh_mortgage": 3.5,
+        "chattel": 7.75
+      },
+      "chattel_minus_mh_pp": 4.25
+    },
+    {
+      "year": 2022,
+      "source": "Urban Institute",
+      "rates": {
+        "site_built": 5,
+        "mh_mortgage": 5.5,
+        "chattel": 8
+      },
+      "chattel_minus_mh_pp": 2.5
+    }
+  ],
+  "gao_2021_reported_denial_pct": {
+    "site_built": 7,
+    "mh_mortgage": 31,
+    "chattel": 50
+  },
+  "pew_2021_completed_denial_pct": {
+    "chattel": 64,
+    "mh_mortgage": 40,
+    "site_built": 7
+  },
+  "urban_2022_reported_denial_pct": {
+    "site_built": 10.4,
+    "mh_mortgage": 43,
+    "chattel": 65.5
+  },
+  "urban_2022_known_mh_chattel_share_pct": 42.205637,
+  "urban_2022_top10_share_pct": {
+    "site_built": 23.7,
+    "mh_mortgage": 33,
+    "chattel": 86.6
+  },
+  "urban_2022_top10_hhi_floor": {
+    "site_built": 55.93225,
+    "mh_mortgage": 108.57025,
+    "chattel": 749.09025
+  },
+  "urban_2022_portfolio_share_pct": {
+    "chattel": 79.4,
+    "mh_mortgage": 30.4
+  },
+  "urban_2022_gse_federal_channel_share_pct": {
+    "chattel": 0.9,
+    "mh_mortgage": 67.5
+  },
+  "cfpb_2019_refinance_originations_share_pct": {
+    "site_built": 44.2,
+    "mh_mortgage": 30.8,
+    "chattel": 3.4
+  },
+  "cfpb_2019_conventional_not_sold_share_pct": {
+    "site_built": 15.9,
+    "mh_mortgage": 24.6,
+    "chattel": 80.9
+  }
+}

@@ -47,6 +47,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Reproduce marginal denial decomposition offline
+        run: python denial_decomposition.py --check --figures figures/denial-decomposition
+      - name: Upload denial decomposition evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufactured-housing-denial-decomposition
+          path: |
+            manufactured-housing-credit-pricing/denial-decomposition/results.json
+            manufactured-housing-credit-pricing/figures/denial-decomposition/*.png
+          if-no-files-found: error
+          retention-days: 30
+
   pilot:
     # External access is blocked. Require an explicit attempt, not a
     # misleading automatic pass or repeated requests after a 403.
