@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "dataset": "world-bank-portugal-gdp-history-2026-12-05",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4cc241bb7dbe0f9bb9ba752faac351393315d189",
+  "record": "datasets/world-bank-portugal-gdp-history-2026-12-05/metadata.yaml",
+  "folder": "portugal-gdp-population-revision-precision",
+  "target": "portugal-gdp-population-revision-precision/data/world-bank-portugal-gdp-history-2026-12-05",
+  "retrieved": "2026-12-05",
+  "note": "Eight World Bank WDI API responses for Portugal (GDP, deflator, population and labour history), stored in the data registry and read at a fixed commit.",
+  "files": [
+    {
+      "path": "raw/SP.POP.TOTL.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/SP.POP.TOTL.json",
+      "bytes": 13066,
+      "sha256": "301aebe5e45d5f4581e3571ec543bce18af9907f4b413517fdfec19495626df2"
+    },
+    {
+      "path": "raw/NY.GDP.MKTP.CN.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/NY.GDP.MKTP.CN.json",
+      "bytes": 13557,
+      "sha256": "a1518d9d3ac3435334e43e98a7398a91a69860b566f791769caacddd50775629"
+    },
+    {
+      "path": "raw/NY.GDP.MKTP.CD.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/NY.GDP.MKTP.CD.json",
+      "bytes": 13820,
+      "sha256": "48898638ee9bf4e10d9d2015521d5d2e4f4b658ddcbb0b596a95def0a15b235a"
+    },
+    {
+      "path": "raw/NY.GDP.MKTP.KD.ZG.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/NY.GDP.MKTP.KD.ZG.json",
+      "bytes": 14288,
+      "sha256": "9f27388398a9fedcde53919632c572b660c042194c2a5f22d024186ec2e2eef8"
+    },
+    {
+      "path": "raw/NY.GDP.DEFL.KD.ZG.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/NY.GDP.DEFL.KD.ZG.json",
+      "bytes": 15133,
+      "sha256": "f5c07ed129eab59084e65d453513528fb88a74d487e2064f1324af4994881b9e"
+    },
+    {
+      "path": "raw/SL.UEM.TOTL.ZS.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/SL.UEM.TOTL.ZS.json",
+      "bytes": 16367,
+      "sha256": "890be2a05de6db12b08d5e6bae884ccf3c39800b8adb3a808c4ebd4a39002061"
+    },
+    {
+      "path": "raw/SL.TLF.TOTL.IN.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/SL.TLF.TOTL.IN.json",
+      "bytes": 13204,
+      "sha256": "3aba0b67f11dc68c3ce07e3d0ef1d05bd059545f7cfeaca178de56b3660a7217"
+    },
+    {
+      "path": "raw/SP.POP.1564.TO.ZS.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/world-bank-portugal-gdp-history-2026-12-05/raw/SP.POP.1564.TO.ZS.json",
+      "bytes": 15862,
+      "sha256": "0bde11972e0bf017e4e87223f73fca2462917b72ffb5faaecbcbe7886e28d285"
+    }
+  ],
+  "consumers": [
+    "portugal-gdp-population-revision-precision/fetch.py",
+    "portugal-gdp-population-revision-precision/inputs.py"
+  ]
+}

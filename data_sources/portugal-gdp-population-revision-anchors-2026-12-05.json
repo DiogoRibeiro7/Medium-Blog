@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "dataset": "portugal-gdp-population-revision-anchors-2026-12-05",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4cc241bb7dbe0f9bb9ba752faac351393315d189",
+  "record": "datasets/portugal-gdp-population-revision-anchors-2026-12-05/metadata.yaml",
+  "folder": "portugal-gdp-population-revision-precision",
+  "target": "portugal-gdp-population-revision-precision/data/portugal-gdp-population-revision-anchors-2026-12-05",
+  "retrieved": "2026-12-05",
+  "note": "Three hand-compiled tables with a source per row: declared remuneration per job (INE), official anchors, and rebenchmarking episodes. Byte for byte the curated inputs of DiogoRibeiro7/portugal-gdp-bayesian-revision at aa85afc.",
+  "files": [
+    {
+      "path": "raw/declared_remuneration_per_job.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/portugal-gdp-population-revision-anchors-2026-12-05/raw/declared_remuneration_per_job.csv",
+      "bytes": 2328,
+      "sha256": "98c08a24135c07207783c863864f5e8417310f07f4aef1659a34d71e97b6ffd4"
+    },
+    {
+      "path": "raw/anchors.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/portugal-gdp-population-revision-anchors-2026-12-05/raw/anchors.csv",
+      "bytes": 3179,
+      "sha256": "3d24355c080f90947f10cbf3cc9e81283c917d8d62aa819b85a47621e46e4c85"
+    },
+    {
+      "path": "raw/rebenchmark_episodes.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/portugal-gdp-population-revision-anchors-2026-12-05/raw/rebenchmark_episodes.csv",
+      "bytes": 2486,
+      "sha256": "7b1a1de019d5aba8873f63a813fb954e1b8ac23d7d086dcd8957c5d1effbb485"
+    }
+  ],
+  "consumers": [
+    "portugal-gdp-population-revision-precision/fetch.py",
+    "portugal-gdp-population-revision-precision/inputs.py"
+  ]
+}
