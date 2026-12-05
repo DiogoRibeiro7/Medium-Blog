@@ -4,11 +4,17 @@ Reproduction code for Part 6 of the series *Public Investment, Debt and the Rule
 
 ```bash
 pip install -r requirements.txt
-python fetch.py        # downloads and verifies the pinned registry files into data/
+# Configure the pinned platform client and private mirror (see ../docs/research-inputs.md).
+python fetch.py --backend r2  # resolves pinned inputs from the shared platform cache or R2
 python analysis.py     # prints every number the article quotes; output.txt is the reference run (about a minute)
 python figures.py      # draws publication_figures/fig1 ... fig7
 python -m unittest discover -s tests
 ```
+
+Use the [shared research input setup](../docs/research-inputs.md) before running
+`fetch.py`. The default backend is offline; explicit `--backend r2` fills
+missing objects from the private registry mirror. Public CI uses its separate
+verified public-registry cache, never an upstream provider.
 
 ## Inputs
 

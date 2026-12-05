@@ -8,11 +8,17 @@ The essay tells the history of New York club culture from the closing of the Par
 
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the seven pinned files into data/
+# Configure the pinned platform client and private mirror (see ../docs/research-inputs.md).
+python fetch.py --backend r2  # resolves pinned inputs from the shared platform cache or R2
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig3
 ```
+
+Use the [shared research input setup](../docs/research-inputs.md) before running
+`fetch.py`. The default backend is offline; explicit `--backend r2` fills
+missing objects from the private registry mirror. Public CI uses its separate
+verified public-registry cache, never an upstream provider.
 
 `output.txt` is the committed reference output, and every number in the article is in it. The workflow `.github/workflows/new-york-dance-clubs.yml` reruns everything and checks that `output.txt` is unchanged.
 
