@@ -1,0 +1,100 @@
+seed 20261206; held-out months 12; fitness prior grid [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0]
+degree bins [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200, 300, 500]; age bins (months) [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 19, 25, 31, 37, 49, 61, 73, 85, 97, 121]
+
+== Months from identifiers against the SNAP dates file
+hep-ph: 34546 papers, 30558 with a date in the file; month from identifier equals the dated month for 0.9884, within one month for 0.9958
+hep-th: the file's identifiers cover 8326 of 27770 papers (numbers shared with HEP-PH papers), so it is not a HEP-TH dates file; HEP-TH months come from identifiers only
+
+== Simulations: 10 networks per scenario, 120 months, 60 to 120 new papers a month, Poisson(10) references
+aging exp(-age / 30) in every scenario
+-- rich-get-richer: true alpha 1.0, fitness none (0)
+   papers 10800, citations per network 107469.400 (sd 225.356)
+   uniform              held-out gain per citation 0.000 (sd 0.000)
+   degree               held-out gain per citation 0.119 (sd 0.012), alpha 0.738 (sd 0.004)
+   degree+age           held-out gain per citation 0.437 (sd 0.012), alpha 0.986 (sd 0.003)
+   fitness+age          held-out gain per citation 0.414 (sd 0.010), chosen s median 2 (range 2 to 2)
+   degree+fitness+age   held-out gain per citation 0.438 (sd 0.012), alpha 0.864 (sd 0.077), chosen s median 12 (range 8 to 256)
+                        alpha by s (training fits): s 2: 0.35 (-0.0162), s 4: 0.66 (-0.0012), s 8: 0.81 (-0.0001), s 16: 0.89 (-0.0001), s 32: 0.93 (-0.0002), s 64: 0.96 (-0.0003), s 128: 0.97 (-0.0004), s 256: 0.98 (-0.0005)
+   best held-out model: degree+age 1, degree+fitness+age 9
+-- fit-get-richer, gamma: true alpha 0.0, fitness gamma (1)
+   papers 10800, citations per network 107504.700 (sd 245.933)
+   uniform              held-out gain per citation 0.000 (sd 0.000)
+   degree               held-out gain per citation 0.006 (sd 0.003), alpha 0.256 (sd 0.008)
+   degree+age           held-out gain per citation 0.669 (sd 0.018), alpha 0.900 (sd 0.004)
+   fitness+age          held-out gain per citation 0.596 (sd 0.016), chosen s median 2 (range 2 to 2)
+   degree+fitness+age   held-out gain per citation 0.672 (sd 0.017), alpha 0.774 (sd 0.039), chosen s median 32 (range 16 to 64)
+                        alpha by s (training fits): s 2: -0.01 (-0.0777), s 4: 0.35 (-0.0175), s 8: 0.56 (-0.0044), s 16: 0.69 (-0.0007), s 32: 0.78 (-0.0001), s 64: 0.83 (-0.0007), s 128: 0.86 (-0.0015), s 256: 0.88 (-0.0022)
+   best held-out model: degree+fitness+age 10
+   correlation of estimated and true log fitness 0.641 (sd 0.034)
+-- fit-get-richer, lognormal: true alpha 0.0, fitness lognormal (1)
+   papers 10800, citations per network 107422.300 (sd 368.032)
+   uniform              held-out gain per citation 0.000 (sd 0.000)
+   degree               held-out gain per citation 0.038 (sd 0.010), alpha 0.422 (sd 0.016)
+   degree+age           held-out gain per citation 0.749 (sd 0.024), alpha 0.968 (sd 0.005)
+   fitness+age          held-out gain per citation 0.664 (sd 0.018), chosen s median 2 (range 2 to 2)
+   degree+fitness+age   held-out gain per citation 0.753 (sd 0.023), alpha 0.846 (sd 0.026), chosen s median 32 (range 32 to 64)
+                        alpha by s (training fits): s 2: 0.06 (-0.0898), s 4: 0.39 (-0.0245), s 8: 0.60 (-0.0073), s 16: 0.73 (-0.0015), s 32: 0.82 (-0.0000), s 64: 0.88 (-0.0004), s 128: 0.92 (-0.0013), s 256: 0.94 (-0.0021)
+   best held-out model: degree+fitness+age 10
+   correlation of estimated and true log fitness 0.682 (sd 0.030)
+-- both: true alpha 0.5, fitness gamma (2)
+   papers 10800, citations per network 107391.600 (sd 308.589)
+   uniform              held-out gain per citation 0.000 (sd 0.000)
+   degree               held-out gain per citation 0.081 (sd 0.008), alpha 0.497 (sd 0.017)
+   degree+age           held-out gain per citation 0.600 (sd 0.011), alpha 0.967 (sd 0.007)
+   fitness+age          held-out gain per citation 0.531 (sd 0.008), chosen s median 2 (range 2 to 2)
+   degree+fitness+age   held-out gain per citation 0.608 (sd 0.011), alpha 0.815 (sd 0.006), chosen s median 16 (range 16 to 16)
+                        alpha by s (training fits): s 2: 0.29 (-0.0415), s 4: 0.56 (-0.0085), s 8: 0.71 (-0.0014), s 16: 0.81 (+0.0000), s 32: 0.87 (-0.0008), s 64: 0.90 (-0.0024), s 128: 0.93 (-0.0042), s 256: 0.94 (-0.0058)
+   best held-out model: degree+fitness+age 10
+   correlation of estimated and true log fitness 0.653 (sd 0.005)
+
+== hep-ph: 34546 papers, 421578 citations in the file, 414748 to an earlier month kept, 5215 within the same month and 1615 to a later month dropped; months 1992-03 to 2003-02
+   largest in-degree 845; share of papers never cited (kept citations) 0.1929
+   power-law tail of citations received: gamma 3.443 above k_min 92 (563 papers, 0.0202 of cited papers), KS distance 0.0220
+   held-out months 2002-03 to 2003-02: 75185 citations, 32324 candidate papers per citation on average
+   uniform              held-out log-likelihood per citation -10.3829, gain +0.0000, effective candidates 32303
+                        converged in 2 iterations, likelihood monotone: True
+   degree               held-out log-likelihood per citation -9.9276, gain +0.4553, effective candidates 20487
+                        alpha 0.768 over 23 degree bins up to k = 586; A(0)/A(1) 0.762
+                        converged in 5 iterations, likelihood monotone: True
+   degree+age           held-out log-likelihood per citation -9.5301, gain +0.8528, effective candidates 13769
+                        alpha 1.124 over 23 degree bins up to k = 586; A(0)/A(1) 0.419
+                        aging kernel highest in the age bin starting at 1 month(s)
+                        converged in 16 iterations, likelihood monotone: True
+   fitness+age          held-out log-likelihood per citation -9.6465, gain +0.7364, effective candidates 15467, s 2
+                        aging kernel highest in the age bin starting at 5 month(s)
+                        sd of log fitness 1.205; correlation of log fitness with log(1 + citations) 0.847
+                        converged in 102 iterations, likelihood monotone: True
+   degree+fitness+age   held-out log-likelihood per citation -9.5028, gain +0.8801, effective candidates 13397, s 8
+                        alpha by s (training fits, held-out score minus the best): s 2: 0.50 (-0.0269), s 4: 0.72 (-0.0034), s 8: 0.86 (+0.0000), s 16: 0.96 (-0.0016), s 32: 1.02 (-0.0057), s 64: 1.07 (-0.0107), s 128: 1.09 (-0.0157), s 256: 1.11 (-0.0199)
+                        alpha 0.870 over 23 degree bins up to k = 586; A(0)/A(1) 0.454
+                        aging kernel highest in the age bin starting at 1 month(s)
+                        sd of log fitness 0.272; correlation of log fitness with log(1 + citations) 0.738
+                        converged in 43 iterations, likelihood monotone: True
+   first half of the months (1992-01 to 1997-08): alpha degree only 0.785, degree+fitness+age 0.808
+   second half of the months (1997-09 to 2003-02): alpha degree only 0.772, degree+fitness+age 0.945
+
+== hep-th: 27770 papers, 352807 citations in the file, 344526 to an earlier month kept, 7338 within the same month and 943 to a later month dropped; months 1992-01 to 2003-04
+   largest in-degree 2414; share of papers never cited (kept citations) 0.1767
+   power-law tail of citations received: gamma 2.671 above k_min 51 (1308 papers, 0.0572 of cited papers), KS distance 0.0270
+   held-out months 2002-05 to 2003-04: 61158 citations, 26027 candidate papers per citation on average
+   uniform              held-out log-likelihood per citation -10.1663, gain +0.0000, effective candidates 26011
+                        converged in 2 iterations, likelihood monotone: True
+   degree               held-out log-likelihood per citation -9.6262, gain +0.5400, effective candidates 15157
+                        alpha 0.875 over 23 degree bins up to k = 873; A(0)/A(1) 1.135
+                        converged in 6 iterations, likelihood monotone: True
+   degree+age           held-out log-likelihood per citation -9.0166, gain +1.1497, effective candidates 8239
+                        alpha 1.093 over 23 degree bins up to k = 873; A(0)/A(1) 0.411
+                        aging kernel highest in the age bin starting at 1 month(s)
+                        converged in 16 iterations, likelihood monotone: True
+   fitness+age          held-out log-likelihood per citation -9.1965, gain +0.9697, effective candidates 9863, s 2
+                        aging kernel highest in the age bin starting at 1 month(s)
+                        sd of log fitness 1.207; correlation of log fitness with log(1 + citations) 0.903
+                        converged in 91 iterations, likelihood monotone: True
+   degree+fitness+age   held-out log-likelihood per citation -8.9943, gain +1.1719, effective candidates 8057, s 16
+                        alpha by s (training fits, held-out score minus the best): s 2: 0.47 (-0.0478), s 4: 0.67 (-0.0117), s 8: 0.79 (-0.0019), s 16: 0.88 (+0.0000), s 32: 0.95 (-0.0022), s 64: 1.00 (-0.0060), s 128: 1.04 (-0.0101), s 256: 1.06 (-0.0137)
+                        alpha 0.871 over 23 degree bins up to k = 873; A(0)/A(1) 0.431
+                        aging kernel highest in the age bin starting at 1 month(s)
+                        sd of log fitness 0.180; correlation of log fitness with log(1 + citations) 0.687
+                        converged in 39 iterations, likelihood monotone: True
+   first half of the months (1992-01 to 1997-08): alpha degree only 1.006, degree+fitness+age 0.928
+   second half of the months (1997-09 to 2003-04): alpha degree only 0.865, degree+fitness+age 0.927

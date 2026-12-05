@@ -3710,5 +3710,27 @@
    "name": "eq07",
    "tex": "\\operatorname{SE}(A)^2 = \\frac{A(1-A) + (n_1 - 1)\\left(Q_1 - A^2\\right) + (n_0 - 1)\\left(Q_2 - A^2\\right)}{n_1\\, n_0}, \\qquad Q_1 = \\frac{A}{2 - A}, \\quad Q_2 = \\frac{2A^2}{1 + A}"
   }
+ ],
+ "ml-and-statistical-methods/preferential-attachment-citations": [
+  {
+   "name": "eq01",
+   "tex": "\\Pi(k_i) = \\frac{k_i}{\\sum_j k_j}"
+  },
+  {
+   "name": "eq02",
+   "tex": "P(k) = \\frac{2m(m+1)}{k(k+1)(k+2)} \\;\\approx\\; 2m^2 k^{-3}"
+  },
+  {
+   "name": "eq03",
+   "tex": "\\lambda(t \\mid k) = \\frac{k + a}{b + t}"
+  },
+  {
+   "name": "eq04",
+   "tex": "P(\\text{paper } j \\text{ is cited} \\mid \\text{month } t) = \\frac{A(k_{jt})\\, R(a_{jt})\\, \\eta_j}{\\sum_{l} A(k_{lt})\\, R(a_{lt})\\, \\eta_l}"
+  },
+  {
+   "name": "eq05",
+   "tex": "A_b \\leftarrow \\frac{\\text{citations received by papers in bin } b}{\\sum_t m_t \\,\\dfrac{\\sum_{j \\in b} R(a_{jt})\\, \\eta_j}{\\sum_l A(k_{lt})\\, R(a_{lt})\\, \\eta_l}}"
+  }
  ]
 }
