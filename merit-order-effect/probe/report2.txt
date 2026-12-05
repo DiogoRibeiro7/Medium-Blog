@@ -1,0 +1,76 @@
+EIA930 2019 Jan_Jun: 200, 43369791 bytes, sha 02548d6bc49f3cff (first probe 02548d6bc49f3cff), last-modified Sat, 05 Dec 2026 15:40:47 GMT
+
+## https://www.ercot.com/gridinfo/generation: 200
+  https://www.ercot.com/files/docs/2007/04/23/historical_generation_scheduled_by_zone.zip
+  https://www.ercot.com/files/docs/2014/01/16/resource_mod.zip
+  https://www.ercot.com/files/docs/2021/03/10/FuelMixReport_PreviousYears.zip
+  https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx
+  https://www.ercot.com/files/docs/2026/02/09/IntGenbyFuel2026.xlsx
+
+## https://www.ercot.com/gridinfo/load/load_hist: 200
+  https://www.ercot.com/files/docs/2002/12/11/1999ferc714.zip
+  https://www.ercot.com/files/docs/2002/12/11/97frc714.zip
+  https://www.ercot.com/files/docs/2002/12/11/ferc714.zip
+  https://www.ercot.com/files/docs/2004/07/26/erceei97.xls
+  https://www.ercot.com/files/docs/2005/11/10/2000ferc714.zip
+  https://www.ercot.com/files/docs/2015/10/22/2002_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2003_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2004_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2005_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2006_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2007_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2008_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2009_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2010_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2011_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2012_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2013_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2015/10/22/2014_ercot_hourly_load_data.xls
+  https://www.ercot.com/files/docs/2016/01/07/native_load_2015.xls
+  https://www.ercot.com/files/docs/2017/01/10/native_Load_2016.zip
+  https://www.ercot.com/files/docs/2018/01/09/native_load_2017.zip
+  https://www.ercot.com/files/docs/2019/01/07/native_load_2018.zip
+  https://www.ercot.com/files/docs/2020/01/09/Native_Load_2019.zip
+  https://www.ercot.com/files/docs/2021/01/12/Native_Load_2020.zip
+  https://www.ercot.com/files/docs/2021/11/12/Native_Load_2021.zip
+  https://www.ercot.com/files/docs/2022/02/08/Native_Load_2022.zip
+  https://www.ercot.com/files/docs/2023/02/09/Native_Load_2023.zip
+  https://www.ercot.com/files/docs/2024/02/06/Native_Load_2024.zip
+  https://www.ercot.com/files/docs/2025/02/11/Native_Load_2025.zip
+  https://www.ercot.com/files/docs/2026/02/10/Native_Load_2026.zip
+
+FuelMixReport_PreviousYears.zip: 200, 50971482 bytes
+  IntGenByFuel2007.xls 4137472
+  IntGenByFuel2008.xls 4180480
+  IntGenByFuel2009.xls 5576192
+  IntGenByFuel2010.xls 6166528
+  IntGenByFuel2011.xls 5382656
+  IntGenByFuel2012.xls 5960704
+  IntGenByFuel2013.xls 5943296
+  IntGenByFuel2014.xls 5816832
+  IntGenByFuel2015.xls 5730304
+  IntGenByFuel2016.xlsx 3576866
+  IntGenbyFuel2017.xlsx 2642780
+  IntGenbyFuel2018.xlsx 2654741
+  IntGenbyFuel2019.xlsx 2660630
+  IntGenbyFuel2020.xlsx 3518538
+  IntGenbyFuel2021.xlsx 3508657
+  IntGenbyFuel2022.xlsx 2948586
+  IntGenbyFuel2023.xlsx 2963156
+  IntGenbyFuel2024.xlsx 2991488
+generation?year=2021: 200 ['https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx', 'https://www.ercot.com/files/docs/2026/02/09/IntGenbyFuel2026.xlsx']
+generation?year=2022: 200 ['https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx', 'https://www.ercot.com/files/docs/2026/02/09/IntGenbyFuel2026.xlsx']
+generation?year=2023: 200 ['https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx', 'https://www.ercot.com/files/docs/2026/02/09/IntGenbyFuel2026.xlsx']
+generation?year=2024: 200 ['https://www.ercot.com/files/docs/2025/02/07/IntGenbyFuel2025.xlsx', 'https://www.ercot.com/files/docs/2026/02/09/IntGenbyFuel2026.xlsx']
+IntGenbyFuel2025.xlsx: 200, 3048958 bytes, sha bb534618700ff350
+  sheets ['Disclaimer', 'Summary', 'data_Summary_1', 'data_Summary_2', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  (None, None, None, None, None, None, None, None)
+  (None, None, None, None, None, None, None, None)
+  (None, None, None, None, None, None, None, None)
+  (None, None, None, None, None, None, None, None)
+EC wind_onshore forecast 2015: 200, 35036 stamps, 35036 values, keys ['unix_seconds', 'forecast_values', 'production_type', 'forecast_type', 'deprecated']
+EC wind_onshore forecast 2016: 200, 35136 stamps, 35136 values, keys ['unix_seconds', 'forecast_values', 'production_type', 'forecast_type', 'deprecated']
+EC wind_onshore forecast 2018: 200, 35040 stamps, 35040 values, keys ['unix_seconds', 'forecast_values', 'production_type', 'forecast_type', 'deprecated']
+OM 2016: 200, 276314 bytes, 0.9s, b'2016-12-31T20:00,8.59,0.0,1.3\n2016-12-31T21:00,8.59,0.0,1.6\n2016-12-31T22:00,8.29,0.0,1.7\n2016-12-31T23:00,8.20,0.0,2.0\n'
+OM 2020: 200, 276121 bytes, 1.0s, b'2020-12-31T20:00,5.90,0.0,1.6\n2020-12-31T21:00,6.11,0.0,1.0\n2020-12-31T22:00,5.53,0.0,1.5\n2020-12-31T23:00,5.15,0.0,1.1\n'
+OM 2024: 200, 276713 bytes, 0.9s, b'4-12-31T20:00,9.91,0.0,2.0\n2024-12-31T21:00,10.36,0.0,2.3\n2024-12-31T22:00,10.32,0.0,2.5\n2024-12-31T23:00,11.24,0.0,2.4\n'
