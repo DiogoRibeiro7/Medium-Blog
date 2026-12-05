@@ -1,5 +1,5 @@
 Subgroup analysis and multiple comparisons in the Tennessee STAR class-size experiment
-seed 20261205; 1000 relabellings, 500 splits, 100 planted-effect runs per size
+seed 20261205; 1000 classroom relabellings, 200 child relabellings, 500 splits, 100 planted-effect runs per size
 
 == Data: 6325 kindergarten entrants in 79 schools, 1900 in small classes; 323 classrooms reconstructed, 126 of them small
    effect of a small class (school fixed effects, SE clustered by school), in control-group SDs:
@@ -71,6 +71,13 @@ seed 20261205; 1000 relabellings, 500 splits, 100 planted-effect runs per size
    p-values below 0.05: observed 67, null 5th-95th 32-122; above 0.95: observed 76, null 5th-95th 52-88
    most outcomes at p < 0.05 in one direction for a single subgroup: null median 4, share of draws with at least 4: 0.711
    significantly positive subgroup effects: null mean 629, 5th-95th 410-835
+
+== Children relabelled one by one within each school instead of classrooms (200 draws)
+   Black: SD of the difference, mean over the eight scores: children 0.068, classrooms 0.088, reported SE 0.111
+       average over the eight scores +0.117: permutation p children 0.015, classrooms 0.061
+   free lunch: SD of the difference, mean over the eight scores: children 0.064, classrooms 0.069, reported SE 0.086
+       average over the eight scores +0.043: permutation p children 0.340, classrooms 0.403
+   interaction tests at p < 0.05 per search: children median 74, 5th-95th 37-129; largest |t| 95th percentile 4.77
 
 == Empirical Bayes (DerSimonian-Laird) across all subgroups, by outcome:
    reading, kindergarten  194 subgroups, mean +0.190, tau 0.000; raw -0.385 to +0.815, shrunk +0.190 to +0.190

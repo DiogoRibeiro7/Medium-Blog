@@ -68,6 +68,7 @@ MIN_SCHOOLS = 10  # schools in which the subgroup has students in both arms (5 i
 MIN_SCHOOLS_HALF = 5
 N_PERM = 1000
 N_SPLIT = 500
+N_CHILD = 200  # null draws that relabel children one by one, for comparison with the classroom relabelling
 N_POWER = 100
 PLANTED = (0.10, 0.20)
 TOP_PICKS = 5
@@ -583,6 +584,29 @@ def consistent_outcomes(d: np.ndarray, p: np.ndarray) -> np.ndarray:
     return np.maximum((hit & (d > 0)).sum(axis=1), (hit & (d < 0)).sum(axis=1))
 
 
+def permute_children(rng: np.random.Generator, study: Study) -> np.ndarray:
+    """Relabel the children within each school one by one, ignoring their classrooms (the wrong null)."""
+    out = study.treat.copy()
+    for s in range(study.n_schools):
+        rows = np.flatnonzero(study.school == s)
+        out[rows] = study.treat[rng.permutation(rows)]
+    return out
+
+
+def run_child_permutation(task: tuple[int, tuple[float, ...]]) -> dict:
+    """The constant-effect world built by relabelling children instead of classrooms."""
+    rep, tau = task
+    study = _study()
+    rng = np.random.default_rng(np.random.SeedSequence([SEED, 4, rep]))
+    t = permute_children(rng, study)
+    inter = interactions(study, t, null_outcomes(study, np.array(tau), t))
+    return {
+        "naive": int(np.nansum(inter["p"] < 0.05)),
+        "max_abs_t": float(np.nanmax(np.abs(inter["t"]))),
+        "krueger_d": inter["d"][krueger_cells(study)].tolist(),
+    }
+
+
 def krueger_cells(study: Study) -> list[int]:
     """Indices of the one-way cells for Black students and students on free lunch, in that order."""
     out = []
@@ -867,6 +891,34 @@ def _section_null(real: dict, perms: list[dict]) -> None:
     )
 
 
+def _section_children(real: dict, perms: list[dict], children: list[dict]) -> None:
+    d_se, d = np.array(real["d_se"], dtype=float), np.array(real["d"], dtype=float)
+    kc = real["krueger"]
+    rooms = np.array([x["krueger_d"] for x in perms])
+    kids = np.array([x["krueger_d"] for x in children])
+    print()
+    print(f"== Children relabelled one by one within each school instead of classrooms ({len(children)} draws)")
+    for r, i in enumerate(kc):
+        avg = abs(float(np.mean(d[i])))
+        print(
+            f"   {real['cells'][i]['label']}: SD of the difference, mean over the eight scores: children "
+            f"{kids[:, r, :].std(axis=0).mean():.3f}, classrooms {rooms[:, r, :].std(axis=0).mean():.3f}, "
+            f"reported SE {np.mean(d_se[i]):.3f}"
+        )
+        print(
+            f"   {'':4}average over the eight scores {d[i].mean():+.3f}: permutation p children "
+            f"{np.mean(np.abs(kids[:, r, :].mean(axis=1)) >= avg):.3f}, classrooms "
+            f"{np.mean(np.abs(rooms[:, r, :].mean(axis=1)) >= avg):.3f}"
+        )
+    naive = np.array([x["naive"] for x in children])
+    mt = np.array([x["max_abs_t"] for x in children])
+    print(
+        f"   interaction tests at p < 0.05 per search: children median {np.median(naive):.0f}, 5th-95th "
+        f"{np.percentile(naive, 5):.0f}-{np.percentile(naive, 95):.0f}; largest |t| 95th percentile "
+        f"{np.percentile(mt, 95):.2f}"
+    )
+
+
 def _section_shrinkage(real: dict, perms: list[dict]) -> None:
     beta = np.array(real["beta"], dtype=float)
     taus = np.array([x["tau_dl"] for x in perms]) if perms else None
@@ -1023,12 +1075,14 @@ def _section_power_table(perms: list[dict], power: list[dict]) -> None:
         print(f"   {'':4}{label.replace(chr(10), ' '):52} " + "  ".join(f"{v:.3f}" for v in row))
 
 
-def print_report(real: dict, perms: list[dict], splits: list[dict], power: list[dict], cfg: dict) -> None:
+def print_report(
+    real: dict, perms: list[dict], children: list[dict], splits: list[dict], power: list[dict], cfg: dict
+) -> None:
     """Every number in the article, in the order the article uses them."""
     print("Subgroup analysis and multiple comparisons in the Tennessee STAR class-size experiment")
     print(
-        f"seed {SEED}; {cfg['n_perm']} relabellings, {cfg['n_split']} splits, {cfg['n_power']} planted-effect runs "
-        "per size"
+        f"seed {SEED}; {cfg['n_perm']} classroom relabellings, {cfg['n_child']} child relabellings, "
+        f"{cfg['n_split']} splits, {cfg['n_power']} planted-effect runs per size"
     )
     print()
     print(
@@ -1047,6 +1101,8 @@ def print_report(real: dict, perms: list[dict], splits: list[dict], power: list[
     _section_interactions(real)
     if perms:
         _section_null(real, perms)
+    if perms and children:
+        _section_children(real, perms, children)
     _section_shrinkage(real, perms)
     if splits:
         _section_splits(splits)
@@ -1062,14 +1118,14 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--from-results", action="store_true")
     args = parser.parse_args()
-    cfg = {"n_perm": N_PERM, "n_split": N_SPLIT, "n_power": N_POWER}
+    cfg = {"n_perm": N_PERM, "n_child": N_CHILD, "n_split": N_SPLIT, "n_power": N_POWER}
     outdir = HERE / "results"
     if args.quick:
-        cfg = {"n_perm": 8, "n_split": 6, "n_power": 4}
+        cfg = {"n_perm": 8, "n_child": 8, "n_split": 6, "n_power": 4}
         outdir = outdir / "quick"
     if args.from_results:
         res = json.loads((outdir / "results.json").read_text())
-        print_report(res["real"], res["perms"], res["splits"], res["power"], res["cfg"])
+        print_report(res["real"], res["perms"], res["children"], res["splits"], res["power"], res["cfg"])
         return
     t0 = time.perf_counter()
     study = _study()
@@ -1079,15 +1135,17 @@ def main() -> None:
     with Pool(args.workers) as pool:
         perms = pool.map(run_permutation, [(r, tau) for r in range(cfg["n_perm"])], chunksize=1)
         print(f"# permutations {time.perf_counter() - t0:.1f} s", file=sys.stderr)
+        children = pool.map(run_child_permutation, [(r, tau) for r in range(cfg["n_child"])], chunksize=1)
+        print(f"# child relabellings {time.perf_counter() - t0:.1f} s", file=sys.stderr)
         splits = pool.map(run_split, range(cfg["n_split"]), chunksize=1)
         print(f"# splits {time.perf_counter() - t0:.1f} s", file=sys.stderr)
         power = pool.map(run_power, [(r, dl, tau) for dl in PLANTED for r in range(cfg["n_power"])], chunksize=1)
         print(f"# power {time.perf_counter() - t0:.1f} s", file=sys.stderr)
     outdir.mkdir(parents=True, exist_ok=True)
     (outdir / "results.json").write_text(
-        json.dumps({"real": real, "perms": perms, "splits": splits, "power": power, "cfg": cfg})
+        json.dumps({"real": real, "perms": perms, "children": children, "splits": splits, "power": power, "cfg": cfg})
     )
-    print_report(real, perms, splits, power, cfg)
+    print_report(real, perms, children, splits, power, cfg)
 
 
 if __name__ == "__main__":
