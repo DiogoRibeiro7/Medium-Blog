@@ -409,6 +409,36 @@ def main() -> None:
     print("  output per head can raise it, because the newly counted residents are mostly of working age.")
     out["numerator"] = numerator
 
+    # INE's published method (Destaque of 22 June 2026, "Como se calcula o PIB"): observed activity rests on
+    # sources that do not change (IES), and the employment level of the accounts is the Labour Force Survey.
+    # The "adicional de emprego" (labour gap) is the LFS level minus the employment seen in firm and
+    # administrative sources, and the non-observed output is attached to it. If every job the recalibrated LFS
+    # adds lands in the gap, the revision is the added jobs times the value INE assigns to a gap job, and
+    # capture no longer enters. The valuation is not published, so it is a grid. `netted` is the share of the
+    # added jobs that INE might match to jobs already in the firm and administrative sources.
+    print("INE's labour-gap method: every added LFS job enters the gap (phi = 0), valued at v x output per worker")
+    zero = np.zeros(20_000)
+    gap_rows = {}
+    for v in (0.5, 0.6, 0.7, 0.8, 0.9, 1.0):
+        draws = simulate_rebenchmark(zero, ForecastInputs(**base_inputs, relative_productivity=v), target_year=TARGET, previous_year=PREVIOUS)
+        idx = draws[f"pps_index_{TARGET}"]
+        emp = draws[f"na_employment_{TARGET}_ths"]
+        gap_rows[v] = {
+            "p_fall": float(np.mean(idx < computed_index)),
+            "index": [float(np.quantile(idx, 0.05)), float(np.median(idx)), float(np.quantile(idx, 0.95))],
+            "employment_ths": float(np.median(emp)),
+        }
+        r = gap_rows[v]
+        print(
+            f"  v = {v:.1f}: index {r['index'][1]:.1f} [{r['index'][0]:.1f}, {r['index'][2]:.1f}], "
+            f"P(index < {computed_index:.2f}) = {r['p_fall']:.3f}, employment {r['employment_ths']:,.0f} thousand"
+        )
+    v_star = population_growth * gdp_t / (workers_t * per_worker)
+    print(f"  Break-even valuation with no netting: v = {v_star:.3f} of output per worker (the index falls below it)")
+    for netted in (0.25, 0.5):
+        print(f"  Break-even if {netted:.0%} of the added jobs are netted against firm-side jobs: v = {v_star / (1 - netted):.3f}")
+    out["labour_gap"] = {"by_valuation": gap_rows, "break_even_v": v_star}
+
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "results.json").write_text(json.dumps(out, indent=1, default=float))
 

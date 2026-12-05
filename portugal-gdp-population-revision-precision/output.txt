@@ -137,3 +137,13 @@ output per head, GDP scales with population: valued at 0.758 of output per worke
 average output per worker (labour-input method): valued at 1.000 of output per worker | adds 7.34% of GDP if phi = 0 (index 82.81) | index falls unless phi < 0.24 | P(index < 81.44) = 0.781 | index 80.3 [77.9, 82.8]
   Scaling numerator and denominator together leaves GDP per head unchanged at best. Only valuation above
   output per head can raise it, because the newly counted residents are mostly of working age.
+INE's labour-gap method: every added LFS job enters the gap (phi = 0), valued at v x output per worker
+  v = 0.5: index 80.0 [78.8, 81.3], P(index < 81.44) = 0.968, employment 5,794 thousand
+  v = 0.6: index 80.6 [79.3, 81.9], P(index < 81.44) = 0.861, employment 5,794 thousand
+  v = 0.7: index 81.1 [79.8, 82.6], P(index < 81.44) = 0.647, employment 5,794 thousand
+  v = 0.8: index 81.7 [80.2, 83.3], P(index < 81.44) = 0.396, employment 5,794 thousand
+  v = 0.9: index 82.2 [80.7, 84.0], P(index < 81.44) = 0.202, employment 5,794 thousand
+  v = 1.0: index 82.8 [81.2, 84.7], P(index < 81.44) = 0.089, employment 5,794 thousand
+  Break-even valuation with no netting: v = 0.758 of output per worker (the index falls below it)
+  Break-even if 25% of the added jobs are netted against firm-side jobs: v = 1.011
+  Break-even if 50% of the added jobs are netted against firm-side jobs: v = 1.517
