@@ -1,0 +1,64 @@
+name: Reproduce simulated-annealing-feature-selection
+
+on:
+  pull_request:
+    paths:
+      - 'simulated-annealing-feature-selection/**'
+      - '.github/workflows/simulated-annealing-feature-selection.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'simulated-annealing-feature-selection/**'
+      - '.github/workflows/simulated-annealing-feature-selection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: simulated-annealing-feature-selection
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: simulated-annealing-feature-selection/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods on cases with a known answer
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the study and compare with the committed output
+        run: |
+          python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=simulated-annealing-feature-selection/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_search_path fig2_budget fig3_versus_lasso fig4_simulation_selection fig5_cv_objective; do
+            test -s "figures/$f.png"
+          done

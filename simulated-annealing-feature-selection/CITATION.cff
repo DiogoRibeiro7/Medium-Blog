@@ -1,0 +1,69 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Simulated annealing for feature selection, tested against stepwise selection and the lasso on rows it never saw"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/simulated-annealing-feature-selection"
+references:
+  - type: data
+    title: "SECOM"
+    authors:
+      - family-names: McCann
+        given-names: Michael
+      - family-names: Johnston
+        given-names: Adrian
+    year: 2008
+    doi: "10.24432/C54305"
+    url: "https://archive.ics.uci.edu/dataset/179/secom"
+  - type: data
+    title: "Connectionist Bench (Sonar, Mines vs. Rocks)"
+    authors:
+      - family-names: Sejnowski
+        given-names: Terry
+      - family-names: Gorman
+        given-names: R. Paul
+    year: 1988
+    doi: "10.24432/C5T01Q"
+    url: "https://archive.ics.uci.edu/dataset/151/connectionist+bench+sonar+mines+vs+rocks"
+  - type: data
+    title: "Spambase"
+    authors:
+      - family-names: Hopkins
+        given-names: Mark
+      - family-names: Reeber
+        given-names: Erik
+      - family-names: Forman
+        given-names: George
+      - family-names: Suermondt
+        given-names: Jaap
+    year: 1999
+    doi: "10.24432/C53G6X"
+    url: "https://archive.ics.uci.edu/dataset/94/spambase"
+  - type: data
+    title: "Ionosphere"
+    authors:
+      - family-names: Sigillito
+        given-names: V.
+      - family-names: Wing
+        given-names: S.
+      - family-names: Hutton
+        given-names: L.
+      - family-names: Baker
+        given-names: K.
+    year: 1989
+    doi: "10.24432/C5W01B"
+    url: "https://archive.ics.uci.edu/dataset/52/ionosphere"
+  - type: article
+    title: "PMLB v1.0: an open-source dataset collection for benchmarking machine learning methods"
+    authors:
+      - family-names: Romano
+        given-names: Joseph D.
+    year: 2022
+    journal: "Bioinformatics"
+    doi: "10.1093/bioinformatics/btab727"
