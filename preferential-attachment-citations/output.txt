@@ -55,9 +55,11 @@ aging exp(-age / 30) in every scenario
                         converged in 2 iterations, likelihood monotone: True
    degree               held-out log-likelihood per citation -9.9276, gain +0.4553, effective candidates 20487
                         alpha 0.768 over 23 degree bins up to k = 586; A(0)/A(1) 0.762
+                        A relative to k = 1, by the lower edge of the degree bin: 2: 1.32, 5: 2.19, 10: 3.41, 20: 5.82, 50: 12.00, 100: 22.64, 200: 42.01
                         converged in 5 iterations, likelihood monotone: True
    degree+age           held-out log-likelihood per citation -9.5301, gain +0.8528, effective candidates 13769
                         alpha 1.124 over 23 degree bins up to k = 586; A(0)/A(1) 0.419
+                        A relative to k = 1, by the lower edge of the degree bin: 2: 1.63, 5: 3.78, 10: 7.72, 20: 16.88, 50: 46.29, 100: 104.19, 200: 227.89
                         aging kernel highest in the age bin starting at 1 month(s)
                         converged in 16 iterations, likelihood monotone: True
    fitness+age          held-out log-likelihood per citation -9.6465, gain +0.7364, effective candidates 15467, s 2
@@ -67,6 +69,7 @@ aging exp(-age / 30) in every scenario
    degree+fitness+age   held-out log-likelihood per citation -9.5028, gain +0.8801, effective candidates 13397, s 8
                         alpha by s (training fits, held-out score minus the best): s 2: 0.50 (-0.0269), s 4: 0.72 (-0.0034), s 8: 0.86 (+0.0000), s 16: 0.96 (-0.0016), s 32: 1.02 (-0.0057), s 64: 1.07 (-0.0107), s 128: 1.09 (-0.0157), s 256: 1.11 (-0.0199)
                         alpha 0.870 over 23 degree bins up to k = 586; A(0)/A(1) 0.454
+                        A relative to k = 1, by the lower edge of the degree bin: 2: 1.53, 5: 3.11, 10: 5.49, 20: 10.16, 50: 21.61, 100: 37.59, 200: 64.78
                         aging kernel highest in the age bin starting at 1 month(s)
                         sd of log fitness 0.272; correlation of log fitness with log(1 + citations) 0.738
                         converged in 43 iterations, likelihood monotone: True
@@ -81,9 +84,11 @@ aging exp(-age / 30) in every scenario
                         converged in 2 iterations, likelihood monotone: True
    degree               held-out log-likelihood per citation -9.6262, gain +0.5400, effective candidates 15157
                         alpha 0.875 over 23 degree bins up to k = 873; A(0)/A(1) 1.135
+                        A relative to k = 1, by the lower edge of the degree bin: 2: 1.42, 5: 2.45, 10: 4.35, 20: 7.89, 50: 17.60, 100: 30.62, 200: 63.74
                         converged in 6 iterations, likelihood monotone: True
    degree+age           held-out log-likelihood per citation -9.0166, gain +1.1497, effective candidates 8239
                         alpha 1.093 over 23 degree bins up to k = 873; A(0)/A(1) 0.411
+                        A relative to k = 1, by the lower edge of the degree bin: 2: 1.77, 5: 4.00, 10: 8.25, 20: 16.65, 50: 45.10, 100: 96.54, 200: 221.23
                         aging kernel highest in the age bin starting at 1 month(s)
                         converged in 16 iterations, likelihood monotone: True
    fitness+age          held-out log-likelihood per citation -9.1965, gain +0.9697, effective candidates 9863, s 2
@@ -93,6 +98,7 @@ aging exp(-age / 30) in every scenario
    degree+fitness+age   held-out log-likelihood per citation -8.9943, gain +1.1719, effective candidates 8057, s 16
                         alpha by s (training fits, held-out score minus the best): s 2: 0.47 (-0.0478), s 4: 0.67 (-0.0117), s 8: 0.79 (-0.0019), s 16: 0.88 (+0.0000), s 32: 0.95 (-0.0022), s 64: 1.00 (-0.0060), s 128: 1.04 (-0.0101), s 256: 1.06 (-0.0137)
                         alpha 0.871 over 23 degree bins up to k = 873; A(0)/A(1) 0.431
+                        A relative to k = 1, by the lower edge of the degree bin: 2: 1.70, 5: 3.54, 10: 6.73, 20: 11.99, 50: 26.09, 100: 45.13, 200: 81.03
                         aging kernel highest in the age bin starting at 1 month(s)
                         sd of log fitness 0.180; correlation of log fitness with log(1 + citations) 0.687
                         converged in 39 iterations, likelihood monotone: True

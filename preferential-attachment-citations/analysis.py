@@ -543,6 +543,7 @@ def degree_slope(fit: Fit, h: History) -> dict:
         "bins": int(use.sum()),
         "k_max": k_top,
         "A0": float(fit.A[0]),
+        "A_by_bin": {str(lo): float(a) for lo, a, n in zip(DEGREE_EDGES[:-1], fit.A, pairs, strict=True) if n > 0},
         "curve": {
             "k": mean_k[pairs > 0].tolist(),
             "A": fit.A[pairs > 0].tolist(),
@@ -784,6 +785,11 @@ def print_report(sims: list[dict], reals: list[dict], dates: dict, cfg: dict) ->
                 print(
                     f"   {'':20} alpha {sl['alpha']:.3f} over {sl['bins']} degree bins up to k = {sl['k_max']:.0f}; "
                     f"A(0)/A(1) {sl['A0']:.3f}"
+                )
+                shown = [k for k in ("2", "5", "10", "20", "50", "100", "200") if k in sl["A_by_bin"]]
+                print(
+                    f"   {'':20} A relative to k = 1, by the lower edge of the degree bin: "
+                    + ", ".join(f"{k}: {sl['A_by_bin'][k]:.2f}" for k in shown)
                 )
             if "R" in rec:
                 print(f"   {'':20} aging kernel highest in the age bin starting at {rec['R_peak_age']} month(s)")
