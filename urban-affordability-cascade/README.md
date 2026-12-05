@@ -201,9 +201,7 @@ all **64** of their off-diagonal AMP interaction views exactly. Those cover
 **58 of 136** distinct pairs; all six reciprocal links among these municipalities
 agree in both directions. The
 [raw sources, manifests and reproducible audits](INE_COMMUTING_RECONCILIATION.md#archived-official-arouca-slice-and-reproducible-partial-reconciliation)
-are preserved in this project. The remaining **78 of 136** independent
-pairs and full-matrix symmetry have **not yet been verified directly
-against the official API**. The derived 136-pair CSV and detailed
+are preserved in this project. The original partial results were superseded by the [complete official slice audit](INE_COMMUTING_RECONCILIATION.md) on **16 November 2026**, and independently reconfirmed on **5 December 2026**: **136/136** municipal pairs and **272/272** off-diagonal official source views agree with the frozen matrix, with zero discrepancies. The derived 136-pair CSV and detailed
 third-party provenance remain included for audit. Credit INE and the
 workbook's author; the INE data portal lists CC BY 4.0.
 
@@ -780,8 +778,7 @@ results/porto_network_gradient_provenance.json. The fixed-seed
 random-label shuffle tail fractions are deliberately labeled **not
 inferential p-values**; they assume implausible municipal label
 exchangeability. Population normalization is not a commuter share.
-The source is a checksummed *third-party* Census-derived workbook
-attributed to INE, not a verified direct INE download. Counts are
+The analytical input remains a checksummed *third-party* Census-derived workbook; its **136 undirected pair counts have been independently reproduced from official INE municipality slices** (16 November; reconfirmed 5 December). No single official full-matrix download is claimed. Counts are
 undirected work/study interactions, not residential OD moves; the
 2021 network overlaps the 2020–2025 outcome. These correlations
 are descriptive and cannot establish displacement or rent spillovers.
@@ -1008,9 +1005,8 @@ The [municipal_reference_placebos.py](municipal_reference_placebos.py)
 module rotates the reference through **all 17 AMP municipalities**
 in the frozen, **symmetric 2021 work/study interaction network**.
 It does not treat a node as a residential origin, causal treatment
-or actual shock. The pair counts come from the third-party
-Census-derived workbook attributed to INE, not independently
-reconciled to a new official API response.
+or actual shock. The analytical pair counts came from the pinned third-party
+Census-derived workbook and were independently reproduced from all 17 official INE municipality slices, without modifying the computational input.
 
 For each reference and the other **16** municipalities, compare
 work/study interaction intensity (primarily **pairs per 1,000
@@ -1321,13 +1317,9 @@ The deletion extrema and margins are **not jackknife confidence intervals,
 statistical significance, independent replications, observed residential
 movements or causal estimates**.
 
-## Independent INE commuting-source audit (source verification pending)
+## Independent INE commuting-source audit (136/136 counts verified)
 
-The pinned 2021 work/study interaction matrix remains a **third-party
-Census-derived extract**; independent re-fetching from INE has not yet been
-completed. The [INE source reconciliation protocol](INE_COMMUTING_RECONCILIATION.md)
-identifies the cited Census indicator **0012340** and documents the operator
-review needed to independently verify the 17-municipality matrix.
+The analytical input remains the **original pinned third-party Census-derived workbook**. Independent official INE indicator **0012340** municipality-slice captures on **16 November 2026**, reconfirmed on **5 December 2026**, reproduced **all 136 of 136 unique AMP pair counts, all 272 off-diagonal source views and every reciprocal link**, with **zero count differences**. Original workbook provenance remains unchanged; see the [source audit](INE_COMMUTING_RECONCILIATION.md), the [archived first full-slice audit](data/ine_0012340_2021_amp_full_slice_audit.json) and the [December reconfirmation ledger](results/ine_0012340_reconfirmation_2026_12_05.json).
 
 The offline validator `ine_commuting_reconciliation.py` checks the SHA-256
 of an operator-provided official response, declared indicator and geography,
@@ -1337,6 +1329,4 @@ symmetry and nonnegative unsuppressed counts. It compares the resulting
 136 undirected municipal pairs with the checksummed source derivative
 and reports any differences without replacing original study inputs.
 
-Unit tests use **synthetic INE-shaped fixtures**, not a live INE fetch.
-No source match has been independently established, and these interactions
-are **not directed residential mobility observations**.
+Some unit tests use synthetic fixtures to check ingestion behaviour, while separately archived official-response audits establish the numerical count agreement. These symmetric **work/study interactions are not directed residential relocation observations**. The official count agreement does **not** identify household displacement, a causal effect or housing-price transmission.

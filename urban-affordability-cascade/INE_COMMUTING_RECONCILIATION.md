@@ -1,6 +1,6 @@
 # INE 2021 commuting-source reconciliation: operator-controlled audit
 
-**Status (16 November 2026): all seventeen independently captured official
+**Status (16 November 2026; reconfirmed 5 December 2026): all seventeen independently captured official
 municipality slices reproduce all 136 frozen undirected AMP 2021 work/study
 interaction pairs.** All **272 off-diagonal source views** match the pinned
 third-party counts and all **136 reciprocal links** agree in both directions.
@@ -791,3 +791,11 @@ download. INE indicator `0012340` reports **2021 work/study interactions**.
 None of the reproduced counts establish which municipality someone moved
 from, a residential displacement mechanism, housing-price transmission,
 or causality. These questions require independent outcome and mobility data.
+
+## Independent 5 December 2026 count-level reconfirmation
+
+A [five-batch official INE capture](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47493280383) retrieved the remaining **15** 2021 municipality slices. Together with the [1 December two-municipality capture](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/46627275957), all **17** original official JSON responses were checked for their archived SHA-256 values, requested DICO filter, 2021 period, zero within-municipality diagonal and all 17 AMP counterpart codes. The 347 geographic observations per slice include aggregate geographies and were **not** indiscriminately summed as municipalities.
+
+The complete independent comparison on 5 December again produced **136/136** matching unordered pairs, **272/272** off-diagonal official source views and **136/136** symmetric reciprocal pairs, with **zero count differences**. This **reconfirms**, rather than first establishes, the existing independent full audit of 16 November 2026. A [supplementary December ledger](results/ine_0012340_reconfirmation_2026_12_05.json) records the source response hashes and GitHub workflow artifact references. The initial workflow run failed due to escaped GitHub expressions; the corrected run passed all five capture jobs.
+
+The frozen workbook's historical `source_type` metadata remains unchanged because it accurately describes how the analytical file was *originally extracted*. The separate INE API audits validate work/study interaction counts, **not** residential migration, housing-market contagion or causal displacement.

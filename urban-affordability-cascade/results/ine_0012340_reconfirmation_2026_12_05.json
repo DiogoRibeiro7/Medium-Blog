@@ -1,0 +1,145 @@
+{
+  "evidence_class": "independent_official_ine_2021_work_study_count_reconfirmation",
+  "verification_date_utc": "2026-12-05",
+  "indicator_id": "0012340",
+  "source": "INE Censos 2021 municipal work/study interactions",
+  "reference_period": "2021",
+  "first_full_independent_count_reconciliation_date": "2026-11-16",
+  "first_full_source_report": "data/ine_0012340_2021_amp_full_slice_audit.json",
+  "frozen_computational_input": "data/amp_census2021_commuting_pairs.csv",
+  "frozen_input_sha256": "0cd66cdefac5c8d5112f611e02217fda30916759d85f3b3f250d9080e055a8e2",
+  "capture_runs": [
+    {
+      "run_id": 46627275957,
+      "date": "2026-12-01",
+      "municipalities": 2
+    },
+    {
+      "run_id": 47493280383,
+      "date": "2026-12-05",
+      "municipalities": 15
+    }
+  ],
+  "source_slices": [
+    {
+      "dico": "0104",
+      "response_sha256": "9b11f63ca316cbd5de954999c22d693c1a7dd404cc43438ebd0e0ee1b32c435c",
+      "run_id": 46627275957,
+      "artifact_id": 15476540368
+    },
+    {
+      "dico": "0107",
+      "response_sha256": "1c8b4b32ac2c9a5836b38916335cdfa029a93106c5a5d1117ffff9b8a8cc9155",
+      "run_id": 46627275957,
+      "artifact_id": 15476540368
+    },
+    {
+      "dico": "0109",
+      "response_sha256": "d4040c15329981606f4348c11df5ef1d498c67d331ab96ba6f19490b6c19b811",
+      "run_id": 47493280383,
+      "artifact_id": 15921771830
+    },
+    {
+      "dico": "0113",
+      "response_sha256": "a9365e567d6bf580fa57012f5c1ecf0cabff53391a40ac184b6f66d38d87d5ef",
+      "run_id": 47493280383,
+      "artifact_id": 15921771830
+    },
+    {
+      "dico": "0116",
+      "response_sha256": "d9c3a7925ea6863581f31870ad9ed44d6e562dc99d3c3a10a67f027220eff478",
+      "run_id": 47493280383,
+      "artifact_id": 15921771830
+    },
+    {
+      "dico": "0119",
+      "response_sha256": "2cf735c518d3020525ddfbabafd15e4dd4080e93d84a5c540c7f072510f63f52",
+      "run_id": 47493280383,
+      "artifact_id": 15921217556
+    },
+    {
+      "dico": "1304",
+      "response_sha256": "2f66a2ff1241a9b387442e4993197ad63f640769cd4a09eca794147b43f67c1b",
+      "run_id": 47493280383,
+      "artifact_id": 15921217556
+    },
+    {
+      "dico": "1306",
+      "response_sha256": "91b9a81455c1206435069190405c9fe992d44107095f09d2cf34b4b6428268d0",
+      "run_id": 47493280383,
+      "artifact_id": 15921217556
+    },
+    {
+      "dico": "1308",
+      "response_sha256": "b38d5f4f27c8f0fde444fdfada48825339dfba139ccc5dd628c9193ef2a4e152",
+      "run_id": 47493280383,
+      "artifact_id": 15921372809
+    },
+    {
+      "dico": "1310",
+      "response_sha256": "99f60ef51b2c481e92a81c26d3abc96506b1aebb2507ce828c25f527b55db763",
+      "run_id": 47493280383,
+      "artifact_id": 15921372809
+    },
+    {
+      "dico": "1312",
+      "response_sha256": "b5832cc8268bec5aaba44a5401668f48c1de1737a6cc2bc472aa91974cfc6a18",
+      "run_id": 47493280383,
+      "artifact_id": 15921372809
+    },
+    {
+      "dico": "1313",
+      "response_sha256": "cd2990d07a0c8b4719672228fa6eb94aafeea9073313b2acac7bb6f393ccc0ee",
+      "run_id": 47493280383,
+      "artifact_id": 15921004157
+    },
+    {
+      "dico": "1314",
+      "response_sha256": "dc87015f59068f850f523531eac09b1f3f67ebdadc69b0aca4aa5dabdc124ce4",
+      "run_id": 47493280383,
+      "artifact_id": 15921004157
+    },
+    {
+      "dico": "1315",
+      "response_sha256": "593db9c9b7344813e3aa4a8fe97d8ab62ed9558e163d178ef7460449099b1dc2",
+      "run_id": 47493280383,
+      "artifact_id": 15921004157
+    },
+    {
+      "dico": "1316",
+      "response_sha256": "a5a1d76c8d4bb5a168b99327c502972883aa6cd808e15b6be7dcfcee13bb8f42",
+      "run_id": 47493280383,
+      "artifact_id": 15921557155
+    },
+    {
+      "dico": "1317",
+      "response_sha256": "8bcf0c91f55222f5c17772358f8095ce129f74a2584fc420e72a775acd230df1",
+      "run_id": 47493280383,
+      "artifact_id": 15921557155
+    },
+    {
+      "dico": "1318",
+      "response_sha256": "34ba3aaf21409659ab2ba48964f2f82cd922f3edb47e8b6074a361cb3cf0edbf",
+      "run_id": 47493280383,
+      "artifact_id": 15921557155
+    }
+  ],
+  "comparisons": {
+    "municipalities": 17,
+    "records_per_slice": 347,
+    "official_offdiagonal_source_views": 272,
+    "unordered_amp_pairs": 136,
+    "reciprocal_pairs": 136,
+    "mismatches": 0,
+    "source_self_pair_zeros": 17,
+    "source_response_digests_checked": 17
+  },
+  "scientific_limitations": [
+    "This is a second independent count-level confirmation, not the first full official source audit.",
+    "The original pinned third-party workbook retains its historical extraction provenance.",
+    "The sources are 17 separate official municipality slices, not one full-matrix download.",
+    "Commuting work/study interactions are not observed residential moves or directed residential origin-destination flows.",
+    "No causal housing-price contagion, relocation motive, or displacement effect is established."
+  ],
+  "note": "Artifacts are time-limited GitHub Actions downloads; original November full source audit and raw slice captures remain archived separately in this repository."
+}
