@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-294 top-level folders: 79 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
+296 top-level folders: 79 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 36 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -466,6 +466,7 @@ Add these folders to `projects.yml`.
 - [`org-chart-blind-tester/`](org-chart-blind-tester/) — Blind testers, anchored testers and testers from another model family
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
+- [`preferential-attachment-citations/`](preferential-attachment-citations/) — Measuring the Barabási–Albert attachment rule on arXiv citations
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
 - [`psd-name-outlived-party/`](psd-name-outlived-party/) — The PSD: the name and the position
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?
@@ -473,6 +474,7 @@ Add these folders to `projects.yml`.
 - [`research-in-data-science/`](research-in-data-science/) — What research means in data science: structural breaks and the reliability of forecasting methods
 - [`services-energy-time/`](services-energy-time/) — The energy and the hours behind Europe's service economy, 1995–2024
 - [`services-relative-prices/`](services-relative-prices/) — Why services get dearer: productivity, wages, margins and measurement in the EU, 1995–2025
+- [`simulated-annealing-feature-selection/`](simulated-annealing-feature-selection/) — Simulated annealing for feature selection, tested against stepwise selection and the lasso on rows it never saw
 - [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`spending-line-multipliers/`](spending-line-multipliers/) — Spending-line multipliers: wages, pensions and the other lines
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
