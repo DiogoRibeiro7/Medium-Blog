@@ -1,0 +1,102 @@
+READING failed: File is not a zip file
+PNNL archive: 144 entries, 18640372447 bytes uncompressed
+  tgw-gen-historical/ 0
+  tgw-gen-historical/README.md 3237
+  tgw-gen-historical/solar/ 0
+  tgw-gen-historical/solar/eia_solar_configs.csv 415593
+  tgw-gen-historical/solar/historical/ 0
+  tgw-gen-historical/solar/historical/solar_gen_cf_1980.csv 173803440
+  tgw-gen-historical/solar/historical/solar_gen_cf_1981.csv 173791271
+  tgw-gen-historical/solar/historical/solar_gen_cf_1982.csv 173699648
+  tgw-gen-historical/solar/historical/solar_gen_cf_1983.csv 173723983
+  tgw-gen-historical/solar/historical/solar_gen_cf_1984.csv 173751283
+  tgw-gen-historical/solar/historical/solar_gen_cf_1985.csv 173767170
+  tgw-gen-historical/solar/historical/solar_gen_cf_1986.csv 173716213
+  tgw-gen-historical/solar/historical/solar_gen_cf_1987.csv 173750220
+  tgw-gen-historical/solar/historical/solar_gen_cf_1988.csv 173831892
+  tgw-gen-historical/solar/historical/solar_gen_cf_1989.csv 173738453
+  tgw-gen-historical/solar/historical/solar_gen_cf_1990.csv 173733931
+  tgw-gen-historical/solar/historical/solar_gen_cf_1991.csv 173750532
+  tgw-gen-historical/solar/historical/solar_gen_cf_1992.csv 173729509
+  tgw-gen-historical/solar/historical/solar_gen_cf_1993.csv 173746146
+  tgw-gen-historical/solar/historical/solar_gen_cf_1994.csv 173776900
+  tgw-gen-historical/solar/historical/solar_gen_cf_1995.csv 173768018
+  tgw-gen-historical/solar/historical/solar_gen_cf_1996.csv 173739299
+  tgw-gen-historical/solar/historical/solar_gen_cf_1997.csv 173779765
+  tgw-gen-historical/solar/historical/solar_gen_cf_1998.csv 173732552
+  tgw-gen-historical/solar/historical/solar_gen_cf_1999.csv 173800766
+  tgw-gen-historical/solar/historical/solar_gen_cf_2000.csv 173746728
+  tgw-gen-historical/solar/historical/solar_gen_cf_2001.csv 173805793
+  tgw-gen-historical/solar/historical/solar_gen_cf_2002.csv 173774619
+  tgw-gen-historical/solar/historical/solar_gen_cf_2003.csv 173699669
+  tgw-gen-historical/solar/historical/solar_gen_cf_2004.csv 173716677
+  tgw-gen-historical/solar/historical/solar_gen_cf_2005.csv 173758162
+  tgw-gen-historical/solar/historical/solar_gen_cf_2006.csv 173743909
+  tgw-gen-historical/solar/historical/solar_gen_cf_2007.csv 173794478
+  tgw-gen-historical/solar/historical/solar_gen_cf_2008.csv 173782137
+  tgw-gen-historical/solar/historical/solar_gen_cf_2009.csv 173704087
+  tgw-gen-historical/solar/historical/solar_gen_cf_2010.csv 173782312
+  tgw-gen-historical/solar/historical/solar_gen_cf_2011.csv 173754225
+  tgw-gen-historical/solar/historical/solar_gen_cf_2012.csv 173769670
+  tgw-gen-historical/solar/historical/solar_gen_cf_2013.csv 173763517
+  tgw-gen-historical/solar/historical/solar_gen_cf_2014.csv 173763352
+  tgw-gen-historical/solar/historical/solar_gen_cf_2015.csv 173701093
+  tgw-gen-historical/solar/historical/solar_gen_cf_2016.csv 173791588
+  tgw-gen-historical/solar/historical/solar_gen_cf_2017.csv 173716232
+  tgw-gen-historical/solar/historical/solar_gen_cf_2018.csv 173690359
+  tgw-gen-historical/solar/historical/solar_gen_cf_2019.csv 173727278
+  tgw-gen-historical/solar/historical/solar_gen_cf_2020.csv 173764118
+  tgw-gen-historical/solar/historical/solar_gen_cf_2021.csv 173753536
+  tgw-gen-historical/solar/historical/solar_gen_cf_2022.csv 173771284
+  tgw-gen-historical/solar/historical/solar_gen_cf_2023.csv 173755779
+  tgw-gen-historical/solar/historical/solar_gen_cf_2024.csv 173776139
+  tgw-gen-historical/solar/historical_bc/ 0
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1980_bc.csv 171983507
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1981_bc.csv 171969966
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1982_bc.csv 171981730
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1983_bc.csv 171979138
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1984_bc.csv 171986894
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1985_bc.csv 171980527
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1986_bc.csv 171978973
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1987_bc.csv 171970010
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1988_bc.csv 171972481
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1989_bc.csv 171981441
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1990_bc.csv 171977140
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1991_bc.csv 171975930
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1992_bc.csv 171975669
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1993_bc.csv 171971470
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1994_bc.csv 171973288
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1995_bc.csv 171971742
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1996_bc.csv 171979945
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1997_bc.csv 171977861
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1998_bc.csv 171970189
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_1999_bc.csv 171967590
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2000_bc.csv 171975609
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2001_bc.csv 171972169
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2002_bc.csv 171985752
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2003_bc.csv 171977807
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2004_bc.csv 171977249
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2005_bc.csv 171978461
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2006_bc.csv 171977750
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2007_bc.csv 171974652
+  tgw-gen-historical/solar/historical_bc/solar_gen_cf_2008_bc.csv 171979681
+  HEAD tgw-gen-historical/solar/eia_solar_configs.csv
+    [17 cols] plant_code,plant_code_unique,plant_name,generator_id,state,county,ba,nerc_region,azimuth,tilt,component_capacity_mw,system_capacity,module_type,array_type,lat,lon,losses
+    [17 cols] 141,141,Agua Fria,PV-3,AZ,Maricopa,SRP,WECC,180,33.4,0.2,200,0,2,33.5561,-112.2153,14
+    [17 cols] 645,645,Big Bend,1,FL,Hillsborough,TEC,SERC,180,27.7944,19.8,19800,2,2,27.7944,-82.4036,14
+  HEAD tgw-gen-historical/solar/historical/solar_gen_cf_1980.csv
+    [4027 cols] datetime,141,645,944,960,1172,1355,2240,2854,2953,6074,6125,10029,10224,10437,10438,10439,10440,10441,10442,10443,10444,10446,10823,50765,54569,56228,56322,56405,56481,56500,56568,56768,56812,56814,56815,56862,56875,56877,56883,56888,56889,56900,56909,56915,56917,56922,56929,56930,56938,56939,56944,56993,56996,57004,57005,57006,57007,57008,57009,57010,57011,57012,57041,57073,57074,57075,57081,57141,57191,57197,57200,57202,57203,57204,57205,57216,57217,57219,57220,57221,57222,57223,57224,57225,57226,57227,57230,57231,57232,57236,57237,57243,57245,57246,57247,57254,57256,57265,57269,57270,57275,
+    [4027 cols] 1980-01-01 01:00:00+00:00,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.
+    [4027 cols] 1980-01-01 02:00:00+00:00,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.
+  HEAD tgw-gen-historical/solar/historical_bc/solar_gen_cf_1980_bc.csv
+    [4027 cols] datetime,141,645,944,960,1172,1355,2240,2854,2953,6074,6125,10029,10224,10437,10438,10439,10440,10441,10442,10443,10444,10446,10823,50765,54569,56228,56322,56405,56481,56500,56568,56768,56812,56814,56815,56862,56875,56877,56883,56888,56889,56900,56909,56915,56917,56922,56929,56930,56938,56939,56944,56993,56996,57004,57005,57006,57007,57008,57009,57010,57011,57012,57041,57073,57074,57075,57081,57141,57191,57197,57200,57202,57203,57204,57205,57216,57217,57219,57220,57221,57222,57223,57224,57225,57226,57227,57230,57231,57232,57236,57237,57243,57245,57246,57247,57254,57256,57265,57269,57270,57275,
+    [4027 cols] 1980-01-01 01:00:00+00:00,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.
+    [4027 cols] 1980-01-01 02:00:00+00:00,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.
+  HEAD tgw-gen-historical/wind/eia_wind_configs.csv
+    [21 cols] plant_code,plant_code_unique,generator_id,lat,lon,ba,nerc_region,state,system_capacity,wind_farm_xCoordinates,wind_farm_yCoordinates,wind_turbine_hub_ht,wind_turbine_powercurve_powerout,wind_turbine_powercurve_windspeeds,wind_turbine_rotor_diameter,wind_resource_shear,wind_resource_turbulence_coeff,wind_resource_model_choice,wind_farm_wake_model,turb_generic_loss,adjust:constant
+    [345 cols] 508,508,T1-T3,38.033327,-102.537915,PSCO,WECC,CO,4500.0,"[0, 660.0, 330.0]","[0, 0, 660.0]",79.97952,"['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '13.98', '45.74', '114.19', '145.94', '177.69', '211.89', '248.54', '285.18', '324.28', '363.37', '409.81', '463.58', '522.24', '588.24', '659.14', '727.58', '800.94', '876.73', '947.62', '1060', '1130', '1200', '1260', '1310', '1350', '1390', '1420', '1450', '1470', '1490', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500',
+    [341 cols] 508,508_1,T4,38.033327,-102.537915,PSCO,WECC,CO,1500.0,[0],[0],79.97952,"['0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '13.98', '45.74', '114.19', '145.94', '177.69', '211.89', '248.54', '285.18', '324.28', '363.37', '409.81', '463.58', '522.24', '588.24', '659.14', '727.58', '800.94', '876.73', '947.62', '1060', '1130', '1200', '1260', '1310', '1350', '1390', '1420', '1450', '1470', '1490', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '1500', '150
+  HEAD tgw-gen-historical/wind/historical/wind_gen_cf_1980.csv
+    [1396 cols] datetime,508,508_1,692,692_1,944,944_1,1172,1998,2022,2022_1,2024,2024_1,2024_2,2024_3,2024_4,2024_5,2240,7381,7501,7526,7526_1,7526_2,7526_3,7771,7771_1,7855,7855_1,7886,7927,7927_1,7927_2,7936,7965,7965_1,7966,7974,7974_1,10005,10191,10586,10597,10597_1,10718,10823,10823_1,50276,50281,50532,50532_1,50532_2,50535,50535_1,50552,50553,50690,50754,50754_1,50754_2,50754_3,50820,50821,50821_1,52142,52162,52163,54298,54299,54300,54300_1,54453,54454,54647,54650,54650_1,54686,54750,54793,54793_1,54793_2,54909,54909_1,54931,54979,55125,55208,55265,55287,55342,55353,55354,55368,55396,55560,55561,55562,
+    [1396 cols] 1980-01-01 01:00:00+00:00,0.099,0.099,0.788,0.763,0.0,0.0,0.101,0.187,0.077,0.077,0.011,0.011,0.0,0.011,0.011,0.0,0.0,0.02,0.275,0.039,0.039,0.05,0.015,0.0,0.0,0.0,0.0,0.0,0.022,0.022,0.022,0.037,0.004,0.004,0.014,0.0,0.0,0.014,0.0,0.0,0.0,0.0,0.0,0.07,0.07,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.038,0.0,0.0,0.0,0.0,0.0,0.0,0.091,0.083,0.091,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.059,0.024,0.002,0.0,0.0,0.0,0.016,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.812,0.0,0.0,0.0,0.568,0.567,0.817,0.052,0.04,0.0,0.076,0.0,0.093
+    [1396 cols] 1980-01-01 02:00:00+00:00,0.115,0.115,0.784,0.76,0.0,0.0,0.088,0.158,0.073,0.073,0.004,0.004,0.0,0.004,0.004,0.0,0.0,0.004,0.361,0.029,0.028,0.032,0.002,0.0,0.0,0.0,0.0,0.0,0.029,0.029,0.029,0.041,0.0,0.0,0.025,0.0,0.0,0.013,0.0,0.0,0.0,0.0,0.0,0.079,0.079,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.021,0.0,0.0,0.0,0.0,0.0,0.0,0.095,0.087,0.095,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.041,0.02,0.001,0.0,0.0,0.0,0.016,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.015,0.0,0.784,0.0,0.0,0.003,0.595,0.595,0.812,0.07,0.032,0.0,0.097,0.0,0.1
