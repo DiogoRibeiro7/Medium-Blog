@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'debt-limit-who-pays/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/eurostat-debt-adjustment-incidence-2026-12-01.json'
       - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
       - '.github/workflows/debt-limit-who-pays.yml'
@@ -12,6 +14,8 @@ on:
       - main
     paths:
       - 'debt-limit-who-pays/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/eurostat-debt-adjustment-incidence-2026-12-01.json'
       - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
       - '.github/workflows/debt-limit-who-pays.yml'
@@ -33,6 +37,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out pinned platform resolver
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
+          path: .dpl-runtime
+          sparse-checkout: python/src/data_platform_lab
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -49,8 +62,10 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
 
-      - name: Fetch the pinned registry files
-        run: python fetch.py
+      - name: Resolve pinned data through the shared public-registry transport
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python fetch.py --backend registry
 
       - name: Rerun the analysis and compare with the committed output
         run: |

@@ -8,11 +8,17 @@ The essay argues that house and techno were built by Black and Latino DJs and pr
 
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the six pinned tables into data/
+python fetch.py --backend r2  # verified shared cache / private registry mirror
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig3
 ```
+
+Configure the shared platform interpreter and private mirror using the
+[shared research data guide](../docs/shared-research-data.md). The default
+`python fetch.py` is offline/cache-only. Public reproduction uses the
+explicit `python fetch.py --backend registry` option with the pinned platform
+checkout documented in that guide.
 
 `output.txt` is the committed reference output; every number in the article is in it. The workflow `.github/workflows/house-techno-origins.yml` reruns everything and checks that `output.txt` is unchanged.
 
@@ -22,7 +28,7 @@ Nothing is stored here. The contract [`../data_sources/house-techno-origins-and-
 
 ## Scripts
 
-- `fetch.py`: downloads the pinned tables and stops on any mismatch.
+- `fetch.py`: resolves the pinned tables and stops on any mismatch.
 - `analysis.py`: prints `output.txt` in four sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the three figures in `publication_figures/`.
 - `tests/test_data.py`: checks on the tables (ten Forbes places per year, published totals, one DJ Mag number one per poll, no founder in either list, population peaks in 1950).

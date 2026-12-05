@@ -8,11 +8,17 @@ The essay tells the history of New York club culture from the closing of the Par
 
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the seven pinned files into data/
+python fetch.py --backend r2  # verified shared cache / private registry mirror
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig3
 ```
+
+Configure the shared platform interpreter and private mirror using the
+[shared research data guide](../docs/shared-research-data.md). The default
+`python fetch.py` is offline/cache-only. Public reproduction uses the
+explicit `python fetch.py --backend registry` option with the pinned platform
+checkout documented in that guide.
 
 `output.txt` is the committed reference output, and every number in the article is in it. The workflow `.github/workflows/new-york-dance-clubs.yml` reruns everything and checks that `output.txt` is unchanged.
 
