@@ -1,0 +1,126 @@
+{
+  "analysis_type": "secondary analysis of published aggregates",
+  "activity_year": 2019,
+  "source_url": "https://files.consumerfinance.gov/f/documents/cfpb_manufactured-housing-finance-new-insights-hmda_report_2021-05.pdf",
+  "pricing_gap_chattel_minus_mh": {
+    "interest_pp": 3.7,
+    "rate_spread_pp": 3.6,
+    "hpml_pp": 41.4,
+    "hoepa_pp": 0.5
+  },
+  "denial_decided_pct": {
+    "site_built": null,
+    "mh_mortgage": 45.4311,
+    "chattel": 63.2552
+  },
+  "denial_all_pct_published": {
+    "site_built": 7.4,
+    "mh_mortgage": 32.7,
+    "chattel": 50.1
+  },
+  "direct_owner_median_gaps_chattel_minus_mh": {
+    "score": -3,
+    "income_usd": 2000,
+    "cltv_pct": -5.7,
+    "dti_pct": -3.5,
+    "term_years": -7,
+    "loan_usd": -56469
+  },
+  "direct_owner_chattel_specialty_vs_traditional_pp": 51.5,
+  "direct_owner_chattel_specialty_vs_traditional_ratio": 26.75,
+  "direct_owner_chattel_count_in_table10": 12757,
+  "specialty_share_of_table10_direct_owner_chattel_pct": 88.9551,
+  "specialty_share_of_table10_lenders_pct": 1.8868,
+  "specialty_share_of_table10_mh_loans_pct": 45.8838,
+  "superprime_approval_gap_chattel_minus_mh_pp": -17,
+  "clayton_hhi_partial": {
+    "affiliate_combined_share_pct_midpoint": 56.0078,
+    "affiliate_combined_share_pct_min": 55.7996,
+    "affiliate_combined_share_pct_max": 56.216,
+    "parent_hhi_contribution_midpoint": 3136.8769,
+    "parent_hhi_contribution_min": 3113.5977,
+    "parent_hhi_contribution_max": 3160.2427,
+    "separate_filer_hhi_contribution_midpoint": 1740.1276,
+    "hhi_aggregation_increment_midpoint": 1396.7493,
+    "hhi_aggregation_increment_min": 1385.1097,
+    "hhi_aggregation_increment_max": 1408.4322
+  },
+  "amortization_principal_usd": 60000,
+  "amortization_scenarios": [
+    {
+      "years": 10,
+      "monthly_usd": {
+        "site_built": 610.33,
+        "mh_mortgage": 633.46,
+        "chattel": 747.13
+      },
+      "total_interest_usd": {
+        "site_built": 13239.18,
+        "mh_mortgage": 16015.72,
+        "chattel": 29655.23
+      },
+      "chattel_extra_interest_vs_mh_usd": 13639.51,
+      "chattel_principal_pct_at_equal_mh_payment": 84.7867
+    },
+    {
+      "years": 15,
+      "monthly_usd": {
+        "site_built": 446.83,
+        "mh_mortgage": 471.36,
+        "chattel": 594.37
+      },
+      "total_interest_usd": {
+        "site_built": 20428.59,
+        "mh_mortgage": 24844.18,
+        "chattel": 46985.89
+      },
+      "chattel_extra_interest_vs_mh_usd": 22141.71,
+      "chattel_principal_pct_at_equal_mh_payment": 79.3041
+    },
+    {
+      "years": 20,
+      "monthly_usd": {
+        "site_built": 366.76,
+        "mh_mortgage": 392.67,
+        "chattel": 524.5
+      },
+      "total_interest_usd": {
+        "site_built": 28021.82,
+        "mh_mortgage": 34239.94,
+        "chattel": 65879.44
+      },
+      "chattel_extra_interest_vs_mh_usd": 31639.49,
+      "chattel_principal_pct_at_equal_mh_payment": 74.8652
+    },
+    {
+      "years": 25,
+      "monthly_usd": {
+        "site_built": 320.02,
+        "mh_mortgage": 347.27,
+        "chattel": 487.19
+      },
+      "total_interest_usd": {
+        "site_built": 36007.32,
+        "mh_mortgage": 44180.15,
+        "chattel": 86155.89
+      },
+      "chattel_extra_interest_vs_mh_usd": 41975.74,
+      "chattel_principal_pct_at_equal_mh_payment": 71.2802
+    },
+    {
+      "years": 30,
+      "monthly_usd": {
+        "site_built": 289.92,
+        "mh_mortgage": 318.44,
+        "chattel": 465.61
+      },
+      "total_interest_usd": {
+        "site_built": 44370.85,
+        "mh_mortgage": 54636.97,
+        "chattel": 107618.53
+      },
+      "chattel_extra_interest_vs_mh_usd": 52981.56,
+      "chattel_principal_pct_at_equal_mh_payment": 68.3916
+    }
+  ]
+}

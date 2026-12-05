@@ -143,6 +143,10 @@ the operator pin bytes for reproducibility, not independent publisher proof.
 If no valid copy can be obtained, the empirical pilot remains blocked. Never
 replace missing records with synthetic data or inferred microdata.
 
+## Published benchmarks (available offline)
+
+The [published benchmark analysis](published-benchmarks/README.md) independently computes descriptive contrasts, rounding-aware partial concentration bounds and standardized amortization scenarios from verified CFPB report table values. It is separate from the blocked loan-level pilot. Run `python published_benchmarks.py --check --figures figures/published-benchmarks` to reproduce the committed numerical results and figures without downloading anything.
+
 ## Population and outcomes
 
 Primary sample: one-unit, first-lien, principal-residence, home-purchase
