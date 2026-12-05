@@ -1,0 +1,304 @@
+Laplace approximation against adaptive Gauss-Hermite quadrature in logistic random-intercept models
+seed 20261205; reference: adaptive Gauss-Hermite with 50 nodes; log sigma in [log 0.001, log 50]
+
+== toenail: 294 clusters, 1908 rows, 408 events in 1908 trials
+   rows per cluster: min 1, median 7, max 7
+   clusters with no events 163, mixed 115, all events 16
+   Laplace          loglik -627.8089   sigma 4.571 (SE 0.720)
+                    intercept              -2.523 (SE 0.788)
+                    terbinafine            -0.307 (SE 0.690)
+                    month                  -0.400 (SE 0.047)
+                    terbinafine x month    -0.137 (SE 0.070)
+   AGHQ Q=50        loglik -625.3973   sigma 4.007 (SE 0.380)
+                    intercept              -1.618 (SE 0.434)
+                    terbinafine            -0.161 (SE 0.584)
+                    month                  -0.391 (SE 0.044)
+                    terbinafine x month    -0.137 (SE 0.068)
+   reference rule against adaptive Gauss-Kronrod at the reference estimates: max |difference| 1.44e-06
+   at the Laplace estimates: Laplace loglik -627.8089, reference loglik -628.9254
+   Laplace error of log L_i at the reference estimates, none  clusters (163): sum +0.2044, mean +0.00125
+   Laplace error of log L_i at the reference estimates, mixed clusters (115): sum -3.1669, mean -0.02754
+   Laplace error of log L_i at the reference estimates, all   clusters (16): sum -1.2348, mean -0.07718
+   Laplace error of log L_i at the Laplace estimates, by pattern: none +5.9455, mixed -3.3343, all -1.4949
+   change in the Laplace error from the reference to the Laplace estimates, seven-visit patients by events: 0: +4.543, 1: -0.092, 2: -0.023, 3: -0.015, 4: +0.005, 5: +0.002, 6: -0.001, 7: -0.118
+   ... all patients with fewer visits: +1.012
+   adaptive quadrature by nodes Q (sigma, then each coefficient):
+   AGHQ Q=2   loglik -641.4117  sigma 3.246  beta -1.425, -0.135, -0.363, -0.125
+   AGHQ Q=3   loglik -631.0638  sigma 4.491  beta -2.027, -0.211, -0.405, -0.139
+   AGHQ Q=4   loglik -622.2822  sigma 4.040  beta -1.745, -0.178, -0.390, -0.136
+   AGHQ Q=5   loglik -630.0186  sigma 3.691  beta -1.457, -0.130, -0.382, -0.134
+   AGHQ Q=7   loglik -627.0548  sigma 3.770  beta -1.500, -0.139, -0.384, -0.134
+   AGHQ Q=10  loglik -625.5782  sigma 4.064  beta -1.639, -0.164, -0.393, -0.138
+   AGHQ Q=15  loglik -625.2106  sigma 4.057  beta -1.647, -0.166, -0.392, -0.137
+   AGHQ Q=20  loglik -625.3753  sigma 4.004  beta -1.618, -0.161, -0.391, -0.137
+   AGHQ Q=25  loglik -625.4159  sigma 4.000  beta -1.615, -0.160, -0.391, -0.137
+   AGHQ Q=30  loglik -625.3971  sigma 4.008  beta -1.619, -0.161, -0.391, -0.137
+   AGHQ Q=40  loglik -625.3983  sigma 4.006  beta -1.618, -0.161, -0.391, -0.137
+   AGHQ Q=50  loglik -625.3973  sigma 4.007  beta -1.618, -0.161, -0.391, -0.137
+   AGHQ Q=75  loglik -625.3975  sigma 4.007  beta -1.618, -0.161, -0.391, -0.137
+   AGHQ Q=100 loglik -625.3975  sigma 4.007  beta -1.618, -0.161, -0.391, -0.137
+   itraconazole, month 0: typical patient 0.074 (Laplace) and 0.165 (reference); share of patients 0.304 and 0.356; observed 0.370 of 146 visits
+   non-adaptive Gauss-Hermite by nodes Q:
+   GHQ  Q=2   loglik -660.4000  sigma 2.383  beta -0.883, 0.148, -0.272, -0.098  SE(sigma) 0.139
+   GHQ  Q=3   loglik -672.6776  sigma 2.268  beta -1.531, -0.429, -0.311, -0.075  SE(sigma) 0.122
+   GHQ  Q=4   loglik -617.7415  sigma 3.458  beta -1.427, 0.500, -0.348, -0.132  SE(sigma) 0.316
+   GHQ  Q=5   loglik -630.6435  sigma 3.083  beta -2.475, 0.163, -0.371, -0.104  SE(sigma) 0.209
+   GHQ  Q=7   loglik -620.0929  sigma 3.595  beta -2.523, 0.218, -0.368, -0.108  SE(sigma) 0.252
+   GHQ  Q=10  loglik -628.4813  sigma 4.543  beta -0.982, 0.446, -0.363, -0.124  SE(sigma) 0.381
+   GHQ  Q=15  loglik -621.7135  sigma 4.477  beta -2.064, 0.260, -0.376, -0.119  SE(sigma) 0.411
+   GHQ  Q=20  loglik -625.9887  sigma 3.881  beta -1.618, -0.403, -0.389, -0.116  SE(sigma) 0.330
+   GHQ  Q=25  loglik -625.4778  sigma 3.959  beta -1.554, -0.037, -0.394, -0.142  SE(sigma) 0.363
+   GHQ  Q=30  loglik -625.4915  sigma 3.989  beta -1.712, -0.066, -0.390, -0.132  SE(sigma) 0.376
+   GHQ  Q=40  loglik -625.3294  sigma 4.013  beta -1.671, -0.100, -0.391, -0.138  SE(sigma) 0.378
+   GHQ  Q=50  loglik -625.3516  sigma 4.020  beta -1.629, -0.147, -0.391, -0.138  SE(sigma) 0.385
+   GHQ  Q=75  loglik -625.3965  sigma 4.007  beta -1.620, -0.159, -0.391, -0.137  SE(sigma) 0.380
+   GHQ  Q=100 loglik -625.3978  sigma 4.006  beta -1.618, -0.161, -0.391, -0.137  SE(sigma) 0.380
+   Monte Carlo with fixed draws, 10 seeds per number of draws R:
+   MC R=50    sigma mean 4.042 range 3.760 to 4.240;  terbinafine x month mean -0.133 range -0.176 to -0.099
+   MC R=200   sigma mean 4.010 range 3.936 to 4.113;  terbinafine x month mean -0.137 range -0.144 to -0.130
+   MC R=1000  sigma mean 3.997 range 3.931 to 4.042;  terbinafine x month mean -0.137 range -0.149 to -0.133
+   single-cluster integrals at the reference estimates (sigma 4.007):
+   one_event: cluster 52, 7 visits, 1 events, log L_i -9.857130, mode 1.236, curvature 0.7451
+      aghq      |error| by evaluations  1:6.2e-02  3:2.4e-02  5:6.2e-03  7:1.7e-03  10:3.1e-04  15:2.8e-05  20:3.3e-06  30:6.9e-08  50:7.5e-11  100:0.0e+00  200:0.0e+00
+      ghq       |error| by evaluations  1:7.2e-01  3:3.1e-01  5:9.1e-02  7:5.3e-02  10:1.5e-01  15:1.6e-01  20:8.2e-02  30:1.0e-02  50:3.9e-03  100:7.1e-05  200:2.3e-08
+      trapezoid |error| by evaluations  3:1.9e+00  5:1.2e+00  7:7.8e-01  10:1.5e+00  15:5.4e-02  20:1.5e-01  30:4.2e-03  50:1.2e-04  100:7.8e-13  200:0.0e+00  1000:0.0e+00
+      simpson   |error| by evaluations  3:2.2e+00  5:7.8e-01  7:1.1e+00  10:1.3e+00  15:2.3e-01  20:1.3e-01  30:1.4e-01  50:9.2e-03  100:1.2e-05  200:2.3e-12  1000:0.0e+00
+      MC median |error| by draws  10:2.5e-01  30:1.5e-01  100:7.7e-02  300:4.4e-02  1000:2.4e-02  3000:1.3e-02  10000:7.1e-03
+   no_events: cluster 116, 7 visits, 0 events, log L_i -0.565297, mode -1.337, curvature 0.1432
+      aghq      |error| by evaluations  1:9.0e-03  3:2.7e-02  5:2.9e-02  7:1.1e-02  10:1.2e-03  15:1.1e-03  20:1.4e-04  30:2.3e-06  50:9.0e-07  100:1.4e-10  200:3.9e-14
+      ghq       |error| by evaluations  1:2.6e-01  3:1.4e-01  5:9.4e-02  7:6.5e-02  10:3.9e-02  15:1.2e-02  20:2.3e-03  30:1.3e-03  50:1.7e-04  100:1.8e-06  200:2.1e-09
+      trapezoid |error| by evaluations  3:1.4e+00  5:7.2e-01  7:3.6e-01  10:1.3e-01  15:6.4e-02  20:1.8e-02  30:1.2e-03  50:5.1e-06  100:2.6e-13  200:1.1e-15  1000:1.1e-15
+      simpson   |error| by evaluations  3:1.7e+00  5:3.2e-01  7:6.2e-01  10:4.9e-01  15:1.3e-01  20:3.7e-02  30:2.7e-03  50:1.7e-03  100:8.8e-07  200:2.1e-13  1000:1.3e-15
+      MC median |error| by draws  10:1.6e-01  30:9.6e-02  100:4.6e-02  300:3.0e-02  1000:1.7e-02  3000:9.7e-03  10000:5.3e-03
+
+== contraception: 60 clusters, 1934 rows, 759 events in 1934 trials
+   rows per cluster: min 2, median 26, max 118
+   clusters with no events 2, mixed 57, all events 1
+   Laplace          loglik -1186.3643   sigma 0.475 (SE 0.080)
+                    intercept              -1.035 (SE 0.176)
+                    age                    0.004 (SE 0.009)
+                    age^2                  -0.005 (SE 0.001)
+                    urban                  0.697 (SE 0.121)
+                    1 child                0.815 (SE 0.163)
+                    2 children             0.916 (SE 0.186)
+                    3+ children            0.915 (SE 0.187)
+   AGHQ Q=50        loglik -1186.2294   sigma 0.479 (SE 0.081)
+                    intercept              -1.035 (SE 0.176)
+                    age                    0.004 (SE 0.009)
+                    age^2                  -0.005 (SE 0.001)
+                    urban                  0.697 (SE 0.121)
+                    1 child                0.815 (SE 0.163)
+                    2 children             0.917 (SE 0.187)
+                    3+ children            0.915 (SE 0.187)
+   reference rule against adaptive Gauss-Kronrod at the reference estimates: max |difference| 7.11e-15
+   at the Laplace estimates: Laplace loglik -1186.3643, reference loglik -1186.2303
+   Laplace error of log L_i at the reference estimates, none  clusters (2): sum -0.0010, mean -0.00049
+   Laplace error of log L_i at the reference estimates, mixed clusters (57): sum -0.1339, mean -0.00235
+   Laplace error of log L_i at the reference estimates, all   clusters (1): sum -0.0009, mean -0.00087
+   Laplace error of log L_i at the Laplace estimates, by pattern: none -0.0010, mixed -0.1321, all -0.0009
+   adaptive quadrature by nodes Q (sigma, then each coefficient):
+   AGHQ Q=3   loglik -1186.2382  sigma 0.478  beta -1.035, 0.004, -0.005, 0.697, 0.815, 0.917, 0.915
+   AGHQ Q=7   loglik -1186.2294  sigma 0.479  beta -1.035, 0.004, -0.005, 0.697, 0.815, 0.917, 0.915
+   AGHQ Q=25  loglik -1186.2294  sigma 0.479  beta -1.035, 0.004, -0.005, 0.697, 0.815, 0.917, 0.915
+
+== cbpp: 15 clusters, 56 rows, 99 events in 842 trials
+   rows per cluster: min 1, median 4, max 4
+   clusters with no events 0, mixed 15, all events 0
+   Laplace          loglik -92.0263   sigma 0.642 (SE 0.179)
+                    intercept              -1.399 (SE 0.232)
+                    period 2               -0.992 (SE 0.307)
+                    period 3               -1.129 (SE 0.327)
+                    period 4               -1.580 (SE 0.427)
+   AGHQ Q=50        loglik -91.9834   sigma 0.648 (SE 0.181)
+                    intercept              -1.399 (SE 0.234)
+                    period 2               -0.991 (SE 0.307)
+                    period 3               -1.128 (SE 0.327)
+                    period 4               -1.579 (SE 0.428)
+   reference rule against adaptive Gauss-Kronrod at the reference estimates: max |difference| 7.11e-15
+   at the Laplace estimates: Laplace loglik -92.0263, reference loglik -91.9838
+   Laplace error of log L_i at the reference estimates, mixed clusters (15): sum -0.0433, mean -0.00289
+   Laplace error of log L_i at the Laplace estimates, by pattern: mixed -0.0425
+   adaptive quadrature by nodes Q (sigma, then each coefficient):
+   AGHQ Q=3   loglik -92.0177  sigma 0.644  beta -1.398, -0.992, -1.129, -1.581
+   AGHQ Q=7   loglik -91.9834  sigma 0.648  beta -1.399, -0.991, -1.128, -1.579
+   AGHQ Q=25  loglik -91.9834  sigma 0.648  beta -1.399, -0.991, -1.128, -1.579
+
+== Simulation: 200 clusters, beta = (-1.0, 1.0, 0.5) for ('intercept', 'treatment', 'x'), 200 data sets per cell
+-- cluster size 2, sigma 0.5: clusters with no events 78.0, all events 34.9 (means)
+   laplace1 sigma mean 0.331 rel. bias -0.338 (SE 0.036) RMSE 0.303 at bound 54;  treatment bias -0.037 cover 0.925;  x bias -0.008 cover 0.960;  intercept bias +0.012;  minus reference: sigma -0.112 (SD 0.086), treatment -0.022
+            sigma below reference in 146 (both at zero in 54), mean shift -0.33 reference SDs;  treatment shift -0.09 reference SEs, mean SE 0.236 against SD of estimates 0.248
+   aghq3    sigma mean 0.437 rel. bias -0.125 (SE 0.047) RMSE 0.336 at bound 54;  treatment bias -0.017 cover 0.935;  x bias +0.002 cover 0.955;  intercept bias -0.008;  minus reference: sigma -0.005 (SD 0.009), treatment -0.002
+            sigma below reference in 129 (both at zero in 54), mean shift -0.02 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.246 against SD of estimates 0.254
+   aghq7    sigma mean 0.443 rel. bias -0.114 (SE 0.048) RMSE 0.342 at bound 54;  treatment bias -0.015 cover 0.935;  x bias +0.003 cover 0.955;  intercept bias -0.010;  minus reference: sigma -0.000 (SD 0.000), treatment -0.000
+            sigma below reference in 111 (both at zero in 54), mean shift -0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.247 against SD of estimates 0.255
+   ghq10    sigma mean 0.443 rel. bias -0.114 (SE 0.048) RMSE 0.342 at bound 54;  treatment bias -0.015 cover 0.935;  x bias +0.003 cover 0.955;  intercept bias -0.010;  minus reference: sigma +0.000 (SD 0.000), treatment -0.000
+            sigma below reference in 65 (both at zero in 54), mean shift +0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.247 against SD of estimates 0.255
+   aghq25   sigma mean 0.443 rel. bias -0.114 (SE 0.048) RMSE 0.342 at bound 54;  treatment bias -0.015 cover 0.935;  x bias +0.003 cover 0.955;  intercept bias -0.010;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 54), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.247 against SD of estimates 0.255
+-- cluster size 2, sigma 1.0: clusters with no events 79.4, all events 41.8 (means)
+   laplace1 sigma mean 0.720 rel. bias -0.280 (SE 0.017) RMSE 0.371 at bound 3;  treatment bias -0.042 cover 0.950;  x bias -0.028 cover 0.945;  intercept bias +0.052;  minus reference: sigma -0.245 (SD 0.075), treatment -0.055
+            sigma below reference in 197 (both at zero in 3), mean shift -0.78 reference SDs;  treatment shift -0.19 reference SEs, mean SE 0.263 against SD of estimates 0.253
+   aghq3    sigma mean 0.932 rel. bias -0.068 (SE 0.020) RMSE 0.295 at bound 3;  treatment bias +0.002 cover 0.955;  x bias -0.006 cover 0.940;  intercept bias +0.009;  minus reference: sigma -0.032 (SD 0.032), treatment -0.012
+            sigma below reference in 192 (both at zero in 3), mean shift -0.10 reference SDs;  treatment shift -0.04 reference SEs, mean SE 0.283 against SD of estimates 0.264
+   aghq7    sigma mean 0.964 rel. bias -0.036 (SE 0.022) RMSE 0.317 at bound 3;  treatment bias +0.014 cover 0.960;  x bias -0.001 cover 0.940;  intercept bias -0.003;  minus reference: sigma -0.000 (SD 0.000), treatment -0.000
+            sigma below reference in 189 (both at zero in 3), mean shift -0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.289 against SD of estimates 0.270
+   ghq10    sigma mean 0.964 rel. bias -0.036 (SE 0.022) RMSE 0.317 at bound 3;  treatment bias +0.014 cover 0.960;  x bias -0.001 cover 0.940;  intercept bias -0.003;  minus reference: sigma -0.000 (SD 0.001), treatment -0.000
+            sigma below reference in 97 (both at zero in 3), mean shift -0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.289 against SD of estimates 0.270
+   aghq25   sigma mean 0.965 rel. bias -0.035 (SE 0.022) RMSE 0.317 at bound 3;  treatment bias +0.014 cover 0.960;  x bias -0.001 cover 0.940;  intercept bias -0.003;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 3), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.289 against SD of estimates 0.270
+-- cluster size 2, sigma 2.0: clusters with no events 83.8, all events 55.8 (means)
+   laplace1 sigma mean 1.585 rel. bias -0.207 (SE 0.013) RMSE 0.546 at bound 0;  treatment bias -0.069 cover 0.895;  x bias -0.017 cover 0.935;  intercept bias +0.077;  minus reference: sigma -0.435 (SD 0.065), treatment -0.074
+            sigma below reference in 200 (both at zero in 0), mean shift -1.06 reference SDs;  treatment shift -0.18 reference SEs, mean SE 0.367 against SD of estimates 0.404
+   aghq3    sigma mean 1.789 rel. bias -0.105 (SE 0.010) RMSE 0.361 at bound 0;  treatment bias -0.064 cover 0.920;  x bias -0.002 cover 0.960;  intercept bias +0.074;  minus reference: sigma -0.231 (SD 0.119), treatment -0.070
+            sigma below reference in 200 (both at zero in 0), mean shift -0.56 reference SDs;  treatment shift -0.17 reference SEs, mean SE 0.381 against SD of estimates 0.396
+   aghq7    sigma mean 2.002 rel. bias +0.001 (SE 0.014) RMSE 0.385 at bound 0;  treatment bias +0.001 cover 0.930;  x bias +0.024 cover 0.950;  intercept bias +0.009;  minus reference: sigma -0.018 (SD 0.029), treatment -0.005
+            sigma below reference in 200 (both at zero in 0), mean shift -0.04 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.415 against SD of estimates 0.427
+   ghq10    sigma mean 2.015 rel. bias +0.008 (SE 0.014) RMSE 0.401 at bound 0;  treatment bias +0.004 cover 0.930;  x bias +0.026 cover 0.950;  intercept bias +0.004;  minus reference: sigma -0.004 (SD 0.040), treatment -0.001
+            sigma below reference in 111 (both at zero in 0), mean shift -0.01 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.419 against SD of estimates 0.430
+   aghq25   sigma mean 2.020 rel. bias +0.010 (SE 0.015) RMSE 0.410 at bound 0;  treatment bias +0.005 cover 0.930;  x bias +0.027 cover 0.950;  intercept bias +0.004;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.418 against SD of estimates 0.430
+-- cluster size 2, sigma 4.0: clusters with no events 90.6, all events 72.1 (means)
+   laplace1 sigma mean 3.174 rel. bias -0.207 (SE 0.009) RMSE 0.971 at bound 0;  treatment bias +0.082 cover 0.965;  x bias -0.066 cover 0.945;  intercept bias -0.076;  minus reference: sigma -0.925 (SD 0.326), treatment +0.004
+            sigma below reference in 199 (both at zero in 0), mean shift -1.22 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.668 against SD of estimates 0.779
+   aghq3    sigma mean 3.336 rel. bias -0.166 (SE 0.020) RMSE 1.330 at bound 0;  treatment bias +0.001 cover 0.970;  x bias -0.055 cover 0.940;  intercept bias +0.025;  minus reference: sigma -0.763 (SD 0.702), treatment -0.077
+            sigma below reference in 195 (both at zero in 0), mean shift -1.01 reference SDs;  treatment shift -0.10 reference SEs, mean SE 0.676 against SD of estimates 1.021
+   aghq7    sigma mean 3.694 rel. bias -0.076 (SE 0.008) RMSE 0.559 at bound 0;  treatment bias -0.021 cover 0.975;  x bias -0.021 cover 0.950;  intercept bias +0.028;  minus reference: sigma -0.404 (SD 0.302), treatment -0.100
+            sigma below reference in 200 (both at zero in 0), mean shift -0.53 reference SDs;  treatment shift -0.13 reference SEs, mean SE 0.667 against SD of estimates 0.641
+   ghq10    sigma mean 3.966 rel. bias -0.008 (SE 0.022) RMSE 1.225 at bound 0;  treatment bias +0.184 cover 0.970;  x bias +0.008 cover 0.960;  intercept bias -0.138;  minus reference: sigma -0.132 (SD 1.033), treatment +0.105
+            sigma below reference in 164 (both at zero in 0), mean shift -0.17 reference SDs;  treatment shift +0.14 reference SEs, mean SE 2.213 against SD of estimates 1.299
+   aghq25   sigma mean 4.099 rel. bias +0.025 (SE 0.013) RMSE 0.763 at bound 0;  treatment bias +0.079 cover 0.965;  x bias +0.006 cover 0.960;  intercept bias -0.072;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.749 against SD of estimates 0.725
+-- cluster size 5, sigma 0.5: clusters with no events 25.8, all events 5.2 (means)
+   laplace1 sigma mean 0.425 rel. bias -0.150 (SE 0.022) RMSE 0.172 at bound 7;  treatment bias -0.017 cover 0.925;  x bias +0.004 cover 0.965;  intercept bias +0.015;  minus reference: sigma -0.035 (SD 0.011), treatment -0.005
+            sigma below reference in 193 (both at zero in 7), mean shift -0.21 reference SDs;  treatment shift -0.03 reference SEs, mean SE 0.156 against SD of estimates 0.169
+   aghq3    sigma mean 0.458 rel. bias -0.083 (SE 0.023) RMSE 0.170 at bound 7;  treatment bias -0.013 cover 0.930;  x bias +0.007 cover 0.970;  intercept bias +0.011;  minus reference: sigma -0.002 (SD 0.002), treatment -0.001
+            sigma below reference in 193 (both at zero in 7), mean shift -0.01 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.159 against SD of estimates 0.170
+   aghq7    sigma mean 0.460 rel. bias -0.080 (SE 0.024) RMSE 0.171 at bound 7;  treatment bias -0.012 cover 0.930;  x bias +0.007 cover 0.970;  intercept bias +0.010;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 157 (both at zero in 7), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.159 against SD of estimates 0.170
+   ghq10    sigma mean 0.460 rel. bias -0.080 (SE 0.024) RMSE 0.171 at bound 7;  treatment bias -0.012 cover 0.930;  x bias +0.007 cover 0.970;  intercept bias +0.010;  minus reference: sigma -0.000 (SD 0.000), treatment -0.000
+            sigma below reference in 93 (both at zero in 7), mean shift -0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.159 against SD of estimates 0.170
+   aghq25   sigma mean 0.460 rel. bias -0.080 (SE 0.024) RMSE 0.171 at bound 7;  treatment bias -0.012 cover 0.930;  x bias +0.007 cover 0.970;  intercept bias +0.010;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 7), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.159 against SD of estimates 0.170
+-- cluster size 5, sigma 1.0: clusters with no events 34.7, all events 11.1 (means)
+   laplace1 sigma mean 0.936 rel. bias -0.064 (SE 0.010) RMSE 0.150 at bound 0;  treatment bias +0.006 cover 0.940;  x bias +0.003 cover 0.945;  intercept bias -0.002;  minus reference: sigma -0.062 (SD 0.005), treatment -0.009
+            sigma below reference in 200 (both at zero in 0), mean shift -0.44 reference SDs;  treatment shift -0.04 reference SEs, mean SE 0.203 against SD of estimates 0.213
+   aghq3    sigma mean 0.983 rel. bias -0.017 (SE 0.010) RMSE 0.135 at bound 0;  treatment bias +0.010 cover 0.945;  x bias +0.006 cover 0.950;  intercept bias -0.006;  minus reference: sigma -0.014 (SD 0.006), treatment -0.005
+            sigma below reference in 200 (both at zero in 0), mean shift -0.10 reference SDs;  treatment shift -0.02 reference SEs, mean SE 0.207 against SD of estimates 0.214
+   aghq7    sigma mean 0.997 rel. bias -0.003 (SE 0.010) RMSE 0.140 at bound 0;  treatment bias +0.015 cover 0.950;  x bias +0.007 cover 0.950;  intercept bias -0.011;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 199 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.209 against SD of estimates 0.215
+   ghq10    sigma mean 0.998 rel. bias -0.002 (SE 0.010) RMSE 0.140 at bound 0;  treatment bias +0.015 cover 0.950;  x bias +0.007 cover 0.950;  intercept bias -0.011;  minus reference: sigma +0.000 (SD 0.001), treatment +0.000
+            sigma below reference in 97 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.209 against SD of estimates 0.215
+   aghq25   sigma mean 0.998 rel. bias -0.002 (SE 0.010) RMSE 0.140 at bound 0;  treatment bias +0.015 cover 0.950;  x bias +0.007 cover 0.950;  intercept bias -0.011;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.209 against SD of estimates 0.215
+-- cluster size 5, sigma 2.0: clusters with no events 50.3, all events 27.7 (means)
+   laplace1 sigma mean 1.867 rel. bias -0.066 (SE 0.007) RMSE 0.233 at bound 0;  treatment bias -0.006 cover 0.960;  x bias +0.002 cover 0.935;  intercept bias +0.008;  minus reference: sigma -0.109 (SD 0.015), treatment -0.004
+            sigma below reference in 200 (both at zero in 0), mean shift -0.52 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.326 against SD of estimates 0.327
+   aghq3    sigma mean 1.893 rel. bias -0.054 (SE 0.007) RMSE 0.215 at bound 0;  treatment bias -0.024 cover 0.970;  x bias +0.003 cover 0.935;  intercept bias +0.025;  minus reference: sigma -0.083 (SD 0.021), treatment -0.022
+            sigma below reference in 200 (both at zero in 0), mean shift -0.40 reference SDs;  treatment shift -0.07 reference SEs, mean SE 0.327 against SD of estimates 0.319
+   aghq7    sigma mean 1.973 rel. bias -0.014 (SE 0.007) RMSE 0.206 at bound 0;  treatment bias -0.002 cover 0.965;  x bias +0.006 cover 0.935;  intercept bias +0.004;  minus reference: sigma -0.003 (SD 0.002), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.01 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.338 against SD of estimates 0.327
+   ghq10    sigma mean 1.968 rel. bias -0.016 (SE 0.007) RMSE 0.207 at bound 0;  treatment bias -0.007 cover 0.955;  x bias +0.005 cover 0.935;  intercept bias +0.009;  minus reference: sigma -0.008 (SD 0.040), treatment -0.005
+            sigma below reference in 129 (both at zero in 0), mean shift -0.04 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.338 against SD of estimates 0.336
+   aghq25   sigma mean 1.976 rel. bias -0.012 (SE 0.007) RMSE 0.208 at bound 0;  treatment bias -0.002 cover 0.965;  x bias +0.006 cover 0.935;  intercept bias +0.003;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.339 against SD of estimates 0.328
+-- cluster size 5, sigma 4.0: clusters with no events 69.4, all events 54.1 (means)
+   laplace1 sigma mean 3.623 rel. bias -0.094 (SE 0.006) RMSE 0.513 at bound 0;  treatment bias +0.085 cover 0.930;  x bias -0.003 cover 0.965;  intercept bias -0.032;  minus reference: sigma -0.421 (SD 0.109), treatment +0.051
+            sigma below reference in 200 (both at zero in 0), mean shift -0.95 reference SDs;  treatment shift +0.08 reference SEs, mean SE 0.629 against SD of estimates 0.779
+   aghq3    sigma mean 3.808 rel. bias -0.048 (SE 0.009) RMSE 0.519 at bound 0;  treatment bias +0.054 cover 0.940;  x bias +0.013 cover 0.970;  intercept bias -0.000;  minus reference: sigma -0.237 (SD 0.080), treatment +0.019
+            sigma below reference in 197 (both at zero in 0), mean shift -0.54 reference SDs;  treatment shift +0.03 reference SEs, mean SE 0.647 against SD of estimates 0.766
+   aghq7    sigma mean 3.866 rel. bias -0.034 (SE 0.006) RMSE 0.378 at bound 0;  treatment bias -0.010 cover 0.950;  x bias +0.016 cover 0.965;  intercept bias +0.056;  minus reference: sigma -0.179 (SD 0.092), treatment -0.044
+            sigma below reference in 200 (both at zero in 0), mean shift -0.40 reference SDs;  treatment shift -0.07 reference SEs, mean SE 0.630 against SD of estimates 0.671
+   ghq10    sigma mean 3.570 rel. bias -0.107 (SE 0.005) RMSE 0.528 at bound 0;  treatment bias -0.100 cover 0.735;  x bias +0.006 cover 0.960;  intercept bias +0.145;  minus reference: sigma -0.474 (SD 0.261), treatment -0.135
+            sigma below reference in 194 (both at zero in 0), mean shift -1.07 reference SDs;  treatment shift -0.20 reference SEs, mean SE 0.508 against SD of estimates 0.907
+   aghq25   sigma mean 4.045 rel. bias +0.011 (SE 0.008) RMSE 0.443 at bound 0;  treatment bias +0.034 cover 0.945;  x bias +0.021 cover 0.960;  intercept bias +0.015;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.663 against SD of estimates 0.712
+-- cluster size 10, sigma 0.5: clusters with no events 6.6, all events 0.5 (means)
+   laplace1 sigma mean 0.477 rel. bias -0.046 (SE 0.011) RMSE 0.078 at bound 0;  treatment bias +0.011 cover 0.940;  x bias -0.001 cover 0.970;  intercept bias -0.008;  minus reference: sigma -0.016 (SD 0.002), treatment -0.002
+            sigma below reference in 200 (both at zero in 0), mean shift -0.20 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.122 against SD of estimates 0.124
+   aghq3    sigma mean 0.491 rel. bias -0.017 (SE 0.011) RMSE 0.076 at bound 0;  treatment bias +0.012 cover 0.940;  x bias -0.000 cover 0.970;  intercept bias -0.009;  minus reference: sigma -0.001 (SD 0.001), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.02 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.123 against SD of estimates 0.124
+   aghq7    sigma mean 0.493 rel. bias -0.014 (SE 0.011) RMSE 0.076 at bound 0;  treatment bias +0.013 cover 0.940;  x bias -0.000 cover 0.970;  intercept bias -0.010;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 190 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.123 against SD of estimates 0.124
+   ghq10    sigma mean 0.493 rel. bias -0.014 (SE 0.011) RMSE 0.076 at bound 0;  treatment bias +0.013 cover 0.940;  x bias -0.000 cover 0.970;  intercept bias -0.010;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 97 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.123 against SD of estimates 0.124
+   aghq25   sigma mean 0.493 rel. bias -0.014 (SE 0.011) RMSE 0.076 at bound 0;  treatment bias +0.013 cover 0.940;  x bias -0.000 cover 0.970;  intercept bias -0.010;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.123 against SD of estimates 0.124
+-- cluster size 10, sigma 1.0: clusters with no events 14.0, all events 2.8 (means)
+   laplace1 sigma mean 0.974 rel. bias -0.026 (SE 0.006) RMSE 0.087 at bound 0;  treatment bias +0.017 cover 0.940;  x bias +0.001 cover 0.965;  intercept bias -0.008;  minus reference: sigma -0.023 (SD 0.001), treatment -0.002
+            sigma below reference in 200 (both at zero in 0), mean shift -0.27 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.175 against SD of estimates 0.185
+   aghq3    sigma mean 0.989 rel. bias -0.011 (SE 0.006) RMSE 0.084 at bound 0;  treatment bias +0.017 cover 0.940;  x bias +0.001 cover 0.970;  intercept bias -0.008;  minus reference: sigma -0.008 (SD 0.002), treatment -0.003
+            sigma below reference in 200 (both at zero in 0), mean shift -0.09 reference SDs;  treatment shift -0.02 reference SEs, mean SE 0.177 against SD of estimates 0.185
+   aghq7    sigma mean 0.997 rel. bias -0.003 (SE 0.006) RMSE 0.085 at bound 0;  treatment bias +0.019 cover 0.940;  x bias +0.001 cover 0.965;  intercept bias -0.011;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.178 against SD of estimates 0.186
+   ghq10    sigma mean 0.997 rel. bias -0.003 (SE 0.006) RMSE 0.085 at bound 0;  treatment bias +0.019 cover 0.935;  x bias +0.001 cover 0.965;  intercept bias -0.010;  minus reference: sigma +0.000 (SD 0.002), treatment -0.000
+            sigma below reference in 91 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.178 against SD of estimates 0.186
+   aghq25   sigma mean 0.997 rel. bias -0.003 (SE 0.006) RMSE 0.085 at bound 0;  treatment bias +0.019 cover 0.940;  x bias +0.001 cover 0.965;  intercept bias -0.011;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.178 against SD of estimates 0.186
+-- cluster size 10, sigma 2.0: clusters with no events 32.4, all events 15.7 (means)
+   laplace1 sigma mean 1.951 rel. bias -0.024 (SE 0.005) RMSE 0.152 at bound 0;  treatment bias -0.000 cover 0.935;  x bias +0.003 cover 0.960;  intercept bias -0.002;  minus reference: sigma -0.052 (SD 0.007), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.34 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.311 against SD of estimates 0.327
+   aghq3    sigma mean 1.959 rel. bias -0.021 (SE 0.005) RMSE 0.149 at bound 0;  treatment bias -0.010 cover 0.935;  x bias +0.003 cover 0.960;  intercept bias +0.008;  minus reference: sigma -0.044 (SD 0.009), treatment -0.010
+            sigma below reference in 200 (both at zero in 0), mean shift -0.29 reference SDs;  treatment shift -0.03 reference SEs, mean SE 0.311 against SD of estimates 0.323
+   aghq7    sigma mean 2.002 rel. bias +0.001 (SE 0.005) RMSE 0.150 at bound 0;  treatment bias -0.000 cover 0.935;  x bias +0.003 cover 0.960;  intercept bias -0.002;  minus reference: sigma -0.001 (SD 0.001), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.01 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.317 against SD of estimates 0.327
+   ghq10    sigma mean 1.945 rel. bias -0.028 (SE 0.005) RMSE 0.149 at bound 0;  treatment bias -0.014 cover 0.860;  x bias +0.002 cover 0.950;  intercept bias +0.013;  minus reference: sigma -0.059 (SD 0.063), treatment -0.014
+            sigma below reference in 168 (both at zero in 0), mean shift -0.39 reference SDs;  treatment shift -0.04 reference SEs, mean SE 0.304 against SD of estimates 0.409
+   aghq25   sigma mean 2.003 rel. bias +0.002 (SE 0.005) RMSE 0.151 at bound 0;  treatment bias +0.000 cover 0.935;  x bias +0.004 cover 0.955;  intercept bias -0.002;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.317 against SD of estimates 0.327
+-- cluster size 10, sigma 4.0: clusters with no events 56.9, all events 41.6 (means)
+   laplace1 sigma mean 3.720 rel. bias -0.070 (SE 0.005) RMSE 0.411 at bound 0;  treatment bias -0.088 cover 0.925;  x bias -0.009 cover 0.940;  intercept bias +0.022;  minus reference: sigma -0.266 (SD 0.064), treatment +0.030
+            sigma below reference in 200 (both at zero in 0), mean shift -0.73 reference SDs;  treatment shift +0.05 reference SEs, mean SE 0.600 against SD of estimates 0.691
+   aghq3    sigma mean 3.856 rel. bias -0.036 (SE 0.007) RMSE 0.400 at bound 0;  treatment bias -0.097 cover 0.935;  x bias -0.002 cover 0.935;  intercept bias +0.032;  minus reference: sigma -0.129 (SD 0.022), treatment +0.021
+            sigma below reference in 200 (both at zero in 0), mean shift -0.35 reference SDs;  treatment shift +0.03 reference SEs, mean SE 0.616 against SD of estimates 0.686
+   aghq7    sigma mean 3.876 rel. bias -0.031 (SE 0.006) RMSE 0.341 at bound 0;  treatment bias -0.140 cover 0.945;  x bias -0.002 cover 0.935;  intercept bias +0.077;  minus reference: sigma -0.110 (SD 0.047), treatment -0.022
+            sigma below reference in 200 (both at zero in 0), mean shift -0.30 reference SDs;  treatment shift -0.04 reference SEs, mean SE 0.605 against SD of estimates 0.648
+   ghq10    sigma mean 3.179 rel. bias -0.205 (SE 0.004) RMSE 0.847 at bound 0;  treatment bias -0.141 cover 0.430;  x bias -0.017 cover 0.905;  intercept bias +0.063;  minus reference: sigma -0.806 (SD 0.227), treatment -0.023
+            sigma below reference in 200 (both at zero in 0), mean shift -2.21 reference SDs;  treatment shift -0.04 reference SEs, mean SE 0.338 against SD of estimates 1.021
+   aghq25   sigma mean 3.985 rel. bias -0.004 (SE 0.006) RMSE 0.364 at bound 0;  treatment bias -0.118 cover 0.945;  x bias -0.000 cover 0.935;  intercept bias +0.053;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.624 against SD of estimates 0.665
+-- cluster size 30, sigma 0.5: clusters with no events 0.2, all events 0.0 (means)
+   laplace1 sigma mean 0.491 rel. bias -0.018 (SE 0.006) RMSE 0.042 at bound 0;  treatment bias +0.003 cover 0.950;  x bias +0.002 cover 0.935;  intercept bias -0.005;  minus reference: sigma -0.004 (SD 0.000), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.08 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.091 against SD of estimates 0.088
+   aghq3    sigma mean 0.494 rel. bias -0.012 (SE 0.006) RMSE 0.042 at bound 0;  treatment bias +0.003 cover 0.950;  x bias +0.002 cover 0.935;  intercept bias -0.006;  minus reference: sigma -0.001 (SD 0.000), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.01 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.091 against SD of estimates 0.088
+   aghq7    sigma mean 0.495 rel. bias -0.011 (SE 0.006) RMSE 0.042 at bound 0;  treatment bias +0.004 cover 0.950;  x bias +0.002 cover 0.935;  intercept bias -0.006;  minus reference: sigma -0.000 (SD 0.000), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.091 against SD of estimates 0.088
+   ghq10    sigma mean 0.495 rel. bias -0.011 (SE 0.006) RMSE 0.042 at bound 0;  treatment bias +0.004 cover 0.955;  x bias +0.002 cover 0.935;  intercept bias -0.006;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 106 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.091 against SD of estimates 0.088
+   aghq25   sigma mean 0.495 rel. bias -0.011 (SE 0.006) RMSE 0.042 at bound 0;  treatment bias +0.004 cover 0.950;  x bias +0.002 cover 0.935;  intercept bias -0.006;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.091 against SD of estimates 0.088
+-- cluster size 30, sigma 1.0: clusters with no events 1.9, all events 0.2 (means)
+   laplace1 sigma mean 0.986 rel. bias -0.014 (SE 0.005) RMSE 0.069 at bound 0;  treatment bias +0.014 cover 0.935;  x bias +0.001 cover 0.945;  intercept bias -0.006;  minus reference: sigma -0.005 (SD 0.000), treatment -0.001
+            sigma below reference in 200 (both at zero in 0), mean shift -0.07 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.153 against SD of estimates 0.153
+   aghq3    sigma mean 0.988 rel. bias -0.012 (SE 0.005) RMSE 0.069 at bound 0;  treatment bias +0.014 cover 0.935;  x bias +0.001 cover 0.945;  intercept bias -0.006;  minus reference: sigma -0.002 (SD 0.000), treatment -0.001
+            sigma below reference in 200 (both at zero in 0), mean shift -0.03 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.153 against SD of estimates 0.153
+   aghq7    sigma mean 0.990 rel. bias -0.010 (SE 0.005) RMSE 0.069 at bound 0;  treatment bias +0.015 cover 0.935;  x bias +0.001 cover 0.945;  intercept bias -0.006;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.154 against SD of estimates 0.153
+   ghq10    sigma mean 0.981 rel. bias -0.019 (SE 0.005) RMSE 0.073 at bound 0;  treatment bias +0.005 cover 0.925;  x bias +0.001 cover 0.945;  intercept bias +0.002;  minus reference: sigma -0.009 (SD 0.023), treatment -0.010
+            sigma below reference in 142 (both at zero in 0), mean shift -0.13 reference SDs;  treatment shift -0.06 reference SEs, mean SE 0.152 against SD of estimates 0.159
+   aghq25   sigma mean 0.990 rel. bias -0.010 (SE 0.005) RMSE 0.069 at bound 0;  treatment bias +0.015 cover 0.935;  x bias +0.001 cover 0.945;  intercept bias -0.006;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.154 against SD of estimates 0.153
+-- cluster size 30, sigma 2.0: clusters with no events 13.2, all events 5.4 (means)
+   laplace1 sigma mean 1.972 rel. bias -0.014 (SE 0.004) RMSE 0.123 at bound 0;  treatment bias -0.001 cover 0.930;  x bias +0.005 cover 0.930;  intercept bias -0.008;  minus reference: sigma -0.017 (SD 0.003), treatment -0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.14 reference SDs;  treatment shift -0.00 reference SEs, mean SE 0.293 against SD of estimates 0.311
+   aghq3    sigma mean 1.974 rel. bias -0.013 (SE 0.004) RMSE 0.122 at bound 0;  treatment bias -0.004 cover 0.930;  x bias +0.005 cover 0.930;  intercept bias -0.005;  minus reference: sigma -0.015 (SD 0.003), treatment -0.003
+            sigma below reference in 200 (both at zero in 0), mean shift -0.13 reference SDs;  treatment shift -0.01 reference SEs, mean SE 0.293 against SD of estimates 0.310
+   aghq7    sigma mean 1.989 rel. bias -0.005 (SE 0.004) RMSE 0.122 at bound 0;  treatment bias -0.001 cover 0.930;  x bias +0.005 cover 0.930;  intercept bias -0.008;  minus reference: sigma -0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 200 (both at zero in 0), mean shift -0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.295 against SD of estimates 0.311
+   ghq10    sigma mean 1.677 rel. bias -0.161 (SE 0.003) RMSE 0.335 at bound 0;  treatment bias -0.048 cover 0.465;  x bias +0.000 cover 0.905;  intercept bias +0.013;  minus reference: sigma -0.312 (SD 0.083), treatment -0.047
+            sigma below reference in 200 (both at zero in 0), mean shift -2.55 reference SDs;  treatment shift -0.16 reference SEs, mean SE 0.169 against SD of estimates 0.463
+   aghq25   sigma mean 1.990 rel. bias -0.005 (SE 0.004) RMSE 0.123 at bound 0;  treatment bias -0.001 cover 0.930;  x bias +0.005 cover 0.930;  intercept bias -0.008;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.295 against SD of estimates 0.311
+-- cluster size 30, sigma 4.0: clusters with no events 39.7, all events 27.8 (means)
+   laplace1 sigma mean 3.832 rel. bias -0.042 (SE 0.005) RMSE 0.335 at bound 0;  treatment bias +0.014 cover 0.935;  x bias -0.003 cover 0.945;  intercept bias -0.019;  minus reference: sigma -0.147 (SD 0.039), treatment +0.015
+            sigma below reference in 200 (both at zero in 0), mean shift -0.45 reference SDs;  treatment shift +0.03 reference SEs, mean SE 0.582 against SD of estimates 0.608
+   aghq3    sigma mean 3.908 rel. bias -0.023 (SE 0.006) RMSE 0.339 at bound 0;  treatment bias +0.012 cover 0.935;  x bias -0.001 cover 0.950;  intercept bias -0.017;  minus reference: sigma -0.071 (SD 0.007), treatment +0.013
+            sigma below reference in 200 (both at zero in 0), mean shift -0.22 reference SDs;  treatment shift +0.02 reference SEs, mean SE 0.592 against SD of estimates 0.606
+   aghq7    sigma mean 3.922 rel. bias -0.019 (SE 0.005) RMSE 0.314 at bound 0;  treatment bias -0.011 cover 0.935;  x bias -0.001 cover 0.950;  intercept bias +0.006;  minus reference: sigma -0.056 (SD 0.025), treatment -0.010
+            sigma below reference in 200 (both at zero in 0), mean shift -0.17 reference SDs;  treatment shift -0.02 reference SEs, mean SE 0.588 against SD of estimates 0.592
+   ghq10    sigma mean 2.524 rel. bias -0.369 (SE 0.003) RMSE 1.484 at bound 0;  treatment bias -0.019 cover 0.245;  x bias -0.016 cover 0.930;  intercept bias +0.042;  minus reference: sigma -1.454 (SD 0.254), treatment -0.019
+            sigma below reference in 200 (both at zero in 0), mean shift -4.42 reference SDs;  treatment shift -0.03 reference SEs, mean SE 0.167 against SD of estimates 0.870
+   aghq25   sigma mean 3.978 rel. bias -0.005 (SE 0.006) RMSE 0.329 at bound 0;  treatment bias -0.001 cover 0.935;  x bias -0.001 cover 0.945;  intercept bias -0.004;  minus reference: sigma +0.000 (SD 0.000), treatment +0.000
+            sigma below reference in 0 (both at zero in 0), mean shift +0.00 reference SDs;  treatment shift +0.00 reference SEs, mean SE 0.597 against SD of estimates 0.598
+   check: 10 data sets with cluster size 2 and sigma 4.0 refitted with 50 adaptive nodes, max |sigma(Q=50) - sigma(Q=25)| 0.0245
+   check: 10 data sets with cluster size 30 and sigma 4.0 refitted with 50 adaptive nodes, max |sigma(Q=50) - sigma(Q=25)| 0.0031

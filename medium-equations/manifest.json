@@ -3732,5 +3732,31 @@
    "name": "eq05",
    "tex": "A_b \\leftarrow \\frac{\\text{citations received by papers in bin } b}{\\sum_t m_t \\,\\dfrac{\\sum_{j \\in b} R(a_{jt})\\, \\eta_j}{\\sum_l A(k_{lt})\\, R(a_{lt})\\, \\eta_l}}"
   }
+ ],
+ "ml-and-statistical-methods/glmm-laplace-vs-quadrature": [
+  {
+   "name": "eq01",
+   "tex": "\\operatorname{logit} P(y_{ij} = 1 \\mid b_i) = x_{ij}^{\\top}\\beta + b_i, \\qquad b_i \\sim N(0, \\sigma^2)"
+  },
+  {
+   "name": "eq02",
+   "tex": "L(\\beta, \\sigma) = \\prod_{i=1}^{m} \\int_{-\\infty}^{\\infty} \\prod_{j=1}^{n_i} f(y_{ij} \\mid b)\\, \\frac{1}{\\sigma}\\,\\phi\\!\\left(\\frac{b}{\\sigma}\\right) db"
+  },
+  {
+   "name": "eq03",
+   "tex": "L_i \\approx \\sqrt{\\frac{2\\pi}{H_i}}\\; \\exp\\{h_i(\\hat b_i)\\}"
+  },
+  {
+   "name": "eq04",
+   "tex": "L_i \\approx \\frac{1}{\\sqrt{\\pi}} \\sum_{k=1}^{Q} w_k \\prod_{j=1}^{n_i} f\\big(y_{ij} \\mid \\sqrt{2}\\,\\sigma z_k\\big)"
+  },
+  {
+   "name": "eq05",
+   "tex": "L_i \\approx \\sqrt{2}\\, s_i \\sum_{k=1}^{Q} w_k\\, e^{z_k^2}\\, \\exp\\{h_i(\\hat b_i + \\sqrt{2}\\, s_i z_k)\\}"
+  },
+  {
+   "name": "eq06",
+   "tex": "L_i \\approx \\frac{1}{R} \\sum_{r=1}^{R} \\prod_{j=1}^{n_i} f(y_{ij} \\mid \\sigma u_{ir})"
+  }
  ]
 }
