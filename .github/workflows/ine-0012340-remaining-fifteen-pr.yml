@@ -39,15 +39,15 @@ jobs:
       - name: Capture three missing DICO municipality slices from INE
         run: |
           python ine_commuting_partitioned_capture.py \
-            --start-index "\${{ matrix.start_index }}" \
+            --start-index "${{ matrix.start_index }}" \
             --count 3 \
             --dimension Dim2 \
-            --output "\${{ runner.temp }}/ine-0012340-slices"
+            --output "${{ runner.temp }}/ine-0012340-slices"
       - name: Preserve official response bytes, SHA-256 and failure manifest
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ine-0012340-dim2-batch-\${{ matrix.start_index }}
-          path: \${{ runner.temp }}/ine-0012340-slices/
+          name: ine-0012340-dim2-batch-${{ matrix.start_index }}
+          path: ${{ runner.temp }}/ine-0012340-slices/
           if-no-files-found: warn
           retention-days: 30
