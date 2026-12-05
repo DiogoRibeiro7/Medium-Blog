@@ -30,6 +30,10 @@ Each folder stands on its own: there is no repository-wide environment or packag
 - the data, either downloaded and checked against a pinned digest or committed as a snapshot. Where a source cannot be reached from where the analysis was written, a separate `<folder>-data.yml` workflow downloads it on GitHub's runners and commits it;
 - its own workflow, `.github/workflows/<folder>.yml`, which runs only when that folder changes. It lints the code, runs the tests and reruns the analysis against the committed results.
 
+Migrated research consumers share the platform's verified raw cache and private
+R2 mirror. See the [shared research data guide](docs/shared-research-data.md)
+for the explicit offline, R2 and public-registry modes and supported studies.
+
 To rerun a project:
 
 ```bash

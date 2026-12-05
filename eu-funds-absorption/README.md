@@ -4,11 +4,17 @@ Reproduction code for Part 6 of the series *Public Investment, Debt and the Rule
 
 ```bash
 pip install -r requirements.txt
-python fetch.py        # downloads and verifies the pinned registry files into data/
+python fetch.py --backend r2  # verified shared cache / private registry mirror
 python analysis.py     # prints every number the article quotes; output.txt is the reference run (about a minute)
 python figures.py      # draws publication_figures/fig1 ... fig7
 python -m unittest discover -s tests
 ```
+
+Configure the shared platform interpreter and private mirror using the
+[shared research data guide](../docs/shared-research-data.md). The default
+`python fetch.py` is offline/cache-only. Public reproduction uses the
+explicit `python fetch.py --backend registry` option with the pinned platform
+checkout documented in that guide.
 
 ## Inputs
 

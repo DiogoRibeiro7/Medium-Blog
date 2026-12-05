@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'house-techno-origins/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/house-techno-origins-and-earnings-2026-12-01.json'
       - '.github/workflows/house-techno-origins.yml'
   push:
@@ -11,6 +13,8 @@ on:
       - main
     paths:
       - 'house-techno-origins/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/house-techno-origins-and-earnings-2026-12-01.json'
       - '.github/workflows/house-techno-origins.yml'
   workflow_dispatch:
@@ -32,6 +36,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out pinned platform resolver
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
+          path: .dpl-runtime
+          sparse-checkout: python/src/data_platform_lab
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -45,8 +58,10 @@ jobs:
       - name: Lint
         run: ruff check . && ruff format --check .
 
-      - name: Fetch the pinned tables from the data registry
-        run: python fetch.py
+      - name: Resolve pinned data through the shared public-registry transport
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python fetch.py --backend registry
 
       - name: Test the tables
         run: python -m unittest discover -s tests -v
