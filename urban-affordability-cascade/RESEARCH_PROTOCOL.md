@@ -57,7 +57,7 @@ commuting-to-work flows.
 | Permits, completions, stock | INE | Existing panel partial | Lags, gross vs net stock, vacancy |
 | Residential origin categories (inbound to Porto) | INE Censos 2021 via Município do Porto official open-data archive | **Observed 2021 Porto and seven parishes, referenced to 31 Dec 2019** | Full category/denominator audit; source does not publish origin municipality in this extract |
 | True directed intermunicipal residential origin–destination moves | INE Census/administrative, subject to availability | **Missing** | Both origin and destination municipality, scope, privacy and timing |
-| Commuting interactions (unordered pairs) | INE Census 2021, indicator 0012340, via pinned third-party workbook | **Preliminary 2021 17-municipality extract** | Exact symmetry; independent direct-INE verification still pending; not directed relocations |
+| Commuting interactions (unordered pairs) | INE Census 2021, indicator 0012340; frozen third-party workbook | **136/136 unique pairs independently reproduced from official INE slices, 16 Nov and reconfirmed 5 Dec 2026** | 272/272 source views, reciprocal symmetry; **not** residential relocations |
 | Scheduled and observed travel-time network | Official transport publisher, dated timetable data | **Missing** | Generalized cost, service frequency, reliability |
 | Household expenditure / burden distribution | INE and validated surveys | **Missing** | Tenant/owner split; income and time valuation |
 | Employment, interest rates and policy changes | INE, Eurostat, Banco de Portugal, municipalities | To assemble | Common-shock controls and event calendar |
@@ -264,8 +264,7 @@ three exposure associations all become weakly positive with the
 than selecting favorable municipalities. A fixed-seed random-label
 shuffle benchmark is **not** an inferential p-value: municipalities
 are spatially dependent and not exchangeable. The 2021 network
-overlaps the rent window, and its third-party workbook provenance
-has not been confirmed against the official direct INE API.
+overlaps the rent window, and its frozen third-party workbook counts have since been independently reproduced from official INE API municipality slices. This validates the count input only.
 Figures 24–25 and four diagnostic result files preserve these
 boundaries. Do not interpret negative correlations as absence of
 displacement or positive alternatives as causal evidence.
@@ -294,9 +293,7 @@ All three exposure conventions and 2020/2021/2022/2023 baselines
 are retained in Figure 27 rather than selecting a preferred window.
 These partial ranks are *descriptive algebra only*; near collinearity,
 shared Porto denominator, unmeasured supply/demand and spatial
-dependence prevent causal identification. The independent official
-geography validates neither the third-party undirected commute
-counts nor any residential moving claim. Figures 26–27 and four
+dependence prevent causal identification. Official geography alone does not validate the commuter counts or any residential moving claim. A separate 17-slice official INE audit later reproduced the commuter pair counts, **not** a migration mechanism. Figures 26–27 and four
 derived files provide the complete provenance and sensitivity audit.
 
 **Construction-flow supply-screen checkpoint (1 November 2026).**
@@ -418,10 +415,7 @@ per-resident comparisons, only Gondomar is more negative
 than Porto. Audit all **272 single-comparator deletions**
 for the full-reference primary outcome and exposure.
 
-No reference is an observed migration origin. The commuting
-source remains a third-party Census-derived workbook attributed
-to INE, not cross-checked against a fresh direct official API
-response. The 2021 network is not a pretreatment exposure
+No reference is an observed migration origin. The commuting analytical input remains a pinned third-party Census-derived workbook whose pair counts were subsequently matched against all 17 official INE API municipality slices (136/136 unordered pairs). The 2021 network is not a pretreatment exposure
 for 2020 onward. Coefficients from the 17 changing, overlapping
 reference groups are dependent and are **not sampling p-values**,
 randomized placebos or causal spillover elasticities. Figures
@@ -684,18 +678,8 @@ channel or a causal housing-price spillover. Source pinning, generation and
 provenance are implemented in
 `municipal_reference_common_geography_influence.py`.
 
-## Source verification gate: 2021 municipal work/study interactions
+## Source verification gate: 2021 municipal work/study interactions — completed
 
-Before upgrading the third-party workbook provenance to an independently
-reconciled INE source, obtain an official indicator **0012340** export together
-with metadata that establish its geographic coding, period, universe,
-measure and pair-direction semantics. Compare the complete 17 × 17 AMP
-matrix against the pinned derivative using the non-destructive
-`ine_commuting_reconciliation.py` workflow and reviewed one-to-one source
-geography mapping, as specified in
-`INE_COMMUTING_RECONCILIATION.md`.
+The study's **original pinned third-party workbook** remains the computational input and retains its extraction provenance. Independent official INE indicator `0012340` municipality-slice responses were collected and checked on **16 November 2026**, with a fresh independent 17-slice count reconciliation on **5 December 2026**. All **136 unordered AMP municipal pairs** match, both source directions agree, and no discrepancies appear across **272 off-diagonal source views**. The original, reproducible [full-slice source report](data/ine_0012340_2021_amp_full_slice_audit.json) and [December confirmation ledger](results/ine_0012340_reconfirmation_2026_12_05.json) record the two verification events.
 
-**Do not interpret successful synthetic-test runs as independent source
-authentication.** A successful official pairwise audit would only validate
-the reported undirected work/study link counts. It would not identify
-residential displacement or causal housing effects.
+These are separately downloaded official *municipality slices*, not a single full-matrix download, and they validate **work/study interaction counts only**. The network is not directed residential movement and does not measure moves, household search or displacement motives. Actual residential origin–destination observations and credible causal identification remain missing.
