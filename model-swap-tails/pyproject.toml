@@ -29,7 +29,7 @@ t0 = ["tfc-t0[torch]==0.6.1", "huggingface-hub>=0.28"]
 tirex = ["tirex-ts==1.4.2", "huggingface-hub>=0.28"]
 chronos2 = ["chronos-forecasting==2.3.2", "huggingface-hub>=0.28"]
 timesfm25 = ["timesfm==2.0.2", "huggingface-hub>=0.28"]
-sundial = ["transformers==4.40.1", "huggingface-hub>=0.28"]
+sundial = ["transformers==5.10.1", "huggingface-hub>=0.28"]
 dev = ["pytest>=8", "ruff==0.17.0"]
 
 [project.scripts]
