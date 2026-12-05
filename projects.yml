@@ -85,6 +85,10 @@ groups:
     section: series-methods
     title: "The 2026 Midterm Forecast"
     about: "Fit against prediction in an election model."
+  - id: energy-chain
+    section: series-methods
+    title: "Methods Along the Energy Chain"
+    about: "One method per problem, from the resource to the grid and the household, in Europe and the US."
   - id: us-political-economy
     section: series-economics
     title: "U.S. Political Economy, 1870–2025"
@@ -418,6 +422,7 @@ folders:
   wealth-origin-sectors: {group: wealth-concentration, part: 3}
   wealth-origin-successions: {group: wealth-concentration, part: 5}
   wealth-origin-synthesis: {group: wealth-concentration, part: 6, title: "What five studies established about inherited billionaire wealth and growth"}
+  wind-solar-droughts: {group: energy-chain, part: 1}
   "Web Scrapper": archive
   "work force model": archive
   xx-equals-49: science-and-mathematics
