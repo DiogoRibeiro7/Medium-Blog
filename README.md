@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-293 top-level folders: 78 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
+294 top-level folders: 79 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -160,6 +160,7 @@ Fit against prediction in an election model.
 One method per problem, from the resource to the grid and the household, in Europe and the US.
 
 - [`wind-solar-droughts/`](wind-solar-droughts/) — Wind and solar droughts in Europe and the contiguous US, 1980–2019
+- [`wind-farm-ageing/`](wind-farm-ageing/) — Wind-farm ageing in Denmark and the United States: mixed-effects models
 
 ### Series: economics and economic history
 
