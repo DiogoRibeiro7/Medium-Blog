@@ -110,11 +110,17 @@ def markov_run_survival(m: Markov2, k: np.ndarray) -> np.ndarray:
 
 
 def simulate_markov2(m: Markov2, n: int, rng: np.random.Generator) -> np.ndarray:
-    out = np.empty(n, dtype=bool)
-    out[0] = rng.random() < m.stationary
-    u = rng.random(n)
-    for t in range(1, n):
-        out[t] = u[t] < (m.p11 if out[t - 1] else m.p01)
+    """A path of the chain, built from alternating geometric run lengths (exactly the chain's law)."""
+    out = np.zeros(n, dtype=bool)
+    state = rng.random() < m.stationary
+    t = 0
+    while t < n:
+        p_leave = (1 - m.p11) if state else m.p01
+        length = rng.geometric(max(p_leave, 1e-12)) if p_leave > 0 else n
+        if state:
+            out[t : t + length] = True
+        t += length
+        state = not state
     return out
 
 

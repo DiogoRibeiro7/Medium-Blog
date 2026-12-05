@@ -63,13 +63,15 @@ jobs:
           cp -r derived/. "$tmp/"
           cd "$tmp"
           git init -q -b wind-solar-droughts-transfer
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
           git add -A
           git commit -q -m "Wind and solar droughts: daily tables built on the runner"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
             HEAD:wind-solar-droughts-transfer
 
       - name: Fail if the build failed
-        if: steps.build.outcome == 'failure'
+        if: always() && steps.build.outcome == 'failure'
         run: |
           cat derived/build_log.txt || true
           exit 1

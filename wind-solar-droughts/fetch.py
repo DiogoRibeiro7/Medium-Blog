@@ -326,6 +326,14 @@ def pnnl_daily(z, log: list[str]):
     return long.reset_index(), pd.DataFrame(meta)
 
 
+def country_of(column: str) -> str:
+    """Country name from a Reading column label, e.g. 'ERA5_native_grid_Czech_Republic_capacity_factor_...'
+    or 'United_Kingdom_cf_no_pop_weights_...' -> 'Czech Republic', 'United Kingdom'."""
+    c = re.sub(r"^ERA5_native_grid_", "", column)
+    c = re.split(r"_(?:capacity_factor|cf|wind|solar|T2m|demand)(?:_|$)", c)[0]
+    return c.replace("_", " ").strip()
+
+
 def reading_daily(z, log: list[str]):
     """Country hourly capacity factors (UTC) averaged to UTC days."""
     import pandas as pd
@@ -333,7 +341,7 @@ def reading_daily(z, log: list[str]):
     names = z.namelist()
     tables = {}
     for tech, pat in (("wind", r"wind.*capacity.*fa?ctor"), ("solar", r"solar.*capacity.*fa?ctor")):
-        cands = [n for n in names if re.search(pat, n, re.I) and n.lower().endswith(".csv")]
+        cands = [n for n in names if re.search(pat, n, re.I) and n.lower().endswith(".csv") and "__MACOSX" not in n]
         hourly = [n for n in cands if "hourly" in n.lower() and "3hourly" not in n.lower()]
         cands = hourly or cands
         log.append(f"europe {tech}: candidates {cands}")
@@ -347,6 +355,7 @@ def reading_daily(z, log: list[str]):
             t = pd.to_datetime(df[tcol], dayfirst=True, errors="coerce")
         log.append(f"europe {tech}: first stamps {df[tcol].iloc[:3].tolist()} -> {t.iloc[:3].tolist()}")
         df = df.drop(columns=[tcol]).apply(pd.to_numeric, errors="coerce")
+        df.columns = [country_of(c) for c in df.columns]
         df.index = t.dt.normalize()
         tables[tech] = df.groupby(level=0).mean()
     long = (
@@ -393,7 +402,7 @@ def build(out: Path) -> int:
         log.append(f"US failed: {type(e).__name__}: {e}\n{traceback.format_exc()}")
         status = 1
     (out / "build_log.txt").write_text("\n".join(log) + "\n")
-    print("\n".join(log)[:30000])
+    print("\n".join(log)[-30000:])
     return status
 
 
