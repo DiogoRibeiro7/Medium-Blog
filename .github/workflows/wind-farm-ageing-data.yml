@@ -1,0 +1,82 @@
+name: Wind-farm ageing — download the sources on a runner
+
+# The Danish Energy Agency, EIA and Zenodo hosts are reached from a GitHub runner. Raw files stay in the
+# Actions cache; only text reports are committed to this branch, and built panels go to the
+# energy-chain-transfer branch, which carries them to the analysis and is deleted afterwards.
+
+on:
+  push:
+    branches: [wind-farm-ageing]
+    paths:
+      - 'wind-farm-ageing/fetch.py'
+      - '.github/workflows/wind-farm-ageing-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wind-farm-ageing-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r wind-farm-ageing/requirements.txt
+
+      - name: Restore the PNNL archive of wind-solar-droughts
+        uses: actions/cache/restore@v4
+        with:
+          path: wind-solar-droughts/.cache
+          key: wind-solar-droughts-${{ hashFiles('data_sources/wind-solar-droughts.json') }}
+
+      - name: Download and verify the PNNL archive if the cache missed
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "wind-solar-droughts")
+          import fetch
+          c = json.load(open("data_sources/wind-solar-droughts.json"))
+          item = next(f for f in c["files"] if f["path"].startswith("pnnl"))
+          log = []
+          fetch.archive(item, log)
+          print("\n".join(log))
+          PY
+
+      - name: Restore the downloaded sources
+        uses: actions/cache@v4
+        with:
+          path: wind-farm-ageing/.cache
+          key: wind-farm-ageing-sources-v1
+
+      - name: Probe the sources
+        working-directory: wind-farm-ageing
+        run: python fetch.py probe --out probe
+
+      - name: Commit the probe report
+        run: |
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          git add wind-farm-ageing/probe
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Wind-farm ageing: probe of the sources"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi
