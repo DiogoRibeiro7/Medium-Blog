@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-portugal-population-revision-2026-12-05",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4cc241bb7dbe0f9bb9ba752faac351393315d189",
+  "record": "datasets/eurostat-portugal-population-revision-2026-12-05/metadata.yaml",
+  "folder": "portugal-gdp-population-revision-precision",
+  "target": "portugal-gdp-population-revision-precision/data/eurostat-portugal-population-revision-2026-12-05",
+  "retrieved": "2026-12-05",
+  "note": "Eight Eurostat API responses (national-accounts and demographic population, GDP and wages, employment and employees, GDP per head in euro and PPS, the headline index, the price level index and LFS employment rates), stored in the data registry and read at a fixed commit, so a Eurostat revision cannot change this run.",
+  "files": [
+    {
+      "path": "raw/nama_10_pe_pt.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/nama_10_pe_pt.json",
+      "bytes": 4555,
+      "sha256": "0aa17deafb53dda9ea7c73f8a8f22b06503b5c0bec9ae9f97c146a98b22a48f9"
+    },
+    {
+      "path": "raw/demo_gind_pt.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/demo_gind_pt.json",
+      "bytes": 5996,
+      "sha256": "a4742ba511fcbc141d1d907bcda1ee0b276496eb5745f32b57e7ed87ed6ecbde"
+    },
+    {
+      "path": "raw/nama_10_gdp_pt.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/nama_10_gdp_pt.json",
+      "bytes": 5084,
+      "sha256": "79080866bc26c6ed3c79b977e00d409cd58adbf1f65ba863cb287ccf5037c612"
+    },
+    {
+      "path": "raw/nama_10_a10_e_pt.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/nama_10_a10_e_pt.json",
+      "bytes": 5234,
+      "sha256": "a0c9e716048ae7a480f7c5fac1012018f48260035613dda36dca980635048264"
+    },
+    {
+      "path": "raw/nama_10_pc_pt_eu27.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/nama_10_pc_pt_eu27.json",
+      "bytes": 5758,
+      "sha256": "3b8e757b240e43bae56721b34a89139eebc2ab9d09a0652bcd788220e4f864ba"
+    },
+    {
+      "path": "raw/tec00114_pt.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/tec00114_pt.json",
+      "bytes": 5415,
+      "sha256": "9a0df24995bfb1e1b7e18dbdd73bcb06b83e935edaa00e82395a2813da5210a3"
+    },
+    {
+      "path": "raw/prc_ppp_ind_pt.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/prc_ppp_ind_pt.json",
+      "bytes": 3745,
+      "sha256": "893a8261912706f2d20dcbf4c457184779741cc5439759d867db5551639e2ffa"
+    },
+    {
+      "path": "raw/lfsi_emp_a_pt_es_ie_eu27.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/eurostat-portugal-population-revision-2026-12-05/raw/lfsi_emp_a_pt_es_ie_eu27.json",
+      "bytes": 4884,
+      "sha256": "eab4b43bb4eac3b30940de106e73fc72b6b69ccff4b4590362425bc1b728d34b"
+    }
+  ],
+  "consumers": [
+    "portugal-gdp-population-revision-precision/fetch.py",
+    "portugal-gdp-population-revision-precision/inputs.py"
+  ]
+}

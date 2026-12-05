@@ -1,0 +1,77 @@
+name: Reproduce portugal-gdp-population-revision-precision
+
+on:
+  pull_request:
+    paths:
+      - 'portugal-gdp-population-revision-precision/**'
+      - 'data_sources/eurostat-portugal-population-revision-2026-12-05.json'
+      - 'data_sources/oecd-migration-employment-portugal-2026-12-05.json'
+      - 'data_sources/world-bank-portugal-gdp-history-2026-12-05.json'
+      - 'data_sources/portugal-gdp-population-revision-anchors-2026-12-05.json'
+      - '.github/workflows/portugal-gdp-population-revision-precision.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'portugal-gdp-population-revision-precision/**'
+      - 'data_sources/eurostat-portugal-population-revision-2026-12-05.json'
+      - 'data_sources/oecd-migration-employment-portugal-2026-12-05.json'
+      - 'data_sources/world-bank-portugal-gdp-history-2026-12-05.json'
+      - 'data_sources/portugal-gdp-population-revision-anchors-2026-12-05.json'
+      - '.github/workflows/portugal-gdp-population-revision-precision.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: portugal-gdp-population-revision-precision
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: portugal-gdp-population-revision-precision/requirements.txt
+
+      - name: Install pinned dependencies and the study at its merge commit
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install --no-deps "git+https://github.com/DiogoRibeiro7/portugal-gdp-bayesian-revision@aa85afce3b60145b1c2aecd2ad3743bb3a9236a5"
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the input layer
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned input files
+        # Every file is read from the data registry or the study repository at a fixed commit, so the bytes cannot change.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=portugal-gdp-population-revision-precision/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_two_populations fig2_wage_ratio fig3_capture_estimates fig4_backtest fig5_registered_forecasts; do
+            test -s "publication_figures/$f.png"
+          done

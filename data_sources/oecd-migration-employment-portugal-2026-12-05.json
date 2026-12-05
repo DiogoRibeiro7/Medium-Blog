@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-migration-employment-portugal-2026-12-05",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4cc241bb7dbe0f9bb9ba752faac351393315d189",
+  "record": "datasets/oecd-migration-employment-portugal-2026-12-05/metadata.yaml",
+  "folder": "portugal-gdp-population-revision-precision",
+  "target": "portugal-gdp-population-revision-precision/data/oecd-migration-employment-portugal-2026-12-05",
+  "retrieved": "2026-12-05",
+  "note": "One OECD SDMX-CSV response (employment by place of birth and education, Portugal, from 2005), stored in the data registry with LF line endings and read at a fixed commit.",
+  "files": [
+    {
+      "path": "raw/oecd_mig_emp_edu_prt.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4cc241bb7dbe0f9bb9ba752faac351393315d189/datasets/oecd-migration-employment-portugal-2026-12-05/raw/oecd_mig_emp_edu_prt.csv",
+      "bytes": 33103,
+      "sha256": "9f2383f1df4b5b59585333bb260cdbc656bbcbb353d6f8b2c3ba56a7991caf55"
+    }
+  ],
+  "consumers": [
+    "portugal-gdp-population-revision-precision/fetch.py",
+    "portugal-gdp-population-revision-precision/inputs.py"
+  ]
+}
