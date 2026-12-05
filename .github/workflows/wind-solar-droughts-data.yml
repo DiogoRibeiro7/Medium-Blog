@@ -1,0 +1,62 @@
+name: Wind and solar droughts — download and build the daily tables
+
+# Runs on a GitHub runner because the two hosts (University of Reading, Zenodo) are not reachable
+# from every environment. The raw archives are kept in the Actions cache, never in the repository.
+
+on:
+  push:
+    branches: [wind-solar-droughts]
+    paths:
+      - 'wind-solar-droughts/fetch.py'
+      - '.github/workflows/wind-solar-droughts-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wind-solar-droughts-data
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: wind-solar-droughts
+    steps:
+      - name: Check out the branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Restore the source archives
+        uses: actions/cache@v4
+        with:
+          path: wind-solar-droughts/.cache
+          key: wind-solar-droughts-sources-v1
+
+      - name: Probe the sources
+        run: python fetch.py probe --out probe
+
+      - name: Commit the probe report
+        run: |
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          git add probe
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Wind and solar droughts: probe of the sources"
+            for i in 1 2 3; do
+              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
+              sleep 5
+            done
+          fi
