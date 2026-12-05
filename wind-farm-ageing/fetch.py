@@ -45,7 +45,9 @@ def eia923_url(year: int) -> str:
 
 EIA923_YEARS = range(2001, 2026)
 EIA = {**{eia923_url(y).rsplit("/", 1)[-1]: eia923_url(y) for y in EIA923_YEARS}, **EIA860}
-PNNL = HERE.parent / "wind-solar-droughts" / ".cache" / "pnnl_tgw-gen-historical_v1.2.0.zip"
+PART1 = HERE.parent / "wind-solar-droughts"
+PNNL = PART1 / ".cache" / "pnnl_tgw-gen-historical_v1.2.0.zip"
+READING = PART1 / ".cache" / "reading_ERA5_energy_hourly.zip"
 
 
 def download(url: str, dest: Path, tries: int = 4) -> tuple[str, str]:
@@ -254,6 +256,27 @@ def pnnl_wind_annual(path: Path, log: list[str]):
     return cfg, ann
 
 
+def dk_weather_index(log: list[str]):
+    """Denmark's simulated wind capacity factor by year (2017 fleet, ERA5), from the University of Reading archive
+    pinned for wind-solar-droughts: hourly values averaged to UTC days, then days averaged to years."""
+    import importlib.util
+
+    import pandas as pd
+
+    # the Part 1 reader of the Reading archive, loaded by path (both scripts are called fetch.py)
+    spec = importlib.util.spec_from_file_location("part1_fetch", PART1 / "fetch.py")
+    part1 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(part1)
+
+    with zipfile.ZipFile(READING) as z:
+        daily = part1.reading_daily(z, log)
+    dk = daily[daily.region == "Denmark"].copy()
+    dk["year"] = pd.to_datetime(dk["date"]).dt.year
+    out = dk.groupby("year", as_index=False).agg(wind_cf=("wind_cf", "mean"), days=("wind_cf", "count"))
+    log.append(f"Denmark weather index: {len(out)} years, {out.year.min()}-{out.year.max()}")
+    return out
+
+
 def build(out: Path) -> int:
     import shutil
 
@@ -281,6 +304,10 @@ def build(out: Path) -> int:
     g, w = eia860_tables(CACHE / "eia8602025.zip", log)
     g.to_csv(out / "us_eia860_wind_generators.csv.gz", index=False)
     w.to_csv(out / "us_eia860_wind_schedule.csv.gz", index=False)
+    if READING.exists():
+        dk_weather_index(log).to_csv(out / "dk_weather_index.csv", index=False)
+    else:
+        log.append(f"Reading archive missing at {READING}")
     if PNNL.exists():
         cfg, ann = pnnl_wind_annual(PNNL, log)
         cfg.to_csv(out / "us_pnnl_wind_configs.csv.gz", index=False)
