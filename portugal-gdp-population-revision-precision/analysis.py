@@ -320,10 +320,94 @@ def main() -> None:
             f"GDP {g[1]:,.0f} [{g[0]:,.0f}, {g[2]:,.0f}] M EUR ({(g[1] / (gdp / 1e6) - 1) * 100:+.1f}%) | index {ix[1]:.1f} [{ix[0]:.1f}, {ix[2]:.1f}] | "
             f"employment {emp[1]:,.0f} [{emp[0]:,.0f}, {emp[2]:,.0f}] thousand | nominal growth {gr[1]:.1f}% [{gr[0]:.1f}, {gr[2]:.1f}]"
         )
-        registered[name] = {"phi": forecast["phi"], "index": ix, "gdp": g}
+        levels = np.asarray(q[f"pps_index_{TARGET}"]["quantile_levels"])
+        values = np.asarray(q[f"pps_index_{TARGET}"]["quantiles"])
+        p_fall = float(np.interp(computed_index, values, levels, left=0.0, right=1.0))
+        print(f"{'':18s} P(index below the current {computed_index:.2f}), read from the stored quantiles: {p_fall:.3f}")
+        registered[name] = {"phi": forecast["phi"], "index": ix, "gdp": g, "p_fall": p_fall}
     print(f"Current nominal growth {TARGET} (Eurostat, same vintage as the forecast inputs): {(gdp / es_previous - 1) * 100:.1f}%")
     print(f"Current employment {TARGET}: {float(result.na_employment.set_index('year').loc[TARGET, 'na_employment']) / 1e3:,.0f} thousand")
     out["registered"] = registered
+
+    # ------------------------------------------------------------------------------------------------
+    heading("9. THE NUMERATOR IS ESTIMATED TOO")
+    # The March revision re-estimates GDP with the new population and employment, so part of the
+    # numerator moves with the denominator: 1 - phi in the registered model. What the revision adds
+    # per uncounted resident depends on how INE values that part. Three valuation rules, each run
+    # through the study's own simulation with the trend posterior for phi.
+    from pt_gdp_bayes.admin_records import sample_from_grid
+    from pt_gdp_bayes.preregistration import ForecastInputs, simulate_rebenchmark
+
+    frozen_inputs = document["inputs"]
+
+    def by_year(key: str) -> dict[int, float]:
+        return {int(y): float(v) for y, v in frozen_inputs[key].items()}
+
+    base_inputs = {
+        "gdp_meur": by_year("gdp_meur"),
+        "na_employment": by_year("na_employment"),
+        "na_employees": by_year("na_employees"),
+        "na_wages_meur": by_year("na_wages_meur"),
+        "na_population": by_year("na_population"),
+        "demographic_population": by_year("demographic_population"),
+        "published_index": float(frozen_inputs["published_index"]),
+        "purchasing_power_parity": float(frozen_inputs["purchasing_power_parity"]),
+        "reference_gdp_pc_pps": float(frozen_inputs["reference_gdp_pc_pps"]),
+        "working_age_share": float(frozen_inputs["working_age_share"]),
+        "employment_rate": float(frozen_inputs["employment_rate"]),
+        "employee_share": float(frozen_inputs["employee_share"]),
+        "relative_wage": float(frozen_inputs["relative_wage"]),
+        "routine_revision_sd": float(frozen_inputs["routine_revision_sd"]),
+    }
+    gdp_t = base_inputs["gdp_meur"][TARGET]
+    nap_t = base_inputs["na_population"][TARGET]
+    gap_t = base_inputs["demographic_population"][TARGET] - nap_t
+    workers_t = gap_t * base_inputs["working_age_share"] * base_inputs["employment_rate"]
+    per_worker = gdp_t / base_inputs["na_employment"][TARGET]
+    per_head = gdp_t / nap_t
+    population_growth = gap_t / nap_t
+    rules = {
+        "own output at 0.80 of output per worker (registered)": float(frozen_inputs["relative_productivity"]),
+        "output per head, GDP scales with population": gap_t * per_head / (workers_t * per_worker),
+        "average output per worker (labour-input method)": 1.0,
+    }
+    phi_trend = np.clip(sample_from_grid(trend, 20_000), 0.0, 1.0)
+    print(
+        f"Population added in {TARGET}: {gap_t:,.0f} ({population_growth * 100:.2f}%), implied workers {workers_t:,.0f}. "
+        f"Output per worker {per_worker * 1e6:,.0f} EUR, per head {per_head * 1e6:,.0f} EUR."
+    )
+    print(
+        f"phi draws from the trend posterior: median {np.median(phi_trend):.2f} [{np.quantile(phi_trend, 0.05):.2f}, {np.quantile(phi_trend, 0.95):.2f}]"
+    )
+    numerator = {}
+    for label, productivity in rules.items():
+        draws = simulate_rebenchmark(
+            phi_trend,
+            ForecastInputs(**base_inputs, relative_productivity=productivity),
+            target_year=TARGET,
+            previous_year=PREVIOUS,
+        )
+        idx = draws[f"pps_index_{TARGET}"]
+        added = workers_t * per_worker * productivity / gdp_t
+        break_even = 1.0 - population_growth / added
+        at_zero = computed_index * (1.0 + added) / (1.0 + population_growth)
+        numerator[label] = {
+            "relative_productivity": productivity,
+            "added_share_at_phi0": added,
+            "break_even_phi": break_even,
+            "index_at_phi0": at_zero,
+            "p_fall": float(np.mean(idx < computed_index)),
+            "index": [float(np.quantile(idx, 0.05)), float(np.median(idx)), float(np.quantile(idx, 0.95))],
+        }
+        r = numerator[label]
+        print(
+            f"{label}: valued at {productivity:.3f} of output per worker | adds {added * 100:.2f}% of GDP if phi = 0 "
+            f"(index {at_zero:.2f}) | index falls unless phi < {break_even:.2f} | "
+            f"P(index < {computed_index:.2f}) = {r['p_fall']:.3f} | index {r['index'][1]:.1f} [{r['index'][0]:.1f}, {r['index'][2]:.1f}]"
+        )
+    print("  Scaling numerator and denominator together leaves GDP per head unchanged at best. Only valuation above")
+    print("  output per head can raise it, because the newly counted residents are mostly of working age.")
+    out["numerator"] = numerator
 
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "results" / "results.json").write_text(json.dumps(out, indent=1, default=float))

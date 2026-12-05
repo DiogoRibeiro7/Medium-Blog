@@ -31,7 +31,7 @@ The frozen forecast is read from the study at commit `aa85afc` and checked again
 ## Scripts
 
 - `inputs.py`: builds `work/`, the study's project layout, from the pinned files: the curated tables in `work/data/` and one cached CSV per series in `work/data/raw/` under the names the study's fetch functions look for. It replaces the study's HTTP function with one that raises, so a missing file cannot silently pull a newer vintage. The rebuilt cache was checked file by file against the study's own cache of 4 December 2026: identical.
-- `analysis.py`: runs the study's pipeline and capture methods on `work/` and prints `output.txt` in eight sections; writes `results/results.json`.
+- `analysis.py`: runs the study's pipeline and capture methods on `work/` and prints `output.txt` in nine sections; writes `results/results.json`. Section 9 reruns the study's rebenchmark simulation under three rules for how the revision values the newly counted residents (own output at 0.8 of output per worker, output per head, average output per worker).
 - `figures.py`: draws the five figures in `publication_figures/`.
 - `tests/test_inputs.py`: the JSON-stat reader, series selection and cache names, on constructed data.
 
