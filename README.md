@@ -55,7 +55,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-292 top-level folders: 77 belong to 24 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
+293 top-level folders: 78 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 34 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -154,6 +154,12 @@ Where time makes correct pipelines give wrong numbers.
 Fit against prediction in an election model.
 
 - [`midterm-forecast-fit-vs-prediction/`](midterm-forecast-fit-vs-prediction/) — The Forecast Is Not the Fit: Rebuilding an 89% Midterm Election Model
+
+#### Methods Along the Energy Chain
+
+One method per problem, from the resource to the grid and the household, in Europe and the US.
+
+- [`wind-solar-droughts/`](wind-solar-droughts/) — Wind and solar droughts in Europe and the contiguous US, 1980–2019
 
 ### Series: economics and economic history
 
