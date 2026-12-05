@@ -1,0 +1,98 @@
+name: Reproduce wind-farm-ageing
+
+on:
+  pull_request:
+    paths:
+      - 'wind-farm-ageing/**'
+      - 'data_sources/wind-farm-ageing.json'
+      - '.github/workflows/wind-farm-ageing.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'wind-farm-ageing/**'
+      - 'data_sources/wind-farm-ageing.json'
+      - '.github/workflows/wind-farm-ageing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: wind-farm-ageing/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r wind-farm-ageing/requirements.txt
+
+      - name: Lint
+        working-directory: wind-farm-ageing
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods on panels with a known answer
+        working-directory: wind-farm-ageing
+        run: python -m unittest discover -s tests -v
+
+      # PNNL plant profiles and the University of Reading weather data are the archives pinned for wind-solar-droughts.
+      - name: Restore the wind-solar-droughts archives
+        uses: actions/cache/restore@v4
+        with:
+          path: wind-solar-droughts/.cache
+          key: wind-solar-droughts-${{ hashFiles('data_sources/wind-solar-droughts.json') }}
+
+      - name: Download and verify those archives if the cache missed
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "wind-solar-droughts")
+          import fetch
+          log = []
+          for item in json.load(open("data_sources/wind-solar-droughts.json"))["files"]:
+              fetch.archive(item, log)
+          print("\n".join(log))
+          PY
+
+      - name: Restore the wind-farm-ageing sources
+        uses: actions/cache@v4
+        with:
+          path: wind-farm-ageing/.cache
+          key: wind-farm-ageing-${{ hashFiles('data_sources/wind-farm-ageing.json') }}
+
+      - name: Download, verify and build the tables
+        working-directory: wind-farm-ageing
+        run: python fetch.py build
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: wind-farm-ageing
+        run: |
+          python ageing_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=wind-farm-ageing/output.txt::output of ageing_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: wind-farm-ageing
+        run: |
+          python figures.py
+          for f in fig1_weather fig2_profiles fig3_pooling fig4_cohorts fig5_apc fig6_terminal; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

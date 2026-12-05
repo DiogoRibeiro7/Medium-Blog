@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "dataset": "wind-farm-ageing-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/ens-stamdataregister-vindkraftanlaeg/metadata.yaml",
+    "external/eia-923-generation/metadata.yaml",
+    "external/eia-860-generators/metadata.yaml"
+  ],
+  "folder": "wind-farm-ageing",
+  "target": "wind-farm-ageing/.cache",
+  "retrieved": "2026-12-05",
+  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The Danish Energy Agency replaces its three register files every two months (the historical file once a year), and EIA moves the current year to its archive when the next one is released, so these pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null). The PNNL and University of Reading archives are pinned in wind-solar-droughts.json and reused.",
+  "files": [
+    {
+      "path": "ens_vinddata.xlsx",
+      "url": "https://ens.dk/media/8748/download",
+      "bytes": 2579350,
+      "sha256": "167e8bf514f13cfd7d69846bcda97d64824e8213304c5c9d92b26ce8c772fba9",
+      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+    },
+    {
+      "path": "ens_parkproduktion.xlsx",
+      "url": "https://ens.dk/media/8747/download",
+      "bytes": 182718,
+      "sha256": "fb9ebc0a18ec1914b5abe176d5930391bf887a70c0eb8b154c4fa645c4e32995",
+      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+    },
+    {
+      "path": "ens_historiske_vinddata.xlsx",
+      "url": "https://ens.dk/media/8746/download",
+      "bytes": 1280243,
+      "sha256": "e08632169f78cbfe6cbe6eb9c8c15cc21ac4c1bab9c7478115a3c8afe9fe92b4",
+      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+    },
+    {
+      "path": "f906920_2001.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2001.zip",
+      "bytes": 2026962,
+      "sha256": "1822ad2334a08ef0280591939d03bc4e53def8710ee61ceb037f82c2f96b56e4",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f906920_2002.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2002.zip",
+      "bytes": 2488575,
+      "sha256": "e79c9688c501f98b27af91ea6caf76a7f79ba52b1862ff80ee2f0413e355e311",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f906920_2003.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2003.zip",
+      "bytes": 2761192,
+      "sha256": "70f5faa45d51285bbe7cd5ffa2261eaa8914cbdf3e13a586b8483ceb48fdb213",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f906920_2004.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2004.zip",
+      "bytes": 2923730,
+      "sha256": "0ea4f28a1347850c9d82aec228d9f2f968d34b923eb8c25cc1c9aa094cc64263",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f906920_2005.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2005.zip",
+      "bytes": 3364457,
+      "sha256": "fc965f5e874d8d3877956cf73eb043154200e4fe457daac247402ce0ef52fca9",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f906920_2006.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2006.zip",
+      "bytes": 3194891,
+      "sha256": "b35784f795048a6a00edba0c7e145728c57a68db293cd10124f85ec27ae62d01",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f906920_2007.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2007.zip",
+      "bytes": 3097802,
+      "sha256": "7fd24dcaa8a315bfb4f7edc447bccf1400e93ded9b43d24c46965abe4ff74b54",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2008.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2008.zip",
+      "bytes": 12029482,
+      "sha256": "6fe3a6f2f869d5413d3af44482a8afe2aa7494f22aef41db0f3831ced8842ee0",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2009.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2009.zip",
+      "bytes": 10106774,
+      "sha256": "d768350c38da663d19e82e2b0737ccc9dcfa7d6253c44a1cb10c5434c26733df",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2010.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2010.zip",
+      "bytes": 11004016,
+      "sha256": "ad78232bbc2cbc32fe91fc27539e7f7506ef216c7ab2feea45375182be1967ca",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2011.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2011.zip",
+      "bytes": 20002292,
+      "sha256": "cc1dfd5a90c0b49c7e853cb03d84a51b97aa6d330070e4a1af65fb4abc10e828",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2012.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2012.zip",
+      "bytes": 17886184,
+      "sha256": "99e936f3eab3c3883197b2a8950353cf1fb55d6b8efeeacc8bb891871bbcd066",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2013.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2013.zip",
+      "bytes": 18854113,
+      "sha256": "60b14d0587ff600861c2761f4133c86b8404bc86abf09816737484f49ba3ad66",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2014.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2014.zip",
+      "bytes": 20951748,
+      "sha256": "9e91ff0acd4163230d0c248171d6b7bb7c79047122d4802446f158c852af20d7",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2015.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2015.zip",
+      "bytes": 20071619,
+      "sha256": "da903cbf95e36c2e047356e56c8ce2f2dd2c8bcda701b52c0854200048ead0f3",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2016.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2016.zip",
+      "bytes": 19648061,
+      "sha256": "86a306a07db6f3f7f19c898694c735bef7ce94fc254a088a305570547006fdbe",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2017.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2017.zip",
+      "bytes": 21584197,
+      "sha256": "36a30bf77c40b9e8651967afe14c619904769fe4b67e3ec4785e218dfde0ac1f",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2018.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2018.zip",
+      "bytes": 21305966,
+      "sha256": "44e6447730d755fb5d41d6c0c91e34ae0b9fab9f8b4c17559627bdad1e030007",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2019.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2019.zip",
+      "bytes": 21885522,
+      "sha256": "c2fd692e7994dda8e7b04645c3cac4881c471003d417d8419da20ba015be7cce",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2020.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2020.zip",
+      "bytes": 21465660,
+      "sha256": "b8c6516cc0ae306abffc03a4af393de496d52b84b41347521f7acb184a4f7bf9",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2021.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2021.zip",
+      "bytes": 22281584,
+      "sha256": "9db69876593a669a0a02aa67ea3abaebf7dc0ea961424912c75156432851ccd8",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2022.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2022.zip",
+      "bytes": 22871857,
+      "sha256": "2f030b7da3802b9310ecd93ef98014890d3519e6d1db55e5a49173121e5e82e4",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2023.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2023.zip",
+      "bytes": 22359936,
+      "sha256": "f96326c003bcdc0534144718c96fa8c31f803190e92b936b97d210db27acc557",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2024.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2024.zip",
+      "bytes": 22755334,
+      "sha256": "272055f2d748f6486fc3076abd5a40ec736dbff45458bdb4c895761278c50f2b",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "f923_2025.zip",
+      "url": "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip",
+      "bytes": 23340452,
+      "sha256": "1bff7092a86f6678c069c986829da5a23104048fc1aafb65b0776e3c904284de",
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+    },
+    {
+      "path": "eia8602025.zip",
+      "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
+      "bytes": 23622347,
+      "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025"
+    }
+  ],
+  "consumers": [
+    "wind-farm-ageing/fetch.py"
+  ]
+}
