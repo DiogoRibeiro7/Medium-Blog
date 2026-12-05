@@ -62,19 +62,28 @@ jobs:
           path: wind-farm-ageing/.cache
           key: wind-farm-ageing-sources-v1
 
-      - name: Probe the sources
+      - name: Build the tables
+        id: build
+        continue-on-error: true
         working-directory: wind-farm-ageing
-        run: python fetch.py probe --out probe
+        run: python fetch.py build --out derived
 
-      - name: Commit the probe report
+      # The tables go to a separate branch that only carries them from the runner to the analysis.
+      - name: Hand the tables over on the transfer branch
+        if: always()
         run: |
+          tmp="$RUNNER_TEMP/transfer"
+          mkdir -p "$tmp/wind-farm-ageing"
+          cp -r wind-farm-ageing/derived/. "$tmp/wind-farm-ageing/"
+          cd "$tmp"
+          git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"
           git config user.email "diogo_dj@hotmail.com"
-          git add wind-farm-ageing/probe
-          if git diff --cached --quiet; then
-            echo "Nothing new."
-          else
-            git commit -m "Wind-farm ageing: probe of the sources"
-            # line-ending normalisation leaves unrelated files modified in the checkout, so push without pulling
-            git push origin HEAD:"${GITHUB_REF_NAME}"
-          fi
+          git add -A
+          git commit -q -m "Wind-farm ageing: tables built on the runner"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            HEAD:energy-chain-transfer
+
+      - name: Fail if the build failed
+        if: always() && steps.build.outcome == 'failure'
+        run: exit 1
