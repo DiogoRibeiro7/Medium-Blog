@@ -35,7 +35,7 @@ EIA = {
     "f923_2024.zip": "https://www.eia.gov/electricity/data/eia923/xls/f923_2024.zip",
     "f923_2010.zip": "https://www.eia.gov/electricity/data/eia923/archive/xls/f923_2010.zip",
     "f906920_2004.zip": "https://www.eia.gov/electricity/data/eia923/archive/xls/f906920_2004.zip",
-    "eia8602024.zip": "https://www.eia.gov/electricity/data/eia860/xls/eia8602024.zip",
+    "eia8602025.zip": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
 }
 PNNL = HERE.parent / "wind-solar-droughts" / ".cache" / "pnnl_tgw-gen-historical_v1.2.0.zip"
 
@@ -123,7 +123,8 @@ def probe(out: Path) -> int:
         rep.append(f"PNNL archive not in cache at {PNNL}")
     out.mkdir(parents=True, exist_ok=True)
     (out / "probe.txt").write_text("\n".join(rep) + "\n")
-    print("\n".join(rep)[-40000:])
+    for i in range(0, len(rep), 200):
+        print("\n".join(rep[i : i + 200]))
     return 0
 
 

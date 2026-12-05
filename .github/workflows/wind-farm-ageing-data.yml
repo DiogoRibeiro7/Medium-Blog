@@ -75,8 +75,6 @@ jobs:
             echo "Nothing new."
           else
             git commit -m "Wind-farm ageing: probe of the sources"
-            for i in 1 2 3; do
-              git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin HEAD:"${GITHUB_REF_NAME}" && break
-              sleep 5
-            done
+            # line-ending normalisation leaves unrelated files modified in the checkout, so push without pulling
+            git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
