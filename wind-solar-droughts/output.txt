@@ -42,6 +42,7 @@ Europe: Spearman wind-solar, raw daily: median -0.35 (range -0.42 to -0.16); wit
   joint lowest-decile days relative to independence (q=0.10): median 0.37 (range 0.12-0.65); regions with 90% interval above 1: 0 of 28, below 1: 28
   Gaussian copula with the same normal-scores correlation: median 0.46; empirical/Gaussian median 0.83
   at q=0.05: empirical median 0.18, Gaussian median 0.34
+  largest raw correlation: Greece -0.16 raw, -0.17 within month
   regions where the observed ratio is below the Gaussian one: 24 of 28 at q=0.10, 25 at q=0.05
   Ireland: ratio 0.12 [0.07, 0.16], Gaussian 0.37; at q=0.05 0.03 against Gaussian 0.25; within-month rho -0.25
   Italy: ratio 0.12 [0.07, 0.17], Gaussian 0.46; at q=0.05 0.03 against Gaussian 0.34; within-month rho -0.21
@@ -51,6 +52,7 @@ US: Spearman wind-solar, raw daily: median -0.01 (range -0.26 to +0.54); within 
   joint lowest-decile days relative to independence (q=0.10): median 1.26 (range 0.70-2.05); regions with 90% interval above 1: 6 of 9, below 1: 1
   Gaussian copula with the same normal-scores correlation: median 1.41; empirical/Gaussian median 0.91
   at q=0.05: empirical median 1.40, Gaussian median 1.61
+  largest raw correlation: California +0.54 raw, +0.18 within month
   regions where the observed ratio is below the Gaussian one: 6 of 9 at q=0.10, 7 at q=0.05
   Midwest: ratio 0.70 [0.57, 0.84], Gaussian 0.74; at q=0.05 0.60 against Gaussian 0.66; within-month rho -0.10
   New York: ratio 0.94 [0.81, 1.07], Gaussian 0.82; at q=0.05 0.63 against Gaussian 0.76; within-month rho -0.06
@@ -59,6 +61,7 @@ US: Spearman wind-solar, raw daily: median -0.01 (range -0.26 to +0.54); within 
 
 4. HOW LONG DROUGHTS LAST, AND WHETHER A ONE-DAY-MEMORY CHAIN KNOWS IT
 Europe: drought days per year, median region 47.4 (range 17.3-90.8); spells per year median 25.1; mean spell length median 1.84 days
+  most drought days: Latvia; spells of 10+ days by region: Luxembourg 17, Hungary 13, Slovakia 11, Croatia 7, Belgium 7, Italy 7, United Kingdom 6, Latvia 6, Bulgaria 5, Lithuania 5, Ireland 5, Austria 4, Poland 4, Germany 4, Switzerland 4, Portugal 4, Netherlands 4, Romania 4, Denmark 3, Greece 2, Spain 1, France 1, Finland 1
   longest single drought: median region 13 days, longest anywhere 21 days (Italy, from 2005-10-23)
   spells of 3+ days, all regions: observed 5867; homogeneous chain 6261 (ratio 0.94, regions p<0.05 0 of 28); seasonal chain 6121 (ratio 0.96, regions p<0.05 0)
   spells of 5+ days, all regions: observed 1689; homogeneous chain 1399 (ratio 1.21, regions p<0.05 10 of 28); seasonal chain 1534 (ratio 1.10, regions p<0.05 3)
@@ -67,6 +70,7 @@ Europe: drought days per year, median region 47.4 (range 17.3-90.8); spells per 
   share of drought spells lasting at least k days (all regions): 1:100.0% 2:42.7% 3:20.4% 4:10.5% 5:5.9% 6:3.3% 7:1.9% 8:1.1% 9:0.7% 10:0.4%
   sensitivity, median region's drought days per year by threshold: 0.3:11.3 0.4:25.4 0.5:47.4 0.6:78.8
 US: drought days per year, median region 11.2 (range 3.9-48.6); spells per year median 8.0; mean spell length median 1.40 days
+  most drought days: California; spells of 10+ days by region: California 16
   longest single drought: median region 5 days, longest anywhere 20 days (California, from 1985-12-12)
   spells of 3+ days, all regions: observed 532; homogeneous chain 574 (ratio 0.93, regions p<0.05 0 of 9); seasonal chain 564 (ratio 0.94, regions p<0.05 0)
   spells of 5+ days, all regions: observed 146; homogeneous chain 132 (ratio 1.11, regions p<0.05 0 of 9); seasonal chain 143 (ratio 1.02, regions p<0.05 0)
@@ -79,13 +83,13 @@ US: drought days per year, median region 11.2 (range 3.9-48.6); spells per year 
 Europe: 378 pairs, distance 127-3499 km; tail coefficient of combined output at q=0.10 (0.10 = independence): under 1000 km 0.24, over 2500 km 0.10
   exponential fit lambda = 0.1 + a exp(-d/L): combined a=0.51 L=465 km; wind alone a=0.52 L=459 km
   tail coefficient by distance band (mean, pairs): 0-500 km 0.34 (44); 500-1000 km 0.20 (97); 1000-1500 km 0.14 (99); 1500-2500 km 0.11 (118); 2500-10000 km 0.10 (20)
-  excess over independence halves every 323 km (combined), 318 km (wind); nearest pair 127 km, median pair 1227 km
+  excess over independence halves every 323 km (combined), 318 km (wind); nearest pair 127 km, median pair 1227 km; without the floor at independence the fit would give L=1264 km
   drought days per year when k regions are pooled with equal capacity: 1:49.3 2:25.1 3:16.9 5:9.7 8:5.6 13:3.5 20:2.5 28:2.2
   whole continent pooled: 2.1 drought days per year, 1.57 events per year, longest 4 days
 US: 36 pairs, distance 392-4078 km; tail coefficient of combined output at q=0.10 (0.10 = independence): under 1000 km 0.32, over 2500 km 0.11
   exponential fit lambda = 0.1 + a exp(-d/L): combined a=0.56 L=811 km; wind alone a=0.43 L=928 km
   tail coefficient by distance band (mean, pairs): 0-500 km 0.41 (1); 500-1000 km 0.31 (9); 1000-1500 km 0.21 (5); 1500-2500 km 0.15 (12); 2500-10000 km 0.11 (9)
-  excess over independence halves every 562 km (combined), 643 km (wind); nearest pair 392 km, median pair 1677 km
+  excess over independence halves every 562 km (combined), 643 km (wind); nearest pair 392 km, median pair 1677 km; without the floor at independence the fit would give L=1811 km
   drought days per year when k regions are pooled with equal capacity: 1:18.5 2:4.7 3:2.4 5:0.7 8:0.3
   whole continent pooled: 0.3 drought days per year, 0.30 events per year, longest 1 days
 US with the actual 2020 fleet weights (not equal per region): 0.4 drought days/year

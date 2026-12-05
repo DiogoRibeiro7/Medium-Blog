@@ -208,6 +208,11 @@ def main() -> None:
             f"  at q=0.05: empirical median {t.ratio_q05.median():.2f}, Gaussian median"
             f" {t.ratio_gauss_q05.median():.2f}"
         )
+        top = t.spearman_raw.idxmax()
+        print(
+            f"  largest raw correlation: {EU_CENTRES[top][0] if cont == 'Europe' else US_NAMES[top]}"
+            f" {t.loc[top, 'spearman_raw']:+.2f} raw, {t.loc[top, 'spearman_within_month']:+.2f} within month"
+        )
         below10 = int((t.ratio_q10 < t.ratio_gauss_q10).sum())
         below05 = int((t.ratio_q05 < t.ratio_gauss_q05).sum())
         print(
@@ -277,8 +282,17 @@ def main() -> None:
             f" (range {t.days_per_year.min():.1f}-{t.days_per_year.max():.1f}); spells per year median"
             f" {t.events_per_year.median():.1f}; mean spell length median {t.mean_len.median():.2f} days"
         )
+
+        def label(code: str, cont: str = cont) -> str:
+            return EU_CENTRES[code][0] if cont == "Europe" else US_NAMES[code]
+
+        long10 = t[t.obs10 > 0].obs10.sort_values(ascending=False)
+        print(
+            f"  most drought days: {label(t.days_per_year.idxmax())}; spells of 10+ days by region: "
+            + ", ".join(f"{label(r)} {int(v)}" for r, v in long10.items())
+        )
         i = t.max_len.idxmax()
-        nm = EU_CENTRES[i][0] if cont == "Europe" else US_NAMES[i]
+        nm = label(i)
         print(
             f"  longest single drought: median region {t.max_len.median():.0f} days, longest anywhere"
             f" {t.max_len.max()} days ({nm}, from {t.loc[i, 'max_start']})"
@@ -329,6 +343,7 @@ def main() -> None:
         pt.round(4).to_csv(RESULTS / f"pairs_{cont.lower()}.csv", index=False)
         a_e, L_e = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_e.to_numpy(), floor=Q)
         a_w, L_w = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_w.to_numpy(), floor=Q)
+        _, L_nofloor = dc.fit_exp_decay(pt.km.to_numpy(), pt.lambda_e.to_numpy())
         near = pt[pt.km < 1000].lambda_e.mean()
         far = pt[pt.km > 2500].lambda_e.mean()
         print(
@@ -347,7 +362,8 @@ def main() -> None:
         )
         print(
             f"  excess over independence halves every {L_e * np.log(2):.0f} km (combined), {L_w * np.log(2):.0f} km"
-            f" (wind); nearest pair {pt.km.min():.0f} km, median pair {pt.km.median():.0f} km"
+            f" (wind); nearest pair {pt.km.min():.0f} km, median pair {pt.km.median():.0f} km;"
+            f" without the floor at independence the fit would give L={L_nofloor:.0f} km"
         )
         pool_sizes = list(range(1, len(regs) + 1))
         curve = dc.pooling_curve(e.to_numpy(), THETA, pool_sizes, 200, rng)
