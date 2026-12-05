@@ -1,0 +1,239 @@
+{
+  "unc": {
+    "citation": "Riley, Freeman and Dorrance (August 2021), Is Manufactured Home Financing Hard to Get? An Exploratory Analysis of Home Purchase Loan Applications, UNC Center for Community Capital.",
+    "url": "https://www.pew.org/-/media/assets/2022/02/is-manufactured-home-financing-hard-to-get-unc-center-for-community-capital.pdf",
+    "period": "2018–2019 pooled",
+    "pages": "Tables 2–4, pp.47–49, national descriptive sample; completed applications",
+    "extraction": "Exact published national counts transcribed from parsed tables; page-image retrieval failed. No microdata acquired.",
+    "groups": {
+      "site_built": {
+        "total": [
+          5871300,
+          435702
+        ],
+        "size": {
+          "under_150k": [
+            1690234,
+            165458
+          ],
+          "at_least_150k": [
+            4181066,
+            270244
+          ]
+        },
+        "agency": {
+          "conventional": [
+            3473701,
+            213710
+          ],
+          "fha": [
+            1542191,
+            161702
+          ],
+          "va": [
+            647503,
+            39616
+          ],
+          "usda": [
+            207905,
+            20674
+          ]
+        }
+      },
+      "mh_mortgage": {
+        "total": [
+          194884,
+          77837
+        ],
+        "size": {
+          "under_150k": [
+            145508,
+            65030
+          ],
+          "at_least_150k": [
+            49376,
+            12807
+          ]
+        },
+        "agency": {
+          "conventional": [
+            125545,
+            67885
+          ],
+          "fha": [
+            53801,
+            7547
+          ],
+          "va": [
+            14057,
+            1929
+          ],
+          "usda": [
+            1481,
+            476
+          ]
+        }
+      },
+      "chattel": {
+        "total": [
+          274138,
+          175706
+        ],
+        "size": {
+          "under_150k": [
+            265308,
+            170495
+          ],
+          "at_least_150k": [
+            8830,
+            5211
+          ]
+        },
+        "agency": {
+          "conventional": [
+            272488,
+            175449
+          ],
+          "fha": [
+            1398,
+            196
+          ],
+          "va": [
+            232,
+            51
+          ],
+          "usda": [
+            20,
+            10
+          ]
+        }
+      }
+    }
+  },
+  "gao": {
+    "citation": "US Government Accountability Office (September 26, 2023), Manufactured Housing: Further HUD Action Is Needed to Increase Available Loan Products, GAO-23-105615.",
+    "url": "https://www.gao.gov/assets/gao-23-105615.pdf",
+    "period": 2021,
+    "pages": "Figure 8, p.21",
+    "groups": {
+      "chattel": {
+        "rate": 7.75,
+        "denial": 50,
+        "loan": 75000
+      },
+      "mh_mortgage": {
+        "rate": 3.5,
+        "denial": 31,
+        "loan": 165000
+      },
+      "site_built": {
+        "rate": 3,
+        "denial": 7,
+        "loan": 285000
+      }
+    }
+  },
+  "urban": {
+    "citation": "Gerecke, Goodman and Pang (September 2023), Manufactured Housing Personal Property Loans: Balancing Market Liquidity and Consumer Protection, Urban Institute.",
+    "url": "https://www.urban.org/sites/default/files/2023-08/Manufactured%20Housing%20Personal%20Property%20Loans.pdf",
+    "period": 2022,
+    "pages": "Tables 1–2, p.2; excludes seller financing; denial denominator not established from table; median interest row carries APOR parenthesis.",
+    "groups": {
+      "chattel": {
+        "rate": 8,
+        "denial": 65.5,
+        "loan": 95000,
+        "income": 60000,
+        "count": 55703,
+        "own_land_pct": 25.3,
+        "top10_pct": 86.6,
+        "channel": {
+          "gse": 0.6,
+          "fha": 0.3,
+          "va": 0,
+          "usda": 0,
+          "private_label": 5.2,
+          "portfolio": 79.4,
+          "other": 14.3
+        }
+      },
+      "mh_mortgage": {
+        "rate": 5.5,
+        "denial": 43,
+        "loan": 175000,
+        "income": 65000,
+        "count": 76277,
+        "own_land_pct": 99.6,
+        "top10_pct": 33,
+        "channel": {
+          "gse": 23.1,
+          "fha": 33.2,
+          "va": 10.4,
+          "usda": 0.8,
+          "private_label": 0.7,
+          "portfolio": 30.4,
+          "other": 1.2
+        }
+      },
+      "site_built": {
+        "rate": 5,
+        "denial": 10.4,
+        "loan": 305000,
+        "income": 101000,
+        "count": 4081173,
+        "own_land_pct": null,
+        "top10_pct": 23.7
+      }
+    },
+    "note": "Table 1 category counts are used, not the inconsistent prose total on the same page. Figure/table numbers checked against rendered page."
+  },
+  "pew": {
+    "citation": "Pew Charitable Trusts (December 7, 2022), Data Shows Lack of Manufactured Home Financing Shuts Out Many Prospective Buyers.",
+    "url": "https://www.pew.org/en/research-and-analysis/articles/2022/12/07/data-shows-lack-of-manufactured-home-financing-shuts-out-many-prospective-buyers",
+    "period": 2021,
+    "scope": "Completed purchase applications, update of UNC methodology; published rounded percentages.",
+    "denial": {
+      "chattel": 64,
+      "mh_mortgage": 40,
+      "site_built": 7
+    }
+  },
+  "cfpb_additional": {
+    "citation": "CFPB (May 2021), Manufactured Housing Finance: New Insights from the Home Mortgage Disclosure Act Data.",
+    "url": "https://files.consumerfinance.gov/f/documents/cfpb_manufactured-housing-finance-new-insights-hmda_report_2021-05.pdf",
+    "period": 2019,
+    "pages": "Tables 2–3, pp.21,23; published originations, not the stock of outstanding loans.",
+    "groups": {
+      "chattel": {
+        "refinance": 2.5,
+        "cashout": 0.9,
+        "conventional_not_sold": 80.9,
+        "gse_fannie": 0.2,
+        "gse_freddie": 0,
+        "fha": 0.7,
+        "va": 0.2,
+        "usda": 0
+      },
+      "mh_mortgage": {
+        "refinance": 18,
+        "cashout": 12.8,
+        "conventional_not_sold": 24.6,
+        "gse_fannie": 12.2,
+        "gse_freddie": 4.9,
+        "fha": 39.4,
+        "va": 11.6,
+        "usda": 1
+      },
+      "site_built": {
+        "refinance": 25.9,
+        "cashout": 18.3,
+        "conventional_not_sold": 15.9,
+        "gse_fannie": 15.5,
+        "gse_freddie": 13.6,
+        "fha": 20.1,
+        "va": 10.6,
+        "usda": 2.6
+      }
+    }
+  }
+}

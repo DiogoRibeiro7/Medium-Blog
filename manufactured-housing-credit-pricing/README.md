@@ -147,6 +147,10 @@ replace missing records with synthetic data or inferred microdata.
 
 The [published benchmark analysis](published-benchmarks/README.md) independently computes descriptive contrasts, rounding-aware partial concentration bounds and standardized amortization scenarios from verified CFPB report table values. It is separate from the blocked loan-level pilot. Run `python published_benchmarks.py --check --figures figures/published-benchmarks` to reproduce the committed numerical results and figures without downloading anything.
 
+## Denial decomposition and later-year evidence
+
+The [denial decomposition](denial-decomposition/README.md) uses exact published UNC counts to separate loan-size and agency composition from within-stratum denial contrasts. It also compares distinct 2019, 2021 and 2022 pricing and market-structure benchmarks without treating them as a harmonized panel. Run `python denial_decomposition.py --check --figures figures/denial-decomposition` offline. The loan-level pilot remains blocked.
+
 ## Population and outcomes
 
 Primary sample: one-unit, first-lien, principal-residence, home-purchase
