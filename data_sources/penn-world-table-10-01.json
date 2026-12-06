@@ -16,6 +16,8 @@
     }
   ],
   "consumers": [
-    "estado-novo-legacy/legacy_numbers.py"
+    "estado-novo-legacy/legacy_numbers.py",
+    "wild-bootstrap-few-treated/fetch.py",
+    "wild-bootstrap-few-treated/wcb_numbers.py"
   ]
 }

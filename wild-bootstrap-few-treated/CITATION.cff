@@ -1,0 +1,78 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "The wild cluster bootstrap with few treated countries: placebo reforms on fifty years of Penn World Table data"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-06
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/wild-bootstrap-few-treated"
+references:
+  - type: dataset
+    title: "Penn World Table version 10.01"
+    authors:
+      - family-names: Feenstra
+        given-names: Robert C.
+      - family-names: Inklaar
+        given-names: Robert
+      - family-names: Timmer
+        given-names: Marcel P.
+    year: 2023
+    publisher:
+      name: "Groningen Growth and Development Centre"
+    doi: "10.34894/QT5BCC"
+  - type: article
+    title: "The next generation of the Penn World Table"
+    authors:
+      - family-names: Feenstra
+        given-names: Robert C.
+      - family-names: Inklaar
+        given-names: Robert
+      - family-names: Timmer
+        given-names: Marcel P.
+    year: 2015
+    journal: "American Economic Review"
+    doi: "10.1257/aer.20130954"
+  - type: article
+    title: "Bootstrap-based improvements for inference with clustered errors"
+    authors:
+      - family-names: Cameron
+        given-names: A. Colin
+      - family-names: Gelbach
+        given-names: Jonah B.
+      - family-names: Miller
+        given-names: Douglas L.
+    year: 2008
+    journal: "Review of Economics and Statistics"
+    doi: "10.1162/rest.90.3.414"
+  - type: article
+    title: "The wild bootstrap for few (treated) clusters"
+    authors:
+      - family-names: MacKinnon
+        given-names: James G.
+      - family-names: Webb
+        given-names: Matthew D.
+    year: 2018
+    journal: "Econometrics Journal"
+    doi: "10.1111/ectj.12107"
+  - type: article
+    title: "Randomization inference for difference-in-differences with few treated clusters"
+    authors:
+      - family-names: MacKinnon
+        given-names: James G.
+      - family-names: Webb
+        given-names: Matthew D.
+    year: 2020
+    journal: "Journal of Econometrics"
+    doi: "10.1016/j.jeconom.2020.04.024"
+  - type: article
+    title: "Reworking wild bootstrap-based inference for clustered errors"
+    authors:
+      - family-names: Webb
+        given-names: Matthew D.
+    year: 2023
+    journal: "Canadian Journal of Economics"
+    doi: "10.1111/caje.12661"
