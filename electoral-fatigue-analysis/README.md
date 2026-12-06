@@ -5,15 +5,15 @@ relationship between incumbency, economic performance and electoral outcomes in
 parliamentary democracies. This public companion contains the research design;
 the eventual long-form manuscript stays in the private editorial repository.
 
-**Status: empirical and robustness analyses reproduced; publication figures implemented.**
+**Status: empirical analysis, robustness and permanent publication figures reproduced.**
 [Run 47546574559](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47546574559)
 verified 571 elections, 481 known tenure/outcome rows and 189 complete GDP rows.
 [Baseline run 47550403511](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47550403511)
 passed 26 tests and reproduced all 16 baseline specifications.
 [Robustness run 47552091649](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/47552091649)
 passed 32 tests and reproduced the sensitivity and forward-validation results.
-The reviewed publication projection and figure renderer now exist; the image
-registration branch follows successful scoped CI.
+The permanent 24 figure files were registered by merged PR #894. The
+frozen publication projection and reference output are the manuscript evidence.
 
 - [Research protocol](PROTOCOL.md): population, estimands, coding rules,
   model comparisons, validation, uncertainty and publication acceptance gates.
@@ -111,3 +111,19 @@ Both the Medium and print layouts have been rendered locally using the
 reviewed workflow artifact. The canonical pilot CI verifies the projected
 numbers before rendering; a separate main-branch job prepares the
 permanent figure assets on a dedicated review branch.
+
+## Versioned publication evidence
+
+The permanent [figure manifest](figures/figure-manifest.json) and figures
+were merged in [PR #894](https://github.com/DiogoRibeiro7/Medium-Blog/pull/894)
+after all four checks passed. The two exact registry contracts are
+[ParlGov 2024 V1](../data_sources/parlgov-2024-v1-electoral-fatigue.json)
+and [WDI GDP and population](../data_sources/world-bank-wdi-gdp-resilience-2026-11-26-electoral-fatigue.json).
+These describe the already-used inputs, not new acquisitions. Verify the
+human-readable [reference output](output.txt) against the frozen publication
+projection with `python reference_output.py --check`.
+
+The repository's companion-tagging workflow versions this folder when
+`output.txt` is present. The private manuscript will link to the tag that
+contains the code, output, exact contracts and permanent figures. This
+is a ParlGov pilot, not a completed REPDEM or household-income extension.
