@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-302 top-level folders: 82 belong to 25 series, 126 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+303 top-level folders: 82 belong to 25 series, 127 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -335,6 +335,7 @@ Method studies on public and simulated data.
 - [`synthetic-data-evaluation/`](synthetic-data-evaluation/) — Evaluating synthetic tabular data: fidelity, utility, privacy and valid inference
 - [`tenure-by-age-at-hire/`](tenure-by-age-at-hire/) — How long new hires stay, by age at hire
 - [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
+- [`wild-bootstrap-few-treated/`](wild-bootstrap-few-treated/) — The wild cluster bootstrap with few treated countries: placebo reforms on fifty years of Penn World Table data
 
 #### Operations and Decisions
 
