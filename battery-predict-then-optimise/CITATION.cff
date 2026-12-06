@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Predict, then optimise: a battery on the day-ahead market in Germany and ERCOT"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-06
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/battery-predict-then-optimise"
+references:
+  - type: data
+    title: "Energy-Charts API: day-ahead prices (DE-LU) and transmission operators' day-ahead forecasts, 2019-2025"
+    authors:
+      - name: Fraunhofer Institute for Solar Energy Systems ISE
+    year: 2026
+    url: "https://api.energy-charts.info"
+  - type: data
+    title: "Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2019-2025"
+    authors:
+      - name: Electric Reliability Council of Texas
+    year: 2026
+    url: "https://www.ercot.com/mp/data-products/data-product-details?id=NP4-180-ER"
+  - type: data
+    title: "ERA5 hourly data on single levels from 1940 to present"
+    authors:
+      - family-names: Hersbach
+        given-names: Hans
+    year: 2020
+    doi: "10.24381/cds.adbb2d47"
+    notes: "Accessed through the Open-Meteo historical weather API (archive-api.open-meteo.com), CC BY 4.0."
+  - type: article
+    title: "Smart \"Predict, then Optimize\""
+    authors:
+      - family-names: Elmachtoub
+        given-names: Adam N.
+      - family-names: Grigas
+        given-names: Paul
+    journal: "Management Science"
+    year: 2022
+    volume: 68
+    issue: 1
+    start: 9
+    end: 26
+    doi: "10.1287/mnsc.2020.3922"
+  - type: article
+    title: "Forecasting day-ahead electricity prices: A review of state-of-the-art algorithms, best practices and an open-access benchmark"
+    authors:
+      - family-names: Lago
+        given-names: Jesus
+      - family-names: Marcjasz
+        given-names: Grzegorz
+      - family-names: De Schutter
+        given-names: Bart
+      - family-names: Weron
+        given-names: Rafał
+    journal: "Applied Energy"
+    year: 2021
+    volume: 293
+    start: 116983
+    doi: "10.1016/j.apenergy.2021.116983"
