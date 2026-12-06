@@ -1,13 +1,13 @@
-name: Wind auctions — probe the sources on a runner
+name: Wind auctions — pin and read the sources on a runner
 
-# The Bundesnetzagentur and BOEM sites are reached from a GitHub runner. The probe report is committed to this
-# branch; it is removed before the branch is final.
+# The Bundesnetzagentur, BOEM and NYSERDA sites are reached from a GitHub runner. The pins and the derived tables are
+# handed over on a temporary branch; this workflow is removed before the branch is final.
 
 on:
   push:
     branches: [wind-auctions-winners-curse]
     paths:
-      - 'wind-auctions-winners-curse/fetch.py'
+      - 'wind-auctions-winners-curse/*.py'
       - '.github/workflows/wind-auctions-winners-curse-data.yml'
   workflow_dispatch:
 
@@ -31,15 +31,18 @@ jobs:
           python-version: '3.13'
       - name: Install dependencies
         run: python -m pip install pandas==3.0.5 openpyxl==3.1.5 lxml pdfplumber
-      - name: Probe
+      - name: Pin and build
         working-directory: wind-auctions-winners-curse
-        run: python fetch.py probe --out probe
+        run: |
+          python fetch.py pin --out handover
+          python fetch.py build --pins handover/pins.json --out handover
+          cp .cache/nyserda_large_scale_renewables.csv handover/
       - name: Hand the files over on the transfer branch
         if: always()
         run: |
           tmp="$RUNNER_TEMP/transfer"
           mkdir -p "$tmp/wind-auctions-winners-curse"
-          cp -r wind-auctions-winners-curse/probe/. "$tmp/wind-auctions-winners-curse/" || true
+          cp -r wind-auctions-winners-curse/handover/. "$tmp/wind-auctions-winners-curse/" || true
           cd "$tmp"
           git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"
