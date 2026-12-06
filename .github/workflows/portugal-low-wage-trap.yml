@@ -1,0 +1,46 @@
+name: Portugal low-wage trap pilot
+on:
+  pull_request:
+    paths:
+      - 'portugal-low-wage-trap/**'
+      - 'scripts/research_data.py'
+      - 'data_sources/world-bank-wdi-gdp-resilience-2026-11-26.json'
+      - 'data_sources/eurostat-eu-convergence-education.json'
+      - 'data_sources/eurostat-services-relative-prices.json'
+      - '.github/workflows/portugal-low-wage-trap.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
+          path: .dpl-runtime
+          sparse-checkout: python/src/data_platform_lab
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Known-answer tests
+        run: python -m unittest discover -s portugal-low-wage-trap/tests -v
+      - name: Resolve canonical data with explicit public registry transport
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: |
+          mkdir -p portugal-low-wage-trap/pilot_results
+          python scripts/research_data.py portugal-low-wage-trap --backend registry > portugal-low-wage-trap/pilot_results/provenance.json
+      - name: Produce descriptive panels
+        run: python portugal-low-wage-trap/baseline.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portugal-low-wage-trap-pilot
+          path: portugal-low-wage-trap/pilot_results/
+          if-no-files-found: error
