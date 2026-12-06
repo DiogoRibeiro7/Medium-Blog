@@ -9,7 +9,6 @@ on:
   push:
     branches:
       - main
-      - battery-predict-then-optimise
     paths:
       - 'battery-predict-then-optimise/**'
       - 'data_sources/battery-predict-then-optimise.json'
