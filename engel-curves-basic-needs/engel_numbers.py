@@ -189,6 +189,13 @@ def main() -> None:
     for c in ["food0", "food1", "housing0", "housing1"]:
         show[c] = (100 * show[c]).round(1)
     print(show.round(2).sort_values("multiplier1").to_string())
+    lastq = q1.sort_values("time").groupby("geo").last()
+    clothing = lastq["CP03"] / lastq["cash_total"]
+    transport = lastq["CP07"] / lastq["cash_total"]
+    print(
+        f"For scale, the poorest fifth's last wave: clothing and footwear median {pct(clothing.median())}, transport median {pct(transport.median())}, "
+        f"communications median {pct((lastq['CP08'] / lastq['cash_total']).median())}."
+    )
     old = paths[paths["t0"] <= 1994]
     print(
         f"Countries surveyed in 1988 or 1994 ({len(old)}): median food share of the poorest fifth {pct(old.food0.median())} then, "
@@ -296,6 +303,11 @@ def main() -> None:
         f"Energy: share grew more than relative price in {(rp.energy_share_ratio > rp.energy_rel_price).sum()} of {len(rp)}; "
         f"median share ratio {rp.energy_share_ratio.median():.2f}, median relative-price ratio {rp.energy_rel_price.median():.2f}."
     )
+    hu = rp.loc["HU"]
+    print(
+        f"Hungary {int(hu.t0)}-{int(hu.t1)}: energy share of the poorest fifth {pct(hu.energy0)} -> {pct(hu.energy1)}, "
+        f"relative price of household energy x{hu.energy_rel_price:.2f}."
+    )
     print(
         f"Food: share fell while the relative price rose in {((rp.food_share_ratio < 1) & (rp.food_rel_price > 1)).sum()} of {len(rp)}; "
         f"median share ratio {rp.food_share_ratio.median():.2f}, median relative-price ratio {rp.food_rel_price.median():.2f}."
@@ -377,6 +389,13 @@ def main() -> None:
     for c in ["EU27_2020", "ES", "IE", "PT"]:
         r = tenure.loc[(c, "B_60", "RENT_MKT")]
         print(f"Below the line renting at market price, {NAMES[c]}: 2010 {r[2010]:.1f}%, 2025 {r[2025]:.1f}%")
+    rent25 = tenure.xs(("B_60", "RENT_MKT"), level=["rskpovth", "tenure"])[2025].loc[MEMBERS]
+    print(
+        f"2025: rank correlation across member states between the share below the line renting at market price and the gap between "
+        f"poverty after and before housing costs {spearman(rent25, pv['gap']):.2f}; renting at market price below the line "
+        f"Denmark {rent25['DK']:.1f}%, Germany {rent25['DE']:.1f}%, Sweden {rent25['SE']:.1f}%, Croatia {rent25['HR']:.1f}%, "
+        f"Slovakia {rent25['SK']:.1f}%, Hungary {rent25['HU']:.1f}%."
+    )
 
     # ------------------------------------------------------------------ EU-SILC: deprivation items
     section("10. EU-SILC: items people below the poverty line cannot afford, 2025")

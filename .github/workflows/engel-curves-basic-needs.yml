@@ -66,6 +66,6 @@ jobs:
       - name: Check every figure is drawn
         run: |
           python figures.py
-          for f in fig1_engel_curves fig2_shifts fig3_poorest_fifth_paths fig4_multiplier fig5_rent_quantity_price fig6_deprivation_items fig7_poverty_ranks; do
+          for f in fig1_engel_curves fig2_shifts fig3_poorest_fifth_paths fig4_multiplier fig5_rent_quantity_price fig6_poverty_ranks fig7_deprivation_items; do
             test -s "publication_figures/$f.png"
           done

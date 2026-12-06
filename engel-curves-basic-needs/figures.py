@@ -1,4 +1,4 @@
-"""Draw the seven figures from results/ into publication_figures/.
+"""Draw the seven figures from results/ into publication_figures/, numbered as in the article.
 
     python figures.py
 
@@ -212,7 +212,7 @@ def fig5_rent() -> None:
     save(fig, "fig5_rent_quantity_price")
 
 
-def fig6_deprivation() -> None:
+def fig7_deprivation() -> None:
     d = pd.read_csv(RES / "deprivation_2025.csv")
     d = d.sort_values("meal")
     fig, ax = plt.subplots(figsize=size(0.95))
@@ -243,10 +243,10 @@ def fig6_deprivation() -> None:
         ha="left",
         va="top",
     )
-    save(fig, "fig6_deprivation_items")
+    save(fig, "fig7_deprivation_items")
 
 
-def fig7_ranks() -> None:
+def fig6_ranks() -> None:
     p = pd.read_csv(RES / "poverty_before_after.csv").sort_values("name")
     # Positions break ties by name so tied countries do not print on top of each other.
     p["pos_before"] = p["before"].rank(method="first")
@@ -271,7 +271,7 @@ def fig7_ranks() -> None:
         "costs; the second compares it with income after housing costs. Lowest rate at the top.\n"
         "Blue: 5 or more places worse; orange: 5 or more better.",
     )
-    save(fig, "fig7_poverty_ranks")
+    save(fig, "fig6_poverty_ranks")
 
 
 def main() -> None:
@@ -280,8 +280,8 @@ def main() -> None:
     fig3_paths()
     fig4_multiplier()
     fig5_rent()
-    fig6_deprivation()
-    fig7_ranks()
+    fig6_ranks()
+    fig7_deprivation()
 
 
 if __name__ == "__main__":

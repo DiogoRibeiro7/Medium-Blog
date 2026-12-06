@@ -93,6 +93,7 @@ SE   1999  2015   18.9   13.6      25.8      31.3         5.30         7.35
 LU   1988  2020   20.1   13.1       9.9      34.9         4.96         7.65
 DK   1994  2020   16.0   12.9      30.3      42.0         6.25         7.76
 NL   1988  2020   18.3   12.3      18.7      35.9         5.46         8.13
+For scale, the poorest fifth's last wave: clothing and footwear median 3.8%, transport median 7.7%, communications median 4.6%.
 Countries surveyed in 1988 or 1994 (13): median food share of the poorest fifth 21.8% then, 16.0% in their last wave; median multiplier 4.58 to 6.24.
 A food-times-multiplier line fixed at the first wave would cover, at the last wave, a median 80.4% of the poorest fifth's cash budget (range 44.6% to 118.3%); below 80% in 13 countries.
   Portugal 1988->2015: food 49.4% -> 22.0%, cash housing 9.4% -> 26.7%, multiplier 2.02 -> 4.54
@@ -142,6 +143,7 @@ Countries: 27
 Rent: the poorest fifth's share grew more than the relative price of rent in 26 of 27; median share ratio 1.74, median relative-price ratio 1.04.
 Median change in the implied quantity of rent (share ratio over price ratio) 1.53; above 1.5 in 15 countries.
 Energy: share grew more than relative price in 12 of 27; median share ratio 1.13, median relative-price ratio 1.13.
+Hungary 2010-2020: energy share of the poorest fifth 21.8% -> 13.5%, relative price of household energy x0.72.
 Food: share fell while the relative price rose in 19 of 27; median share ratio 0.84, median relative-price ratio 1.06.
        t0    t1  rent0  rent1  rent_share_ratio  rent_rel_price  energy_share_ratio  energy_rel_price
 geo                                                                                                  
@@ -222,6 +224,7 @@ Below the line renting at market price, EU27: 2010 28.9%, 2025 31.0%
 Below the line renting at market price, Spain: 2010 23.7%, 2025 29.1%
 Below the line renting at market price, Ireland: 2010 16.4%, 2025 24.4%
 Below the line renting at market price, Portugal: 2010 16.9%, 2025 23.9%
+2025: rank correlation across member states between the share below the line renting at market price and the gap between poverty after and before housing costs 0.58; renting at market price below the line Denmark 68.3%, Germany 64.2%, Sweden 67.9%, Croatia 1.5%, Slovakia 9.6%, Hungary 5.9%.
 
 == 10. EU-SILC: items people below the poverty line cannot afford, 2025
 EU27 2025, below the line: meal 20.3%; warm 19.6%; arrears_utilities 16.8%; arrears_rent_mortgage 7.4%; clothes 20.3%; social 17.9%; internet 6.5%; unexpected 61.2%
