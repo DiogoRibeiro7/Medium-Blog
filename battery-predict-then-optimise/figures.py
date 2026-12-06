@@ -246,7 +246,7 @@ def example_day(d: dict) -> int:
     return int(np.argmax(np.where(worse, gain, -np.inf)))
 
 
-def fig4_example_days(data: dict, medium: bool) -> None:
+def fig5_example_days(data: dict, medium: bool) -> None:
     fig = plt.figure(figsize=size(medium, 6.2, 4.2))
     gs = fig.add_gridspec(2, 2, height_ratios=[4, 1.3], hspace=0.08, wspace=0.28)
     hours = np.arange(24)
@@ -309,10 +309,10 @@ def fig4_example_days(data: dict, medium: bool) -> None:
             top_in=1.2,
             bottom_in=0.85,
         )
-    save(fig, "fig4_example_days", medium)
+    save(fig, "fig5_example_days", medium)
 
 
-def fig5_error_vs_loss(data: dict, medium: bool) -> None:
+def fig4_error_vs_loss(data: dict, medium: bool) -> None:
     fig, axes = plt.subplots(1, 2, figsize=size(medium, 4.6, 3.0))
     for ax, m in zip(axes, ("de", "tx"), strict=True):
         d = data[m]
@@ -344,7 +344,7 @@ def fig5_error_vs_loss(data: dict, medium: bool) -> None:
             "Each point is one test day, ridge with fundamentals (set B). Money lost per MW, in the market's\n"
             "currency, on log scales; days that lost less than 0.5 are drawn at 0.5.",
         )
-    save(fig, "fig5_error_vs_loss", medium)
+    save(fig, "fig4_error_vs_loss", medium)
 
 
 PAIRS = [
@@ -440,8 +440,8 @@ def main() -> int:
                 fig1_daily_shape,
                 fig2_concentration,
                 fig3_accuracy_money,
-                fig4_example_days,
-                fig5_error_vs_loss,
+                fig4_error_vs_loss,
+                fig5_example_days,
                 fig6_differences,
                 fig7_regimes,
             ):

@@ -104,7 +104,7 @@ jobs:
         working-directory: battery-predict-then-optimise
         run: |
           python figures.py
-          for f in fig1_daily_shape fig2_concentration fig3_accuracy_money fig4_example_days fig5_error_vs_loss \
+          for f in fig1_daily_shape fig2_concentration fig3_accuracy_money fig4_error_vs_loss fig5_example_days \
                    fig6_differences fig7_regimes; do
             test -s "publication_figures/$f.png"
             test -s "figures/print/$f.pdf"

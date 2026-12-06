@@ -107,7 +107,7 @@ set B: the transmission operators' day-ahead load, wind and solar forecasts (kno
   boosting, set B          daily MAE vs lost money +0.10; share of lost money on the 5% best days 12.8%
   SPO+ on ridge, set B     daily MAE vs lost money -0.02; share of lost money on the 5% best days 14.9%
 
--- example day (figure 4): the largest SPO+ gain over the ridge, set B, on a day its error was larger
+-- example day (figure 5): the largest SPO+ gain over the ridge, set B, on a day its error was larger
   Sunday 2025-05-11
   cleared  MAE    0.0, earned     747; net sold by hour: 12:00 -0.20, 13:00 -1.00, 14:00 -1.00, 19:00 +0.84, 20:00 +1.00
     prices: 98 95 95 95 95 95 88 66 5 -0 -12 -52 -213 -250 -231 -110 -19 -0 86 117 125 110 98 85
@@ -238,7 +238,7 @@ set B: ERA5 weather at delivery, a perfect weather forecast (an upper bound, not
   boosting, set B          daily MAE vs lost money +0.29; share of lost money on the 5% best days 41.7%
   SPO+ on ridge, set B     daily MAE vs lost money +0.19; share of lost money on the 5% best days 10.0%
 
--- example day (figure 4): the largest SPO+ gain over the ridge, set B, on a day its error was larger
+-- example day (figure 5): the largest SPO+ gain over the ridge, set B, on a day its error was larger
   Monday 2024-08-19
   cleared  MAE    0.0, earned     709; net sold by hour: 03:00 -0.17, 08:00 -1.00, 09:00 -1.00, 19:00 +1.00, 20:00 +0.84
     prices: 22 20 17 16 17 17 19 18 16 16 20 27 37 50 67 57 63 63 144 524 260 55 33 24

@@ -245,7 +245,7 @@ def report(market: str, panel: Panel, r: dict) -> None:
     gain = scores["spo_b"].daily_profit - scores["ridge_b"].daily_profit
     worse = scores["spo_b"].daily_mae > scores["ridge_b"].daily_mae
     i = int(np.argmax(np.where(worse, gain, -np.inf)))
-    print("\n-- example day (figure 4): the largest SPO+ gain over the ridge, set B, on a day its error was larger")
+    print("\n-- example day (figure 5): the largest SPO+ gain over the ridge, set B, on a day its error was larger")
     print(f"  {dates[i]:%A %Y-%m-%d}")
     rows_ex = [
         ("cleared", truth[i], sb[i]),
