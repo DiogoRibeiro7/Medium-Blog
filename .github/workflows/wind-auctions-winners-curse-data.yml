@@ -34,11 +34,17 @@ jobs:
       - name: Probe
         working-directory: wind-auctions-winners-curse
         run: python fetch.py probe --out probe
-      - name: Commit the report
+      - name: Hand the files over on the transfer branch
         if: always()
         run: |
+          tmp="$RUNNER_TEMP/transfer"
+          mkdir -p "$tmp/wind-auctions-winners-curse"
+          cp -r wind-auctions-winners-curse/probe/. "$tmp/wind-auctions-winners-curse/" || true
+          cd "$tmp"
+          git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"
           git config user.email "diogo_dj@hotmail.com"
-          git add wind-auctions-winners-curse/probe
-          git commit -q -m "Wind auctions: probe report (temporary)" || exit 0
-          git push -q
+          git add -A
+          git commit -q -m "Wind auctions: source files fetched on the runner (temporary)"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q -f origin energy-chain-transfer
