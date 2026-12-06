@@ -9,7 +9,6 @@ on:
   push:
     branches:
       - main
-      - wind-auctions-winners-curse
     paths:
       - 'wind-auctions-winners-curse/**'
       - 'data_sources/wind-auctions-winners-curse.json'
