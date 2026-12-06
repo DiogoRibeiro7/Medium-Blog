@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-303 top-level folders: 82 belong to 25 series, 127 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+304 top-level folders: 83 belong to 25 series, 127 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -168,6 +168,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`fossil-plant-closures/`](fossil-plant-closures/) — Coal and gas plant closures in the United States and Germany: survival analysis with left truncation
 - [`merit-order-effect/`](merit-order-effect/) — The merit-order effect of wind and solar in Germany and ERCOT: instrumental variables with weather
 - [`wind-auctions-winners-curse/`](wind-auctions-winners-curse/) — The winner's curse in wind auctions: order statistics on German tenders, US offshore leases and New York contracts
+- [`battery-predict-then-optimise/`](battery-predict-then-optimise/) — Predict, then optimise: a battery on the day-ahead market in Germany and ERCOT
 
 ### Series: economics and economic history
 
