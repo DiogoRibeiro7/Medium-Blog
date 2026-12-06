@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-301 top-level folders: 82 belong to 25 series, 125 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+302 top-level folders: 82 belong to 25 series, 126 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -381,6 +381,7 @@ Prices, labour, taxes, growth and elections.
 
 - [`civility-and-political-change/`](civility-and-political-change/) — When Power Calls for Civility
 - [`electoral-fatigue-analysis/`](electoral-fatigue-analysis/) — The Cost of Governing: Is Electoral Defeat a Mathematical Inevitability?
+- [`engel-curves-basic-needs/`](engel-curves-basic-needs/) — Engel curves for basic needs in the EU: food, housing and the poorest fifth's budget, 1988–2020
 - [`eu-okun-law/`](eu-okun-law/) — Okun's law revisited: an EU-27 empirical study
 - [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
