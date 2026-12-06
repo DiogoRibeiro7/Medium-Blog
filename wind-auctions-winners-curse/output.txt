@@ -1,0 +1,224 @@
+
+== Order statistics: how far the selected bids sit from the average
+lowest share s = 0.9: mean shortfall h(s) = 0.195 sigma, spread of the selected 0.844 sigma, ratio 0.23
+lowest share s = 0.7: mean shortfall h(s) = 0.497 sigma, spread of the selected 0.702 sigma, ratio 0.71
+lowest share s = 0.5: mean shortfall h(s) = 0.798 sigma, spread of the selected 0.603 sigma, ratio 1.32
+lowest share s = 0.4: mean shortfall h(s) = 0.966 sigma, spread of the selected 0.558 sigma, ratio 1.73
+lowest share s = 0.3: mean shortfall h(s) = 1.159 sigma, spread of the selected 0.514 sigma, ratio 2.25
+lowest share s = 0.2: mean shortfall h(s) = 1.400 sigma, spread of the selected 0.468 sigma, ratio 2.99
+lowest share s = 0.1: mean shortfall h(s) = 1.755 sigma, spread of the selected 0.411 sigma, ratio 4.27
+highest of  2 estimates: E = 0.564 sigma by integration, 0.565 by simulation
+highest of  5 estimates: E = 1.163 sigma by integration, 1.164 by simulation
+highest of 10 estimates: E = 1.539 sigma by integration, 1.537 by simulation
+highest of 14 estimates: E = 1.703 sigma by integration, 1.702 by simulation
+mean of the 6 highest of 14: 0.866 sigma by integration, 0.866 by simulation
+illustration: 2,000 normal draws, lowest 40% selected: selected mean -0.963, all -0.016, h(0.4) = 0.966
+
+== Germany: onshore wind tenders, Bundesnetzagentur
+43 bidding dates, May 2017 to November 2026; 42 with the workbook's bid statistics (to August 2026)
+rounds with more bid volume than tendered volume: 19 of 43
+tendered volume: 69.2 GW, awarded 59.0 GW
+round by round (ct/kWh):
+  2017-05: ceiling 7.00, bid/tendered 2.67, awarded share of bids 0.378, h 1.007, mean bid 5.82, mean award 5.71, gap +0.111, realised 32.5%
+  2017-08: ceiling 7.00, bid/tendered 2.93, awarded share of bids 0.346, h 1.066, mean bid 4.64, mean award 4.28, gap +0.354, realised 5.5%
+  2017-11: ceiling 7.00, bid/tendered 2.59, awarded share of bids 0.386, h 0.991, mean bid 4.02, mean award 3.82, gap +0.202, realised 0.7%
+  2018-02: ceiling 6.30, bid/tendered 1.41, awarded share of bids 0.717, h 0.473, mean bid 4.90, mean award 4.73, gap +0.171, realised 61.5%
+  2018-05: ceiling 6.30, bid/tendered 0.90, awarded share of bids 1.000, h 0.003, mean bid 5.48, mean award 5.73, gap -0.250, realised 81.8%
+  2018-08: ceiling 6.30, bid/tendered 1.06, awarded share of bids 0.941, h 0.126, mean bid 6.11, mean award 6.16, gap -0.047, realised 93.2%
+  2018-10: ceiling 6.30, bid/tendered 0.58, awarded share of bids 0.935, h 0.135, mean bid 6.17, mean award 6.26, gap -0.083, realised 80.8%
+  2019-02: ceiling 6.20, bid/tendered 0.71, awarded share of bids 0.954, h 0.102, mean bid 6.04, mean award 6.11, gap -0.065, realised 91.0%
+  2019-05: ceiling 6.20, bid/tendered 0.45, awarded share of bids 0.915, h 0.171, mean bid 6.12, mean award 6.13, gap -0.016, realised 95.4%
+  2019-08: ceiling 6.20, bid/tendered 0.37, awarded share of bids 0.870, h 0.243, mean bid 6.20, mean award 6.20, gap +0.000, realised 96.7%
+  2019-09: ceiling 6.20, bid/tendered 0.38, awarded share of bids 0.955, h 0.099, mean bid 6.20, mean award 6.19, gap +0.000, realised 94.7%
+  2019-10: ceiling 6.20, bid/tendered 0.30, awarded share of bids 1.000, h 0.003, mean bid 6.20, mean award 6.20, gap +0.000, realised 93.6%
+  2019-12: ceiling 6.20, bid/tendered 1.37, awarded share of bids 0.742, h 0.435, mean bid 6.11, mean award 6.11, gap -0.003, realised 95.5%
+  2020-02: ceiling 6.20, bid/tendered 0.59, awarded share of bids 0.993, h 0.019, mean bid 6.18, mean award 6.18, gap -0.000, realised 97.6%
+  2020-03: ceiling 6.20, bid/tendered 0.65, awarded share of bids 0.779, h 0.382, mean bid 6.08, mean award 6.07, gap +0.009, realised 99.0%
+  2020-06: ceiling 6.20, bid/tendered 0.57, awarded share of bids 0.992, h 0.021, mean bid 6.14, mean award 6.14, gap -0.009, realised 94.4%
+  2020-07: ceiling 6.20, bid/tendered 0.69, awarded share of bids 1.000, h 0.003, mean bid 6.08, mean award 6.14, gap -0.056, realised 96.5%
+  2020-09: ceiling 6.20, bid/tendered 0.85, awarded share of bids 0.918, h 0.166, mean bid 6.19, mean award 6.20, gap -0.005, realised 60.5%
+  2020-10: ceiling 6.20, bid/tendered 0.93, awarded share of bids 0.857, h 0.264, mean bid 6.11, mean award 6.11, gap +0.006, realised 95.5%
+  2020-12: ceiling 6.20, bid/tendered 1.79, awarded share of bids 0.608, h 0.632, mean bid 5.98, mean award 5.91, gap +0.074, realised 100.2%
+  2021-02: ceiling 6.00, bid/tendered 0.48, awarded share of bids 0.962, h 0.086, mean bid 6.00, mean award 6.00, gap +0.000, realised 82.3%
+  2021-05: ceiling 6.00, bid/tendered 0.93, awarded share of bids 0.956, h 0.097, mean bid 5.88, mean award 5.91, gap -0.032, realised 88.8%
+  2021-09: ceiling 6.00, bid/tendered 1.22, awarded share of bids 0.819, h 0.321, mean bid 5.81, mean award 5.79, gap +0.016, realised 90.1%
+  2022-02: ceiling 5.88, bid/tendered 1.02, awarded share of bids 0.982, h 0.045, mean bid 5.74, mean award 5.76, gap -0.016
+  2022-05: ceiling 5.88, bid/tendered 0.72, awarded share of bids 0.983, h 0.043, mean bid 5.85, mean award 5.85, gap -0.002
+  2022-09: ceiling 5.88, bid/tendered 0.59, awarded share of bids 1.000, h 0.003, mean bid 5.84, mean award 5.84, gap -0.000
+  2022-12: ceiling 5.88, bid/tendered 0.34, awarded share of bids 0.933, h 0.139, mean bid 5.87, mean award 5.87, gap -0.001
+  2023-02: ceiling 7.35, bid/tendered 0.47, awarded share of bids 0.960, h 0.090, mean bid 7.34, mean award 7.34, gap +0.000
+  2023-05: ceiling 7.35, bid/tendered 0.56, awarded share of bids 0.961, h 0.087, mean bid 7.34, mean award 7.34, gap +0.000
+  2023-08: ceiling 7.35, bid/tendered 0.86, awarded share of bids 0.998, h 0.005, mean bid 7.32, mean award 7.32, gap -0.000
+  2023-11: ceiling 7.35, bid/tendered 0.95, awarded share of bids 0.993, h 0.020, mean bid 7.31, mean award 7.31, gap -0.000
+  2024-02: ceiling 7.35, bid/tendered 0.74, awarded share of bids 0.978, h 0.054, mean bid 7.34, mean award 7.34, gap +0.000
+  2024-05: ceiling 7.35, bid/tendered 0.89, awarded share of bids 0.957, h 0.095, mean bid 7.33, mean award 7.33, gap -0.000
+  2024-08: ceiling 7.35, bid/tendered 1.09, awarded share of bids 0.920, h 0.162, mean bid 7.33, mean award 7.33, gap +0.001
+  2024-11: ceiling 7.35, bid/tendered 1.49, awarded share of bids 0.674, h 0.535, mean bid 7.19, mean award 7.15, gap +0.040
+  2025-02: ceiling 7.35, bid/tendered 1.20, awarded share of bids 0.836, h 0.295, mean bid 7.02, mean award 7.00, gap +0.020
+  2025-05: ceiling 7.35, bid/tendered 1.44, awarded share of bids 0.693, h 0.507, mean bid 6.87, mean award 6.83, gap +0.048
+  2025-08: ceiling 7.35, bid/tendered 1.67, awarded share of bids 0.601, h 0.643, mean bid 6.62, mean award 6.57, gap +0.050
+  2025-11: ceiling 7.35, bid/tendered 2.36, awarded share of bids 0.424, h 0.924, mean bid 6.14, mean award 6.06, gap +0.080
+  2026-02: ceiling 7.25, bid/tendered 2.28, awarded share of bids 0.438, h 0.899, mean bid 5.67, mean award 5.54, gap +0.130
+  2026-05: ceiling 7.25, bid/tendered 2.57, awarded share of bids 0.390, h 0.984, mean bid 5.34, mean award 5.06, gap +0.280
+  2026-08: ceiling 7.25, bid/tendered 2.08, awarded share of bids 0.481, h 0.829, mean bid 5.19, mean award 4.79, gap +0.400
+  2026-11: ceiling 7.25, bid/tendered 2.34, awarded share of bids 0.432, h 0.911, mean bid   n/a, mean award 4.48, gap   n/a
+
+== Germany: rounds where at most 90% of the bid volume won
+  2017-05: s 0.378, h 1.007, gap 0.111 ct, sigma from the gap 0.111, from the highest award 0.122
+  2017-08: s 0.346, h 1.066, gap 0.354 ct, sigma from the gap 0.332, from the highest award 0.879
+  2017-11: s 0.386, h 0.991, gap 0.202 ct, sigma from the gap 0.204, from the highest award 0.696
+  2018-02: s 0.717, h 0.473, gap 0.171 ct, sigma from the gap 0.362, from the highest award 0.655
+  2019-08: s 0.870, h 0.243, gap 0.000 ct, sigma from the gap 0.001, from the highest award 0.002
+  2019-12: s 0.742, h 0.435, gap -0.003 ct, sigma from the gap -0.007, from the highest award 0.107
+  2020-03: s 0.779, h 0.382, gap 0.009 ct, sigma from the gap 0.024, from the highest award 0.156
+  2020-10: s 0.857, h 0.264, gap 0.006 ct, sigma from the gap 0.023, from the highest award 0.081
+  2020-12: s 0.608, h 0.632, gap 0.074 ct, sigma from the gap 0.118, from the highest award 0.318
+  2021-09: s 0.819, h 0.321, gap 0.016 ct, sigma from the gap 0.049, from the highest award 0.122
+  2024-11: s 0.674, h 0.535, gap 0.040 ct, sigma from the gap 0.075, from the highest award 0.089
+  2025-02: s 0.836, h 0.295, gap 0.020 ct, sigma from the gap 0.068, from the highest award 0.112
+  2025-05: s 0.693, h 0.507, gap 0.048 ct, sigma from the gap 0.094, from the highest award 0.130
+  2025-08: s 0.601, h 0.643, gap 0.050 ct, sigma from the gap 0.078, from the highest award 0.078
+  2025-11: s 0.424, h 0.924, gap 0.080 ct, sigma from the gap 0.087, from the highest award 0.104
+  2026-02: s 0.438, h 0.899, gap 0.130 ct, sigma from the gap 0.145, from the highest award 0.194
+  2026-05: s 0.390, h 0.984, gap 0.280 ct, sigma from the gap 0.285, from the highest award 0.537
+  2026-08: s 0.481, h 0.829, gap 0.400 ct, sigma from the gap 0.483, from the highest award 4.334
+  2017 (citizens' privileges): 3 rounds, mean h 1.021, mean gap 0.222 ct, sigma through the origin 0.220 ct/kWh
+  2018-2021: 7 rounds, mean h 0.393, mean gap 0.039 ct, sigma through the origin 0.115 ct/kWh
+  Nov 2024 to Aug 2026: 8 rounds, mean h 0.702, mean gap 0.131 ct, sigma through the origin 0.202 ct/kWh
+  agreement of the two sigma estimates, Nov 2024 to Feb 2026: ratio cutoff/gap 1.01 to 1.66
+  May and Aug 2026: ratio cutoff/gap May 2026 1.89, Aug 2026 8.98
+
+== Germany: award values, the common movement
+2017: mean award 5.71 (May) to 3.82 (Nov), change -1.89 ct; bid/tendered 2.59 to 2.93; citizens' share of awarded volume 94.6% to 99.3%
+Feb 2023 to Aug 2024 (ceiling 7.35): bid/tendered 0.47 to 1.09, mean award 7.31 to 7.34
+Nov 2024 to Nov 2026: mean award 7.15 to 4.48 (-37.3%); mean bid 7.19 (Nov 2024) to 5.19 (Aug 2026), change -2.00 ct
+Aug 2026: selection gap 0.40 ct is 20.0% of the fall in the mean bid since Nov 2024 and 8.4% of the mean award
+Nov 2025 to Nov 2026: bid/tendered 2.08 to 2.57, awarded share 0.390 to 0.481, h 0.829 to 0.984; bids per round 461 to 924
+2017 rounds: h 0.991 to 1.066, gap 0.111 to 0.354 ct
+
+== Germany: realisation of the awards (rounds of 2017 to 2021)
+  2017, citizens' privileges: 3 rounds, realisation mean 12.9%, range 0.7 to 32.5; mean h 1.021
+  Feb 2018: 1 rounds, realisation mean 61.5%, range 61.5 to 61.5; mean h 0.473
+  May 2018 to Sep 2021, at most 90% awarded: 6 rounds, realisation mean 96.2%, range 90.1 to 100.2; mean h 0.379
+  May 2018 to Sep 2021, over 90% awarded: 13 rounds, realisation mean 88.5%, range 60.5 to 97.6; mean h 0.079
+  Feb 2018 to Sep 2021 (20 rounds): Spearman rho realisation vs h 0.18 (p 0.46), vs gap 0.32 (p 0.17)
+  May 2018 to Sep 2021: mean realisation 90.9% over 19 rounds
+  rounds below 70%: May 2017 32.5%, Aug 2017 5.5%, Nov 2017 0.7%, Feb 2018 61.5%, Sep 2020 60.5%
+  Sep 2020: awarded share 0.918, mean award 6.20, ceiling 6.20
+
+== Germany: when the rounds of 2024 to 2026 must be built
+  2024-11: commissioning without penalty by 2027-06-18, final deadline 2027-12-20
+  2025-02: commissioning without penalty by 2027-10-01, final deadline 2028-04-03
+  2025-05: commissioning without penalty by 2028-01-10, final deadline 2028-07-10
+  2025-08: commissioning without penalty by 2028-04-03, final deadline 2028-10-02
+  2025-11: commissioning without penalty by 2028-07-17, final deadline 2029-01-15
+  2026-02: commissioning without penalty by 2028-10-09, final deadline 2029-04-09
+  2026-05: commissioning without penalty by 2029-01-02, final deadline 2029-07-02
+  2026-08: commissioning without penalty by 2029-03-26, final deadline 2029-09-24
+
+== United States: BOEM offshore wind lease sales
+14 sales, 41 areas offered, 33 leased, 2013 to 2024
+sales from 2018 to 2024: 7, 23 leases, winning bids $5.97 billion; cancelled or relinquished today 10 ({'Cancelled': 7, 'Relinquished': 3})
+  sold in 2018: 3 leases, $405 million, median $1,048 per acre, gone 0 of 3
+  sold in 2022: 13 leases, $5,442 million, median $2,912 per acre, gone 7 of 13
+  sold in 2023-2024: 7 leases, $120 million, median $50 per acre, gone 3 of 7
+  ATLW-4A (Dec 2018, MA): 3 leases, $405.1 million, $1,021 to $1,060 per acre; status {'Active': 3}
+  ATLW-8 (Feb 2022, NY): 6 leases, $4,370.0 million, $6,619 to $10,696 per acre; status {'Active': 3, 'Cancelled': 2, 'Relinquished': 1}
+  ATLW-9 (May 2022, NC): 2 leases, $315.0 million, $2,810 to $2,912 per acre; status {'Cancelled': 2}
+  PACW-1 (Dec 2022, CA): 5 leases, $757.1 million, $1,624 to $2,518 per acre; status {'Active': 3, 'Relinquished': 1, 'Cancelled': 1}
+  GOMW-1 (Aug 2023, LA): 1 leases, $5.6 million, $55 to $55 per acre; status {'Relinquished': 1}
+  ATLW-10 (Aug 2024, C-ATL): 2 leases, $92.7 million, $100 to $739 per acre; status {'Active': 2}
+  ATLW-11 (Oct 2024, GoME-No.): 4 leases, $22.0 million, $50 to $50 per acre; status {'Cancelled': 2, 'Active': 2}
+    OCS-A 0520: $135.0 million, $1,048 per acre, Active, Beacon Wind LLC
+    OCS-A 0521: $135.0 million, $1,060 per acre, Active, SouthCoast Wind Energy LLC
+    OCS-A 0522: $135.1 million, $1,021 per acre, Active, Vineyard Northeast LLC
+    OCS-A 0537: $765.0 million, $10,696 per acre, Cancelled, Bluepoint Wind, LLC
+    OCS-A 0538: $795.0 million, $9,427 per acre, Cancelled, Attentive Energy LLC
+    OCS-A 0539: $1,100.0 million, $8,733 per acre, Relinquished, Community Offshore Wind, LLC
+    OCS-A 0541: $780.0 million, $9,830 per acre, Active, Atlantic Shores Offshore Wind Bight, LLC
+    OCS-A 0542: $645.0 million, $7,681 per acre, Active, Invenergy Wind Offshore LLC
+    OCS-A 0544: $285.0 million, $6,619 per acre, Active, Vineyard Mid-Atlantic LLC
+    OCS-A 0545: $160.0 million, $2,912 per acre, Cancelled, TotalEnergies Carolina Long Bay, LLC
+    OCS-A 0546: $155.0 million, $2,810 per acre, Cancelled, Cinergy Corp
+    OCS-P 0565: $145.3 million, $1,807 per acre, Cancelled, Invenergy California Offshore LLC
+    OCS-P 0564: $150.3 million, $1,869 per acre, Active, Golden State Wind LLC
+    OCS-P 0561: $157.7 million, $2,490 per acre, Relinquished, Canopy Offshore Wind, LLC
+    OCS-P 0562: $173.8 million, $2,518 per acre, Active, California North Floating LLC
+    OCS-P 0563: $130.0 million, $1,624 per acre, Active, Atlas Offshore Wind LLC
+    OCS-G 37334: $5.6 million, $55 per acre, Relinquished, RWE Offshore US Gulf, LLC
+    OCS-A 0557: $75.0 million, $739 per acre, Active, Equinor Wind US, LLC
+    OCS-A 0558: $17.7 million, $100 per acre, Active, Virginia Electric and Power Co.
+    OCS-A 0567: $5.9 million, $50 per acre, Cancelled, Invenergy NE Offshore Wind, LLC
+    OCS-A 0562: $4.9 million, $50 per acre, Cancelled, Invenergy NE Offshore Wind, LLC
+    OCS-A 0564: $4.9 million, $50 per acre, Active, Avangrid Renewables, LLC
+    OCS-A 0568: $6.2 million, $50 per acre, Active, Avangrid Renewables, LLC
+New York Bight: per acre, gone 9,619 on average, still active 8,043
+fixed-bottom Atlantic leases: 2022 (New York Bight, Carolina Long Bay) $2,810 to $10,696 per acre; 2024 (Central Atlantic) $100 to $739
+winning bids on the leases now cancelled or relinquished: $3.29 billion, 55.2% of the 2018-2024 total
+
+== United States: the clock auctions, round by round
+  ATLW-4A: 32 rounds, 11 bidders for 3 leases; winning bids $135.0 to $135.1 million; highest bid of a bidder that won nothing $128.0 million, above 0 of 3 winning bids
+  ATLW-8: 64 rounds, 14 bidders for 6 leases; winning bids $285.0 to $1,100.0 million; highest bid of a bidder that won nothing $930.0 million, above 5 of 6 winning bids
+    Bight Wind Holdings, LLC: last round 64, highest bid $1,100.0 million on OCS-A 0539 ($8,733 per acre, won)
+    Attentive Energy LLC: last round 64, highest bid $1,070.0 million on OCS-A 0539 ($8,494 per acre, won)
+    OW Ocean Winds East, LLC: last round 64, highest bid $1,015.0 million on OCS-A 0539 ($8,058 per acre, won)
+    Equinor Wind US LLC: last round 50, highest bid $930.0 million on OCS-A 0539 ($7,383 per acre, lost)
+    Atlantic Shores Offshore Wind Bight, LLC: last round 64, highest bid $780.0 million on OCS-A 0541 ($9,830 per acre, won)
+    Avangrid Renewables, LLC: last round 56, highest bid $780.0 million on OCS-A 0541 ($9,830 per acre, lost)
+    SSE Renewables North America Offshore Wind LLC: last round 62, highest bid $771.5 million on OCS-A 0538 ($9,148 per acre, lost)
+    US Mainstream Offshore LLC: last round 58, highest bid $758.0 million on OCS-A 0538 ($8,988 per acre, lost)
+    Mid-Atlantic Offshore Wind LLC: last round 64, highest bid $675.0 million on OCS-A 0539 ($5,359 per acre, won)
+    Invenergy Wind Offshore LLC: last round 64, highest bid $645.0 million on OCS-A 0542 ($7,681 per acre, won)
+    GW Offshore Wind LLC: last round 53, highest bid $410.0 million on OCS-A 0539 ($3,255 per acre, lost)
+    CPV Offshore Wind LP: last round 49, highest bid $395.0 million on OCS-A 0541 ($4,978 per acre, lost)
+    547 Energy LLC: last round 24, highest bid $200.0 million on OCS-A 0539 ($1,588 per acre, lost)
+    US Wind Inc.: last round 18, highest bid $50.1 million on OCS-A 0544 ($1,164 per acre, lost)
+    highest bid per acre on any lease: the best bidder that won nothing $10,346 (US Mainstream Offshore LLC), second $9,997, third $9,830; winning bids $6,619 to $10,696 per acre, 5 of 6 below the best losing offer
+    median winning bid $772.5 million; median of the four highest bids of bidders that won nothing $775.7 million
+    bidders still bidding: 14 in round 1, 13 in round 20, 12 in round 40, 11 in round 50, 6 at the end
+  ATLW-9: 18 rounds, 5 bidders for 2 leases; winning bids $155.0 to $160.0 million; highest bid of a bidder that won nothing $157.0 million, above 1 of 2 winning bids
+  PACW-1: 31 rounds, 7 bidders for 5 leases; winning bids $130.0 to $173.8 million; highest bid of a bidder that won nothing $130.1 million, above 1 of 5 winning bids
+  GOMW-1: 2 rounds, 2 bidders for 1 leases; winning bids $5.6 to $5.6 million; highest bid of a bidder that won nothing $5.1 million, above 0 of 1 winning bids
+  ATLW-10: 7 rounds, 6 bidders for 2 leases; winning bids $17.7 to $75.0 million; highest bid of a bidder that won nothing $75.0 million, above 1 of 2 winning bids
+
+== New York: NYSERDA's contracts from competitive solicitations
+land-based (Tier 1) contracts: 197 in 9 solicitations (2017 to 2025), cancelled 116
+  RESRFP17-1: 28 contracts, cancelled 17 (60.7%)
+  RESRFP18-1: 20 contracts, cancelled 17 (85.0%)
+  RESRFP19-1: 21 contracts, cancelled 18 (85.7%)
+  RESRFP20-1: 22 contracts, cancelled 21 (95.5%)
+  RESRFP21-1: 22 contracts, cancelled 22 (100.0%)
+  RESRFP22-1: 22 contracts, cancelled 15 (68.2%)
+  RESRFP23-1: 23 contracts, cancelled 4 (17.4%)
+  RESRFP24-1: 26 contracts, cancelled 2 (7.7%)
+  RESRFP25-1: 13 contracts, cancelled 0 (0.0%)
+  awarded 2017-2021: cancelled 95 of 113 (84.1%); 2023-2025: 6 of 62 (9.7%)
+offshore wind (OREC) contracts: 9
+  ORECRFP18-1 Empire Wind 1: Cancelled, 816 MW
+  ORECRFP18-1 Sunrise Wind: Cancelled, 924 MW
+  ORECRFP20-1 Beacon Wind: Cancelled, 1230 MW
+  ORECRFP20-1 Empire Wind 2: Cancelled, 1260 MW
+  ORECRFP22-1 Attentive Energy One: Cancelled, 1404 MW
+  ORECRFP22-1 Community Offshore Wind 1: Cancelled, 1314 MW
+  ORECRFP22-1 Excelsior Wind A: Cancelled, 1314 MW
+  ORECRFP23-1 Empire Wind: Under Development, 810 MW, index OREC strike $155.00/MWh
+  ORECRFP23-1 Sunrise Wind: Under Development, 924 MW, index OREC strike $146.00/MWh
+
+== New York: does a lower bid within a solicitation predict cancellation?
+contracts with a published price: 129; in a solicitation-technology-price-type cell with another: 124 in 14 cells
+linear probability, cancelled on log price relative to the cell mean, cell effects, HC1: -0.086 (se 0.301, 95% CI -0.676 to +0.505, p 0.78); a bid 10% below its cell changes the cancellation probability by +0.9 points (CI -5.0 to +6.8)
+on the price rank within the cell (0 cheapest, 1 dearest): -14.6 points from cheapest to dearest (se 11.5, p 0.20)
+cheaper half of its cell: cancelled 67.7%, dearer half 59.7%; within cells +10.1 points (se 5.8, p 0.08)
+cells where every contract shared one fate (all cancelled or none): 8 of 14, 58 of 124 contracts; the cells alone explain 60.3% of the variance of cancellation
+spread of the winning prices within a cell (cells of 4 or more): standard deviation of log price 0.031 to 0.141, median 0.075
+
+== New York: the same projects bid again
+  Baron Winds II (Land-based Wind): $69.62 in RESRFP17-1 (cancelled), $94.57 in RESRFP23-1 (+35.8%), now Operational
+  Cider Solar Farm (Solar): $52.40 in RESRFP20-1 (cancelled), $74.87 in RESRFP23-1 (+42.9%), now Under Development
+  Clear View Solar (Solar): $43.23 in RESRFP20-1 (cancelled), $79.98 in RESRFP22-1 (+85.0%), now Cancelled
+  Hatchery Solar (Solar): $43.64 in RESRFP20-1 (cancelled), $81.98 in RESRFP22-1 (+87.9%), now Cancelled
+  Little Pond Solar (Solar): $81.97 in RESRFP17-1 (cancelled), $107.38 in RESRFP23-1 (+31.0%), now Cancelled
+  Rock District Solar (Solar): $76.20 in RESRFP17-1 (cancelled), $91.44 in RESRFP23-1 (+20.0%), now Cancelled
+  Tayandenega Solar (Solar): $72.61 in RESRFP17-1 (cancelled), $93.67 in RESRFP23-1 (+29.0%), now Cancelled
+  7 projects: second strike price +20.0% to +87.9% above the first, median +35.8% (log 0.306); cancelled again 5 of 7
+  if winners were the lowest 20% to 50% of normal bids, a winners' spread of 0.075 implies a selection shift of 0.100 to 0.225 in log price

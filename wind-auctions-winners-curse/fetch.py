@@ -224,10 +224,36 @@ def us_rounds(paths: dict[str, Path], leases: pd.DataFrame, log: list[str]) -> p
 
 
 def new_york(paths: dict[str, Path], log: list[str]) -> pd.DataFrame:
-    """NYSERDA's contracts, as published (one row per project and solicitation)."""
-    df = pd.read_csv(paths["nyserda_large_scale_renewables.csv"])
-    log.append(f"New York: {len(df)} rows, columns {list(df.columns)}")
-    return df
+    """NYSERDA's contracts from its competitive solicitations (RESRFP for land-based renewables, ORECRFP for
+    offshore wind), one row per project and solicitation, with the strike or REC price and the status today."""
+    raw = pd.read_csv(paths["nyserda_large_scale_renewables.csv"])
+    through = raw["Data Through Date"].dropna().unique()
+    sol = raw["Solicitation Name"].astype(str)
+    df = raw[sol.str.fullmatch(r"(RES|OREC)RFP\d{2}-1")].copy()
+    index = df["Index (O)REC Strike Price"]
+    fixed = df["Fixed REC Price"]
+    out = pd.DataFrame(
+        {
+            "project": df["Project Name"].str.strip(),
+            "solicitation": df["Solicitation Name"],
+            "program": df["Solicitation Name"].str.extract(r"^(RES|OREC)", expand=False),
+            "year": 2000 + df["Solicitation Name"].str.extract(r"(\d{2})-1$", expand=False).astype(int),
+            "technology": df["Renewable Technology"],
+            "price_type": index.notna().map({True: "index"}).fillna(fixed.notna().map({True: "fixed", False: ""})),
+            "price": index.fillna(fixed),
+            "status": df["Project Status"],
+            "cancelled": df["Project Status"].str.startswith("Cancel"),
+            "bid_mw": df["Bid Capacity (MW)"],
+            "price_adjustment": df["Price Adjustment"],
+            "developer": df["Developer Name"],
+        }
+    )
+    log.append(
+        f"New York: {len(raw)} rows (data through {', '.join(through)}); {len(out)} contracts from"
+        f" {out['solicitation'].nunique()} competitive solicitations, {int(out['cancelled'].sum())} cancelled,"
+        f" {int(out['price'].notna().sum())} with a published price"
+    )
+    return out.reset_index(drop=True)
 
 
 def build(out: Path, pins: Path | None = None) -> int:
