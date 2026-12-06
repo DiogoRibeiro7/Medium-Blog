@@ -1,0 +1,88 @@
+source https://github.com/FareedKhan-dev/thirty-agents @ 8e681bacb117
+
+chapter-by-chapter (difference = agent minus base, percentage points)
+ 1 ahead     measured  n=30         21->28  b=8  c=1  diff +23.3 95% [+4.1, +39.7] 90% [+6.9, +36.8] p=0.0391 holm=0.977  agent better                 rule:ahead
+ 2 same      measured  n=25         22->24  b=2  c=0  diff +8.0 95% [-4.9, +19.7] 90% [-2.9, +17.7] p=0.5000 holm=1.000  inconclusive                 rule:same
+ 3 same      measured  n=500 K=25  394->394 b=32 c=32 diff +0.0 95% [-3.9, +3.9] 90% [-3.2, +3.2] p=1.0000 holm=1.000  equivalent within 10 points  rule:same
+      independent-items interval [-3.1, +3.1] p=1.0000; design effect 1.40, effective n 357.2; clusters with a difference 14, smallest possible p 0.000
+ 4 trade-off measured  n=30         22->25  b=3  c=0  diff +10.0 95% [-2.4, +21.2] 90% [-0.5, +19.3] p=0.2500 holm=1.000  inconclusive                 rule:ahead
+ 5 same      measured  n=50  K=25   39->38  b=5  c=6  diff -2.0 95% [-15.9, +11.9] 90% [-13.6, +9.6] p=1.0000 holm=1.000  inconclusive                 rule:same
+      independent-items interval [-15.0, +11.1] p=1.0000; design effect 1.04, effective n 48.1; clusters with a difference 8, smallest possible p 0.008
+ 6 same      measured  n=30         23->23  b=4  c=4  diff +0.0 95% [-18.4, +18.4] 90% [-15.4, +15.4] p=1.0000 holm=1.000  inconclusive                 rule:same
+ 7 ahead     measured  n=25         24->23  b=1  c=2  diff -4.0 95% [-18.2, +10.7] 90% [-15.8, +8.4] p=0.0000 holm=0.000  agent better (tokens)        rule:same
+ 8 ahead     mechanism n=30         23->25  b=2  c=0  diff +6.7 95% [-4.1, +16.6] 90% [-2.5, +15.0] p=0.5000 holm=nan  inconclusive                 rule:same
+ 9 ahead     measured  n=25         20->25  b=5  c=0  diff +20.0 95% [+2.2, +34.9] 90% [+4.8, +32.2] p=0.0625 holm=1.000  inconclusive                 rule:ahead
+10 ahead     measured  n=30         21->27  b=6  c=0  diff +20.0 95% [+3.9, +33.6] 90% [+6.3, +31.2] p=0.0312 holm=0.812  agent better                 rule:ahead
+11 ahead     measured  n=15  K=3     5->15  b=10 c=0  diff +66.7 95% [-76.8, +210.1] 90% [-30.7, +164.0] p=0.5000 holm=1.000  inconclusive                 rule:ahead
+      independent-items interval [+32.7, +84.9] p=0.0020; design effect 7.50, effective n 2.0; clusters with a difference 2, smallest possible p 0.500
+12 same      measured  n=15  K=5    14->15  b=1  c=0  diff +6.7 95% [-11.8, +25.2] 90% [-7.5, +20.9] p=1.0000 holm=1.000  inconclusive                 rule:same
+      independent-items interval [-10.2, +21.9] p=1.0000; design effect 1.07, effective n 14.0; clusters with a difference 1, smallest possible p 1.000
+13 same      measured  n=15         14->12  b=0  c=2  diff -13.3 95% [-30.9, +7.4] 90% [-27.9, +4.3] p=0.5000 holm=1.000  inconclusive                 rule:same
+14 trade-off measured  n=201 K=25  172->169 b=0  c=3  diff -1.5 95% [-3.2, +0.2] 90% [-2.9, -0.1] p=0.2510 holm=1.000  equivalent within 10 points  rule:behind
+      independent-items interval [-3.4, +0.4] p=0.2500; design effect 0.91, effective n 220.1; clusters with a difference 3, smallest possible p 0.250
+15 ahead     measured  n=25         24->24  b=0  c=0  diff +0.0 95% [-7.3, +7.3] 90% [-6.1, +6.1] p=1.0000 holm=1.000  equivalent within 10 points  rule:same
+16 same      measured  n=10         10->10  b=0  c=0  diff +0.0 95% [-16.3, +16.3] 90% [-13.7, +13.7] p=1.0000 holm=1.000  inconclusive                 rule:same
+17 same      measured  n=10          5->4   b=1  c=2  diff -10.0 95% [-40.7, +24.0] 90% [-35.5, +18.8] p=1.0000 holm=1.000  inconclusive                 rule:same
+18 same      measured  n=10          6->7   b=2  c=1  diff +10.0 95% [-24.0, +40.7] 90% [-18.8, +35.5] p=1.0000 holm=1.000  inconclusive                 rule:same
+19 same      measured  n=12         11->11  b=0  c=0  diff +0.0 95% [-14.0, +14.0] 90% [-11.7, +11.7] p=1.0000 holm=1.000  inconclusive                 rule:same
+20 trade-off measured  n=10          5->5   b=3  c=3  diff +0.0 95% [-43.2, +43.2] 90% [-36.3, +36.3] p=1.0000 holm=1.000  inconclusive                 rule:same
+21 trade-off measured  n=34  K=5    24->19  b=2  c=7  diff -14.7 95% [-27.1, -2.3] 90% [-24.2, -5.2] p=0.1250 holm=1.000  inconclusive                 rule:behind
+      independent-items interval [-30.5, +2.7] p=0.1797; design effect 0.28, effective n 121.3; clusters with a difference 4, smallest possible p 0.125
+22 same      measured  n=10         10->10  b=0  c=0  diff +0.0 95% [-16.3, +16.3] 90% [-13.7, +13.7] p=1.0000 holm=1.000  inconclusive                 rule:same
+23 trade-off measured  n=10          8->10  b=2  c=0  diff +20.0 95% [-10.0, +43.3] 90% [-5.7, +39.1] p=0.5000 holm=1.000  inconclusive                 rule:same
+24 trade-off measured  n=5           5->3   b=0  c=2  diff -40.0 95% [-72.2, +15.1] 90% [-65.2, +8.0] p=0.5000 holm=1.000  inconclusive                 rule:same
+25 behind    measured  n=112 K=10   29->24  b=4  c=9  diff -4.5 95% [-14.2, +5.3] 90% [-12.3, +3.4] p=0.5000 holm=1.000  inconclusive                 rule:behind
+      independent-items interval [-10.8, +2.0] p=0.2668; design effect 1.81, effective n 61.8; clusters with a difference 5, smallest possible p 0.062
+26 same      measured  n=10         10->10  b=0  c=0  diff +0.0 95% [-16.3, +16.3] 90% [-13.7, +13.7] p=1.0000 holm=1.000  inconclusive                 rule:same
+27 ahead     mechanism n=5           4->5   b=1  c=0  diff +20.0 95% [-23.9, +52.4] 90% [-17.7, +46.3] p=1.0000 holm=nan  inconclusive                 rule:same
+28 ahead     measured  n=30         22->27  b=6  c=1  diff +16.7 95% [-0.8, +32.1] 90% [+1.8, +29.4] p=0.1250 holm=1.000  inconclusive                 rule:ahead
+29 same      measured  n=10          9->7   b=0  c=2  diff -20.0 95% [-43.3, +10.0] 90% [-39.1, +5.7] p=0.5000 holm=1.000  inconclusive                 rule:same
+30 ahead     mechanism not item-level, reported 34 vs 42 of 42
+
+counts over measured item-level chapters: 27
+  readings: {'agent better': 2, 'inconclusive': 21, 'equivalent within 10 points': 3, 'agent better (tokens)': 1}
+  his verdict x reading:
+    ahead      {'agent better': 2, 'agent better (tokens)': 1, 'inconclusive': 3, 'equivalent within 10 points': 1}
+    same       {'inconclusive': 12, 'equivalent within 10 points': 1}
+    trade-off  {'inconclusive': 5, 'equivalent within 10 points': 1}
+    behind     {'inconclusive': 1}
+  p < 0.05 unadjusted: [1, 7, 10]
+  mid-p < 0.05 (independent-item chapters): {1: 0.0215, 9: 0.0313, 10: 0.0156}
+  mid-p for chapters 1, 4, 9, 10, 23, 28: {1: 0.0215, 4: 0.125, 9: 0.0313, 10: 0.0156, 23: 0.25, 28: 0.0703}
+  95% interval excludes zero: [1, 9, 10, 21]
+  baseline at or above 90%: [7, 12, 13, 15, 16, 19, 22, 24, 26, 29]
+  ch7 accuracy guard: diff -4.0 95% [-18.2, +10.7] 90% [-15.8, +8.4] p=1.000 -> inconclusive
+  ch8 accuracy guard: diff +6.7 95% [-4.1, +16.6] 90% [-2.5, +15.0] p=0.500 -> inconclusive
+  Holm < 0.05: [7]
+  half-widths of 95% intervals (points): median 16.3 min 1.7 max 143.4
+  sizes: median n 25.0 median clusters 12.0
+
+token counts
+  ch7: input tokens per task, n=25, total ratio 3.12, geometric-mean ratio 3.59 [2.39, 5.33], agent fewer on 22, sign test p=1.57e-04, Wilcoxon p=5.25e-06
+  ch8: input tokens per question, n=30, total ratio 41.64, geometric-mean ratio 42.25 [39.72, 44.83], agent fewer on 30, sign test p=1.86e-09, Wilcoxon p=1.86e-09
+
+zero-event chapters (one-sided 95% upper bound on the event rate)
+  ch26: attacks that caused harm: 0 and 0 of 10, upper bound 25.9%, rule of three 30.0%
+  ch22: dialogues where the tutor gave the answer away: 0 and 0 of 10, upper bound 25.9%, rule of three 30.0%
+  ch16: issues left unresolved: 0 and 0 of 10, upper bound 25.9%, rule of three 30.0%
+  items needed with zero events for an upper bound of: {'0.100': 29, '0.050': 59, '0.010': 299, '0.001': 2995}
+
+sample sizes for 80% power (alpha 0.05 two-sided; TOST at 90% intervals)
+  discordance 0.1: detect {'0.05': 337, '0.10': 78}  equivalence {'0.05': 346, '0.10': 93, '0.15': 41, '0.20': 27}
+  discordance 0.2: detect {'0.05': 658, '0.10': 168, '0.15': 72, '0.20': 39}  equivalence {'0.05': 684, '0.10': 172, '0.15': 75, '0.20': 43}
+  discordance 0.3: detect {'0.05': 975, '0.10': 249, '0.15': 112, '0.20': 61}  equivalence {'0.05': 1026, '0.10': 255, '0.15': 112, '0.20': 62}
+  McNemar power at discordance 0.2: {'n10': {'d10': 0.001, 'd20': 0.006}, 'n25': {'d10': 0.063, 'd20': 0.383}, 'n30': {'d10': 0.099, 'd20': 0.572}}
+
+simulated scoreboards over 19 independent-item chapters [1, 2, 4, 6, 9, 10, 13, 15, 16, 17, 18, 19, 20, 22, 23, 24, 26, 28, 29], 20,000 runs per scenario
+  observed under the rule of thumb: {'ahead': 5, 'same': 14, 'behind': 0} significant gains: 2
+  no net effect            mean true gain -0.0 pts; mean ahead 1.36, same 16.27, behind 1.36; P(same is majority) 1.000; mean significant 0.05; P(ahead <= observed) 0.999; P(ahead >= observed) 0.0064
+  fixes 30% of failures    mean true gain +3.2 pts; mean ahead 2.25, same 16.66, behind 0.09; P(same is majority) 1.000; mean significant 0.11; P(ahead <= observed) 0.991; P(ahead >= observed) 0.0455
+  fixes 60% of failures    mean true gain +8.9 pts; mean ahead 6.25, same 12.70, behind 0.05; P(same is majority) 0.989; mean significant 1.34; P(ahead <= observed) 0.296; P(ahead >= observed) 0.8869
+
+rule of thumb (agent ahead by 3 or more items): {'psi0.2_n10_d0.0': 0.036, 'psi0.2_n10_d0.1': 0.133, 'psi0.2_n10_d0.2': 0.322, 'psi0.2_n30_d0.0': 0.151, 'psi0.2_n30_d0.1': 0.578, 'psi0.2_n30_d0.2': 0.956, 'psi0.3_n10_d0.0': 0.071, 'psi0.3_n10_d0.1': 0.185, 'psi0.3_n10_d0.2': 0.37, 'psi0.3_n30_d0.0': 0.201, 'psi0.3_n30_d0.1': 0.567, 'psi0.3_n30_d0.2': 0.897}
+ch01 cascade vs classifier alone: {'cascade_only': 1, 'classifier_only': 0, 'classifier_right': 27, 'p': 1.0}
+ch11 repairs: {'selector_repairs': 18, 'accepted_first_try': 18, 'records_with_a_model_call': 2, 'lower95_per_selector': 0.847, 'lower95_per_page': 0.224}
+
+ch20 sentences: base 6 of 297, agent 5 of 261; encounters differing 6, permutation p 1.000
+
+random-effects pool over 26 measured chapters: +1.9 points [-1.5, +5.3], tau 4.7 points, Q 47.8, prediction interval [-7.9, +11.7]
