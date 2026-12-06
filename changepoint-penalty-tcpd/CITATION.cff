@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Penalty selection for change-point detection: PELT and binary segmentation on the Turing Change Point Dataset"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-06
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/changepoint-penalty-tcpd"
+references:
+  - type: article
+    title: "An evaluation of change point detection algorithms"
+    authors:
+      - family-names: van den Burg
+        given-names: Gertjan J. J.
+      - family-names: Williams
+        given-names: Christopher K. I.
+    year: 2020
+    journal: "arXiv preprint"
+    url: "https://arxiv.org/abs/2003.06222"
+  - type: data
+    title: "Turing Change Point Dataset"
+    authors:
+      - name: "The Alan Turing Institute"
+    url: "https://github.com/alan-turing-institute/TCPD"
+    commit: "e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0"
+  - type: article
+    title: "Optimal detection of changepoints with a linear computational cost"
+    authors:
+      - family-names: Killick
+        given-names: Rebecca
+      - family-names: Fearnhead
+        given-names: Paul
+      - family-names: Eckley
+        given-names: Idris A.
+    year: 2012
+    journal: "Journal of the American Statistical Association"
+    volume: 107
+    issue: 500
+    start: 1590
+    end: 1598
+  - type: article
+    title: "changepoint: an R package for changepoint analysis"
+    authors:
+      - family-names: Killick
+        given-names: Rebecca
+      - family-names: Eckley
+        given-names: Idris A.
+    year: 2014
+    journal: "Journal of Statistical Software"
+    volume: 58
+    issue: 3
+  - type: article
+    title: "A modified Bayes information criterion with applications to the analysis of comparative genomic hybridization data"
+    authors:
+      - family-names: Zhang
+        given-names: Nancy R.
+      - family-names: Siegmund
+        given-names: David O.
+    year: 2007
+    journal: "Biometrics"
+    volume: 63
+    issue: 1
+    start: 22
+    end: 32
