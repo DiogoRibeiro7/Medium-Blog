@@ -1,0 +1,266 @@
+
+== 1. Data
+AMECO EU27.3.1.0.0.PCPH, EU27 private consumption deflator (2020 = 100): 1999 70.34, 2005 80.95, 2010 88.64, 2015 94.29, 2020 100.00
+Country-fifth cells by wave (cash basis needs imputed rent; real spending needs a deflator, from 1999):
+      countries  cells  cash_food  cash_housing  real_x
+time                                                   
+1988          9     45         40            40       0
+1994         14     70         65            65       0
+1999         14     70         70            70      70
+2005         27    135        117           117     117
+2010         25    125        125           125     125
+2015         26    130        130           130     130
+2020         21    105         95            95      95
+2020 waves left out because Eurostat repriced the 2015 survey: Cyprus, France, Malta.
+
+== 2. Engel curves, pooled, 1999-2020: w = a(wave) + g(country) + b ln x, errors clustered by country
+food and non-alcoholic drink: n=537 cells, 27 countries, R2=0.950; slope b=-0.1200 (se 0.0097) per unit of ln x; shift 2005 -0.68 pp (se 0.56); shift 2010 -1.31 pp (se 0.57); shift 2015 -1.46 pp (se 0.58); shift 2020 -1.64 pp (se 0.73)
+housing, cash (rent, repairs, water, energy): n=537 cells, 27 countries, R2=0.661; slope b=-0.1316 (se 0.0165) per unit of ln x; shift 2005 +0.91 pp (se 0.66); shift 2010 +4.60 pp (se 0.76); shift 2015 +5.83 pp (se 0.84); shift 2020 +4.98 pp (se 1.03)
+actual rent: n=535 cells, 27 countries, R2=0.616; slope b=-0.0861 (se 0.0192) per unit of ln x; shift 2005 +0.65 pp (se 0.38); shift 2010 +2.15 pp (se 0.53); shift 2015 +3.15 pp (se 0.57); shift 2020 +3.20 pp (se 0.63)
+electricity, gas and other fuels: n=537 cells, 27 countries, R2=0.866; slope b=-0.0457 (se 0.0051) per unit of ln x; shift 2005 +0.29 pp (se 0.27); shift 2010 +1.82 pp (se 0.35); shift 2015 +1.88 pp (se 0.32); shift 2020 +0.82 pp (se 0.41)
+transport: n=537 cells, 27 countries, R2=0.802; slope b=0.0939 (se 0.0067) per unit of ln x; shift 2005 -0.52 pp (se 0.50); shift 2010 -1.02 pp (se 0.44); shift 2015 -1.14 pp (se 0.52); shift 2020 -0.76 pp (se 0.69)
+communications: n=537 cells, 27 countries, R2=0.794; slope b=-0.0060 (se 0.0021) per unit of ln x; shift 2005 +0.55 pp (se 0.15); shift 2010 +0.43 pp (se 0.19); shift 2015 +0.56 pp (se 0.20); shift 2020 +0.65 pp (se 0.22)
+housing, cash, without energy: n=537 cells, 27 countries, R2=0.609; slope b=-0.0859 (se 0.0175) per unit of ln x; shift 2005 +0.63 pp (se 0.50); shift 2010 +2.78 pp (se 0.57); shift 2015 +3.95 pp (se 0.76); shift 2020 +4.16 pp (se 0.88)
+A doubling of real spending moves the food share by -8.3 pp and the cash housing share by -9.1 pp.
+At the same real spending, 2020 against 1999: food -1.6 pp, cash housing +5.0 pp, rent +3.2 pp, energy +0.8 pp, transport -0.8 pp, communications +0.65 pp.
+2015 against 1999: food -1.5 pp, cash housing +5.8 pp.
+
+== 3. Robustness of the shifts (2020 against the base wave)
+Without country levels (pooled across countries):
+  food and non-alcoholic drink: slope -0.1517; shift 2020 -1.3 pp, 2015 -0.8 pp
+  housing, cash (rent, repairs, water, energy): slope -0.0377; shift 2020 +3.5 pp, 2015 +3.4 pp
+With a quadratic term in ln x:
+  food and non-alcoholic drink: slope -0.1384, curvature 0.0324; shift 2020 -1.2 pp, 2015 -1.2 pp
+  housing, cash (rent, repairs, water, energy): slope -0.1089, curvature -0.0397; shift 2020 +4.5 pp, 2015 +5.5 pp
+Balanced panel, 2005-2020, the 18 countries with all four waves (AT, BE, BG, DE, DK, EE, EL, ES, FI, HR, HU, IE, LT, LV, NL, PL, SI, SK):
+  food and non-alcoholic drink: slope -0.1263; shift 2020 against 2005 -1.0 pp (se 0.60), 2015 -0.7 pp
+  housing, cash (rent, repairs, water, energy): slope -0.1396; shift 2020 against 2005 +4.5 pp (se 0.98), 2015 +5.5 pp
+  actual rent: slope -0.0820; shift 2020 against 2005 +2.6 pp (se 0.58), 2015 +2.7 pp
+  electricity, gas and other fuels: slope -0.0551; shift 2020 against 2005 +0.9 pp (se 0.50), 2015 +2.0 pp
+All countries, 2005-2020 (the 1999 wave left out), base 2005, 27 countries:
+  food and non-alcoholic drink: slope -0.1230; shift 2020 against 2005 -1.0 pp (se 0.57), 2015 -0.7 pp
+  housing, cash (rent, repairs, water, energy): slope -0.1359; shift 2020 against 2005 +4.1 pp (se 0.89), 2015 +5.0 pp
+  actual rent: slope -0.0852; shift 2020 against 2005 +2.5 pp (se 0.51), 2015 +2.5 pp
+  electricity, gas and other fuels: slope -0.0494; shift 2020 against 2005 +0.6 pp (se 0.49), 2015 +1.6 pp
+Without the 1999 surveys of Ireland and Italy (their poorest fifth's spending doubles or falls by a third between neighbouring waves):
+  food and non-alcoholic drink: slope -0.1198; shift 2020 -1.4 pp, 2015 -1.2 pp
+  housing, cash (rent, repairs, water, energy): slope -0.1324; shift 2020 +4.8 pp, 2015 +5.6 pp
+Housing without energy (rent, repairs, water), pooled 1999-2020: shift 2020 +4.2 pp
+Leave one country out, 1999-2020, range of the 2020 shift:
+  food and non-alcoholic drink: -1.9 pp to -1.3 pp
+  housing, cash (rent, repairs, water, energy): +4.4 pp to +5.3 pp
+
+== 4. The poorest fifth in every wave, cash basis
+Countries where the poorest fifth spent more on cash housing than on food:
+      countries  housing_above_food
+time                               
+1988          8                   1
+1994         13                   4
+1999         14                   9
+2005         23                   8
+2010         25                  13
+2015         26                  15
+2020         19                  11
+Countries with at least two waves: 27
+Food share of the poorest fifth fell in 25; cash housing share rose in 24; housing above food in the first wave 7, in the last 15.
+Food multiplier (1 / food share) of the poorest fifth: median 3.29 in the first wave, 4.03 in the last; it rose in 25 of 27.
+       t0    t1  food0  food1  housing0  housing1  multiplier0  multiplier1
+geo                                                                        
+RO   2010  2015   52.5   49.6      18.6      20.3         1.90         2.02
+BG   2005  2020   54.7   42.8      15.5      23.1         1.83         2.34
+HR   2005  2020   43.7   38.1      15.8      23.8         2.29         2.62
+LT   2005  2020   49.5   35.9      12.6      21.8         2.02         2.78
+IT   1988  2005   43.5   35.2      12.5      20.1         2.30         2.84
+LV   2005  2020   43.5   33.1      10.0      25.8         2.30         3.02
+PL   2005  2020   37.2   31.2      24.9      23.8         2.69         3.20
+HU   2010  2020   25.7   30.4      32.5      25.1         3.89         3.29
+EE   2005  2020   36.7   29.5      19.0      23.7         2.73         3.39
+SK   2005  2020   33.2   27.4      29.5      30.6         3.01         3.65
+CY   2005  2015   30.4   27.3      12.3      18.0         3.28         3.66
+EL   1988  2020   32.8   27.1      13.4      24.9         3.05         3.68
+MT   2010  2015   30.4   25.6       9.6      16.2         3.29         3.91
+ES   1988  2020   38.6   24.8       7.5      27.7         2.59         4.03
+CZ   2010  2015   22.8   23.7      34.5      33.5         4.39         4.22
+SI   2005  2020   26.6   22.2      12.6      23.7         3.75         4.50
+PT   1988  2015   49.4   22.0       9.4      26.7         2.02         4.54
+FI   1994  2020   19.9   17.2      24.8      36.6         5.03         5.83
+BE   1988  2020   21.8   16.1      21.3      33.2         4.58         6.21
+IE   1994  2020   30.0   16.0      15.9      33.5         3.33         6.24
+FR   1988  2015   21.8   15.8      16.5      29.9         4.58         6.33
+AT   1994  2020   19.2   15.2      14.6      27.4         5.20         6.60
+DE   1994  2020   19.5   14.7      27.9      38.2         5.13         6.79
+SE   1999  2015   18.9   13.6      25.8      31.3         5.30         7.35
+LU   1988  2020   20.1   13.1       9.9      34.9         4.96         7.65
+DK   1994  2020   16.0   12.9      30.3      42.0         6.25         7.76
+NL   1988  2020   18.3   12.3      18.7      35.9         5.46         8.13
+For scale, the poorest fifth's last wave: clothing and footwear median 3.8%, transport median 7.7%, communications median 4.6%.
+Countries surveyed in 1988 or 1994 (13): median food share of the poorest fifth 21.8% then, 16.0% in their last wave; median multiplier 4.58 to 6.24.
+A food-times-multiplier line fixed at the first wave would cover, at the last wave, a median 80.4% of the poorest fifth's cash budget (range 44.6% to 118.3%); below 80% in 13 countries.
+  Portugal 1988->2015: food 49.4% -> 22.0%, cash housing 9.4% -> 26.7%, multiplier 2.02 -> 4.54
+  Spain 1988->2020: food 38.6% -> 24.8%, cash housing 7.5% -> 27.7%, multiplier 2.59 -> 4.03
+  Ireland 1994->2020: food 30.0% -> 16.0%, cash housing 15.9% -> 33.5%, multiplier 3.33 -> 6.24
+  Greece 1988->2020: food 32.8% -> 27.1%, cash housing 13.4% -> 24.9%, multiplier 3.05 -> 3.68
+  Germany 1994->2020: food 19.5% -> 14.7%, cash housing 27.9% -> 38.2%, multiplier 5.13 -> 6.79
+  Netherlands 1988->2020: food 18.3% -> 12.3%, cash housing 18.7% -> 35.9%, multiplier 5.46 -> 8.13
+
+== 5. Poorest fifth, first wave from 2005 to last: move along the curve against shift of the curve (1999-2020 fit)
+Countries: 26; median real growth of the poorest fifth's cash spending per adult equivalent 7.4%
+food and non-alcoholic drink: median change -3.3 pp; median along the curve -0.9 pp; median shift -1.0 pp; median rest -0.8 pp
+housing, cash (rent, repairs, water, energy): median change +7.3 pp; median along the curve -0.9 pp; median shift +4.1 pp; median rest +4.4 pp
+Where the food share fell (22 countries), richer households explain a median 50% of the fall; the shift of the curve explains a median 19%.
+Where the cash housing share rose (23 countries), richer households predict a median -0.9 pp (a fall), the shift a median +4.1 pp.
+       t0    t1  real_growth  food_change  food_along  food_shift  food_rest  housing_change  housing_along  housing_shift  housing_rest
+geo                                                                                                                                     
+AT   2005  2020       -0.092       -0.017       0.012      -0.010     -0.019           0.110          0.013          0.041         0.056
+BE   2005  2020        0.094       -0.017      -0.011      -0.010      0.004           0.075         -0.012          0.041         0.046
+BG   2005  2020        0.768       -0.118      -0.068      -0.010     -0.041           0.076         -0.075          0.041         0.110
+CY   2005  2015        0.222       -0.031      -0.024      -0.008      0.001           0.057         -0.026          0.049         0.034
+CZ   2010  2015        0.101        0.009      -0.012      -0.002      0.022          -0.010         -0.013          0.012        -0.010
+DE   2005  2020       -0.005       -0.017       0.001      -0.010     -0.008           0.054          0.001          0.041         0.013
+DK   2005  2020        0.074       -0.012      -0.009      -0.010      0.006           0.074         -0.009          0.041         0.043
+EE   2005  2020        0.734       -0.072      -0.066      -0.010      0.004           0.047         -0.072          0.041         0.079
+EL   2005  2020       -0.287        0.037       0.041      -0.010      0.006           0.072          0.044          0.041        -0.013
+ES   2005  2020        0.053       -0.061      -0.006      -0.010     -0.046           0.161         -0.007          0.041         0.127
+FI   2005  2020        0.092       -0.000      -0.011      -0.010      0.020           0.113         -0.012          0.041         0.084
+FR   2005  2015       -0.021       -0.003       0.003      -0.008      0.002           0.019          0.003          0.049        -0.033
+HR   2005  2020        0.012       -0.055      -0.001      -0.010     -0.045           0.080         -0.002          0.041         0.041
+HU   2010  2020        0.022        0.047      -0.003      -0.003      0.053          -0.073         -0.003          0.004        -0.074
+IE   2005  2020       -0.064       -0.047       0.008      -0.010     -0.046           0.142          0.009          0.041         0.093
+LT   2005  2020        0.748       -0.135      -0.067      -0.010     -0.059           0.091         -0.074          0.041         0.124
+LU   2005  2020        0.073       -0.034      -0.008      -0.010     -0.016           0.056         -0.009          0.041         0.025
+LV   2005  2020        0.638       -0.104      -0.059      -0.010     -0.035           0.158         -0.065          0.041         0.183
+MT   2010  2015        0.056       -0.048      -0.007      -0.002     -0.040           0.066         -0.007          0.012         0.061
+NL   2005  2020        0.029       -0.008      -0.003      -0.010      0.004           0.147         -0.004          0.041         0.110
+PL   2005  2020        0.738       -0.060      -0.066      -0.010      0.016          -0.011         -0.073          0.041         0.022
+PT   2005  2015        0.224       -0.047      -0.024      -0.008     -0.015           0.089         -0.027          0.049         0.067
+RO   2010  2015        0.173       -0.029      -0.019      -0.002     -0.009           0.017         -0.021          0.012         0.026
+SE   2005  2015       -0.012        0.011       0.001      -0.008      0.018           0.040          0.002          0.049        -0.011
+SI   2005  2020        0.046       -0.044      -0.005      -0.010     -0.029           0.111         -0.006          0.041         0.076
+SK   2005  2020        0.275       -0.058      -0.029      -0.010     -0.019           0.011         -0.032          0.041         0.002
+
+== 6. Rent and energy of the poorest fifth: change in the budget share against change in the relative price
+Countries: 27
+Rent: the poorest fifth's share grew more than the relative price of rent in 26 of 27; median share ratio 1.74, median relative-price ratio 1.04.
+Median change in the implied quantity of rent (share ratio over price ratio) 1.53; above 1.5 in 15 countries.
+Energy: share grew more than relative price in 12 of 27; median share ratio 1.13, median relative-price ratio 1.13.
+Hungary 2010-2020: energy share of the poorest fifth 21.8% -> 13.5%, relative price of household energy x0.72.
+Food: share fell while the relative price rose in 19 of 27; median share ratio 0.84, median relative-price ratio 1.06.
+       t0    t1  rent0  rent1  rent_share_ratio  rent_rel_price  energy_share_ratio  energy_rel_price
+geo                                                                                                  
+SK   2005  2020    3.2    3.2              1.01            0.92                0.88              1.05
+CZ   2010  2015   10.6   11.2              1.06            1.03                0.92              1.03
+DE   1999  2020   22.1   23.9              1.08            0.95                1.20              1.52
+SE   1999  2015   22.5   25.2              1.12            1.09                2.16              1.35
+FR   1999  2015   16.1   18.8              1.17            1.04                0.96              1.37
+HR   2005  2020    0.9    1.1              1.19            1.49                1.41              1.09
+RO   2010  2015    1.3    1.5              1.22            0.94                1.06              1.10
+FI   1999  2020   20.4   28.5              1.40            1.26                0.70              1.74
+DK   1999  2020   18.5   28.0              1.52            1.15                1.19              1.11
+BG   2005  2020    0.3    0.4              1.57            1.04                1.53              1.03
+NL   1999  2020   16.5   26.5              1.60            1.16                1.05              1.52
+IT   1999  2005    5.1    8.4              1.64            1.00                1.51              1.09
+AT   1999  2020    8.1   13.4              1.66            1.33                0.91              1.13
+HU   2010  2020    2.8    4.9              1.74            1.13                0.62              0.72
+PL   2005  2020    1.1    1.9              1.74            1.21                0.88              1.23
+EL   1999  2020    6.0   10.6              1.78            0.80                1.87              1.89
+BE   1999  2020   12.9   23.4              1.81            0.95                1.02              1.25
+CY   2005  2015    4.4    8.3              1.90            0.84                1.12              1.11
+LU   1999  2020   13.7   26.4              1.92            0.95                0.99              1.13
+SI   2005  2020    2.5    5.4              2.18            0.98                1.13              1.26
+LV   2005  2020    1.1    2.5              2.32            1.02                2.45              1.47
+PT   1999  2015    3.5   11.1              3.17            1.04                1.80              1.36
+MT   2010  2015    2.1    6.9              3.29            0.98                1.18              0.74
+LT   2005  2020    0.5    2.0              3.74            2.06                1.50              1.05
+ES   1999  2020    3.4   16.2              4.72            1.05                1.52              1.07
+IE   1999  2020    3.0   21.7              7.23            1.55                1.82              1.61
+EE   2005  2020    0.1    2.9             24.57            1.43                1.04              1.32
+
+== 7. The price index's weights against the poorest fifth's budget (same year)
+EU27 HICP weights 2025: food 16.5%, housing and energy 14.8%, actual rent 5.3%, energy 5.7%; imputed rent is not in the HICP.
+Countries: 26. The poorest fifth's cash rent share exceeds the HICP weight of rent in 25; median ratio 2.94. Its food share exceeds the HICP weight of food in 22; median ratio 1.36.
+
+== 8. EU-SILC: poverty before and after housing costs (threshold 60% of the median, before housing costs)
+EU27 2015: before housing costs 17.4%, after 32.2%, gap 14.8 points
+EU27 2020: before housing costs 16.7%, after 29.1%, gap 12.4 points
+EU27 2025: before housing costs 16.3%, after 29.4%, gap 13.1 points
+2025, 27 member states: Spearman rank correlation 0.42; gap median 11.3 points, range 5.7 to 23.5
+Moved 10 or more places: 6 countries
+     before  after   gap  rank_before  rank_after
+geo                                              
+HR     19.5   25.2   5.7         21.0         6.0
+LT     22.6   31.2   8.6         27.0        22.0
+CY     14.9   23.5   8.6         12.0         2.0
+MT     16.9   25.5   8.6         18.0         7.0
+IT     18.6   27.3   8.7         20.0        13.0
+LV     22.0   30.9   8.9         26.0        21.0
+ES     19.5   28.7   9.2         21.0        16.0
+SI     14.3   23.6   9.3         10.0         3.0
+RO     18.4   27.7   9.3         19.0        15.0
+AT     15.9   25.8   9.9         15.0         8.0
+HU     14.0   24.2  10.2          9.0         4.0
+SK     12.2   22.9  10.7          4.0         1.0
+EE     19.5   30.2  10.7         21.0        20.0
+PL     13.2   24.5  11.3          6.0         5.0
+PT     15.4   26.8  11.4         13.0        11.0
+BG     21.2   33.1  11.9         25.0        24.0
+IE     13.0   26.0  13.0          5.0         9.0
+FR     16.3   29.5  13.2         17.0        17.0
+NL     13.4   27.6  14.2          7.0        14.0
+LU     14.8   29.6  14.8         11.0        18.0
+BE     10.9   26.5  15.6          2.0        10.0
+FI     13.4   29.6  16.2          7.0        18.0
+DE     16.1   33.5  17.4         16.0        25.0
+CZ      9.6   27.0  17.4          1.0        12.0
+SE     15.6   33.0  17.4         14.0        23.0
+EL     19.6   41.8  22.2         24.0        27.0
+DK     11.8   35.3  23.5          3.0        26.0
+
+== 9. EU-SILC: housing costs of people below the poverty line
+EU27, housing costs as a share of disposable income, below / above the line: 2010 39.0 / 18.1; 2013 41.6 / 18.8; 2015 41.7 / 18.2; 2019 39.3 / 16.3; 2021 38.0 / 15.5; 2023 38.0 / 16.3; 2025 36.3 / 15.5
+EU27, overburden rate (costs above 40% of income), below the line: 2010 34.8; 2013 39.2; 2015 39.1; 2019 35.3; 2021 34.1; 2023 33.2; 2025 29.0
+2025, below the line: housing cost share median 33.0%, range 16.7% (Cyprus) to 59.3% (Greece)
+Change 2010 to 2025 below the line: rose in 10 of 27 member states, median -3.2 points
+Below the line renting at market price, EU27: 2010 28.9%, 2025 31.0%
+Below the line renting at market price, Spain: 2010 23.7%, 2025 29.1%
+Below the line renting at market price, Ireland: 2010 16.4%, 2025 24.4%
+Below the line renting at market price, Portugal: 2010 16.9%, 2025 23.9%
+2025: rank correlation across member states between the share below the line renting at market price and the gap between poverty after and before housing costs 0.58; renting at market price below the line Denmark 68.3%, Germany 64.2%, Sweden 67.9%, Croatia 1.5%, Slovakia 9.6%, Hungary 5.9%.
+
+== 10. EU-SILC: items people below the poverty line cannot afford, 2025
+EU27 2025, below the line: meal 20.3%; warm 19.6%; arrears_utilities 16.8%; arrears_rent_mortgage 7.4%; clothes 20.3%; social 17.9%; internet 6.5%; unexpected 61.2%
+Cannot keep the home warm more often than cannot afford the meal: 11 of 27
+At least one housing item (warmth, utility arrears, rent or mortgage arrears) above the meal item: 14 of 27
+Most common of the seven items (unexpected expense left out): clothes 8, meal 7, warm 6, social 3, arrears_utilities 2, arrears_rent_mortgage 1
+Meal item: median 15.3%, range 3.0% (Ireland) to 41.9% (Greece)
+Warmth item: median 13.2%, range 5.7% (Estonia) to 36.1% (Greece)
+EU27 below the line, 2015 -> 2025: meal 22.8 -> 20.3; warm 23.3 -> 19.6; arrears_utilities 21.9 -> 16.8; arrears_rent_mortgage 10.1 -> 7.4; clothes 26.6 -> 20.3; social 27.4 -> 17.9; internet 16.4 -> 6.5; unexpected 71.9 -> 61.2
+EU27 below the line, the energy year 2022 -> 2023 -> 2025: meal 19.8 -> 22.4 -> 20.3; warm 20.1 -> 22.1 -> 19.6; arrears_utilities 15.7 -> 16.0 -> 16.8
+     meal  warm  arrears_utilities  arrears_rent_mortgage  clothes  social  internet
+geo                                                                                 
+IE    3.0  10.7               21.0                   16.4     16.2    17.6       2.2
+CY    4.3  34.6               17.1                    8.4     12.0     3.2       0.6
+PT    5.5  30.6                9.6                    5.1     16.5    16.6       7.2
+AT    7.3   9.0               12.1                   15.0     12.9     7.5       3.5
+PL    7.8   7.3                7.6                    1.0     11.2     8.7       1.9
+NL    8.7  21.3                7.6                    7.1     15.9     8.4       0.5
+SE    9.2  10.1                9.4                   12.8     13.1     7.2       2.1
+DK   10.1  11.7                6.6                    4.6     21.1     8.6       1.2
+FI   10.3   6.1               16.0                   15.5     21.3     4.1       0.3
+ES   10.7  28.3               20.0                   11.5     19.2    19.7       3.6
+LU   12.0   8.7               11.7                    5.7     10.2    15.1       2.9
+SI   12.0  10.0               11.2                    3.0      9.7     7.8       2.2
+EE   12.8   5.7               12.0                    5.3     13.5     7.4       2.5
+HR   15.3  13.7               14.2                    0.6      7.8     6.4       3.3
+IT   18.4  20.9               12.0                    5.6     13.8    15.5       8.2
+LV   18.7  12.8                9.1                    3.3     20.7    10.2       4.0
+MT   20.2  10.9                9.2                    7.7      8.5    15.7       3.5
+BE   20.5  13.2               11.4                    7.9     25.5    28.0       3.2
+LT   22.2  31.6                7.9                    0.9     14.7    17.5       5.4
+CZ   22.3  12.8               13.5                   11.6     13.1    10.6       5.2
+DE   25.4  12.6                8.0                    4.4     18.2    18.6       7.2
+FR   27.7  23.5               21.8                   12.1     27.2    17.5       6.1
+BG   33.0  33.1               35.3                    1.4     41.0    23.1      16.1
+HU   33.2  16.8               19.3                    2.3     28.6    33.8       9.5
+RO   35.8  21.4               39.3                    1.1     48.3    41.6      18.8
+SK   36.3  27.0               18.1                    6.1     27.7     7.1      12.8
+EL   41.9  36.1               66.5                   17.0     20.9    29.0       5.3

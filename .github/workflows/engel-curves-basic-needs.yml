@@ -1,0 +1,71 @@
+name: Reproduce engel-curves-basic-needs
+
+on:
+  pull_request:
+    paths:
+      - 'engel-curves-basic-needs/**'
+      - 'data_sources/eurostat-engel-basic-needs-2026-12-06.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - '.github/workflows/engel-curves-basic-needs.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'engel-curves-basic-needs/**'
+      - 'data_sources/eurostat-engel-basic-needs-2026-12-06.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - '.github/workflows/engel-curves-basic-needs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: engel-curves-basic-needs
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: engel-curves-basic-needs/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned input files
+        # Every file is read from a registry snapshot at a fixed commit, so the bytes cannot change.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python engel_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=engel-curves-basic-needs/output.txt::output of engel_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_engel_curves fig2_shifts fig3_poorest_fifth_paths fig4_multiplier fig5_rent_quantity_price fig6_poverty_ranks fig7_deprivation_items; do
+            test -s "publication_figures/$f.png"
+          done
