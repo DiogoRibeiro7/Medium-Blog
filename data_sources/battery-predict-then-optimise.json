@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "dataset": "battery-predict-then-optimise-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/energy-charts-electricity-load/metadata.yaml",
+    "external/ercot-public-reports/metadata.yaml",
+    "external/open-meteo-era5-archive/metadata.yaml"
+  ],
+  "folder": "battery-predict-then-optimise",
+  "target": "battery-predict-then-optimise/.cache",
+  "retrieved": "2026-12-05",
+  "note": "The same files as data_sources/merit-order-effect.json (same URLs, sizes and SHA-256), restricted to 2019 to September 2025 and to the series this study uses: the DE-LU day-ahead price, the four day-ahead forecasts of the German transmission operators, the ERCOT day-ahead hub prices and the ERA5 weather at the eight Texas cells. Pinned by URL, size and SHA-256 and downloaded at each run, or copied from the merit-order-effect cache when the pins agree. Energy-Charts and Open-Meteo responses are API answers for closed periods; a revision upstream will stop them matching. source_updated is the publish date ERCOT lists for each yearly price file. commit is null until the registry pull request that records these sources is merged.",
+  "consumers": [
+    "battery-predict-then-optimise/fetch.py"
+  ],
+  "files": [
+    {
+      "path": "ec_price_DE-LU_2019.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2019-01-01&end=2019-12-31",
+      "bytes": 147671,
+      "sha256": "e20e3a8079b25e942040d7e387696fcfda4a0fcd05d523fcae58b8fcb5bd8f6f",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2019 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2019.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+      "bytes": 645859,
+      "sha256": "d9e7b1c483f9a66bd282231374eca6900d5dc4e59fb0d2eaa6a8698220df1e52",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2019.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+      "bytes": 624199,
+      "sha256": "88c99786e5f17af0a699bd40896517baf375c4d68d7979652a654824eb6b6cae",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2019.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+      "bytes": 584124,
+      "sha256": "f2321c56c87f792c4f6ce61556251b1ecc8ad4678dc139ac562af82ba47d44c3",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2019.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2019-01-01&end=2019-12-31",
+      "bytes": 665870,
+      "sha256": "2eb54d5b5c15ec3111956dff109e855d620a4209a3138bda6714ce54d1ec23cc",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2019.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=694281912",
+      "bytes": 2013424,
+      "sha256": "736f7f933d5a59f8ccd3814cd124722b5f45651934e9084b2e0bb46ff84cf2d4",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2019",
+      "source_updated": "2020-01-01"
+    },
+    {
+      "path": "om_tx_wc_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279907,
+      "sha256": "8f46a0a550f8b5a226b08ad0bc9eb0e783d6aa1cc131ab4a9015cc538fc214fb",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279873,
+      "sha256": "acb0e6b8271ed79c08d9252cddf4c83c72035f1dc70ee7561da8999b28ff4743",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279102,
+      "sha256": "0ab3312c7bd8019a5db4c8249eb06229e8348dfb75d894f83f0750789832f3f9",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279758,
+      "sha256": "1d6c4f75fdd12af0a7c5de964c9115ec1395fe7d8001c893ebdc294ed07ffbb0",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280154,
+      "sha256": "afb08f1a9f490fa3343bbcca1378908e0a65b0c2a6095e37e1a912bcc22035a2",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278717,
+      "sha256": "ac355b7afb93fd5b1dbec59b9e1af3bad16a0bf6572053b535412e575f438919",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278926,
+      "sha256": "c7ac8ed0fe0ecc6cec90ff3224a9be618a4f40697a645af21ee8474b759f362e",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278757,
+      "sha256": "bcb30ad4f59aecae6169236f9fe85e76bf0a8d90962ae80ed3a9bf29f5419c10",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_price_DE-LU_2020.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2020-01-01&end=2020-12-31",
+      "bytes": 147642,
+      "sha256": "7c04edadff402e1963b73c1a17e181b929be4714ad2747024c500a4580aa58ef",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2020 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2020.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+      "bytes": 648037,
+      "sha256": "3d82c13d832275ea8d2ba53940d65dab6e1f3c7c0d1e7026d978b7130bf563a5",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2020.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+      "bytes": 624909,
+      "sha256": "1910350e4553b0459b641472670a4b8d38f7be2c976bb50bf13d05452644ae20",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2020.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+      "bytes": 586911,
+      "sha256": "111295e15615ffe940b184fc4be147f5ac57ec1b7a9dccf191483aed6d248904",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2020.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2020-01-01&end=2020-12-31",
+      "bytes": 667694,
+      "sha256": "6a551e44cde0b52e9eefa8cfa8a8e19dc7ef6d29e5862883454a0e7b2cb2b498",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2020.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=751351545",
+      "bytes": 2021142,
+      "sha256": "0d07c345750ef48322002badff0497136ffee6fc8bb2c27919c3c795eba06844",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2020",
+      "source_updated": "2021-01-01"
+    },
+    {
+      "path": "om_tx_wc_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280804,
+      "sha256": "7cb1e7244c4bc501d75bd7d1d05b73d813d3e7221b524ce3edade58697919180",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280980,
+      "sha256": "a9161ce88fe0b27100f89016b0bbccaa722661bccc5fa29fe07f1947ab69a98f",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280021,
+      "sha256": "b4b04d06b898283e97d1604b0ba65095cf39bbc52e781f0f330a8e7ba471d8e4",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280524,
+      "sha256": "6220b3af717c0f81a66c18946bc0e14f16489ee98300ba8750c1632ca2e6f89f",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280955,
+      "sha256": "c412ba2ad3f4b17db46469dc559b066cb624fb65d1f55b3bd4b3ffbe5e1ac9f1",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279705,
+      "sha256": "647a0ac285275684c9efcd86cddfe4b226f25356df6c8462746458fe508d6b7c",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279892,
+      "sha256": "f140f805b8e94b66fb7255958a088bbac667bc7de9abb8abe78e37abd0e9ea51",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279792,
+      "sha256": "43a66976252823c14d6061d1fe15eaaa060ffc290f30960fd25e1381d350e3c7",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_price_DE-LU_2021.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2021-01-01&end=2021-12-31",
+      "bytes": 150122,
+      "sha256": "0c787301f45f146874a25eba5e6755522cce6e239777ebc68f9bf39e2dca9800",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2021 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2021.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+      "bytes": 643067,
+      "sha256": "460d3bad5a5890fe2457b6be9c6c838b61bb7aa22ffca8b1a29b255aa1eca9f0",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2021.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+      "bytes": 620801,
+      "sha256": "5bf8c502c7a22375547db50ce3ee483d14b21ea25809e165ce74ebb934f19393",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2021.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+      "bytes": 585534,
+      "sha256": "566a1fc1a0586c3ac357d2dd24d53908cfacf32c93a3d93d9e58d1dd729461cd",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2021.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2021-01-01&end=2021-12-31",
+      "bytes": 665870,
+      "sha256": "d9a57b8eb480e6fe6741a4b3e56d64adce867fd5acd8414e7f21823c7ab27a77",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2021.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=814918746",
+      "bytes": 1997884,
+      "sha256": "c9e8b92fbbb3b82232d578cb8679751511600fc895eca760cf993835f079d435",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2021",
+      "source_updated": "2022-01-01"
+    },
+    {
+      "path": "om_tx_wc_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280334,
+      "sha256": "63e044130c43aa57e3e5d690dbcc8574b54eb84a59bec04a2d458408593d64d8",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280202,
+      "sha256": "721773a514161fd6c2385fcd04bd51ec95200c4396a084202927979232bc8e80",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279533,
+      "sha256": "22c9a5032bf68644162f514dd39fb1437ea03dc15d26e6c73e7028a4363b3cea",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280171,
+      "sha256": "3f170092ab6a90256f59d78a6c519523dba3232913597e8ff515abeab5d0dff0",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280114,
+      "sha256": "8b0e140ecb0a0e55985e9eceb1fd1a4cc999156f08d3bd94ee1a55449179591b",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279464,
+      "sha256": "58c284cb46cf034d2de6c76787857d79705080461ed2ef8384cca2410dd71c37",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279103,
+      "sha256": "4c98e85f7afe9788a6adb39f893acbff665efc5b58c622f81c1118e8705eb696",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279189,
+      "sha256": "08d49e294fc8fda4d786fdd467cf57020f0e716a44e9cbcbd680e6c373d861bc",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_price_DE-LU_2022.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2022-01-01&end=2022-12-31",
+      "bytes": 154853,
+      "sha256": "98a75a415e1e885bc815568bfaf441e74121072fd3ef423f8c14e7b994252a25",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2022 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2022.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+      "bytes": 644780,
+      "sha256": "8feb201fbf3e9f219688a4221aa9fe9b72ce2a540250943d4eca8a59793294be",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2022.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+      "bytes": 621587,
+      "sha256": "d4a1b5212275c8a176b5f3860c923a482bddd312599ab15e72777f26eeb1aa6c",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2022.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+      "bytes": 586934,
+      "sha256": "6a2415cca65706d06fa7d5d6addc02406ac35c05124a9c2f19e7e7475349dfcf",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2022.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2022-01-01&end=2022-12-31",
+      "bytes": 665870,
+      "sha256": "f6e17f0ff98215f5a6a29c01fa3753087b9097f17b8c0f121dd5f13181b1dce2",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2022.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=886627599",
+      "bytes": 2106454,
+      "sha256": "c71656e45a865bdec7166defa1cde1ac875219655be20425a08265e34fd641b8",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2022",
+      "source_updated": "2023-01-01"
+    },
+    {
+      "path": "om_tx_wc_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280352,
+      "sha256": "da4c22b522ed57518743830607c5526778db1f16892626cb33b99076cc7a17d0",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280045,
+      "sha256": "165ccb8887c3bcdf1395168ff4d18d5c4bc94f1073945139bba85f2534fb4ca9",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280032,
+      "sha256": "dc633275964f82d9dc6a9c763bd7dc7b5cbb1eab34db6681878311b4bd0bcb41",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280337,
+      "sha256": "38ac83b7bd48a53350ff0e1739bb08da3e0e0ea0094bbb229d9d62bdf179a26a",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280099,
+      "sha256": "7a7369801510d47eb581727d81660d7308b38642481a83603db51ea9cb47fdf7",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279602,
+      "sha256": "d8675e4d722a03c184a864a392c700af93b7bc18097b03f8144017c9ff1656ff",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278933,
+      "sha256": "f6b0611d87bfac604b00f69ef0f8cbe3725a579e8eecb31a3418d50776cd4b2a",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278873,
+      "sha256": "a113904bf46c71d39a21c43211eba795b0ae49e7dadda62b493f1eeb83d03dc4",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_price_DE-LU_2023.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2023-01-01&end=2023-12-31",
+      "bytes": 151456,
+      "sha256": "3f8b1d9620a02a83ed86a1d37f5b8dccc2999f3b4a88f4d67b2e5d876201840b",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2023 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2023.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+      "bytes": 648542,
+      "sha256": "f4084efd27e2ee331dacd283932a2a10db7c14457514d4f45805611ff3420977",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2023.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+      "bytes": 621686,
+      "sha256": "79c978a65e8e6d8d4718d8d6f38934b76a3d1d63f830dafd92f3553ebdf4a1e6",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2023.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+      "bytes": 586834,
+      "sha256": "0d0544806706d6839b01b77c6b63b4b800994f5170adbe01675cdc9c066bbf4b",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2023.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2023-01-01&end=2023-12-31",
+      "bytes": 665870,
+      "sha256": "db79356bdd16ddc66faf587e64895a6d0d38efae8b13d525dd5252381c63dfae",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2023.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=969803138",
+      "bytes": 2081453,
+      "sha256": "dd704eeeb794ba1d1ebfc52acdec55836a0409283ff8357e3561b555f0d94d79",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2023",
+      "source_updated": "2024-01-01"
+    },
+    {
+      "path": "om_tx_wc_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279914,
+      "sha256": "4e90e49bf1ea87fcab59bad87d28382601dea037293feac20af167c9c32df1a8",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280119,
+      "sha256": "d511550246498e7a9b32ef2344b313d613300e35170756978d3206aab5238d43",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279349,
+      "sha256": "d3eddbd365120afbd864bee67edda5752045f92e92d8b33fe0f1fcaf30bd30c5",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279780,
+      "sha256": "71f0c69fdafa5ba3e83a4744a42e102bfbf780f537b80ac0b35d5c78fa034e1f",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280109,
+      "sha256": "6022b04a264dc007ef5a8e0c68715c68154442657a608f2b0dc19efb1971e386",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279208,
+      "sha256": "d764904c3638efa31d2b7d8db0242014c58dd2427a7aaa898247ed715092a3f3",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279179,
+      "sha256": "437bef30aa81fff69fb97a38099a09e5921e38bb0aec03d4229062991166e0fd",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279100,
+      "sha256": "d258cf7e2c7b61bf3f03b13bc2ad5bae6c3a02af1a1e523ebaba3476e14f5bc1",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_price_DE-LU_2024.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2024-01-01&end=2024-12-31",
+      "bytes": 150150,
+      "sha256": "50e26375364124d9e863beea8f459966806d7a5ac33e5282680c02cf7f92e863",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2024 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2024.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+      "bytes": 649044,
+      "sha256": "9b4be5ced3b65eb65baed160e10e590a210895a237504f69c050e8fb011f4e01",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2024.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+      "bytes": 625419,
+      "sha256": "78486f46544da02e5a094c34eb8758b885e1ea8054574540ce2c005012a29139",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2024.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+      "bytes": 589603,
+      "sha256": "9051b7fa118b51a4096a46b3f539a9fa250ceca56f8cfd1b3265592a4983d68f",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2024.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2024-01-01&end=2024-12-31",
+      "bytes": 667694,
+      "sha256": "8552f81587a0ca8dedb5697b7160a8d8f26f185ea755dfaffcfcd3ac4484d388",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2024.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1065468714",
+      "bytes": 2110124,
+      "sha256": "b9fd0b9aa9ec83376c6385c91416174857ca6ba556c6df08e942a2f98b89af65",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2024",
+      "source_updated": "2025-01-01"
+    },
+    {
+      "path": "om_tx_wc_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280895,
+      "sha256": "833134681e6021758afa192401a7eca37f164b3ca75d2a1d9c1f6bc6bfb31758",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280937,
+      "sha256": "b09fdc532c39b79dae1cec433c5e068c8eaf8a0fd82234984ce5387fbba7995c",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280216,
+      "sha256": "8f88baafd224c6b61954d5a3f78c3bf5dd5ddc5ee3d29346409dbe6f43e6b65c",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280845,
+      "sha256": "fa255aeb870c197036a5a23b6bbd3a741d3b76f02fd05dd96896e1bd7bf46919",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 281039,
+      "sha256": "e354146012c6aa4fe14d911524871788739048a298216c64693e0263c4625cc4",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280168,
+      "sha256": "a6212128c3bd0876c278e88d3bf5048a1247f09152a2170aa583dec6d9c54833",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280163,
+      "sha256": "f34e7b46748f3cb43f8cd8b0c3c0a45e1e3076b6f25bdc081a55c2fde0a43594",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279997,
+      "sha256": "a1c145974b3b4ac7e6de228d92433ab369d5effa44b318cd81d83e9332a1df67",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_price_DE-LU_2025.json",
+      "url": "https://api.energy-charts.info/price?bzn=DE-LU&start=2025-01-01&end=2025-09-30",
+      "bytes": 112879,
+      "sha256": "10108c051c1014a57b015b27f1459dc848bcc6e2aee3012d32997442a382f0d6",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead price, bidding zone DE-LU, 2025 (Bundesnetzagentur | SMARD.de, CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_onshore_2025.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_onshore&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+      "bytes": 482523,
+      "sha256": "aa4c6d3062e237f04d95609f7777d9709441b31bb153c31d995635481dc71910",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind onshore, Germany, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_wind_offshore_2025.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=wind_offshore&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+      "bytes": 464931,
+      "sha256": "cab0b6017578c261b2897efa3a2061581d3a8aa3e8dd3aba250cbcf27d61fdaa",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, wind offshore, Germany, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_solar_2025.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=solar&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+      "bytes": 445615,
+      "sha256": "3fa993a2df31d1b7be81ee6686121415cfb1e3d0205624afa0f15c9b3d17893c",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, solar, Germany, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "ec_fc_load_2025.json",
+      "url": "https://api.energy-charts.info/public_power_forecast?country=de&production_type=load&forecast_type=day-ahead&start=2025-01-01&end=2025-09-30",
+      "bytes": 497986,
+      "sha256": "b719561fcfa9ae6bd421aa8fdd9b063c0219999b5f631275262f75ea1e7d2492",
+      "source": "Energy-Charts API, Fraunhofer ISE: day-ahead forecast, load, Germany, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_dam_2025.zip",
+      "url": "https://www.ercot.com/misdownload/servlets/mirDownload?doclookupId=1177667469",
+      "bytes": 2050483,
+      "sha256": "30df71ebb306bbe8c6cc075598d2e5bd47079b8ab9e0442979f3331353618320",
+      "source": "ERCOT, Historical DAM Load Zone and Hub Prices (NP4-180-ER), 2025",
+      "source_updated": "2026-01-01"
+    },
+    {
+      "path": "om_tx_wc_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.25&longitude=-100.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 210193,
+      "sha256": "b15f7bf75aaa8546f023423950fcd0ae826f32e0cec48e0b6bcc55c31b7ae25d",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_wc, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_pb_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=31.25&longitude=-102.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 210164,
+      "sha256": "be96d5b1d8981762a1f3fa86db44d18d04453edb590ef33ec7f9a0aaa28010b2",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_pb, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_ph_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.0&longitude=-101.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209843,
+      "sha256": "1db3297ff75102ceddf1beef66b1fde3923e0bc897ab67833f7518d08b11ea8f",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_ph, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_nc_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5&longitude=-99.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 210103,
+      "sha256": "6db7a86363fe33a78032b7918fc544e8cea9d8856459d40d2dec508457409bd9",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_nc, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_cs_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=26.75&longitude=-97.75&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209787,
+      "sha256": "f95d3162ad12f2d72d5fdbbcca46d8e7d30555166ac3b6be4e9072e323aac234",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_cs, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_dfw_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209488,
+      "sha256": "19b3f704b000defcf0a751fcd0724a56a79c850a2200732a9401cc84522ebc2e",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209192,
+      "sha256": "7d855ac74fb2adbc50114d7f71d616ffc17bcf41cb4932fd4137935ce525bbd2",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209064,
+      "sha256": "9a43ca5e2a82fda3ae041f2db2e0e86623af088174145e06280e4b88360cf35a",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2025 (CC BY 4.0)"
+    }
+  ]
+}

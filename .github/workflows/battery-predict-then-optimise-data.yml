@@ -1,0 +1,70 @@
+name: Battery study — build the hourly tables on a runner (temporary)
+
+# Energy-Charts, ERCOT and Open-Meteo are reached from a GitHub runner. The derived tables are handed over on the
+# energy-chain-transfer branch; this workflow is removed before the branch is final.
+
+on:
+  push:
+    branches: [battery-predict-then-optimise]
+    paths:
+      - 'battery-predict-then-optimise/fetch.py'
+      - 'data_sources/battery-predict-then-optimise.json'
+      - '.github/workflows/battery-predict-then-optimise-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: battery-predict-then-optimise-data
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install dependencies
+        run: python -m pip install -r battery-predict-then-optimise/requirements.txt
+      - name: Restore the merit-order-effect sources (same vintage)
+        uses: actions/cache/restore@v4
+        with:
+          path: merit-order-effect/.cache
+          key: merit-order-effect-${{ hashFiles('data_sources/merit-order-effect.json') }}
+          restore-keys: merit-order-effect-
+      - name: Copy the files whose pins agree
+        run: |
+          mkdir -p battery-predict-then-optimise/.cache
+          python - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          files = json.loads(Path("data_sources/battery-predict-then-optimise.json").read_text())["files"]
+          n = 0
+          for f in files:
+              src = Path("merit-order-effect/.cache") / f["path"]
+              if src.exists() and hashlib.sha256(src.read_bytes()).hexdigest() == f["sha256"]:
+                  shutil.copy2(src, Path("battery-predict-then-optimise/.cache") / f["path"])
+                  n += 1
+          print(f"copied {n} of {len(files)} files")
+          PY
+      - name: Download the rest, verify and build
+        working-directory: battery-predict-then-optimise
+        run: python fetch.py build
+      - name: Hand the tables over on the transfer branch
+        if: always()
+        run: |
+          tmp="$RUNNER_TEMP/transfer"
+          mkdir -p "$tmp/battery-predict-then-optimise"
+          cp -r battery-predict-then-optimise/derived/. "$tmp/battery-predict-then-optimise/" || true
+          cd "$tmp"
+          git init -q -b energy-chain-transfer
+          git config user.name "Diogo Ribeiro"
+          git config user.email "diogo_dj@hotmail.com"
+          git add -A
+          git commit -q -m "Battery study: hourly tables built on the runner (temporary)"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push -q -f origin energy-chain-transfer
