@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "parlgov-2024-v1",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "b05ff640b1cd94121822be4b7b1b8b0322ca3fb0",
+  "record": "datasets/parlgov-2024-v1/metadata.yaml",
+  "folder": "electoral-fatigue-analysis",
+  "target": "registry-inputs/datasets/parlgov-2024-v1",
+  "retrieved": "2026-12-03",
+  "note": "Exact unrestricted ParlGov 2024 V1 database used by normalization; original release codebook used for coding review. Both preserved byte-for-byte in the canonical registry.",
+  "files": [
+    {
+      "path": "raw/parlgov-experimental.db",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b05ff640b1cd94121822be4b7b1b8b0322ca3fb0/datasets/parlgov-2024-v1/raw/parlgov-experimental.db",
+      "bytes": 7307264,
+      "sha256": "e7ed3de0d22f31085b09edb1b08de3e74b25b1e0b473706630c6ff4066a2877f",
+      "source_updated": "2024-08-12"
+    },
+    {
+      "path": "raw/codebook.pdf",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b05ff640b1cd94121822be4b7b1b8b0322ca3fb0/datasets/parlgov-2024-v1/raw/codebook.pdf",
+      "bytes": 248194,
+      "sha256": "a445af6a4e9e8b396c1dc777c070ae491c44963f2cae6f42903f9545dc29199d",
+      "source_updated": "2024-08-12"
+    }
+  ],
+  "consumers": [
+    "electoral-fatigue-analysis/normalize_parlgov.py",
+    ".github/workflows/electoral-fatigue-pilot.yml"
+  ]
+}
