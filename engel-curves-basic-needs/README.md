@@ -1,0 +1,64 @@
+# Engel curves for basic needs in the EU: food, housing and the poorest fifth's budget, 1988–2020
+
+Companion code for a Medium article arguing that the cost-of-living debate, framed around a basket of food, is biased against the needs that grew. The article measures first (how the budgets of Europe's poorest households moved between food and housing, and what a price index and a poverty rate do and do not see of that move) and then states, as a conjecture, why policy keeps answering the food basket.
+
+## What it finds
+
+All numbers are from `output.txt`. Shares are on a cash basis: the rent owner-occupiers are imputed to pay themselves (COICOP CP042) is taken out of the budget. "Housing" is the housing division without imputed rent: actual rent, repairs, water and other services, and household energy.
+
+- **Engel curves, 1999–2020** (Working–Leser, 537 country-fifth-wave cells, 27 member states, country levels, errors clustered by country; real spending is cash consumption per adult equivalent in PPS at 2020 EU prices).
+  - A doubling of real spending lowers the food share by 8.3 points and the cash housing share by 9.1 points.
+  - At the same real spending, the 2020 budget holds 1.6 points less food and 5.0 points more housing than the 1999 budget (rent +3.2, energy +0.8, communications +0.65, transport −0.8).
+  - The shifts hold without the 1999 wave (2005 to 2020: food −1.0, housing +4.1), in a balanced panel of 18 countries (−1.0, +4.5), with a quadratic term (−1.2, +4.5), without country levels (−1.3, +3.5) and leaving out any one country (food −1.9 to −1.3, housing +4.4 to +5.3).
+- **The poorest fifth in every wave (27 countries, first wave 1988 to 2010, last 2015 or 2020).**
+  - The food share fell in 25 countries and the cash housing share rose in 24. Housing took more of the budget than food in 7 countries in their first wave and in 15 in their last.
+  - The food multiplier (cash budget ÷ food spending, the quantity the 1963 U.S. poverty line fixed at 3) rose in 25 of 27: median 3.29 in the first wave, 4.03 in the last. Portugal 2.02 (1988) to 4.54 (2015), Spain 2.59 to 4.03, Ireland 3.33 (1994) to 6.24, the Netherlands 5.46 to 8.13.
+  - A food-times-multiplier line fixed at the first wave would cover a median 80.4% of the poorest fifth's cash budget in the last wave (44.6% to 118.3%).
+- **Along the curve or a shift of the curve (poorest fifth, 2005 or first later wave to the last, 26 countries).** Median change: food −3.3 points, housing +7.3. Higher real spending predicts −0.9 for housing; the common shift is +4.1 and the country-specific rest +4.4. Where food fell, higher real spending explains a median 50% of the fall.
+- **Rent is quantity more than price.** From the first wave since 1999 to the last, the poorest fifth's rent share grew faster than the relative price of rent in the HICP in 26 of 27 countries: median share ratio 1.74 against a median relative-price ratio 1.04.
+- **The price index's weights.** In 25 of 26 countries the poorest fifth's cash rent share is larger than the HICP weight of rent (median ratio 2.94); EU27 2025 weights: food 16.5%, actual rent 5.3%, energy 5.7%. Imputed rent is outside the HICP.
+- **EU-SILC 2025.**
+  - Poverty rate before housing costs and after (both against the standard threshold): EU27 16.3% and 29.4%. Rank correlation across member states 0.42; six countries move 10 or more places. Denmark goes from 3rd lowest to 26th, Czechia from 1st to 12th, Croatia from 21st to 6th.
+  - People below the poverty line spend 36.3% of disposable income on housing (EU27; others 15.5%), down from 41.7% in 2015; 29.0% are overburdened (above 40%).
+  - Below the line, the share that cannot afford a meal with meat, fish or a vegetarian equivalent every second day (20.3%) is close to the share that cannot keep the home warm (19.6%) and in arrears on utility bills (16.8%). Warmth exceeds the meal item in 11 of 27 countries, and at least one housing item exceeds it in 14 of 27. In Portugal: 5.5% against 30.6%.
+
+## Data
+
+Nothing is stored here. Two contracts in [`../data_sources`](../data_sources) pin each file by URL, size and SHA-256 to records in the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data)):
+
+- `eurostat-engel-basic-needs-2026-12-06.json`: seventeen Eurostat API responses retrieved on 6 December 2026: `hbs_str_t223` (budget structure by income fifth and COICOP, every wave 1988–2020), `hbs_exp_t133` (consumption per adult equivalent in PPS by fifth), `prc_hicp_aind` and `prc_hicp_inw` (HICP indices and weights for food, rent and energy), and EU-SILC `ilc_li02`, `ilc_li45`, `ilc_mded01`, `ilc_lvho07a`, `ilc_lvho02`, `ilc_mdes01`, `ilc_mdes03`, `ilc_mdes04`, `ilc_mdes06`, `ilc_mdes07`, `ilc_mddu06a`, `ilc_mddu07a`, `ilc_mdes10a`. The registry's earlier snapshot of `hbs_str_t223` (`eurostat-food-vat-incidence`) covers only 2010, 2015 and 2020 and no split of housing, so it could not be reused.
+- `ec-ameco-autumn-2026-2026-11-27-canonical.json`: the AMECO autumn 2026 file, for the EU27 price deflator of private consumption (`EU27.3.1.0.0.PCPH`), which puts the surveys' PPS on the 2020 price level. It starts in 1995, so real spending (and every Engel curve) starts with the 1999 wave; budget shares go back to 1988.
+
+## Reproduce
+
+```
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v   # the methods on constructed data with known answers
+python fetch.py                           # 18 pinned files into data/
+python engel_numbers.py > output.txt      # every number in the article; writes results/
+python figures.py                         # publication_figures/fig1 ... fig7
+```
+
+The workflow `.github/workflows/engel-curves-basic-needs.yml` runs all of this from a clean checkout and fails if `output.txt` changes.
+
+## Method notes
+
+- **Cells.** One cell is one income fifth of one member state in one survey wave. Cyprus, France and Malta are left out of 2020, where Eurostat repriced their 2015 surveys; Italy has no fifths after 2005; Portugal's 2020 wave has no imputed rent and so no cash basis.
+- **Engel curve.** *w* = *a*(*t*) + *g*(*c*) + *b* · ln *x*, with *w* the cash budget share, *x* cash consumption per adult equivalent in PPS at 2020 prices, *a*(*t*) a shift for each wave (1999 = 0) and *g*(*c*) a level for each country. Least squares with CR1 standard errors clustered by country. The shift is the change in the share at the same real spending.
+- **Decomposition.** For the poorest fifth of a country between two waves, the change in a share is *b* · Δln *x* (moving along the curve) plus Δ*a* (the shift) plus a rest. The three add up to the observed change by construction.
+- **Multiplier.** Cash budget ÷ food spending of the poorest fifth, 1 / *w*. A line fixed at the first wave as food × multiplier covers *w*₁ / *w*₀ of the last wave's budget.
+- **Quantity and price of rent.** The ratio of the poorest fifth's rent shares between two waves against the ratio of the HICP rent index to the all-items index over the same years. A share that grows faster than the relative price means more rent per unit of budget: more households renting, or rents the index does not record.
+- **Poverty after housing costs.** Eurostat's `ilc_li45` compares income after housing costs with the standard threshold, computed before housing costs, so its level is high by construction. The article uses it for ranks and gaps, not as a level of poverty.
+
+## Files
+
+- `fetch.py`: download and verify the pinned files.
+- `jsonstat.py`: read a JSON-stat 2.0 response into a table.
+- `engel_core.py`: cells, cash shares, real spending, least squares with clustered errors, the Engel fit, the decomposition, rank correlation.
+- `engel_numbers.py`: every number, in order, and the tables in `results/`.
+- `figures.py`: the seven figures.
+- `tests/test_core.py`: 10 checks.
+
+## Licence
+
+Code: Apache-2.0. Data: Eurostat and the European Commission (AMECO), reused under the Commission's reuse policy (Decision 2011/833/EU), with acknowledgement of the source.
