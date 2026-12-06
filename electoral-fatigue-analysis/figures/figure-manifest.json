@@ -1,0 +1,214 @@
+{
+  "evidence_sha256": "68f7c94070eaa2146a365b6c50eaacfdf8f1083ed4faeac5cfa4cd8b4d2b2b48",
+  "files": [
+    {
+      "caption": "Observed denominators in the source-defined 571-election pilot; not a sequential attrition funnel.",
+      "height_inches": 3.8,
+      "media": "medium",
+      "path": "medium/01-coverage.png",
+      "sha256": "33fa75f7889e667882fffd280448b050288415d5abd637d9d1f7d67c7235e68f",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Observed PM-party retention by prior incumbent elections. Wilson intervals are descriptive independent-binomial intervals.",
+      "height_inches": 4.5,
+      "media": "medium",
+      "path": "medium/02-retention.png",
+      "sha256": "32699f85778941aaa339838a0b0da9daf1cc6900d475c73c553f5640124bf761",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Probability contrasts by era, with country-clustered 95% intervals. Logistic contrasts average a fitted +1 increment.",
+      "height_inches": 4.5,
+      "media": "medium",
+      "path": "medium/03-historical-effects.png",
+      "sha256": "242ccf3a164dddf00e2e4a1760dc4b6dc01e0ea926c0382026e462216ef28371",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Matched 189-row sample; country-clustered 95% intervals. GDP/person model uses per-capita real GDP growth.",
+      "height_inches": 4.5,
+      "media": "medium",
+      "path": "medium/04-economic-effects.png",
+      "sha256": "b3668c21f1ab6e16895dfab16dcbf742203ff6fdcbe304ab24b3f01de4c52e75",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Country-adjusted category contrasts versus first incumbent election, with country-clustered 95% intervals.",
+      "height_inches": 4.1,
+      "media": "medium",
+      "path": "medium/05-nonlinear-tenure.png",
+      "sha256": "a970abd1b3acf0fa655c09bb9ed7173e4c11d433b3f1a8c962d86c20119864a0",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Ranges of leave-one-country-out estimates, not confidence intervals. Orange dot is full-sample estimate; labels identify extremes.",
+      "height_inches": 3.1,
+      "media": "medium",
+      "path": "medium/06-country-influence.png",
+      "sha256": "744163a484efb802a0d86be3dad3302c5461ed4c222ff57c9cc4398b648bef84",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Retrospective held-out Brier losses. Squares identify models including tenure; panels use distinct matched cohorts.",
+      "height_inches": 6.8,
+      "media": "medium",
+      "path": "medium/07-forward-loss.png",
+      "sha256": "16c34563aa4df52bb8628ee9e10746461c802959c41b930f8042a16534526ebc",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Paired Brier differences with country-bootstrap 95% intervals conditional on predictions. Negative favors tenure; neither interval excludes zero.",
+      "height_inches": 3.3,
+      "media": "medium",
+      "path": "medium/08-paired-loss.png",
+      "sha256": "994f2b3a268b01af4f55e292c6e362c51dc7a2d3a651381c1c09f79aacbcae48",
+      "width_inches": 10.5
+    },
+    {
+      "caption": "Observed denominators in the source-defined 571-election pilot; not a sequential attrition funnel.",
+      "height_inches": 2.964,
+      "media": "print",
+      "path": "print/01-coverage.png",
+      "sha256": "e55aa99a8e3793def1ff244fdd16a57b9bad711dc0d9636a281888f06f756e3b",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Observed denominators in the source-defined 571-election pilot; not a sequential attrition funnel.",
+      "height_inches": 2.964,
+      "media": "print",
+      "path": "print/01-coverage.svg",
+      "sha256": "41969225479a00bf6397bceef350aabde81c39bb9df6fb8cf640b99efdfb17d0",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Observed PM-party retention by prior incumbent elections. Wilson intervals are descriptive independent-binomial intervals.",
+      "height_inches": 3.5100000000000002,
+      "media": "print",
+      "path": "print/02-retention.png",
+      "sha256": "6b490f2ec4fc1c4522cae4f00ba6ee361a7ff6f7885384b11d895d1e0965d519",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Observed PM-party retention by prior incumbent elections. Wilson intervals are descriptive independent-binomial intervals.",
+      "height_inches": 3.5100000000000002,
+      "media": "print",
+      "path": "print/02-retention.svg",
+      "sha256": "ca5ef6108b791658d32f5fc79ae433e1f5d66be870c83bb666eed377b2eec8a6",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Probability contrasts by era, with country-clustered 95% intervals. Logistic contrasts average a fitted +1 increment.",
+      "height_inches": 3.5100000000000002,
+      "media": "print",
+      "path": "print/03-historical-effects.png",
+      "sha256": "eba1c18ee6ca7369b0d64ddadc1049bcf41db5b41919d249f9bfacfc0f892e8a",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Probability contrasts by era, with country-clustered 95% intervals. Logistic contrasts average a fitted +1 increment.",
+      "height_inches": 3.5100000000000002,
+      "media": "print",
+      "path": "print/03-historical-effects.svg",
+      "sha256": "eee1f0106360116e5d858f261a408eee0134ee859f3fad0fddaa7793d30ad0dd",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Matched 189-row sample; country-clustered 95% intervals. GDP/person model uses per-capita real GDP growth.",
+      "height_inches": 3.5100000000000002,
+      "media": "print",
+      "path": "print/04-economic-effects.png",
+      "sha256": "ceb22a1f73874828d9fd0beef3200873cc8d915202c2ebb85afed3b7cb256b87",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Matched 189-row sample; country-clustered 95% intervals. GDP/person model uses per-capita real GDP growth.",
+      "height_inches": 3.5100000000000002,
+      "media": "print",
+      "path": "print/04-economic-effects.svg",
+      "sha256": "4bea1752c9370c45596c9b6d2427111522d690045d97cbdab8a3e6b1df7a8c99",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Country-adjusted category contrasts versus first incumbent election, with country-clustered 95% intervals.",
+      "height_inches": 3.198,
+      "media": "print",
+      "path": "print/05-nonlinear-tenure.png",
+      "sha256": "7edfbca9e0fdf9c774a49da930a44ce3475b803c1e7b289ed23de25bf930a7fc",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Country-adjusted category contrasts versus first incumbent election, with country-clustered 95% intervals.",
+      "height_inches": 3.198,
+      "media": "print",
+      "path": "print/05-nonlinear-tenure.svg",
+      "sha256": "54f00aa5f12be2e255d8e55e4ec9d542816e5936d273c9b3b53ba05fa4a277a1",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Ranges of leave-one-country-out estimates, not confidence intervals. Orange dot is full-sample estimate; labels identify extremes.",
+      "height_inches": 2.418,
+      "media": "print",
+      "path": "print/06-country-influence.png",
+      "sha256": "63d0a45d3892b369e2a0857894d4df7d67b2e88589d22a14d180d57a094f4e51",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Ranges of leave-one-country-out estimates, not confidence intervals. Orange dot is full-sample estimate; labels identify extremes.",
+      "height_inches": 2.418,
+      "media": "print",
+      "path": "print/06-country-influence.svg",
+      "sha256": "f88cb1143acfdc32ba3546e902942c3528f1a3bd13d7f5ac3096755f2c6a69f6",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Retrospective held-out Brier losses. Squares identify models including tenure; panels use distinct matched cohorts.",
+      "height_inches": 6.5,
+      "media": "print",
+      "path": "print/07-forward-loss.png",
+      "sha256": "feb0c864a821312d62c393a60dedc7db9e1b756ab86a2e254c7529b3461e84c7",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Retrospective held-out Brier losses. Squares identify models including tenure; panels use distinct matched cohorts.",
+      "height_inches": 6.5,
+      "media": "print",
+      "path": "print/07-forward-loss.svg",
+      "sha256": "38e95c1b3f900ba146f70f2ae28cff99665cd40e699dcb6051e1385338c0f99c",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Paired Brier differences with country-bootstrap 95% intervals conditional on predictions. Negative favors tenure; neither interval excludes zero.",
+      "height_inches": 2.574,
+      "media": "print",
+      "path": "print/08-paired-loss.png",
+      "sha256": "ce46d55f59a1d3152909abb59bdb7c5aa380768b2951c891dd1404d0ea4eb32e",
+      "width_inches": 4.606299212598426
+    },
+    {
+      "caption": "Paired Brier differences with country-bootstrap 95% intervals conditional on predictions. Negative favors tenure; neither interval excludes zero.",
+      "height_inches": 2.574,
+      "media": "print",
+      "path": "print/08-paired-loss.svg",
+      "sha256": "b657445a5dcb18a568906db9eb97574f7ac6614547457151e09031a2e25c6182",
+      "width_inches": 4.606299212598426
+    }
+  ],
+  "fresh_pipeline_summary_hashes": {
+    "descriptive/descriptive-summary.json": "2d55b9c80bca64ce89415272ae7e80969ab08f8e182c287f47ff418d36c0aee1",
+    "models/model-summary.json": "d6f3ad62d192bef7e1d76abaa11c8ede55f41b8f77b9fb9f8c67d5cefd4f45aa",
+    "robustness/robustness-summary.json": "60f4fd98b9398a1cb342d7d576043470872ad9692055b9938e5c5259de0cc079"
+  },
+  "matplotlib_version": "3.10.8",
+  "provenance": {
+    "companion_commit": "dee6f2d23b1bac4f150587a8c29556514c3cb841",
+    "normalized_sha256": "d0a6a42c32047fbc874f62b2522ac1f5679e02d93be914e14f8368c4e96430eb",
+    "panel_audit_sha256": "0df2e1acf45e556e332377b0c5d4c9aa1e7ca30a66bf2aedfb62c518288d98df",
+    "panel_sha256": "1c9a94065b429d7e1ba82d3b881c0716c6617dd67fe85b75866235e5f71367a8",
+    "registry_commit": "b05ff640b1cd94121822be4b7b1b8b0322ca3fb0",
+    "source_audit_sha256": "1a78125090cfa12a741f37a2304f8639cbaf8bb760b36aaee9517540814fe786"
+  },
+  "renderer_sha256": "0ec8798a0789cc38aabbed46f0a2ce3ead992fc78686aefbe355685c6a18380a",
+  "reviewed_run": 47552091649,
+  "schema_version": 1
+}
