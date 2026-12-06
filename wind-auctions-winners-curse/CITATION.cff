@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "The winner's curse in wind auctions: order statistics on German tenders, US offshore leases and New York contracts"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-06
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/wind-auctions-winners-curse"
+references:
+  - type: data
+    title: "Statistik zu den Ausschreibungen für Windenergieanlagen an Land, and results of completed onshore wind tenders, 2017-2026"
+    authors:
+      - name: Bundesnetzagentur
+    year: 2026
+    url: "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/start.html"
+  - type: data
+    title: "Offshore wind competitive lease sales, round-by-round results, and lease and grant information"
+    authors:
+      - name: Bureau of Ocean Energy Management
+    year: 2026
+    url: "https://www.boem.gov/renewable-energy/lease-and-grant-information"
+  - type: data
+    title: "Large-scale Renewable Projects Reported by NYSERDA: Beginning 2004"
+    authors:
+      - name: New York State Energy Research and Development Authority
+    year: 2026
+    url: "https://data.ny.gov/d/dprp-55ye"
