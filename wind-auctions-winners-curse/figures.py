@@ -161,13 +161,13 @@ def fig_de_rounds(r: dict, medium: bool) -> None:
 
 
 def fig_de_gap(r: dict, medium: bool) -> None:
-    """Gap between the mean bid and the mean award against h(s), rounds with at most 90% awarded."""
+    """Gap between the mean bid and the mean award against h(s), rounds with more volume bid than tendered."""
     de = pd.DataFrame({k: v for k, v in r["de"].items() if k != "fit"})
     de["date"] = pd.to_datetime(de["date"])
-    d = de[(de["s"] < 0.9) & de["gap"].notna()]
+    d = de[(de["comp"] > 1) & de["gap"].notna()]
     groups = [
         ("2017 (citizens' privileges)", d["date"].dt.year == 2017, ORANGE, "s"),
-        ("2018 to 2021", d["date"].dt.year.between(2018, 2021), MUTED, "o"),
+        ("Feb 2018 to Aug 2024", d["date"].between("2018-01-01", "2024-10-31"), MUTED, "o"),
         ("Nov 2024 to Aug 2026", d["date"] >= "2024-11-01", BLUE, "D"),
     ]
     with plt.rc_context(MEDIUM if medium else PRINT):
@@ -175,7 +175,7 @@ def fig_de_gap(r: dict, medium: bool) -> None:
         hh = np.linspace(0, 1.1, 50)
         for name, m, col, mk in groups:
             g = d[m]
-            slope = r["de"]["fit"][name.replace("2018 to 2021", "2018-2021")]
+            slope = r["de"]["fit"][name]
             ax.plot(hh, slope * hh, color=col, lw=0.9, ls=":")
             ms = 34 if medium else 14
             ax.scatter(g["h"], g["gap"], s=ms, color=col, marker=mk, edgecolor="white", lw=0.6, zorder=3, label=name)
@@ -203,7 +203,7 @@ def fig_de_gap(r: dict, medium: bool) -> None:
             frame(
                 fig,
                 "The winner's curse gap, measured round by round",
-                "Rounds in which at most 90% of the bid volume won. The normal model predicts gap = σ·h(s):"
+                "Rounds with more volume bid than tendered. The normal model predicts gap = σ·h(s):"
                 "\na line through the origin whose slope is the spread of the bids (dotted, fitted per period).",
                 CREDIT_DE,
             )
@@ -219,7 +219,7 @@ def fig_de_realisation(r: dict, medium: bool) -> None:
     d = de[de["realisation"].notna()].reset_index(drop=True)
     with plt.rc_context(MEDIUM if medium else PRINT):
         fig, ax = plt.subplots(figsize=size(medium, 4.8, 2.9))
-        cols = [ORANGE if s < 0.9 else GREY for s in d["s"]]
+        cols = [ORANGE if c > 1 else GREY for c in d["comp"]]
         ax.bar(range(len(d)), d["realisation"], color=cols, edgecolor="white", lw=0.4)
         hatch_idx = [i for i, t in enumerate(d["date"]) if t.year == 2017]
         for i in hatch_idx:
@@ -231,8 +231,8 @@ def fig_de_realisation(r: dict, medium: bool) -> None:
         ax.set_ylabel("realisation rate (%)")
         ax.set_ylim(0, 128)
         ax.set_yticks(range(0, 101, 20))
-        ax.bar(-5, 0, color=ORANGE, label="at most 90% of the bid volume won (selection)")
-        ax.bar(-5, 0, color=GREY, label="over 90% won")
+        ax.bar(-5, 0, color=ORANGE, label="more volume bid than tendered (selection)")
+        ax.bar(-5, 0, color=GREY, label="not oversubscribed")
         ax.bar(-5, 0, color="white", edgecolor=INK2, hatch="///", label="2017: citizens' energy privileges")
         ax.set_xlim(-0.7, len(d) - 0.3)
         ax.legend(loc="upper left", fontsize=7.5 if medium else 5.5, ncol=3, handlelength=1.2, columnspacing=1.0)

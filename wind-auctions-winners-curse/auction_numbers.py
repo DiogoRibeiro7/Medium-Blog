@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 DERIVED = HERE / "derived"
 RESULTS = HERE / "results"
 SEED = 20261206
-OVERSUBSCRIBED = 0.9  # rounds where at most this share of the bid volume was awarded: selection has bite
+OVERSUBSCRIBED = 1.0  # rounds with more bid volume than tendered volume: the lowest bids were selected
 GONE = ("Cancelled", "Relinquished")
 
 
@@ -73,7 +73,9 @@ def theory(out: dict) -> None:
 
 
 def germany(out: dict) -> None:
-    d = pd.read_csv(DERIVED / "de_rounds.csv", parse_dates=["date"])
+    d = pd.read_csv(
+        DERIVED / "de_rounds.csv", parse_dates=["date", "announced", "deadline_no_penalty", "deadline_final"]
+    )
     head("Germany: onshore wind tenders, Bundesnetzagentur")
     full = d[d["source"] == "workbook"].copy()
     print(
@@ -102,14 +104,14 @@ def germany(out: dict) -> None:
         print("  " + row(r))
 
     # selection where it bites
-    sel_rows = d[(d["s"] < OVERSUBSCRIBED) & d["gap"].notna()].copy()
+    sel_rows = d[(d["comp"] > OVERSUBSCRIBED) & d["gap"].notna()].copy()
     sel_rows["sigma_gap"] = [
         sel.sigma_from_gap(a, b, s) for a, b, s in sel_rows[["bid_mean", "award_mean", "s"]].values
     ]
     sel_rows["sigma_cut"] = [
         sel.sigma_from_cutoff(a, c, s) for a, c, s in sel_rows[["bid_mean", "award_bid_max", "s"]].values
     ]
-    head("Germany: rounds where at most 90% of the bid volume won")
+    head("Germany: rounds with more volume bid than tendered")
     for _, r in sel_rows.iterrows():
         print(
             f"  {r['date']:%Y-%m}: s {r['s']:.3f}, h {r['h']:.3f}, gap {r['gap']:.3f} ct, sigma from the gap"
@@ -117,7 +119,7 @@ def germany(out: dict) -> None:
         )
     periods = {
         "2017 (citizens' privileges)": sel_rows["date"].dt.year == 2017,
-        "2018-2021": sel_rows["date"].dt.year.between(2018, 2021),
+        "Feb 2018 to Aug 2024": sel_rows["date"].between("2018-01-01", "2024-10-31"),
         "Nov 2024 to Aug 2026": sel_rows["date"] >= "2024-11-01",
     }
     fit = {}
@@ -134,6 +136,11 @@ def germany(out: dict) -> None:
         "  agreement of the two sigma estimates, Nov 2024 to Feb 2026: ratio cutoff/gap"
         f" {(agree['sigma_cut'] / agree['sigma_gap']).min():.2f} to"
         f" {(agree['sigma_cut'] / agree['sigma_gap']).max():.2f}"
+    )
+    aug = sel_rows[sel_rows["date"] == "2026-08-01"].iloc[0]
+    print(
+        f"  Aug 2026: highest winning bid {aug['award_bid_max']:.2f}, mean bid {aug['bid_mean']:.2f},"
+        f" highest bid {aug['bid_max']:.2f}, ceiling {aug['ceiling']:.2f} ct/kWh"
     )
     late = sel_rows[sel_rows["date"] >= "2026-05-01"]
     print(
@@ -183,8 +190,8 @@ def germany(out: dict) -> None:
     groups = {
         "2017, citizens' privileges": r["date"].dt.year == 2017,
         "Feb 2018": r["date"] == "2018-02-01",
-        "May 2018 to Sep 2021, at most 90% awarded": (r["date"] > "2018-02-01") & (r["s"] < OVERSUBSCRIBED),
-        "May 2018 to Sep 2021, over 90% awarded": (r["date"] > "2018-02-01") & (r["s"] >= OVERSUBSCRIBED),
+        "May 2018 to Sep 2021, oversubscribed": (r["date"] > "2018-02-01") & (r["comp"] > OVERSUBSCRIBED),
+        "May 2018 to Sep 2021, not oversubscribed": (r["date"] > "2018-02-01") & (r["comp"] <= OVERSUBSCRIBED),
     }
     for name, m in groups.items():
         g = r[m]
@@ -212,9 +219,12 @@ def germany(out: dict) -> None:
     head("Germany: when the rounds of 2024 to 2026 must be built")
     fut = d[(d["date"] >= "2024-11-01") & d["deadline_no_penalty"].notna()]
     for _, x in fut.iterrows():
+        m1 = (x["deadline_no_penalty"] - x["announced"]).days / 30.44
+        m2 = (x["deadline_final"] - x["announced"]).days / 30.44
         print(
-            f"  {x['date']:%Y-%m}: commissioning without penalty by {x['deadline_no_penalty']},"
-            f" final deadline {x['deadline_final']}"
+            f"  {x['date']:%Y-%m}: results {x['announced']:%Y-%m-%d}, commissioning without penalty by"
+            f" {x['deadline_no_penalty']:%Y-%m-%d} ({m1:.0f} months), final deadline {x['deadline_final']:%Y-%m-%d}"
+            f" ({m2:.0f} months)"
         )
     out["de"] = {
         "date": d["date"].dt.strftime("%Y-%m-%d").tolist(),
@@ -289,7 +299,14 @@ def us_leases(out: dict) -> None:
     gone = recent[recent["gone"]]
     print(
         f"winning bids on the leases now cancelled or relinquished: ${gone['high'].sum() / 1e9:.2f} billion,"
-        f" {gone['high'].sum() / recent['high'].sum():.1%} of the 2018-2024 total"
+        f" {gone['high'].sum() / recent['high'].sum():.1%} of the 2018-2024 total; cash part (winning bid less"
+        f" bidding credits) ${gone['cash'].sum() / 1e9:.2f} billion of ${recent['cash'].sum() / 1e9:.2f} billion"
+    )
+    credit = recent[recent["cash"] < recent["high"]]
+    print(
+        f"leases whose winning bid included non-cash bidding credits: {len(credit)}, sales"
+        f" {', '.join(credit['sale'].unique())}; credits {(1 - credit['cash'] / credit['high']).min():.1%} to"
+        f" {(1 - credit['cash'] / credit['high']).max():.1%} of the bid"
     )
 
     head("United States: the clock auctions, round by round")
@@ -344,10 +361,13 @@ def us_leases(out: dict) -> None:
                 for _, x in top_pa.iterrows()
             ]
             tops = top_pa.set_index("bidder")["per_acre"]
+            top_lease = top_pa.set_index("bidder")["lease"]
             lost_pa = tops[~tops.index.isin(winners_b)].sort_values(ascending=False)
             print(
                 f"    highest bid per acre on any lease: the best bidder that won nothing ${lost_pa.iloc[0]:,.0f}"
-                f" ({lost_pa.index[0]}), second ${lost_pa.iloc[1]:,.0f}, third ${lost_pa.iloc[2]:,.0f};"
+                f" ({lost_pa.index[0]}, {top_lease[lost_pa.index[0]]}), second ${lost_pa.iloc[1]:,.0f}"
+                f" ({lost_pa.index[1]}, {top_lease[lost_pa.index[1]]}), third ${lost_pa.iloc[2]:,.0f}"
+                f" ({lost_pa.index[2]}, {top_lease[lost_pa.index[2]]});"
                 f" winning bids ${paid.min():,.0f} to ${paid.max():,.0f} per acre,"
                 f" {int((paid < lost_pa.iloc[0]).sum())} of {len(paid)} below the best losing offer"
             )
