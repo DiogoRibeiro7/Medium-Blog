@@ -192,6 +192,7 @@ folders:
   backward-evaluation-model-choice: {group: backward-evaluation, part: 5}
   backward-evaluation-pooling: {group: backward-evaluation, part: 2}
   Barabasi-Albert_Network: archive
+  battery-predict-then-optimise: {group: energy-chain, part: 6}
   battle-numbers: history-measured
   bayes-problem-first: science-and-mathematics
   Bayestheorem: archive
