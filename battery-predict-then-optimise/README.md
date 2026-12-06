@@ -12,7 +12,7 @@ All numbers are from `output.txt`. Battery: 1 MW, 2 MWh, 85% round trip, at most
 - **Decision-focused training pays a little, and the interval excludes zero.** SPO+ minus the ridge it corrects: +0.46 points [+0.01, +0.93] and +0.78 [+0.36, +1.25] in Germany, +1.00 [+0.38, +1.74] and +1.95 [+0.82, +3.37] in ERCOT (2,000 resamples of calendar weeks).
 - **The shape of the day is the whole game.** Given the cleared shape at their own daily level, the six forecasters checked capture 99.8% to 100%. Given the cleared level with their own shape, they change by at most 0.1 points in Germany and do no better in ERCOT (the ridge on set A falls from 92.4% to 88.9%).
 - **Germany's operator forecasts are worth 3.27 points** [+2.06, +4.69] to the ridge. In ERCOT even a perfect weather forecast (ERA5 at delivery, an upper bound) adds 0.73 [−0.80, +2.18].
-- **In ERCOT the ranking turned over.** In 2023, the year the settings were chosen on, yesterday's prices captured 91.4% and the ridge 80.7%. In the test period the ridge captured 92.4% and yesterday's prices 86.5%.
+- **In ERCOT the ranking turned over.** In 2023, the year the settings were chosen on, yesterday's prices captured 91.4% and the ridge 80.7%, and 70.7% of the gap came on ten days from 10 August to 8 September, when the price peaked at 19:00 and the ridge, fitted on 2019 to 2022, expected 16:00. The hour of the highest average price was 16:00 in 2019, 2020 and 2022 and 19:00 from 2023. In the test period the ridge captured 92.4% and yesterday's prices 86.5%.
 
 ## Data
 

@@ -101,6 +101,11 @@ def report(market: str, panel: Panel, r: dict) -> None:
         f" test days {len(rows)} from {dates[0]:%Y-%m-%d} to {dates[-1]:%Y-%m-%d}"
     )
     print(f"features: set A {len(panel.names_a)} per hour; set B {len(panel.names_b)} per hour")
+    by_year = {y: panel.price[panel.dates.year == y].mean(axis=0) for y in sorted(set(panel.dates.year))}
+    print(
+        "hour (starting) of the highest mean price, by year: "
+        + ", ".join(f"{y} {int(m.argmax()):02d}:00" for y, m in by_year.items())
+    )
     print(INFO_B[market])
     yrs = dates.year
     for y in sorted(set(yrs)):
@@ -130,6 +135,28 @@ def report(market: str, panel: Panel, r: dict) -> None:
         s = score(year[k], tv, best_v, BATTERY)
         print(f"  {LABEL[k]:24s} MAE {s.mae:7.2f}   capture {pct(s.capture)}")
     print(f"  perfect foresight 2023: {best_v.sum():,.0f} {cur} per MW")
+    gap = profit(tv, schedule(year["naive_d1"], BATTERY)) - profit(tv, schedule(year["ridge_a"], BATTERY))
+    worst = np.sort(np.argsort(-gap)[:10])
+    dv = panel.dates[va]
+    if gap.sum() > 0:
+        print(
+            f"  yesterday's prices minus ridge A in 2023: {gap.sum():,.0f} {cur} per MW, of which the 10 days with the"
+            f" largest gap {pct(gap[worst].sum() / gap.sum())} ({dv[worst[0]]:%Y-%m-%d} to {dv[worst[-1]]:%Y-%m-%d})"
+        )
+        p_y = profit(tv, schedule(year["naive_d1"], BATTERY))
+        p_r = profit(tv, schedule(year["ridge_a"], BATTERY))
+        print(
+            "    day: perfect, yesterday, ridge A; highest price cleared, in yesterday's prices, in the ridge forecast"
+        )
+        for i in worst:
+            print(
+                f"    {dv[i]:%Y-%m-%d}: {best_v[i]:,.0f}, {p_y[i]:,.0f}, {p_r[i]:,.0f};"
+                f" {tv[i].max():.0f} at {int(tv[i].argmax()):02d}:00, {year['naive_d1'][i].max():.0f} at"
+                f" {int(year['naive_d1'][i].argmax()):02d}:00, {year['ridge_a'][i].max():.0f} at"
+                f" {int(year['ridge_a'][i].argmax()):02d}:00"
+            )
+    else:
+        print(f"  ridge A minus yesterday's prices in 2023: {-gap.sum():,.0f} {cur} per MW")
 
     best = profit(truth, schedule(truth, BATTERY))
     years = len(rows) / 365.25
@@ -142,7 +169,27 @@ def report(market: str, panel: Panel, r: dict) -> None:
     conc = concentration(best)
     print("  share earned on the best days: " + ", ".join(f"top {100 * q:g}% {pct(v)}" for q, v in conc.items()))
     top = np.argsort(-best)[:5]
-    print("  best days: " + ", ".join(f"{dates[i]:%Y-%m-%d} {best[i]:.0f}" for i in top))
+    print("  best days (profit; prices by hour starting):")
+    for i in top:
+        hi, lo = int(truth[i].argmax()), int(truth[i].argmin())
+        print(
+            f"    {dates[i]:%Y-%m-%d} {best[i]:,.0f}; highest {truth[i].max():.2f} at {hi:02d}:00,"
+            f" lowest {truth[i].min():.2f} at {lo:02d}:00"
+        )
+    sb = schedule(truth, BATTERY)
+    bought, sold = sb[:, 0].sum(axis=1).mean(), sb[:, 1].sum(axis=1).mean()
+    print(
+        f"  per day on average: bought {bought:.3f} MWh, sold {sold:.3f} MWh;"
+        f" days with a negative price {pct((truth.min(axis=1) < 0).mean())}, negative hours {pct((truth < 0).mean())}"
+    )
+    avg = (sb[:, 1] - sb[:, 0]).mean(axis=0)
+    buy, sell = np.argsort(avg)[:3], np.argsort(-avg)[:3]
+    print(
+        "  hours (starting) with the most buying: "
+        + ", ".join(f"{h:02d}:00 {avg[h]:+.2f}" for h in buy)
+        + "; most selling: "
+        + ", ".join(f"{h:02d}:00 {avg[h]:+.2f}" for h in sell)
+    )
 
     print("\n-- forecasts, test period (capture = profit as a share of perfect foresight)")
     head = f"{'MAE':>7s} {'RMSE':>8s} {'rank r':>7s} {'capture':>8s} {'per MW-year':>12s} {'loss days':>9s}"
@@ -164,6 +211,10 @@ def report(market: str, panel: Panel, r: dict) -> None:
     print("  order by capture (best first): " + ", ".join(cap_rank))
     rho = spearmanr([scores[k].mae for k in ORDER], [-scores[k].capture for k in ORDER])[0]
     print(f"  rank correlation between MAE and lost capture across the nine forecasts: {rho:.2f}")
+    for a, b in (("spo_a", "ridge_a"), ("spo_b", "ridge_b"), ("ridge_b", "ridge_a")):
+        dy = scores[a].profit_per_year - scores[b].profit_per_year
+        dm = 100 * (scores[a].mae / scores[b].mae - 1)
+        print(f"  {LABEL[a]} minus {LABEL[b]}: {dy:+,.0f} {cur} per MW-year, MAE {dm:+.1f}%")
 
     print("\n-- differences in capture, points of perfect-foresight profit, 95% interval from 2000 resamples of weeks")
     for a, b in PAIRS:
@@ -190,6 +241,25 @@ def report(market: str, panel: Panel, r: dict) -> None:
             f"  {LABEL[k]:24s} daily MAE vs lost money {rho_mae:+.2f};"
             f" share of lost money on the 5% best days {pct(share_top)}"
         )
+
+    gain = scores["spo_b"].daily_profit - scores["ridge_b"].daily_profit
+    worse = scores["spo_b"].daily_mae > scores["ridge_b"].daily_mae
+    i = int(np.argmax(np.where(worse, gain, -np.inf)))
+    print("\n-- example day (figure 4): the largest SPO+ gain over the ridge, set B, on a day its error was larger")
+    print(f"  {dates[i]:%A %Y-%m-%d}")
+    rows_ex = [
+        ("cleared", truth[i], sb[i]),
+        ("ridge B", fc["ridge_b"][i], scores["ridge_b"].sched[i]),
+        ("SPO+ B", fc["spo_b"][i], scores["spo_b"].sched[i]),
+    ]
+    for name, f, s_ in rows_ex:
+        nv = s_[1] - s_[0]
+        trades = ", ".join(f"{h:02d}:00 {nv[h]:+.2f}" for h in range(24) if abs(nv[h]) > 0.05)
+        print(
+            f"  {name:8s} MAE {np.abs(f - truth[i]).mean():6.1f}, earned {profit(truth[i : i + 1], s_[None])[0]:7,.0f};"
+            f" net sold by hour: {trades}"
+        )
+        print("    prices: " + " ".join(f"{v:.0f}" for v in f))
 
     print("\n-- battery duration (power 1 MW): capture with 1 and 4 MWh (SPO+ was trained for 2 MWh)")
     for e in (1.0, 4.0):
