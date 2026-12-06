@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-300 top-level folders: 82 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+301 top-level folders: 82 belong to 25 series, 125 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -308,6 +308,7 @@ Standalone 'X is not Y' guides, each with a simulation study.
 
 Method studies on public and simulated data.
 
+- [`agent-equivalence-tests/`](agent-equivalence-tests/) — Equivalence testing for AI agent comparisons: thirty agent designs and their simplest baselines, reanalysed
 - [`agent-eval-runs/`](agent-eval-runs/) — How many runs does an agent comparison need?
 - [`agent-size-evaluation/`](agent-size-evaluation/) — Evaluating over-engineering in LLM coding agents
 - [`agreement-regimes/`](agreement-regimes/) — The p95 rule after a change of regime, and forward in time
