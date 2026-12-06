@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import io
 import re
 import time
 import urllib.error
@@ -40,9 +39,7 @@ def links(html: bytes, base: str) -> list[tuple[str, str]]:
 
 
 def probe(out: Path) -> None:
-    """Second probe: the BNetzA statistics workbook and award lists, and the BOEM documents."""
-    import pandas as pd
-
+    """Third probe: every BOEM page that links round-by-round results or bids received, and the lease table."""
     out.mkdir(parents=True, exist_ok=True)
     lines: list[str] = []
 
@@ -50,93 +47,50 @@ def probe(out: Path) -> None:
         print(s, flush=True)
         lines.append(s)
 
-    def dump_book(name: str, b: bytes, rows: int = 12) -> None:
-        try:
-            book = pd.read_excel(io.BytesIO(b), sheet_name=None, header=None)
-        except Exception as e:  # noqa: BLE001
-            log(f"{name}: not a workbook {e!r} {b[:200]!r}")
-            return
-        log(f"\n### {name}: sheets {list(book)}")
-        for sh, df in book.items():
-            log(f"-- {sh}: shape {df.shape}")
-            log(df.head(rows).to_string(max_colwidth=28, max_cols=16)[:3500])
+    def hrefs(html: bytes, base: str) -> list[tuple[str, str]]:
+        return links(html, base)
 
-    root = BNETZA + "/"
-    stat = (
-        root
-        + "DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Statistik_Onshore.xlsx?__blob=publicationFile&v=18"
-    )
-    st, b, f, h = get(stat)
-    log(
-        f"## Statistik_Onshore.xlsx: {st}, {len(b)} bytes, {h.get('Last-Modified')}, sha {hashlib.sha256(b).hexdigest()[:12]}"
-    )
-    (out / "Statistik_Onshore.xlsx").write_bytes(b)
-    dump_book("Statistik_Onshore.xlsx", b, 40)
+    st, html, f, _ = get(BOEM + "/renewable-energy/lease-and-grant-information")
+    (out / "boem_leases.html").write_bytes(html)
+    log(f"lease page {st} {len(html)} bytes")
 
-    base = root + "DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/BeendeteAusschreibungen/"
-    rounds = [
-        "2017/Gebotstermin_01_05_2017/Gebotstermin_01_05_17_node.html",
-        "2018/Gebotstermin_01_02_2018/Gebotstermin_01_02_18_node.html",
-        "2020/Gebotstermin_01_03_2020/Gebotstermin_01_03_20_node.html",
-        "2025/GT1112025/start.html",
+    st, html, f, _ = get(BOEM + "/renewable-energy/state-activities")
+    state_pages = sorted(
+        {u for u, t in hrefs(html, BOEM + "/") if "/renewable-energy/state-activities/" in u and "#" not in u}
+    )
+    log(f"state activity pages: {len(state_pages)}")
+    seen, docs = set(), {}
+    queue = [(u, 0) for u in state_pages] + [
+        (BOEM + "/Bids-Received-Lease-Sale-ATLW-4-A", 1),
+        (BOEM + "/renewable-energy/state-activities/pacw-1-round-round-results", 1),
+        (BOEM + "/renewable-energy/state-activities/new-york-bight-results-round-round", 1),
+        (BOEM + "/renewable-energy/state-activities/round-round-results-atlw-10-2", 1),
     ]
-    for r in rounds:
-        st, html, f, _ = get(base + r)
-        files = [(u, t) for u, t in links(html, root) if "publicationFile" in u or re.search(r"\.(xlsx?|pdf)", u)]
-        log(f"\n## round {r}: {st}")
-        for u, t in files:
-            log(f"  {t[:60]} <{u}>")
-        for u, t in files:
-            if "xlsx" in (u + t).lower() and "Zuschl" in (u + t):
-                st, b, f, h = get(u)
-                dump_book(u.split("/")[-1][:80], b, 6)
-                break
-        time.sleep(1)
-    st, html, f, _ = get(
-        root
-        + "DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Hintergrundpapier_OnShore_01_11_2017.html?nn=860426"
+    pat = re.compile(
+        r"round|bids?[-_ %20]*received|bid[-_ ]?results|auction[-_ ]?results|sale[-_ ]?results|winning", re.I
     )
-    log(f"\n## Hintergrundpapier Nov 2017 page: {st}, {len(html)} bytes")
-    for u, t in links(html, root):
-        if "publicationFile" in u or u.endswith(".pdf"):
-            log(f"  {t[:60]} <{u}>")
-
-    # BOEM
-    for p in [
-        "/renewable-energy/state-activities/new-york-bight",
-        "/renewable-energy/state-activities/central-atlantic",
-    ]:
-        st, html, f, _ = get(BOEM + p)
-        (out / (p.split("/")[-1] + ".html")).write_bytes(html[:400_000])
-        hrefs = sorted(set(re.findall(r'href=["\']([^"\']+)["\']', html.decode("utf-8", "replace"))))
-        log(f"\n## BOEM {p}: {st}, {len(html)} bytes, {len(hrefs)} hrefs")
-        for u in hrefs:
-            if "/files/" in u or "round" in u.lower():
-                log(f"  {u}")
-    for u in [
-        BOEM
-        + "/sites/default/files/documents/renewable-energy/state-activities/New%20York%20Bight%20Results%20Round%20by%20Round.pdf",
-        BOEM
-        + "/sites/default/files/documents/renewable-energy/state-activities/Round%20by%20Round%20Results%20ATLW-10%202.pdf",
-        BOEM
-        + "/sites/default/files/documents/oil-gas-energy/leasing/Swiler%20Table%20-%20Offshore%20Wind%20Competitive%20Lease%20Sales_0.pdf",
-    ]:
-        st, b, f, h = get(u)
-        log(f"\n### {u}: {st}, {len(b)} bytes, {h.get('Content-Type')}, {h.get('Last-Modified')}")
-        try:
-            import pdfplumber
-
-            with pdfplumber.open(io.BytesIO(b)) as pdf:
-                log(f"pages {len(pdf.pages)}")
-                for pg in pdf.pages[:2]:
-                    log((pg.extract_text() or "")[:2500])
-                    tb = pg.extract_tables()
-                    log(f"tables {len(tb)}; first rows {tb[0][:8] if tb else None}")
-        except Exception as e:  # noqa: BLE001
-            log(f"pdf read failed {e!r}")
-        time.sleep(1)
-
-    (out / "report2.txt").write_text("\n".join(lines) + "\n")
+    while queue:
+        u, depth = queue.pop(0)
+        if u in seen or len(seen) > 400:
+            continue
+        seen.add(u)
+        st, html, f, h = get(u)
+        ctype = h.get("Content-Type", "")
+        if "pdf" in ctype or "spreadsheet" in ctype or "excel" in ctype:
+            docs[u] = (f, len(html), ctype, h.get("Last-Modified"), hashlib.sha256(html).hexdigest()[:12])
+            continue
+        for v, t in hrefs(html, BOEM + "/"):
+            if "boem.gov" not in v:
+                continue
+            if pat.search(v + " " + t):
+                log(f"  from {u.replace(BOEM, '')}: {t[:70]} <{v}>")
+                if depth < 2:
+                    queue.append((v, depth + 1))
+        time.sleep(0.3)
+    log("\ndocuments reached:")
+    for u, d in sorted(docs.items()):
+        log(f"  {u} -> {d}")
+    (out / "report3.txt").write_text("\n".join(lines) + "\n")
 
 
 def main() -> None:
