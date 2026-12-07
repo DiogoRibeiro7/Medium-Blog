@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-318 top-level folders: 92 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 39 not yet sorted.
+319 top-level folders: 93 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 39 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -73,6 +73,7 @@ Lifted Gaussian transport, kernel methods and independent generative modelling e
 - [`lgt-tabular/`](lgt-tabular/) — Synthetic tabular data without deep learning
 - [`lgt-conditional-forecasting/`](lgt-conditional-forecasting/) — Conditional lifted Gaussian transport for probabilistic forecasting
 - [`lgt-financial-risk/`](lgt-financial-risk/) — Financial risk scenarios with lifted Gaussian transport
+- [`lgt-bayesian-posterior/`](lgt-bayesian-posterior/) — Reusable Bayesian posterior samplers with lifted Gaussian transport
 
 #### Causal Inference in Statistics
 
