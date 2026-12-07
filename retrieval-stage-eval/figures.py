@@ -180,6 +180,7 @@ def fig3(s: dict) -> None:
         ax.set_title(title, fontsize=10.5, loc="left")
         ax.grid(axis="y", visible=False)
         ax.tick_params(axis="x", labelsize=9)
+        ax.xaxis.set_major_locator(plt.MaxNLocator(5))
     axes[0].set_yticks(y)
     axes[0].set_yticklabels([LABEL[d] for d in DATASETS])
     fig.supxlabel(
