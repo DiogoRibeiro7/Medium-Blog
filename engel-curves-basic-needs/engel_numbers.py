@@ -574,6 +574,15 @@ def wages_against_prices() -> None:
         f"House prices against the HICP rent index, 2010-{last}: house prices rose faster in "
         f"{sum(1 for c in both.index if (prices.loc[(c, last), 'houses'] / prices.loc[(c, 2010), 'houses']) > (prices.loc[(c, last), 'rent'] / prices.loc[(c, 2010), 'rent']))} of {len(both)}"
     )
+    h = both["houses"].sort_values()
+    print(
+        f"Low net wage 2010-{last}, house prices: largest falls "
+        + ", ".join(f"{NAMES[c]} {pct(v)}" for c, v in h.head(4).items())
+        + "; largest rises "
+        + ", ".join(f"{NAMES[c]} {pct(v)}" for c, v in h.tail(4)[::-1].items())
+    )
+    down = low_10["all"].dropna()
+    print(f"Low net wage 2010-{last}, all items fell in: " + ", ".join(f"{NAMES[c]} {pct(v)}" for c, v in down[down < 0].sort_values().items()))
 
     # EU median paths for the figure: low net wage, fixed set of member states with every year
     years = list(range(2000, last + 1))
