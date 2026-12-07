@@ -125,7 +125,7 @@ def fig1(s: dict) -> None:
 
 def fig2(s: dict) -> None:
     shown = ["bm25", "dense-bge-base", "hybrid-bge-base", "rerank"]
-    fig, ax = plt.subplots(figsize=(9, 5.2))
+    fig, ax = plt.subplots(figsize=(9, 5.8))
     y = np.arange(len(DATASETS))[::-1]
     for yi, d in zip(y, DATASETS, strict=True):
         m = s["datasets"][d]["means"]
@@ -146,7 +146,7 @@ def fig2(s: dict) -> None:
     handles = [
         plt.Line2D([], [], ls="", marker=family(x)[1], color=family(x)[0], ms=9, label=NAME[x]) for x in shown
     ] + [plt.Line2D([], [], ls="", marker="|", color=INK_2, ms=14, mew=2, label="No retriever of the eight")]
-    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=9.5)
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=3, frameon=False, fontsize=9.5)
     ax.set_xlabel("Queries with no relevant document in the top 10")
     ax.set_title("What no answer can recover: retrieval misses at 10", loc="left", fontsize=13)
     fig.tight_layout()

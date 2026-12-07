@@ -1,8 +1,9 @@
 name: Reproduce retrieval-stage-eval
 
 # Pull requests and pushes to main run the light checks and rebuild the report and figures from the
-# committed per-query results. The full experiment (about 17 CPU-hours, split into parallel jobs)
-# runs on demand, and on pushes to the working branch while the results are being produced.
+# committed per-query results. The full experiment (about 12 runner-hours, split into about 50 parallel
+# jobs) runs on demand from the Actions tab (workflow_dispatch) and compares its report with the
+# committed one.
 
 on:
   pull_request:
@@ -13,7 +14,6 @@ on:
   push:
     branches:
       - main
-      - retrieval-stage-eval
     paths:
       - 'retrieval-stage-eval/**'
       - 'data_sources/beir-benchmark-subsets.json'
@@ -29,8 +29,7 @@ concurrency:
 
 env:
   TORCH_VERSION: '2.15.0'
-  FULL: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/retrieval-stage-eval') }}
-  UNPINNED: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/retrieval-stage-eval') && '--allow-unpinned' || '' }}
+  FULL: ${{ github.event_name == 'workflow_dispatch' }}
 
 jobs:
   checks:
@@ -109,7 +108,7 @@ jobs:
           python -m pip install -r requirements.txt
       - &fetch
         name: Fetch and check the dataset
-        run: python fetch.py --dataset ${{ matrix.dataset }} $UNPINNED
+        run: python fetch.py --dataset ${{ matrix.dataset }}
       - name: Encode one shard of the corpus
         run: python stage.py encode --dataset ${{ matrix.dataset }} --encoder ${{ matrix.encoder }} --shard ${{ matrix.shard }}
       - uses: actions/upload-artifact@v4

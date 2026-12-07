@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, and cite BEIR and the original dataset papers."
+title: "Retrieval measured on its own: BM25, dense, hybrid and reranked retrieval on five BEIR test sets"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/retrieval-stage-eval"
+references:
+  - type: conference-paper
+    title: "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models"
+    authors:
+      - family-names: Thakur
+        given-names: Nandan
+      - family-names: Reimers
+        given-names: Nils
+      - family-names: Rücklé
+        given-names: Andreas
+      - family-names: Srivastava
+        given-names: Abhishek
+      - family-names: Gurevych
+        given-names: Iryna
+    year: 2021
+    conference:
+      name: "NeurIPS 2021 Datasets and Benchmarks Track"
+    url: "https://arxiv.org/abs/2104.08663"
+  - type: conference-paper
+    title: "Reciprocal rank fusion outperforms Condorcet and individual rank learning methods"
+    authors:
+      - family-names: Cormack
+        given-names: Gordon V.
+      - family-names: Clarke
+        given-names: Charles L. A.
+      - family-names: Büttcher
+        given-names: Stefan
+    year: 2009
+    conference:
+      name: "SIGIR 2009"
+    doi: "10.1145/1571941.1572114"

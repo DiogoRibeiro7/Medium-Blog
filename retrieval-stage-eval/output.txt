@@ -1,0 +1,165 @@
+Retrieval measured on its own: five BEIR test sets, eight retrievers
+==============================================================================
+
+Models (revision pinned per run)
+  BAAI/bge-base-en-v1.5 @ a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+  BAAI/bge-small-en-v1.5 @ 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+  cross-encoder/ms-marco-MiniLM-L6-v2 @ 233902d25c440f23af6f7d6e94d2946bac0bee0a
+  sentence-transformers/all-MiniLM-L6-v2 @ 1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Packages: PyStemmer 3.1.0, bm25s 0.3.17, huggingface-hub 2.6.0, numpy 2.5.5, scipy 1.18.1, sentence-transformers 6.3.0, torch 2.15.0+cpu, transformers 5.26.0
+BM25: {'k1': 0.9, 'b': 0.4, 'method': 'lucene', 'stopwords': 'en', 'stemmer': 'english'}; fusion: RRF k = 60; depth 100; rerank depth 50; bootstrap 10,000 resamples over queries
+
+1. Datasets (test split, queries with at least one relevant document)
+  SciFact      5,183 documents    300 queries  1.13 relevant per query  graded=False
+  NFCorpus     3,633 documents    323 queries  38.19 relevant per query  graded=True
+  ArguAna      8,674 documents  1,406 queries  1.00 relevant per query  graded=False
+  SCIDOCS     25,657 documents  1,000 queries  4.93 relevant per query  graded=False
+  FiQA-2018   57,638 documents    648 queries  2.63 relevant per query  graded=False
+  3,677 queries in all
+
+2. Mean per query: nDCG@10 / recall@10 / recall@100 / no relevant document in the top 10
+  SciFact
+    bm25              0.676  0.801  0.913   18.0%
+    dense-minilm      0.645  0.783  0.925   20.7%
+    dense-bge-small   0.701  0.828  0.950   16.0%
+    dense-bge-base    0.737  0.870  0.970   12.0%
+    hybrid-minilm     0.718  0.849  0.948   14.0%
+    hybrid-bge-small  0.725  0.861  0.968   12.7%
+    hybrid-bge-base   0.735  0.863  0.973   12.3%
+    rerank            0.684  0.809  0.973   17.7%
+    best by nDCG@10: dense-bge-base
+  NFCorpus
+    bm25              0.318  0.145  0.246   32.2%
+    dense-minilm      0.317  0.155  0.311   31.0%
+    dense-bge-small   0.344  0.163  0.297   29.4%
+    dense-bge-base    0.376  0.181  0.338   25.1%
+    hybrid-minilm     0.353  0.170  0.321   27.6%
+    hybrid-bge-small  0.360  0.171  0.308   27.2%
+    hybrid-bge-base   0.369  0.180  0.336   26.3%
+    rerank            0.359  0.170  0.336   26.6%
+    best by nDCG@10: dense-bge-base
+  ArguAna
+    bm25              0.409  0.676  0.938   32.4%
+    dense-minilm      0.504  0.790  0.977   21.0%
+    dense-bge-small   0.605  0.856  0.986   14.4%
+    dense-bge-base    0.635  0.886  0.991   11.4%
+    hybrid-minilm     0.497  0.794  0.982   20.6%
+    hybrid-bge-small  0.542  0.836  0.986   16.4%
+    hybrid-bge-base   0.563  0.844  0.988   15.6%
+    rerank            0.474  0.764  0.988   23.6%
+    best by nDCG@10: dense-bge-base
+  SCIDOCS
+    bm25              0.151  0.158  0.349   51.8%
+    dense-minilm      0.216  0.231  0.510   36.1%
+    dense-bge-small   0.204  0.214  0.456   40.1%
+    dense-bge-base    0.217  0.229  0.491   37.7%
+    hybrid-minilm     0.198  0.209  0.478   41.4%
+    hybrid-bge-small  0.191  0.200  0.443   41.1%
+    hybrid-bge-base   0.194  0.203  0.465   41.6%
+    rerank            0.173  0.183  0.465   46.4%
+    best by nDCG@10: dense-bge-base
+  FiQA-2018
+    bm25              0.238  0.300  0.538   52.0%
+    dense-minilm      0.369  0.441  0.706   34.3%
+    dense-bge-small   0.391  0.449  0.683   34.3%
+    dense-bge-base    0.401  0.478  0.736   30.2%
+    hybrid-minilm     0.371  0.452  0.703   33.0%
+    hybrid-bge-small  0.362  0.437  0.688   35.2%
+    hybrid-bge-base   0.364  0.442  0.710   34.4%
+    rerank            0.368  0.441  0.710   35.2%
+    best by nDCG@10: dense-bge-base
+  Unweighted mean over the five datasets (nDCG@10): dense-bge-base 0.473, dense-bge-small 0.449, hybrid-bge-base 0.445, hybrid-bge-small 0.436, hybrid-minilm 0.427, rerank 0.412, dense-minilm 0.410, bm25 0.358
+
+3. The ceiling retrieval sets on any answer
+  SciFact    best system misses 12.0%; no system of the eight finds a relevant document in its top 10 for 5.0%; best system has one at ranks 11-100 for 9.0%
+  NFCorpus   best system misses 25.1%; no system of the eight finds a relevant document in its top 10 for 18.6%; best system has one at ranks 11-100 for 12.4%
+  ArguAna    best system misses 11.4%; no system of the eight finds a relevant document in its top 10 for 4.1%; best system has one at ranks 11-100 for 10.5%
+  SCIDOCS    best system misses 37.7%; no system of the eight finds a relevant document in its top 10 for 21.4%; best system has one at ranks 11-100 for 28.1%
+  FiQA-2018  best system misses 30.2%; no system of the eight finds a relevant document in its top 10 for 17.4%; best system has one at ranks 11-100 for 18.5%
+  If a reader answers correctly with probability a when a relevant document is in the top 10 and
+  never otherwise (an assumption), end-to-end accuracy is a x hit@10 and the share of wrong answers
+  due to retrieval is (1 - hit) / (1 - a x hit):
+    SciFact    hit@10 0.880: a = 0.7: end-to-end 0.616, retrieval share 31.2%, a = 0.8: end-to-end 0.704, retrieval share 40.5%, a = 0.9: end-to-end 0.792, retrieval share 57.7%
+    NFCorpus   hit@10 0.749: a = 0.7: end-to-end 0.524, retrieval share 52.7%, a = 0.8: end-to-end 0.599, retrieval share 62.6%, a = 0.9: end-to-end 0.674, retrieval share 77.0%
+    ArguAna    hit@10 0.886: a = 0.7: end-to-end 0.620, retrieval share 30.0%, a = 0.8: end-to-end 0.709, retrieval share 39.1%, a = 0.9: end-to-end 0.798, retrieval share 56.2%
+    SCIDOCS    hit@10 0.623: a = 0.7: end-to-end 0.436, retrieval share 66.9%, a = 0.8: end-to-end 0.498, retrieval share 75.2%, a = 0.9: end-to-end 0.561, retrieval share 85.8%
+    FiQA-2018  hit@10 0.698: a = 0.7: end-to-end 0.488, retrieval share 59.1%, a = 0.8: end-to-end 0.558, retrieval share 68.4%, a = 0.9: end-to-end 0.628, retrieval share 81.3%
+
+4. Paired differences in nDCG@10, bootstrap over queries (95% interval, p, minimum detectable difference)
+  best dense encoder vs BM25  (dense-bge-base - bm25)
+    SciFact    +0.0605  [+0.0249, +0.0965]  p = 0.0009  MDD 0.0518  n = 300
+    NFCorpus   +0.0582  [+0.0377, +0.0793]  p = 0.0000  MDD 0.0291  n = 323
+    ArguAna    +0.2258  [+0.2067, +0.2446]  p = 0.0000  MDD 0.0272  n = 1406
+    SCIDOCS    +0.0668  [+0.0560, +0.0774]  p = 0.0000  MDD 0.0154  n = 1000
+    FiQA-2018  +0.1621  [+0.1381, +0.1863]  p = 0.0000  MDD 0.0347  n = 648
+    interval excludes zero in 5 of 5 datasets
+  hybrid vs its dense half  (hybrid-bge-base - dense-bge-base)
+    SciFact    -0.0017  [-0.0263, +0.0224]  p = 0.8832  MDD 0.0344  n = 300   (interval includes 0)
+    NFCorpus   -0.0071  [-0.0200, +0.0057]  p = 0.2604  MDD 0.0182  n = 323   (interval includes 0)
+    ArguAna    -0.0716  [-0.0860, -0.0572]  p = 0.0000  MDD 0.0210  n = 1406
+    SCIDOCS    -0.0233  [-0.0309, -0.0152]  p = 0.0000  MDD 0.0112  n = 1000
+    FiQA-2018  -0.0364  [-0.0551, -0.0186]  p = 0.0000  MDD 0.0262  n = 648
+    interval excludes zero in 3 of 5 datasets
+  hybrid vs BM25  (hybrid-bge-base - bm25)
+    SciFact    +0.0588  [+0.0357, +0.0820]  p = 0.0000  MDD 0.0331  n = 300
+    NFCorpus   +0.0510  [+0.0376, +0.0656]  p = 0.0000  MDD 0.0202  n = 323
+    ArguAna    +0.1542  [+0.1436, +0.1652]  p = 0.0000  MDD 0.0158  n = 1406
+    SCIDOCS    +0.0435  [+0.0373, +0.0499]  p = 0.0000  MDD 0.0090  n = 1000
+    FiQA-2018  +0.1257  [+0.1095, +0.1419]  p = 0.0000  MDD 0.0232  n = 648
+    interval excludes zero in 5 of 5 datasets
+  cross-encoder rerank vs hybrid  (rerank - hybrid-bge-base)
+    SciFact    -0.0509  [-0.0802, -0.0224]  p = 0.0005  MDD 0.0418  n = 300
+    NFCorpus   -0.0100  [-0.0245, +0.0037]  p = 0.1669  MDD 0.0199  n = 323   (interval includes 0)
+    ArguAna    -0.0894  [-0.1077, -0.0707]  p = 0.0000  MDD 0.0268  n = 1406
+    SCIDOCS    -0.0214  [-0.0285, -0.0143]  p = 0.0000  MDD 0.0100  n = 1000
+    FiQA-2018  +0.0039  [-0.0138, +0.0211]  p = 0.6593  MDD 0.0246  n = 648   (interval includes 0)
+    interval excludes zero in 3 of 5 datasets
+  bge-base vs bge-small  (dense-bge-base - dense-bge-small)
+    SciFact    +0.0362  [+0.0125, +0.0598]  p = 0.0018  MDD 0.0335  n = 300
+    NFCorpus   +0.0320  [+0.0181, +0.0464]  p = 0.0000  MDD 0.0205  n = 323
+    ArguAna    +0.0301  [+0.0166, +0.0437]  p = 0.0000  MDD 0.0192  n = 1406
+    SCIDOCS    +0.0138  [+0.0064, +0.0209]  p = 0.0002  MDD 0.0105  n = 1000
+    FiQA-2018  +0.0093  [-0.0064, +0.0248]  p = 0.2351  MDD 0.0220  n = 648   (interval includes 0)
+    interval excludes zero in 4 of 5 datasets
+  bge-small vs MiniLM  (dense-bge-small - dense-minilm)
+    SciFact    +0.0554  [+0.0291, +0.0817]  p = 0.0000  MDD 0.0385  n = 300
+    NFCorpus   +0.0275  [+0.0126, +0.0430]  p = 0.0003  MDD 0.0213  n = 323
+    ArguAna    +0.1009  [+0.0840, +0.1175]  p = 0.0000  MDD 0.0241  n = 1406
+    SCIDOCS    -0.0129  [-0.0214, -0.0043]  p = 0.0031  MDD 0.0123  n = 1000
+    FiQA-2018  +0.0226  [+0.0043, +0.0407]  p = 0.0139  MDD 0.0259  n = 648
+    interval excludes zero in 5 of 5 datasets
+
+5. Is the top system distinguishable from the runner-up? (nDCG@10)
+    SciFact    dense-bge-base over hybrid-bge-base: +0.0017 [-0.0222, +0.0256]; not separable from the top: hybrid-bge-base, hybrid-bge-small, hybrid-minilm
+    NFCorpus   dense-bge-base over hybrid-bge-base: +0.0071 [-0.0055, +0.0198]; not separable from the top: hybrid-bge-base
+    ArguAna    dense-bge-base over dense-bge-small: +0.0301 [+0.0164, +0.0436]; not separable from the top: none
+    SCIDOCS    dense-bge-base over dense-minilm: +0.0009 [-0.0079, +0.0097]; not separable from the top: dense-minilm
+    FiQA-2018  dense-bge-base over dense-bge-small: +0.0093 [-0.0062, +0.0247]; not separable from the top: dense-bge-small
+
+6. Misses at 10: BM25 against bge-base, and what the hybrid recovers
+    SciFact    both  236  BM25 only   10  dense only   28  neither   26  (n = 300); hybrid finds 63.2% of the one-sided queries, loses 0 both found
+    NFCorpus   both  211  BM25 only    8  dense only   31  neither   73  (n = 323); hybrid finds 64.1% of the one-sided queries, loses 0 both found
+    ArguAna    both  914  BM25 only   36  dense only  332  neither  124  (n = 1406); hybrid finds 70.1% of the one-sided queries, loses 0 both found
+    SCIDOCS    both  429  BM25 only   53  dense only  194  neither  324  (n = 1000); hybrid finds 59.9% of the one-sided queries, loses 6 both found
+    FiQA-2018  both  281  BM25 only   30  dense only  171  neither  166  (n = 648); hybrid finds 66.2% of the one-sided queries, loses 2 both found
+
+7. Miss rate at 10 by kind of query (BM25 / bge-base / hybrid)
+    SciFact: with a digit (n=114) 18.4% / 10.5% / 12.3%; no digit (n=186) 17.7% / 12.9% / 12.4%; rarest-term quartile (n=107) 14.0% / 12.1% / 11.2%; other quartiles (n=193) 20.2% / 11.9% / 13.0%
+    NFCorpus: with a digit (n=6) 33.3% / 33.3% / 16.7%; no digit (n=317) 32.2% / 24.9% / 26.5%; rarest-term quartile (n=87) 36.8% / 29.9% / 33.3%; other quartiles (n=236) 30.5% / 23.3% / 23.7%
+    ArguAna: with a digit (n=1179) 31.8% / 10.9% / 14.9%; no digit (n=227) 35.7% / 14.1% / 18.9%; rarest-term quartile (n=844) 32.5% / 11.4% / 15.4%; other quartiles (n=562) 32.4% / 11.4% / 15.8%
+    SCIDOCS: with a digit (n=61) 49.2% / 31.1% / 39.3%; no digit (n=939) 52.0% / 38.1% / 41.7%; rarest-term quartile (n=250) 43.2% / 33.2% / 34.8%; other quartiles (n=750) 54.7% / 39.2% / 43.9%
+    FiQA-2018: with a digit (n=73) 50.7% / 26.0% / 37.0%; no digit (n=575) 52.2% / 30.8% / 34.1%; rarest-term quartile (n=162) 46.3% / 26.5% / 33.3%; other quartiles (n=486) 53.9% / 31.5% / 34.8%
+    Pooled over the five datasets (each query once):
+      with a digit         n =  1433: BM25 32.4%, bge-base 12.6%, hybrid 16.9%; dense - BM25 -19.9 points [-22.3, -17.7]
+      no digit             n =  2244: BM25 44.7%, bge-base 29.9%, hybrid 32.9%; dense - BM25 -14.9 points [-16.9, -12.9]
+      rarest-term quartile n =  1450: BM25 34.8%, bge-base 18.0%, hybrid 21.5%; dense - BM25 -16.8 points [-19.0, -14.5]
+      other quartiles      n =  2227: BM25 43.3%, bge-base 26.4%, hybrid 30.0%; dense - BM25 -16.9 points [-18.8, -14.9]
+
+8. CPU time on a GitHub-hosted runner (seconds)
+    SciFact    bm25 1, dense-bge-base 1,520, dense-bge-small 238, dense-minilm 131, rerank 643  (4 CPUs)
+    NFCorpus   bm25 1, dense-bge-base 942, dense-bge-small 318, dense-minilm 186, rerank 444  (4 CPUs)
+    ArguAna    bm25 2, dense-bge-base 2,346, dense-bge-small 404, dense-minilm 324, rerank 2,670  (4 CPUs)
+    SCIDOCS    bm25 3, dense-bge-base 5,560, dense-bge-small 1,812, dense-minilm 1,101, rerank 1,344  (4 CPUs)
+    FiQA-2018  bm25 7, dense-bge-base 8,538, dense-bge-small 1,985, dense-minilm 1,526, rerank 1,125  (4 CPUs)
+
+Wrote results/summary.json
