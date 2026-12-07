@@ -9,7 +9,6 @@ on:
   push:
     branches:
       - main
-      - queue-competing-risks
     paths:
       - 'queue-competing-risks/**'
       - 'data_sources/queue-competing-risks.json'

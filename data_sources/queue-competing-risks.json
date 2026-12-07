@@ -3,7 +3,7 @@
  "dataset": "queue-competing-risks-sources",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "40f163672014d9c28575663a048abad12e1ce080",
  "record": [
   "external/lbnl-queued-up-interconnection-queues/metadata.yaml",
   "external/desnz-renewable-energy-planning-database/metadata.yaml",
@@ -13,7 +13,7 @@
  "folder": "queue-competing-risks",
  "target": "queue-competing-risks/.cache",
  "retrieved": "2026-12-07",
- "note": "The LBNL data file and the REPD are read from their publishers, pinned by size and SHA-256. The NESO TEC register changes twice a week and keeps no history, so the copy of 4 December 2026 is read from the data registry (dataset neso-tec-register-2026-12-04, at the commit that stored it, which the registry's merge keeps), with NESO's URL as source_url. commit is null until the registry pull request that adds these records is merged.",
+ "note": "The LBNL data file and the REPD are read from their publishers, pinned by size and SHA-256. The NESO TEC register changes twice a week and keeps no history, so the copy of 4 December 2026 is read from the data registry (dataset neso-tec-register-2026-12-04, at the registry's main commit that merged it), with NESO's URL as source_url.",
  "consumers": [
   "queue-competing-risks/fetch.py"
  ],
@@ -34,7 +34,7 @@
   },
   {
    "path": "neso/tec-register-2026-12-04.csv",
-   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a47f8b039719f2d2335b02215b1621aa721dcaa4/datasets/neso-tec-register-2026-12-04/raw/neso/tec-register-2026-12-04.csv",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/40f163672014d9c28575663a048abad12e1ce080/datasets/neso-tec-register-2026-12-04/raw/neso/tec-register-2026-12-04.csv",
    "source_url": "https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-04-december-2026.csv",
    "bytes": 418630,
    "sha256": "92d521246b5b678f9c71e7ae6d3a423b42c107597f665f6390c007fc2254e247",
