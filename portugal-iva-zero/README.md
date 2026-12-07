@@ -33,7 +33,9 @@ python -m pytest -q tests
 
 ## Data
 
-`fetch.py` downloads `prc_hicp_midx`, `prc_hicp_cind` and `prc_hicp_inw` for the 27 member states (food codes and the all-items index, from 2018) through `.github/workflows/portugal-iva-zero-data.yml`, which commits the snapshot; `data/fetch_log.txt` records each request. The old ECOICOP subclasses end in December 2025, when the HICP moved to a new classification. The budget-survey tables (`hbs_str_t223`, `hbs_exp_t133`), resident household consumption (`nama_10_gdp`) and INE's mean expenditure per household are copied from *portugal-household-spending*.
+`fetch.py` downloads `prc_hicp_midx`, `prc_hicp_cind` and `prc_hicp_inw` for the 27 member states (food codes and the all-items index, from 2018); `data/fetch_log.txt` records each request. Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/26a702c7091c368f3748f0f8015aaf7188c76d9f/.github/workflows/portugal-iva-zero-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+The old ECOICOP subclasses end in December 2025, when the HICP moved to a new classification. The budget-survey tables (`hbs_str_t223`, `hbs_exp_t133`), resident household consumption (`nama_10_gdp`) and INE's mean expenditure per household are copied from *portugal-household-spending*.
 
 Policy dates and figures used in the code: announcement 24 March 2023; in force 18 April 2023 to 4 January 2024; end announced 10 October 2023 with the 2024 budget proposal (the end date later moved from 31 December to 4 January); vegetable oils returned at the 13% intermediate rate; 4,149,096 private households (Census 2021); government cost estimate of about 550 million euros (410 million to October plus 140 million for the extension, as reported in the press).
 
