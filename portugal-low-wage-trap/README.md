@@ -1,6 +1,6 @@
 # The low-wage trap: Portugal's incomplete convergence
 
-Status: reproducible descriptive and lagged-association evidence. Initial verified pilot: PR #899, run 47718258449; verified capital extension: PR #902, run 47720585194, artifact 16017592065. New dynamic results were calculated locally from that verified capital panel and are checked by CI. Not causal estimates.
+Status: completed descriptive and conditional-association investigation; all numerical layers reproduced by CI. See [the publication evidence register](PUBLICATION_EVIDENCE.md) and [the reviewed snapshot manifest](publication_evidence.sha256). Causal identification is outside this study.
 
 ## Question and hypotheses
 
@@ -154,20 +154,32 @@ From 2000 to 2024, independently computed from the pinned Eurostat cubes:
 
 The direct endpoint method yields 6.97 pp within and 13.62 pp reallocation for Portugal, versus 84.94 pp and 9.44 pp for Poland. Portugal's weak within-sector contribution is not just a result of changing broad industry weights. Manufacturing contributes 6.80 pp within for Portugal and 27.06 pp for Poland in the annual method; Portugal's manufacturing hours-share change contributes −5.69 pp. The large real-estate offset in Portugal (−7.47 pp within, +9.15 pp reallocation) illustrates the dependence of these allocations on capital-intensive activities and imputed rents. Do not equate GVA per hour with pure labour efficiency or reallocation with actual transitions of workers. Relative price weights, reference-year dependence, industry aggregation and the residual constrain interpretation. The accounting identity does not identify a causal effect of cheap labour.
 
-The committed `sector_decomposition_output.txt` was independently calculated from the pinned registry source responses. CI reproduces it with the Python implementation, checks five known-answer tests, and uploads summary, sector contributions, closure diagnostics and two new dual-medium figures. The Python reproduction and rendered files must pass CI before the new layer is treated as fully verified.
+The committed `sector_decomposition_output.txt` was independently calculated from the pinned registry source responses. CI reproduces it with the Python implementation, checks five known-answer tests, and uploads summary, sector contributions, closure diagnostics and two new dual-medium figures. The Python reproduction passed all checks in PR #926, workflow 47875385916. The reviewed artifact is pinned in the publication manifest.
 
 | Figure | Content |
 | --- | --- |
 | fig11_sector_decomposition | Within-industry, reallocation and chain-link residual contributions |
 | fig12_sector_contributions | All 20 sector contributions in Portugal and Poland |
 
+## Reviewed publication snapshot
+
+[PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md) records the verified claims and limitations. The durable snapshot consists of 18 derived evidence files under `results/`, 12 PNGs under `publication_figures/`, and 12 independently typeset PDFs under `print_figures/`. The `publication_evidence.sha256` manifest maps the exact artifact members to their permanent destinations through `publication_snapshot.py`. The promotion workflow copies only these reviewed bytes from the verified artifact; it does not refresh inputs, regenerate a figure, or change results.
+
+Verify the permanent files from a clean checkout:
+
+```bash
+python portugal-low-wage-trap/publication_snapshot.py --verify
+```
+
+For regenerated figures without overwriting the archival files, set `BOOKFIG_OUTPUT_ROOT` to an independent writable directory. For example, `BOOKFIG_OUTPUT_ROOT=portugal-low-wage-trap/pilot_results/rendered python portugal-low-wage-trap/figures.py` (similarly with `BOOKFIG_MEDIA=print` and the other figure scripts). The default output remains compatible with the book figure builder. PDFs carry render-time metadata, so rerendered PDF bytes need not equal the original reviewed PDFs. CI checks the stored hashes before analysis and figure regeneration; source and numerical checks remain in force.
+
 ## Remaining evidence and editorial tasks
 
 1. Direct skilled-emigration data remain unavailable in the current contracts. Limit the Japan comparison to the verified study horizon; do not infer pre-1995 history from current PPP values.
 2. Treat firm-level wage shocks, patent quality, ownership, technology adoption and skilled emigration as limitations unless comparable, licensed evidence is already available. No further source acquisition is required for the descriptive manuscript.
-3. Verify the sector-decomposition CI and review the publication figures. Consolidate the reproduced evidence into a final evidence register.
+3. Pin the final companion tag after the reviewed snapshot merges; register the implemented canonical consumers and retire any temporary adoption exemptions.
 4. Distinguish the existing retrospective conditional associations from causal identification. A minimum-wage event study would require predetermined exposure and credible comparison groups; treat it as future research rather than a prerequisite for the descriptive article.
-5. Produce verified output.txt, results, figures for Medium and print, literature audit, and a 5,000+ word British English manuscript in the private editorial repository. Pin its companion version tag only after verified outputs are committed and merged.
+5. Write the 5,000+ word British English manuscript in the private editorial repository with verified literature citations and the pinned companion tag. No further empirical expansion is required.
 
 ## Literature to examine
 
