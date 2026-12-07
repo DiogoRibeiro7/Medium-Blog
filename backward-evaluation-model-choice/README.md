@@ -40,6 +40,8 @@ set: the 25 electricity-load series and 304 Wikipedia articles of `../backward-e
 | `a96d047` | results, committed by the compute workflow |
 | `3a479ab` | figures, exploratory follow-up (`post.py`) and this README |
 
+The one-time availability probe workflow has been retired; its [original configuration](https://github.com/DiogoRibeiro7/Medium-Blog/blob/71e30771a966a33eebcc233e0348cba19703680b/.github/workflows/backward-evaluation-model-choice-probe.yml) remains in Git history. The committed probe script and logs are retained as pre-registration evidence and should not be overwritten by a fresh availability check. The data and reproducibility workflows remain available.
+
 ## Files
 
 - `PREREGISTRATION.md`: hypotheses H1–H3, data and inclusion rules, candidates, procedures, verdict

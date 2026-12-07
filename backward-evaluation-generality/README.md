@@ -23,6 +23,8 @@ Holt–Winters and LightGBM, each with Gaussian and Student-t predictive distrib
 | `78ea08e` | compute workflow fix (its first run computed every shard but failed at the final `git pull`); figures script |
 | `4773e5c` | results and figures, committed by the compute workflow |
 
+The one-time availability probe workflow has been retired; its [original configuration](https://github.com/DiogoRibeiro7/Medium-Blog/blob/71e30771a966a33eebcc233e0348cba19703680b/.github/workflows/backward-evaluation-generality-probe.yml) remains in Git history. The committed probe script and logs are retained as pre-registration evidence and should not be overwritten by a fresh availability check. The data and reproducibility workflows remain available.
+
 ## Files
 
 - `PREREGISTRATION.md`: the findings F1–F3, the data and inclusion rules, models, settings, verdict
