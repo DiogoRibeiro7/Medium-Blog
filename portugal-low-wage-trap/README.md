@@ -1,6 +1,6 @@
 # The low-wage trap: Portugal's incomplete convergence
 
-Status: research design and descriptive pilot; not a publishable result or a causal estimate.
+Status: reproducible descriptive evidence from the verified pilot (PR #899, workflow run 47718258449). Not a causal estimate.
 
 ## Question and hypotheses
 
@@ -23,6 +23,31 @@ The registry catalogue and original pinned JSON responses were inspected. No pri
 Annual observations, 1995–2025 inclusive, only where observed. Do not silently fill missing values. Report provisional/break flags where present. WDI real GDP per resident (constant 2015 USD divided by population) is used for within-country growth, rebased to 1995. Current PPP GDP per resident is used only for same-year level comparisons, not temporal real growth. For Europe, use fixed EU27 (2020) relative GDP per resident, actual individual consumption and GDP per hour and per worker. Relative PPS index changes describe the gap to a moving benchmark, not real GDP growth. Use no currency-exchange-rate series to infer real living standards. Benchmark years 1995, 2000, 2007, 2013, 2019, 2024, 2025; keep full annual observations.
 
 Sector pilot: total economy and NACE sections C, F, G, I, J, M, N. Compensation per employee-hour = D1 / employee hours. Real GVA per hour = chain-linked GVA / all-worker hours. Real compensation in 2015 consumption prices uses all-items HICP; it is not purchasing-power-adjusted cross-country pay. Compensation includes employer contributions, not take-home salary. Compensation / nominal GVA is an unadjusted employee share, not total labour income. Do not sum chain-linked sector levels, and do not confuse gross output with value added. Use this layer to compare within-industry trends and identify coverage gaps, not to infer the causal direction of wages and productivity.
+
+## Descriptive results
+
+The initial workflow successfully resolved 34 canonical files and produced 217 international country-years, 186 European country/aggregate-years and 1,488 country/aggregate-industry-years. No upstream source was queried. Eighty sector rows have missing real compensation (retained, not imputed).
+
+[output.txt](output.txt) is generated from those verified panels, with a byte-for-byte CI comparison. The main wage endpoint is 2024; the 2025 EU-relative results retain the provider's provisional flags.
+
+- Portugal's GDP per person relative to EU27 moved from 80.9 in 1995 to 82.3 in 2024 (81.4 in provisional 2025). Its hourly productivity moved from 68.3 to 68.0 (66.7 in provisional 2025).
+- Poland's GDP per person rose from 43.7 to 78.3 (81.1 in 2025), and GDP per hour from 39.3 to 66.1 (68.4 in provisional 2025).
+- Real GDP per person increased by 43.3% in Portugal, 217.4% in Poland and 24.5% in Japan from 1995 to 2024. Current PPP ratios to the US are cross-sectional level measures, not those growth rates.
+- From 2000 to 2024, real compensation per employee-hour increased by 17.1% in Portugal and 70.0% in Poland, while real GVA per all-worker hour increased by 21.9% and 100.7%, respectively. Czechia provides an important counterexample to a universal pay-lag claim: its real compensation grew 133.4% against 65.2% hourly output growth.
+- Portuguese compensation in nominal EUR per employee-hour was 37.2% of Germany's economy-wide in 2024 and 28.6% in manufacturing. These are nominal employer compensation comparisons, not take-home pay or household purchasing power.
+
+Sector results are descriptive comparisons of the same broad NACE sections. They do not hold occupation, education, firm size, capital intensity or detailed product composition constant. They establish that the broad sector wage differences are not explained by the shares of those sectors alone, but do not identify their causes. HICP-deflated pay and chain-linked GVA use different deflators and employment denominators, so a growth gap is not by itself a measure of labour's share of income.
+
+The four figure scripts produce:
+
+| Figure | Content |
+| --- | --- |
+| fig1_eu_convergence | European GDP per head and hourly productivity relative to EU27 |
+| fig2_international_trajectories | Real per-head growth and same-year current PPP levels relative to US |
+| fig3_matched_industries | Real pay and productivity growth in Portugal and Poland |
+| fig4_nominal_compensation | Same-industry nominal hourly compensation relative to Germany |
+
+Medium PNG and independently sized print PDF versions are generated and checked in CI, then uploaded with the pilot results. The actual generated images will be pinned for the manuscript after review. Sources: Eurostat; World Bank WDI.
 
 ## Next empirical layers (not yet implemented)
 
@@ -51,7 +76,11 @@ From the repository root, with the shared platform runtime installed and configu
 ```bash
 python scripts/research_data.py portugal-low-wage-trap --backend offline
 python portugal-low-wage-trap/baseline.py
+python portugal-low-wage-trap/analysis.py
+python -m pip install -r portugal-low-wage-trap/requirements.txt
+python portugal-low-wage-trap/figures.py
+BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
 python -m unittest discover -s portugal-low-wage-trap/tests -v
 ```
 
-Use `--backend r2` to populate the shared cache if authorized, or `--backend registry` for explicitly selected public reproduction. CI runs the synthetic tests and produces the pilot CSVs as an artifact; no numerical output is represented as verified or committed before that run. Source: World Bank, World Development Indicators; Eurostat. Retain the original provider attribution and source contracts.
+Use `--backend r2` to populate the shared cache if authorized, or `--backend registry` for explicitly selected public reproduction. CI runs the synthetic tests, regenerates the verified pilot panels, compares the committed descriptive report, and uploads the rendered figures. Source: World Bank, World Development Indicators; Eurostat. Retain the original provider attribution and source contracts.

@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Install plotting dependencies
+        run: python -m pip install -r portugal-low-wage-trap/requirements.txt
       - name: Known-answer tests
         run: python -m unittest discover -s portugal-low-wage-trap/tests -v
       - name: Resolve canonical data with explicit public registry transport
@@ -39,8 +41,24 @@ jobs:
           python scripts/research_data.py portugal-low-wage-trap --backend registry > portugal-low-wage-trap/pilot_results/provenance.json
       - name: Produce descriptive panels
         run: python portugal-low-wage-trap/baseline.py
+      - name: Reproduce committed descriptive evidence
+        run: |
+          python portugal-low-wage-trap/analysis.py > "$RUNNER_TEMP/low-wage-output.txt"
+          diff -u portugal-low-wage-trap/output.txt "$RUNNER_TEMP/low-wage-output.txt"
+      - name: Render publication and print figures
+        run: |
+          python portugal-low-wage-trap/figures.py
+          BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
+          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation; do
+            test -s "portugal-low-wage-trap/publication_figures/$name.png"
+            test -s "portugal-low-wage-trap/print_figures/$name.pdf"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: portugal-low-wage-trap-pilot
-          path: portugal-low-wage-trap/pilot_results/
+          path: |
+            portugal-low-wage-trap/pilot_results/
+            portugal-low-wage-trap/output.txt
+            portugal-low-wage-trap/publication_figures/
+            portugal-low-wage-trap/print_figures/
           if-no-files-found: error
