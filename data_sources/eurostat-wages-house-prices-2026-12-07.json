@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-wages-house-prices-2026-12-07",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "3daecd518a6e9e8bfdefeb4ce2a32504ba5178d5",
+  "record": "datasets/eurostat-wages-house-prices-2026-12-07/metadata.yaml",
+  "folder": "engel-curves-basic-needs",
+  "target": "engel-curves-basic-needs/data/eurostat-wages-house-prices-2026-12-07",
+  "retrieved": "2026-12-07",
+  "note": "Three Eurostat API responses (net earnings of a single worker at 50%, 67% and 100% of the average wage, statutory minimum wages, house price index), stored in the data registry and read at a fixed commit. Net earnings have a compiler break in 2024 (OECD to JRC), so growth is never computed across 2023 and 2024.",
+  "files": [
+    {
+      "path": "raw/earn_nt_net.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3daecd518a6e9e8bfdefeb4ce2a32504ba5178d5/datasets/eurostat-wages-house-prices-2026-12-07/raw/earn_nt_net.json",
+      "bytes": 99677,
+      "sha256": "5ed8b96aa30aa556995f52166c1ffe4b64fdf9cd77123ca289a06f1d45543f0f",
+      "source_updated": "2026-11-10T11:00:00+0100"
+    },
+    {
+      "path": "raw/earn_mw_cur.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3daecd518a6e9e8bfdefeb4ce2a32504ba5178d5/datasets/eurostat-wages-house-prices-2026-12-07/raw/earn_mw_cur.json",
+      "bytes": 55524,
+      "sha256": "8e6c490ed80e00194b4aa968208aa29e4688e1147a035343bcac78bcd8710e5e",
+      "source_updated": "2026-07-31T11:00:00+0200"
+    },
+    {
+      "path": "raw/prc_hpi_a.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/3daecd518a6e9e8bfdefeb4ce2a32504ba5178d5/datasets/eurostat-wages-house-prices-2026-12-07/raw/prc_hpi_a.json",
+      "bytes": 11218,
+      "sha256": "b0456e7758856ef725ddb56e44e79e76a3cf6f0d002ecb9c0ea3c11a0ab059c1",
+      "source_updated": "2026-10-01T11:00:00+0200"
+    }
+  ]
+}

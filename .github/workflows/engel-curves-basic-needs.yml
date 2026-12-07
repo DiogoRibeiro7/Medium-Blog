@@ -6,6 +6,7 @@ on:
       - 'engel-curves-basic-needs/**'
       - 'data_sources/eurostat-engel-basic-needs-2026-12-06.json'
       - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/eurostat-wages-house-prices-2026-12-07.json'
       - '.github/workflows/engel-curves-basic-needs.yml'
   push:
     branches:
@@ -14,6 +15,7 @@ on:
       - 'engel-curves-basic-needs/**'
       - 'data_sources/eurostat-engel-basic-needs-2026-12-06.json'
       - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/eurostat-wages-house-prices-2026-12-07.json'
       - '.github/workflows/engel-curves-basic-needs.yml'
   workflow_dispatch:
 
@@ -66,6 +68,6 @@ jobs:
       - name: Check every figure is drawn
         run: |
           python figures.py
-          for f in fig1_engel_curves fig2_shifts fig3_poorest_fifth_paths fig4_multiplier fig5_rent_quantity_price fig6_poverty_ranks fig7_deprivation_items; do
+          for f in fig1_engel_curves fig2_shifts fig3_poorest_fifth_paths fig4_multiplier fig5_rent_quantity_price fig6_poverty_ranks fig7_deprivation_items fig8_wage_paths fig9_wage_countries; do
             test -s "publication_figures/$f.png"
           done

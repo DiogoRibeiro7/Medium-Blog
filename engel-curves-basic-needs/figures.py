@@ -1,4 +1,4 @@
-"""Draw the seven figures from results/ into publication_figures/, numbered as in the article.
+"""Draw the nine figures from results/ into publication_figures/, numbered as in the article.
 
     python figures.py
 
@@ -17,12 +17,19 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib.ticker import NullFormatter  # noqa: E402
+from matplotlib.ticker import NullFormatter, NullLocator  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / "results"
 OUT = HERE / "publication_figures"
 PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
+NAME_OF = {
+    "BE": "Belgium", "BG": "Bulgaria", "CZ": "Czechia", "DK": "Denmark", "DE": "Germany", "EE": "Estonia",
+    "IE": "Ireland", "EL": "Greece", "ES": "Spain", "FR": "France", "HR": "Croatia", "IT": "Italy",
+    "CY": "Cyprus", "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg", "HU": "Hungary", "MT": "Malta",
+    "NL": "Netherlands", "AT": "Austria", "PL": "Poland", "PT": "Portugal", "RO": "Romania", "SI": "Slovenia",
+    "SK": "Slovakia", "FI": "Finland", "SE": "Sweden",
+}  # fmt: skip
 
 FOOD, HOUSING, RENT, ENERGY, COMMS = "#f47230", "#257de0", "#00b894", "#8e6bd1", "#9a9a9a"
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
@@ -274,6 +281,72 @@ def fig6_ranks() -> None:
     save(fig, "fig6_poverty_ranks")
 
 
+def fig8_wage_paths() -> None:
+    w = pd.read_csv(RES / "wages_paths.csv")
+    fig, axes = plt.subplots(1, 2, figsize=size(0.48), gridspec_kw={"width_ratios": [1.7, 1]})
+    colours = {"all": INK, "food": FOOD, "rent": RENT, "energy": ENERGY, "houses": HOUSING}
+    names = {"all": "all items", "food": "food", "rent": "rent (HICP)", "energy": "household energy", "houses": "house prices"}
+    for ax, panel in zip(axes, ["2000", "2010"], strict=True):
+        d = w[w["panel"].astype(str) == panel]
+        for g in [g for g in names if g in set(d["good"])]:
+            dd = d[d["good"] == g]
+            ax.plot(dd["year"], dd["index"], color=colours[g], lw=2.2 if g in {"food", "rent", "houses"} else 1.5, label=names[g])
+        ax.set_xticks([2000, 2005, 2010, 2015, 2020] if panel == "2000" else [2010, 2014, 2018, 2022])
+        ax.axhline(100, color=MUTED, lw=0.8)
+        n = int(d["n"].iloc[0])
+        ax.set_title(f"Base {panel} = 100, median of {n} member states", fontsize=7.5 if PRINT else 10.5)
+        ax.legend(loc="lower left" if panel == "2000" else "upper left", fontsize=6 if PRINT else 8.5)
+    axes[0].set_ylabel("What the low net wage buys")
+    fig.suptitle(
+        "From 2000 a low wage gained on food and rent, from 2010 it lost on food and houses",
+        x=0.01,
+        ha="left",
+        fontweight="bold",
+        fontsize=8.5 if PRINT else 12.5,
+    )
+    fig.tight_layout()
+    source(
+        fig,
+        "Source: Eurostat net earnings (earn_nt_net, single worker at 67% of the average wage, national currency), HICP (prc_hicp_aind) and\n"
+        "house price index (prc_hpi_a); author's calculations. Net earnings end in 2023 because the series breaks in 2024.",
+    )
+    save(fig, "fig8_wage_paths")
+
+
+def fig9_wage_countries() -> None:
+    d = pd.read_csv(RES / "wages_low_2010_2023.csv").dropna(subset=["food", "rent", "houses"])
+    d["name"] = d["geo"].map(lambda c: NAME_OF.get(c, c))
+    d = d.sort_values("houses")
+    fig, ax = plt.subplots(figsize=size(0.95))
+    y = np.arange(len(d))
+    cols = ["food", "rent", "energy", "houses"]
+    lo = 1 + d[cols].min(axis=1)
+    hi = 1 + d[cols].max(axis=1)
+    ax.hlines(y, lo, hi, color=GRID, lw=2.5)
+    ax.scatter(1 + d["food"], y, s=24, color=FOOD, zorder=3, label="food")
+    ax.scatter(1 + d["rent"], y, s=24, color=RENT, zorder=3, label="rent (HICP)")
+    ax.scatter(1 + d["energy"], y, s=22, color=ENERGY, marker="D", zorder=3, label="household energy")
+    ax.scatter(1 + d["houses"], y, s=30, color=HOUSING, marker="s", zorder=3, label="house prices")
+    ax.axvline(1, color=MUTED, lw=0.8)
+    ax.set_yticks(y)
+    ax.set_yticklabels(d["name"], fontsize=6 if PRINT else 8.5)
+    ax.set_xscale("log")
+    ticks = [0.5, 0.75, 1, 1.25, 1.5, 2, 2.5]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(["-50%", "-25%", "0", "+25%", "+50%", "+100%", "+150%"])
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.set_xlabel("Change in what the low net wage buys, 2010-2023 (log scale)")
+    ax.set_title("Country by country, house prices and rent tell different stories")
+    ax.legend(loc="lower right", fontsize=6 if PRINT else 8.5)
+    ax.grid(axis="y", visible=False)
+    source(
+        fig,
+        "Source: Eurostat earn_nt_net, prc_hicp_aind, prc_hpi_a; author's calculations.\n"
+        "Sorted by house prices. States without a full 2010-2023 series are left out.",
+    )
+    save(fig, "fig9_wage_countries")
+
+
 def main() -> None:
     fig1_engel_curves()
     fig2_shifts()
@@ -282,6 +355,8 @@ def main() -> None:
     fig5_rent()
     fig6_ranks()
     fig7_deprivation()
+    fig8_wage_paths()
+    fig9_wage_countries()
 
 
 if __name__ == "__main__":

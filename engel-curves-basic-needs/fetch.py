@@ -2,7 +2,7 @@
 
     python fetch.py
 
-Two contracts in ``../data_sources/`` list the files, each with its URL, size and SHA-256; both point
+Three contracts in ``../data_sources/`` list the files, each with its URL, size and SHA-256; both point
 to records in the data registry (DiogoRibeiro7/data):
 
 * ``eurostat-engel-basic-needs-2026-12-06.json``: seventeen Eurostat API responses retrieved on
@@ -12,6 +12,9 @@ to records in the data registry (DiogoRibeiro7/data):
 * ``ec-ameco-autumn-2026-2026-11-27-canonical.json``: the AMECO bulk file, autumn 2026 release as
   re-issued on 27 November 2026, read from ``datasets/ec-ameco-autumn-2026-2026-11-27``. Only the EU27
   price deflator of private consumption is used, to put the budget surveys' PPS on one price level.
+* ``eurostat-wages-house-prices-2026-12-07.json``: three Eurostat responses retrieved on 7 December 2026
+  (net earnings at 50%, 67% and 100% of the average wage, statutory minimum wages, house price index),
+  stored as ``datasets/eurostat-wages-house-prices-2026-12-07``.
 
 No bytes are committed here. A file already present with the right checksum is not downloaded again,
 and any file that differs from its pin stops the run.
@@ -33,6 +36,7 @@ SOURCES = HERE.parent / "data_sources"
 CONTRACTS = {
     "eurostat-engel-basic-needs-2026-12-06.json": "eurostat",
     "ec-ameco-autumn-2026-2026-11-27-canonical.json": "ameco",
+    "eurostat-wages-house-prices-2026-12-07.json": "wages",
 }
 DATA = HERE / "data"
 UA = "Mozilla/5.0 (X11; Linux x86_64) research-download (dfr@esmad.ipp.pt)"
