@@ -129,6 +129,19 @@ class DemandTest(unittest.TestCase):
         pred = m.predict(t, temp, year=2018)
         self.assertTrue(np.allclose(pred[t.year == 2018], load[t.year == 2018], rtol=1e-3))
 
+    def test_multiplicative_fit_recovers_a_percentage_level(self) -> None:
+        t = pd.date_range("2018-01-01", "2020-12-31 23:00", freq="h")
+        doy = t.dayofyear.to_numpy()
+        temp = 18 + 12 * np.sin(2 * np.pi * (doy - 110) / 365) + 6 * np.sin(2 * np.pi * (t.hour.to_numpy() - 9) / 24)
+        x, names, _ = design(t, temp)
+        truth = np.zeros(x.shape[1])
+        truth[[i for i, n in enumerate(names) if n.startswith("hour")]] = np.log(40.0)
+        truth[names.index("cool24_block3")] = 0.03
+        load = np.exp(x @ truth + np.where(t.year == 2020, 0.05, 0.0))
+        m = fit(t, temp, load, log=True)
+        self.assertAlmostEqual(m.year_effect[2020] - m.year_effect[2018], 0.05, delta=1e-3)
+        self.assertTrue(np.allclose(m.predict(t, temp, year=2018)[t.year == 2018], load[t.year == 2018], rtol=1e-3))
+
 
 if __name__ == "__main__":
     unittest.main()

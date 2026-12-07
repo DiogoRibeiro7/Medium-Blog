@@ -381,6 +381,15 @@ def main() -> int:
             f" {r.peak_predicted:.2f} GW, predicted at the observed peak hour {r.pred_at_observed_peak:.2f} GW"
         )
     print(f"  pooled MAPE {pct(np.average(check.mape, weights=check.hours))}; level used: {2024}")
+    print(
+        "  the multiplicative version (log demand, one percentage level per year), same test: pooled MAPE"
+        f" {pct(np.average(check.mape_multiplicative, weights=check.hours))}; predicted peak minus observed: "
+        + ", ".join(
+            f"{r.year} {r.peak_predicted_multiplicative - r.peak_observed:+.2f} GW"
+            for r in check.itertuples()
+            if r.year >= 2022
+        )
+    )
     results: dict = {}
     for m in (gb, tx):
         market_report(m, results)

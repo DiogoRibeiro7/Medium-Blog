@@ -95,6 +95,13 @@ def texas(derived: Path, log: list[str], last: int = 2024) -> tuple[Market, Dema
     counts = tx["wind_cf"].dropna().groupby(tx["wind_cf"].dropna().index.year).size()
     last = min(last, int(counts[counts >= 8700].index.max()))  # the last full year of the plant profiles
     check = leave_one_year_out(obs.index, t_obs.to_numpy(), obs.to_numpy())
+    check_log = leave_one_year_out(obs.index, t_obs.to_numpy(), obs.to_numpy(), log=True)
+    check = check.merge(
+        check_log[["year", "mape", "peak_predicted"]].rename(
+            columns={"mape": "mape_multiplicative", "peak_predicted": "peak_predicted_multiplicative"}
+        ),
+        on="year",
+    )
     shed_days = obs.index.tz_localize("UTC").tz_convert(TEXAS_TZ).tz_localize(None).normalize()
     in_fit = ~((shed_days >= SHED[0]) & (shed_days <= SHED[1]))
     log.append(

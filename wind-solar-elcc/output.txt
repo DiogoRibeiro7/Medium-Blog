@@ -20,6 +20,7 @@ ERCOT solar: 76 plants, 4.86 GW in EIA-860 2020
   2024: 8736 h, MAPE 3.0%, peak observed 85.20 GW, predicted peak 84.00 GW, predicted at the observed peak hour 83.60 GW
   2025: 6523 h, MAPE 3.0%, peak observed 83.68 GW, predicted peak 83.67 GW, predicted at the observed peak hour 83.67 GW
   pooled MAPE 3.0%; level used: 2024
+  the multiplicative version (log demand, one percentage level per year), same test: pooled MAPE 3.2%; predicted peak minus observed: 2022 +1.13 GW, 2023 +7.83 GW, 2024 +4.02 GW, 2025 +6.10 GW
 
 ====================================================================================================
 Great Britain

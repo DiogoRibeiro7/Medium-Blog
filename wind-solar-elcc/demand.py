@@ -104,15 +104,20 @@ class DemandModel:
     coef: np.ndarray
     names: list[str]
     year_effect: dict[int, float]
+    log: bool = False
 
     def predict(self, time_utc: pd.DatetimeIndex, temp: np.ndarray, year: int = LEVEL_YEAR) -> np.ndarray:
         """Demand (GW) for the given hours and temperatures, at the level of ``year``."""
         x, _, _ = design(time_utc, temp)
-        return x @ self.coef + self.year_effect[year]
+        z = x @ self.coef + self.year_effect[year]
+        return np.exp(z) if self.log else z
 
 
-def fit(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> DemandModel:
-    """Least squares on demand (GW), with one level per calendar year (local)."""
+def fit(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray, log: bool = False) -> DemandModel:
+    """Least squares on demand (GW), with one level per calendar year (local).
+
+    ``log=True`` fits log demand instead, the multiplicative version kept for comparison.
+    """
     x, names, day = design(time_utc, temp)
     years = day.year.to_numpy()
     ok = np.isfinite(load_gw) & np.isfinite(x).all(axis=1) & (load_gw > 0)
@@ -122,13 +127,16 @@ def fit(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> De
     ys = sorted(set(years[ok]))
     yd = np.column_stack([(years == y).astype(float) for y in ys[1:]])  # first year is in the hour terms
     full = np.hstack([x, yd])
-    beta, *_ = np.linalg.lstsq(full[ok], load_gw[ok], rcond=None)
+    target = np.log(np.where(ok, load_gw, 1.0)) if log else load_gw
+    beta, *_ = np.linalg.lstsq(full[ok], target[ok], rcond=None)
     k = x.shape[1]
     effect = {ys[0]: 0.0} | {y: float(b) for y, b in zip(ys[1:], beta[k:], strict=True)}
-    return DemandModel(coef=beta[:k], names=names, year_effect=effect)
+    return DemandModel(coef=beta[:k], names=names, year_effect=effect, log=log)
 
 
-def leave_one_year_out(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> pd.DataFrame:
+def leave_one_year_out(
+    time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray, log: bool = False
+) -> pd.DataFrame:
     """Out-of-sample errors by year: each year predicted by a model fitted on the other years, at its own mean level.
 
     The level of the held-out year is set so that its mean demand matches, so the errors measure what the
@@ -140,13 +148,17 @@ def leave_one_year_out(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np
     counts = pd.Series(years).value_counts()
     for y in sorted(counts[counts >= MIN_HOURS].index):
         held = years == y
-        m = fit(time_utc[~held], temp[~held], load_gw[~held])
+        m = fit(time_utc[~held], temp[~held], load_gw[~held], log=log)
         x, _, dh = design(time_utc[held], temp[held])
         ok = np.isfinite(load_gw[held]) & np.isfinite(x).all(axis=1)
         ok &= ~((dh >= SHED[0]) & (dh <= SHED[1]))
-        pred = x[ok] @ m.coef
-        pred += np.mean(load_gw[held][ok]) - pred.mean()
         obs = load_gw[held][ok]
+        z = x[ok] @ m.coef
+        if log:
+            z += np.mean(np.log(obs)) - z.mean()
+            pred = np.exp(z)
+        else:
+            pred = z + (np.mean(obs) - z.mean())
         i_obs, i_pred = int(np.argmax(obs)), int(np.argmax(pred))
         rows.append(
             {
