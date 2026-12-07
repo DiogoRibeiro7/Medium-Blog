@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-320 top-level folders: 94 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 39 not yet sorted.
+322 top-level folders: 95 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -74,6 +74,7 @@ Lifted Gaussian transport, kernel methods and independent generative modelling e
 - [`lgt-conditional-forecasting/`](lgt-conditional-forecasting/) — Conditional lifted Gaussian transport for probabilistic forecasting
 - [`lgt-financial-risk/`](lgt-financial-risk/) — Financial risk scenarios with lifted Gaussian transport
 - [`lgt-bayesian-posterior/`](lgt-bayesian-posterior/) — Reusable Bayesian posterior samplers with lifted Gaussian transport
+- [`lgt-pde-solutions/`](lgt-pde-solutions/) — Generative modelling of PDE solutions: can statistical transport respect physics?
 
 #### Causal Inference in Statistics
 
@@ -479,6 +480,7 @@ Add these folders to `projects.yml`.
 - [`ambulance-tour-length/`](ambulance-tour-length/) — Tour length and the hours that size an ambulance roster
 - [`auction-entry-boem/`](auction-entry-boem/) — One more bidder or a higher minimum bid: BOEM's Gulf lease sales, 2013–2026
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
+- [`changepoint-penalty-tcpd/`](changepoint-penalty-tcpd/) — Penalty selection for change-point detection: PELT and binary segmentation on the Turing Change Point Dataset
 - [`debt-limit-who-pays/`](debt-limit-who-pays/) — Who pays when debt reaches its limit
 - [`decoding-loops/`](decoding-loops/) — Repetition loops in eight open language models: model size against the decoding rule
 - [`eu-funds-absorption/`](eu-funds-absorption/) — EU funds: the fiscal rules or the capacity to spend
