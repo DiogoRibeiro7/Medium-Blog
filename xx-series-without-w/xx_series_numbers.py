@@ -305,6 +305,24 @@ section("9. A convergent series for the small root")
 exact = core.lagrange_coefficients(12, exact=True)
 print("c_1 ... c_12 =", ", ".join(str(c) for c in exact))
 mp.dps = 40
+# the radius by Rouche: on |z| = tau = x0 - 1 the modulus of Phi(z) = (1 + z)^(1 + z) is largest at z = tau only
+with mp.workdps(40):
+    tau = x0 - 1
+    print(
+        f"Rouche: tau = x0 - 1 = {s(tau, 12)}, tau/Phi(tau) - 1/a* = {s(tau / core.lagrange_phi(tau) - 1 / astar, 3)},"
+        f" tau (1 + ln(1 + tau)) - 1 = {s(tau * (1 + log(1 + tau)) - 1, 3)}"
+    )
+    ratios = core.phi_circle_ratios(tau, 3600)
+    print(
+        f"  |Phi(z)|/Phi(tau) on |z| = tau at 3600 angles: 1 at angle 0 ({s(ratios[0], 12)}), at most {s(max(ratios[1:]), 12)}"
+        f" elsewhere (next to angle 0), smallest {s(min(ratios), 6)}"
+    )
+    for r in (mpf("0.9"), mpf("0.99")):
+        counts = [core.rouche_zero_count(r / astar * exp(1j * psi), tau) for psi in (0, pi / 2, pi, 3 * pi / 2)]
+        print(
+            f"  zeros of z - w Phi(z) inside |z| = tau for |w| = {s(r, 2)}/a* at angles 0, pi/2, pi, 3pi/2:"
+            f" {', '.join(s(n, 8) for n in counts)}"
+        )
 c = core.lagrange_coefficients(200)
 print(f"all of c_1..c_200 positive: {all(t > 0 for t in c)}")
 print(f"c_200/c_199 = {s(c[-1] / c[-2], 8)}, a*(1 - 3/(2*199)) = {s(astar * (1 - mpf(3) / 398), 8)}, a* = {s(astar, 8)}")

@@ -239,5 +239,23 @@ class TestConditioningAtTheFold(unittest.TestCase):
                 self.assertLess(abs(mpf(got) - ref) / ref, mpf("2.3e-16"))
 
 
+class TestRadiusByRouche(unittest.TestCase):
+    def test_phi_is_largest_at_tau_on_the_circle(self):
+        x0, astar = core.fold()
+        tau = x0 - 1
+        self.assertLess(abs(tau / core.lagrange_phi(tau) - 1 / astar), mpf(10) ** -30)
+        self.assertLess(abs(tau * (1 + log(1 + tau)) - 1), mpf(10) ** -30)
+        ratios = core.phi_circle_ratios(tau, 720)
+        self.assertLess(abs(ratios[0] - 1), mpf(10) ** -30)
+        self.assertLess(max(ratios[1:]), 1)
+
+    def test_one_zero_inside_the_circle(self):
+        mp.dps = 25
+        x0, astar = core.fold()
+        for w in (mpf("0.5") / astar, mpc(0, 1) * mpf("0.95") / astar):
+            self.assertAlmostEqual(float(core.rouche_zero_count(w, x0 - 1, n=1500)), 1.0, places=8)
+        mp.dps = 40
+
+
 if __name__ == "__main__":
     unittest.main()

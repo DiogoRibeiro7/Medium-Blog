@@ -300,6 +300,31 @@ def cycle_multiplier_asymptote(a):
 # ---------------------------------------------------------------- the series of the small root
 
 
+def lagrange_phi(z):
+    """Phi(z) = (1 + z)^(1 + z), the function in eps = w Phi(eps) with eps = x1 - 1 and w = 1/a."""
+    return exp((1 + z) * log(1 + z))
+
+
+def phi_circle_ratios(tau, n: int):
+    """|Phi(tau e^(i theta))| / Phi(tau) at n equally spaced angles, starting at theta = 0."""
+    top = lagrange_phi(tau)
+    return [abs(lagrange_phi(tau * exp(2j * pi * k / n))) / top for k in range(n)]
+
+
+def rouche_zero_count(w, tau, n: int = 4000):
+    """Number of zeros of z - w Phi(z) in |z| < tau by the argument principle (trapezoidal rule on the circle).
+
+    The integrand (1 - w Phi'(z)) / (z - w Phi(z)) is analytic and periodic in the angle, so the trapezoidal
+    rule converges geometrically. Phi'(z) = Phi(z) (1 + log(1 + z)).
+    """
+    total = mpc(0)
+    for k in range(n):
+        z = tau * exp(2j * pi * k / n)
+        ph = lagrange_phi(z)
+        total += (1 - w * ph * (1 + log(1 + z))) / (z - w * ph) * z
+    return (total / n).real
+
+
 def lagrange_coefficients(n_max, exact=False):
     """x1 = 1 + sum c_n a^(-n), with c_n = (1/n) [e^(n-1)] (1 + e)^(n(1 + e)) (Lagrange inversion)."""
     one = Fraction(1) if exact else mpf(1)
