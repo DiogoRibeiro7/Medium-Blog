@@ -42,6 +42,7 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "world-bank-wdi-gdp-resilience-2026-11-26.json",
         "eurostat-eu-convergence-education.json",
         "eurostat-services-relative-prices.json",
+        AMECO,
     ),
     "eu-funds-absorption": (
         "ec-cohesion-absorption-2026-12-01.json",
