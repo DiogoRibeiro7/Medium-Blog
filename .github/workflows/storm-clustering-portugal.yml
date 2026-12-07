@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   reproduce:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     defaults:
       run:
@@ -38,12 +38,18 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: '3.13.18'
           cache: pip
           cache-dependency-path: storm-clustering-portugal/requirements.txt
 
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
+
+      - name: Record numerical runtime
+        run: |
+          python -m pip freeze
+          python -c 'import numpy as np; import scipy; np.show_config(); np.show_runtime(); scipy.show_config()'
+          lscpu
 
       - name: Offline tests of the download helpers
         run: python -m unittest discover -s tests -p "test_*.py"

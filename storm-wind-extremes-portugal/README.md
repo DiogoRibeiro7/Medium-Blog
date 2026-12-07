@@ -42,7 +42,9 @@ From `../storm-clustering-portugal/data` (see that project's README for sources)
 ERA5 daily maximum 10 m wind at 38 nodes (Open-Meteo archive API, CC BY 4.0), the GHCNh
 daily station table (NOAA NCEI), and the monthly NAO index (NOAA CPC).
 
-Added here by `fetch.py`, run by the workflow `storm-wind-extremes-portugal-data.yml`:
+Reproduce from the committed data snapshots; do not refresh them in place. Historical acquisition workflows have been retired: [storm-wind-extremes-portugal-data.yml](https://github.com/DiogoRibeiro7/Medium-Blog/blob/ef4218baad8519643e7d039689fd8f4a154db526/.github/workflows/storm-wind-extremes-portugal-data.yml). Fetch scripts, inputs and logs remain archived. New acquisitions must follow the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historically added here by `fetch.py`:
 
 - `data/era5_gust/`: ERA5 daily maximum 10 m gust at the 38 nodes;
 - `data/era5_sites/`: ERA5 daily maximum 10 m wind at the grid cells of nine stations;
