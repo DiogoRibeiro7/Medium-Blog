@@ -14,7 +14,9 @@ The European Commission's 2021 review of strategic dependencies flags a product 
 
 ## Data
 
-Fetched by GitHub Actions (`.github/workflows/dependency-screen-design-data.yml`) and committed to `data/`:
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28b8d5d2640c6e2ac10788cae74cffd7d8812187/.github/workflows/dependency-screen-design-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical sources:
 
 - `fetch_prodcom.py`: Eurostat Prodcom DS-059367 (CPA 2.2), reference year 2025, EU-27 sold production, exports and imports in euros; and the CN 2025 – Prodcom 2025 correspondence published by Statistics Netherlands (CBS).
 - `fetch_cn8.py`: Eurostat Comext DS-045409, 2025, EU-27 imports and exports with partners outside and inside the EU for every CN 8-digit code, and imports by partner for every code in the correspondence.

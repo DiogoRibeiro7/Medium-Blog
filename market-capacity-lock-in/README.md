@@ -55,9 +55,7 @@ and the speeds over wide ranges (2,000 draws) to check which conclusions survive
 
 ## Data
 
-- `fetch.py` downloads the Eurostat datasets not already pinned. It is run by
-  `.github/workflows/market-capacity-lock-in-data.yml`, which commits the snapshot and `data/fetch_log.txt`
-  (URL, status, filter set and SHA-256 of every response). Datasets: `ef_m_farmang`, `aact_ali01`, `aact_eaa05`,
+- Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28b8d5d2640c6e2ac10788cae74cffd7d8812187/.github/workflows/market-capacity-lock-in-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md). The historical `fetch.py` acquired Eurostat datasets not already pinned; `data/fetch_log.txt` records URL, status, filter set and SHA-256 of each response. Datasets: `ef_m_farmang`, `aact_ali01`, `aact_eaa05`,
   `sts_copr_a`, `ilc_di12`, `ilc_di03`.
 - `data/archived/` holds unmodified snapshots copied from other folders of this repository, with checksums in
   `data/archived/SHA256SUMS`:
