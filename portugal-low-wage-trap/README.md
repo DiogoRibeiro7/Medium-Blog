@@ -125,7 +125,7 @@ Reuse the existing convergence/education and [debt-adjustment-incidence contract
 
 The emigration data identifies citizenship and age, not educational attainment or skills. Counts are normalized by existing WDI total resident population, not by the number of nationals or members of the relevant age group. The result is a crude annual flow per thousand total residents, not an age-specific or citizenship-specific emigration propensity. The EU27 benchmark is included for counts/education but has no normalized migration rate in this panel. A 20–34 count is produced only when all three disjoint five-year age groups are observed; Portugal's age-specific series has missingness. No imputation, no estimate of skilled-worker outflows, and no causal inference from these totals. Source flags follow all derived values.
 
-CI produces `human_capital_panel.csv` (six geographies × 25 years) and `human_capital_report.txt`, with benchmark years and coverage. The complete results are candidates for review until the new workflow succeeds.
+CI produces `human_capital_panel.csv` (six geographies × 25 years) and `human_capital_report.txt`, with benchmark years and coverage. The human-capital layer passed all eight checks in merged PR #920 (run 47859405515; artifact 16077581909, verified archive SHA-256 `984b78e2b00c39c637c1a0c755b560f43d8a63a17223e05017f2c80d271d15f3`). The two result files are frozen by `human_capital_evidence.sha256` and checked on regeneration. In Portugal, tertiary attainment among residents aged 25–64 increased from 8.8% in 2000 to 31.4% in 2024; among ages 25–34, from 12.8% to 43.2%. The corresponding 2024 younger-adult EU27 value was 43.9%. Among employed tertiary-educated people aged 20–64 in 2024, 83.48% were in ISCO groups 1–3 in Portugal, versus 77.99% in Poland and 77.56% in the EU27. These occupation groups do not measure skills match, task quality, or wage adequacy. Portugal's national-emigration count is observed for 17 of 25 years; no complete 20–34 age-group sum is observed, so the proposed direct skilled-emigration hypothesis remains untested.
 
 | Figure | Content |
 | --- | --- |
@@ -135,12 +135,38 @@ CI produces `human_capital_panel.csv` (six geographies × 25 years) and `human_c
 
 Sources: Eurostat LFS and migration statistics, World Bank WDI population. Direct skilled-emigration evidence remains a limitation. Measuring it would require comparable origin-country, education and destination data (for example a carefully reviewed OECD DIOC stock snapshot); immigration by place of birth in Portugal does not measure Portuguese graduates leaving the country.
 
-## Next empirical layers (not yet implemented)
+## Sectoral productivity decomposition
 
-1. Review the education/emigration results and publish the verified evidence. Direct skilled-emigration data remain unavailable in the current contracts. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
-2. Check registry and archived data for business R&D, patent quality, capital formation by asset, enterprise size distributions, firm entry/exit/growth, trade and value-added ownership, skilled emigration and fertility. Register only missing compatible inputs. Cross-country measures must use compatible denominators and coverage.
-3. Decompose sector productivity changes using hours weights and compatible price bases (explicit non-additivity residual for chain-linked data), distinguish within-sector improvement from labour reallocation, and compare within-industry wage and productivity growth.
-4. Extend the completed descriptive bidirectional growth models with appropriate innovation, demographic and sector variables once verified. Prespecify wage shocks (minimum-wage exposure by pre-reform sector/region if supported by data), event-study with anticipation/pretrend tests, cohort-specific exposure and robust inference. No causal claim from Granger predictability, FE coefficients or a three-country comparison. Do not substitute public aggregates for unavailable matched employer–employee microdata.
+Use all 20 nonoverlapping NACE Rev. 2 sections A–T from the existing Eurostat services/relative-prices contract (registry commit 61f630990532bd6bcf6793621d6646d50be23d5c). Exclude nested subdivisions to avoid double counting. Compare the five European countries and EU27 aggregate, 1995–2024. The two inputs carry the same 2026-11-20T11:00:00+0100 release stamp. The 180 geography-years have complete data. Check reported total hours and nominal GVA against disjoint sector sums (maximum accepted absolute relative discrepancy 0.1%); preserve the original reported total denominator.
+
+For sector i, let p_i be chain-linked real GVA per hour and s_i its share of total hours. The symmetric midpoint identity decomposes the change in s_i × p_i into mean hours share × change in productivity (within) and mean productivity × change in hours share (reallocation). An explicit residual is the change in reported total productivity minus the sum of sector-weighted productivities, because chain-linked volume measures are nonadditive. Sum annual absolute contributions before expressing them as percentage points of initial aggregate hourly GVA; an independent direct-endpoint decomposition tests path sensitivity. The residual is not a causal economic mechanism.
+
+From 2000 to 2024, independently computed from the pinned Eurostat cubes:
+
+| Geography | Hourly GVA growth (%) | Within (pp) | Reallocation (pp) | Residual (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Portugal | 21.89 | 5.53 | 15.06 | 1.30 |
+| Poland | 100.66 | 84.01 | 10.37 | 6.28 |
+| Czechia | 65.16 | 46.17 | 7.95 | 11.04 |
+| Spain | 18.52 | 11.15 | 7.12 | 0.25 |
+| Germany | 24.52 | 20.56 | 0.99 | 2.97 |
+| EU27 | 27.83 | 20.57 | 6.27 | 0.99 |
+
+The direct endpoint method yields 6.97 pp within and 13.62 pp reallocation for Portugal, versus 84.94 pp and 9.44 pp for Poland. Portugal's weak within-sector contribution is not just a result of changing broad industry weights. Manufacturing contributes 6.80 pp within for Portugal and 27.06 pp for Poland in the annual method; Portugal's manufacturing hours-share change contributes −5.69 pp. The large real-estate offset in Portugal (−7.47 pp within, +9.15 pp reallocation) illustrates the dependence of these allocations on capital-intensive activities and imputed rents. Do not equate GVA per hour with pure labour efficiency or reallocation with actual transitions of workers. Relative price weights, reference-year dependence, industry aggregation and the residual constrain interpretation. The accounting identity does not identify a causal effect of cheap labour.
+
+The committed `sector_decomposition_output.txt` was independently calculated from the pinned registry source responses. CI reproduces it with the Python implementation, checks five known-answer tests, and uploads summary, sector contributions, closure diagnostics and two new dual-medium figures. The Python reproduction and rendered files must pass CI before the new layer is treated as fully verified.
+
+| Figure | Content |
+| --- | --- |
+| fig11_sector_decomposition | Within-industry, reallocation and chain-link residual contributions |
+| fig12_sector_contributions | All 20 sector contributions in Portugal and Poland |
+
+## Remaining evidence and editorial tasks
+
+1. Direct skilled-emigration data remain unavailable in the current contracts. Limit the Japan comparison to the verified study horizon; do not infer pre-1995 history from current PPP values.
+2. Treat firm-level wage shocks, patent quality, ownership, technology adoption and skilled emigration as limitations unless comparable, licensed evidence is already available. No further source acquisition is required for the descriptive manuscript.
+3. Verify the sector-decomposition CI and review the publication figures. Consolidate the reproduced evidence into a final evidence register.
+4. Distinguish the existing retrospective conditional associations from causal identification. A minimum-wage event study would require predetermined exposure and credible comparison groups; treat it as future research rather than a prerequisite for the descriptive article.
 5. Produce verified output.txt, results, figures for Medium and print, literature audit, and a 5,000+ word British English manuscript in the private editorial repository. Pin its companion version tag only after verified outputs are committed and merged.
 
 ## Literature to examine
@@ -168,6 +194,9 @@ python portugal-low-wage-trap/capital.py
 python portugal-low-wage-trap/dynamics.py
 python portugal-low-wage-trap/innovation.py
 python portugal-low-wage-trap/human_capital.py
+python portugal-low-wage-trap/sector_decomposition.py
+python portugal-low-wage-trap/sector_decomposition_figures.py
+BOOKFIG_MEDIA=print python portugal-low-wage-trap/sector_decomposition_figures.py
 python portugal-low-wage-trap/human_capital_figures.py
 BOOKFIG_MEDIA=print python portugal-low-wage-trap/human_capital_figures.py
 python portugal-low-wage-trap/innovation_figures.py
