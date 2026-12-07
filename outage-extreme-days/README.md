@@ -7,7 +7,7 @@ Companion code for Part 9 of the energy-methods series: how heavy the tail of po
 All numbers are from `output.txt`.
 
 - **Daily outage time is not log-normal in its tail.** Standardising log daily SAIDI within each of 51 states (EAGLE-I, 2021-2025), 2.19% of state-days lie above α + 2.5β, against 0.621% for a log-normal, 1.34% above 3β against 0.135%, and 0.41% above 4β against 0.003%.
-- **Every state has a power-law tail.** A generalised Pareto fit to daily SAIDI above each state's 95th percentile gives a shape ξ above 0 in all 51 (median 0.79), with the 95% interval above 0 in 49, and above 1, a tail without a finite mean, in 17.
+- **Most states' tails are heavier than a log-normal's.** A generalised Pareto fit to daily SAIDI above each state's 95th percentile gives a shape ξ above 0 in all 51 (median 0.79), above 1, a tail without a finite mean, in 17. A log-normal also gives ξ > 0 at this threshold: 500 simulated log-normal samples per state, with the state's α and β, give a median ξ of 0.28, and the observed shape is above their 95th percentile in 38 of 51 states. At the 97.5th percentile the median ξ is 0.57 and the observed shape is beyond the log-normal's in 27 states.
 - **The 2.5-beta rule flags far more days than it was designed to.** With α, β and the days from the same five years, the median state has 9.0 days a year above the threshold, not 2.3, and they carry 49.5% of the five years' outage minutes. Applied as utilities do, with each year's threshold from the five years before, the median state had 5 to 10 major event days a year in 2020-2025.
 - **Utilities' own reports agree.** In the EIA-861 reports of utilities using IEEE 1366, customer-weighted SAIDI without major event days stays between 111 and 132 minutes from 2013 to 2025, while SAIDI with them runs from 210 to 666. Over the thirteen years 66.7% of the minutes fell on major event days, 80.2% in 2024.
 - **Europe removes less.** In CEER's 6th report (2002-2014), countries' exceptional events remove a median 11.1% of a year's unplanned SAIDI (pooled 23.9%), and nothing at all in 28.0% of country-years. In the 7th report (2010-2018) the figures are 22.2% and 37.7%. Across US states the median is 45.7%.
@@ -26,7 +26,7 @@ Sources are pinned by URL, size and SHA-256 in [`../data_sources/outage-extreme-
 ## Method
 
 - **IEEE 1366** (`extremes.py`): α and β of log daily SAIDI without zero days, the threshold exp(α + 2.5β), applied within a window and year by year with five years of history.
-- **Peaks over threshold**: generalised Pareto fits by maximum likelihood, with standard errors from the observed information, return levels, and the Hill estimator.
+- **Peaks over threshold**: generalised Pareto fits by maximum likelihood, with standard errors from the observed information, at three thresholds, compared with fits to simulated log-normal samples, return levels, and the Hill estimator.
 - **Annual tails**: each unit's yearly SAIDI over its own median year, US states (customer-weighted EIA-861) against European countries.
 
 ## Reproduce
