@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-314 top-level folders: 90 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+315 top-level folders: 90 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 38 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -484,6 +484,7 @@ Add these folders to `projects.yml`.
 - [`glmm-laplace-vs-quadrature/`](glmm-laplace-vs-quadrature/) — Numerical integration for logistic mixed models: Laplace against adaptive Gauss–Hermite quadrature
 - [`golden-rule-fixed-baseline/`](golden-rule-fixed-baseline/) — A golden rule for public investment with a fixed baseline, EU27, 1995-2025
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
+- [`heat-cold-accounting-boundaries/`](heat-cold-accounting-boundaries/) — Heat and cold deaths under warming: a specification curve over accounting boundaries
 - [`house-techno-origins/`](house-techno-origins/) — House and techno: the cities, the machines and who earns now
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
 - [`loneliness-gdp-interpretation/`](loneliness-gdp-interpretation/) — Loneliness, GDP and the limits of interpretation
