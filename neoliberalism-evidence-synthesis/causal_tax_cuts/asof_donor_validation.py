@@ -71,7 +71,8 @@ def audit(panel: dict[Key, Observation]) -> list[dict[str, object]]:
             first = reform_year - 5
             names = asof_donors(panel, country, first, cutoff)
             scored = [
-                name for name in names
+                name
+                for name in names
                 if (name, holdout_year) in panel
                 and np.isfinite(panel[name, holdout_year].outcome)
             ]
@@ -92,10 +93,12 @@ def audit(panel: dict[Key, Observation]) -> list[dict[str, object]]:
                 target = np.array(
                     [panel[country, y].outcome for y in range(first, cutoff + 1)]
                 )
-                training = np.array([
-                    [panel[name, y].outcome for y in range(first, cutoff + 1)]
-                    for name in scored
-                ])
+                training = np.array(
+                    [
+                        [panel[name, y].outcome for y in range(first, cutoff + 1)]
+                        for name in scored
+                    ]
+                )
                 held = np.array([panel[name, holdout_year].outcome for name in scored])
                 result["actual_pp"] = float(actual.outcome)
                 for method, forecast in (
