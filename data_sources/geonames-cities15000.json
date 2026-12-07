@@ -3,12 +3,12 @@
  "dataset": "geonames-cities15000",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "5467842e675b0fb39e62ec0b458258d94cd8572f",
  "record": "external/geonames-cities/metadata.yaml",
  "folder": "peak-demand-temperature",
  "target": "peak-demand-temperature/.cache",
  "retrieved": "2026-12-07",
- "note": "GeoNames cities15000 (places of 15,000 people or more) as downloaded on 7 December 2026 on a GitHub runner. GeoNames rebuilds the file every day under the same URL, so the live URL will not serve these bytes for long: the data registry stores them as geonames-cities15000-2026-12-07, acquired from this pin, and peak-demand-temperature reads that stored copy.",
+ "note": "GeoNames cities15000 (places of 15,000 people or more) as downloaded on 7 December 2026 on a GitHub runner. GeoNames rebuilds the file every day under the same URL, so the live URL will not serve these bytes for long: the data registry stores them as geonames-cities15000-2026-12-07, acquired from this pin, and peak-demand-temperature reads that stored copy. commit is the registry main commit that merged these records.",
  "consumers": [
   "peak-demand-temperature/fetch.py"
  ],
