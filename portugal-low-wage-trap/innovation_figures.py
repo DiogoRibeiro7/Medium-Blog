@@ -28,7 +28,7 @@ def rd_paths(panel: a.Panel) -> None:
         ax.set(title=title, xlabel="Year", ylabel="% of GDP")
         ax.set_xticks((1995, 2005, 2015, 2024))
         f.style(ax)
-    axes[0].legend(loc="upper left", ncol=2, frameon=False)
+    axes[0].legend(loc="upper center", bbox_to_anchor=(.5, -.18), ncol=3, frameon=False)
     fig.suptitle("Research expenditure, 1995–2024")
     f.save(fig, "fig5_rd_intensity")
 
@@ -74,7 +74,7 @@ def research_activity(panel: a.Panel) -> None:
         ax.set(title=title, xlabel="Year", ylabel="Per million residents")
         ax.set_xticks((1995, 2005, 2015, 2024))
         f.style(ax)
-    axes[0].legend(loc="upper left", ncol=2, frameon=False)
+    axes[0].legend(loc="upper center", bbox_to_anchor=(.5, -.18), ncol=3, frameon=False)
     fig.suptitle("Research personnel and patent filing activity")
     f.save(fig, "fig7_researchers_patents")
 
