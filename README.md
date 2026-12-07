@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-319 top-level folders: 93 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 39 not yet sorted.
+320 top-level folders: 94 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 39 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -184,6 +184,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`wind-solar-elcc/`](wind-solar-elcc/) — Capacity credit of wind and solar by Monte Carlo reliability: Great Britain and ERCOT
 - [`queue-competing-risks/`](queue-competing-risks/) — Competing risks from application to operation: US interconnection queues and the British planning pipeline
 - [`outage-extreme-days/`](outage-extreme-days/) — Major event days under extreme value theory: US outage records and European reliability statistics
+- [`peak-demand-temperature/`](peak-demand-temperature/) — Segmented and quantile regression of daily peak electricity demand on temperature
 
 ### Series: economics and economic history
 
