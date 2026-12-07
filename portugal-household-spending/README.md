@@ -47,7 +47,9 @@ python -m pytest -q tests
 
 ## Data
 
-`fetch.py` downloads the Eurostat datasets in `data/` from the statistics API (JSON-stat); `.github/workflows/portugal-household-spending-data.yml` runs it and commits the snapshot, and `data/fetch_log.txt` records what each request returned. Datasets: `nama_10_co3_p3` (current prices and chain-linked volumes), `nama_10_gdp`, `nasa_10_ki`, `hbs_str_t211`, `hbs_str_t223` (Portugal and peers), `hbs_str_t224`, `hbs_str_t225`, `hbs_str_t226`, `hbs_exp_t133`, `icw_sr_03`, `prc_hicp_aind`, `prc_hicp_inw`, `prc_ppp_ind`. 2022 is provisional in `nama_10_co3_p3` for Portugal. In Portugal the budget-survey wave Eurostat labels 2020 was collected in 2022/23 (IDEF 2022/2023).
+`fetch.py` downloads the Eurostat datasets in `data/` from the statistics API (JSON-stat); `data/fetch_log.txt` records what each request returned. Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/26a702c7091c368f3748f0f8015aaf7188c76d9f/.github/workflows/portugal-household-spending-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Datasets: `nama_10_co3_p3` (current prices and chain-linked volumes), `nama_10_gdp`, `nasa_10_ki`, `hbs_str_t211`, `hbs_str_t223` (Portugal and peers), `hbs_str_t224`, `hbs_str_t225`, `hbs_str_t226`, `hbs_exp_t133`, `icw_sr_03`, `prc_hicp_aind`, `prc_hicp_inw`, `prc_ppp_ind`. 2022 is provisional in `nama_10_co3_p3` for Portugal. In Portugal the budget-survey wave Eurostat labels 2020 was collected in 2022/23 (IDEF 2022/2023).
 
 Two inputs are entered by hand, each with its source in the file: `data/ine_idef_totals.csv` (INE's mean expenditure per household for 2010/2011, 2015/2016 and 2022/2023) and `data/minimum_wage_changes.csv` (DGERT's dates and amounts of every minimum-wage change, the same file as in *portugal-wage-counterfactual*).
 
