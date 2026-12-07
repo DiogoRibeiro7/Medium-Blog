@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-317 top-level folders: 92 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 38 not yet sorted.
+318 top-level folders: 92 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 39 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -494,6 +494,7 @@ Add these folders to `projects.yml`.
 - [`oecd-health-austerity/`](oecd-health-austerity/) — OECD health spending cuts and mortality: an event study
 - [`oecd-health-spending-outcomes/`](oecd-health-spending-outcomes/) — OECD health spending and outcomes
 - [`org-chart-blind-tester/`](org-chart-blind-tester/) — Blind testers, anchored testers and testers from another model family
+- [`pay-gap-decomposition/`](pay-gap-decomposition/) — The productivity-pay gap, decomposed: United States 1973–2025, Europe 2000–2025, a broad panel and China
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`preferential-attachment-citations/`](preferential-attachment-citations/) — Measuring the Barabási–Albert attachment rule on arXiv citations
