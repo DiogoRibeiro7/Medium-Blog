@@ -17,14 +17,14 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - name: Install dependencies
-        run: python -m pip install pandas==3.0.5 openpyxl==3.1.5 xlrd==2.0.2
+        run: python -m pip install pandas==3.0.5 openpyxl==3.1.5 xlrd==2.0.2 duckdb==2.0.1 pyarrow==26.0.1
       - name: Download and describe
         working-directory: outage-extreme-days
         run: python probe.py 2>&1 | tee probe_stdout.txt
