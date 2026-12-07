@@ -1,13 +1,13 @@
 name: Outage study — data check on a runner (temporary)
 
-# US and British sources are reached from a GitHub runner. The files and a description are handed over on the
-# energy-chain-transfer branch; this workflow is removed before the branch is final.
+# The EAGLE-I files are reduced on a runner and the small tables handed over on the energy-chain-transfer branch;
+# this workflow is removed before the branch is final.
 
 on:
   push:
     branches: [outage-extreme-days]
     paths:
-      - 'outage-extreme-days/probe.py'
+      - 'outage-extreme-days/fetch.py'
       - '.github/workflows/outage-extreme-days-data.yml'
   workflow_dispatch:
 
@@ -17,30 +17,29 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - name: Install dependencies
-        run: python -m pip install pandas==3.0.5 openpyxl==3.1.5 xlrd==2.0.2 duckdb==2.0.1 pyarrow==26.0.1
-      - name: Download and describe
+        run: python -m pip install pandas==3.0.5 duckdb==2.0.1 pyarrow==26.0.1
+      - name: Download, check and reduce
         working-directory: outage-extreme-days
-        run: python probe.py 2>&1 | tee probe_stdout.txt
-        continue-on-error: true
-      - name: Hand the files over on the transfer branch
+        run: python fetch.py 2>&1 | tee fetch_stdout.txt
+      - name: Hand the tables over on the transfer branch
         if: always()
         run: |
           tmp="$RUNNER_TEMP/transfer"
-          mkdir -p "$tmp/outage-extreme-days"
-          cp -r outage-extreme-days/probe_out/. "$tmp/outage-extreme-days/" 2>/dev/null || true
-          cp outage-extreme-days/probe_stdout.txt "$tmp/outage-extreme-days/" 2>/dev/null || true
+          mkdir -p "$tmp/outage-extreme-days/derived"
+          cp outage-extreme-days/derived/eaglei_*.parquet "$tmp/outage-extreme-days/derived/" 2>/dev/null || true
+          cp outage-extreme-days/fetch_stdout.txt "$tmp/outage-extreme-days/" 2>/dev/null || true
           cd "$tmp"
           git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"
           git config user.email "diogo_dj@hotmail.com"
           git add -A
-          git commit -q -m "Outage study: source files and a description from the runner (temporary)"
+          git commit -q -m "Outage study: reduced EAGLE-I tables from the runner (temporary)"
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           git push -q -f origin energy-chain-transfer
