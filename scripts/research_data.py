@@ -39,6 +39,7 @@ AMECO = "ec-ameco-autumn-2026-2026-11-27-canonical.json"
 REGISTRY_BASE = "https://raw.githubusercontent.com/DiogoRibeiro7/data"
 PROJECTS: dict[str, tuple[str, ...]] = {
     "portugal-low-wage-trap": (
+        "eurostat-debt-adjustment-incidence-2026-12-01.json",
         "world-bank-wdi-innovation-convergence-2026-12-07.json",
         "oecd-msti-innovation-convergence-2026-12-07.json",
         "world-bank-wdi-gdp-resilience-2026-11-26.json",
