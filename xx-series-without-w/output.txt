@@ -67,6 +67,12 @@ Newton in x for a = 3: 199 of 199 starts in (1, 4) leave the domain
 ==============================================================================
 Newton's method at the double root (a = a0): (N(x0 + h) - x0)/h for h = 1e-6, 1e-12: 0.49999979, 0.5 (multiplier 1/2, not 1)
 psi multiplier -1 at x* = 3.857334825949378579552793, a_PD = S(x*) = 63.90655894589154129471901
+at a = a_PD itself: psi'(x*) = -1.0, beta (second derivative / 2) = 0.327628, gamma (third derivative / 6) = -0.0995766, kappa = beta^2 + gamma = 0.00776336, Schwarzian derivative of psi at x* = -0.0465801 (= -6 kappa)
+  kappa > 0: x* still attracts, two steps give x* + d - 2 kappa d^3, error ~ 8.025/sqrt(n)
+  from x = 3, n =   1000: |x_n - x*| = 0.2361, predicted 1/sqrt(2 kappa n) = 0.2538, n |x_n - x*|^2 = 55.734 (limit 1/(2 kappa) = 64.405)
+  from x = 3, n =  10000: |x_n - x*| = 0.07894, predicted 1/sqrt(2 kappa n) = 0.08025, n |x_n - x*|^2 = 62.311 (limit 1/(2 kappa) = 64.405)
+  from x = 3, n = 100000: |x_n - x*| = 0.02526, predicted 1/sqrt(2 kappa n) = 0.02538, n |x_n - x*|^2 = 63.827 (limit 1/(2 kappa) = 64.405)
+  100 random starts in (1 + 1/a, 31), after 10,000 steps: |x_n - x*| between 0.019 and 0.081 (predicted 0.080)
 a =    4.0:
     g     at x1     0.536068   at x2      1.69315
     G     at x1      1.86544   at x2     0.590616
@@ -104,6 +110,11 @@ a = 1.0e+20: p - 1 = 8.43862e-10, q = 8.4386237e+10, multiplier -0.98595708, (p-
 a = 1.0e+30: p - 1 = 1.02931e-14, q = 1.0293095e+16, multiplier -0.99056139, (p-1)(q-1)/ln a = 1.5338, 1/((p-1)(q-1)) = 0.0094386, asymptote 1+m = 0.0094396
 a = 1.0e+50: p - 1 = 1.32392e-24, q = 1.3239225e+26, multiplier -0.99429475, (p-1)(q-1)/ln a = 1.5224, 1/((p-1)(q-1)) = 0.0057053, asymptote 1+m = 0.0057055
 multiplier 0 (superstable cycle) at a = 407.53063: p = 1.2701678, critical point of psi 1.2701678
+flip coefficient psi''(x*)^2/4 + psi'''(x*)/6 = 0.00776335773 (nonzero and positive: supercritical)
+transversality: d mu/d a at a_PD = -F''(x*)/(2 a_PD) = -0.00298662534, numerical derivative -0.00298662534, F''(x*) = 0.381729897
+a = 64.0: lambda = |d mu/d a| (a - a_PD) = 0.00027907, cycle half-width (v - u)/2 = 0.189698, normal form sqrt(lambda/c) = 0.189598, cycle multiplier 0.9988848, normal form 1 - 4 lambda = 0.9988837
+a = 64.5: lambda = |d mu/d a| (a - a_PD) = 0.0017724, cycle half-width (v - u)/2 = 0.479407, normal form sqrt(lambda/c) = 0.477809, cycle multiplier 0.9929562, normal form 1 - 4 lambda = 0.9929105
+a = 65.0: lambda = |d mu/d a| (a - a_PD) = 0.0032657, cycle half-width (v - u)/2 = 0.652563, normal form sqrt(lambda/c) = 0.64858, cycle multiplier 0.9870917, normal form 1 - 4 lambda = 0.9869372
 grid of 120 values of a from a_PD e^0.02 to 1e15: max |m| = 0.984792, min m = -0.981408
 a = 70: 500 random starts end at {'2.70213': 500}
 a = 1000: 500 random starts end at {'1.15397': 500}
@@ -115,13 +126,19 @@ a = 1e+06: 500 random starts end at {'1.00482': 500}
 a = 49: relative condition numbers 1/(x|F'(x)|): small root 0.020861, large root 0.13795
 a = a*(1 + 1.0e-8): roots 1.66280276 and 1.66296951, gap 0.00016675 (predicted 0.00016675), condition number 2507.0
    large root in double precision for the double nearest to a: relative error 5.8e-14
+   same double a, equation rewritten around the fold, still in double precision: relative error 5.9e-17
 a = a*(1 + 1.0e-12): roots 1.66288529 and 1.66288696, gap 1.6675e-6 (predicted 1.6675e-6), condition number 2.507e+5
    large root in double precision for the double nearest to a: relative error 1.8e-11
+   same double a, equation rewritten around the fold, still in double precision: relative error 2.7e-17
 
 ==============================================================================
 9. A convergent series for the small root
 ==============================================================================
 c_1 ... c_12 = 1, 1, 2, 9/2, 34/3, 121/4, 3373/40, 7273/30, 39971/56, 1079119/504, 65728181/10080, 8445287/420
+Rouche: tau = x0 - 1 = 0.662886128061, tau/Phi(tau) - 1/a* = 0.0, tau (1 + ln(1 + tau)) - 1 = 0.0
+  |Phi(z)|/Phi(tau) on |z| = tau at 3600 angles: 1 at angle 0 (1.0), at most 0.99999807444 elsewhere (next to angle 0), smallest 0.254592
+  zeros of z - w Phi(z) in |z| < tau, trapezoidal estimate, |w| = 0.9/a* at angles 0, pi/2, pi, 3pi/2: 1.0, 1.0, 1.0, 1.0
+  zeros of z - w Phi(z) in |z| < tau, trapezoidal estimate, |w| = 0.99/a* at angles 0, pi/2, pi, 3pi/2: 1.0, 1.0, 1.0, 1.0
 all of c_1..c_200 positive: True
 c_200/c_199 = 3.4879053, a*(1 - 3/(2*199)) = 3.4877416, a* = 3.5142307
 Taylor coefficients of (1+e)^(1+e) up to e^200: negative exactly at the odd powers from e^7: True; coefficient of e^7 = -0.00833333 (-1/120 = -0.00833333)
@@ -158,6 +175,10 @@ widths x0      0.02, 3.9e-6, 1.1e-13, 4.0e-29, 3.1e-60
 widths x*      0.055, 8.7e-5, 1.1e-10, 7.9e-23, 2.2e-47, 9.3e-61
 widths x2(49)  0.0028, 4.0e-8, 4.2e-18, 2.3e-38, 1.2e-60
 widths x1(49)  2.6e-7, 1.8e-14, 4.5e-29, 1.4e-58
+psi'    at (x*, a_PD): [-1.0, -1.0], width 3.9e-60
+flip    at (x*, a_PD): [0.00776335773083184, 0.00776335773083184], width 2.1e-60
+dmu/da  at (x*, a_PD): [-0.002986625342363, -0.002986625342363], width 1.0e-62
+psi' encloses -1: True; flip coefficient positive: True; d mu/d a negative: True
 
 ==============================================================================
 12. Complex solutions of z^z = a(z - 1), a = 49
@@ -168,20 +189,34 @@ m = 2: z = 4.9419406328 + 4.9326958193 i, |f(z)| = 7.1e-25, |G'| = 0.05199; solu
 m = 3: z = 5.5528314081 + 6.8445008983 i, |f(z)| = 5.7e-25, |G'| = 0.03688; solution of z^z = 49 for the same m: 4.8517294 + 6.7362266 i
 m = 4: z = 6.1158728298 + 8.6228946143 i, |f(z)| = 2.0e-25, |G'| = 0.02857; solution of z^z = 49 for the same m: 5.3955588 + 8.5240608 i
 max |arg z_m| for |m| <= 60: 1.26882
-rectangle [0.3, 12.3] x [-18.2, 18.2]: argument principle 22.000000, listed 22
-rectangle [0.3, 30.3] x [-60.2, 60.2]: argument principle 88.000000, listed 88
-rectangle [-30.3, -0.3] x [0.3, 60.2]: argument principle 0.000000, listed 0
-rectangle [-30.3, -0.3] x [-60.2, -0.3]: argument principle 0.000000, listed 0
-rectangle [-0.3, 0.3] x [0.3, 60.2]: argument principle 0.000000, listed 0
+rectangle [0.3, 12.3] x [-18.2, 18.2]: quadrature estimate 22.000000, listed 22
+rectangle [0.3, 30.3] x [-60.2, 60.2]: quadrature estimate 88.000000, listed 88
+rectangle [-30.3, -0.3] x [0.3, 60.2]: quadrature estimate 0.000000, listed 0
+rectangle [-30.3, -0.3] x [-60.2, -0.3]: quadrature estimate 0.000000, listed 0
+rectangle [-0.3, 0.3] x [0.3, 60.2]: quadrature estimate 0.000000, listed 0
 
 ==============================================================================
 13. Checks behind the corrections to the first article
 ==============================================================================
-z^z = 1.2 (between 1 and e^(1/e)), rectangle (0.3, 12.3, -18.2, 18.2): argument principle 21.000, W0 list 21
-z^z = 1.2 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, 0.3, 18.2): argument principle 0.000, W0 list 0
-z^z = 1.2 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, -18.2, -0.3): argument principle 0.000, W0 list 0
-z^z = 1.4 (between 1 and e^(1/e)), rectangle (0.3, 12.3, -18.2, 18.2): argument principle 21.000, W0 list 21
-z^z = 1.4 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, 0.3, 18.2): argument principle 0.000, W0 list 0
-z^z = 1.4 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, -18.2, -0.3): argument principle 0.000, W0 list 0
+z^z = 1.2 (between 1 and e^(1/e)), rectangle (0.3, 12.3, -18.2, 18.2): quadrature estimate 21.000, W0 list 21
+z^z = 1.2 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, 0.3, 18.2): quadrature estimate 0.000, W0 list 0
+z^z = 1.2 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, -18.2, -0.3): quadrature estimate 0.000, W0 list 0
+z^z = 1.4 (between 1 and e^(1/e)), rectangle (0.3, 12.3, -18.2, 18.2): quadrature estimate 21.000, W0 list 21
+z^z = 1.4 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, 0.3, 18.2): quadrature estimate 0.000, W0 list 0
+z^z = 1.4 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, -18.2, -0.3): quadrature estimate 0.000, W0 list 0
 z^z = 0.8 has the second real root exp(W-1(ln 0.8)) = 0.0946497, outside the W0 list
 first article, k = k_min(1 + 1e-12): p = 2.3316e-6, factor for a relative error in ln k 1/p = 4.29e+5 (condition number in k: e/p = 1.17e+6)
+first article, k = e^e, B: x <- k^(1/x)    : multiplier -1.0, beta = 0.5518191618, gamma = -0.293226447, kappa = 0.01127794027
+first article, k = e^e, A: x <- ln k / ln x: multiplier -1.0, beta = 0.5518191618, gamma = -0.3157823276, kappa = -0.01127794027
+  exact for B: beta = 3/(2e) = 0.5518191618, gamma = -13/(6e^2) = -0.293226447, kappa = 9/(4e^2) - 13/(6e^2) = 1/(12e^2) = 0.01127794027; A has kappa = -1/(12e^2)
+  B from x = 3, n =   1000: |x_n - e| = 0.1717, predicted e sqrt(6/n) = 0.2106, n |x_n - e|^2 = 29.488 (limit 6e^2 = 44.334)
+  B from x = 3, n =  10000: |x_n - e| = 0.06569, predicted e sqrt(6/n) = 0.06658, n |x_n - e|^2 = 43.15 (limit 6e^2 = 44.334)
+  B from x = 3, n = 100000: |x_n - e| = 0.02111, predicted e sqrt(6/n) = 0.02106, n |x_n - e|^2 = 44.562 (limit 6e^2 = 44.334)
+  A from x = e + 0.01: |x_n - e| = 0.010114 after 10000 steps, 0.011358 after 100000 steps (moving away)
+two-cycles a^b = b^a = k of x <- k^(1/x), a = (1 + 1/s)^s, b = (1 + 1/s)^(s + 1), u = ln(1 + 1/s):
+  s =   1.0: a = 2.0, b = 4.0, k = 16.0, ln ln k - 1 = 0.019781, formula 0.019781
+  s =  10.0: a = 2.5937425, b = 2.8531167, k = 15.16986149, ln ln k - 1 = 0.00037842, formula 0.00037842
+  s = 100.0: a = 2.7048138, b = 2.731862, k = 15.15443218, ln ln k - 1 = 4.1254e-6, formula 4.1254e-6
+  s = 1000.0: a = 2.7169239, b = 2.7196409, k = 15.15426396, ln ln k - 1 = 4.1625e-8, formula 4.1625e-8
+  on 400 values of u from 1e-6 to 100: ln ln k - 1 between 4.167e-14 and 3.605, strictly increasing: True; slope formula against numerical derivative, max relative difference 1.72e-18
+  so k > e^e = 15.1542622415 on every two-cycle: none at k = e^e, and exactly one for each k > e^e
