@@ -6,7 +6,7 @@ The public repository retains the bibliography verification evidence and numeric
 
 - [reference_ledger.csv](reference_ledger.csv): distinct citation strings, deterministic reference IDs, DOIs, verification status, evidence URLs and verification notes.
 - [reference_occurrences.csv](reference_occurrences.csv): mapping from manuscript part and citation position to reference ID.
-- [REFERENCE_LEDGER_FINAL_RESOLUTION.md](REFERENCE_LEDGER_FINAL_RESOLUTION.md): historical completion record for the October 2026 source-backed bibliography audit. Earlier audit batches retain the underlying evidence.
+- [REFERENCE_LEDGER_FINAL_RESOLUTION.md](REFERENCE_LEDGER_FINAL_RESOLUTION.md): historical completion record for the October 2026 source-backed bibliography audit. Earlier audit batches retain the underlying evidence; ten historical reconciliation and verification reports are collected verbatim in [REFERENCE_LEDGER_BATCH_HISTORY.md](REFERENCE_LEDGER_BATCH_HISTORY.md), with links to their immutable original files.
 
 Use the current CSVs for current counts and statuses rather than relying on historical totals. Bibliographic identity and source-link verification do not establish that every scientific claim is supported by its cited passage.
 
