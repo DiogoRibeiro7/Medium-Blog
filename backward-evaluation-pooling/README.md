@@ -28,9 +28,10 @@ Equal-weight pooling over window lengths had the largest mean gain (+0.0635).
 
 ## Run
 
+Reproduction uses the committed inputs under `data/`, including their original fetch logs. Do not refresh them in place: a new retrieval can change data vintages, availability, or inclusion decisions. The original acquisition workflow is preserved [in Git history](https://github.com/DiogoRibeiro7/Medium-Blog/blob/984e70b6211047ae39c8bfc9bc1971e0a29d3d32/.github/workflows/backward-evaluation-pooling-data.yml); it has been retired from the active tree. For a separately reviewed study requiring a new vintage, follow the [shared research data reuse policy](../docs/shared-research-data.md). The historical `fetch.py` is retained for provenance and can write to a separate, new directory using `--out`; it is not part of reproduction of the frozen results.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # run by the data workflow; snapshot committed
 python sims.py --reps 300    # results/sims*.  (~10 min on 2 cores)
 python premise.py            # results/premise_*
 python forward.py            # results/forward_*  (Student-t check takes most of the ~10 min)

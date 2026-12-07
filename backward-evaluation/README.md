@@ -35,9 +35,10 @@ produce.
 
 ## Run
 
+Reproduction uses the committed inputs under `data/`, including their original fetch logs. Do not refresh them in place: a new retrieval can change data vintages, availability, or inclusion decisions. The original acquisition workflow is preserved [in Git history](https://github.com/DiogoRibeiro7/Medium-Blog/blob/984e70b6211047ae39c8bfc9bc1971e0a29d3d32/.github/workflows/backward-evaluation-data.yml); it has been retired from the active tree. For a separately reviewed study requiring a new vintage, follow the [shared research data reuse policy](../docs/shared-research-data.md). The historical `fetch.py` is retained for provenance and can write to a separate, new directory using `--out`; it is not part of reproduction of the frozen results.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data          # FRED series (run by the data workflow; snapshot committed)
 python matrix_sims.py --reps 500    # part 1: results/matrix_sims.npz, matrix_summary.txt  (~1 min)
 python rule_sims.py --reps 300      # part 2: results/rule_sims.csv.gz, rule_windows.csv, rule_summary.txt (~8 min, 2 cores)
 python application.py               # part 3: results/application_*.csv, application_summary.txt (~1 min)
@@ -82,8 +83,8 @@ Reading the matrix:
 
 ## Data
 
-`data/fred_monthly.csv`, downloaded by `fetch.py` through `.github/workflows/backward-evaluation-data.yml`
-(log in `data/fetch_log.txt`, sources in `data/sources.json`). Latest-vintage FRED series:
+`data/fred_monthly.csv` is the frozen input snapshot, originally downloaded by `fetch.py`
+(log in `data/fetch_log.txt`, sources in `data/sources.json`). Latest-vintage FRED series at the time of capture:
 INDPRO (industrial production, Federal Reserve G.17), CPIAUCSL (CPI-U, BLS), UNRATE (not
 used in the article). Industrial production growth is 100 × the monthly log change; inflation
 is 1200 × the monthly log change of the CPI. These are revised data, not the real-time
