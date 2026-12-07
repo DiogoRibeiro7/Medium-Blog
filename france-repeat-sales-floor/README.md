@@ -8,9 +8,6 @@ This folder asks the same question of French repeat sales from the open DVF file
 
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data                       # French monthly CPI (OECD), committed
-python fetch.py --out data --dvf /scratch/dvf    # also the geolocated DVF files, not committed
-python build.py --dvf /scratch/dvf --cpi data/fr_cpi_monthly.csv --out data --temp /scratch/duck
 python analysis.py                               # results/*.csv and results/summary.txt
 python figures.py                                # figures/fig1_*.png ... fig5_*.png
 python -m pytest -q tests
@@ -20,7 +17,7 @@ python -m pytest -q tests
 
 The heavy steps run on GitHub's runners:
 
-- `.github/workflows/france-repeat-sales-floor-data.yml` downloads the DVF files, builds the aggregates and commits them. The five yearly files are about 540 MB compressed, and the build takes a few minutes.
+- Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/f8c4e9e43aee488bcb11b3d792ed8e1670bdf9f3/.github/workflows/france-repeat-sales-floor-data.yml) has been retired. Historical fetch and build scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md). The historical acquisition downloaded five yearly DVF files, about 540 MB compressed, and built the aggregates.
 - `.github/workflows/france-repeat-sales-floor.yml` reruns the tests and the analysis, and fails if `results/summary.txt` changes.
 
 ## Data
