@@ -4,6 +4,8 @@ GB: 350640 hours 1980-2019, hours filled {'demand': 0, 'wind_cf': 0, 'solar_cf':
 ERCOT demand model: temperature in the fit from -9.1 to 41.0 C (mean of the three cells)
 ERCOT demand model, days of load shed in February 2021 (not in the fit), at the 2021 level: peak 82.17 GW at 2021-02-16 07:00 local, temperature -13.0 C (coldest hour -13.0 C)
 ERCOT: 394488 hours 1980-2024, hours filled {'wind_cf': 288, 'solar_cf': 288, 't2m': 0}; load observed 2015-01-01 to 2025-09-30, 93714 hours
+ERCOT wind: 163 plants, 27.75 GW in EIA-860 2020
+ERCOT solar: 76 plants, 4.86 GW in EIA-860 2020
 
 -- ERCOT demand model: each year predicted by a fit on the other years, at its own mean level
   2015: 8712 h, MAPE 3.1%, peak observed 69.62 GW, predicted peak 72.13 GW, predicted at the observed peak hour 71.76 GW
@@ -25,6 +27,7 @@ Great Britain
   weather years 1980-2019 (40), 350640 hours
   demand: mean 38.38 GW, mean annual peak 57.30 GW, highest 61.03 GW
   month of the annual peak: 1: 19, 2: 8, 11: 1, 12: 12
+  three highest hours: 1987-01-12 17:00 (61.03 GW), 1987-01-12 18:00 (60.88 GW), 1987-01-13 17:00 (60.72 GW)
   local hour (starting) of the annual peak: 17: 40
   mean capacity factor: wind 0.351, solar 0.107
   in the 10 highest-demand hours of each year: wind 0.275, solar 0.007
@@ -100,6 +103,8 @@ ERCOT
   weather years 1980-2019 (40), 350640 hours
   demand: mean 51.95 GW, mean annual peak 82.83 GW, highest 89.64 GW
   month of the annual peak: 1: 1, 6: 4, 7: 7, 8: 24, 9: 2, 12: 2
+  annual peaks outside June to September: 1982-01-11 07:00 (81.73 GW), 1983-12-24 21:00 (82.84 GW), 1989-12-23 07:00 (89.34 GW)
+  three highest hours: 2000-09-05 15:00 (89.64 GW), 1989-12-23 07:00 (89.34 GW), 2011-08-28 15:00 (89.03 GW)
   local hour (starting) of the annual peak: 07: 2, 15: 11, 16: 19, 17: 5, 18: 2, 21: 1
   mean capacity factor: wind 0.373, solar 0.206
   in the 10 highest-demand hours of each year: wind 0.238, solar 0.444

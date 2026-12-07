@@ -68,6 +68,14 @@ def describe(m: Market) -> None:
     months = pd.Series(loc.month.to_numpy()[ann]).value_counts().sort_index()
     hours = pd.Series(loc.hour.to_numpy()[ann]).value_counts().sort_index()
     print("  month of the annual peak: " + ", ".join(f"{k}: {v}" for k, v in months.items()))
+    off = [i for i in ann if loc.month[i] not in (6, 7, 8, 9)]
+    if 0 < len(off) <= 10:
+        print(
+            "  annual peaks outside June to September: "
+            + ", ".join(f"{loc[i]:%Y-%m-%d %H:00} ({m.demand[i]:.2f} GW)" for i in off)
+        )
+    top3 = np.argsort(-m.demand)[:3]
+    print("  three highest hours: " + ", ".join(f"{loc[i]:%Y-%m-%d %H:00} ({m.demand[i]:.2f} GW)" for i in top3))
     print("  local hour (starting) of the annual peak: " + ", ".join(f"{k:02d}: {v}" for k, v in hours.items()))
     print(f"  mean capacity factor: wind {m.wind.mean():.3f}, solar {m.solar.mean():.3f}")
     for n in (10, 100):
@@ -361,6 +369,11 @@ def main() -> int:
         f" sequential Monte Carlo with mean repair {MTTR:g} h."
     )
     print("\n".join(log))
+    build_log = derived / "build_log.txt"
+    if build_log.exists():
+        for line in build_log.read_text().splitlines():
+            if line.startswith(("ERCOT wind:", "ERCOT solar:")) and "plants" in line:
+                print(line)
     print("\n-- ERCOT demand model: each year predicted by a fit on the other years, at its own mean level")
     for r in check.itertuples():
         print(
