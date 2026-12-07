@@ -41,11 +41,11 @@ jobs:
           path: merit-order-effect/.cache
           key: merit-order-effect-${{ hashFiles('data_sources/merit-order-effect.json') }}
           restore-keys: merit-order-effect-
-      - name: Restore this study's own downloads
-        uses: actions/cache@v4
+      - name: Restore this study's own downloads (saved by the first run)
+        uses: actions/cache/restore@v4
         with:
           path: wind-solar-elcc/.cache
-          key: wind-solar-elcc-new-${{ github.run_id }}
+          key: wind-solar-elcc-new-47709659332
           restore-keys: wind-solar-elcc-new-
       - name: Download and pin the new files
         working-directory: wind-solar-elcc

@@ -176,32 +176,35 @@ def fetch_all(log: list[str]) -> dict[str, Path]:
 
 
 def reading_table(z: zipfile.ZipFile, pattern: str, country: str, log: list[str]) -> pd.Series:
-    """One country's hourly series (UTC) from the Reading archive, from the shortest hourly CSV matching ``pattern``."""
+    """One country's hourly series (UTC) from the single CSV of the Reading archive whose name matches ``pattern``."""
     names = [n for n in z.namelist() if n.lower().endswith(".csv") and "__MACOSX" not in n]
-    cands = [n for n in names if re.search(pattern, n, re.I)]
-    hourly = [n for n in cands if "3hourly" not in n.lower() and "daily" not in n.lower()]
-    cands = sorted(hourly or cands, key=len)
-    if not cands:
-        raise RuntimeError(f"no file matches {pattern!r}; files: {names}")
+    cands = [n for n in names if re.search(pattern, n.rsplit("/", 1)[-1], re.I)]
+    if len(cands) != 1:
+        raise RuntimeError(f"{len(cands)} files match {pattern!r}: {cands}; files: {names}")
     name = cands[0]
     with z.open(name) as fh:
         df = pd.read_csv(fh)
     tcol = df.columns[0]
-    t = pd.to_datetime(df[tcol], errors="coerce")
+    t = pd.DatetimeIndex(pd.to_datetime(df[tcol], format="%Y-%m-%d %H:%M:%S"))
+    if not (t.is_unique and t.is_monotonic_increasing and (t[1:] - t[:-1] == pd.Timedelta(hours=1)).all()):
+        raise RuntimeError(f"{name}: stamps are not a regular hourly sequence")
     col = [c for c in df.columns[1:] if re.search(country, c, re.I)]
     if len(col) != 1:
         raise RuntimeError(f"{name}: columns matching {country!r}: {col}")
     s = pd.Series(pd.to_numeric(df[col[0]], errors="coerce").to_numpy(), index=t, name=col[0])
-    log.append(f"GB from {name}: column {col[0]}, {s.notna().sum()} hours, {s.index.min()} to {s.index.max()}")
+    log.append(
+        f"UK from {name.rsplit('/', 1)[-1]}: column {col[0]}, {s.notna().sum()} hours, {t.min()} to {t.max()},"
+        f" mean {s.mean():.4f}, max {s.max():.4f}"
+    )
     return s
 
 
 def great_britain(paths: dict[str, Path], log: list[str]) -> pd.DataFrame:
+    """Demand (GW, with weekday and holiday effects), wind and solar capacity factors of the United Kingdom, UTC."""
     with zipfile.ZipFile(paths["reading_ERA5_energy_hourly.zip"]) as z:
-        log.append("reading archive members: " + "; ".join(n for n in z.namelist() if "__MACOSX" not in n))
-        demand = reading_table(z, r"demand", r"United_Kingdom", log)
-        wind = reading_table(z, r"wind.*capacity.*fa?ctor", r"United_Kingdom", log)
-        solar = reading_table(z, r"solar.*capacity.*fa?ctor", r"United_Kingdom", log)
+        demand = reading_table(z, r"^ERA5_full_demand_.*hourly\.csv$", r"^United_Kingdom_", log)
+        wind = reading_table(z, r"^ERA5_wind_power_capacity_factor_.*\.csv$", r"_United_Kingdom_", log)
+        solar = reading_table(z, r"^ERA5_solar_power_capacity_factor_.*hourly\.csv$", r"^United_Kingdom_", log)
     df = pd.DataFrame({"demand": demand, "wind_cf": wind, "solar_cf": solar})
     df.index.name = "time_utc"
     return df[(df.index >= "1980-01-01") & (df.index < "2020-01-01")]
@@ -322,26 +325,29 @@ def texas_temperature(paths: dict[str, Path]) -> pd.DataFrame:
 
 def build(out: Path) -> int:
     log: list[str] = []
-    paths = fetch_all(log)
-    out.mkdir(parents=True, exist_ok=True)
-    gb = great_britain(paths, log)
-    gb.round(5).to_csv(out / "gb_hourly.csv.gz")
-    tx = ercot_plants(paths, log).join(texas_temperature(paths), how="outer")
-    tx.round(5).to_csv(out / "tx_hourly.csv.gz")
-    load = pd.concat([ercot_load(paths[n], log) for n in sorted(paths) if n.startswith("ercot_native_load_")])
-    load = load[~load.index.duplicated()].sort_index()
-    load.index.name = "time_utc"
-    load.to_frame().to_csv(out / "tx_load.csv.gz")
-    for name, df in (("GB", gb), ("Texas", tx)):
-        log.append(
-            f"{name}: {len(df)} hours {df.index.min()} to {df.index.max()}; means "
-            + ", ".join(f"{c} {df[c].mean():.4f}" for c in df.columns)
-            + "; missing "
-            + ", ".join(f"{c} {int(df[c].isna().sum())}" for c in df.columns)
-        )
-    log.append(f"ERCOT load: {len(load)} hours {load.index.min()} to {load.index.max()}, max {load.max():.0f} MW")
-    (out / "build_log.txt").write_text("\n".join(log) + "\n")
-    print("\n".join(log))
+    try:
+        paths = fetch_all(log)
+        out.mkdir(parents=True, exist_ok=True)
+        gb = great_britain(paths, log)
+        gb.round(5).to_csv(out / "gb_hourly.csv.gz")
+        tx = ercot_plants(paths, log).join(texas_temperature(paths), how="outer")
+        tx.round(5).to_csv(out / "tx_hourly.csv.gz")
+        load = pd.concat([ercot_load(paths[n], log) for n in sorted(paths) if n.startswith("ercot_native_load_")])
+        load = load[~load.index.duplicated()].sort_index()
+        load.index.name = "time_utc"
+        load.to_frame().to_csv(out / "tx_load.csv.gz")
+        for name, df in (("GB", gb), ("Texas", tx)):
+            log.append(
+                f"{name}: {len(df)} hours {df.index.min()} to {df.index.max()}; means "
+                + ", ".join(f"{c} {df[c].mean():.4f}" for c in df.columns)
+                + "; missing "
+                + ", ".join(f"{c} {int(df[c].isna().sum())}" for c in df.columns)
+            )
+        log.append(f"ERCOT load: {len(load)} hours {load.index.min()} to {load.index.max()}, max {load.max():.0f} MW")
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "build_log.txt").write_text("\n".join(log) + "\n")
+    finally:
+        print("\n".join(log), flush=True)
     return 0
 
 
