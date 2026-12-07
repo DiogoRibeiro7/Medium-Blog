@@ -33,6 +33,10 @@ sections:
     title: "Historical archive"
 
 groups:
+  - id: generative-modelling-beyond-neural-networks
+    section: series-methods
+    title: "Generative Modelling Beyond Neural Networks"
+    about: "Lifted Gaussian transport, kernel methods and independent generative modelling experiments."
   - id: causal-inference-in-statistics
     section: series-methods
     title: "Causal Inference in Statistics"
@@ -308,6 +312,7 @@ folders:
   large-data-short-history: ml-and-statistical-methods
   learned-branching-variability: operations-and-decisions
   "Levenshtein Distance": archive
+  lgt-foundations: {group: generative-modelling-beyond-neural-networks, part: 1}
   lisbon-metro-ridership: economics-and-society
   llm-spending-centre: ml-and-statistical-methods
   long-horizon-stock-risk: economics-and-society
