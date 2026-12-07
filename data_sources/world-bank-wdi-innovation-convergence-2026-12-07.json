@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "dataset": "world-bank-wdi-innovation-convergence-2026-12-07",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "25915b033bc0b90e7c98df1abc5c22a7d80e18f5",
+  "record": "datasets/world-bank-wdi-innovation-convergence-2026-12-07/metadata.yaml",
+  "folder": "portugal-low-wage-trap",
+  "target": "portugal-low-wage-trap/data/world-bank-wdi-innovation-convergence-2026-12-07",
+  "files": [
+    {
+      "path": "raw/GB.XPD.RSDV.GD.ZS.metadata.json",
+      "sha256": "8b86f8208807c1ba1fa83a27f753bc5e59e7fbec115a22aabf574d2449fe22ae",
+      "bytes": 873,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/GB.XPD.RSDV.GD.ZS.metadata.json"
+    },
+    {
+      "path": "raw/GB.XPD.RSDV.GD.ZS.json",
+      "sha256": "68e3e259f5b17f82c62feb4ed87e063e6e0931bc1f45b89844000a44c6349044",
+      "bytes": 48592,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/GB.XPD.RSDV.GD.ZS.json",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/SP.POP.SCIE.RD.P6.metadata.json",
+      "sha256": "08eb4cad05cde99e4cfe51d15023abd82e6f096c8f5b70eb8c141d6c59ea3f25",
+      "bytes": 874,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/SP.POP.SCIE.RD.P6.metadata.json"
+    },
+    {
+      "path": "raw/SP.POP.SCIE.RD.P6.json",
+      "sha256": "db8feedd47c7d7719f133e1408746985002251d03018df58037ef60b79598160",
+      "bytes": 47494,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/SP.POP.SCIE.RD.P6.json",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/IP.PAT.RESD.metadata.json",
+      "sha256": "9232b94c638bd64284deaa06e543bec5b9624045b47a9cbc9e396a02ae9c94e0",
+      "bytes": 907,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/IP.PAT.RESD.metadata.json"
+    },
+    {
+      "path": "raw/IP.PAT.RESD.json",
+      "sha256": "d27952919503c0ab065b6fb9418ddb734796c92b323cdb6cbb9008918f4cdc31",
+      "bytes": 43288,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/IP.PAT.RESD.json",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/IP.PAT.NRES.metadata.json",
+      "sha256": "70a5e692468f10f31f831d5ec50bcccd2340d5d6fc189217d4ff3ed2021763d9",
+      "bytes": 910,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/IP.PAT.NRES.metadata.json"
+    },
+    {
+      "path": "raw/IP.PAT.NRES.json",
+      "sha256": "9960bca04ca8706cac3c1ecd1550b7ec006eaeba791f41ee8dc40ce2af28c29c",
+      "bytes": 43809,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/IP.PAT.NRES.json",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "3092d2b21d5486ec19d0da34cabbf4463952931c40513dee559b6dc285f92cd1",
+      "bytes": 15110,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/25915b033bc0b90e7c98df1abc5c22a7d80e18f5/datasets/world-bank-wdi-innovation-convergence-2026-12-07/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "portugal-low-wage-trap/innovation.py"
+  ]
+}
