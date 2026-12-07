@@ -52,7 +52,7 @@
     {
       "name": "bge-base",
       "repo": "BAAI/bge-base-en-v1.5",
-      "revision": null,
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
       "query_prefix": "Represent this sentence for searching relevant passages: ",
       "max_seq_length": 512
     }
@@ -60,7 +60,7 @@
   "reranker": {
     "name": "rerank",
     "repo": "cross-encoder/ms-marco-MiniLM-L6-v2",
-    "revision": null,
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
     "over": "hybrid-bge-base",
     "depth": 50,
     "max_length": 512
