@@ -144,6 +144,25 @@ BM25: {'k1': 0.9, 'b': 0.4, 'method': 'lucene', 'stopwords': 'en', 'stemmer': 'e
     SCIDOCS    both  429  BM25 only   53  dense only  194  neither  324  (n = 1000); hybrid finds 59.9% of the one-sided queries, loses 6 both found
     FiQA-2018  both  281  BM25 only   30  dense only  171  neither  166  (n = 648); hybrid finds 66.2% of the one-sided queries, loses 2 both found
 
+    Fusion gain against the gap between the two lists it fuses (nDCG@10, all three encoders)
+    gap = dense minus BM25, gain = hybrid minus dense, 95% interval of the gain
+    SciFact    minilm    gap -0.031  gain +0.0734 [+0.0471, +0.0995]
+    NFCorpus   minilm    gap -0.001  gain +0.0360 [+0.0196, +0.0530]
+    SciFact    bge-small gap +0.024  gain +0.0249 [+0.0023, +0.0472]
+    NFCorpus   bge-small gap +0.026  gain +0.0160 [+0.0020, +0.0306]
+    SCIDOCS    bge-small gap +0.053  gain -0.0122 [-0.0197, -0.0049]
+    NFCorpus   bge-base  gap +0.058  gain -0.0071 [-0.0200, +0.0057]
+    SciFact    bge-base  gap +0.061  gain -0.0017 [-0.0263, +0.0224]
+    SCIDOCS    minilm    gap +0.066  gain -0.0186 [-0.0270, -0.0105]
+    SCIDOCS    bge-base  gap +0.067  gain -0.0233 [-0.0309, -0.0152]
+    ArguAna    minilm    gap +0.095  gain -0.0071 [-0.0200, +0.0060]
+    FiQA-2018  minilm    gap +0.130  gain +0.0027 [-0.0161, +0.0216]
+    FiQA-2018  bge-small gap +0.153  gain -0.0296 [-0.0477, -0.0110]
+    FiQA-2018  bge-base  gap +0.162  gain -0.0364 [-0.0551, -0.0186]
+    ArguAna    bge-small gap +0.196  gain -0.0634 [-0.0775, -0.0494]
+    ArguAna    bge-base  gap +0.226  gain -0.0716 [-0.0860, -0.0572]
+    Spearman correlation of gap and gain over the 15 pairs: -0.87. Gain interval above zero in 4, below zero in 7
+
 7. Miss rate at 10 by kind of query (BM25 / bge-base / hybrid)
     SciFact: with a digit (n=114) 18.4% / 10.5% / 12.3%; no digit (n=186) 17.7% / 12.9% / 12.4%; rarest-term quartile (n=107) 14.0% / 12.1% / 11.2%; other quartiles (n=193) 20.2% / 11.9% / 13.0%
     NFCorpus: with a digit (n=6) 33.3% / 33.3% / 16.7%; no digit (n=317) 32.2% / 24.9% / 26.5%; rarest-term quartile (n=87) 36.8% / 29.9% / 33.3%; other quartiles (n=236) 30.5% / 23.3% / 23.7%

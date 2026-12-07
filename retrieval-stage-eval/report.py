@@ -260,6 +260,30 @@ def main() -> None:
         )
         summary["overlap"][d] = {**o, "n": n, "hybrid_recovers": recovered, "hybrid_loses_both": lost}
 
+    print("\n    Fusion gain against the gap between the two lists it fuses (nDCG@10, all three encoders)")
+    print("    gap = dense minus BM25, gain = hybrid minus dense, 95% interval of the gain")
+    pairs = []
+    for enc in ("minilm", "bge-small", "bge-base"):
+        for d in DATASETS:
+            dense, hybrid, bm = (
+                arr(data[d], f"{k}-{enc}" if k != "bm25" else k, "ndcg10") for k in ("dense", "hybrid", "bm25")
+            )
+            gap = float(np.mean(dense - bm))
+            p = paired_bootstrap(hybrid, dense, B, seed_for(d, f"hybrid-{enc}", f"dense-{enc}"))
+            pairs.append((gap, p.diff, p.lo, p.hi, enc, d))
+    for gap, diff, lo, hi, enc, d in sorted(pairs):
+        print(f"    {LABEL[d]:<10} {enc:<9} gap {gap:+.3f}  gain {diff:+.4f} [{lo:+.4f}, {hi:+.4f}]")
+    gaps_, gains_ = np.array([p[0] for p in pairs]), np.array([p[1] for p in pairs])
+    rho = float(np.corrcoef(np.argsort(np.argsort(gaps_)), np.argsort(np.argsort(gains_)))[0, 1])
+    print(
+        f"    Spearman correlation of gap and gain over the 15 pairs: {rho:+.2f}. "
+        f"Gain interval above zero in {sum(p[2] > 0 for p in pairs)}, below zero in {sum(p[3] < 0 for p in pairs)}"
+    )
+    summary["fusion_gap_gain"] = [
+        {"encoder": e, "dataset": d, "gap": g, "gain": x, "lo": lo, "hi": hi} for g, x, lo, hi, e, d in pairs
+    ]
+    summary["fusion_gap_gain_spearman"] = rho
+
     # 7. Query features ---------------------------------------------------------------------
     print("\n7. Miss rate at 10 by kind of query (BM25 / bge-base / hybrid)")
     pooled: dict[str, list[np.ndarray]] = {}
