@@ -68,5 +68,5 @@ All computations use mpmath, so the printed numbers do not depend on the platfor
 
 ## Notes
 
-- The two conjectures of the article are not proved here: that the two-cycle of ψ attracts almost every orbit for all a > aₚ, and that the listed complex solutions are complete for every a > a₀. The scripts give the numerical evidence only. A route to the first is the theory of one-humped maps with negative Schwarzian derivative, which limits how many attracting cycles such a map can have; whether ψ has that property on the interval its orbits end up in has not been checked.
+- The two conjectures of the article are not proved here: that for all a > aₚ the two-cycle of ψ attracts almost every surviving orbit (weak form), or every surviving orbit except the two repelling fixed points x₁, x₂ and their preimages (strong form, which the random starts cannot test), and that the listed complex solutions are complete for every a > a₀. The scripts give the numerical evidence only. A route to the first is the theory of one-humped maps with negative Schwarzian derivative, which limits how many attracting cycles such a map can have; whether ψ has that property on the interval its orbits end up in has not been checked.
 - The interval enclosures rely on mpmath's interval arithmetic rounding outward correctly.
