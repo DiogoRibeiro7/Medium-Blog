@@ -7,6 +7,7 @@ on:
       - 'data_sources/world-bank-wdi-gdp-resilience-2026-11-26.json'
       - 'data_sources/eurostat-eu-convergence-education.json'
       - 'data_sources/eurostat-services-relative-prices.json'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
       - '.github/workflows/portugal-low-wage-trap.yml'
   workflow_dispatch:
 
@@ -45,6 +46,8 @@ jobs:
         run: |
           python portugal-low-wage-trap/analysis.py > "$RUNNER_TEMP/low-wage-output.txt"
           diff -u portugal-low-wage-trap/output.txt "$RUNNER_TEMP/low-wage-output.txt"
+      - name: Run AMECO capital and growth accounting
+        run: python portugal-low-wage-trap/capital.py
       - name: Render publication and print figures
         run: |
           python portugal-low-wage-trap/figures.py
