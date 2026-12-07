@@ -1,0 +1,45 @@
+name: Reproduce lgt-pde-solutions
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-pde-solutions/**'
+      - '.github/workflows/lgt-pde-solutions.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lgt-pde-solutions/**'
+      - '.github/workflows/lgt-pde-solutions.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: lgt-pde-solutions
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: lgt-pde-solutions/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce solution distributions and physical consistency diagnostics
+        run: |
+          cp results.csv "$RUNNER_TEMP/expected.csv"
+          rm figures/*.png
+          python experiment.py > "$RUNNER_TEMP/output.txt"
+          cat "$RUNNER_TEMP/output.txt"
+          python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv
+          test -s figures/distribution-fidelity.png
+          test -s figures/physics-consistency.png
+          test -s figures/paired-solutions.png
