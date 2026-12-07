@@ -69,6 +69,12 @@ def design(d: pd.DataFrame, daylight: bool = True) -> np.ndarray:
     return X[:, keep]
 
 
+def at_or_below(y: np.ndarray, fit: np.ndarray) -> np.ndarray:
+    """Days at or below a fitted quantile. The linear programme passes exactly through some training days, whose
+    residuals are zero up to rounding that differs between machines, so a millionth of the peak counts as zero."""
+    return y <= fit + 1e-6 * np.abs(y)
+
+
 def qfit(X: np.ndarray, y: np.ndarray, t: np.ndarray, tau_h: float, tau_c: float, q: float) -> np.ndarray:
     """Quantile regression at given breakpoints, solved exactly as a linear programme."""
     return quantile_fit(np.column_stack([X, hinges(t, tau_h, tau_c)]), y, q)
@@ -329,9 +335,10 @@ def main() -> int:
         mape = float(np.mean(np.abs(yte - pred) / yte))
         q90_in = np.column_stack([Xtr, hinges(ttr, f.tau_h, f.tau_c)]) @ qfit(Xtr, ytr, ttr, f.tau_h, f.tau_c, 0.9)
         last = float(np.median(ytr[gtr.year == TRAIN_END]))
-        cover = float(np.mean(yte <= q90))
+        cover = float(np.mean(at_or_below(yte, q90)))
         ext = (tte < np.quantile(tte, 0.05)) | (tte > np.quantile(tte, 0.95))
-        cover_ext = float(np.mean(yte[ext] <= q90[ext]))
+        cover_ext = float(np.mean(at_or_below(yte[ext], q90[ext])))
+        cover_in = float(np.mean(at_or_below(ytr, q90_in)))
         oos[system] = {
             "mape": mape,
             "cover": cover,
@@ -344,7 +351,7 @@ def main() -> int:
             f" {pct(cover_ext)} (n={int(ext.sum())})"
         )
         print(
-            f"           in the training years {pct(float(np.mean(ytr <= q90_in)))} at or below it; median daily peak"
+            f"           in the training years {pct(cover_in)} at or below it; median daily peak"
             f" {last / 1e3:.1f} GW in {TRAIN_END}, {np.median(yte) / 1e3:.1f} GW in {TRAIN_END + 1}-2025"
             f" ({pct(np.median(yte) / last - 1)}); mean error of the fit {pct(float(np.mean((yte - pred) / yte)), 2)}"
         )

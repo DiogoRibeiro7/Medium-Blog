@@ -166,20 +166,20 @@ Change between 2016-2020 and 2021-2025, breakpoints fixed at the full-period est
 Out of sample: fitted to 2016-2023, predicting 2024-2025
 ====================================================================================================
   France   730 test days: mean absolute error 3.81% of the peak; share of days at or below the fitted 0.9 quantile 87.7%, on the coldest and hottest 5% of test days 82.4% (n=74)
-           in the training years 90.1% at or below it; median daily peak 51.7 GW in 2023, 52.1 GW in 2024-2025 (0.8%); mean error of the fit 0.63%
+           in the training years 90.4% at or below it; median daily peak 51.7 GW in 2023, 52.1 GW in 2024-2025 (0.8%); mean error of the fit 0.63%
   Spain    729 test days: mean absolute error 4.27% of the peak; share of days at or below the fitted 0.9 quantile 60.6%, on the coldest and hottest 5% of test days 68.9% (n=74)
-           in the training years 90.3% at or below it; median daily peak 30.5 GW in 2023, 31.4 GW in 2024-2025 (2.9%); mean error of the fit 3.55%
+           in the training years 90.4% at or below it; median daily peak 30.5 GW in 2023, 31.4 GW in 2024-2025 (2.9%); mean error of the fit 3.55%
   Italy    731 test days: mean absolute error 4.26% of the peak; share of days at or below the fitted 0.9 quantile 86.2%, on the coldest and hottest 5% of test days 94.6% (n=74)
-           in the training years 89.9% at or below it; median daily peak 38.8 GW in 2023, 38.3 GW in 2024-2025 (-1.2%); mean error of the fit -0.11%
+           in the training years 90.2% at or below it; median daily peak 38.8 GW in 2023, 38.3 GW in 2024-2025 (-1.2%); mean error of the fit -0.11%
   Germany  731 test days: mean absolute error 3.61% of the peak; share of days at or below the fitted 0.9 quantile 79.1%, on the coldest and hottest 5% of test days 75.7% (n=74)
-           in the training years 90.0% at or below it; median daily peak 60.9 GW in 2023, 61.3 GW in 2024-2025 (0.6%); mean error of the fit 0.67%
+           in the training years 90.3% at or below it; median daily peak 60.9 GW in 2023, 61.3 GW in 2024-2025 (0.6%); mean error of the fit 0.67%
   ERCOT    730 test days: mean absolute error 7.35% of the peak; share of days at or below the fitted 0.9 quantile 36.6%, on the coldest and hottest 5% of test days 18.9% (n=74)
-           in the training years 90.1% at or below it; median daily peak 54.6 GW in 2023, 62.5 GW in 2024-2025 (14.4%); mean error of the fit 6.75%
+           in the training years 90.3% at or below it; median daily peak 54.6 GW in 2023, 62.5 GW in 2024-2025 (14.4%); mean error of the fit 6.75%
   PJM      731 test days: mean absolute error 3.72% of the peak; share of days at or below the fitted 0.9 quantile 63.5%, on the coldest and hottest 5% of test days 50.0% (n=74)
-           in the training years 90.2% at or below it; median daily peak 97.3 GW in 2023, 103.4 GW in 2024-2025 (6.3%); mean error of the fit 2.60%
+           in the training years 90.4% at or below it; median daily peak 97.3 GW in 2023, 103.4 GW in 2024-2025 (6.3%); mean error of the fit 2.60%
   CAISO    730 test days: mean absolute error 4.26% of the peak; share of days at or below the fitted 0.9 quantile 83.7%, on the coldest and hottest 5% of test days 95.9% (n=74)
-           in the training years 90.1% at or below it; median daily peak 27.9 GW in 2023, 27.9 GW in 2024-2025 (-0.2%); mean error of the fit -0.02%
+           in the training years 90.3% at or below it; median daily peak 27.9 GW in 2023, 27.9 GW in 2024-2025 (-0.2%); mean error of the fit -0.02%
   NYISO    731 test days: mean absolute error 3.09% of the peak; share of days at or below the fitted 0.9 quantile 76.7%, on the coldest and hottest 5% of test days 63.5% (n=74)
-           in the training years 90.1% at or below it; median daily peak 18.8 GW in 2023, 19.3 GW in 2024-2025 (2.3%); mean error of the fit 0.99%
+           in the training years 90.3% at or below it; median daily peak 18.8 GW in 2023, 19.3 GW in 2024-2025 (2.3%); mean error of the fit 0.99%
   ISO-NE   731 test days: mean absolute error 3.67% of the peak; share of days at or below the fitted 0.9 quantile 72.9%, on the coldest and hottest 5% of test days 51.4% (n=74)
-           in the training years 90.0% at or below it; median daily peak 15.1 GW in 2023, 15.3 GW in 2024-2025 (1.4%); mean error of the fit 1.50%
+           in the training years 90.3% at or below it; median daily peak 15.1 GW in 2023, 15.3 GW in 2024-2025 (1.4%); mean error of the fit 1.50%
