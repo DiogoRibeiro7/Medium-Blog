@@ -8,7 +8,6 @@ was it driven beyond them by contagion from Greece and Ireland and by European p
 
 ```bash
 pip install -r requirements.txt
-python fetch.py --out data   # or let the data workflow do it
 python -m pytest -q tests
 python warranted.py          # 160 warranted-spread models; Portugal, Greece and Ireland compared
 python contagion.py          # Greece- and Ireland-specific shocks and Portugal's response
@@ -19,7 +18,9 @@ python figures.py            # five figures in figures/
 
 ## Data
 
-`fetch.py` downloads, and `.github/workflows/portugal-2010-contagion-data.yml` refreshes and commits:
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/26a702c7091c368f3748f0f8015aaf7188c76d9f/.github/workflows/portugal-2010-contagion-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical sources:
 
 - Eurostat: monthly 10-year convergence-criterion yields (`irt_lt_mcby_m`); quarterly government
   debt, net lending and interest (`gov_10q_ggdebt`, `gov_10q_ggnfa`); quarterly GDP and real growth
