@@ -1,0 +1,46 @@
+name: Reproduce lgt-bayesian-posterior
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-bayesian-posterior/**'
+      - '.github/workflows/lgt-bayesian-posterior.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lgt-bayesian-posterior/**'
+      - '.github/workflows/lgt-bayesian-posterior.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: lgt-bayesian-posterior
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: lgt-bayesian-posterior/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce posterior and chain diagnostic evidence
+        run: |
+          cp results.csv "$RUNNER_TEMP/expected.csv"
+          cp mcmc-diagnostics.csv "$RUNNER_TEMP/expected-mcmc.csv"
+          rm figures/*.png
+          python experiment.py > "$RUNNER_TEMP/output.txt"
+          cat "$RUNNER_TEMP/output.txt"
+          python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv "$RUNNER_TEMP/expected-mcmc.csv" mcmc-diagnostics.csv
+          test -s figures/posterior-fidelity.png
+          test -s figures/predictive-credible.png
+          test -s figures/posterior-geometry.png
