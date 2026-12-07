@@ -110,6 +110,11 @@ a = 1.0e+20: p - 1 = 8.43862e-10, q = 8.4386237e+10, multiplier -0.98595708, (p-
 a = 1.0e+30: p - 1 = 1.02931e-14, q = 1.0293095e+16, multiplier -0.99056139, (p-1)(q-1)/ln a = 1.5338, 1/((p-1)(q-1)) = 0.0094386, asymptote 1+m = 0.0094396
 a = 1.0e+50: p - 1 = 1.32392e-24, q = 1.3239225e+26, multiplier -0.99429475, (p-1)(q-1)/ln a = 1.5224, 1/((p-1)(q-1)) = 0.0057053, asymptote 1+m = 0.0057055
 multiplier 0 (superstable cycle) at a = 407.53063: p = 1.2701678, critical point of psi 1.2701678
+flip coefficient psi''(x*)^2/4 + psi'''(x*)/6 = 0.00776335773 (nonzero and positive: supercritical)
+transversality: d mu/d a at a_PD = -F''(x*)/(2 a_PD) = -0.00298662534, numerical derivative -0.00298662534, F''(x*) = 0.381729897
+a = 64.0: lambda = |d mu/d a| (a - a_PD) = 0.00027907, cycle half-width (v - u)/2 = 0.189698, normal form sqrt(lambda/c) = 0.189598, cycle multiplier 0.9988848, normal form 1 - 4 lambda = 0.9988837
+a = 64.5: lambda = |d mu/d a| (a - a_PD) = 0.0017724, cycle half-width (v - u)/2 = 0.479407, normal form sqrt(lambda/c) = 0.477809, cycle multiplier 0.9929562, normal form 1 - 4 lambda = 0.9929105
+a = 65.0: lambda = |d mu/d a| (a - a_PD) = 0.0032657, cycle half-width (v - u)/2 = 0.652563, normal form sqrt(lambda/c) = 0.64858, cycle multiplier 0.9870917, normal form 1 - 4 lambda = 0.9869372
 grid of 120 values of a from a_PD e^0.02 to 1e15: max |m| = 0.984792, min m = -0.981408
 a = 70: 500 random starts end at {'2.70213': 500}
 a = 1000: 500 random starts end at {'1.15397': 500}

@@ -189,6 +189,15 @@ def flip_coefficients(f, r):
     return d1, beta, gamma, kappa, schwarzian
 
 
+def period_doubling_transversality(xs, ap):
+    """Speed of the multiplier of psi through -1 along the large root: d mu / d a at a_PD.
+
+    mu(a) = 1 - F'(x2(a)) and F(x2(a)) = ln a give d mu/d a = -F''(x2) / (a F'(x2)). At a_PD, where
+    F'(x*) = 2, this is -F''(x*) / (2 a_PD), nonzero because F is strictly convex.
+    """
+    return -d2F(xs) / (2 * ap)
+
+
 def errors_along_orbit(f, r, x, checkpoints):
     """Iterate f from x and return {n: |x_n - r|} at the step counts in checkpoints."""
     out = {}

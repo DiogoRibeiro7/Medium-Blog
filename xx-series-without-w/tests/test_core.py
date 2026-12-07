@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mpmath import exp, iv, lambertw, log, mp, mpc, mpf  # noqa: E402
+from mpmath import exp, iv, lambertw, log, mp, mpc, mpf, sqrt  # noqa: E402
 
 import xx_series_core as core  # noqa: E402
 
@@ -200,6 +200,30 @@ class TestRearrangementQ(unittest.TestCase):
             x = x2 + h
             q = (x - core.psi(x, a)) / (core.F(x) - L)
             self.assertLess(abs(q - 1), mpf(10) ** -5)
+
+
+class TestPeriodDoublingNondegeneracy(unittest.TestCase):
+    def test_flip_coefficient_and_transversality(self):
+        xs, ap = core.period_doubling()
+        f = lambda t: core.psi(t, ap)  # noqa: E731
+        c = mp.diff(f, xs, 2) ** 2 / 4 + mp.diff(f, xs, 3) / 6
+        _, _, _, kappa, _ = core.flip_coefficients(f, xs)
+        self.assertLess(abs(c - kappa), mpf(10) ** -30)
+        self.assertLess(abs(c - mpf("0.00776336")), mpf(10) ** -8)  # the reviewer's independent value
+        dmu = core.period_doubling_transversality(xs, ap)
+        dmu_num = mp.diff(lambda t: core.multipliers(core.roots(t)[1])["psi"], ap)
+        self.assertLess(abs(dmu - dmu_num), mpf(10) ** -25)
+        self.assertLess(dmu, 0)
+
+    def test_normal_form_predicts_the_cycle_near_a_pd(self):
+        xs, ap = core.period_doubling()
+        _, _, _, c, _ = core.flip_coefficients(lambda t: core.psi(t, ap), xs)
+        dmu = core.period_doubling_transversality(xs, ap)
+        a = mpf(64)
+        p, q, m = core.two_cycle(a)
+        lam = -dmu * (a - ap)
+        self.assertLess(abs((q - p) / 2 / sqrt(lam / c) - 1), mpf(10) ** -2)
+        self.assertLess(abs(m - (1 - 4 * lam)), mpf(10) ** -4)
 
 
 if __name__ == "__main__":

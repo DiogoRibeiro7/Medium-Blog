@@ -225,6 +225,25 @@ a0 = findroot(lambda t: core.two_cycle(t)[2], mpf(300))
 p0, q0, _ = core.two_cycle(a0)
 crit = findroot(lambda x: x / (x - 1) - log(a0) - log(x - 1), mpf("1.3"))
 print(f"multiplier 0 (superstable cycle) at a = {s(a0, 8)}: p = {s(p0, 8)}, critical point of psi {s(crit, 8)}")
+# nondegeneracy of the period-doubling: flip coefficient and transversality, then the normal form's predictions
+with mp.workdps(40):
+    psi_ap = lambda t: core.psi(t, apd)  # noqa: E731
+    c_flip = mp.diff(psi_ap, xs_, 2) ** 2 / 4 + mp.diff(psi_ap, xs_, 3) / 6
+    dmu = core.period_doubling_transversality(xs_, apd)
+    dmu_num = mp.diff(lambda t: core.multipliers(core.roots(t)[1])["psi"], apd)
+print(f"flip coefficient psi''(x*)^2/4 + psi'''(x*)/6 = {s(c_flip, 9)} (nonzero and positive: supercritical)")
+print(
+    f"transversality: d mu/d a at a_PD = -F''(x*)/(2 a_PD) = {s(dmu, 9)}, numerical derivative {s(dmu_num, 9)},"
+    f" F''(x*) = {s(core.d2F(xs_), 9)}"
+)
+for a in (mpf(64), mpf("64.5"), mpf(65)):
+    p, q, m = core.two_cycle(a)
+    lam = -dmu * (a - apd)
+    print(
+        f"a = {s(a, 4)}: lambda = |d mu/d a| (a - a_PD) = {s(lam, 5)}, cycle half-width (v - u)/2 = {s((q - p) / 2, 6)},"
+        f" normal form sqrt(lambda/c) = {s(sqrt(lam / c_flip), 6)}, cycle multiplier {s(m, 7)},"
+        f" normal form 1 - 4 lambda = {s(1 - 4 * lam, 7)}"
+    )
 lo_ = apd * exp(mpf("0.02"))
 grid = [lo_ * (mpf(10) ** 15 / lo_) ** (mpf(k) / 119) for k in range(120)]
 ms = [core.two_cycle(t)[2] for t in grid]
