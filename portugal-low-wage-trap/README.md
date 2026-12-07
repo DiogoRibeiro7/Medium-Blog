@@ -89,7 +89,11 @@ The output panel contains seven countries × 30 years, benchmark comparisons, so
 
 The new models extend the existing pay/productivity specifications at horizons of one and three years. They add the lagged OECD GERD or BERD intensity (separate models, centred at 1% of GDP) and its interaction with current log wage or productivity growth. The baseline and interaction fits use identical observations, controlling current outcome growth and country/origin-year fixed effects. Both directions are reported. Sensitivities exclude break/definition flags (B/D in any of the three prior-year status columns), pandemic windows, restrict to five EU countries and drop each country in turn. Missing observations are never imputed. An unidentified sensitivity fit is labelled NA rather than silently discarded; the main fit must be full rank. R&D intensity is endogenous; these interaction slopes are conditional associations, not causal moderation effects. Small-cluster and overlapping-outcome inference limitations remain.
 
-CI generates `innovation_panel.csv`, `innovation_report.txt` and `innovation_models.txt` in the review artifact. No numerical model result is represented as verified before that run. Existing committed evidence stays unchanged.
+The innovation layer passed all checks in PR #917 (run 47845528461). The downloaded artifact 16070284260 has verified SHA-256 `958862fb8cd6be9a9a36963dd53d795400108eabf06312105a708c792df6fb20`. [innovation_evidence.sha256](innovation_evidence.sha256) freezes the three verified result files, and CI checks their exact bytes after regeneration.
+
+In 2024, OECD GERD was 1.73% of GDP in Portugal, 1.41% in Poland and 3.13% in Germany; BERD was 1.09%, 0.89% and 2.14%, respectively (provisional). Portugal had 5,983.3 researchers per million residents in 2023, versus 3,675.1 in Poland and 5,926.1 in Germany. Recorded resident patent applications per million in 2023 were 68.0, 107.6 and 462.1, respectively. Different filing routes and institutions prevent interpreting those ratios as commercialisation efficiency.
+
+The main wage-to-productivity interaction coefficients were −0.1313 and −0.1412 for prior-year BERD at one and three years; GERD interactions were −0.1247 and −0.1299. All leave-one-country-out fits retained those negative signs. Thus higher R&D intensity did not strengthen this positive conditional wage-growth association in this panel. The estimated R&D main term is evaluated at zero current wage growth, not an unconditional causal effect. No causal inference or claim that research harms productivity follows.
 
 New figures (Medium PNG and independent print PDF):
 
@@ -113,9 +117,27 @@ The canonical catalogue was searched before acquisition. Existing foreign-patent
 
 The two new canonical snapshots address the R&D and research-personnel gaps, but patent quality, ownership, technology adoption and firm-level commercialisation remain unmeasured. Use the actual available evidence rather than treating patent applications as innovation quality.
 
+## Human capital, occupations and emigration
+
+Reuse the existing convergence/education and [debt-adjustment-incidence contract](../data_sources/eurostat-debt-adjustment-incidence-2026-12-01.json), the latter pinned at registry commit 4a19b859e6626be0557fe7013897c4f983b3a101. This does not acquire any new upstream source. The raw resolver retains the full existing contract and can reuse its shared cache.
+
+`human_capital.py` extracts education attainment for ages 25–64, 25–34 and 55–64 (ISCED 0–2 and 5–8), unemployment by education (age 25–64), and employed persons by education and occupation (age 20–64; only 2011 onward for ISCO-08). The ISCO 1–3 share sums managers, professionals, technicians and associate professionals; the complement is **not** a validated overqualification indicator. Survey populations, denominators, and breaks differ; compare within each defined measure.
+
+The emigration data identifies citizenship and age, not educational attainment or skills. Counts are normalized by existing WDI total resident population, not by the number of nationals or members of the relevant age group. The result is a crude annual flow per thousand total residents, not an age-specific or citizenship-specific emigration propensity. The EU27 benchmark is included for counts/education but has no normalized migration rate in this panel. A 20–34 count is produced only when all three disjoint five-year age groups are observed; Portugal's age-specific series has missingness. No imputation, no estimate of skilled-worker outflows, and no causal inference from these totals. Source flags follow all derived values.
+
+CI produces `human_capital_panel.csv` (six geographies × 25 years) and `human_capital_report.txt`, with benchmark years and coverage. The complete results are candidates for review until the new workflow succeeds.
+
+| Figure | Content |
+| --- | --- |
+| fig8_education_cohorts | Tertiary attainment among younger and older adults |
+| fig9_occupational_structure | ISCO 1–3 shares among graduates and all employed people |
+| fig10_national_emigration | National emigration per thousand total residents |
+
+Sources: Eurostat LFS and migration statistics, World Bank WDI population. Direct skilled-emigration evidence remains a limitation. Measuring it would require comparable origin-country, education and destination data (for example a carefully reviewed OECD DIOC stock snapshot); immigration by place of birth in Portugal does not measure Portuguese graduates leaving the country.
+
 ## Next empirical layers (not yet implemented)
 
-1. Inspect existing education/emigration data. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
+1. Review the education/emigration results and publish the verified evidence. Direct skilled-emigration data remain unavailable in the current contracts. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
 2. Check registry and archived data for business R&D, patent quality, capital formation by asset, enterprise size distributions, firm entry/exit/growth, trade and value-added ownership, skilled emigration and fertility. Register only missing compatible inputs. Cross-country measures must use compatible denominators and coverage.
 3. Decompose sector productivity changes using hours weights and compatible price bases (explicit non-additivity residual for chain-linked data), distinguish within-sector improvement from labour reallocation, and compare within-industry wage and productivity growth.
 4. Extend the completed descriptive bidirectional growth models with appropriate innovation, demographic and sector variables once verified. Prespecify wage shocks (minimum-wage exposure by pre-reform sector/region if supported by data), event-study with anticipation/pretrend tests, cohort-specific exposure and robust inference. No causal claim from Granger predictability, FE coefficients or a three-country comparison. Do not substitute public aggregates for unavailable matched employer–employee microdata.
@@ -145,6 +167,9 @@ python -m pip install -r portugal-low-wage-trap/requirements.txt
 python portugal-low-wage-trap/capital.py
 python portugal-low-wage-trap/dynamics.py
 python portugal-low-wage-trap/innovation.py
+python portugal-low-wage-trap/human_capital.py
+python portugal-low-wage-trap/human_capital_figures.py
+BOOKFIG_MEDIA=print python portugal-low-wage-trap/human_capital_figures.py
 python portugal-low-wage-trap/innovation_figures.py
 BOOKFIG_MEDIA=print python portugal-low-wage-trap/innovation_figures.py
 python portugal-low-wage-trap/figures.py
