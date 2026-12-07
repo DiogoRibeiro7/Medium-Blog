@@ -23,7 +23,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 **Rearrangements.** At a simple root r, a smooth rearrangement x = φ(x) with x − φ(x) = q(x)(F(x) − ln a) has multiplier 1 − q(r)F′(r). As a comes down to a₀, every rearrangement whose q stays bounded near the fold, including g, G, ψ and χ below, has multipliers tending to 1 at both roots. Newton's method is the exception: its q = 1/F′ blows up at the fold, and at the double root its multiplier is 1/2.
 - g(x) = 1 + xˣ/a finds only the small root; its inverse G(x) = exp W(ln a + ln(x − 1)) finds only the large one.
 - χ(x) = (ln a + ln(x − 1))/ln x converges to the large root for every a > a₀.
-- ψ(x) = (a(x − 1))^(1/x) period-doubles at aₚ = 63.9065589… (xₚ = 3.8573348…, where F′ = 2). Its two-cycle has multiplier 0 at a = 407.53, −0.278 at 1000, −0.9906 at 10³⁰ and −0.9943 at 10⁵⁰, approaching −1 like −1 + 1/((3/2) ln a + (1/2) ln((3/2) ln a)) without reaching it on a grid up to 10¹⁵ and at 10²⁰, 10³⁰, 10⁵⁰.
+- ψ(x) = (a(x − 1))^(1/x) period-doubles at aₚ = 63.9065589… (xₚ = 3.8573348…, where F′ = 2). At aₚ itself the multiplier is exactly −1 and the next two Taylor coefficients decide: with ψ(xₚ + d) = xₚ − d + βd² + γd³ + …, two steps give xₚ + d − 2κd³ with κ = β² + γ = 0.00776 > 0 (Schwarzian −6κ < 0). So xₚ still attracts at aₚ, sublinearly, with error ≈ 8.0/√n (0.0253 after 10⁵ steps from x = 3), and the bifurcation is supercritical: the fixed point repels and the two-cycle attracts only for a > aₚ. Its two-cycle has multiplier 0 at a = 407.53, −0.278 at 1000, −0.9906 at 10³⁰ and −0.9943 at 10⁵⁰, approaching −1 like −1 + 1/((3/2) ln a + (1/2) ln((3/2) ln a)) without reaching it on a grid up to 10¹⁵ and at 10²⁰, 10³⁰, 10⁵⁰.
 
 **A series for the small root.** By Lagrange inversion x₁ = 1 + Σ cₙ a⁻ⁿ with cₙ = 1, 1, 2, 9/2, 34/3, 121/4, …; all of c₁…c₂₀₀ are positive and the radius of convergence is 1/a₀ (ratio test, and cₙ n^(3/2)/a₀ⁿ → 0.23520). The series converges exactly where the small root exists.
 
@@ -33,14 +33,14 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 
 **Complex solutions of zᶻ = 49(z − 1).** The iteration z ← exp(W₀(ln a + Log(z − 1) + 2πim)) finds one solution per integer m; with the small real root they match the argument-principle counts in every rectangle tested (22 and 88; none in the left half-plane).
 
-**Corrections to the earlier article** (section 13 of the output): Proposition 3 holds for every k > 1. The proof is the sharpened last step of its proof, set out in the update note at the end of the published xˣ = 49 article; the argument-principle checks at k = 1.2 and 1.4, both in (1, e^(1/e)), agree with it; 62 terms of the Taylor series of W at 0.3 already give eight digits; at k = k_min(1 + 10⁻¹²) the factor for an error in ln k is 1/p ≈ 4.29 × 10⁵.
+**Corrections to the earlier article** (section 13 of the output): Proposition 3 holds for every k > 1. The proof is the sharpened last step of its proof, set out in the update note at the end of the published xˣ = 49 article; the argument-principle checks at k = 1.2 and 1.4, both in (1, e^(1/e)), agree with it; 62 terms of the Taylor series of W at 0.3 already give eight digits; at k = k_min(1 + 10⁻¹²) the factor for an error in ln k is 1/p ≈ 4.29 × 10⁵. At k = eᵉ the iteration x ← k^(1/x) still converges: its multiplier is −1 but κ = 1/(12e²) > 0, so the error decays like e√(6/n) (0.0211 after 10⁵ steps from x = 3), while the inverse iteration x ← ln k / ln x has κ = −1/(12e²) and is slowly repelled. Along the two-cycles a = (1 + 1/s)^s, b = (1 + 1/s)^(s+1), with u = ln(1 + 1/s), ln ln k = u eᵘ/(eᵘ − 1) + ln u − ln(eᵘ − 1) increases strictly in u (its derivative is positive because 2 sinh(u/2) > u) from the limit 1: k > eᵉ on every cycle, so there is none at k = eᵉ and exactly one for each k > eᵉ.
 
 ## Files
 
 - `xx_series_core.py` — the function in both coordinates, Newton's method, the fold, the rearrangements, the two-cycle, the Lagrange coefficients, the interval enclosures and the complex solutions (mpmath throughout).
 - `xx_series_numbers.py` — prints every number of the article, in order. `output.txt` is its committed output.
 - `figures.py` — draws `figures/fig1_fold_and_roots.png`, `figures/fig2_newton_coordinates.png`, `figures/fig3_bifurcation.png` and the text-free featured image `figures/featured.png`.
-- `tests/test_core.py` — checks on cases with a known answer (the root 2 at a = 4, the fold conditions, inverse maps, the first Lagrange coefficients, the enclosures, a one-zero contour).
+- `tests/test_core.py` — checks on cases with a known answer (the root 2 at a = 4, the fold conditions, inverse maps, the first Lagrange coefficients, the enclosures, a one-zero contour, the exact coefficients β = 3/(2e), γ = −13/(6e²) at k = eᵉ).
 - The displayed equations of the article are rendered in [`medium-equations/science-and-mathematics/xx-series-without-w/`](../medium-equations/science-and-mathematics/xx-series-without-w/).
 
 ## Run
@@ -64,6 +64,7 @@ All computations use mpmath, so the printed numbers do not depend on the platfor
 - The Lagrange coefficients are computed exactly, as fractions, for the first twelve, and in 40-digit arithmetic up to n = 200. The sign pattern of the Taylor coefficients of (1 + ε)^(1 + ε) is checked up to ε²⁰⁰.
 - The enclosures use mpmath's interval arithmetic at 60 digits.
 - The contour integrals use tanh-sinh quadrature on each side of the rectangle, split into six or eight pieces.
+- The boundary cases (ψ at aₚ, x ← k^(1/x) at k = eᵉ) use mpmath's numerical derivatives at 40 digits for β and γ, and 20-digit iteration for the 10⁵-step orbits; the 100 random starts at aₚ run in double precision.
 
 ## Notes
 

@@ -139,5 +139,50 @@ class TestComplex(unittest.TestCase):
         mp.dps = 40
 
 
+class TestBoundaryCase(unittest.TestCase):
+    """Multiplier exactly -1: the next two Taylor coefficients decide."""
+
+    def test_flip_coefficients_of_a_known_map(self):
+        # f(x) = -x + x^2 + x^3 at 0: beta = 1, gamma = 1, kappa = 2, Schwarzian = -6 - 6 = -12
+        d1, beta, gamma, kappa, schw = core.flip_coefficients(lambda x: -x + x**2 + x**3, mpf(0))
+        for got, want in ((d1, -1), (beta, 1), (gamma, 1), (kappa, 2), (schw, -12)):
+            self.assertLess(abs(got - want), mpf(10) ** -25)
+        # and two steps of it really are x - 2 kappa x^3 to leading order
+        f = lambda x: -x + x**2 + x**3  # noqa: E731
+        d = mpf(10) ** -5
+        self.assertLess(abs((f(f(d)) - d) / d**3 + 2 * kappa), mpf(10) ** -3)
+
+    def test_tower_at_e_to_the_e(self):
+        e_ = mp.e
+        k = exp(e_)
+        d1, beta, gamma, kappa, _ = core.flip_coefficients(lambda t: core.tower_map(t, k), e_)
+        self.assertLess(abs(d1 + 1), mpf(10) ** -30)
+        self.assertLess(abs(beta - 3 / (2 * e_)), mpf(10) ** -30)
+        self.assertLess(abs(gamma + 13 / (6 * e_**2)), mpf(10) ** -30)
+        self.assertLess(abs(kappa - 1 / (12 * e_**2)), mpf(10) ** -30)
+        _, _, _, kappa_A, _ = core.flip_coefficients(lambda t: core.tower_inverse(t, k), e_)
+        self.assertLess(abs(kappa_A + 1 / (12 * e_**2)), mpf(10) ** -30)
+
+    def test_psi_at_the_period_doubling_value(self):
+        xs, ap = core.period_doubling()
+        d1, _, _, kappa, schw = core.flip_coefficients(lambda t: core.psi(t, ap), xs)
+        self.assertLess(abs(d1 + 1), mpf(10) ** -30)
+        self.assertGreater(kappa, 0)
+        self.assertLess(abs(schw + 6 * kappa), mpf(10) ** -25)
+
+    def test_cycle_family_never_reaches_e_to_the_e(self):
+        for s_ in (mpf("0.1"), mpf(1), mpf(10), mpf(1000)):
+            u = log(1 + 1 / s_)
+            a, b = (1 + 1 / s_) ** s_, (1 + 1 / s_) ** (s_ + 1)
+            self.assertLess(abs(a**b - b**a), mpf(10) ** -25)
+            self.assertLess(abs(log(b * log(a)) - core.cycle_family_lnlnk(u)), mpf(10) ** -30)
+            self.assertGreater(core.cycle_family_lnlnk(u), 1)
+            self.assertGreater(core.cycle_family_slope(u), 0)
+            self.assertLess(abs(core.cycle_family_slope(u) - mp.diff(core.cycle_family_lnlnk, u)), mpf(10) ** -25)
+        # the limit u -> 0 is ln ln k -> 1, with ln ln k - 1 ~ u^2 / 24
+        u = mpf(10) ** -4
+        self.assertLess(abs((core.cycle_family_lnlnk(u) - 1) / u**2 - mpf(1) / 24), mpf(10) ** -4)
+
+
 if __name__ == "__main__":
     unittest.main()

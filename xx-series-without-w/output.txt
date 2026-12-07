@@ -67,6 +67,12 @@ Newton in x for a = 3: 199 of 199 starts in (1, 4) leave the domain
 ==============================================================================
 Newton's method at the double root (a = a0): (N(x0 + h) - x0)/h for h = 1e-6, 1e-12: 0.49999979, 0.5 (multiplier 1/2, not 1)
 psi multiplier -1 at x* = 3.857334825949378579552793, a_PD = S(x*) = 63.90655894589154129471901
+at a = a_PD itself: psi'(x*) = -1.0, beta (second derivative / 2) = 0.327628, gamma (third derivative / 6) = -0.0995766, kappa = beta^2 + gamma = 0.00776336, Schwarzian derivative of psi at x* = -0.0465801 (= -6 kappa)
+  kappa > 0: x* still attracts, two steps give x* + d - 2 kappa d^3, error ~ 8.025/sqrt(n)
+  from x = 3, n =   1000: |x_n - x*| = 0.2361, predicted 1/sqrt(2 kappa n) = 0.2538, n |x_n - x*|^2 = 55.734 (limit 1/(2 kappa) = 64.405)
+  from x = 3, n =  10000: |x_n - x*| = 0.07894, predicted 1/sqrt(2 kappa n) = 0.08025, n |x_n - x*|^2 = 62.311 (limit 1/(2 kappa) = 64.405)
+  from x = 3, n = 100000: |x_n - x*| = 0.02526, predicted 1/sqrt(2 kappa n) = 0.02538, n |x_n - x*|^2 = 63.827 (limit 1/(2 kappa) = 64.405)
+  100 random starts in (1 + 1/a, 31), after 10,000 steps: |x_n - x*| between 0.019 and 0.081 (predicted 0.080)
 a =    4.0:
     g     at x1     0.536068   at x2      1.69315
     G     at x1      1.86544   at x2     0.590616
@@ -185,3 +191,17 @@ z^z = 1.4 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, 0.3, 18.2): argument 
 z^z = 1.4 (between 1 and e^(1/e)), rectangle (-12.3, -0.3, -18.2, -0.3): argument principle 0.000, W0 list 0
 z^z = 0.8 has the second real root exp(W-1(ln 0.8)) = 0.0946497, outside the W0 list
 first article, k = k_min(1 + 1e-12): p = 2.3316e-6, factor for a relative error in ln k 1/p = 4.29e+5 (condition number in k: e/p = 1.17e+6)
+first article, k = e^e, B: x <- k^(1/x)    : multiplier -1.0, beta = 0.5518191618, gamma = -0.293226447, kappa = 0.01127794027
+first article, k = e^e, A: x <- ln k / ln x: multiplier -1.0, beta = 0.5518191618, gamma = -0.3157823276, kappa = -0.01127794027
+  exact for B: beta = 3/(2e) = 0.5518191618, gamma = -13/(6e^2) = -0.293226447, kappa = 9/(4e^2) - 13/(6e^2) = 1/(12e^2) = 0.01127794027; A has kappa = -1/(12e^2)
+  B from x = 3, n =   1000: |x_n - e| = 0.1717, predicted e sqrt(6/n) = 0.2106, n |x_n - e|^2 = 29.488 (limit 6e^2 = 44.334)
+  B from x = 3, n =  10000: |x_n - e| = 0.06569, predicted e sqrt(6/n) = 0.06658, n |x_n - e|^2 = 43.15 (limit 6e^2 = 44.334)
+  B from x = 3, n = 100000: |x_n - e| = 0.02111, predicted e sqrt(6/n) = 0.02106, n |x_n - e|^2 = 44.562 (limit 6e^2 = 44.334)
+  A from x = e + 0.01: |x_n - e| = 0.010114 after 10000 steps, 0.011358 after 100000 steps (moving away)
+two-cycles a^b = b^a = k of x <- k^(1/x), a = (1 + 1/s)^s, b = (1 + 1/s)^(s + 1), u = ln(1 + 1/s):
+  s =   1.0: a = 2.0, b = 4.0, k = 16.0, ln ln k - 1 = 0.019781, formula 0.019781
+  s =  10.0: a = 2.5937425, b = 2.8531167, k = 15.16986149, ln ln k - 1 = 0.00037842, formula 0.00037842
+  s = 100.0: a = 2.7048138, b = 2.731862, k = 15.15443218, ln ln k - 1 = 4.1254e-6, formula 4.1254e-6
+  s = 1000.0: a = 2.7169239, b = 2.7196409, k = 15.15426396, ln ln k - 1 = 4.1625e-8, formula 4.1625e-8
+  on 400 values of u from 1e-6 to 100: ln ln k - 1 between 4.167e-14 and 3.605, strictly increasing: True; slope formula against numerical derivative, max relative difference 1.72e-18
+  so k > e^e = 15.1542622415 on every two-cycle: none at k = e^e, and exactly one for each k > e^e

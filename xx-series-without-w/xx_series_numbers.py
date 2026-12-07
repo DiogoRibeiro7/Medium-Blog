@@ -153,6 +153,32 @@ print(
 )
 xs_, apd = core.period_doubling()
 print(f"psi multiplier -1 at x* = {s(xs_, 25)}, a_PD = S(x*) = {s(apd, 25)}")
+d1, beta, gamma, kappa, schw = core.flip_coefficients(lambda t: core.psi(t, apd), xs_)
+print(
+    f"at a = a_PD itself: psi'(x*) = {s(d1, 12)}, beta (second derivative / 2) = {s(beta, 6)},"
+    f" gamma (third derivative / 6) = {s(gamma, 6)}, kappa = beta^2 + gamma = {s(kappa, 6)},"
+    f" Schwarzian derivative of psi at x* = {s(schw, 6)} (= -6 kappa)"
+)
+print(f"  kappa > 0: x* still attracts, two steps give x* + d - 2 kappa d^3, error ~ {s(1 / sqrt(2 * kappa), 4)}/sqrt(n)")
+with mp.workdps(20):
+    errs = core.errors_along_orbit(lambda t: core.psi(t, apd), xs_, mpf(3), (1000, 10000, 100000))
+for n, err in errs.items():
+    print(
+        f"  from x = 3, n = {n:>6}: |x_n - x*| = {s(err, 4)}, predicted 1/sqrt(2 kappa n) = {s(1 / sqrt(2 * kappa * n), 4)},"
+        f" n |x_n - x*|^2 = {s(n * err**2, 5)} (limit 1/(2 kappa) = {s(1 / (2 * kappa), 5)})"
+    )
+random.seed(11)
+apd_f, xs_f = float(apd), float(xs_)
+errs_f = []
+for _ in range(100):
+    x = 1 + 1 / apd_f + random.random() * (30 - 1 / apd_f)
+    for _ in range(10000):
+        x = math.exp((math.log(apd_f) + math.log(x - 1)) / x)
+    errs_f.append(abs(x - xs_f))
+print(
+    f"  100 random starts in (1 + 1/a, 31), after 10,000 steps: |x_n - x*| between {min(errs_f):.3f} and {max(errs_f):.3f}"
+    f" (predicted {float(1 / sqrt(2 * kappa * 10000)):.3f})"
+)
 for a in (mpf(4), mpf(49), mpf(1000)):
     x1, x2, _, _ = core.roots(a)
     m1, m2 = core.multipliers(x1), core.multipliers(x2)
@@ -363,3 +389,45 @@ with mp.workdps(30):
         f"first article, k = k_min(1 + 1e-12): p = {s(p_, 5)}, factor for a relative error in ln k 1/p = {s(1 / p_, 3)}"
         f" (condition number in k: e/p = {s(e_ / p_, 3)})"
     )
+
+# the boundary k = e^e of the first article's iterations B (x <- k^(1/x)) and A (x <- ln k / ln x)
+with mp.workdps(40):
+    e_ = mp.e
+    k_ee = exp(e_)
+    for name, f in (("B: x <- k^(1/x)    ", core.tower_map), ("A: x <- ln k / ln x", core.tower_inverse)):
+        d1, beta, gamma, kappa, _ = core.flip_coefficients(lambda t, f=f: f(t, k_ee), e_)
+        print(
+            f"first article, k = e^e, {name}: multiplier {s(d1, 12)}, beta = {s(beta, 10)}, gamma = {s(gamma, 10)}, kappa = {s(kappa, 10)}"
+        )
+    print(
+        f"  exact for B: beta = 3/(2e) = {s(3 / (2 * e_), 10)}, gamma = -13/(6e^2) = {s(-13 / (6 * e_**2), 10)},"
+        f" kappa = 9/(4e^2) - 13/(6e^2) = 1/(12e^2) = {s(1 / (12 * e_**2), 10)}; A has kappa = -1/(12e^2)"
+    )
+with mp.workdps(20):
+    errs = core.errors_along_orbit(lambda t: core.tower_map(t, k_ee), e_, mpf(3), (1000, 10000, 100000))
+    for n, err in errs.items():
+        print(
+            f"  B from x = 3, n = {n:>6}: |x_n - e| = {s(err, 4)}, predicted e sqrt(6/n) = {s(e_ * sqrt(6 / mpf(n)), 4)},"
+            f" n |x_n - e|^2 = {s(n * err**2, 5)} (limit 6e^2 = {s(6 * e_**2, 5)})"
+        )
+    errs = core.errors_along_orbit(lambda t: core.tower_inverse(t, k_ee), e_, e_ + mpf("0.01"), (10000, 100000))
+    print("  A from x = e + 0.01: |x_n - e| = " + ", ".join(f"{s(err, 5)} after {n} steps" for n, err in errs.items()) + " (moving away)")
+with mp.workdps(30):
+    print("two-cycles a^b = b^a = k of x <- k^(1/x), a = (1 + 1/s)^s, b = (1 + 1/s)^(s + 1), u = ln(1 + 1/s):")
+    for s_ in (mpf(1), mpf(10), mpf(100), mpf(1000)):
+        u = log(1 + 1 / s_)
+        a_, b_ = (1 + 1 / s_) ** s_, (1 + 1 / s_) ** (s_ + 1)
+        lnk = b_ * log(a_)
+        print(
+            f"  s = {s(s_, 4):>5}: a = {s(a_, 8)}, b = {s(b_, 8)}, k = {s(exp(lnk), 10)},"
+            f" ln ln k - 1 = {s(log(lnk) - 1, 5)}, formula {s(core.cycle_family_lnlnk(u) - 1, 5)}"
+        )
+    us = [mpf(10) ** (-6 + 8 * mpf(i) / 399) for i in range(400)]
+    vals = [core.cycle_family_lnlnk(u) for u in us]
+    slope_err = max(abs(core.cycle_family_slope(u) - mp.diff(core.cycle_family_lnlnk, u)) / core.cycle_family_slope(u) for u in us[::40])
+    print(
+        f"  on 400 values of u from 1e-6 to 100: ln ln k - 1 between {s(min(vals) - 1, 4)} and {s(max(vals) - 1, 4)},"
+        f" strictly increasing: {all(y > x for x, y in zip(vals, vals[1:], strict=False))};"
+        f" slope formula against numerical derivative, max relative difference {s(slope_err, 3)}"
+    )
+    print(f"  so k > e^e = {s(exp(mp.e), 12)} on every two-cycle: none at k = e^e, and exactly one for each k > e^e")

@@ -13,7 +13,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 from fractions import Fraction
 
-from mpmath import exp, findroot, inf, iv, lambertw, log, mp, mpc, mpf, nsum, pi, quad, sqrt
+from mpmath import diff, exp, expm1, findroot, inf, iv, lambertw, log, mp, mpc, mpf, nsum, pi, quad, sqrt
 
 mp.dps = 40
 
@@ -168,6 +168,61 @@ def period_doubling():
     xs, ok, _ = newton(lambda x: log(x) - 1 / (x - 1) - 1, lambda x: 1 / x + 1 / (x - 1) ** 2, mpf(4))
     assert ok
     return xs[-1], S(xs[-1])
+
+
+# ---------------------------------------------------------------- the boundary case: multiplier exactly -1
+
+
+def flip_coefficients(f, r):
+    """Expansion f(r + d) = r + f'(r) d + beta d^2 + gamma d^3 + ... at a fixed point r.
+
+    When f'(r) = -1 the linear term only flips the sign of the error, and two steps give
+    f(f(r + d)) = r + d - 2 kappa d^3 + O(d^4) with kappa = beta^2 + gamma. The fixed point is then
+    weakly attracting if kappa > 0, with |x_n - r| ~ 1/sqrt(2 kappa n), and weakly repelling if
+    kappa < 0. At such a point the Schwarzian derivative of f is -6 kappa.
+    Returns (f'(r), beta, gamma, kappa, Schwarzian derivative at r).
+    """
+    d1, d2, d3 = (diff(f, r, n) for n in (1, 2, 3))
+    beta, gamma = d2 / 2, d3 / 6
+    kappa = beta**2 + gamma
+    schwarzian = d3 / d1 - mpf(3) / 2 * (d2 / d1) ** 2
+    return d1, beta, gamma, kappa, schwarzian
+
+
+def errors_along_orbit(f, r, x, checkpoints):
+    """Iterate f from x and return {n: |x_n - r|} at the step counts in checkpoints."""
+    out = {}
+    for n in range(1, max(checkpoints) + 1):
+        x = f(x)
+        if n in checkpoints:
+            out[n] = abs(x - r)
+    return out
+
+
+def tower_map(x, k):
+    """x <- k^(1/x), iteration B of the first article: the power tower with base 1/k in the variable 1/x."""
+    return exp(log(k) / x)
+
+
+def tower_inverse(x, k):
+    """x <- ln k / ln x, iteration A of the first article, the inverse of tower_map."""
+    return log(k) / log(x)
+
+
+def cycle_family_lnlnk(u):
+    """ln ln k along the two-cycles a < b, a^b = b^a = k, of x <- k^(1/x).
+
+    Every such pair is a = (1 + 1/s)^s, b = (1 + 1/s)^(s + 1) for one s > 0. With u = ln(1 + 1/s),
+    ln k = b ln a gives ln ln k = u e^u / (e^u - 1) + ln u - ln(e^u - 1), which tends to 1 (k -> e^e)
+    as u -> 0, that is as a and b close in on e.
+    """
+    return u * exp(u) / expm1(u) + log(u) - log(expm1(u))
+
+
+def cycle_family_slope(u):
+    """Derivative of cycle_family_lnlnk: 1/u - u e^(-u) / (1 - e^(-u))^2, positive because 2 sinh(u/2) > u."""
+    q = -expm1(-u)
+    return 1 / u - u * exp(-u) / q**2
 
 
 def two_cycle(a):
