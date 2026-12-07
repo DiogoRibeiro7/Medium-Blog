@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-311 top-level folders: 88 belong to 26 series, 129 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+312 top-level folders: 88 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -342,6 +342,7 @@ Method studies on public and simulated data.
 - [`pinn-crossover-dimension/`](pinn-crossover-dimension/) — PINNs against classical ground-state solvers, one to eight dimensions
 - [`post-cutoff-forecasting/`](post-cutoff-forecasting/) — Forecasting after the cutoff
 - [`prescribing-individuals/`](prescribing-individuals/) — Prescribing for a patient, not an age group
+- [`retrieval-stage-eval/`](retrieval-stage-eval/) — Retrieval measured on its own: BM25, dense, hybrid and reranked retrieval on five BEIR test sets
 - [`second-count-prediction/`](second-count-prediction/) — Does the agreement of two counts predict the smallest loss they can catch?
 - [`statistical-evidence-and-decisions/`](statistical-evidence-and-decisions/) — Statistical evidence and decisions
 - [`synthetic-data-evaluation/`](synthetic-data-evaluation/) — Evaluating synthetic tabular data: fidelity, utility, privacy and valid inference
