@@ -510,7 +510,7 @@ A folder missing from `projects.yml` is not an error: the list shows it under "N
 
 ## Older material
 
-The folders in the historical archive, and the notebooks and images at the top level, hold the code behind older articles. They stay at their original paths because published articles link to them, and they are not guaranteed to run unchanged with current libraries. [docs/REPOSITORY_ARCHITECTURE.md](docs/REPOSITORY_ARCHITECTURE.md) sets out how a folder is classified, and [REPOSITORY_ROADMAP.md](REPOSITORY_ROADMAP.md) the plan for auditing the older folders.
+The folders in the historical archive, and the notebooks and images at the top level, hold the code behind older articles. They stay at their original paths because published articles link to them, and they are not guaranteed to run unchanged with current libraries. [Repository architecture and maintenance](docs/REPOSITORY_ARCHITECTURE.md) describes the classification and audit policy.
 
 The `verify_*.py` scripts at the top level audit the published results of the twenty-part causal inference series in [`causal_inference_statistics/`](causal_inference_statistics/).
 
