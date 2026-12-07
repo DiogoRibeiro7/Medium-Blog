@@ -2,7 +2,7 @@
 
 Review date: 2026-11-02. Status: **findings and follow-up actions; no statistical results changed in this PR**.
 
-The numerical outputs of these articles were independently reproduced in the [identification reproducibility audit](IDENTIFICATION_REPRODUCIBILITY_AUDIT.md). Numerical agreement is necessary but does not independently validate identification assumptions, inferential procedures, or manuscript rendering.
+The numerical outputs of these articles were independently reproduced in the [identification reproducibility audit](REPRODUCIBILITY_AUDIT_DETAILS.md#identification-audit). Numerical agreement is necessary but does not independently validate identification assumptions, inferential procedures, or manuscript rendering.
 
 ## Estimands and design conditions
 

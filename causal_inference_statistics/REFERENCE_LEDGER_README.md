@@ -43,4 +43,4 @@ The ledger generator writes both canonical CSV files. It extracts citation strin
 
 ## Numerical reproduction
 
-The archived outputs for Parts 1–5 are present and were independently reproduced in the [foundations audit](FOUNDATIONS_REPRODUCIBILITY_AUDIT.md). The [consolidated reproducibility audit](REPRODUCIBILITY_AUDIT.md) and [series archive inventory](SERIES_ARCHIVE_INVENTORY.md) document the distinction between independently reproduced results and supplemental tables checked for structural completeness. Numerical reproduction is independent of the private manuscripts.
+The archived outputs for Parts 1–5 are present and were independently reproduced in the [foundations audit](REPRODUCIBILITY_AUDIT_DETAILS.md#foundations-audit). The [consolidated reproducibility audit](REPRODUCIBILITY_AUDIT.md) and [series archive inventory](SERIES_ARCHIVE_INVENTORY.md) document the distinction between independently reproduced results and supplemental tables checked for structural completeness. Numerical reproduction is independent of the private manuscripts.
