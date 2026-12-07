@@ -527,3 +527,7 @@ figure is checked in or asserted.
 Until these steps are complete, cite the authors' results **as published
 research**, not as a new causal replication. A tax-reform ATT must also not be
 presented as proof about wages, privatisation or housing financialisation.
+
+### Final two-case design assessment
+
+See [FINAL_FEASIBILITY.md](FINAL_FEASIBILITY.md) for the consolidated descriptive design assessment and stopping rule. No new causal estimate is authorized.
