@@ -268,6 +268,12 @@ class GroupedResidentialODIntakeTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 run(source, meta, output)
+        with tempfile.TemporaryDirectory() as dirname:
+            source, meta, output = self.fixture(
+                Path(dirname), metadata_changes={"source_title": "<placeholder>"}
+            )
+            with self.assertRaisesRegex(ValueError, "placeholder grouped residential OD"):
+                run(source, meta, output)
 
     def test_no_person_identifiers_or_extra_csv_columns(self) -> None:
         with tempfile.TemporaryDirectory() as dirname:
