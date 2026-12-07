@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-306 top-level folders: 84 belong to 25 series, 128 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+307 top-level folders: 85 belong to 25 series, 128 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -170,6 +170,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`wind-auctions-winners-curse/`](wind-auctions-winners-curse/) — The winner's curse in wind auctions: order statistics on German tenders, US offshore leases and New York contracts
 - [`battery-predict-then-optimise/`](battery-predict-then-optimise/) — Predict, then optimise: a battery on the day-ahead market in Germany and ERCOT
 - [`wind-solar-elcc/`](wind-solar-elcc/) — Capacity credit of wind and solar by Monte Carlo reliability: Great Britain and ERCOT
+- [`queue-competing-risks/`](queue-competing-risks/) — Competing risks from application to operation: US interconnection queues and the British planning pipeline
 
 ### Series: economics and economic history
 
