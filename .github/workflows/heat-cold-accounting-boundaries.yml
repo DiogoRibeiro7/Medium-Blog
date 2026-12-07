@@ -1,0 +1,75 @@
+name: Reproduce heat-cold-accounting-boundaries
+
+on:
+  pull_request:
+    paths:
+      - 'heat-cold-accounting-boundaries/**'
+      - 'data_sources/masselot-gasparrini-2023-eu-city-erf.json'
+      - '.github/workflows/heat-cold-accounting-boundaries.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'heat-cold-accounting-boundaries/**'
+      - 'data_sources/masselot-gasparrini-2023-eu-city-erf.json'
+      - '.github/workflows/heat-cold-accounting-boundaries.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: heat-cold-accounting-boundaries
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: heat-cold-accounting-boundaries/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods
+        run: python -m unittest discover -s tests -v
+
+      - name: Cache the pinned Zenodo files
+        uses: actions/cache@v4
+        with:
+          path: heat-cold-accounting-boundaries/data
+          key: masselot-gasparrini-2023-${{ hashFiles('data_sources/masselot-gasparrini-2023-eu-city-erf.json') }}
+
+      - name: Fetch the pinned input files
+        # Every file is read from Zenodo record 10288665 and checked against its size and SHA-256.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=heat-cold-accounting-boundaries/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_london_curve_days fig2_season_boundary fig3_moderate_cold_weight fig4_year_boundary fig5_time_boundary fig6_specification_curve; do
+            test -s "publication_figures/$f.png"
+          done

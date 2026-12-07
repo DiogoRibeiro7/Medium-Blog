@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "masselot-gasparrini-2023-eu-city-erf",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "e520e7ac6092561749bd903f7f0a2d93dc6bf90c",
+  "record": "external/masselot-gasparrini-2023-eu-city-erf/metadata.yaml",
+  "registry_status": "record not yet in the registry; the commit is the registry main at the time of writing and is replaced by the commit that adds the record",
+  "folder": "heat-cold-accounting-boundaries",
+  "target": "heat-cold-accounting-boundaries/data/masselot-gasparrini-2023-eu-city-erf",
+  "supply": "download from Zenodo record 10288665 (version 2.0.0, CC BY 4.0) at each run; the bytes are not stored in the registry or here",
+  "files": [
+    {
+      "path": "raw/coefs.csv",
+      "url": "https://zenodo.org/records/10288665/files/coefs.csv?download=1",
+      "bytes": 475034,
+      "sha256": "b7bfe138d3d88483bff460d6695a5b96cdb8d6c637bb33523b6083282cb2d4f5",
+      "md5": "4abe3b6c6cd1a81961ce297e0f8b94da",
+      "source_updated": "2023-12-07"
+    },
+    {
+      "path": "raw/metadata.csv",
+      "url": "https://zenodo.org/records/10288665/files/metadata.csv?download=1",
+      "bytes": 1189302,
+      "sha256": "041081efdf4883aeb1c292a26e53850277507dfbc1f0b06b0864ea7d1c262561",
+      "md5": "4bba5d53d81dfe2e2a22dbf4e5a272b7",
+      "source_updated": "2023-12-07"
+    },
+    {
+      "path": "raw/results.zip",
+      "url": "https://zenodo.org/records/10288665/files/results.zip?download=1",
+      "bytes": 1885773,
+      "sha256": "00df344253cdb565601c26c8e187a72b420f6d8b24eba9eccac53db02c16cdb2",
+      "md5": "9b9b080bc92151d3fae9c364e36553a3",
+      "source_updated": "2023-12-07"
+    },
+    {
+      "path": "raw/additional_data.zip",
+      "url": "https://zenodo.org/records/10288665/files/additional_data.zip?download=1",
+      "bytes": 47920262,
+      "sha256": "64a05be0a89945807d079684052589b273a6da5eb5da1a39e4bf0234879856fb",
+      "md5": "7672ae907da6365330710376e3c66b53",
+      "source_updated": "2023-12-07"
+    }
+  ],
+  "consumers": [
+    "heat-cold-accounting-boundaries/inputs.py",
+    "heat-cold-accounting-boundaries/analysis.py"
+  ]
+}
