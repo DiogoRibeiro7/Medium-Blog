@@ -1,0 +1,116 @@
+1. Reconstruction of the published results
+Cities: 854; city-age curves: 4270; days per city: 10957 (1990-01-01 to 2019-12-31)
+Largest relative difference from the published city-age heat or cold deaths: 6.7e-13
+Annual temperature-attributable deaths, 1990-2019 climate: heat 13,589, cold 130,228, ratio cold/heat 9.6
+Published (Masselot et al. 2023, v2, as quoted by Lomborg 2026): heat 13,589, cold 130,228
+
+2. Where the cold deaths sit on the curve
+Cold deaths on extreme days (below each city's 2.5th percentile): 10,319 (7.9%); on moderate days: 119,908 (92.1%)
+Cold deaths counted in June-August: 6,739 (5.2% of cold deaths)
+London, ages 75-84: minimum mortality temperature 18.24 C; days below it 93.0% of 1990-2019
+London minimum by age group: 20-44 18.51 C (94.0% of days below), 45-64 18.51 C (94.0% of days below), 65-74 18.51 C (94.0% of days below), 75-84 18.24 C (93.0% of days below), 85+ 18.24 C (93.0% of days below)
+London 75-84, relative risk at percentiles of the daily series: p1 -0.8 C -> 1.437, p2.5 0.3 C -> 1.338, p10 3.3 C -> 1.218, p25 6.6 C -> 1.180, p50 10.7 C -> 1.135, p75 15.0 C -> 1.087, p90 17.5 C -> 1.021, p99 21.7 C -> 1.140
+London 75-84, median day 10.7 C: relative risk 1.135; the same day 1.5 C cooler: 1.152
+London extreme-cold cut (2.5th percentile): 0.32 C
+
+3. Warming counterfactual (every day 1.5 C cooler, curve fixed) and the season boundary, Europe
+Summer, heat only: extra heat 7,139, avoided cold 0, net 7,139
+Summer, heat and cold: extra heat 7,139, avoided cold 3,375, net 3,764
+Full year, heat and cold: extra heat 7,632, avoided cold 23,875, net -16,243
+Share of extra heat deaths in June-August: 93.5%; share of avoided cold deaths outside June-August: 85.9%
+Avoided cold per extra heat death, full year: 3.13
+Lomborg 2025 (published): summer heat 16,718, summer net 11,960, full-year net -10,324; avoided cold per extra heat death 1.60
+
+4. Size of the shift (full year, Europe)
+Shift 0.50 C: extra heat 3,156, avoided cold 7,630, net -4,473, avoided cold per heat death 2.42
+Shift 0.75 C: extra heat 4,484, avoided cold 11,564, net -7,079, avoided cold per heat death 2.58
+Shift 1.00 C: extra heat 5,664, avoided cold 15,581, net -9,916, avoided cold per heat death 2.75
+Shift 1.50 C: extra heat 7,632, avoided cold 23,875, net -16,243, avoided cold per heat death 3.13
+Shift 2.00 C: extra heat 9,158, avoided cold 32,541, net -23,383, avoided cold per heat death 3.55
+Shift 2.50 C: extra heat 10,326, avoided cold 41,607, net -31,282, avoided cold per heat death 4.03
+
+5. The region boundary (shift 1.5 C, full year)
+Europe (854 cities): extra heat 7,632, avoided cold 23,875, net -16,243 (-8.0 per 100,000 residents); summer heat only 7,139
+Northern (190 cities): extra heat 574, avoided cold 6,179, net -5,605 (-11.7 per 100,000 residents); summer heat only 549
+Western (280 cities): extra heat 1,955, avoided cold 5,277, net -3,322 (-4.8 per 100,000 residents); summer heat only 1,812
+Eastern (166 cities): extra heat 1,482, avoided cold 3,999, net -2,518 (-8.0 per 100,000 residents); summer heat only 1,404
+Southern (218 cities): extra heat 3,622, avoided cold 8,420, net -4,799 (-8.7 per 100,000 residents); summer heat only 3,374
+United Kingdom (135 cities): extra heat 343, avoided cold 4,935, net -4,592 (-12.9 per 100,000 residents); summer heat only 331
+Cities with a net reduction: 851 of 854
+Net per 100,000 residents by country (today; with 2 C more): PT -21.9 (-34.3); IE -13.1 (-28.2); UK -12.9 (-26.0); LV -10.2 (-18.8); DK -10.1 (-18.8); MT -9.3 (+10.0); ES -9.2 (-7.8); HU -8.9 (-13.9); LT -8.9 (-16.6); BG -8.5 (-9.9); RO -8.2 (-10.5); PL -7.8 (-11.9); EE -7.7 (-14.6); EL -7.5 (-4.2); CZ -7.2 (-11.7); SE -7.0 (-13.0); CY -6.9 (-4.4); IT -6.4 (-0.7); SK -6.2 (-9.1); FR -6.1 (-8.8); BE -5.8 (-8.2); FI -5.8 (-10.9); NL -4.9 (-6.9); NO -4.9 (-10.2); DE -4.0 (-3.6); HR -2.6 (+2.8); AT -2.4 (-0.2); LU -2.2 (-1.7); CH -2.0 (+0.6); SI -1.1 (+3.6)
+
+5b. The year boundary: each calendar year of 1990-2019 on its own (shift 1.5 C)
+Europe: net per year from -22,345 to -9,430; years with a net increase: none
+Northern: net per year from -7,470 to -4,359; years with a net increase: none
+Western: net per year from -5,204 to -777; years with a net increase: none
+Eastern: net per year from -3,679 to -1,025; years with a net increase: none
+Southern: net per year from -7,050 to -1,024; years with a net increase: none
+United Kingdom: net per year from -6,475 to -3,500; years with a net increase: none
+Cities with a net increase, by year: lowest 0 (1995), highest 185 (2003), median 8
+Cities with a net increase in each year: 1990 1, 1991 7, 1992 6, 1993 1, 1994 88, 1995 0, 1996 0, 1997 0, 1998 14, 1999 1, 2000 0, 2001 3, 2002 0, 2003 185, 2004 0, 2005 10, 2006 71, 2007 8, 2008 9, 2009 13, 2010 31, 2011 6, 2012 74, 2013 20, 2014 0, 2015 154, 2016 21, 2017 104, 2018 176, 2019 136
+
+6. The moderate-cold boundary
+Avoided cold deaths by day type (Europe): extreme days 1,615 (6.8%), moderate days 22,261 (93.2%)
+United Kingdom: moderate days 91.3% of avoided cold deaths
+Southern: moderate days 91.4% of avoided cold deaths
+Europe: net with moderate cold at full weight -16,243, at half weight -6,391, at zero 4,510; sign flips at weight 0.20
+Northern: net with moderate cold at full weight -5,605, at half weight -3,112, at zero -334; sign flips at weight never
+Western: net with moderate cold at full weight -3,322, at half weight -1,029, at zero 1,433; sign flips at weight 0.29
+Eastern: net with moderate cold at full weight -2,518, at half weight -711, at zero 1,295; sign flips at weight 0.32
+Southern: net with moderate cold at full weight -4,799, at half weight -1,539, at zero 2,115; sign flips at weight 0.28
+United Kingdom: net with moderate cold at full weight -4,592, at half weight -2,646, at zero -475; sign flips at weight never
+Europe with moderate-cold weight 0.5: extra heat 7,632, avoided cold 14,023, net -6,391
+Europe with moderate-cold weight 0.0: extra heat 7,632, avoided cold 3,122, net 4,510
+
+7. The measure boundary: deaths against years of life (remaining life expectancy at the mean age of death)
+Europe: deaths net -16,243; years of life net -165,829; years per extra heat death 11.76, per avoided cold death 10.70
+United Kingdom: deaths net -4,592; years of life net -49,899; years per extra heat death 10.78, per avoided cold death 10.86
+Southern: deaths net -4,799; years of life net -47,492; years per extra heat death 11.60, per avoided cold death 10.63
+Europe, factual burden in years of life: heat 169,485, cold 1,377,295, ratio 8.1
+
+8. A curve that moves with the climate
+Adaptation 0.0 (curve of the cooler world moved 0.00 C): equivalent to a shift of 1.50 C; extra heat 7,632, avoided cold 23,875, net -16,243
+Adaptation 0.5 (curve of the cooler world moved 0.75 C): equivalent to a shift of 0.75 C; extra heat 4,484, avoided cold 11,564, net -7,079
+Adaptation 1.0 (curve of the cooler world moved 1.50 C): equivalent to a shift of 0.00 C; extra heat 0, avoided cold 0, net 0
+
+9. The time boundary: more warming on top of the 1990-2019 climate, against the same counterfactual
+Europe: net today -16,243, with 1 C more -21,874, with 2 C more -22,320, with 3 C more -16,691; sign flips at no crossing to +4 C (moderate-cold weight 1.0), +2.00 C (moderate-cold weight 0.5), no crossing to +4 C (moderate-cold weight 0.0)
+Northern: net today -5,605, with 1 C more -8,784, with 2 C more -11,223, with 3 C more -12,556; sign flips at no crossing to +4 C (moderate-cold weight 1.0), no crossing to +4 C (moderate-cold weight 0.5), +0.77 C (moderate-cold weight 0.0)
+Western: net today -3,322, with 1 C more -4,294, with 2 C more -3,949, with 3 C more -1,981; sign flips at +3.57 C (moderate-cold weight 1.0), +1.40 C (moderate-cold weight 0.5), no crossing to +4 C (moderate-cold weight 0.0)
+Eastern: net today -2,518, with 1 C more -3,442, with 2 C more -3,624, with 3 C more -2,961; sign flips at no crossing to +4 C (moderate-cold weight 1.0), +1.61 C (moderate-cold weight 0.5), no crossing to +4 C (moderate-cold weight 0.0)
+Southern: net today -4,799, with 1 C more -5,353, with 2 C more -3,524, with 3 C more 807; sign flips at +2.85 C (moderate-cold weight 1.0), +1.02 C (moderate-cold weight 0.5), no crossing to +4 C (moderate-cold weight 0.0)
+United Kingdom: net today -4,592, with 1 C more -7,221, with 2 C more -9,263, with 3 C more -10,408; sign flips at no crossing to +4 C (moderate-cold weight 1.0), no crossing to +4 C (moderate-cold weight 0.5), +1.33 C (moderate-cold weight 0.0)
+Europe with 2 C more: extra heat 29,086, avoided cold 51,406
+Europe with 1 C more: extra heat 16,355, avoided cold 38,229
+Shape of the further warming over the year (full curve):
+Europe: uniform: net with 2 C more -22,320, sign flips at no crossing to +4 C; summer-weighted: net with 2 C more -3,608, sign flips at +2.19 C; winter-weighted: net with 2 C more -36,380, sign flips at no crossing to +4 C
+Northern: uniform: net with 2 C more -11,223, sign flips at no crossing to +4 C; summer-weighted: net with 2 C more -9,188, sign flips at no crossing to +4 C; winter-weighted: net with 2 C more -12,255, sign flips at no crossing to +4 C
+Western: uniform: net with 2 C more -3,949, sign flips at +3.57 C; summer-weighted: net with 2 C more 995, sign flips at +1.79 C; winter-weighted: net with 2 C more -7,619, sign flips at no crossing to +4 C
+Eastern: uniform: net with 2 C more -3,624, sign flips at no crossing to +4 C; summer-weighted: net with 2 C more -505, sign flips at +2.18 C; winter-weighted: net with 2 C more -6,103, sign flips at no crossing to +4 C
+Southern: uniform: net with 2 C more -3,524, sign flips at +2.85 C; summer-weighted: net with 2 C more 5,091, sign flips at +1.34 C; winter-weighted: net with 2 C more -10,403, sign flips at no crossing to +4 C
+United Kingdom: uniform: net with 2 C more -9,263, sign flips at no crossing to +4 C; summer-weighted: net with 2 C more -7,760, sign flips at no crossing to +4 C; winter-weighted: net with 2 C more -9,951, sign flips at no crossing to +4 C
+
+10. Specification curve over every boundary
+Specifications: 288; net adds deaths or years in 200, removes them in 88
+By sides: heat: 72 of 72 positive; both: 128 of 216 positive
+By season: summer: 124 of 144 positive; year: 76 of 144 positive
+By future: 0.0: 60 of 96 positive; 1.0: 64 of 96 positive; 2.0: 76 of 96 positive
+By k: 1.0: 96 of 144 positive; 0.5: 38 of 72 positive; 0.0: 66 of 72 positive
+By region: Europe: 38 of 48 positive; Northern: 24 of 48 positive; Western: 39 of 48 positive; Eastern: 38 of 48 positive; Southern: 39 of 48 positive; United Kingdom: 22 of 48 positive
+By measure: deaths: 99 of 144 positive; yll: 101 of 144 positive
+Lomborg's boundary (heat and cold, full year, full curve, no further warming): 12 of 12 negative
+
+11. Published numbers quoted for comparison (constants)
+summer_heat_2025: 16,718
+summer_cold_avoided_2025: 4,640
+summer_net_2025: 11,960
+year_heat_2025: 17,380
+year_cold_avoided_2025: 27,757
+year_net_2025: -10,324
+uk_heat_2000_2025: 9,620
+uk_cold_avoided_2000_2025: 92,800
+uk_net_2000_2025: -83,200
+masselot_cold_per_year: 130,228
+masselot_heat_per_year: 13,589
+United Kingdom here, per year: extra heat 343, avoided cold 4,935; Lomborg's post, per year over 26 years: extra heat 370, avoided cold 3,569
+Avoided cold per extra heat death, United Kingdom: here 14.4, Lomborg's post 9.6
