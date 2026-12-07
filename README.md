@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-307 top-level folders: 85 belong to 25 series, 128 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+308 top-level folders: 85 belong to 25 series, 129 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -323,6 +323,7 @@ Method studies on public and simulated data.
 - [`edge-of-stability/`](edge-of-stability/) — Gradient descent at the edge of stability
 - [`hansard-classifier-drift/`](hansard-classifier-drift/) — Classifier drift in Hansard
 - [`hmc-bayesian-pinns/`](hmc-bayesian-pinns/) — HMC and the geometry of Bayesian inverse PDEs
+- [`knowledge-injection-sizing/`](knowledge-injection-sizing/) — Retrieval-augmented generation vs continued pretraining: sizing knowledge capacity and compute for 100 TB of PDFs
 - [`large-data-short-history/`](large-data-short-history/) — Selection, dependence, historical coverage and measurement
 - [`llm-spending-centre/`](llm-spending-centre/) — The centre of a language model: secondary-data analysis
 - [`mc-dropout-posterior/`](mc-dropout-posterior/) — Testing MC dropout as a posterior
