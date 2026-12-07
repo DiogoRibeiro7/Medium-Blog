@@ -1,0 +1,40 @@
+Linear seed 11: 11 detectors, 4 alternatives
+Linear seed 23: 11 detectors, 4 alternatives
+Linear seed 37: 11 detectors, 4 alternatives
+Linear seed 51: 11 detectors, 4 alternatives
+Linear seed 79: 11 detectors, 4 alternatives
+Nonlinear seed 11: 11 detectors, 4 alternatives
+Nonlinear seed 23: 11 detectors, 4 alternatives
+Nonlinear seed 37: 11 detectors, 4 alternatives
+Nonlinear seed 51: 11 detectors, 4 alternatives
+Nonlinear seed 79: 11 detectors, 4 alternatives
+
+5 seeds; 180/400/600/300 train/calibration/null/alternative blocks; length 16
+
+Linear: means across seeds (FPR, then recall/AP per anomaly; AP reweighted to 5% prevalence)
+method                      FPR            spike          context            cross           serial
+Lifted BW                 0.053      0.069/0.063      1.000/0.981      0.054/0.055      0.197/0.125
+Nystrom MMD               0.056      0.050/0.054      0.105/0.123      0.051/0.050      0.201/0.132
+Gaussian contrast         0.049      0.549/0.458      1.000/1.000      0.795/0.699      0.679/0.624
+Robust MD max             0.044      0.990/0.979      1.000/1.000      0.622/0.576      0.085/0.066
+Robust MD mean            0.039      0.843/0.817      1.000/1.000      0.656/0.635      0.126/0.105
+Isolation forest max      0.047      0.055/0.059      0.077/0.087      0.049/0.055      0.032/0.049
+Isolation forest mean     0.050      0.077/0.067      0.375/0.264      0.041/0.047      0.059/0.053
+LOF max                   0.048      0.623/0.455      1.000/1.000      0.052/0.059      0.083/0.062
+LOF mean                  0.042      0.459/0.364      1.000/1.000      0.058/0.060      0.115/0.106
+One-class SVM max         0.053      0.324/0.227      0.992/0.972      0.042/0.044      0.057/0.053
+One-class SVM mean        0.049      0.265/0.196      1.000/0.999      0.023/0.040      0.101/0.084
+
+Nonlinear: means across seeds (FPR, then recall/AP per anomaly; AP reweighted to 5% prevalence)
+method                      FPR            spike          context            cross           serial
+Lifted BW                 0.053      0.067/0.064      1.000/0.951      0.063/0.063      0.153/0.105
+Nystrom MMD               0.050      0.052/0.054      0.137/0.154      0.049/0.053      0.129/0.108
+Gaussian contrast         0.049      0.133/0.086      1.000/1.000      0.295/0.203      0.312/0.211
+Robust MD max             0.046      0.072/0.080      0.055/0.117      0.069/0.070      0.050/0.055
+Robust MD mean            0.047      0.099/0.084      0.941/0.828      0.095/0.085      0.058/0.054
+Isolation forest max      0.045      0.053/0.060      0.147/0.121      0.051/0.053      0.061/0.054
+Isolation forest mean     0.051      0.083/0.065      0.666/0.526      0.069/0.059      0.071/0.059
+LOF max                   0.046      0.629/0.545      1.000/1.000      0.209/0.147      0.075/0.060
+LOF mean                  0.045      0.505/0.425      1.000/1.000      0.362/0.296      0.115/0.089
+One-class SVM max         0.048      0.305/0.219      0.935/0.810      0.093/0.085      0.055/0.056
+One-class SVM mean        0.052      0.263/0.162      1.000/0.997      0.203/0.134      0.095/0.065
