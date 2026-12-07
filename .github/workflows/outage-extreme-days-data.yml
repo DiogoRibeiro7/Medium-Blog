@@ -35,6 +35,7 @@ jobs:
           mkdir -p "$tmp/outage-extreme-days/derived"
           cp outage-extreme-days/derived/eaglei_*.parquet "$tmp/outage-extreme-days/derived/" 2>/dev/null || true
           cp outage-extreme-days/fetch_stdout.txt "$tmp/outage-extreme-days/" 2>/dev/null || true
+          cp -r outage-extreme-days/.cache/eia outage-extreme-days/.cache/ceer "$tmp/outage-extreme-days/" 2>/dev/null || true
           cd "$tmp"
           git init -q -b energy-chain-transfer
           git config user.name "Diogo Ribeiro"
