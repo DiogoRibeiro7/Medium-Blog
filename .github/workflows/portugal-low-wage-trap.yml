@@ -35,6 +35,8 @@ jobs:
           python-version: '3.13'
       - name: Install plotting dependencies
         run: python -m pip install -r portugal-low-wage-trap/requirements.txt
+      - name: Verify the archived publication snapshot
+        run: python portugal-low-wage-trap/publication_snapshot.py --verify
       - name: Known-answer tests
         run: python -m unittest discover -s portugal-low-wage-trap/tests -v
       - name: Resolve canonical data with explicit public registry transport
@@ -72,7 +74,9 @@ jobs:
         run: |
           python portugal-low-wage-trap/sector_decomposition.py
           diff -u portugal-low-wage-trap/sector_decomposition_output.txt portugal-low-wage-trap/pilot_results/sector_decomposition_report.txt
-      - name: Render publication and print figures
+      - name: Render publication and print figures in an independent directory
+        env:
+          BOOKFIG_OUTPUT_ROOT: portugal-low-wage-trap/pilot_results/rendered
         run: |
           python portugal-low-wage-trap/figures.py
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
@@ -83,8 +87,8 @@ jobs:
           python portugal-low-wage-trap/sector_decomposition_figures.py
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/sector_decomposition_figures.py
           for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation fig5_rd_intensity fig6_rd_2024 fig7_researchers_patents fig8_education_cohorts fig9_occupational_structure fig10_national_emigration fig11_sector_decomposition fig12_sector_contributions; do
-            test -s "portugal-low-wage-trap/publication_figures/$name.png"
-            test -s "portugal-low-wage-trap/print_figures/$name.pdf"
+            test -s "$BOOKFIG_OUTPUT_ROOT/publication_figures/$name.png"
+            test -s "$BOOKFIG_OUTPUT_ROOT/print_figures/$name.pdf"
           done
       - uses: actions/upload-artifact@v4
         with:
