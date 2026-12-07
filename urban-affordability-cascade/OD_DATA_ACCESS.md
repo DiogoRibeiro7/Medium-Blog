@@ -39,7 +39,11 @@ attempt 3, which validated **17/17 municipalities**. Exact raw 2021 JSON
 responses, the original SHA-256-bearing receipt and a losslessly compressed
 copy of the matching official metadata are pinned under
 `data/ine_0011631_amp17_2021_source/`. No synthetic observations enter the
-published data.
+published data. The temporary PR-triggered capture workflow is retired;
+its original configuration remains in [Git history](https://github.com/DiogoRibeiro7/Medium-Blog/blob/944c5418af7a727d4ec6e3649a249cea26e959ed/.github/workflows/ine-0011631-porto-categories-pr-probe.yml).
+The reusable capture scripts and their offline tests remain available. This
+retirement does not resolve the separate, outstanding request for named
+residential origin–destination data.
 
 The offline audit in `ine_residential_municipal_audit.py` checks the official
 indicator/period/geography/sex/category identities, all 24 cells per
