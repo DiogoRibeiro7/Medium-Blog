@@ -4,9 +4,10 @@ Computational companion to a Medium article, and the fifth project in the line t
 
 ## Run
 
+Reproduce the study using the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/7b6f5ed0c1490d5091d4a0e57b0b4925c50b59b9/.github/workflows/wealth-origin-successions-data.yml) has been retired. Its fetch script, original input tables, request logs and available provenance remain archived. Any new vintage requires a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md), rather than replacing these inputs. The historical fetcher accepts `--out` for a separate, new directory.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # run by the data workflow; see below
 python analysis.py           # results/*.csv and results/summary.txt (about one minute)
 python figures.py            # figures/fig1_*.png ... fig5_*.png
 python -m pytest -q tests

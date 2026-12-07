@@ -1,6 +1,6 @@
 """Download the pandemic-exposure series for the wealth-origin-pandemic analysis.
 
-    python fetch.py --out data
+    python fetch.py --out /path/to/new-snapshot
 
 Sources
 -------
@@ -19,9 +19,9 @@ Sources
 The Forbes, Penn World Table and WDI GDP tables are copied from the wealth-origin-sectors
 snapshot (see data/PROVENANCE.txt), so they are not downloaded again.
 
-The workspace where the analysis is written cannot reach most of these hosts, so
-``.github/workflows/wealth-origin-pandemic-data.yml`` runs this script on GitHub's runners and
-commits the tidy tables; ``data/fetch_log.txt`` records URL, status, size and SHA-256 of every
+The historical acquisition workflow ran this script on GitHub's runners and committed
+the tidy tables. That workflow is retired; preserve the archived inputs and use a separate
+output directory for any reviewed new acquisition. ``data/fetch_log.txt`` records URL, status, size and SHA-256 of every
 response.
 """
 

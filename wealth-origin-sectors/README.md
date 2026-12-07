@@ -4,9 +4,10 @@ Computational companion to a Medium article, and the third project in a line tha
 
 ## Run
 
+Reproduce the study using the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/7b6f5ed0c1490d5091d4a0e57b0b4925c50b59b9/.github/workflows/wealth-origin-sectors-data.yml) has been retired. Its fetch script, original input tables, request logs and available provenance remain archived. Any new vintage requires a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md), rather than replacing these inputs. The historical fetcher accepts `--out` for a separate, new directory.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # run by the data workflow; see below
 python analysis.py           # results/*.csv and results/summary.txt (about 40 seconds)
 python figures.py            # figures/fig1_*.png ... fig4_*.png
 python -m pytest -q tests
@@ -19,7 +20,7 @@ python -m pytest -q tests
 - **Forbes annual billionaire lists, 2011–2026**, from the Forbes person-list API. Every list is aggregated to citizenship × year × industry × self-made flag *before* anything is written (number of people and summed net worth). No person-level row is saved. Forbes gives one industry per person (the share of people with more than one is zero in every year) and fills it for 99.9% or more of people. `data/forbes_coverage.csv` records, per year, the HTTP status, list size and field coverage. The 2026 request timed out; 2024–2026 are not used because growth data end in 2023.
 - **Penn World Table 11.0** (growth, TFP, income levels) and **World Bank WDI** (GDP in current dollars, country codes), as in the previous project.
 
-The workspace where the analysis was written cannot reach these hosts, so `.github/workflows/wealth-origin-sectors-data.yml` runs `fetch.py` on GitHub's runners and commits the tidy tables; `data/fetch_log.txt` holds URL, status, size and SHA-256 of every response.
+The original acquisition used GitHub-hosted runners to execute `fetch.py` and commit the tidy tables; `data/fetch_log.txt` holds URL, status, size and SHA-256 of every response.
 
 **Industry labels.** Forbes used 33 distinct labels across the 2011–2023 lists, and left a handful of entries empty, drifting between spellings ("Finance & Investments", "Finance and Investments", "Investments", "Finance"; "Fashion & Retail", "Retail"; "Healthcare", "Health care", "Medicine"; and so on). `analysis.py` maps them to the 18 categories Forbes uses today. Four labels that are not industries ("Billionaire", "Business", "Celebrity", "Politics") and empty entries are left unclassified; they hold 0.26% of listed wealth.
 

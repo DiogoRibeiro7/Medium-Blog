@@ -4,9 +4,10 @@ Computational companion to a Medium article, and the fourth project in the line 
 
 ## Run
 
+Reproduce the study using the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/7b6f5ed0c1490d5091d4a0e57b0b4925c50b59b9/.github/workflows/wealth-origin-pandemic-data.yml) has been retired. Its fetch script, original input tables, request logs and available provenance remain archived. Any new vintage requires a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md), rather than replacing these inputs. The historical fetcher accepts `--out` for a separate, new directory.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # run by the data workflow; see below
 python analysis.py           # results/*.csv and results/summary.txt (about 2 minutes)
 python figures.py            # figures/fig1_*.png ... fig3_*.png
 python -m pytest -q tests
@@ -21,7 +22,7 @@ python -m pytest -q tests
 - **World Bank WDI**: travel credits in the balance of payments (`BX.GSR.TRVL.ZS` × `BX.GSR.NFSV.CD`) as a share of GDP, averaged over 2015–2019; UNWTO tourism receipts (`ST.INT.RCPT.CD`) where the balance-of-payments series is missing (two billionaire countries). The two agree closely where both exist (Spearman 0.98).
 - **ILOSTAT**: ILO modelled estimates of employment by ISIC Rev. 4 section (`EMP_2EMP_SEX_ECO_NB_A`), 2019; contact-intensive employment is trade (G), transport and communication (H–J), accommodation and food (I) and other services (R–U) as a share of the total. The survey-based series (`EMP_TEMP_SEX_ECO_NB_A`) is fetched as a check (Spearman 0.80 with the modelled measure where both exist).
 
-The workspace where the analysis was written cannot reach most of these hosts, so `.github/workflows/wealth-origin-pandemic-data.yml` runs `fetch.py` on GitHub's runners and commits the tables; `data/fetch_log.txt` holds URL, status, size and SHA-256 of every response. All 63 countries with billionaires in at least seven of the thirteen lists have all four measures.
+The original acquisition used GitHub-hosted runners to execute `fetch.py` and commit the tables; `data/fetch_log.txt` holds URL, status, size and SHA-256 of every response. All 63 countries with billionaires in at least seven of the thirteen lists have all four measures.
 
 ## Analysis (`analysis.py`)
 

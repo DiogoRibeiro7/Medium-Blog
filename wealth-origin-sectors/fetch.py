@@ -1,6 +1,6 @@
 """Download the public series for the wealth-origin-sectors analysis.
 
-    python fetch.py --out data
+    python fetch.py --out /path/to/new-snapshot
 
 Sources
 -------
@@ -12,9 +12,9 @@ Sources
 - Penn World Table 11.0 (Feenstra, Inklaar and Timmer), through the DataverseNL API.
 - World Bank WDI: GDP in current US dollars and the country list.
 
-The workspace where the analysis is written cannot reach these hosts, so
-``.github/workflows/wealth-origin-sectors-data.yml`` runs this script on GitHub's runners and
-commits the tidy tables; ``data/fetch_log.txt`` records URL, status, size and SHA-256 of every
+The historical acquisition workflow ran this script on GitHub's runners and committed
+the tidy tables. That workflow is retired; preserve the archived inputs and use a separate
+output directory for any reviewed new acquisition. ``data/fetch_log.txt`` records URL, status, size and SHA-256 of every
 response.
 """
 
