@@ -47,14 +47,14 @@
       "repo": "BAAI/bge-small-en-v1.5",
       "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
       "query_prefix": "Represent this sentence for searching relevant passages: ",
-      "max_seq_length": 512
+      "max_seq_length": 256
     },
     {
       "name": "bge-base",
       "repo": "BAAI/bge-base-en-v1.5",
       "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
       "query_prefix": "Represent this sentence for searching relevant passages: ",
-      "max_seq_length": 512
+      "max_seq_length": 256
     }
   ],
   "reranker": {
@@ -63,7 +63,7 @@
     "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
     "over": "hybrid-bge-base",
     "depth": 50,
-    "max_length": 512
+    "max_length": 256
   },
   "depth": 100,
   "rrf_k": 60,
@@ -71,5 +71,47 @@
   "bootstrap": {
     "resamples": 10000,
     "seed": 20261207
+  },
+  "shards": {
+    "scifact": {
+      "encode": {
+        "minilm": 1,
+        "bge-small": 1,
+        "bge-base": 1
+      },
+      "rerank": 1
+    },
+    "nfcorpus": {
+      "encode": {
+        "minilm": 1,
+        "bge-small": 1,
+        "bge-base": 1
+      },
+      "rerank": 1
+    },
+    "arguana": {
+      "encode": {
+        "minilm": 1,
+        "bge-small": 1,
+        "bge-base": 2
+      },
+      "rerank": 3
+    },
+    "scidocs": {
+      "encode": {
+        "minilm": 1,
+        "bge-small": 2,
+        "bge-base": 5
+      },
+      "rerank": 2
+    },
+    "fiqa": {
+      "encode": {
+        "minilm": 2,
+        "bge-small": 3,
+        "bge-base": 10
+      },
+      "rerank": 2
+    }
   }
 }
