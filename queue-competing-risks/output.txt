@@ -60,8 +60,8 @@ How long: durations of the projects that reached each outcome (years)
   US: operational median 3.43, withdrawn median 1.63
   GB: operational median 2.05, refused median 1.13, withdrawn median 0.96, lapsed median 3.57, revised median 1.51
   GB built: median 0.41 years from application to permission and 1.46 from permission to operation (2380 projects)
-  GB median years to operation by application period: 2000-2004 3.50, 2005-2009 4.87, 2010-2014 1.66, 2015-2017 1.43, 2018-2020 3.11, 2021- 2.64
-  US median years to operation by request period: 2000-2004 2.28, 2005-2009 2.69, 2010-2014 3.41, 2015-2017 4.43, 2018-2020 4.25, 2021- 1.20
+  GB median years to operation by period of entry (projects built so far): 2000-2004 3.50 (247), 2005-2009 4.87 (372), 2010-2014 1.66 (1231), 2015-2017 1.43 (409), 2018-2020 3.11 (118), 2021- 2.64 (85)
+  US median years to operation by period of entry (projects built so far): 2000-2004 2.28 (251), 2005-2009 2.69 (516), 2010-2014 3.41 (458), 2015-2017 4.43 (388), 2018-2020 4.25 (212), 2021- 1.20 (1)
 
 ====================================================================================================
 By period of entry: share operational and share out without being built
@@ -94,6 +94,20 @@ By technology: share operational
   GB Other           1051  operational 5y 33.7%, 10y 44.0%; out 5y 29.5%, 10y 42.7%
   GB Solar           3522  operational 5y 38.9%, 10y 43.3%; out 5y 28.8%, 10y 34.9%
   GB Wind            2041  operational 5y 21.2%, 10y 37.4%; out 5y 44.2%, 10y 54.3%
+  US technology mix by period of entry (share of projects):
+    2000-2004 Gas 36.4%, Other 29.9%, Wind 33.7%
+    2005-2009 Battery 0.4%, Gas 16.7%, Offshore wind 0.7%, Other 23.8%, Solar 14.4%, Solar+battery 0.5%, Wind 43.5%
+    2010-2014 Battery 4.1%, Gas 17.9%, Offshore wind 0.4%, Other 10.3%, Solar 50.7%, Solar+battery 1.3%, Wind 15.4%
+    2015-2017 Battery 9.6%, Gas 14.7%, Offshore wind 0.2%, Other 3.5%, Solar 49.8%, Solar+battery 5.3%, Wind 16.9%
+    2018-2020 Battery 16.1%, Gas 3.5%, Offshore wind 1.2%, Other 2.2%, Solar 56.1%, Solar+battery 13.4%, Wind 7.5%
+    2021-     Battery 29.0%, Gas 3.0%, Offshore wind 0.5%, Other 3.3%, Solar 40.8%, Solar+battery 17.4%, Wind 6.1%
+  GB technology mix by period of entry (share of projects):
+    2000-2004 Offshore wind 2.9%, Other 35.8%, Wind 61.4%
+    2005-2009 Battery 0.3%, Offshore wind 2.8%, Other 27.5%, Wind 69.4%
+    2010-2014 Battery 0.2%, Offshore wind 1.0%, Other 16.7%, Solar 50.6%, Wind 31.5%
+    2015-2017 Battery 13.3%, Offshore wind 0.5%, Other 12.7%, Solar 58.2%, Wind 15.3%
+    2018-2020 Battery 32.6%, Offshore wind 1.7%, Other 13.1%, Solar 32.6%, Wind 20.0%
+    2021-     Battery 38.4%, Offshore wind 1.1%, Other 3.7%, Solar 47.2%, Wind 9.5%
 
 ====================================================================================================
 By place: share operational

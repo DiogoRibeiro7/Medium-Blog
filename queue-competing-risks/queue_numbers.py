@@ -177,15 +177,14 @@ def main() -> int:
         f"  GB built: median {built.t_grant.median():.2f} years from application to permission and"
         f" {(built.t - built.t_grant).median():.2f} from permission to operation ({len(built)} projects)"
     )
-    by_period = gb[gb.event == 1].groupby("period").t.median()
-    print(
-        "  GB median years to operation by application period: "
-        + ", ".join(f"{k} {v:.2f}" for k, v in by_period.items())
-    )
-    by_period = us[us.event == 1].groupby("period").t.median()
-    print(
-        "  US median years to operation by request period: " + ", ".join(f"{k} {v:.2f}" for k, v in by_period.items())
-    )
+    for name, df in (("GB", gb), ("US", us)):
+        built_p = df[df.event == 1].groupby("period").t
+        print(
+            f"  {name} median years to operation by period of entry (projects built so far): "
+            + ", ".join(
+                f"{k} {v:.2f} ({n})" for (k, v), n in zip(built_p.median().items(), built_p.size(), strict=True)
+            )
+        )
 
     print(f"\n{'=' * 100}\nBy period of entry: share operational and share out without being built\n{'=' * 100}")
     cohorts, cohort_curves = {}, {}
@@ -234,6 +233,11 @@ def main() -> int:
             )
         techs[name] = pd.DataFrame(rows)
     results["techs"] = techs
+    for name, df in (("US", us), ("GB", gb)):
+        mix = pd.crosstab(df.period, df.tech, normalize="index")
+        print(f"  {name} technology mix by period of entry (share of projects):")
+        for p, row in mix.iterrows():
+            print(f"    {p:9s} " + ", ".join(f"{k} {pct(v)}" for k, v in row.items() if v > 0))
 
     print(f"\n{'=' * 100}\nBy place: share operational\n{'=' * 100}")
     places = {}
