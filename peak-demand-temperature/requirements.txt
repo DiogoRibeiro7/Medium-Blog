@@ -1,0 +1,7 @@
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+pyarrow==26.0.1
+holidays==0.110
+ruff==0.16.9
