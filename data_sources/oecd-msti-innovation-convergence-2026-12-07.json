@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-msti-innovation-convergence-2026-12-07",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "8db7e22791524c8fc4fb698bee87438ed250ae06",
+  "record": "datasets/oecd-msti-innovation-convergence-2026-12-07/metadata.yaml",
+  "folder": "portugal-low-wage-trap",
+  "target": "portugal-low-wage-trap/data/oecd-msti-innovation-convergence-2026-12-07",
+  "files": [
+    {
+      "path": "raw/msti_gerd_berd_pct_gdp.csv",
+      "sha256": "5b0fd010270ce198b8ab3159426cc5694371b864aba11250d58172b44d85cb07",
+      "bytes": 118354,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/8db7e22791524c8fc4fb698bee87438ed250ae06/datasets/oecd-msti-innovation-convergence-2026-12-07/raw/msti_gerd_berd_pct_gdp.csv"
+    },
+    {
+      "path": "raw/manifest.json",
+      "sha256": "4c482eba1979afee39aac4f70571cff9267b6ac10396c86893fb893784afe5dd",
+      "bytes": 5387,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/8db7e22791524c8fc4fb698bee87438ed250ae06/datasets/oecd-msti-innovation-convergence-2026-12-07/raw/manifest.json"
+    }
+  ],
+  "consumers": [
+    "portugal-low-wage-trap/innovation.py"
+  ]
+}

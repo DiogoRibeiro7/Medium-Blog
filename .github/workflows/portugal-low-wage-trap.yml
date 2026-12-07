@@ -8,6 +8,8 @@ on:
       - 'data_sources/eurostat-eu-convergence-education.json'
       - 'data_sources/eurostat-services-relative-prices.json'
       - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/world-bank-wdi-innovation-convergence-2026-12-07.json'
+      - 'data_sources/oecd-msti-innovation-convergence-2026-12-07.json'
       - '.github/workflows/portugal-low-wage-trap.yml'
   workflow_dispatch:
 
@@ -53,11 +55,18 @@ jobs:
           diff -u portugal-low-wage-trap/capital_output.txt portugal-low-wage-trap/pilot_results/capital_report.txt
           python portugal-low-wage-trap/dynamics.py > portugal-low-wage-trap/pilot_results/dynamics_report.txt
           diff -u portugal-low-wage-trap/dynamics_output.txt portugal-low-wage-trap/pilot_results/dynamics_report.txt
+      - name: Join and analyse canonical innovation data
+        run: |
+          python portugal-low-wage-trap/innovation.py
+          test -s portugal-low-wage-trap/pilot_results/innovation_panel.csv
+          test -s portugal-low-wage-trap/pilot_results/innovation_models.txt
       - name: Render publication and print figures
         run: |
           python portugal-low-wage-trap/figures.py
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
-          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation; do
+          python portugal-low-wage-trap/innovation_figures.py
+          BOOKFIG_MEDIA=print python portugal-low-wage-trap/innovation_figures.py
+          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation fig5_rd_intensity fig6_rd_2024 fig7_researchers_patents; do
             test -s "portugal-low-wage-trap/publication_figures/$name.png"
             test -s "portugal-low-wage-trap/print_figures/$name.pdf"
           done

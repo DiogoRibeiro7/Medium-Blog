@@ -74,7 +74,34 @@ Six directed pairs are tested at both horizons (12 main estimates). All specific
 
 [dynamics_output.txt](dynamics_output.txt) records every model. The seven-country pay-to-productivity slope is +0.130 at one year and +0.165 for subsequent annualised three-year growth. Both remain positive in every reported leave-one-out fit. The reverse slope is close to zero at one year and negative at three years. Pay-to-net-capital growth is positive at three years (+0.131), but the corresponding gross-investment slope is negative (-0.162). The one-year pay-to-investment slope also changes sign under country exclusion. Thus the results do not support an unconditional claim that faster pay growth always precedes greater investment. These slopes describe conditional associations in growth rates, not the effect of legislated wage increases or the impact of persistently low wage levels.
 
-## Innovation measurement gaps
+## Innovation inputs and research activity
+
+The two innovation snapshots are now canonical. No further upstream acquisition is needed for this layer.
+
+- [World Bank WDI innovation](../data_sources/world-bank-wdi-innovation-convergence-2026-12-07.json), registry commit 25915b033bc0b90e7c98df1abc5c22a7d80e18f5, observation release 2026-11-11: GERD, researchers, resident and nonresident patent applications; 811/840 observed cells.
+- [OECD MSTI innovation](../data_sources/oecd-msti-innovation-convergence-2026-12-07.json), registry commit 8db7e22791524c8fc4fb698bee87438ed250ae06, schema version 1.3, retrieval 2026-12-07: GERD and BERD, 420/420 observed cells; flags retained.
+
+The shared raw resolver uses these exact snapshots alongside the unchanged earlier dependencies. `innovation.py` checks source bytes again, validates country/year/measure keys and selected units, and uses the already pinned WDI population series for patent filings per million. Both WDI and OECD GERD remain separate; compare them only in matching observed country-years. Retain all three OECD statistical status columns. Do not equate complete coverage with unflagged data.
+
+The output panel contains seven countries × 30 years, benchmark comparisons, source-agreement diagnostics, missingness and the business-performed share of total R&D. The latter is not the share financed by private businesses. Patent filings are not unique inventions, patent quality, commercialisation efficiency or evidence of domestic ownership. R&D expenditure and researcher density are inputs, not economic outcomes.
+
+### Dynamic moderation
+
+The new models extend the existing pay/productivity specifications at horizons of one and three years. They add the lagged OECD GERD or BERD intensity (separate models, centred at 1% of GDP) and its interaction with current log wage or productivity growth. The baseline and interaction fits use identical observations, controlling current outcome growth and country/origin-year fixed effects. Both directions are reported. Sensitivities exclude break/definition flags (B/D in any of the three prior-year status columns), pandemic windows, restrict to five EU countries and drop each country in turn. Missing observations are never imputed. An unidentified sensitivity fit is labelled NA rather than silently discarded; the main fit must be full rank. R&D intensity is endogenous; these interaction slopes are conditional associations, not causal moderation effects. Small-cluster and overlapping-outcome inference limitations remain.
+
+CI generates `innovation_panel.csv`, `innovation_report.txt` and `innovation_models.txt` in the review artifact. No numerical model result is represented as verified before that run. Existing committed evidence stays unchanged.
+
+New figures (Medium PNG and independent print PDF):
+
+| Figure | Content |
+| --- | --- |
+| fig5_rd_intensity | OECD total and business-performed R&D paths |
+| fig6_rd_2024 | R&D intensity across countries, including status labels |
+| fig7_researchers_patents | WDI research personnel and resident patent applications per million |
+
+Sources: OECD MSTI, joint OECD/Eurostat collection; World Bank WDI, UNESCO UIS and WIPO. See original registry metadata for attribution and limits.
+
+## Remaining innovation measurement gaps
 
 The canonical catalogue was searched before acquisition. Existing foreign-patent-ownership, high-growth enterprise and venture-capital external references used by the UK innovation study are not verified comparable country-year inputs for this study. Machinery expenditure and capital accumulation cannot stand in for innovation or business R&D.
 
@@ -84,7 +111,7 @@ The canonical catalogue was searched before acquisition. Existing foreign-patent
 | Business enterprise R&D, R&D personnel and technology outputs | [OECD Main Science and Technology Indicators](https://www.oecd.org/en/data/datasets/main-science-and-technology-indicators.html) | Distinguish business-performed from business-financed R&D; match numerator, denominator and unit; document release and breaks |
 | Patents and domestic value capture | OECD patent statistics, existing external registry entries | Prefer comparable priority-year patent-family measures; distinguish inventor residence from applicant ownership; do not treat raw patent counts as innovation quality |
 
-No new acquisition or innovation estimate is claimed here. A separate registry change should introduce a reviewed immutable snapshot for genuinely missing inputs before a companion consumes them.
+The two new canonical snapshots address the R&D and research-personnel gaps, but patent quality, ownership, technology adoption and firm-level commercialisation remain unmeasured. Use the actual available evidence rather than treating patent applications as innovation quality.
 
 ## Next empirical layers (not yet implemented)
 
@@ -117,6 +144,9 @@ python portugal-low-wage-trap/analysis.py
 python -m pip install -r portugal-low-wage-trap/requirements.txt
 python portugal-low-wage-trap/capital.py
 python portugal-low-wage-trap/dynamics.py
+python portugal-low-wage-trap/innovation.py
+python portugal-low-wage-trap/innovation_figures.py
+BOOKFIG_MEDIA=print python portugal-low-wage-trap/innovation_figures.py
 python portugal-low-wage-trap/figures.py
 BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
 python -m unittest discover -s portugal-low-wage-trap/tests -v
