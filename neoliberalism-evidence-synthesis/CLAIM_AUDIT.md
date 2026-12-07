@@ -24,3 +24,7 @@ The distinction between **measurement**, **causal attribution** and **normative 
 The essays should continue to make their political-economic argument as an interpretation supported by multiple lines of evidence, **not** as the result of one definitive causal model. The empirical companion adds a transparent wage denominator and tests the robustness of the labour-share narrative against measurement definitions. It also makes clear that higher nominal salaries, **holding housing prices fixed**, would mechanically improve the price-to-salary ratio, but this is an accounting counterfactual, not an estimate of how housing prices would respond to a wage policy.
 
 See [CAUSAL_PROTOCOL.md](CAUSAL_PROTOCOL.md) for suitable identification designs and threats to validity.
+
+## Independent tax-reform design assessment (completed)
+
+The [final synthesis](causal_tax_cuts/FINAL_SYNTHESIS.md) documents failed exact joint outcome support and five-year conditional prediction that fails to outperform both simple baselines for Finland 1986 and Germany 2008. This does not refute Hope and Limberg or demonstrate a zero causal effect. No new causal estimate is reported.

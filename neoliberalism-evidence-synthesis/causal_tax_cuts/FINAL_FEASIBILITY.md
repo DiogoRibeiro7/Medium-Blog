@@ -27,3 +27,7 @@ The appropriate next editorial step is to present these limitations
 and negative identification findings alongside the published evidence,
 rather than continue adding diagnostics without a new identification
 strategy.
+
+## Completed empirical assessment
+
+See [FINAL_SYNTHESIS.md](FINAL_SYNTHESIS.md) for verified rounded numerical findings and the final stopping decision.
