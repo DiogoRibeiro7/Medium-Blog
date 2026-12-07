@@ -169,47 +169,34 @@ A grouped cross-tab would identify Porto's aggregate exchange if enough
 cells were released, but would not identify each individual municipality
 pair or any housing-price causal effect.
 
-## 4. Request text, for review and submission (not sent)
+## 4. Reproducible request packet, for approval (not sent)
 
-**Assunto: Pedido de apuramento estatístico especial — Censos 2021,
-mobilidade residencial entre municípios da Área Metropolitana do Porto**
+The canonical, ready-to-review **European Portuguese** request and its
+17-row, source-verified municipal destination-total annex are in
+[INE_OD_REQUEST_PACKET_PT.md](INE_OD_REQUEST_PACKET_PT.md). It asks first for
+the 17-destination × 18-origin official cross-tab specified above, with the
+3-origin-group alternative in [OD_GROUPED_FALLBACK.md](OD_GROUPED_FALLBACK.md)
+if the primary disclosure is unavailable. The older embedded request draft
+was superseded to avoid maintaining two inconsistent versions.
 
-> Exmos. Senhores,
->
-> Encontro-me a desenvolver um estudo científico sobre a evolução dos custos
-> da habitação e a mobilidade residencial na Área Metropolitana do Porto.
-> Pretendo averiguar a disponibilidade de um apuramento agregado e
-> anonimizado dos Censos 2021, com base na pergunta 10 do questionário
-> individual: município de residência a 31 de dezembro de 2019, cruzado com
-> município de residência à data dos Censos (19 de abril de 2021).
->
-> Solicito, se for possível, o número de pessoas residentes em 2021 em cada
-> um dos 17 municípios da Área Metropolitana do Porto que, em 31 de dezembro
-> de 2019, residiam noutro município português. Pretendia distinguir os
-> 17 municípios da AMP como origens e agregar os restantes municípios do país
-> numa única categoria. Não necessito de microdados individuais nem de
-> quaisquer elementos de identificação pessoal.
->
-> A finalidade inicial é verificar os movimentos residenciais efetivos entre
-> o Porto e os municípios envolventes, sem pressupor que tenham sido causados
-> pelo preço da habitação. Seria importante conhecer os códigos territoriais,
-> as regras de confidencialidade e os eventuais valores suprimidos, de modo
-> a permitir a reconciliação com os totais publicados (15 724 residentes
-> no Porto e 124 618 na AMP na categoria de proveniência de outro município).
->
-> Agradecia a indicação de disponibilidade, condições de reutilização,
-> eventuais custos e, se existir, a possibilidade de acesso gratuito para
-> investigação científica. Se o apuramento solicitado não puder ser divulgado,
-> agradecia informação sobre a desagregação territorial mais próxima que
-> possa ser disponibilizada e os procedimentos atuais para apresentação
-> de um pedido ao abrigo de um protocolo de investigação.
->
-> Com os melhores cumprimentos,
->
-> Diogo Ribeiro
+From this directory, **without network or email access**:
 
-Before submission, confirm the institutional affiliation and preferred
-contact details. Do not assert institutional authorization without it.
+```bash
+python ine_od_request_packet.py --check
+python ine_od_request_packet.py --output /tmp/ine-od-request-review.md
+```
+
+The packet is generated deterministically from the archived, SHA-256-pinned
+INE indicator `0011631` 17-municipality category table and preserves the
+independently verified Porto/AMP reconciliation. No named origin count is
+fabricated. The exact requested statistical universe, the 17 destination
+identifiers and suppressed-cell conditions are written out for INE.
+
+**Submission has not occurred.** The text still needs the investigator's
+preferred signature, reply contact and any actually approved institutional
+affiliation. INE must confirm feasibility, service channel, price, publication
+permission and whether a research concession is available **before** any
+paid production or data acquisition is authorized.
 
 ## 5. Normalized research-intake contract
 
