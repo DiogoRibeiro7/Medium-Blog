@@ -147,7 +147,7 @@ def main() -> int:
     ci_us = bootstrap_built(us, (5, 10), SEED)
     ci_gb = bootstrap_built(gb, (5, 10), SEED + 1)
     print(
-        "  95% bootstrap intervals of the share operational: US 5y "
+        f"  95% bootstrap intervals of the share operational ({BOOT} resamples of projects): US 5y "
         + f"{pct(ci_us[5][0])}-{pct(ci_us[5][1])}, 10y {pct(ci_us[10][0])}-{pct(ci_us[10][1])}; GB 5y "
         + f"{pct(ci_gb[5][0])}-{pct(ci_gb[5][1])}, 10y {pct(ci_gb[10][0])}-{pct(ci_gb[10][1])}"
     )
@@ -213,6 +213,7 @@ def main() -> int:
                 + ", ".join(f"{x}y {v}" for x, v in show.items())
                 + ";  out without being built "
                 + ", ".join(f"{x}y {v}" for x, v in show_out.items())
+                + f";  still waiting 5y {pct(inc.waiting(5)) if ok[5] else 'n/a'}"
             )
         cohorts[name] = pd.DataFrame(rows)
     results["cohorts"] = cohorts

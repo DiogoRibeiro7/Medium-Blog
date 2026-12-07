@@ -33,7 +33,7 @@ Cumulative incidence (Aalen-Johansen), years from request or application
     operational  1y   6.4%   2y  15.4%   3y  20.6%   5y  29.9%  10y  44.0%  15y  46.7%
     not built    1y  11.1%   2y  18.4%   3y  22.7%   5y  32.7%  10y  43.3%  15y  47.4%
     waiting      1y  82.4%   2y  66.2%   3y  56.7%   5y  37.4%  10y  12.7%  15y   5.9%
-  95% bootstrap intervals of the share operational: US 5y 9.3%-10.4%, 10y 16.3%-17.8%; GB 5y 28.8%-31.1%, 10y 42.6%-45.5%
+  95% bootstrap intervals of the share operational (500 resamples of projects): US 5y 9.3%-10.4%, 10y 16.3%-17.8%; GB 5y 28.8%-31.1%, 10y 42.6%-45.5%
 
   weighted by capacity (share of MW):
   US by MW: 15343 projects, 2604.9 GW
@@ -66,18 +66,18 @@ How long: durations of the projects that reached each outcome (years)
 ====================================================================================================
 By period of entry: share operational and share out without being built
 ====================================================================================================
-  US 2000-2004   599  operational 2y 17.9%, 3y 24.2%, 5y 34.7%, 10y 41.1%;  out without being built 2y 41.9%, 3y 48.6%, 5y 51.8%, 10y 54.6%
-  US 2005-2009  2000  operational 2y 9.9%, 3y 14.6%, 5y 19.7%, 10y 24.8%;  out without being built 2y 36.1%, 3y 46.5%, 5y 60.1%, 10y 71.5%
-  US 2010-2014  2224  operational 2y 5.6%, 3y 9.0%, 5y 14.8%, 10y 20.2%;  out without being built 2y 55.5%, 3y 64.4%, 5y 72.3%, 10y 77.8%
-  US 2015-2017  1885  operational 2y 3.3%, 3y 5.4%, 5y 12.4%, 10y n/a;  out without being built 2y 48.2%, 3y 57.3%, 5y 65.9%, 10y n/a
-  US 2018-2020  3209  operational 2y 1.4%, 3y 2.1%, 5y 4.4%, 10y n/a;  out without being built 2y 36.9%, 3y 43.7%, 5y 62.0%, 10y n/a
-  US 2021-      5426  operational 2y 0.0%, 3y 0.0%, 5y n/a, 10y n/a;  out without being built 2y 34.2%, 3y 46.4%, 5y n/a, 10y n/a
-  GB 2000-2004   383  operational 2y 14.9%, 3y 25.3%, 5y 44.9%, 10y 61.1%;  out without being built 2y 16.2%, 3y 21.9%, 5y 24.3%, 10y 31.9%
-  GB 2005-2009   703  operational 2y 6.3%, 3y 12.2%, 5y 27.6%, 10y 50.6%;  out without being built 2y 13.2%, 3y 17.5%, 5y 27.6%, 10y 42.2%
-  GB 2010-2014  2306  operational 2y 31.9%, 3y 39.8%, 5y 48.1%, 10y 53.0%;  out without being built 2y 26.6%, 3y 32.0%, 5y 39.1%, 10y 43.8%
-  GB 2015-2017  1088  operational 2y 28.6%, 3y 32.1%, 5y 34.7%, 10y 37.5%;  out without being built 2y 24.5%, 3y 29.5%, 5y 47.7%, 10y 52.1%
-  GB 2018-2020   574  operational 2y 5.9%, 3y 9.8%, 5y 16.9%, 10y n/a;  out without being built 2y 13.4%, 3y 16.0%, 5y 28.2%, 10y n/a
-  GB 2021-      3255  operational 2y 1.0%, 3y n/a, 5y n/a, 10y n/a;  out without being built 2y 11.8%, 3y n/a, 5y n/a, 10y n/a
+  US 2000-2004   599  operational 2y 17.9%, 3y 24.2%, 5y 34.7%, 10y 41.1%;  out without being built 2y 41.9%, 3y 48.6%, 5y 51.8%, 10y 54.6%;  still waiting 5y 13.5%
+  US 2005-2009  2000  operational 2y 9.9%, 3y 14.6%, 5y 19.7%, 10y 24.8%;  out without being built 2y 36.1%, 3y 46.5%, 5y 60.1%, 10y 71.5%;  still waiting 5y 20.2%
+  US 2010-2014  2224  operational 2y 5.6%, 3y 9.0%, 5y 14.8%, 10y 20.2%;  out without being built 2y 55.5%, 3y 64.4%, 5y 72.3%, 10y 77.8%;  still waiting 5y 12.8%
+  US 2015-2017  1885  operational 2y 3.3%, 3y 5.4%, 5y 12.4%, 10y n/a;  out without being built 2y 48.2%, 3y 57.3%, 5y 65.9%, 10y n/a;  still waiting 5y 21.6%
+  US 2018-2020  3209  operational 2y 1.4%, 3y 2.1%, 5y 4.4%, 10y n/a;  out without being built 2y 36.9%, 3y 43.7%, 5y 62.0%, 10y n/a;  still waiting 5y 33.7%
+  US 2021-      5426  operational 2y 0.0%, 3y 0.0%, 5y n/a, 10y n/a;  out without being built 2y 34.2%, 3y 46.4%, 5y n/a, 10y n/a;  still waiting 5y n/a
+  GB 2000-2004   383  operational 2y 14.9%, 3y 25.3%, 5y 44.9%, 10y 61.1%;  out without being built 2y 16.2%, 3y 21.9%, 5y 24.3%, 10y 31.9%;  still waiting 5y 30.8%
+  GB 2005-2009   703  operational 2y 6.3%, 3y 12.2%, 5y 27.6%, 10y 50.6%;  out without being built 2y 13.2%, 3y 17.5%, 5y 27.6%, 10y 42.2%;  still waiting 5y 44.8%
+  GB 2010-2014  2306  operational 2y 31.9%, 3y 39.8%, 5y 48.1%, 10y 53.0%;  out without being built 2y 26.6%, 3y 32.0%, 5y 39.1%, 10y 43.8%;  still waiting 5y 12.8%
+  GB 2015-2017  1088  operational 2y 28.6%, 3y 32.1%, 5y 34.7%, 10y 37.5%;  out without being built 2y 24.5%, 3y 29.5%, 5y 47.7%, 10y 52.1%;  still waiting 5y 17.6%
+  GB 2018-2020   574  operational 2y 5.9%, 3y 9.8%, 5y 16.9%, 10y n/a;  out without being built 2y 13.4%, 3y 16.0%, 5y 28.2%, 10y n/a;  still waiting 5y 54.9%
+  GB 2021-      3255  operational 2y 1.0%, 3y n/a, 5y n/a, 10y n/a;  out without being built 2y 11.8%, 3y n/a, 5y n/a, 10y n/a;  still waiting 5y n/a
 
 ====================================================================================================
 By technology: share operational
