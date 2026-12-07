@@ -91,7 +91,7 @@ The six OMB superfunctions (including negative undistributed offsetting receipts
 5. ~~Add an initial hypothetical sensitivity analysis~~ — completed as an explicitly illustrative model; extend robustness and validate notation before publication, without presenting invented coefficients as historical causal effects.
 6. Audit the tax research literature, including the measurement critique of the TCJA investment estimates and the identifying assumptions in the cross-country study.
 7. Review presentation for Medium: figures as image files, no LaTeX-only graphics or large Markdown tables.
-8. Add the essay to the appropriate **historical-series index** once the reproducibility and editorial gates pass. The numbered `ARTICLES.md` catalogue also contains a separate statistical series; do not renumber or overwrite it.
+8. Record the manuscript in the private editorial repository's catalogue once the reproducibility and editorial gates pass.
 
 ## Suggested primary-source acquisition
 

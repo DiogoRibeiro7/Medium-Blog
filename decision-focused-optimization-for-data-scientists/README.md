@@ -2,7 +2,6 @@
 
 Reproducible synthetic research companion to the long-form manuscript
 [The Lowest RMSE Is Not the Best Decision: From Prediction to Stochastic Optimization](article.md).
-This is article #7 in the [chat's chronological article index](../ARTICLES.md).
 
 ## Scientific questions
 

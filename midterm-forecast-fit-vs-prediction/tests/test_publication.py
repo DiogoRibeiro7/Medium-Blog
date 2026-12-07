@@ -79,12 +79,11 @@ class PublicationTests(unittest.TestCase):
                 self.assertIn("private", notice)
                 self.assertIn("research-articles-medium", notice)
 
-    def test_sources_and_index_are_complete(self) -> None:
+    def test_sources_and_research_documentation_are_complete(self) -> None:
         provenance: str = (ROOT / "data" / "PROVENANCE.md").read_text(encoding="utf-8")
         for domain in ("news.gallup.com", "realclearpolitics.com", "presidency.ucsb.edu"):
             self.assertIn(domain, provenance)
-        index: str = (ROOT.parent / "ARTICLES.md").read_text(encoding="utf-8")
-        self.assertIn("midterm-forecast-fit-vs-prediction/README.md", index)
+        self.assertTrue((ROOT / "README.md").is_file())
         self.assertTrue((ROOT / "PRE_ELECTION_REGISTRATION.md").is_file())
 
 

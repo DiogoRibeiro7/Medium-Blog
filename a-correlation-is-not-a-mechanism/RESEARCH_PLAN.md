@@ -13,7 +13,7 @@ This article concerns causal identification from observational data. It is disti
 - Reproducible `analysis.py`, `figures.py`, a standalone notebook, a pinned/ranged requirements file, 18 CSV tables (replicates and summaries for nine studies), and tests.
 - Clearly label every observation as **synthetic**, every design-based identification assumption, and every nonidentified conclusion; no simulated effect may be presented as empirical evidence for a real intervention.
 - Deterministic random streams and a preserved scientific audit that re-derives numerical claims directly from archival files. Never silently overwrite canonical results.
-- A scoped CI workflow with independent code/tests; update `ARTICLES.md` only after the verified manuscript and assets exist.
+- A scoped CI workflow with independent code/tests; maintain manuscript metadata in the private editorial catalogue after the verified manuscript and assets exist.
 
 ## Causal questions and estimands
 
