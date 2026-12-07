@@ -1,6 +1,6 @@
 # Significance Selection, Power, and the Winner's Curse
 
-Companion to *A Significant Result Is Not a Replicable Effect: Statistical Power, Type S and Type M Errors, and the Winner's Curse* (article #11 in the [series index](../ARTICLES.md)).
+Companion to *A Significant Result Is Not a Replicable Effect: Statistical Power, Type S and Type M Errors, and the Winner's Curse*.
 
 The study is entirely **synthetic**. It separates the probability of statistical significance, the sign and magnitude of selected effects, independent replication, multiplicity, correctly specified Bayesian shrinkage, and confidence-interval coverage after reporting decisions. No clinical, corporate or scientific publication dataset was used.
 

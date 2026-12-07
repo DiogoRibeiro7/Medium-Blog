@@ -17,7 +17,7 @@ Recent articles link to their folder at a pinned commit or tag, so their figures
 - Merge pull requests with a merge commit, not a squash or a rebase, so the commit an article pins stays in the history of `main`.
 - Do not rewrite the history of `main` or rename a folder an article links to. Older folders keep their original names, spaces included, for this reason. If a folder has to move, leave a README in its place that says where it went, as [`portugal-housing-generations/`](portugal-housing-generations/) does.
 
-Some older folders still hold an `article.md`. It is a short notice pointing to the private repository, not the manuscript; [`scripts/check_public_editorial.py`](scripts/check_public_editorial.py) fails the build if a full manuscript is committed here. The move of the manuscripts is recorded in [EDITORIAL_MIGRATION.md](EDITORIAL_MIGRATION.md).
+Some older folders still hold an `article.md`. It is a short notice pointing to the private repository, not the manuscript; [`scripts/check_public_editorial.py`](scripts/check_public_editorial.py) fails the build if a full manuscript is committed here.
 
 ## What a project folder contains
 

@@ -1,6 +1,6 @@
 # Rare-Event Detection: Prevalence, Calibration, and Decisions
 
-Companion study for *An Alarm Score Is Not a Probability: Rare Events, Base Rates, and Decision Thresholds*, article #9 in the [series index](../ARTICLES.md).
+Companion study for *An Alarm Score Is Not a Probability: Rare Events, Base Rates, and Decision Thresholds*.
 
 This directory contains a self-contained **synthetic** study. Its specified data-generating process separates score discrimination, probability calibration, class prevalence, detection cost, alert capacity, and outcome verification. No corporate, patient, or industrial sensor data are used.
 
