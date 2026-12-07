@@ -1096,6 +1096,308 @@
    "n": 1433
   }
  },
+ "gates": {
+  "dense-bge-base|bm25": {
+   "counts": {
+    "drop": 0,
+    "keep": 5,
+    "undecided": 0
+   },
+   "label": "replace BM25 by the bge-base encoder",
+   "rows": {
+    "arguana": {
+     "better": 810,
+     "diff": 0.22583007254623041,
+     "equal": 390,
+     "gained10": 332,
+     "hi": 0.24458503145448077,
+     "lo": 0.20674460615220483,
+     "lost10": 36,
+     "n": 1406,
+     "queries_needed": 20.465991596061457,
+     "verdict": "keep",
+     "worse": 206
+    },
+    "fiqa": {
+     "better": 335,
+     "diff": 0.16211745061728397,
+     "equal": 224,
+     "gained10": 171,
+     "hi": 0.18625535636574073,
+     "lo": 0.13810473429783948,
+     "lost10": 30,
+     "n": 648,
+     "queries_needed": 29.67712589168169,
+     "verdict": "keep",
+     "worse": 89
+    },
+    "nfcorpus": {
+     "better": 137,
+     "diff": 0.058168535603715175,
+     "equal": 112,
+     "gained10": 31,
+     "hi": 0.07934077832817336,
+     "lo": 0.03773480147058823,
+     "lost10": 8,
+     "n": 323,
+     "queries_needed": 80.72378022701824,
+     "verdict": "keep",
+     "worse": 74
+    },
+    "scidocs": {
+     "better": 444,
+     "diff": 0.066778609,
+     "equal": 372,
+     "gained10": 194,
+     "hi": 0.07737920527499999,
+     "lo": 0.05597598765,
+     "lost10": 53,
+     "n": 1000,
+     "queries_needed": 53.061072038154144,
+     "verdict": "keep",
+     "worse": 184
+    },
+    "scifact": {
+     "better": 90,
+     "diff": 0.06052875666666666,
+     "equal": 164,
+     "gained10": 28,
+     "hi": 0.09649614574999998,
+     "lo": 0.02492485716666667,
+     "lost10": 10,
+     "n": 300,
+     "queries_needed": 219.48591250443724,
+     "verdict": "keep",
+     "worse": 46
+    }
+   }
+  },
+  "dense-bge-base|dense-bge-small": {
+   "counts": {
+    "drop": 0,
+    "keep": 4,
+    "undecided": 1
+   },
+   "label": "use bge-base instead of bge-small",
+   "rows": {
+    "arguana": {
+     "better": 431,
+     "diff": 0.03013759317211949,
+     "equal": 646,
+     "gained10": 93,
+     "hi": 0.04366437711593172,
+     "lo": 0.01664937003911807,
+     "lost10": 51,
+     "n": 1406,
+     "queries_needed": 572.760316485298,
+     "verdict": "keep",
+     "worse": 329
+    },
+    "fiqa": {
+     "better": 177,
+     "diff": 0.00934857561728395,
+     "equal": 317,
+     "gained10": 50,
+     "hi": 0.024839951929012342,
+     "lo": -0.006406547993827159,
+     "lost10": 24,
+     "n": 648,
+     "queries_needed": 3587.5859899610073,
+     "verdict": "undecided",
+     "worse": 154
+    },
+    "nfcorpus": {
+     "better": 127,
+     "diff": 0.0319922012383901,
+     "equal": 116,
+     "gained10": 24,
+     "hi": 0.04640552863777088,
+     "lo": 0.01810605185758514,
+     "lost10": 10,
+     "n": 323,
+     "queries_needed": 132.5862338714092,
+     "verdict": "keep",
+     "worse": 80
+    },
+    "scidocs": {
+     "better": 329,
+     "diff": 0.013764312,
+     "equal": 415,
+     "gained10": 79,
+     "hi": 0.0209087586,
+     "lo": 0.0063995838499999996,
+     "lost10": 55,
+     "n": 1000,
+     "queries_needed": 579.8086763226908,
+     "verdict": "keep",
+     "worse": 256
+    },
+    "scifact": {
+     "better": 66,
+     "diff": 0.03621304666666666,
+     "equal": 193,
+     "gained10": 21,
+     "hi": 0.059763476416666655,
+     "lo": 0.012524659583333332,
+     "lost10": 9,
+     "n": 300,
+     "queries_needed": 257.1208013905601,
+     "verdict": "keep",
+     "worse": 41
+    }
+   }
+  },
+  "hybrid-bge-base|dense-bge-base": {
+   "counts": {
+    "drop": 3,
+    "keep": 0,
+    "undecided": 2
+   },
+   "label": "add BM25 to bge-base by RRF",
+   "rows": {
+    "arguana": {
+     "better": 294,
+     "diff": -0.07164481578947368,
+     "equal": 578,
+     "gained10": 46,
+     "hi": -0.0571816090682788,
+     "lo": -0.08600525677453769,
+     "lost10": 105,
+     "n": 1406,
+     "queries_needed": 120.52290612314303,
+     "verdict": "drop",
+     "worse": 534
+    },
+    "fiqa": {
+     "better": 164,
+     "diff": -0.03642926234567902,
+     "equal": 266,
+     "gained10": 32,
+     "hi": -0.018552881905864214,
+     "lo": -0.05505423973765432,
+     "lost10": 59,
+     "n": 648,
+     "queries_needed": 336.0406737313866,
+     "verdict": "drop",
+     "worse": 218
+    },
+    "nfcorpus": {
+     "better": 98,
+     "diff": -0.007130597523219818,
+     "equal": 124,
+     "gained10": 9,
+     "hi": 0.005668515479876156,
+     "lo": -0.020041419427244585,
+     "lost10": 13,
+     "n": 323,
+     "queries_needed": 2093.9081595065977,
+     "verdict": "undecided",
+     "worse": 101
+    },
+    "scidocs": {
+     "better": 258,
+     "diff": -0.023252164999999998,
+     "equal": 413,
+     "gained10": 45,
+     "hi": -0.015243825724999998,
+     "lo": -0.03090139595,
+     "lost10": 84,
+     "n": 1000,
+     "queries_needed": 232.74024240871717,
+     "verdict": "drop",
+     "worse": 329
+    },
+    "scifact": {
+     "better": 64,
+     "diff": -0.0017228799999999993,
+     "equal": 182,
+     "gained10": 10,
+     "hi": 0.02236388475,
+     "lo": -0.026324227999999998,
+     "lost10": 11,
+     "n": 300,
+     "queries_needed": 119747.9320939028,
+     "verdict": "undecided",
+     "worse": 54
+    }
+   }
+  },
+  "rerank|hybrid-bge-base": {
+   "counts": {
+    "drop": 3,
+    "keep": 0,
+    "undecided": 2
+   },
+   "label": "add the cross-encoder after the hybrid",
+   "rows": {
+    "arguana": {
+     "better": 359,
+     "diff": -0.08939086344238976,
+     "equal": 435,
+     "gained10": 88,
+     "hi": -0.07071520737908964,
+     "lo": -0.10767744733285917,
+     "lost10": 201,
+     "n": 1406,
+     "queries_needed": 125.93842664006897,
+     "verdict": "drop",
+     "worse": 612
+    },
+    "fiqa": {
+     "better": 178,
+     "diff": 0.003885464506172842,
+     "equal": 290,
+     "gained10": 44,
+     "hi": 0.02110484780092592,
+     "lo": -0.013822523148148143,
+     "lost10": 49,
+     "n": 648,
+     "queries_needed": 26047.419244618744,
+     "verdict": "undecided",
+     "worse": 180
+    },
+    "nfcorpus": {
+     "better": 90,
+     "diff": -0.009981061919504644,
+     "equal": 128,
+     "gained10": 10,
+     "hi": 0.0037115982198142254,
+     "lo": -0.02445323939628483,
+     "lost10": 11,
+     "n": 323,
+     "queries_needed": 1290.3893238111427,
+     "verdict": "undecided",
+     "worse": 105
+    },
+    "scidocs": {
+     "better": 208,
+     "diff": -0.021408305999999995,
+     "equal": 453,
+     "gained10": 47,
+     "hi": -0.014334331000000002,
+     "lo": -0.028508553074999998,
+     "lost10": 95,
+     "n": 1000,
+     "queries_needed": 219.70305461266165,
+     "verdict": "drop",
+     "worse": 339
+    },
+    "scifact": {
+     "better": 40,
+     "diff": -0.050908709999999996,
+     "equal": 185,
+     "gained10": 7,
+     "hi": -0.02243439733333334,
+     "lo": -0.08016849625,
+     "lost10": 23,
+     "n": 300,
+     "queries_needed": 201.77118210606835,
+     "verdict": "drop",
+     "worse": 75
+    }
+   }
+  }
+ },
  "macro_ndcg10": {
   "bm25": 0.3584821311395525,
   "dense-bge-base": 0.4731668160263318,
@@ -1151,6 +1453,64 @@
    "neither": 26,
    "only_a": 10,
    "only_b": 28
+  }
+ },
+ "published": {
+  "beir": {
+   "bm25": {
+    "arguana": 0.315,
+    "fiqa": 0.236,
+    "nfcorpus": 0.325,
+    "scidocs": 0.158,
+    "scifact": 0.665
+   },
+   "bm25+ce": {
+    "arguana": 0.311,
+    "fiqa": 0.347,
+    "nfcorpus": 0.35,
+    "scidocs": 0.166,
+    "scifact": 0.688
+   }
+  },
+  "bm25_pyserini": {
+   "flat": {
+    "arguana": 0.397,
+    "fiqa": 0.236,
+    "nfcorpus": 0.322,
+    "scidocs": 0.149,
+    "scifact": 0.679
+   },
+   "multifield": {
+    "arguana": 0.414,
+    "fiqa": 0.236,
+    "nfcorpus": 0.325,
+    "scidocs": 0.158,
+    "scifact": 0.665
+   }
+  },
+  "max_gap_mteb": -0.012225953333333317,
+  "mteb": {
+   "dense-bge-base": {
+    "arguana": 0.63752,
+    "fiqa": 0.40646,
+    "nfcorpus": 0.37367,
+    "scidocs": 0.21725,
+    "scifact": 0.74345
+   },
+   "dense-bge-small": {
+    "arguana": 0.60348,
+    "fiqa": 0.40343,
+    "nfcorpus": 0.34264,
+    "scidocs": 0.20518,
+    "scifact": 0.71273
+   },
+   "dense-minilm": {
+    "arguana": 0.50167,
+    "fiqa": 0.36867,
+    "nfcorpus": 0.31594,
+    "scidocs": 0.21641,
+    "scifact": 0.64508
+   }
   }
  },
  "retrieval_share": {

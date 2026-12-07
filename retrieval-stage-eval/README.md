@@ -22,9 +22,11 @@ The project is repository first. The article is written from the numbers in `out
 
 All numbers are from `output.txt`.
 
-- **The best dense encoder beat BM25 on all five sets**, by 0.06 (SciFact) to 0.23 (ArguAna) nDCG@10, every interval clear of zero. The scores match the published MTEB figures of the same encoders closely (bge-base: SciFact 0.737, NFCorpus 0.376, ArguAna 0.635, SCIDOCS 0.217, FiQA 0.401).
+- **The best dense encoder beat BM25 on all five sets**, by 0.06 (SciFact) to 0.23 (ArguAna) nDCG@10, every interval clear of zero (bge-base: SciFact 0.737, NFCorpus 0.376, ArguAna 0.635, SCIDOCS 0.217, FiQA 0.401).
+- **The encoders reproduce published scores.** Across the three encoders and five sets, nDCG@10 is within 0.012 of the MTEB results for the same model revisions (mean absolute gap 0.003). BM25 is within 0.012 of the Pyserini reproductions of BEIR (Kamalloo et al., 2024). ArguAna BM25 (0.409) sits with those reproductions (0.397 flat, 0.414 multifield), not with the 0.315 of the original BEIR paper.
 - **Equal-weight fusion with BM25 did not help the strong encoder.** Against bge-base alone, the hybrid's nDCG@10 changed by −0.002 (SciFact) and −0.007 (NFCorpus), with both intervals including zero. It fell by 0.072 (ArguAna), 0.023 (SCIDOCS) and 0.036 (FiQA), with intervals excluding zero. Against BM25 alone, the hybrid was better everywhere.
 - **The MS MARCO cross-encoder made the fused ranking worse on three sets**: −0.051 (SciFact), −0.089 (ArguAna) and −0.021 (SCIDOCS). On NFCorpus (−0.010) and FiQA (+0.004) the intervals include zero.
+- **The gate.** Each change is kept when its 95% interval is above zero, dropped when below, and otherwise undecided. Swapping BM25 for bge-base: keep on 5 of 5. Adding BM25 to bge-base by fusion: drop on 3, undecided on 2. Adding the cross-encoder after the hybrid: drop on 3, undecided on 2. bge-base instead of bge-small: keep on 4, undecided on 1. Even a change that loses on average helps some queries: the cross-encoder raised nDCG@10 on 13% (SciFact) to 28% (NFCorpus) of the queries and lowered it on 25% to 44%.
 - **No retriever was best everywhere in a way the queries can show.** bge-base had the highest mean on all five sets, but on four of them at least one other retriever cannot be separated from it.
 - **The ceiling.** The best retriever puts no relevant document in its top 10 for 12.0% (SciFact), 25.1% (NFCorpus), 11.4% (ArguAna), 37.7% (SCIDOCS) and 30.2% (FiQA) of the queries. No retriever of the eight finds one for 5.0%, 18.6%, 4.1%, 21.4% and 17.4%. Suppose a reader answers correctly with probability 0.8 whenever a relevant document is in the top 10, an assumption. Then retrieval accounts for 39% to 75% of the wrong answers, depending on the set.
 - **Who misses what.** Queries found only by bge-base outnumber those found only by BM25 on every set (FiQA: 171 to 30, ArguAna: 332 to 36). Fusion recovers 60% to 70% of the one-sided queries.
@@ -57,9 +59,9 @@ python stage.py all --dataset scifact
 - `stage.py`: the four stages (`encode`, `search`, `rerank`, `score`), `all`, and `plan` for CI.
 - `src/retrieval_eval/`: `beir.py` (reader), `rank.py` (BM25, dense search, RRF, rerank), `metrics.py`, `stats.py` (paired bootstrap, overlap) and `pipeline.py` (stages).
 - `results/<dataset>.json`: per-query scores of every retriever, query ids, query features, revisions, versions and timings. No dataset text.
-- `report.py` writes `output.txt` and `results/summary.json`. `figures.py` writes `publication_figures/fig1` to `fig4`.
+- `report.py` writes `output.txt` and `results/summary.json`. `figures.py` writes `publication_figures/fig1` to `fig5`.
 - `tests/`: metrics, fusion, reranking, BM25, statistics and the reader on cases worked by hand, plus the four stages end to end on a toy zip with stand-in models.
 
 ## Sources
 
-Thakur et al. (2021), BEIR, NeurIPS Datasets and Benchmarks. Original datasets: Wadden et al. (2020) SciFact. Boteva et al. (2016) NFCorpus. Wachsmuth, Syed and Stein (2018) ArguAna. Cohan et al. (2020) SCIDOCS. Maia et al. (2018) FiQA. Their terms are recorded in the registry. Cormack, Clarke and Büttcher (2009), reciprocal rank fusion. Xiao et al. (2023), C-Pack (BGE). Reimers and Gurevych (2019), Sentence-BERT.
+Thakur et al. (2021), BEIR, NeurIPS Datasets and Benchmarks. Original datasets: Wadden et al. (2020) SciFact. Boteva et al. (2016) NFCorpus. Wachsmuth, Syed and Stein (2018) ArguAna. Cohan et al. (2020) SCIDOCS. Maia et al. (2018) FiQA. Their terms are recorded in the registry. Cormack, Clarke and Büttcher (2009), reciprocal rank fusion. Kamalloo et al. (2024), Resources for Brewing BEIR, SIGIR. Muennighoff et al. (2023), MTEB, results at embeddings-benchmark/results commit `f19e32b`. Xiao et al. (2023), C-Pack (BGE). Reimers and Gurevych (2019), Sentence-BERT.

@@ -47,6 +47,41 @@ COMPARISONS = [
     ("dense-bge-small", "dense-minilm", "bge-small vs MiniLM"),
 ]
 READER_ACCURACY = (0.7, 0.8, 0.9)
+# Published nDCG@10 for comparison. MTEB: embeddings-benchmark/results at f19e32b, same model revisions
+# for the two BGE models (FiQA2018 from the "external" folder). BEIR: Thakur et al. (2021), Table 2,
+# BM25 (Anserini) and BM25 + CE (ms-marco-MiniLM-L-6-v2 reranking the top 100 of BM25).
+MTEB = {
+    "dense-bge-base": {
+        "scifact": 0.74345,
+        "nfcorpus": 0.37367,
+        "arguana": 0.63752,
+        "scidocs": 0.21725,
+        "fiqa": 0.40646,
+    },
+    "dense-bge-small": {
+        "scifact": 0.71273,
+        "nfcorpus": 0.34264,
+        "arguana": 0.60348,
+        "scidocs": 0.20518,
+        "fiqa": 0.40343,
+    },
+    "dense-minilm": {"scifact": 0.64508, "nfcorpus": 0.31594, "arguana": 0.50167, "scidocs": 0.21641, "fiqa": 0.36867},
+}
+BEIR = {
+    "bm25": {"scifact": 0.665, "nfcorpus": 0.325, "arguana": 0.315, "scidocs": 0.158, "fiqa": 0.236},
+    "bm25+ce": {"scifact": 0.688, "nfcorpus": 0.350, "arguana": 0.311, "scidocs": 0.166, "fiqa": 0.347},
+}
+# BM25 reproductions in Pyserini (Kamalloo et al., SIGIR 2024): flat and multifield indexes.
+BM25_PYSERINI = {
+    "flat": {"scifact": 0.679, "nfcorpus": 0.322, "arguana": 0.397, "scidocs": 0.149, "fiqa": 0.236},
+    "multifield": {"scifact": 0.665, "nfcorpus": 0.325, "arguana": 0.414, "scidocs": 0.158, "fiqa": 0.236},
+}
+GATES = [
+    ("dense-bge-base", "bm25", "replace BM25 by the bge-base encoder"),
+    ("hybrid-bge-base", "dense-bge-base", "add BM25 to bge-base by RRF"),
+    ("rerank", "hybrid-bge-base", "add the cross-encoder after the hybrid"),
+    ("dense-bge-base", "dense-bge-small", "use bge-base instead of bge-small"),
+]
 B = CONFIG["bootstrap"]["resamples"]
 SEED = CONFIG["bootstrap"]["seed"]
 
@@ -272,8 +307,68 @@ def main() -> None:
         )
     summary["features_pooled"] = pooled_out
 
-    # 8. Cost -------------------------------------------------------------------------------
-    print("\n8. CPU time on a GitHub-hosted runner (seconds)")
+    # 8. Replication ---------------------------------------------------------------------
+    print("\n8. Against published numbers (nDCG@10): this run / published")
+    for d in DATASETS:
+        parts = [f"{s_} {means[d][s_]['ndcg10']:.3f} / {MTEB[s_][d]:.3f}" for s_ in MTEB]
+        parts.append(
+            f"bm25 {means[d]['bm25']['ndcg10']:.3f} / BEIR {BEIR['bm25'][d]:.3f}, Pyserini flat "
+            f"{BM25_PYSERINI['flat'][d]:.3f}, multifield {BM25_PYSERINI['multifield'][d]:.3f}"
+        )
+        parts.append(f"rerank {means[d]['rerank']['ndcg10']:.3f} / BEIR BM25+CE {BEIR['bm25+ce'][d]:.3f}")
+        print(f"    {LABEL[d]:<10} " + "; ".join(parts))
+    gaps = [means[d][s_]["ndcg10"] - MTEB[s_][d] for s_ in MTEB for d in DATASETS]
+    print(f"    encoders: largest gap to MTEB {max(gaps, key=abs):+.3f}, mean absolute gap {np.mean(np.abs(gaps)):.4f}")
+    summary["published"] = {
+        "mteb": MTEB,
+        "beir": BEIR,
+        "bm25_pyserini": BM25_PYSERINI,
+        "max_gap_mteb": float(max(gaps, key=abs)),
+    }
+
+    # 9. Gates -------------------------------------------------------------------------------
+    print("\n9. Does each component earn its place? (nDCG@10, paired, per dataset)")
+    print("    rule: keep if the 95% interval is above zero, drop if below, otherwise undecided.")
+    print(
+        "    for undecided cases, queries needed to detect the observed difference at 80% power = (2.8 sd / |diff|)^2"
+    )
+    gates = {}
+    for new, old, label in GATES:
+        print(f"  {label}")
+        rows = {}
+        for d in DATASETS:
+            a, b = arr(data[d], new, "ndcg10"), arr(data[d], old, "ndcg10")
+            p = paired_bootstrap(a, b, B, seed_for(d, new, old))
+            verdict = "keep" if p.lo > 0 else ("drop" if p.hi < 0 else "undecided")
+            need = (2.8 * p.sd_diff / abs(p.diff)) ** 2 if p.diff != 0 else float("inf")
+            better, worse = int(np.sum(a > b + 1e-9)), int(np.sum(a < b - 1e-9))
+            ha, hb = arr(data[d], new, "hit10"), arr(data[d], old, "hit10")
+            gained, lost = int(np.sum((ha > 0) & (hb == 0))), int(np.sum((ha == 0) & (hb > 0)))
+            rows[d] = {
+                "verdict": verdict,
+                "diff": p.diff,
+                "lo": p.lo,
+                "hi": p.hi,
+                "queries_needed": need,
+                "better": better,
+                "worse": worse,
+                "equal": p.n - better - worse,
+                "gained10": gained,
+                "lost10": lost,
+                "n": p.n,
+            }
+            extra = f", about {need:,.0f} queries to detect it" if verdict == "undecided" else ""
+            print(
+                f"    {LABEL[d]:<10} {verdict:<9} {p.diff:+.4f}  better on {better}, worse on {worse}, equal on "
+                f"{p.n - better - worse} queries, top-10 hit gained {gained}, lost {lost}{extra}"
+            )
+        counts = {v: sum(r["verdict"] == v for r in rows.values()) for v in ("keep", "drop", "undecided")}
+        print(f"    keep {counts['keep']}, drop {counts['drop']}, undecided {counts['undecided']}")
+        gates[f"{new}|{old}"] = {"label": label, "rows": rows, "counts": counts}
+    summary["gates"] = gates
+
+    # 10. Cost -------------------------------------------------------------------------------
+    print("\n10. CPU time on a GitHub-hosted runner (seconds)")
     for d in DATASETS:
         t = data[d]["timings_seconds"]
         print(

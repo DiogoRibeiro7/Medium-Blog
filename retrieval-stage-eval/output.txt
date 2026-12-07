@@ -155,7 +155,47 @@ BM25: {'k1': 0.9, 'b': 0.4, 'method': 'lucene', 'stopwords': 'en', 'stemmer': 'e
       rarest-term quartile n =  1450: BM25 34.8%, bge-base 18.0%, hybrid 21.5%; dense - BM25 -16.8 points [-19.0, -14.5]
       other quartiles      n =  2227: BM25 43.3%, bge-base 26.4%, hybrid 30.0%; dense - BM25 -16.9 points [-18.8, -14.9]
 
-8. CPU time on a GitHub-hosted runner (seconds)
+8. Against published numbers (nDCG@10): this run / published
+    SciFact    dense-bge-base 0.737 / 0.743; dense-bge-small 0.701 / 0.713; dense-minilm 0.645 / 0.645; bm25 0.676 / BEIR 0.665, Pyserini flat 0.679, multifield 0.665; rerank 0.684 / BEIR BM25+CE 0.688
+    NFCorpus   dense-bge-base 0.376 / 0.374; dense-bge-small 0.344 / 0.343; dense-minilm 0.317 / 0.316; bm25 0.318 / BEIR 0.325, Pyserini flat 0.322, multifield 0.325; rerank 0.359 / BEIR BM25+CE 0.350
+    ArguAna    dense-bge-base 0.635 / 0.638; dense-bge-small 0.605 / 0.603; dense-minilm 0.504 / 0.502; bm25 0.409 / BEIR 0.315, Pyserini flat 0.397, multifield 0.414; rerank 0.474 / BEIR BM25+CE 0.311
+    SCIDOCS    dense-bge-base 0.217 / 0.217; dense-bge-small 0.204 / 0.205; dense-minilm 0.216 / 0.216; bm25 0.151 / BEIR 0.158, Pyserini flat 0.149, multifield 0.158; rerank 0.173 / BEIR BM25+CE 0.166
+    FiQA-2018  dense-bge-base 0.401 / 0.406; dense-bge-small 0.391 / 0.403; dense-minilm 0.369 / 0.369; bm25 0.238 / BEIR 0.236, Pyserini flat 0.236, multifield 0.236; rerank 0.368 / BEIR BM25+CE 0.347
+    encoders: largest gap to MTEB -0.012, mean absolute gap 0.0033
+
+9. Does each component earn its place? (nDCG@10, paired, per dataset)
+    rule: keep if the 95% interval is above zero, drop if below, otherwise undecided.
+    for undecided cases, queries needed to detect the observed difference at 80% power = (2.8 sd / |diff|)^2
+  replace BM25 by the bge-base encoder
+    SciFact    keep      +0.0605  better on 90, worse on 46, equal on 164 queries, top-10 hit gained 28, lost 10
+    NFCorpus   keep      +0.0582  better on 137, worse on 74, equal on 112 queries, top-10 hit gained 31, lost 8
+    ArguAna    keep      +0.2258  better on 810, worse on 206, equal on 390 queries, top-10 hit gained 332, lost 36
+    SCIDOCS    keep      +0.0668  better on 444, worse on 184, equal on 372 queries, top-10 hit gained 194, lost 53
+    FiQA-2018  keep      +0.1621  better on 335, worse on 89, equal on 224 queries, top-10 hit gained 171, lost 30
+    keep 5, drop 0, undecided 0
+  add BM25 to bge-base by RRF
+    SciFact    undecided -0.0017  better on 64, worse on 54, equal on 182 queries, top-10 hit gained 10, lost 11, about 119,748 queries to detect it
+    NFCorpus   undecided -0.0071  better on 98, worse on 101, equal on 124 queries, top-10 hit gained 9, lost 13, about 2,094 queries to detect it
+    ArguAna    drop      -0.0716  better on 294, worse on 534, equal on 578 queries, top-10 hit gained 46, lost 105
+    SCIDOCS    drop      -0.0233  better on 258, worse on 329, equal on 413 queries, top-10 hit gained 45, lost 84
+    FiQA-2018  drop      -0.0364  better on 164, worse on 218, equal on 266 queries, top-10 hit gained 32, lost 59
+    keep 0, drop 3, undecided 2
+  add the cross-encoder after the hybrid
+    SciFact    drop      -0.0509  better on 40, worse on 75, equal on 185 queries, top-10 hit gained 7, lost 23
+    NFCorpus   undecided -0.0100  better on 90, worse on 105, equal on 128 queries, top-10 hit gained 10, lost 11, about 1,290 queries to detect it
+    ArguAna    drop      -0.0894  better on 359, worse on 612, equal on 435 queries, top-10 hit gained 88, lost 201
+    SCIDOCS    drop      -0.0214  better on 208, worse on 339, equal on 453 queries, top-10 hit gained 47, lost 95
+    FiQA-2018  undecided +0.0039  better on 178, worse on 180, equal on 290 queries, top-10 hit gained 44, lost 49, about 26,047 queries to detect it
+    keep 0, drop 3, undecided 2
+  use bge-base instead of bge-small
+    SciFact    keep      +0.0362  better on 66, worse on 41, equal on 193 queries, top-10 hit gained 21, lost 9
+    NFCorpus   keep      +0.0320  better on 127, worse on 80, equal on 116 queries, top-10 hit gained 24, lost 10
+    ArguAna    keep      +0.0301  better on 431, worse on 329, equal on 646 queries, top-10 hit gained 93, lost 51
+    SCIDOCS    keep      +0.0138  better on 329, worse on 256, equal on 415 queries, top-10 hit gained 79, lost 55
+    FiQA-2018  undecided +0.0093  better on 177, worse on 154, equal on 317 queries, top-10 hit gained 50, lost 24, about 3,588 queries to detect it
+    keep 4, drop 0, undecided 1
+
+10. CPU time on a GitHub-hosted runner (seconds)
     SciFact    bm25 1, dense-bge-base 1,520, dense-bge-small 238, dense-minilm 131, rerank 643  (4 CPUs)
     NFCorpus   bm25 1, dense-bge-base 942, dense-bge-small 318, dense-minilm 186, rerank 444  (4 CPUs)
     ArguAna    bm25 2, dense-bge-base 2,346, dense-bge-small 404, dense-minilm 324, rerank 2,670  (4 CPUs)

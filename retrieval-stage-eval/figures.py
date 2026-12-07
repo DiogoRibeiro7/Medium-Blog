@@ -3,7 +3,7 @@
     python report.py > output.txt
     python figures.py
 
-Writes four PNG files to ``publication_figures/``:
+Writes five PNG files to ``publication_figures/``:
 
 - ``fig1_ndcg_by_dataset``: mean nDCG@10 of the eight retrievers on each dataset, with 95% intervals.
 - ``fig2_ceiling``: share of queries with no relevant document in the top 10, by retriever and dataset,
@@ -11,6 +11,7 @@ Writes four PNG files to ``publication_figures/``:
 - ``fig3_paired_differences``: paired differences in nDCG@10 for four comparisons, with 95% intervals
   and the minimum detectable difference of each dataset.
 - ``fig4_miss_overlap``: which queries BM25 and the bge-base encoder each find in their top 10.
+- ``fig5_better_worse``: share of queries whose nDCG@10 rises or falls when a stage is added or swapped.
 """
 
 from __future__ import annotations
@@ -34,6 +35,9 @@ INK: Final[str] = "#191919"
 INK_2: Final[str] = "#666666"
 GRID: Final[str] = "#e6e6e6"
 LIGHT: Final[str] = "#c8c8c8"
+# Diverging poles of the reference palette (blue 500 and red), validated as a pair in light mode.
+GAIN: Final[str] = "#2370cd"
+LOSS: Final[str] = "#ec4647"
 
 DATASETS: Final[list[str]] = ["scifact", "nfcorpus", "arguana", "scidocs", "fiqa"]
 LABEL: Final[dict[str, str]] = {
@@ -229,6 +233,44 @@ def fig4(s: dict) -> None:
     plt.close(fig)
 
 
+def fig5(s: dict) -> None:
+    gates = [
+        ("dense-bge-base|bm25", "Swap BM25 for bge-base"),
+        ("hybrid-bge-base|dense-bge-base", "Add BM25 to bge-base by RRF"),
+        ("rerank|hybrid-bge-base", "Add the cross-encoder"),
+    ]
+    fig, axes = plt.subplots(1, len(gates), figsize=(13, 4.6), sharey=True)
+    y = np.arange(len(DATASETS))[::-1]
+    for ax, (key, title) in zip(axes, gates, strict=True):
+        rows = s["gates"][key]["rows"]
+        for yi, d in zip(y, DATASETS, strict=True):
+            r = rows[d]
+            worse, better, equal = r["worse"] / r["n"], r["better"] / r["n"], r["equal"] / r["n"]
+            ax.barh(yi, -worse, color=LOSS, height=0.6, edgecolor="white", linewidth=2)
+            ax.barh(yi, better, color=GAIN, height=0.6, edgecolor="white", linewidth=2)
+            ax.text(-worse - 0.015, yi, f"{100 * worse:.0f}%", ha="right", va="center", fontsize=9, color=INK)
+            ax.text(better + 0.015, yi, f"{100 * better:.0f}%", ha="left", va="center", fontsize=9, color=INK)
+            ax.text(-0.97, yi, f"{100 * equal:.0f}% equal", ha="left", va="center", fontsize=8.5, color=INK_2)
+        ax.axvline(0, color=INK_2, lw=1)
+        ax.set_xlim(-0.98, 0.8)
+        ax.set_xticks([-0.6, -0.4, -0.2, 0, 0.2, 0.4, 0.6])
+        ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _p: f"{100 * abs(v):.0f}%"))
+        ax.set_title(title, fontsize=10.5, loc="left")
+        ax.grid(axis="y", visible=False)
+        ax.tick_params(axis="x", labelsize=9)
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels([LABEL[d] for d in DATASETS])
+    handles = [
+        plt.Rectangle((0, 0), 1, 1, color=LOSS, label="Queries with lower nDCG@10 after the change"),
+        plt.Rectangle((0, 0), 1, 1, color=GAIN, label="Queries with higher nDCG@10 after the change"),
+    ]
+    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=9.5)
+    fig.suptitle("What each change does to individual queries", x=0.01, ha="left", fontsize=13)
+    fig.tight_layout(rect=(0, 0.07, 1, 0.95))
+    fig.savefig(OUT / "fig5_better_worse.png")
+    plt.close(fig)
+
+
 def main() -> None:
     s = json.loads((HERE / "results" / "summary.json").read_text())
     OUT.mkdir(exist_ok=True)
@@ -237,6 +279,7 @@ def main() -> None:
     fig2(s)
     fig3(s)
     fig4(s)
+    fig5(s)
 
 
 if __name__ == "__main__":
