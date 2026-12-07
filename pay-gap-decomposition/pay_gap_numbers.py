@@ -436,6 +436,11 @@ def main() -> None:
         }
     )
     ext.to_csv(RESULTS / "china_series.csv")
+    r_idx = 100 * ext["py_pc"] / ext.at[1995, "py_pc"]
+    print(
+        f"GDP deflator / consumption deflator, 1995 = 100: 1999 {r_idx[1999]:.1f}, 2011 {r_idx[2011]:.1f}, 2016 {r_idx[2016]:.1f}, 2024 {r_idx[2024]:.1f}; "
+        f"1999-2011 {pct(np.log(r_idx[2011] / r_idx[1999]))}. Index 2016 (1995 = 100): output per worker {100 * np.exp(np.log(ext.at[2016, 'q_pwt'] / ext.at[1995, 'q_pwt'])):.0f}."
+    )
     g_pwt = np.log(ext.at[2016, "q_pwt"] / ext.at[1995, "q_pwt"])
     g_wdi = np.log(ext.at[2016, "prod_ppp"] / ext.at[1995, "prod_ppp"])
     print(f"Output per worker 1995-2016: PWT {lp(g_pwt)}, WDI (ILO employment) {lp(g_wdi)}.")
