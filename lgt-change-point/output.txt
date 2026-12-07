@@ -1,0 +1,34 @@
+600 calibration, 600 held-out null, 300 alternative streams per setting
+Reference=96, horizon=120, change after=48, window=24, scan step=4, alpha=0.05
+
+Null rho=0: held-out false alarm rate and restricted run length
+Lifted BW      0.048 [0.034,0.069] RL=117.64
+Nystrom MMD    0.063 [0.046,0.086] RL=117.37
+Full MMD       0.065 [0.048,0.088] RL=117.16
+Energy         0.065 [0.048,0.088] RL=117.03
+Gaussian GLR   0.053 [0.038,0.074] RL=117.69
+CUSUM          0.057 [0.041,0.078] RL=117.28
+Alternative: conditional detection probability / restricted delay / early alarm fraction
+method                          mean              variance           correlation                copula                serial
+Lifted BW          0.779/ 43.6/0.007     0.642/ 49.0/0.013     0.183/ 66.6/0.017     0.034/ 71.0/0.010     0.990/ 26.2/0.007
+Nystrom MMD        0.796/ 42.5/0.003     0.451/ 57.1/0.017     0.071/ 70.1/0.017     0.020/ 71.3/0.023     0.956/ 30.9/0.007
+Full MMD           0.830/ 41.2/0.000     0.529/ 54.6/0.017     0.088/ 69.5/0.017     0.021/ 71.3/0.027     0.966/ 29.0/0.007
+Energy             0.836/ 41.1/0.003     0.319/ 60.9/0.017     0.088/ 69.7/0.017     0.027/ 71.1/0.023     0.963/ 29.1/0.007
+Gaussian GLR       0.605/ 50.8/0.013     0.800/ 39.9/0.017     0.848/ 40.0/0.013     0.190/ 66.2/0.017     1.000/ 19.2/0.027
+CUSUM              0.861/ 37.5/0.013     0.486/ 54.4/0.013     0.027/ 71.0/0.013     0.038/ 71.0/0.027     0.919/ 29.4/0.007
+
+Null rho=0.5: held-out false alarm rate and restricted run length
+Lifted BW      0.048 [0.034,0.069] RL=117.23
+Nystrom MMD    0.048 [0.034,0.069] RL=117.35
+Full MMD       0.052 [0.037,0.072] RL=117.18
+Energy         0.055 [0.039,0.076] RL=117.03
+Gaussian GLR   0.043 [0.030,0.063] RL=117.70
+CUSUM          0.063 [0.046,0.086] RL=117.31
+Alternative: conditional detection probability / restricted delay / early alarm fraction
+method                          mean              variance           correlation                copula                serial
+Lifted BW          0.313/ 61.1/0.020     0.168/ 66.8/0.010     0.064/ 70.4/0.013     0.031/ 71.6/0.017     0.495/ 54.3/0.023
+Nystrom MMD        0.246/ 63.1/0.023     0.125/ 68.5/0.010     0.037/ 70.6/0.020     0.027/ 71.6/0.017     0.457/ 56.3/0.023
+Full MMD           0.256/ 62.7/0.023     0.169/ 66.8/0.013     0.048/ 70.4/0.020     0.027/ 71.6/0.020     0.478/ 55.4/0.023
+Energy             0.285/ 62.1/0.017     0.206/ 65.7/0.013     0.054/ 70.2/0.017     0.034/ 71.4/0.017     0.473/ 55.2/0.020
+Gaussian GLR       0.191/ 65.4/0.023     0.512/ 53.0/0.003     0.466/ 56.8/0.013     0.064/ 71.1/0.007     0.622/ 49.8/0.020
+CUSUM              0.353/ 61.8/0.017     0.239/ 64.7/0.010     0.037/ 70.8/0.010     0.050/ 70.5/0.007     0.339/ 61.9/0.007
