@@ -158,9 +158,16 @@ The source should include:
 5. The official source's own aggregate control totals and any quality flags.
 
 If the 18-origin grouping is not releasable, ask INE for the **smallest
-permitted safe alternative**, such as Porto versus rest of AMP versus rest
-of Portugal, broken down by the 17 destinations. Do not request personal
-identifiers, geocoded addresses or small-cell disclosure.
+permitted safe alternative**, with three previous-residence origin groups
+(PORTO, OTHER_AMP, REST_PT) crossed with the same 17 destination
+municipalities. **OTHER_AMP must exclude the destination municipality
+itself**, because the target population is people from another municipality.
+A new strict 51-cell offline intake and its exact, privacy-safe contract are
+documented in [OD_GROUPED_FALLBACK.md](OD_GROUPED_FALLBACK.md). Do not
+request personal identifiers, geocoded addresses or small-cell disclosure.
+A grouped cross-tab would identify Porto's aggregate exchange if enough
+cells were released, but would not identify each individual municipality
+pair or any housing-price causal effect.
 
 ## 4. Request text, for review and submission (not sent)
 
