@@ -1,6 +1,6 @@
 """Download the public series for the wealth-origin-growth analysis.
 
-    python fetch.py --out data
+    python fetch.py --out /path/to/new-snapshot
 
 Sources
 -------
@@ -16,9 +16,9 @@ Sources
   (doi:10.34894/FABVLR).
 - World Bank WDI: GDP in current US dollars (NY.GDP.MKTP.CD) and the country list.
 
-The workspace where the analysis is written cannot reach these hosts, so
-``.github/workflows/wealth-origin-growth-data.yml`` runs this script on GitHub's runners and
-commits the tidy tables. ``data/fetch_log.txt`` records URL, HTTP status, size and SHA-256 of
+The historical acquisition workflow ran this script on GitHub's runners and committed
+the tidy tables. That workflow is retired; preserve the archived inputs and use a separate
+output directory for any reviewed new acquisition. ``data/fetch_log.txt`` records URL, HTTP status, size and SHA-256 of
 every response; raw responses are not committed.
 """
 

@@ -4,9 +4,10 @@ Computational companion to a Medium article, and the sequel to `wealth-concentra
 
 ## Run
 
+Reproduce the study using the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/7b6f5ed0c1490d5091d4a0e57b0b4925c50b59b9/.github/workflows/wealth-origin-growth-data.yml) has been retired. Its fetch script, original input tables, request logs and available provenance remain archived. Any new vintage requires a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md), rather than replacing these inputs. The historical fetcher accepts `--out` for a separate, new directory.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # run by the data workflow; see below
 python analysis.py           # results/*.csv and results/summary.txt (about 1.5 minutes)
 python figures.py            # figures/fig1_*.png ... fig5_*.png
 python -m pytest -q tests
@@ -19,7 +20,7 @@ python -m pytest -q tests
 - **Forbes annual billionaire lists, 2002–2026**, from the Forbes person-list API (`/forbesapi/person/billionaires/{year}/position/true.json`). The script aggregates every list to citizenship × year *before* anything is written: number of billionaires and summed net worth, split by Forbes' `selfMade` flag and by its 1–10 `selfMadeRank` score. No person-level row is saved. `data/forbes_coverage.csv` records, per year, the HTTP status, list size, field names and the share of people with each field filled.
 - **World Inequality Database**, Penn World Table 11.0 and **World Bank WDI**, as in the first project (WID wealth and income shares with per-observation quality scores; PWT growth, TFP and income levels; GDP in current dollars and country codes).
 
-The workspace where the analysis was written cannot reach these hosts, so `.github/workflows/wealth-origin-growth-data.yml` runs `fetch.py` on GitHub's runners and commits the tidy tables; `data/fetch_log.txt` holds URL, status, size and SHA-256 of every response. Two Forbes years (2021, 2026) timed out on the first run and came through on a second.
+The original acquisition used GitHub-hosted runners to execute `fetch.py` and commit the tidy tables; `data/fetch_log.txt` holds URL, status, size and SHA-256 of every response. Two Forbes years (2021, 2026) timed out on the first run and came through on a second.
 
 **What the Forbes API can and cannot be used for.** The lists it returns before 2010 are incomplete: 333 people for 2002 against 497 on the published list, 908 for 2008 against 1,125. The `selfMade` flag is mostly empty before 2010 and, in 2010, is filled for everyone but true for only 2.2%, a default rather than a classification. From 2011 it is complete and between 65% and 72% of people are flagged self-made each year. The 1–10 self-made score covers about a fifth of people from 2015 and is not used. The analysis therefore uses the 2011–2023 lists (2024–2026 have no growth data yet). The flag is a property of each person's current profile, so it is the same for a person in every year.
 

@@ -1,6 +1,6 @@
 """Detect founder-to-heir successions in the Forbes billionaire lists, aggregated by country and year.
 
-    python fetch.py --out data
+    python fetch.py --out /path/to/new-snapshot
 
 Every Forbes annual list from 2011 to 2026 is downloaded from the Forbes person-list API and
 held in memory only. Between consecutive lists, a *succession* is a self-made billionaire who
@@ -24,9 +24,9 @@ Matching rules (all applied in memory):
 - ``strict`` matches heirs who appear on list t+1; ``window`` also accepts heirs who first appear
   on list t+2 (Forbes sometimes lists heirs a year after a founder's death).
 
-The workspace where the analysis is written cannot reach forbes.com, so
-``.github/workflows/wealth-origin-successions-data.yml`` runs this script on GitHub's runners and
-commits the aggregates; ``data/fetch_log.txt`` records URL, status, size and SHA-256 of every
+The historical acquisition workflow ran this script on GitHub's runners and committed
+the aggregates. That workflow is retired; preserve the archived inputs and use a separate
+output directory for any reviewed new acquisition. ``data/fetch_log.txt`` records URL, status, size and SHA-256 of every
 response. Growth, GDP and the composition table are copied from earlier snapshots
 (data/PROVENANCE.txt).
 """

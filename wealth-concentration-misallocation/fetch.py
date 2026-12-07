@@ -1,6 +1,6 @@
 """Download the public series for the wealth-concentration-misallocation analysis.
 
-    python fetch.py --out data
+    python fetch.py --out /path/to/new-snapshot
 
 Sources
 -------
@@ -15,9 +15,9 @@ Sources
   redistributed by the CORGIS project: Forbes billionaires in 1996, 2001 and 2014 with the
   source of the fortune (inherited, founder, finance, privatised/resources, executive).
 
-The workspace where the analysis was written cannot reach WID, DataverseNL or the World
-Bank API, so ``.github/workflows/wealth-concentration-misallocation-data.yml`` runs this
-script on GitHub's runners and commits the tidy tables. Raw downloads are not committed;
+The historical acquisition workflow ran this script on GitHub's runners and committed
+the tidy tables. That workflow is retired; preserve the archived inputs and use a separate
+output directory for any reviewed new acquisition. Raw downloads are not committed;
 ``data/fetch_log.txt`` records URL, HTTP status, size and SHA-256 of every response.
 """
 
