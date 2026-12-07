@@ -617,6 +617,13 @@ def print_report(res: list[dict], sims: list[dict], cfg: dict) -> None:
             f"{ex['grid'][i, jbest, 2]:3.0f}  F1 {ex['BIC'][i, 0]:.3f} {ex['grid'][i, jbest, 0]:.3f} {zero[i, 0]:.3f}  "
             f"rho {rho[i]:+.2f}  ratio {vr[i]:7.1f}"
         )
+    print()
+    print("== Penalty paths of the example series (meanvar, exact): changes and F1 at c log n")
+    picks = [int(np.argmin(np.abs(np.log(grid) - math.log(c)))) for c in (1.0, 3.0, 10.0, 31.6, 100.0)]
+    for nm in EXAMPLES:
+        g = ex["grid"][names.index(nm)]
+        cells = ", ".join(f"c {grid[j]:.1f}: {g[j, 2]:.0f} changes F1 {g[j, 0]:.3f}" for j in picks)
+        print(f"   {nm:16} {cells}")
     if sims:
         print()
         print(

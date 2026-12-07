@@ -147,6 +147,11 @@ seed 20261206; 71 penalties c log n, c from 0.1 to 316; margin 5; 200 simulation
    usd_isk              n  247  annotated   2  BIC   25  best c   1  F1 0.471 0.785 0.489  rho +0.90  ratio   291.9
    well_log             n  675  annotated   9  BIC   24  best c   2  F1 0.740 0.504 0.237  rho +0.46  ratio    13.1
 
+== Penalty paths of the example series (meanvar, exact): changes and F1 at c log n
+   nile             c 1.0: 28 changes F1 0.129, c 3.2: 3 changes F1 0.667, c 10.0: 1 changes F1 1.000, c 31.6: 0 changes F1 0.824, c 100.0: 0 changes F1 0.824
+   jfk_passengers   c 1.0: 164 changes F1 0.070, c 3.2: 7 changes F1 0.358, c 10.0: 1 changes F1 0.776, c 31.6: 1 changes F1 0.776, c 100.0: 0 changes F1 0.723
+   well_log         c 1.0: 134 changes F1 0.291, c 3.2: 24 changes F1 0.740, c 10.0: 9 changes F1 0.840, c 31.6: 2 changes F1 0.504, c 100.0: 0 changes F1 0.237
+
 == Simulation: 500 points, 5 changes of 1 to 2 noise SDs, mean cost with the robust noise scale, exact search
    iid   robust noise SD median 1.01: AIC changes 22 F1 0.396; HQ changes 6 F1 0.852; BIC changes 5 F1 0.939; MBIC changes 5 F1 0.936; BIC long-run, estimated changes 5 F1 0.940
          best c 3.16: F1 0.943, median changes 5; exactly 5 changes most often at c 3.16 (0.955)
