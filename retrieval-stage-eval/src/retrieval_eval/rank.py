@@ -47,7 +47,7 @@ def bm25_rankings(
     retriever.index(corpus_tokens, show_progress=False)
     q_tokens = bm25s.tokenize(list(query_texts), stopwords=stopwords, stemmer=st, return_ids=False, show_progress=False)
     k = min(depth + 1, len(doc_ids))
-    idx, scores = retriever.retrieve(q_tokens, k=k, show_progress=False, n_threads=-1)
+    idx, scores = retriever.retrieve(q_tokens, k=k, show_progress=False, n_threads=1)
 
     n = len(doc_ids)
     df = np.zeros(len(corpus_tokens.vocab), dtype=np.int64)

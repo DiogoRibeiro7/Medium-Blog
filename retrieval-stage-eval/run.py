@@ -66,6 +66,8 @@ def main() -> int:
     torch.set_num_threads(os.cpu_count() or 1)
     from sentence_transformers import CrossEncoder, SentenceTransformer
 
+    log(f"torch {torch.__version__}, {torch.get_num_threads()} threads, {os.cpu_count()} CPUs")
+
     ds = beir.load(HERE / "data" / f"{name}.zip", name, CONFIG["datasets"][name]["split"])
     log(f"{name}: {ds.n_docs:,} documents, {ds.n_queries:,} judged queries")
     depth = CONFIG["depth"]
@@ -96,6 +98,8 @@ def main() -> int:
         t = time.perf_counter()
         model = SentenceTransformer(enc["repo"], revision=rev, device="cpu")
         model.max_seq_length = enc["max_seq_length"]
+        log(f"{enc['name']} loaded in {time.perf_counter() - t:.1f}s")
+        t_enc = time.perf_counter()
         doc_emb = model.encode(
             ds.doc_texts, batch_size=64, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False
         ).astype(np.float32)
@@ -106,6 +110,8 @@ def main() -> int:
             convert_to_numpy=True,
             show_progress_bar=False,
         ).astype(np.float32)
+        rate = ds.n_docs / (time.perf_counter() - t_enc)
+        log(f"{enc['name']} encoded {ds.n_docs:,} documents and the queries at {rate:,.0f} documents/s")
         dense_name, hybrid_name = f"dense-{enc['name']}", f"hybrid-{enc['name']}"
         runs[dense_name] = dense_rankings(doc_emb, q_emb, ds.doc_ids, ds.query_ids, depth)
         timings[dense_name] = time.perf_counter() - t

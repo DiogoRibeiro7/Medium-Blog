@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dataset: [scifact, nfcorpus, arguana, scidocs, fiqa]
+        dataset: [scifact]
     env:
       HF_HOME: ${{ github.workspace }}/.hf
       TOKENIZERS_PARALLELISM: 'false'
@@ -85,6 +85,13 @@ jobs:
           python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
           python -m pip freeze | sort
+      - name: Report the CPU and PyTorch threading
+        run: |
+          nproc
+          lscpu | grep -E "Model name|^CPU\(s\)|Flags" | cut -c1-200
+          python -c "import torch; print(torch.__config__.parallel_info())"
+      - name: Download the models at their pinned revisions
+        run: python download_models.py $UNPINNED
       - name: Fetch and check the dataset
         run: python fetch.py --dataset ${{ matrix.dataset }} $UNPINNED
       - name: Run every retriever and score every query

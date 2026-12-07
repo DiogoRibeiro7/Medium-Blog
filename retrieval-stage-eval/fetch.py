@@ -35,7 +35,7 @@ def digest(body: bytes, algo: str) -> str:
     return hashlib.new(algo, body).hexdigest()
 
 
-def download(url: str, tries: int = 4) -> bytes:
+def download(url: str, tries: int = 6) -> bytes:
     for attempt in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -44,7 +44,8 @@ def download(url: str, tries: int = 4) -> bytes:
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             if attempt == tries - 1:
                 raise RuntimeError(f"{url}: {e}") from e
-            time.sleep(10 * (attempt + 1))
+            print(f"retry {attempt + 1} after {e}", flush=True)
+            time.sleep(30 * (attempt + 1))
     raise RuntimeError(url)
 
 

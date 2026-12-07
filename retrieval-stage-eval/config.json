@@ -6,25 +6,46 @@
     "url_template": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/{name}.zip"
   },
   "datasets": {
-    "scifact": {"md5": "5f7d1de60b170fc8027bb7898e2efca1", "split": "test"},
-    "nfcorpus": {"md5": "a89dba18a62ef92f7d323ec890a0d38d", "split": "test"},
-    "arguana": {"md5": "8ad3e3c2a5867cdced806d6503f29b99", "split": "test"},
-    "scidocs": {"md5": "38121350fc3a4d2f48850f6aff52e4a9", "split": "test"},
-    "fiqa": {"md5": "17918ed23cd04fb15047f73e6c3bd9d9", "split": "test"}
+    "scifact": {
+      "md5": "5f7d1de60b170fc8027bb7898e2efca1",
+      "split": "test"
+    },
+    "nfcorpus": {
+      "md5": "a89dba18a62ef92f7d323ec890a0d38d",
+      "split": "test"
+    },
+    "arguana": {
+      "md5": "8ad3e3c2a5867cdced806d6503f29b99",
+      "split": "test"
+    },
+    "scidocs": {
+      "md5": "38121350fc3a4d2f48850f6aff52e4a9",
+      "split": "test"
+    },
+    "fiqa": {
+      "md5": "17918ed23cd04fb15047f73e6c3bd9d9",
+      "split": "test"
+    }
   },
-  "bm25": {"k1": 0.9, "b": 0.4, "method": "lucene", "stopwords": "en", "stemmer": "english"},
+  "bm25": {
+    "k1": 0.9,
+    "b": 0.4,
+    "method": "lucene",
+    "stopwords": "en",
+    "stemmer": "english"
+  },
   "encoders": [
     {
       "name": "minilm",
       "repo": "sentence-transformers/all-MiniLM-L6-v2",
-      "revision": null,
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
       "query_prefix": "",
       "max_seq_length": 256
     },
     {
       "name": "bge-small",
       "repo": "BAAI/bge-small-en-v1.5",
-      "revision": null,
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
       "query_prefix": "Represent this sentence for searching relevant passages: ",
       "max_seq_length": 512
     },
@@ -47,5 +68,8 @@
   "depth": 100,
   "rrf_k": 60,
   "cutoff": 10,
-  "bootstrap": {"resamples": 10000, "seed": 20261207}
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261207
+  }
 }
