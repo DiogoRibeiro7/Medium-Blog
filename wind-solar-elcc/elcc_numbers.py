@@ -37,12 +37,12 @@ HERE = Path(__file__).resolve().parent
 TARGET = 3.0  # hours a year
 SIZE, AVAILABILITY, MTTR = 0.5, 0.92, 50.0
 SHARES = (0.01, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.80, 1.00)  # installed capacity / mean annual peak
-# Installed capacity as a share of peak demand today, from the operators' and the government's own figures:
-# ERCOT: 40,566 MW of wind and 35,123 MW of utility-scale solar (October 2025) against a record peak of 85,508 MW
-# (10 August 2023), ERCOT board materials, December 2025. Great Britain: about 30 GW of wind and 18 GW of solar
-# (DESNZ Energy Trends, end of 2024 and February 2025) against the mean annual peak of the model's demand.
-TODAY = {"tx": (40.566 / 85.508, 35.123 / 85.508), "gb": None}
-GB_TODAY_GW = (30.0, 18.0)
+# Installed capacity today. ERCOT: 41,208 MW of wind and 42,459 MW of utility-scale solar (ERCOT fact sheet, November
+# 2026) against the record peak of 91,134 MW (22 July 2026, preliminary, ERCOT Monthly Operational Overview, July 2026),
+# applied as shares of the model's mean annual peak. Great Britain: about 33 GW of wind and 21 GW of solar (DESNZ Energy
+# Trends, third quarter of 2025, United Kingdom), in GW as they stand.
+TODAY = {"tx": (41.208 / 91.134, 42.459 / 91.134), "gb": None}
+GB_TODAY_GW = (33.0, 21.0)
 BOOT = 1000
 SEED = 20261206
 
@@ -151,13 +151,24 @@ def subsample_spread(
     ny = base.shape[0]
     out = {}
     for n in sizes:
-        vals = []
+        vals, picks = [], []
         for _ in range(500):
             pick = rng.choice(ny, n, replace=False)
             cb, cw = base[pick].mean(axis=0), withr[pick].mean(axis=0)
             vals.append((firm_at(cb, grid, TARGET) - firm_at(cw, grid, TARGET)) / k)
+            picks.append(pick)
         v = np.array(vals)
-        out[n] = {"p5": float(np.percentile(v, 5)), "p50": float(np.median(v)), "p95": float(np.percentile(v, 95))}
+        low = v <= np.percentile(v, 10)
+        counts = np.bincount(np.concatenate([p for p, lo in zip(picks, low, strict=True) if lo]), minlength=ny)
+        two = np.argsort(-counts)[:2]
+        both = np.mean([np.isin(two, p).any() for p, lo in zip(picks, low, strict=True) if lo])
+        out[n] = {
+            "p5": float(np.percentile(v, 5)),
+            "p50": float(np.median(v)),
+            "p95": float(np.percentile(v, 95)),
+            "low_years": [int(i) for i in two],
+            "low_share": float(both),
+        }
     return out
 
 
@@ -259,6 +270,11 @@ def market_report(m: Market, results: dict) -> None:
         print(
             "    with only n years (500 draws, 5th-95th percentile): "
             + "; ".join(f"n={n}: {pct(v['p5'])}-{pct(v['p95'])}" for n, v in sp.items())
+        )
+        lo3 = sp[3]
+        print(
+            "    the lowest tenth of the draws of 3 years: "
+            + f"{pct(lo3['low_share'])} include {yrs[lo3['low_years'][0]]} or {yrs[lo3['low_years'][1]]}"
         )
         results[f"{key}_subsample_{tech}"] = sp
 
