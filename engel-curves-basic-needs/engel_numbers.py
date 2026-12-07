@@ -2,7 +2,8 @@
 
     python engel_numbers.py > output.txt
 
-Reads data/ (written by fetch.py); writes results/*.csv for figures.py.
+Reads data/ (written by fetch.py); writes results/*.csv for figures.py. Sections 1 to 10 are the budget surveys and
+EU-SILC; section 11 sets wages against the prices of needs.
 """
 
 from __future__ import annotations
@@ -16,12 +17,18 @@ from engel_core import (
     AMECO_PCPH_EU27,
     MEMBERS,
     NAMES,
+    NET_EARNINGS_LAST_CONSISTENT_YEAR,
     REAL_WAVES,
     cash_shares,
     decompose,
     engel_fit,
     load_ameco_series,
     load_hbs,
+    load_minimum_wage,
+    load_net_earnings,
+    load_prices,
+    purchasing_power_change,
+    purchasing_power_path,
     real_spending,
     silc,
     spearman,
@@ -31,6 +38,7 @@ from jsonstat import read_jsonstat
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "eurostat"
 AMECO = HERE / "data" / "ameco" / "ameco0.zip"
+WAGES = HERE / "data" / "wages"
 RES = HERE / "results"
 GOODS_REPORTED = ["food", "housing", "rent", "energy", "transport", "comms"]
 LABEL = {
@@ -445,6 +453,161 @@ def main() -> None:
         )
     )
     print(m[needs].round(1).sort_values("meal").to_string())
+
+    wages_against_prices()
+
+
+def wages_against_prices() -> None:
+    """Section 11: what net wages and minimum wages buy of food, rent, energy, all items and houses."""
+    net = load_net_earnings(WAGES)
+    minimum = load_minimum_wage(WAGES)
+    prices = load_prices(DATA, WAGES)
+    last = NET_EARNINGS_LAST_CONSISTENT_YEAR
+    goods = ["all", "food", "rent", "energy", "houses"]
+    label = {"all": "all items", "food": "food", "rent": "actual rent (HICP)", "energy": "household energy", "houses": "house prices"}
+
+    def wage_series(kind: str, c: str) -> pd.Series:
+        if kind == "minimum":
+            return minimum.loc[c] if c in minimum.index.get_level_values(0) else pd.Series(dtype=float)
+        return net.loc[c, kind] if c in net.index.get_level_values(0) else pd.Series(dtype=float)
+
+    def changes(kind: str, t0: int, t1: int) -> pd.DataFrame:
+        rows = {}
+        for c in MEMBERS:
+            w = wage_series(kind, c)
+            if c not in prices.index.get_level_values(0):
+                continue
+            p = prices.loc[c]
+            rows[c] = {g: purchasing_power_change(w, p[g], t0, t1) for g in goods} | {
+                "wage": purchasing_power_change(w, pd.Series(1.0, index=w.index), t0, t1)
+            }
+        return pd.DataFrame(rows).T
+
+    section(f"11. Wages against the prices of needs (net earnings consistent up to {last}; break in {last + 1})")
+    print(
+        "Change in what a wage buys of each good: (wage growth) / (price growth) - 1, by member state; medians across member states with both ends."
+    )
+    print(
+        "Net earnings: single worker without children, national currency. 'low' = 67% of the average wage, 'average' = 100%. Minimum wage: gross, annual mean of January and July."
+    )
+    out = []
+    windows = [
+        ("low", 2000, last),
+        ("average", 2000, last),
+        ("low", 2010, last),
+        ("average", 2010, last),
+        ("minimum", 2000, 2025),
+        ("minimum", 2010, 2025),
+    ]
+    for kind, t0, t1 in windows:
+        ch = changes(kind, t0, t1)
+        ch.to_csv(RES / f"wages_{kind}_{t0}_{t1}.csv", index_label="geo")
+        parts = []
+        for g in goods:
+            v = ch[g].dropna()
+            if len(v) == 0:
+                continue
+            parts.append(f"{label[g]} median {pct(v.median())}, up in {(v > 0).sum()} of {len(v)}")
+            out.append({"kind": kind, "t0": t0, "t1": t1, "good": g, "median": v.median(), "up": int((v > 0).sum()), "n": len(v)})
+        print(f"{kind} wage {t0}-{t1}: " + "; ".join(parts))
+    pd.DataFrame(out).to_csv(RES / "wages_summary.csv", index=False)
+
+    print("Low net wage, median change in what it buys, by period (member states with both ends of each period):")
+    for t0, t1 in [(2000, 2008), (2008, 2019), (2019, last)]:
+        ch = changes("low", t0, t1)
+        print(
+            f"  {t0}-{t1}: "
+            + "; ".join(
+                f"{label[g]} {pct(ch[g].dropna().median())} (up in {(ch[g].dropna() > 0).sum()} of {ch[g].notna().sum()})"
+                for g in goods
+                if ch[g].notna().sum() > 0
+            )
+        )
+
+    ratio = (net["low"] / net["average"]).unstack("year")
+    rr = (ratio[last] / ratio[2000]).loc[[c for c in MEMBERS if c in ratio.index]].dropna()
+    print(
+        f"Net low wage relative to net average wage, {last} against 2000: median ratio {rr.median():.3f}, range {rr.min():.3f} to {rr.max():.3f}, {len(rr)} member states"
+    )
+
+    mw_low = {}
+    for c in MEMBERS:
+        if c in minimum.index.get_level_values(0) and c in net.index.get_level_values(0):
+            mw_low[c] = purchasing_power_change(minimum.loc[c], net.loc[c, "low"], 2000, last)
+    mw_low = pd.Series(mw_low).dropna()
+    print(
+        f"Gross minimum wage against the net low wage, 2000-{last}: grew faster in {(mw_low > 0).sum()} of {len(mw_low)}, median {pct(mw_low.median())}"
+    )
+
+    # Country lines used in the text
+    low_00 = changes("low", 2000, last)
+    low_10 = changes("low", 2010, last)
+    mw_10 = changes("minimum", 2010, 2025)
+    for c in ["PT", "ES", "IE", "NL", "DE", "PL", "EL", "FR"]:
+        a, b = low_00.loc[c] if c in low_00.index else None, low_10.loc[c]
+        txt = f"  {NAMES[c]}: low net wage 2010-{last}: " + ", ".join(f"{label[g]} {pct(b[g])}" for g in goods if pd.notna(b[g]))
+        if a is not None and pd.notna(a["all"]):
+            txt += f"; 2000-{last}: " + ", ".join(f"{label[g]} {pct(a[g])}" for g in ["all", "food", "rent", "energy"] if pd.notna(a[g]))
+        if c in mw_10.index and pd.notna(mw_10.loc[c, "all"]):
+            txt += "; minimum wage 2010-2025: " + ", ".join(f"{label[g]} {pct(mw_10.loc[c, g])}" for g in goods if pd.notna(mw_10.loc[c, g]))
+        print(txt)
+
+    # Rent index against house prices, for the low wage since 2010
+    both = low_10[["rent", "houses"]].dropna()
+    print(
+        f"Low net wage 2010-{last}: bought more rent (HICP) but fewer houses in {((both.rent > 0) & (both.houses < 0)).sum()} of {len(both)} member states; "
+        f"rank correlation between the two {spearman(both.rent, both.houses):.2f}"
+    )
+    print(
+        f"House prices against the HICP rent index, 2010-{last}: house prices rose faster in "
+        f"{sum(1 for c in both.index if (prices.loc[(c, last), 'houses'] / prices.loc[(c, 2010), 'houses']) > (prices.loc[(c, last), 'rent'] / prices.loc[(c, 2010), 'rent']))} of {len(both)}"
+    )
+
+    # EU median paths for the figure: low net wage, fixed set of member states with every year
+    years = list(range(2000, last + 1))
+    full = [
+        c
+        for c in MEMBERS
+        if c in net.index.get_level_values(0)
+        and net.loc[c, "low"].reindex(years).notna().all()
+        and all(prices.loc[c, g].reindex(years).notna().all() for g in ["all", "food", "rent", "energy"])
+    ]
+    paths = []
+    for g in ["all", "food", "rent", "energy"]:
+        mat = pd.DataFrame({c: purchasing_power_path(net.loc[c, "low"], prices.loc[c, g], 2000, years) for c in full})
+        for t, v in mat.median(axis=1).items():
+            paths.append({"panel": "2000", "good": g, "year": t, "index": v, "n": len(full)})
+    years10 = list(range(2010, last + 1))
+    full10 = [
+        c
+        for c in MEMBERS
+        if c in net.index.get_level_values(0)
+        and net.loc[c, "low"].reindex(years10).notna().all()
+        and all(prices.loc[c, g].reindex(years10).notna().all() for g in ["rent", "houses", "food"])
+    ]
+    for g in ["food", "rent", "houses"]:
+        mat = pd.DataFrame({c: purchasing_power_path(net.loc[c, "low"], prices.loc[c, g], 2010, years10) for c in full10})
+        for t, v in mat.median(axis=1).items():
+            paths.append({"panel": "2010", "good": g, "year": t, "index": v, "n": len(full10)})
+    pp_paths = pd.DataFrame(paths)
+    pp_paths.to_csv(RES / "wages_paths.csv", index=False)
+    print(
+        f"Median paths drawn for the {len(full)} member states with every year 2000-{last} ({', '.join(full)}) and the {len(full10)} with every year 2010-{last}:"
+    )
+    for (panel, g), d in pp_paths.groupby(["panel", "good"]):
+        d = d.set_index("year")["index"]
+        peak, trough = d.idxmax(), d.idxmin()
+        print(
+            f"  base {panel}, {label[g]}: {last} {d[last]:.1f}, highest {d[peak]:.1f} in {peak}, lowest {d[trough]:.1f} in {trough}"
+            + (f", 2021 {d[2021]:.1f}" if 2021 in d.index else "")
+        )
+
+    # The new segment, after the break: one year only
+    seg = changes("low", last + 1, last + 2)
+    print(
+        f"After the break (JRC estimates), low net wage {last + 1}-{last + 2}: "
+        + "; ".join(f"{label[g]} median {pct(seg[g].dropna().median())}" for g in goods if seg[g].notna().sum())
+    )
 
 
 if __name__ == "__main__":

@@ -42,6 +42,7 @@ def read_jsonstat(path):
         row["flag"] = status.get(key, "")
         rows.append(row)
     df = pd.DataFrame(rows, columns=[*dims, "value", "flag"])
-    if "time" in df:
+    # Annual periods become integers; half-years such as 1999-S1 stay text.
+    if "time" in df and df["time"].str.fullmatch(r"\d{4}").all():
         df["time"] = df["time"].astype(int)
     return df.drop(columns=[c for c in ("freq",) if c in df])

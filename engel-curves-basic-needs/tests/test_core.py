@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import sys
 import tempfile
 import unittest
@@ -14,7 +15,19 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from engel_core import cash_shares, decompose, engel_fit, load_ameco_series, ols, real_spending, spearman  # noqa: E402
+from engel_core import (  # noqa: E402
+    annual_minimum_wage,
+    cash_shares,
+    decompose,
+    engel_fit,
+    load_ameco_series,
+    ols,
+    purchasing_power_change,
+    purchasing_power_path,
+    real_spending,
+    spearman,
+)
+from jsonstat import read_jsonstat  # noqa: E402
 
 
 class TestOLS(unittest.TestCase):
@@ -115,6 +128,55 @@ class TestHelpers(unittest.TestCase):
             s = load_ameco_series(path, "EU27.3.1.0.0.PCPH")
         self.assertEqual(list(s.index), [1999, 2000])
         self.assertAlmostEqual(s[1999], 70.34)
+
+
+class TestWagesAgainstPrices(unittest.TestCase):
+    def test_minimum_wage_needs_both_halves(self) -> None:
+        halves = pd.DataFrame(
+            {
+                "geo": ["PT", "PT", "PT", "ES"],
+                "time": ["2020-S1", "2020-S2", "2021-S1", "2020-S1"],
+                "value": [740.0, 760.0, 776.0, 1108.0],
+            }
+        )
+        m = annual_minimum_wage(halves)
+        self.assertEqual(list(m.index), [("PT", 2020)])
+        self.assertAlmostEqual(m[("PT", 2020)], 750.0)
+
+    def test_change_is_wage_growth_over_price_growth(self) -> None:
+        wage = pd.Series({2010: 1000.0, 2023: 1300.0})
+        price = pd.Series({2010: 100.0, 2023: 125.0})
+        self.assertAlmostEqual(purchasing_power_change(wage, price, 2010, 2023), 1.3 / 1.25 - 1.0)
+        # The price index base does not matter, only its growth.
+        self.assertAlmostEqual(purchasing_power_change(wage, price * 0.37, 2010, 2023), 1.3 / 1.25 - 1.0)
+
+    def test_change_is_missing_when_a_year_is_missing(self) -> None:
+        wage = pd.Series({2010: 1000.0, 2023: np.nan})
+        price = pd.Series({2010: 100.0, 2023: 125.0})
+        self.assertTrue(np.isnan(purchasing_power_change(wage, price, 2010, 2023)))
+        self.assertTrue(np.isnan(purchasing_power_change(wage, price, 2009, 2023)))
+
+    def test_path_starts_at_one_hundred(self) -> None:
+        wage = pd.Series({2000: 10.0, 2001: 11.0, 2002: 12.1})
+        price = pd.Series({2000: 1.0, 2001: 1.0, 2002: 1.21})
+        path = purchasing_power_path(wage, price, 2000, [2000, 2001, 2002])
+        np.testing.assert_allclose(path.to_numpy(), [100.0, 110.0, 100.0])
+
+    def test_half_years_stay_text(self) -> None:
+        doc = {
+            "id": ["geo", "time"],
+            "size": [1, 2],
+            "dimension": {
+                "geo": {"category": {"index": {"PT": 0}}},
+                "time": {"category": {"index": {"2020-S1": 0, "2020-S2": 1}}},
+            },
+            "value": {"0": 740, "1": 760},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mw.json"
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            df = read_jsonstat(path)
+        self.assertEqual(list(df["time"]), ["2020-S1", "2020-S2"])
 
 
 if __name__ == "__main__":

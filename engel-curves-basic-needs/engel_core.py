@@ -252,3 +252,64 @@ def spearman(a: pd.Series, b: pd.Series) -> float:
     both = pd.concat([a, b], axis=1).dropna()
     ra, rb = both.iloc[:, 0].rank(), both.iloc[:, 1].rank()
     return float(np.corrcoef(ra, rb)[0, 1])
+
+
+# ------------------------------------------------------------------------------------- wages and prices
+
+# Net earnings were estimated with the OECD tax-benefit model up to this year and by the JRC (EUROMOD) after it;
+# Eurostat flags the next year as a break, so no growth rate may span it.
+NET_EARNINGS_LAST_CONSISTENT_YEAR = 2023
+WAGE_CASES = {"low": "P1_NCH_AW67", "average": "P1_NCH_AW100"}
+
+
+def load_net_earnings(data: Path) -> pd.DataFrame:
+    """Annual net earnings in national currency (euro-fixed for euro-area members) of a single worker without children,
+    one column per case in ``WAGE_CASES``, indexed by (geo, year). Years after the 2024 break are kept and must not be
+    compared with years before it."""
+    n = read_jsonstat(data / "earn_nt_net.json")
+    n = n[(n["currency"] == "NAC") & n["geo"].isin([*MEMBERS, "EU27_2020"])]
+    wide = n.pivot_table(index=["geo", "time"], columns="ecase", values="value")
+    return wide.rename(columns={v: k for k, v in WAGE_CASES.items()})[list(WAGE_CASES)].rename_axis(index=["geo", "year"])
+
+
+def annual_minimum_wage(halves: pd.DataFrame) -> pd.Series:
+    """Annual gross monthly minimum wage: the mean of January (S1) and July (S2), only for years with both halves.
+    ``halves`` has columns geo, time ('1999-S1') and value."""
+    h = halves.dropna(subset=["value"]).copy()
+    h["year"] = h["time"].str[:4].astype(int)
+    g = h.groupby(["geo", "year"])["value"].agg(["mean", "count"])
+    return g.loc[g["count"] == 2, "mean"].rename("minimum")
+
+
+def load_minimum_wage(data: Path) -> pd.Series:
+    m = read_jsonstat(data / "earn_mw_cur.json")
+    m = m[(m["currency"] == "NAC") & m["geo"].isin(MEMBERS)]
+    return annual_minimum_wage(m[["geo", "time", "value"]])
+
+
+def load_prices(eurostat: Path, wages: Path) -> pd.DataFrame:
+    """HICP annual averages for all items, food, actual rent and household energy, and the house price index, as
+    columns all, food, rent, energy and houses, indexed by (geo, year)."""
+    h = read_jsonstat(eurostat / "prc_hicp_aind.json")
+    h = h[h["unit"] == "INX_A_AVG"].pivot_table(index=["geo", "time"], columns="coicop", values="value")
+    h = h.rename(columns={"CP00": "all", "CP01": "food", "CP041": "rent", "CP045": "energy"})[["all", "food", "rent", "energy"]]
+    hp = read_jsonstat(wages / "prc_hpi_a.json")
+    hp = hp[(hp["purchase"] == "TOTAL") & (hp["unit"] == "I15_A_AVG")].set_index(["geo", "time"])["value"].rename("houses")
+    return h.join(hp, how="outer").rename_axis(index=["geo", "year"])
+
+
+def purchasing_power_change(wage: pd.Series, price: pd.Series, t0: int, t1: int) -> float:
+    """Change in what a wage buys of one good between two years: (W1 / W0) / (P1 / P0) - 1. Missing if any of the four
+    values is missing."""
+    try:
+        w0, w1, p0, p1 = wage[t0], wage[t1], price[t0], price[t1]
+    except KeyError:
+        return float("nan")
+    if any(pd.isna(v) for v in (w0, w1, p0, p1)):
+        return float("nan")
+    return float((w1 / w0) / (p1 / p0) - 1.0)
+
+
+def purchasing_power_path(wage: pd.Series, price: pd.Series, base: int, years: list[int]) -> pd.Series:
+    """Index (base year = 100) of what a wage buys of one good, for each of ``years``."""
+    return pd.Series({t: 100.0 * (1.0 + purchasing_power_change(wage, price, base, t)) for t in years})
