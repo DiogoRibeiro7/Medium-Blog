@@ -13,15 +13,13 @@ The analysis has six parts.
 
 ## Data
 
-All inputs are public and are fetched by GitHub Actions (`.github/workflows/europe-deindustrialisation-data.yml`), which commits the snapshot to `data/`.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/640f313540b6fb991e78ca64050ea9a0082b0a09/.github/workflows/europe-deindustrialisation-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
 
 - `fetch.py`: Eurostat dissemination API (JSON-stat). National accounts by industry (`nama_10_a64`, `nama_10_a64_e`, `nama_10_a64_p5`), GDP and trade (`nama_10_gdp`), international investment position (`tipsii10`), current account (`tipsbp10`), industrial production (`sts_inpr_a`), energy dependency (`nrg_ind_id`), gas imports by partner (`nrg_ti_gas`), and the regional tables `nama_10r_3empers`, `nama_10r_2gdp`, `demo_r_d2jan`, `lfst_r_lfu3rt`, `lfst_r_lfe2emprt`.
 - `fetch_long.py`: AMECO (European Commission) through DBnomics, for the long series from 1960: employment, gross value added at current and constant prices, current account and net exports of goods.
 - `fetch_comext.py`: Eurostat Comext `DS-045409`, EU-27 imports by partner in euros, every HS chapter and fifteen HS 4-digit headings, 1999–2025.
 - `fetch_hs6.py`: Comext `DS-045409` for every HS 6-digit product in eleven years: imports and exports to and from outside and inside the EU, and imports by partner, reduced in the script to one row per product and year (Herfindahl index, largest supplier and its share, shares of selected partners).
 - `fetch_labels.py`: the names of the HS products.
-
-The data workflow can be run for one fetcher at a time (`workflow_dispatch` input `only`).
 
 `data/fetch_log.txt` records every request and its status.
 
