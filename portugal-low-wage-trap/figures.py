@@ -23,7 +23,9 @@ import analysis as a
 
 HERE = Path(__file__).resolve().parent
 PRINT = os.environ.get("BOOKFIG_MEDIA") == "print"
-OUTPUT = HERE / ("print_figures" if PRINT else "publication_figures")
+OUTPUT = Path(os.environ.get("BOOKFIG_OUTPUT_ROOT", str(HERE))) / (
+    "print_figures" if PRINT else "publication_figures"
+)
 YEARS = tuple(range(1995, 2026))
 NAMES: Final = {
     "PT": "Portugal", "PL": "Poland", "CZ": "Czechia", "ES": "Spain",
