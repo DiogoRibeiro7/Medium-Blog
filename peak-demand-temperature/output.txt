@@ -1,0 +1,185 @@
+Segmented and quantile regression of daily peak electricity demand on temperature
+====================================================================================================
+
+====================================================================================================
+Samples
+====================================================================================================
+  France   hourly load: 87579 hours with data, 93 missing, of which 1 set aside as one-hour spikes or dips
+  Spain    hourly load: 87631 hours with data, 41 missing, of which 1 set aside as one-hour spikes or dips
+  Italy    hourly load: 87671 hours with data, 1 missing, of which 0 set aside as one-hour spikes or dips
+  Germany  hourly load: 87671 hours with data, 1 missing, of which 0 set aside as one-hour spikes or dips
+  ERCOT    hourly load: 87594 hours with data, 78 missing, of which 0 set aside as one-hour spikes or dips
+  PJM      hourly load: 87653 hours with data, 19 missing, of which 9 set aside as one-hour spikes or dips
+  CAISO    hourly load: 87604 hours with data, 68 missing, of which 35 set aside as one-hour spikes or dips
+  NYISO    hourly load: 87659 hours with data, 13 missing, of which 8 set aside as one-hour spikes or dips
+  ISO-NE   hourly load: 87667 hours with data, 5 missing, of which 0 set aside as one-hour spikes or dips
+  cells and population weights (GeoNames places of 15,000 or more, nearest cell, within 300 km):
+    France   Paris 58%, Lyon 16%, Marseille 18%, Lille 9% (24.2 million people in 524 places)
+    Spain    Madrid 31%, Barcelona 26%, Valencia 21%, Seville 22% (28.5 million people in 420 places)
+    Italy    Milan 37%, Rome 25%, Naples 27%, Turin 10% (26.4 million people in 503 places)
+    Germany  Berlin 17%, Hamburg 16%, Rhine-Ruhr 45%, Munich 22% (53.5 million people in 961 places)
+    ERCOT    Dallas-Fort Worth 46%, Houston 28%, San Antonio 26% (16.1 million people in 160 places)
+    PJM      Philadelphia 27%, Washington 31%, Chicago 24%, Pittsburgh 17% (29.6 million people in 612 places)
+    CAISO    Los Angeles 48%, San Francisco Bay 38%, San Diego 14% (28.8 million people in 388 places)
+    NYISO    New York City 89%, Buffalo 11% (13.7 million people in 143 places)
+    ISO-NE   Boston 66%, Hartford 34% (10.2 million people in 244 places)
+  ERCOT: 4 days of ordered load shedding left out, 2021-02-15 to 2021-02-18
+
+====================================================================================================
+Daily peak load and temperature, 2016-2025
+====================================================================================================
+  France   3643 days kept of 3653; median peak 54.8 GW, largest 94.5 GW on 2018-02-28 at -4.1 C; temperature -4.2 to 29.5 C, mean 12.8
+  Spain    3651 days kept of 3653; median peak 32.1 GW, largest 41.8 GW on 2021-01-08 at 3.6 C; temperature 2.1 to 31.4 C, mean 17.2
+  Italy    3653 days kept of 3653; median peak 39.6 GW, largest 53.8 GW on 2019-07-25 at 29.6 C; temperature -1.6 to 30.8 C, mean 16.2
+  Germany  3653 days kept of 3653; median peak 65.2 GW, largest 81.3 GW on 2021-11-30 at 4.1 C; temperature -8.8 to 28.6 C, mean 10.9
+  ERCOT    3646 days kept of 3653; median peak 52.7 GW, largest 85.5 GW on 2024-08-20 at 31.9 C; temperature -5.9 to 34.1 C, mean 20.9
+  PJM      3653 days kept of 3653; median peak 100.9 GW, largest 160.6 GW on 2025-06-23 at 30.2 C; temperature -15.1 to 30.2 C, mean 13.0
+  CAISO    3648 days kept of 3653; median peak 28.5 GW, largest 51.1 GW on 2022-09-06 at 28.7 C; temperature 7.2 to 31.8 C, mean 17.0
+  NYISO    3653 days kept of 3653; median peak 19.6 GW, largest 32.1 GW on 2016-08-11 at 28.3 C; temperature -13.1 to 31.4 C, mean 12.8
+  ISO-NE   3653 days kept of 3653; median peak 15.6 GW, largest 25.9 GW on 2025-06-24 at 29.9 C; temperature -17.7 to 30.0 C, mean 11.5
+
+====================================================================================================
+Segmented least squares: breakpoints and slopes (controls: weekday, holidays, years, day length)
+====================================================================================================
+  France   heating below 14.5 C (14.0 to 15.0), cooling above 19.5 C (18.0 to 20.5)
+           heating 1,958 MW per C (HAC se 39, bootstrap 1,844 to 2,038), 3.57% of the median peak; cooling 583 MW per C (se 82, bootstrap 413 to 789), 1.06%; R2 0.932
+           days below the heating breakpoint 59.4%, above the cooling breakpoint 19.2%
+           without the day-length control: breakpoints 15.0 and 21.0 C, heating 2,169, cooling 597 MW per C
+           with both breakpoints fixed at 18 C: heating 1,674, cooling 1,059 MW per C, sum of squares 1.232 times the fitted model's
+  Spain    heating below 16.5 C (15.5 to 17.0), cooling above 20.5 C (20.0 to 21.0)
+           heating 575 MW per C (HAC se 17, bootstrap 532 to 633), 1.79% of the median peak; cooling 667 MW per C (se 24, bootstrap 591 to 741), 2.08%; R2 0.880
+           days below the heating breakpoint 50.2%, above the cooling breakpoint 34.9%
+           without the day-length control: breakpoints 16.5 and 21.0 C, heating 660, cooling 634 MW per C
+           with both breakpoints fixed at 18 C: heating 574, cooling 567 MW per C, sum of squares 1.032 times the fitted model's
+  Italy    heating below 15.5 C (15.0 to 16.5), cooling above 21.0 C (20.0 to 23.5)
+           heating 460 MW per C (HAC se 27, bootstrap 414 to 525), 1.16% of the median peak; cooling 938 MW per C (se 84, bootstrap 675 to 1,411), 2.37%; R2 0.810
+           days below the heating breakpoint 49.3%, above the cooling breakpoint 30.3%
+           without the day-length control: breakpoints 16.0 and 22.0 C, heating 584, cooling 951 MW per C
+           with both breakpoints fixed at 18 C: heating 439, cooling 719 MW per C, sum of squares 1.019 times the fitted model's
+  Germany  heating below 15.0 C (13.5 to 16.0), cooling above 20.0 C (15.0 to 22.5)
+           heating 387 MW per C (HAC se 23, bootstrap 327 to 444), 0.59% of the median peak; cooling 270 MW per C (se 77, bootstrap 115 to 620), 0.41%; R2 0.885
+           days below the heating breakpoint 66.9%, above the cooling breakpoint 9.8%
+           without the day-length control: breakpoints 16.5 and 21.5 C, heating 564, cooling 326 MW per C
+           with both breakpoints fixed at 18 C: heating 352, cooling 298 MW per C, sum of squares 1.010 times the fitted model's
+  ERCOT    heating below 12.5 C (12.5 to 13.0), cooling above 19.5 C (19.0 to 19.5)
+           heating 1,542 MW per C (HAC se 30, bootstrap 1,417 to 1,600), 2.93% of the median peak; cooling 2,785 MW per C (se 26, bootstrap 2,710 to 2,844), 5.29%; R2 0.960
+           days below the heating breakpoint 17.0%, above the cooling breakpoint 60.4%
+           without the day-length control: breakpoints 13.0 and 19.5 C, heating 1,503, cooling 2,680 MW per C
+           with both breakpoints fixed at 18 C: heating 1,058, cooling 2,677 MW per C, sum of squares 1.188 times the fitted model's
+  PJM      heating below 11.0 C (10.0 to 11.0), cooling above 17.0 C (17.0 to 17.5)
+           heating 1,941 MW per C (HAC se 27, bootstrap 1,883 to 2,032), 1.92% of the median peak; cooling 5,569 MW per C (se 46, bootstrap 5,466 to 5,907), 5.52%; R2 0.954
+           days below the heating breakpoint 43.4%, above the cooling breakpoint 40.3%
+           without the day-length control: breakpoints 11.0 and 17.5 C, heating 2,043, cooling 5,620 MW per C
+           with both breakpoints fixed at 18 C: heating 1,286, cooling 6,685 MW per C, sum of squares 1.858 times the fitted model's
+  CAISO    heating below 14.0 C (13.0 to 15.0), cooling above 17.0 C (17.0 to 17.5)
+           heating 354 MW per C (HAC se 38, bootstrap 256 to 458), 1.24% of the median peak; cooling 1,877 MW per C (se 38, bootstrap 1,794 to 2,029), 6.57%; R2 0.898
+           days below the heating breakpoint 29.7%, above the cooling breakpoint 48.7%
+           without the day-length control: breakpoints 13.5 and 17.0 C, heating 337, cooling 1,907 MW per C
+           with both breakpoints fixed at 18 C: heating 5, cooling 2,108 MW per C, sum of squares 1.089 times the fitted model's
+  NYISO    heating below 10.0 C (9.5 to 10.5), cooling above 18.0 C (18.0 to 18.5)
+           heating 261 MW per C (HAC se 5, bootstrap 242 to 270), 1.33% of the median peak; cooling 1,183 MW per C (se 12, bootstrap 1,156 to 1,252), 6.04%; R2 0.945
+           days below the heating breakpoint 41.1%, above the cooling breakpoint 35.6%
+           without the day-length control: breakpoints 11.5 and 18.5 C, heating 286, cooling 1,178 MW per C
+           with both breakpoints fixed at 18 C: heating 168, cooling 1,260 MW per C, sum of squares 1.280 times the fitted model's
+  ISO-NE   heating below 10.0 C (9.0 to 10.5), cooling above 17.5 C (17.5 to 18.0)
+           heating 226 MW per C (HAC se 5, bootstrap 212 to 239), 1.45% of the median peak; cooling 984 MW per C (se 11, bootstrap 959 to 1,054), 6.31%; R2 0.928
+           days below the heating breakpoint 45.2%, above the cooling breakpoint 33.0%
+           without the day-length control: breakpoints 11.0 and 18.0 C, heating 262, cooling 973 MW per C
+           with both breakpoints fixed at 18 C: heating 141, cooling 1,123 MW per C, sum of squares 1.413 times the fitted model's
+
+====================================================================================================
+Quantile regression at the least-squares breakpoints: slopes by quantile of the daily peak
+====================================================================================================
+  France   heating MW per C: q0.1 1,822, q0.25 1,946, q0.5 2,080, q0.75 2,020, q0.9 1,921, q0.95 1,837; ratio q0.9/q0.5 0.92
+           cooling MW per C: q0.1 467, q0.25 501, q0.5 597, q0.75 621, q0.9 670, q0.95 721; ratio q0.9/q0.5 1.12
+           95% block-bootstrap intervals: heating q0.5 1,949 to 2,125, q0.9 1,791 to 2,019; cooling q0.5 447 to 739, q0.9 485 to 839
+  Spain    heating MW per C: q0.1 478, q0.25 535, q0.5 589, q0.75 615, q0.9 624, q0.95 613; ratio q0.9/q0.5 1.06
+           cooling MW per C: q0.1 519, q0.25 599, q0.5 670, q0.75 723, q0.9 770, q0.95 790; ratio q0.9/q0.5 1.15
+           95% block-bootstrap intervals: heating q0.5 533 to 621, q0.9 583 to 664; cooling q0.5 616 to 713, q0.9 720 to 824
+  Italy    heating MW per C: q0.1 320, q0.25 431, q0.5 453, q0.75 462, q0.9 448, q0.95 438; ratio q0.9/q0.5 0.99
+           cooling MW per C: q0.1 172, q0.25 828, q0.5 1,118, q0.75 1,314, q0.9 1,458, q0.95 1,438; ratio q0.9/q0.5 1.30
+           95% block-bootstrap intervals: heating q0.5 401 to 506, q0.9 398 to 509; cooling q0.5 867 to 1,239, q0.9 1,261 to 1,530
+  Germany  heating MW per C: q0.1 377, q0.25 382, q0.5 394, q0.75 372, q0.9 377, q0.95 342; ratio q0.9/q0.5 0.96
+           cooling MW per C: q0.1 105, q0.25 277, q0.5 276, q0.75 268, q0.9 362, q0.95 340; ratio q0.9/q0.5 1.31
+           95% block-bootstrap intervals: heating q0.5 328 to 436, q0.9 306 to 452; cooling q0.5 133 to 419, q0.9 123 to 498
+  ERCOT    heating MW per C: q0.1 1,553, q0.25 1,518, q0.5 1,525, q0.75 1,545, q0.9 1,524, q0.95 1,527; ratio q0.9/q0.5 1.00
+           cooling MW per C: q0.1 2,849, q0.25 2,851, q0.5 2,810, q0.75 2,728, q0.9 2,616, q0.95 2,537; ratio q0.9/q0.5 0.93
+           95% block-bootstrap intervals: heating q0.5 1,472 to 1,606, q0.9 1,450 to 1,661; cooling q0.5 2,728 to 2,861, q0.9 2,529 to 2,686
+  PJM      heating MW per C: q0.1 1,911, q0.25 1,901, q0.5 1,923, q0.75 1,942, q0.9 1,927, q0.95 2,001; ratio q0.9/q0.5 1.00
+           cooling MW per C: q0.1 5,317, q0.25 5,532, q0.5 5,662, q0.75 5,682, q0.9 5,661, q0.95 5,613; ratio q0.9/q0.5 1.00
+           95% block-bootstrap intervals: heating q0.5 1,846 to 1,966, q0.9 1,865 to 2,003; cooling q0.5 5,551 to 5,712, q0.9 5,502 to 5,780
+  CAISO    heating MW per C: q0.1 347, q0.25 326, q0.5 260, q0.75 275, q0.9 236, q0.95 250; ratio q0.9/q0.5 0.91
+           cooling MW per C: q0.1 1,492, q0.25 1,777, q0.5 2,001, q0.75 2,120, q0.9 2,160, q0.95 2,155; ratio q0.9/q0.5 1.08
+           95% block-bootstrap intervals: heating q0.5 200 to 357, q0.9 163 to 375; cooling q0.5 1,867 to 2,077, q0.9 2,069 to 2,208
+  NYISO    heating MW per C: q0.1 258, q0.25 265, q0.5 259, q0.75 254, q0.9 245, q0.95 244; ratio q0.9/q0.5 0.95
+           cooling MW per C: q0.1 1,083, q0.25 1,155, q0.5 1,206, q0.75 1,241, q0.9 1,245, q0.95 1,239; ratio q0.9/q0.5 1.03
+           95% block-bootstrap intervals: heating q0.5 243 to 272, q0.9 226 to 265; cooling q0.5 1,177 to 1,222, q0.9 1,213 to 1,279
+  ISO-NE   heating MW per C: q0.1 215, q0.25 219, q0.5 221, q0.75 218, q0.9 218, q0.95 215; ratio q0.9/q0.5 0.99
+           cooling MW per C: q0.1 865, q0.25 958, q0.5 1,011, q0.75 1,040, q0.9 1,040, q0.95 1,037; ratio q0.9/q0.5 1.03
+           95% block-bootstrap intervals: heating q0.5 208 to 231, q0.9 199 to 229; cooling q0.5 981 to 1,031, q0.9 1,006 to 1,069
+
+====================================================================================================
+Hour by hour: load at each local hour on the day's mean temperature, at the daily breakpoints
+====================================================================================================
+  France   steepest heating at 8:00 (2,137 MW per C), steepest cooling at 17:00 (1,190 MW per C)
+           relative to the hour's mean load: heating largest at 5:00 (4.50% per C), smallest at 15:00; cooling largest at 17:00 (2.29% per C), smallest at 7:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 19:00 (39%, n=1250), mild days 12:00 (76%, n=780), hot days (5 C above the cooling breakpoint) 12:00 (69%, n=89)
+  Spain    steepest heating at 19:00 (632 MW per C), steepest cooling at 18:00 (947 MW per C)
+           relative to the hour's mean load: heating largest at 19:00 (2.08% per C), smallest at 3:00; cooling largest at 17:00 (3.25% per C), smallest at 8:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 20:00 (68%, n=913), mild days 21:00 (37%, n=541), hot days (5 C above the cooling breakpoint) 13:00 (45%, n=580)
+  Italy    steepest heating at 18:00 (535 MW per C), steepest cooling at 17:00 (1,321 MW per C)
+           relative to the hour's mean load: heating largest at 18:00 (1.43% per C), smallest at 2:00; cooling largest at 17:00 (3.58% per C), smallest at 8:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 19:00 (35%, n=994), mild days 9:00 (30%, n=744), hot days (5 C above the cooling breakpoint) 16:00 (37%, n=393)
+  Germany  steepest heating at 23:00 (545 MW per C), steepest cooling at 17:00 (516 MW per C)
+           relative to the hour's mean load: heating largest at 3:00 (1.19% per C), smallest at 11:00; cooling largest at 16:00 (0.86% per C), smallest at 6:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 11:00 (38%, n=1748), mild days 11:00 (76%, n=852), hot days (5 C above the cooling breakpoint) 11:00 (74%, n=31)
+  ERCOT    steepest heating at 7:00 (1,891 MW per C), steepest cooling at 15:00 (2,918 MW per C)
+           relative to the hour's mean load: heating largest at 5:00 (4.53% per C), smallest at 15:00; cooling largest at 15:00 (5.54% per C), smallest at 7:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 7:00 (48%, n=197), mild days 18:00 (26%, n=823), hot days (5 C above the cooling breakpoint) 16:00 (63%, n=1438)
+  PJM      steepest heating at 7:00 (2,128 MW per C), steepest cooling at 16:00 (5,978 MW per C)
+           relative to the hour's mean load: heating largest at 4:00 (2.53% per C), smallest at 15:00; cooling largest at 16:00 (6.00% per C), smallest at 7:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 18:00 (38%, n=1001), mild days 19:00 (30%, n=595), hot days (5 C above the cooling breakpoint) 17:00 (55%, n=862)
+  CAISO    steepest heating at 21:00 (443 MW per C), steepest cooling at 16:00 (2,202 MW per C)
+           relative to the hour's mean load: heating largest at 7:00 (1.77% per C), smallest at 15:00; cooling largest at 16:00 (8.01% per C), smallest at 6:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 19:00 (46%, n=59), mild days 20:00 (28%, n=787), hot days (5 C above the cooling breakpoint) 17:00 (36%, n=538)
+  NYISO    steepest heating at 18:00 (265 MW per C), steepest cooling at 16:00 (1,269 MW per C)
+           relative to the hour's mean load: heating largest at 4:00 (1.76% per C), smallest at 15:00; cooling largest at 15:00 (6.60% per C), smallest at 6:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 17:00 (47%, n=914), mild days 20:00 (28%, n=852), hot days (5 C above the cooling breakpoint) 17:00 (49%, n=666)
+  ISO-NE   steepest heating at 7:00 (238 MW per C), steepest cooling at 16:00 (1,110 MW per C)
+           relative to the hour's mean load: heating largest at 4:00 (1.85% per C), smallest at 16:00; cooling largest at 15:00 (7.67% per C), smallest at 7:00
+           most common hour of the daily peak: cold days (5 C below the heating breakpoint) 17:00 (55%, n=1050), mild days 18:00 (34%, n=795), hot days (5 C above the cooling breakpoint) 17:00 (43%, n=471)
+
+====================================================================================================
+Change between 2016-2020 and 2021-2025, breakpoints fixed at the full-period estimates
+====================================================================================================
+  France   heating 1,955 -> 1,961 MW per C (difference -146 to 202); cooling 471 -> 700 (difference -116 to 600); median peak 56.4 -> 52.9 GW
+  Spain    heating 550 -> 599 MW per C (difference -30 to 119); cooling 674 -> 658 (difference -123 to 90); median peak 32.9 -> 31.2 GW
+  Italy    heating 418 -> 509 MW per C (difference -31 to 234); cooling 889 -> 969 (difference -221 to 429); median peak 40.7 -> 38.9 GW
+  Germany  heating 328 -> 448 MW per C (difference 28 to 237); cooling 259 -> 215 (difference -350 to 258); median peak 68.1 -> 62.9 GW
+  ERCOT    heating 1,509 -> 1,573 MW per C (difference -67 to 169); cooling 2,659 -> 2,897 (difference 107 to 329); median peak 47.6 -> 57.1 GW
+  PJM      heating 1,917 -> 1,970 MW per C (difference -58 to 154); cooling 5,454 -> 5,690 (difference 36 to 426); median peak 100.4 -> 101.5 GW
+  CAISO    heating 396 -> 341 MW per C (difference -245 to 127); cooling 1,786 -> 1,982 (difference 20 to 381); median peak 29.0 -> 28.0 GW
+  NYISO    heating 246 -> 280 MW per C (difference 11 to 59); cooling 1,190 -> 1,176 (difference -59 to 44); median peak 19.9 -> 19.3 GW
+  ISO-NE   heating 214 -> 239 MW per C (difference 1 to 48); cooling 957 -> 1,012 (difference -1 to 113); median peak 15.8 -> 15.4 GW
+
+====================================================================================================
+Out of sample: fitted to 2016-2023, predicting 2024-2025
+====================================================================================================
+  France   730 test days: mean absolute error 3.81% of the peak; share of days at or below the fitted 0.9 quantile 87.7%, on the coldest and hottest 5% of test days 82.4% (n=74)
+           in the training years 90.4% at or below it; median daily peak 51.7 GW in 2023, 52.1 GW in 2024-2025 (0.8%); mean error of the fit 0.63%
+  Spain    729 test days: mean absolute error 4.27% of the peak; share of days at or below the fitted 0.9 quantile 60.6%, on the coldest and hottest 5% of test days 68.9% (n=74)
+           in the training years 90.4% at or below it; median daily peak 30.5 GW in 2023, 31.4 GW in 2024-2025 (2.9%); mean error of the fit 3.55%
+  Italy    731 test days: mean absolute error 4.26% of the peak; share of days at or below the fitted 0.9 quantile 86.2%, on the coldest and hottest 5% of test days 94.6% (n=74)
+           in the training years 90.2% at or below it; median daily peak 38.8 GW in 2023, 38.3 GW in 2024-2025 (-1.2%); mean error of the fit -0.11%
+  Germany  731 test days: mean absolute error 3.61% of the peak; share of days at or below the fitted 0.9 quantile 79.1%, on the coldest and hottest 5% of test days 75.7% (n=74)
+           in the training years 90.3% at or below it; median daily peak 60.9 GW in 2023, 61.3 GW in 2024-2025 (0.6%); mean error of the fit 0.67%
+  ERCOT    730 test days: mean absolute error 7.35% of the peak; share of days at or below the fitted 0.9 quantile 36.6%, on the coldest and hottest 5% of test days 18.9% (n=74)
+           in the training years 90.3% at or below it; median daily peak 54.6 GW in 2023, 62.5 GW in 2024-2025 (14.4%); mean error of the fit 6.75%
+  PJM      731 test days: mean absolute error 3.72% of the peak; share of days at or below the fitted 0.9 quantile 63.5%, on the coldest and hottest 5% of test days 50.0% (n=74)
+           in the training years 90.4% at or below it; median daily peak 97.3 GW in 2023, 103.4 GW in 2024-2025 (6.3%); mean error of the fit 2.60%
+  CAISO    730 test days: mean absolute error 4.26% of the peak; share of days at or below the fitted 0.9 quantile 83.7%, on the coldest and hottest 5% of test days 95.9% (n=74)
+           in the training years 90.3% at or below it; median daily peak 27.9 GW in 2023, 27.9 GW in 2024-2025 (-0.2%); mean error of the fit -0.02%
+  NYISO    731 test days: mean absolute error 3.09% of the peak; share of days at or below the fitted 0.9 quantile 76.7%, on the coldest and hottest 5% of test days 63.5% (n=74)
+           in the training years 90.3% at or below it; median daily peak 18.8 GW in 2023, 19.3 GW in 2024-2025 (2.3%); mean error of the fit 0.99%
+  ISO-NE   731 test days: mean absolute error 3.67% of the peak; share of days at or below the fitted 0.9 quantile 72.9%, on the coldest and hottest 5% of test days 51.4% (n=74)
+           in the training years 90.3% at or below it; median daily peak 15.1 GW in 2023, 15.3 GW in 2024-2025 (1.4%); mean error of the fit 1.50%

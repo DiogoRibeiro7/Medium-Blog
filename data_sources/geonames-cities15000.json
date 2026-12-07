@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "dataset": "geonames-cities15000",
+ "layer": "external",
+ "repository": "DiogoRibeiro7/data",
+ "commit": null,
+ "record": "external/geonames-cities/metadata.yaml",
+ "folder": "peak-demand-temperature",
+ "target": "peak-demand-temperature/.cache",
+ "retrieved": "2026-12-07",
+ "note": "GeoNames cities15000 (places of 15,000 people or more) as downloaded on 7 December 2026 on a GitHub runner. GeoNames rebuilds the file every day under the same URL, so the live URL will not serve these bytes for long: the data registry stores them as geonames-cities15000-2026-12-07, acquired from this pin, and peak-demand-temperature reads that stored copy.",
+ "consumers": [
+  "peak-demand-temperature/fetch.py"
+ ],
+ "files": [
+  {
+   "path": "geonames/cities15000-2026-12-07.zip",
+   "url": "https://download.geonames.org/export/dump/cities15000.zip",
+   "bytes": 3370550,
+   "sha256": "d483f21b7dc62e24ff6b8688652c83eb4f3027b601813dba41ed012356ff7fff",
+   "source": "GeoNames, cities15000, 7 December 2026, CC BY 4.0"
+  }
+ ]
+}
