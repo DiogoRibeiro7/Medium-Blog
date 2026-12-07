@@ -46,3 +46,11 @@ pipeline-time-correctness/part8/results/
 
 # Disposable checkout of the pinned research data platform runtime
 /.dpl-runtime/
+
+# Disposable LaTeX build intermediates for the archived manuscript
+/statistical-evidence-and-decisions/paper/main.aux
+/statistical-evidence-and-decisions/paper/main.fdb_latexmk
+/statistical-evidence-and-decisions/paper/main.fls
+/statistical-evidence-and-decisions/paper/main.log
+/statistical-evidence-and-decisions/paper/main.out
+/statistical-evidence-and-decisions/paper/main.synctex.gz
