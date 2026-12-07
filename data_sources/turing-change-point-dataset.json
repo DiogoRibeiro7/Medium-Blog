@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "dataset": "turing-change-point-dataset",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "c4e414a80614a97daf97670422ae1a1aa391e1cb",
+  "record": "external/turing-change-point-dataset/metadata.yaml",
+  "folder": "changepoint-penalty-tcpd",
+  "target": "changepoint-penalty-tcpd/.cache",
+  "retrieved": "2026-12-06",
+  "note": "Human annotations and the 27 real-world series that the Turing Change Point Dataset repository distributes itself, read from commit e8f19a3 of alan-turing-institute/TCPD. Licences are set series by series, see each series' README there.",
+  "files": [
+    {
+      "path": "annotations.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/annotations.json",
+      "bytes": 7268,
+      "sha256": "532bedc29837086a024cf680213afaa832ecdf3d6b1763ae9ad89181fd85227d"
+    },
+    {
+      "path": "datasets/bank/bank.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/bank/bank.json",
+      "bytes": 18004,
+      "sha256": "e00567946a10dfae6f118dc22f2290dd7065cf40c093e4e61853201999537676"
+    },
+    {
+      "path": "datasets/brent_spot/brent_spot.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/brent_spot/brent_spot.json",
+      "bytes": 18192,
+      "sha256": "42d54b2793bd38bf22461422edabf5db83065306959c4fe3d9e0dc2658c09672"
+    },
+    {
+      "path": "datasets/businv/businv.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/businv/businv.json",
+      "bytes": 11648,
+      "sha256": "6184899278eac04b79cce34db7a4d555ae6d68306e6061d6831bf84866246fad"
+    },
+    {
+      "path": "datasets/centralia/centralia.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/centralia/centralia.json",
+      "bytes": 674,
+      "sha256": "420579f393ad4213a51c1a750c6da57ddc10be929380b26ed56719623f8bbe18"
+    },
+    {
+      "path": "datasets/children_per_woman/children_per_woman.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/children_per_woman/children_per_woman.json",
+      "bytes": 8835,
+      "sha256": "2400bb7ebe59f8a16ae47d6802a097ed0ea94be2fd42cdd33e01e9a82cb96367"
+    },
+    {
+      "path": "datasets/co2_canada/co2_canada.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/co2_canada/co2_canada.json",
+      "bytes": 6508,
+      "sha256": "7caa7401c17a0d7359033854a3b47146d5927f39365e2675c69a4765649876ef"
+    },
+    {
+      "path": "datasets/construction/construction.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/construction/construction.json",
+      "bytes": 10710,
+      "sha256": "c1da31f779e2fb6d99b4b2a2260c1bf0aa0fe4cbf57da0ab84e777df5d411a53"
+    },
+    {
+      "path": "datasets/debt_ireland/debt_ireland.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/debt_ireland/debt_ireland.json",
+      "bytes": 953,
+      "sha256": "25e873421f4346b8c7c7abf1453bf540858f9c73941d1d6e251ffef473d43314"
+    },
+    {
+      "path": "datasets/gdp_argentina/gdp_argentina.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/gdp_argentina/gdp_argentina.json",
+      "bytes": 2552,
+      "sha256": "f1d341fd4a94cdc5420cdd2e0b18c72f71dc656af72f57632d88bfb5b3270987"
+    },
+    {
+      "path": "datasets/gdp_croatia/gdp_croatia.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/gdp_croatia/gdp_croatia.json",
+      "bytes": 1112,
+      "sha256": "95f183f7a8470581d1d3a19f5ee3bdc3b2bed7c0021377b3fa91783f28adbb2d"
+    },
+    {
+      "path": "datasets/gdp_iran/gdp_iran.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/gdp_iran/gdp_iran.json",
+      "bytes": 2678,
+      "sha256": "c3cd3409aeaed76242f90e43d1c152de9bdb6bdf3887c87ddffa8eedd3ae9369"
+    },
+    {
+      "path": "datasets/gdp_japan/gdp_japan.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/gdp_japan/gdp_japan.json",
+      "bytes": 2480,
+      "sha256": "bdfad153aac7ba895f9049271eca56ee1cf64059b9108447def3cc0cd2af5f9a"
+    },
+    {
+      "path": "datasets/global_co2/global_co2.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/global_co2/global_co2.json",
+      "bytes": 5016,
+      "sha256": "5dbca226c7c5d9079893f719eee5952e9e262a7c0623b212f2b7eb7e213d13b2"
+    },
+    {
+      "path": "datasets/homeruns/homeruns.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/homeruns/homeruns.json",
+      "bytes": 3516,
+      "sha256": "ab91df278d1a1682a2449cb6c4d914b7fa0fe6c45ff9ccc54f3a42a0a3941508"
+    },
+    {
+      "path": "datasets/jfk_passengers/jfk_passengers.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/jfk_passengers/jfk_passengers.json",
+      "bytes": 16540,
+      "sha256": "53f5b2495ad7596cb5511e9f0470db185bcda0a798c68565150c7be1f95edb7b"
+    },
+    {
+      "path": "datasets/lga_passengers/lga_passengers.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/lga_passengers/lga_passengers.json",
+      "bytes": 16546,
+      "sha256": "88fe23ccba28838de840469a76c2a3af49a5e341c8c00c6fc830a1fc530aa98a"
+    },
+    {
+      "path": "datasets/nile/nile.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/nile/nile.json",
+      "bytes": 2979,
+      "sha256": "1d3bd0c3d8b4cbb5d1368aa1128d59631cfc71889f110def34ec42ba91ec9103"
+    },
+    {
+      "path": "datasets/ozone/ozone.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/ozone/ozone.json",
+      "bytes": 1891,
+      "sha256": "9f3981dab7bb4b288ee852dbb1f53ff24d388cb5e926c4542efd2ae8af2036a4"
+    },
+    {
+      "path": "datasets/rail_lines/rail_lines.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/rail_lines/rail_lines.json",
+      "bytes": 1675,
+      "sha256": "628ed2ef53e7123bd98a3d171d34f70404a70c720081036bb2b3cab03f8a9d57"
+    },
+    {
+      "path": "datasets/run_log/run_log.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/run_log/run_log.json",
+      "bytes": 23935,
+      "sha256": "6d70ba6dde16e29609283fe8ebfaf3e03048f0e44493809e4f496bc1b89a6f65"
+    },
+    {
+      "path": "datasets/seatbelts/seatbelts.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/seatbelts/seatbelts.json",
+      "bytes": 6277,
+      "sha256": "aacf93cbd3b41bba6d7fe9855172a0a54b5d2a605ba0998b29e4e6823804a11f"
+    },
+    {
+      "path": "datasets/shanghai_license/shanghai_license.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/shanghai_license/shanghai_license.json",
+      "bytes": 6940,
+      "sha256": "476c83d07f29815b08bde4a8e6bfdb60336f82b5314c9c5930e43c8646f04113"
+    },
+    {
+      "path": "datasets/uk_coal_employ/uk_coal_employ.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/uk_coal_employ/uk_coal_employ.json",
+      "bytes": 3341,
+      "sha256": "88cda80d4e9c1ce534fe6a278c09f4878e48495ecfe1233a99ad6c26b65edcee"
+    },
+    {
+      "path": "datasets/unemployment_nl/unemployment_nl.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/unemployment_nl/unemployment_nl.json",
+      "bytes": 9149,
+      "sha256": "cc4621436e4ed21982eb3ed6cac07bdb41cc37e4f33845cf9bbcf6690c4ff6bb"
+    },
+    {
+      "path": "datasets/us_population/us_population.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/us_population/us_population.json",
+      "bytes": 31972,
+      "sha256": "7c440060003ada87981c252a2b462d2516d3e69c03a09dd85dcd0d08e20cdcf4"
+    },
+    {
+      "path": "datasets/usd_isk/usd_isk.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/usd_isk/usd_isk.json",
+      "bytes": 11946,
+      "sha256": "4946c5cfc5b8de43c3c06676a37cd6e86df2ee953777ac72534522be42ef11a2"
+    },
+    {
+      "path": "datasets/well_log/well_log.json",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/TCPD/e8f19a3635e3b7f1a8aff59ce7f4d9bea17525c0/datasets/well_log/well_log.json",
+      "bytes": 14926,
+      "sha256": "522f44890ebb7a07b0654eb3b50afdfd783cc8883f37d93b127763415005d96e"
+    }
+  ],
+  "consumers": [
+    "changepoint-penalty-tcpd/analysis.py"
+  ]
+}

@@ -1,0 +1,164 @@
+Penalty selection for cost-based change-point detection on the Turing Change Point Dataset
+seed 20261206; 71 penalties c log n, c from 0.1 to 316; margin 5; 200 simulations per noise
+
+== Data: 27 series, length 15 to 816 (median 205), 1 with more than one column, 2 values interpolated in 1 series
+   annotated changes per annotator and series: median 2, mean 2.37, maximum 17; series where some annotator marked none 19, where all did 1
+   no change point at all: F1 0.634, covering 0.540
+   each annotator against the other four: F1 0.828, covering 0.715
+
+== Mean over series by cost, search and penalty (F1, covering, median number of changes)
+   mean-global / exact:
+       AIC   F1 0.664  covering 0.596  changes 3  (c 0.76)
+       HQ    F1 0.652  covering 0.612  changes 2  (c 1.26)
+       BIC   F1 0.650  covering 0.627  changes 2  (c 2.00)
+       MBIC  F1 0.667  covering 0.637  changes 2  (c 3.00)
+       best single penalty for F1: c 8.91, F1 0.681 (covering 0.644, changes 1); for covering: c 6.31, covering 0.655
+       penalty learned on the other 26 series: F1 0.592, covering 0.637; chosen c from 3.16 to 25.12
+       best penalty for each series (oracle): F1 0.841, covering 0.742
+       F1 over the grid: lowest 0.542 (c 0.10), highest 0.681; series below the no-change baseline at BIC 13
+   mean-global / binseg:
+       AIC   F1 0.652  covering 0.593  changes 3  (c 0.76)
+       HQ    F1 0.666  covering 0.621  changes 3  (c 1.26)
+       BIC   F1 0.681  covering 0.636  changes 2  (c 2.00)
+       MBIC  F1 0.689  covering 0.642  changes 1  (c 3.00)
+       best single penalty for F1: c 3.16, F1 0.692 (covering 0.646, changes 1); for covering: c 5.01, covering 0.649
+       penalty learned on the other 26 series: F1 0.625, covering 0.607; chosen c from 2.24 to 14.13
+       best penalty for each series (oracle): F1 0.843, covering 0.744
+       F1 over the grid: lowest 0.551 (c 0.10), highest 0.692; series below the no-change baseline at BIC 11
+   mean-robust / exact:
+       AIC   F1 0.315  covering 0.227  changes 57  (c 0.76)
+       HQ    F1 0.358  covering 0.259  changes 44  (c 1.26)
+       BIC   F1 0.415  covering 0.306  changes 38  (c 2.00)
+       MBIC  F1 0.464  covering 0.352  changes 23  (c 3.00)
+       best single penalty for F1: c 39.81, F1 0.610 (covering 0.491, changes 6); for covering: c 316.23, covering 0.560
+       penalty learned on the other 26 series: F1 0.558, covering 0.560; chosen c from 39.81 to 316.23
+       best penalty for each series (oracle): F1 0.701, covering 0.594
+       F1 over the grid: lowest 0.180 (c 0.10), highest 0.610; series below the no-change baseline at BIC 19
+   mean-robust / binseg:
+       AIC   F1 0.320  covering 0.254  changes 51  (c 0.76)
+       HQ    F1 0.373  covering 0.284  changes 39  (c 1.26)
+       BIC   F1 0.422  covering 0.340  changes 26  (c 2.00)
+       MBIC  F1 0.449  covering 0.363  changes 22  (c 3.00)
+       best single penalty for F1: c 199.53, F1 0.620 (covering 0.552, changes 3); for covering: c 251.19, covering 0.558
+       penalty learned on the other 26 series: F1 0.605, covering 0.541; chosen c from 158.49 to 223.87
+       best penalty for each series (oracle): F1 0.711, covering 0.599
+       F1 over the grid: lowest 0.184 (c 0.10), highest 0.620; series below the no-change baseline at BIC 19
+   mean-longrun / exact:
+       AIC   F1 0.555  covering 0.489  changes 3  (c 0.76)
+       HQ    F1 0.572  covering 0.499  changes 3  (c 1.26)
+       BIC   F1 0.595  covering 0.529  changes 2  (c 2.00)
+       MBIC  F1 0.589  covering 0.529  changes 1  (c 3.00)
+       best single penalty for F1: c 79.43, F1 0.621 (covering 0.542, changes 0); for covering: c 39.81, covering 0.550
+       penalty learned on the other 26 series: F1 0.574, covering 0.501; chosen c from 17.78 to 316.23
+       best penalty for each series (oracle): F1 0.773, covering 0.693
+       F1 over the grid: lowest 0.494 (c 0.10), highest 0.621; series below the no-change baseline at BIC 8
+   mean-longrun / binseg:
+       AIC   F1 0.545  covering 0.512  changes 3  (c 0.76)
+       HQ    F1 0.571  covering 0.520  changes 2  (c 1.26)
+       BIC   F1 0.582  covering 0.532  changes 2  (c 2.00)
+       MBIC  F1 0.592  covering 0.535  changes 1  (c 3.00)
+       best single penalty for F1: c 50.12, F1 0.637 (covering 0.565, changes 0); for covering: c 50.12, covering 0.565
+       penalty learned on the other 26 series: F1 0.594, covering 0.531; chosen c from 7.08 to 63.10
+       best penalty for each series (oracle): F1 0.776, covering 0.693
+       F1 over the grid: lowest 0.497 (c 0.13), highest 0.637; series below the no-change baseline at BIC 9
+   meanvar / exact:
+       AIC   F1 0.282  covering 0.150  changes 63  (c 1.14)
+       HQ    F1 0.364  covering 0.235  changes 37  (c 1.89)
+       BIC   F1 0.471  covering 0.361  changes 14  (c 3.00)
+       MBIC  F1 0.526  covering 0.431  changes 9  (c 4.00)
+       best single penalty for F1: c 31.62, F1 0.670 (covering 0.615, changes 1); for covering: c 39.81, covering 0.622
+       penalty learned on the other 26 series: F1 0.620, covering 0.614; chosen c from 15.85 to 39.81
+       best penalty for each series (oracle): F1 0.827, covering 0.742
+       F1 over the grid: lowest 0.228 (c 0.10), highest 0.670; series below the no-change baseline at BIC 19
+   meanvar / binseg:
+       AIC   F1 0.333  covering 0.245  changes 51  (c 1.14)
+       HQ    F1 0.445  covering 0.349  changes 20  (c 1.89)
+       BIC   F1 0.517  covering 0.416  changes 13  (c 3.00)
+       MBIC  F1 0.534  covering 0.478  changes 7  (c 4.00)
+       best single penalty for F1: c 28.18, F1 0.682 (covering 0.620, changes 1); for covering: c 25.12, covering 0.625
+       penalty learned on the other 26 series: F1 0.665, covering 0.613; chosen c from 25.12 to 28.18
+       best penalty for each series (oracle): F1 0.820, covering 0.738
+       F1 over the grid: lowest 0.242 (c 0.10), highest 0.682; series below the no-change baseline at BIC 16
+
+== Search against penalty: mean change in F1 over series, 95% bootstrap interval
+   mean-global:
+       binary segmentation instead of exact, at BIC       +0.030 (-0.004 to +0.069), mean absolute 0.057
+       binary segmentation instead of exact, at MBIC      +0.022 (+0.000 to +0.050), mean absolute 0.024
+       MBIC instead of BIC, exact search                  +0.016 (-0.029 to +0.064), mean absolute 0.080
+       AIC instead of BIC, exact search                   +0.014 (-0.026 to +0.058), mean absolute 0.070
+       best single penalty instead of BIC, exact search   +0.031 (-0.052 to +0.125), mean absolute 0.166
+       over the whole grid: mean absolute difference between the searches at the same penalty 0.028; mean range of F1 across penalties for one series 0.454
+   mean-robust:
+       binary segmentation instead of exact, at BIC       +0.007 (-0.010 to +0.025), mean absolute 0.029
+       binary segmentation instead of exact, at MBIC      -0.015 (-0.027 to -0.004), mean absolute 0.024
+       MBIC instead of BIC, exact search                  +0.049 (+0.027 to +0.075), mean absolute 0.050
+       AIC instead of BIC, exact search                   -0.101 (-0.159 to -0.063), mean absolute 0.101
+       best single penalty instead of BIC, exact search   +0.195 (+0.121 to +0.267), mean absolute 0.230
+       over the whole grid: mean absolute difference between the searches at the same penalty 0.026; mean range of F1 across penalties for one series 0.522
+   mean-longrun:
+       binary segmentation instead of exact, at BIC       -0.013 (-0.036 to +0.006), mean absolute 0.027
+       binary segmentation instead of exact, at MBIC      +0.003 (-0.015 to +0.022), mean absolute 0.022
+       MBIC instead of BIC, exact search                  -0.006 (-0.038 to +0.022), mean absolute 0.039
+       AIC instead of BIC, exact search                   -0.040 (-0.113 to +0.023), mean absolute 0.103
+       best single penalty instead of BIC, exact search   +0.026 (-0.064 to +0.129), mean absolute 0.160
+       over the whole grid: mean absolute difference between the searches at the same penalty 0.024; mean range of F1 across penalties for one series 0.392
+   meanvar:
+       binary segmentation instead of exact, at BIC       +0.046 (+0.016 to +0.083), mean absolute 0.057
+       binary segmentation instead of exact, at MBIC      +0.008 (-0.028 to +0.047), mean absolute 0.069
+       MBIC instead of BIC, exact search                  +0.055 (+0.026 to +0.085), mean absolute 0.074
+       AIC instead of BIC, exact search                   -0.189 (-0.234 to -0.147), mean absolute 0.189
+       best single penalty instead of BIC, exact search   +0.199 (+0.093 to +0.300), mean absolute 0.290
+       over the whole grid: mean absolute difference between the searches at the same penalty 0.032; mean range of F1 across penalties for one series 0.616
+
+== Why the theory's penalties are too small for these series
+   long-run scale, BIC, exact search, with phi capped at 0.9 / 0.95 / 0.99: F1 0.596 / 0.595 / 0.604
+   whole-series variance over robust noise variance: median 152.0, from 2.2 to 2267744
+   lag-1 autocorrelation of the residuals around the annotators' segmentations: median 0.85, from 0.30 to 1.00, above 0.5 in 25 series
+   mean-robust, exact: best c per series median 84.1 (from 1.33 to 316); Spearman correlation with the residual autocorrelation 0.56 (p 0.002)
+   meanvar, exact: best c per series median 15.8 (from 3.16 to 237); Spearman correlation with the residual autocorrelation 0.63 (p 0.000)
+   mean-global, exact: best c times the variance ratio (the penalty in noise units) median 164.5; Spearman correlation with the residual autocorrelation 0.61 (p 0.001)
+
+== Series by series (meanvar, exact): annotated changes (median), changes at BIC, at the best single penalty, F1 at BIC, best, zero
+   bank                 n  581  annotated   0  BIC  179  best c   2  F1 0.011 0.500 1.000  rho +0.83  ratio  7940.5
+   brent_spot           n  500  annotated   5  BIC   36  best c   3  F1 0.457 0.415 0.315  rho +0.95  ratio   154.2
+   businv               n  330  annotated   3  BIC   31  best c   3  F1 0.221 0.312 0.588  rho +0.98  ratio  1909.2
+   centralia            n   15  annotated   1  BIC    4  best c   0  F1 1.000 0.763 0.763  rho +0.58  ratio     9.0
+   children_per_woman   n  301  annotated   2  BIC   66  best c   3  F1 0.134 0.507 0.507  rho +0.95  ratio 21356.5
+   co2_canada           n  215  annotated   5  BIC   30  best c   3  F1 0.484 0.663 0.361  rho +0.81  ratio  1512.0
+   construction         n  319  annotated   1  BIC   20  best c   1  F1 0.245 0.516 0.696  rho +0.97  ratio    48.8
+   debt_ireland         n   21  annotated   2  BIC    5  best c   0  F1 1.000 0.469 0.469  rho +0.60  ratio   161.1
+   gdp_argentina        n   59  annotated   0  BIC    7  best c   0  F1 0.667 0.824 0.824  rho +0.87  ratio   112.2
+   gdp_croatia          n   24  annotated   1  BIC    6  best c   0  F1 0.444 0.824 0.824  rho +0.90  ratio    72.2
+   gdp_iran             n   58  annotated   2  BIC   10  best c   0  F1 0.503 0.652 0.652  rho +0.96  ratio   139.7
+   gdp_japan            n   58  annotated   0  BIC    8  best c   1  F1 0.364 1.000 0.889  rho +0.97  ratio  1071.1
+   global_co2           n  104  annotated   0  BIC   12  best c   1  F1 0.375 0.929 0.846  rho +0.94  ratio  6969.1
+   homeruns             n  118  annotated   1  BIC   14  best c   1  F1 0.631 0.812 0.659  rho +0.77  ratio    82.8
+   jfk_passengers       n  468  annotated   1  BIC    7  best c   1  F1 0.358 0.776 0.723  rho +0.82  ratio    13.8
+   lga_passengers       n  468  annotated   3  BIC   13  best c   1  F1 0.544 0.561 0.535  rho +0.72  ratio     9.4
+   nile                 n  100  annotated   1  BIC    4  best c   0  F1 0.571 0.824 0.824  rho +0.30  ratio     2.2
+   ozone                n   54  annotated   1  BIC   10  best c   0  F1 0.429 0.723 0.723  rho +0.97  ratio    63.6
+   rail_lines           n   37  annotated   2  BIC    5  best c   0  F1 0.615 0.537 0.537  rho +0.51  ratio   152.0
+   run_log              n  376  annotated   8  BIC   50  best c   8  F1 0.355 0.955 0.446  rho +0.85  ratio 80918.0
+   seatbelts            n  192  annotated   2  BIC    5  best c   0  F1 0.452 0.621 0.621  rho +0.61  ratio     4.3
+   shanghai_license     n  205  annotated   1  BIC   18  best c   1  F1 0.348 0.868 0.636  rho +0.87  ratio  1237.7
+   uk_coal_employ       n  105  annotated   5  BIC   14  best c   1  F1 0.750 0.658 0.513  rho +0.83  ratio  1975.9
+   unemployment_nl      n  214  annotated   3  BIC   20  best c   1  F1 0.486 0.658 0.566  rho +0.81  ratio    91.5
+   us_population        n  816  annotated   0  BIC   68  best c   6  F1 0.056 0.444 0.889  rho +1.00  ratio 2267743.6
+   usd_isk              n  247  annotated   2  BIC   25  best c   1  F1 0.471 0.785 0.489  rho +0.90  ratio   291.9
+   well_log             n  675  annotated   9  BIC   24  best c   2  F1 0.740 0.504 0.237  rho +0.46  ratio    13.1
+
+== Penalty paths of the example series (meanvar, exact): changes and F1 at c log n
+   nile             c 1.0: 28 changes F1 0.129, c 3.2: 3 changes F1 0.667, c 10.0: 1 changes F1 1.000, c 31.6: 0 changes F1 0.824, c 100.0: 0 changes F1 0.824
+                    grid range of each count up to 12: 0 at c 12.59 to 316.23; 1 at c 5.62 to 11.22; 3 at c 3.16 to 5.01; 4 at c 2.82 to 2.82; 8 at c 2.51 to 2.51; 11 at c 2.24 to 2.24; 12 at c 2.00 to 2.00
+   jfk_passengers   c 1.0: 164 changes F1 0.070, c 3.2: 7 changes F1 0.358, c 10.0: 1 changes F1 0.776, c 31.6: 1 changes F1 0.776, c 100.0: 0 changes F1 0.723
+                    grid range of each count up to 12: 0 at c 89.13 to 316.23; 1 at c 8.91 to 79.43; 2 at c 7.94 to 7.94; 3 at c 5.62 to 7.08; 4 at c 4.47 to 5.01; 5 at c 3.55 to 3.98; 7 at c 3.16 to 3.16; 10 at c 2.82 to 2.82
+   well_log         c 1.0: 134 changes F1 0.291, c 3.2: 24 changes F1 0.740, c 10.0: 9 changes F1 0.840, c 31.6: 2 changes F1 0.504, c 100.0: 0 changes F1 0.237
+                    grid range of each count up to 12: 0 at c 50.12 to 316.23; 2 at c 31.62 to 44.67; 3 at c 12.59 to 28.18; 4 at c 11.22 to 11.22; 9 at c 8.91 to 10.00; 11 at c 7.94 to 7.94
+
+== Simulation: 500 points, 5 changes of 1 to 2 noise SDs, mean cost with the robust noise scale, exact search
+   iid   robust noise SD median 1.01: AIC changes 22 F1 0.396; HQ changes 6 F1 0.852; BIC changes 5 F1 0.939; MBIC changes 5 F1 0.936; BIC long-run, estimated changes 5 F1 0.940
+         best c 3.16: F1 0.943, median changes 5; exactly 5 changes most often at c 3.16 (0.955)
+   ar1   robust noise SD median 0.71: AIC changes 66 F1 0.159; HQ changes 37 F1 0.249; BIC changes 20 F1 0.386; MBIC changes 9 F1 0.592; BIC long-run, true phi changes 4 F1 0.735; BIC long-run, estimated changes 4 F1 0.616
+         best c 10.00: F1 0.757, median changes 5; exactly 5 changes most often at c 10.00 (0.580)
+   t3    robust noise SD median 0.73: AIC changes 51 F1 0.211; HQ changes 24 F1 0.391; BIC changes 13 F1 0.596; MBIC changes 9 F1 0.739; BIC long-run, estimated changes 11 F1 0.665
+         best c 5.62: F1 0.841, median changes 7; exactly 5 changes most often at c 10.00 (0.380)

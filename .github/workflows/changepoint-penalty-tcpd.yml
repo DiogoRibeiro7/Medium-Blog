@@ -1,0 +1,66 @@
+name: Reproduce changepoint-penalty-tcpd
+
+on:
+  pull_request:
+    paths:
+      - 'changepoint-penalty-tcpd/**'
+      - 'data_sources/turing-change-point-dataset.json'
+      - '.github/workflows/changepoint-penalty-tcpd.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'changepoint-penalty-tcpd/**'
+      - 'data_sources/turing-change-point-dataset.json'
+      - '.github/workflows/changepoint-penalty-tcpd.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: changepoint-penalty-tcpd
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: changepoint-penalty-tcpd/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the metrics and the searches on small synthetic series
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the study and compare with the committed output
+        run: |
+          python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
+          if ! python check_output.py output.txt "$RUNNER_TEMP/output.txt"; then
+            diff -u output.txt "$RUNNER_TEMP/output.txt" || true
+            echo "::error file=changepoint-penalty-tcpd/output.txt::rerun output differs from the committed output.txt beyond rounding"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_examples fig2_penalty_curves fig3_search_vs_penalty fig4_why fig5_simulation; do
+            test -s "figures/$f.png"
+          done
