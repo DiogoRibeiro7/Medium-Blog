@@ -39,7 +39,7 @@ python -m pytest -q tests
 
 ## Data
 
-`fetch.py` downloads every Eurostat dataset used (all member states in one request each) and is run by
-`.github/workflows/eu-integration-correlated-shocks-data.yml`, which commits the snapshot and
-`data/fetch_log.txt` (URL, status, filter set, SHA-256 of each response). Source: Eurostat, reused under
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/640f313540b6fb991e78ca64050ea9a0082b0a09/.github/workflows/eu-integration-correlated-shocks-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Source: Eurostat, reused under
 Commission Decision 2011/833/EU; the data are not relicensed by the repository's Apache-2.0 licence.
