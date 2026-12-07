@@ -1,0 +1,730 @@
+{
+  "CZE/capital_consumption_real": [
+    "CZE.1.1.0.0.OKCT",
+    "Czech Republic",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd CZK"
+  ],
+  "CZE/capital_real": [
+    "CZE.1.0.0.0.OKND",
+    "Czech Republic",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd CZK"
+  ],
+  "CZE/employment": [
+    "CZE.1.0.0.0.NETD",
+    "Czech Republic",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "CZE/gdp_nominal": [
+    "CZE.1.0.0.0.UVGD",
+    "Czech Republic",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd CZK"
+  ],
+  "CZE/gdp_real": [
+    "CZE.1.1.0.0.OVGD",
+    "Czech Republic",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd CZK"
+  ],
+  "CZE/hours": [
+    "CZE.1.0.0.0.NLHT",
+    "Czech Republic",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "CZE/investment_government_nominal": [
+    "CZE.1.0.0.0.UIGG",
+    "Czech Republic",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd CZK"
+  ],
+  "CZE/investment_nominal": [
+    "CZE.1.0.0.0.UIGT",
+    "Czech Republic",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd CZK"
+  ],
+  "CZE/investment_private_nominal": [
+    "CZE.1.0.0.0.UIGP",
+    "Czech Republic",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd CZK"
+  ],
+  "CZE/investment_real": [
+    "CZE.1.1.0.0.OIGT",
+    "Czech Republic",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd CZK"
+  ],
+  "CZE/machinery_real": [
+    "CZE.1.1.0.0.OIGMA",
+    "Czech Republic",
+    "08 Gross fixed capital formation by type of goods at constant prices",
+    "Gross fixed capital formation at 2020 prices: metal products and machinery ",
+    "Mrd CZK"
+  ],
+  "CZE/pay_real_index": [
+    "CZE.3.1.0.0.RWCDC",
+    "Czech Republic",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "CZE/population": [
+    "CZE.1.0.0.0.NPTD",
+    "Czech Republic",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "CZE/wage_share_pct": [
+    "CZE.1.0.0.0.ALCD0",
+    "Czech Republic",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "CZE/working_age": [
+    "CZE.1.0.0.0.NPAN",
+    "Czech Republic",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ],
+  "DEU/capital_consumption_real": [
+    "DEU.1.1.0.0.OKCT",
+    "Germany",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/capital_real": [
+    "DEU.1.0.0.0.OKND",
+    "Germany",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/employment": [
+    "DEU.1.0.0.0.NETD",
+    "Germany",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "DEU/gdp_nominal": [
+    "DEU.1.0.0.0.UVGD",
+    "Germany",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/gdp_real": [
+    "DEU.1.1.0.0.OVGD",
+    "Germany",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/hours": [
+    "DEU.1.0.0.0.NLHT",
+    "Germany",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "DEU/investment_government_nominal": [
+    "DEU.1.0.0.0.UIGG",
+    "Germany",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/investment_nominal": [
+    "DEU.1.0.0.0.UIGT",
+    "Germany",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/investment_private_nominal": [
+    "DEU.1.0.0.0.UIGP",
+    "Germany",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/investment_real": [
+    "DEU.1.1.0.0.OIGT",
+    "Germany",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/machinery_real": [
+    "DEU.1.1.0.0.OIGMA",
+    "Germany",
+    "08 Gross fixed capital formation by type of goods at constant prices",
+    "Gross fixed capital formation at 2020 prices: metal products and machinery ",
+    "Mrd EURO-DEM"
+  ],
+  "DEU/pay_real_index": [
+    "DEU.3.1.0.0.RWCDC",
+    "Germany (\"linked\")",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "DEU/population": [
+    "DEU.1.0.0.0.NPTD",
+    "Germany",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "DEU/wage_share_pct": [
+    "DEU.1.0.0.0.ALCD0",
+    "Germany",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "DEU/working_age": [
+    "DEU.1.0.0.0.NPAN",
+    "Germany",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ],
+  "ESP/capital_consumption_real": [
+    "ESP.1.1.0.0.OKCT",
+    "Spain",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/capital_real": [
+    "ESP.1.0.0.0.OKND",
+    "Spain",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/employment": [
+    "ESP.1.0.0.0.NETD",
+    "Spain",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "ESP/gdp_nominal": [
+    "ESP.1.0.0.0.UVGD",
+    "Spain",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/gdp_real": [
+    "ESP.1.1.0.0.OVGD",
+    "Spain",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/hours": [
+    "ESP.1.0.0.0.NLHT",
+    "Spain",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "ESP/investment_government_nominal": [
+    "ESP.1.0.0.0.UIGG",
+    "Spain",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/investment_nominal": [
+    "ESP.1.0.0.0.UIGT",
+    "Spain",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/investment_private_nominal": [
+    "ESP.1.0.0.0.UIGP",
+    "Spain",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/investment_real": [
+    "ESP.1.1.0.0.OIGT",
+    "Spain",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/machinery_real": [
+    "ESP.1.1.0.0.OIGMA",
+    "Spain",
+    "08 Gross fixed capital formation by type of goods at constant prices",
+    "Gross fixed capital formation at 2020 prices: metal products and machinery ",
+    "Mrd EURO-ESP"
+  ],
+  "ESP/pay_real_index": [
+    "ESP.3.1.0.0.RWCDC",
+    "Spain",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "ESP/population": [
+    "ESP.1.0.0.0.NPTD",
+    "Spain",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "ESP/wage_share_pct": [
+    "ESP.1.0.0.0.ALCD0",
+    "Spain",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "ESP/working_age": [
+    "ESP.1.0.0.0.NPAN",
+    "Spain",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ],
+  "JPN/capital_consumption_real": [
+    "JPN.1.1.0.0.OKCT",
+    "Japan",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd JPY"
+  ],
+  "JPN/capital_real": [
+    "JPN.1.0.0.0.OKND",
+    "Japan",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd JPY"
+  ],
+  "JPN/employment": [
+    "JPN.1.0.0.0.NETD",
+    "Japan",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "JPN/gdp_nominal": [
+    "JPN.1.0.0.0.UVGD",
+    "Japan",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd JPY"
+  ],
+  "JPN/gdp_real": [
+    "JPN.1.1.0.0.OVGD",
+    "Japan",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd JPY"
+  ],
+  "JPN/hours": [
+    "JPN.1.0.0.0.NLHT",
+    "Japan",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "JPN/investment_government_nominal": [
+    "JPN.1.0.0.0.UIGG",
+    "Japan",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd JPY"
+  ],
+  "JPN/investment_nominal": [
+    "JPN.1.0.0.0.UIGT",
+    "Japan",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd JPY"
+  ],
+  "JPN/investment_private_nominal": [
+    "JPN.1.0.0.0.UIGP",
+    "Japan",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd JPY"
+  ],
+  "JPN/investment_real": [
+    "JPN.1.1.0.0.OIGT",
+    "Japan",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd JPY"
+  ],
+  "JPN/machinery_real": [
+    "JPN.1.1.0.0.OIGMA",
+    "Japan",
+    "08 Gross fixed capital formation by type of goods at constant prices",
+    "Gross fixed capital formation at 2020 prices: metal products and machinery ",
+    "Mrd JPY"
+  ],
+  "JPN/pay_real_index": [
+    "JPN.3.1.0.0.RWCDC",
+    "Japan",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "JPN/population": [
+    "JPN.1.0.0.0.NPTD",
+    "Japan",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "JPN/wage_share_pct": [
+    "JPN.1.0.0.0.ALCD0",
+    "Japan",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "JPN/working_age": [
+    "JPN.1.0.0.0.NPAN",
+    "Japan",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ],
+  "POL/capital_consumption_real": [
+    "POL.1.1.0.0.OKCT",
+    "Poland",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd PLN"
+  ],
+  "POL/capital_real": [
+    "POL.1.0.0.0.OKND",
+    "Poland",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd PLN"
+  ],
+  "POL/employment": [
+    "POL.1.0.0.0.NETD",
+    "Poland",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "POL/gdp_nominal": [
+    "POL.1.0.0.0.UVGD",
+    "Poland",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd PLN"
+  ],
+  "POL/gdp_real": [
+    "POL.1.1.0.0.OVGD",
+    "Poland",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd PLN"
+  ],
+  "POL/hours": [
+    "POL.1.0.0.0.NLHT",
+    "Poland",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "POL/investment_government_nominal": [
+    "POL.1.0.0.0.UIGG",
+    "Poland",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd PLN"
+  ],
+  "POL/investment_nominal": [
+    "POL.1.0.0.0.UIGT",
+    "Poland",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd PLN"
+  ],
+  "POL/investment_private_nominal": [
+    "POL.1.0.0.0.UIGP",
+    "Poland",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd PLN"
+  ],
+  "POL/investment_real": [
+    "POL.1.1.0.0.OIGT",
+    "Poland",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd PLN"
+  ],
+  "POL/machinery_real": [
+    "POL.1.1.0.0.OIGMA",
+    "Poland",
+    "08 Gross fixed capital formation by type of goods at constant prices",
+    "Gross fixed capital formation at 2020 prices: metal products and machinery ",
+    "Mrd PLN"
+  ],
+  "POL/pay_real_index": [
+    "POL.3.1.0.0.RWCDC",
+    "Poland",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "POL/population": [
+    "POL.1.0.0.0.NPTD",
+    "Poland",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "POL/wage_share_pct": [
+    "POL.1.0.0.0.ALCD0",
+    "Poland",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "POL/working_age": [
+    "POL.1.0.0.0.NPAN",
+    "Poland",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ],
+  "PRT/capital_consumption_real": [
+    "PRT.1.1.0.0.OKCT",
+    "Portugal",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/capital_real": [
+    "PRT.1.0.0.0.OKND",
+    "Portugal",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/employment": [
+    "PRT.1.0.0.0.NETD",
+    "Portugal",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "PRT/gdp_nominal": [
+    "PRT.1.0.0.0.UVGD",
+    "Portugal",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/gdp_real": [
+    "PRT.1.1.0.0.OVGD",
+    "Portugal",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/hours": [
+    "PRT.1.0.0.0.NLHT",
+    "Portugal",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "PRT/investment_government_nominal": [
+    "PRT.1.0.0.0.UIGG",
+    "Portugal",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/investment_nominal": [
+    "PRT.1.0.0.0.UIGT",
+    "Portugal",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/investment_private_nominal": [
+    "PRT.1.0.0.0.UIGP",
+    "Portugal",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/investment_real": [
+    "PRT.1.1.0.0.OIGT",
+    "Portugal",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/machinery_real": [
+    "PRT.1.1.0.0.OIGMA",
+    "Portugal",
+    "08 Gross fixed capital formation by type of goods at constant prices",
+    "Gross fixed capital formation at 2020 prices: metal products and machinery ",
+    "Mrd EURO-PTE"
+  ],
+  "PRT/pay_real_index": [
+    "PRT.3.1.0.0.RWCDC",
+    "Portugal",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "PRT/population": [
+    "PRT.1.0.0.0.NPTD",
+    "Portugal",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "PRT/wage_share_pct": [
+    "PRT.1.0.0.0.ALCD0",
+    "Portugal",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "PRT/working_age": [
+    "PRT.1.0.0.0.NPAN",
+    "Portugal",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ],
+  "USA/capital_consumption_real": [
+    "USA.1.1.0.0.OKCT",
+    "United States",
+    "05 Consumption of fixed capital, total economy",
+    "Capital consumption at 2020 prices: total economy ",
+    "Mrd USD"
+  ],
+  "USA/capital_real": [
+    "USA.1.0.0.0.OKND",
+    "United States",
+    "01 Net capital stock at constant prices, total economy",
+    "Net capital stock at 2020 prices: total economy ",
+    "Mrd USD"
+  ],
+  "USA/employment": [
+    "USA.1.0.0.0.NETD",
+    "United States",
+    "04 Employment, persons (national accounts)",
+    "Employment, persons: all domestic industries (National accounts) ",
+    "1000 persons"
+  ],
+  "USA/gdp_nominal": [
+    "USA.1.0.0.0.UVGD",
+    "United States",
+    "01 Gross domestic product",
+    "Gross domestic product at current prices ",
+    "Mrd USD"
+  ],
+  "USA/gdp_real": [
+    "USA.1.1.0.0.OVGD",
+    "United States",
+    "01 Gross domestic product",
+    "Gross domestic product at 2020 reference levels ",
+    "Mrd USD"
+  ],
+  "USA/hours": [
+    "USA.1.0.0.0.NLHT",
+    "United States",
+    "04 Gross domestic product per hour worked",
+    "Total annual hours worked: total economy ",
+    "(millions)"
+  ],
+  "USA/investment_government_nominal": [
+    "USA.1.0.0.0.UIGG",
+    "United States",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: general government ",
+    "Mrd USD"
+  ],
+  "USA/investment_nominal": [
+    "USA.1.0.0.0.UIGT",
+    "United States",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at current prices: total economy ",
+    "Mrd USD"
+  ],
+  "USA/investment_private_nominal": [
+    "USA.1.0.0.0.UIGP",
+    "United States",
+    "02 Gross fixed capital formation at current prices, sectors",
+    "Gross fixed capital formation at current prices: private sector ",
+    "Mrd USD"
+  ],
+  "USA/investment_real": [
+    "USA.1.1.0.0.OIGT",
+    "United States",
+    "01 Gross fixed capital formation, total economy and sectors",
+    "Gross fixed capital formation at 2020 prices: total economy ",
+    "Mrd USD"
+  ],
+  "USA/pay_real_index": [
+    "USA.3.1.0.0.RWCDC",
+    "United States",
+    "05 Real compensation per employee, total economy",
+    "Real compensation per employee deflator private consumption: total economy ",
+    "(National currency: 2020 = 100)"
+  ],
+  "USA/population": [
+    "USA.1.0.0.0.NPTD",
+    "United States",
+    "01 Population",
+    "Total population (National accounts) ",
+    "1000 persons"
+  ],
+  "USA/wage_share_pct": [
+    "USA.1.0.0.0.ALCD0",
+    "United States",
+    "06 Adjusted wage share",
+    "Adjusted wage share: total economy: as percentage of GDP at current prices (Compensation per employee as percentage of GDP at market prices per person employed.) ",
+    "Percentage of GDP"
+  ],
+  "USA/working_age": [
+    "USA.1.0.0.0.NPAN",
+    "United States",
+    "01 Population",
+    "Population: 15 to 64 years ",
+    "1000 persons"
+  ]
+}

@@ -1,0 +1,110 @@
+INNOVATION INPUTS AND PATENT ACTIVITY — DESCRIPTIVE EVIDENCE
+WDI source 2 (2026-11-11), OECD MSTI v1.3 (retrieved 2026-12-07).
+Patent counts normalized by existing WDI population; no new acquisition.
+
+1. OECD R&D intensity (% GDP), business-performed share (%) and flags
+country year GERD BERD BERD_share GERD_flags BERD_flags
+PRT 2000 0.72 0.20 27.80 E E
+PRT 2007 1.12 0.58 51.24 - -
+PRT 2013 1.32 0.63 47.51 - -
+PRT 2019 1.39 0.73 52.49 - -
+PRT 2023 1.68 1.05 62.62 - -
+PRT 2024 1.73 1.09 62.98 P P
+POL 2000 0.64 0.23 36.09 - -
+POL 2007 0.56 0.17 30.36 - -
+POL 2013 0.88 0.38 43.62 - -
+POL 2019 1.31 0.82 62.84 - -
+POL 2023 1.56 1.00 64.55 - -
+POL 2024 1.41 0.89 63.30 P P
+CZE 2000 1.10 0.66 59.96 - -
+CZE 2007 1.30 0.75 57.65 - -
+CZE 2013 1.87 1.00 53.32 - -
+CZE 2019 1.90 1.17 61.64 - -
+CZE 2023 1.82 1.18 64.71 - -
+CZE 2024 1.82 1.18 64.71 P P
+ESP 2000 0.88 0.47 53.66 - -
+ESP 2007 1.24 0.69 55.87 - -
+ESP 2013 1.27 0.67 53.08 - -
+ESP 2019 1.24 0.70 56.13 - -
+ESP 2023 1.49 0.84 56.37 P P
+ESP 2024 1.50 0.84 55.75 P P
+DEU 2000 2.39 1.67 70.04 - -
+DEU 2007 2.42 1.69 69.97 - -
+DEU 2013 2.78 1.87 67.18 - -
+DEU 2019 3.11 2.14 68.92 - -
+DEU 2023 3.13 2.14 68.49 P P
+DEU 2024 3.13 2.14 68.24 P P
+JPN 2000 2.86 2.03 70.96 - -
+JPN 2007 3.29 2.56 77.89 - -
+JPN 2013 3.28 2.49 76.09 B -
+JPN 2019 3.22 2.55 79.15 - -
+JPN 2023 3.44 2.72 79.14 - -
+JPN 2024 3.62 2.86 78.91 E E
+USA 2000 2.62 1.95 74.46 D D
+USA 2007 2.62 1.86 71.14 D D
+USA 2013 2.70 1.91 70.87 D D
+USA 2019 3.14 2.36 75.10 D -
+USA 2023 3.42 2.66 77.64 B|D B|P
+USA 2024 3.44 2.67 77.44 D|E E
+
+2. WDI researchers and resident applications per million (common years)
+country year researchers resident_applications resident_per_million nonresident_per_million
+PRT 2000 1633.8 81.0 7.9 6.3
+PRT 2019 4859.2 703.0 68.3 10.1
+PRT 2022 5686.7 697.0 66.8 4.6
+PRT 2023 5983.3 719.0 68.0 3.9
+PRT 2024 NA 743.0 69.5 5.0
+POL 2000 1442.0 2404.0 62.8 128.0
+POL 2019 3159.1 3887.0 102.4 3.0
+POL 2022 3721.1 3240.0 88.0 2.3
+POL 2023 3675.1 3946.0 107.6 3.2
+POL 2024 NA 3363.0 92.0 2.5
+CZE 2000 1352.2 555.0 54.1 427.5
+CZE 2019 4027.6 765.0 71.7 4.5
+CZE 2022 4696.7 505.0 47.3 4.3
+CZE 2023 4504.6 465.0 42.8 3.8
+CZE 2024 NA 463.0 42.5 3.5
+ESP 2000 1874.1 2710.0 66.8 11.9
+ESP 2019 3048.2 1288.0 27.3 3.4
+ESP 2022 3387.5 1150.0 24.1 3.5
+ESP 2023 3653.8 1149.0 23.8 6.3
+ESP 2024 NA 1160.0 23.7 2.7
+DEU 2000 3154.5 51736.0 629.3 126.6
+DEU 2019 5398.6 46632.0 561.2 250.3
+DEU 2022 5801.6 37199.0 447.2 240.6
+DEU 2023 5926.1 38489.0 462.1 242.2
+DEU 2024 NA 40085.0 480.0 229.6
+JPN 2000 5102.4 387364.0 3053.9 390.3
+JPN 2019 5376.1 245372.0 1937.7 494.3
+JPN 2022 5629.8 218813.0 1748.8 565.2
+JPN 2023 5608.6 228936.0 1838.6 571.8
+JPN 2024 NA 237169.0 1913.0 562.1
+USA 2000 3556.4 151764.0 537.9 431.4
+USA 2019 4367.2 302986.0 917.5 965.2
+USA 2022 4937.5 273691.0 819.4 954.4
+USA 2023 NA 278446.0 826.9 949.6
+USA 2024 NA 270295.0 795.0 979.1
+
+3. OECD minus WDI GERD, matching observed country-years (percentage points)
+country n mean_signed mean_absolute max_absolute
+PRT 28 -0.0005 0.0005 0.0152
+POL 28 0.0000 0.0000 0.0000
+CZE 28 -0.0004 0.0004 0.0098
+ESP 28 -0.0001 0.0001 0.0023
+DEU 28 -0.0021 0.0026 0.0274
+JPN 28 -0.0000 0.0000 0.0000
+USA 28 -0.0013 0.0013 0.0237
+
+4. Coverage (non-null / 210 country-years)
+wdi_gerd: 196/210
+researchers_per_million: 195/210
+resident_applications: 210/210
+nonresident_applications: 210/210
+oecd_gerd: 210/210
+oecd_berd: 210/210
+
+GERD and BERD include provisional, estimated, break and definition flags.
+BERD is business-performed, not business-financed R&D.
+Patents reflect filing systems and residence; counts are not quality, output value,
+unique inventions, or evidence of research commercialisation efficiency.
+Source: OECD MSTI (joint OECD/Eurostat collection); World Bank WDI (UIS and WIPO).

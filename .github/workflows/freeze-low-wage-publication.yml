@@ -1,0 +1,55 @@
+name: Preserve reviewed low-wage publication evidence
+
+# One-time transfer of a reviewed, immutable artifact into the publication PR.
+# This deliberately never writes to main and never acquires provider data.
+on:
+  push:
+    branches:
+      - research/low-wage-trap-publication
+    paths:
+      - '.github/workflows/freeze-low-wage-publication.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: low-wage-publication-freeze
+  cancel-in-progress: false
+
+jobs:
+  freeze:
+    if: github.repository == 'DiogoRibeiro7/Medium-Blog' && github.ref == 'refs/heads/research/low-wage-trap-publication'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test snapshot transfer
+        run: python -m unittest discover -s portugal-low-wage-trap/tests -p test_publication_snapshot.py -v
+      - name: Fetch exact reviewed artifact and validate its bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16085071618/zip" \
+            --output "$RUNNER_TEMP/reviewed-evidence.zip"
+          python portugal-low-wage-trap/publication_snapshot.py --archive "$RUNNER_TEMP/reviewed-evidence.zip"
+      - name: Commit only reviewed outputs to the publication branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- portugal-low-wage-trap/results portugal-low-wage-trap/publication_figures portugal-low-wage-trap/print_figures
+          git diff --cached --stat
+          if git diff --cached --quiet; then
+            echo "Reviewed snapshot is already present."
+            exit 0
+          fi
+          git commit -m "Preserve exact reviewed publication evidence from run 47875385916"
+          git push origin HEAD:refs/heads/research/low-wage-trap-publication
