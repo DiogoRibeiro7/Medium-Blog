@@ -57,4 +57,4 @@ Computational reproduction and scientific validity are separate questions. The f
 4. **References and provenance:** complete outstanding source-ledger and bibliography metadata checks, without assuming that a reproduced numerical result independently validates its cited source.
 5. **Automation:** consider a CI job for the fast checker and an optional scheduled full recomputation with a measured runtime budget; the present audit was run manually.
 
-The nine preliminary numerical and manuscript-to-results audits are preserved verbatim in [NUMERICAL_AUDIT_HISTORY.md](NUMERICAL_AUDIT_HISTORY.md), with immutable links to their original files. Claim-evidence audits elsewhere in this directory remain complementary to this numerical verification record.
+The nine preliminary numerical and manuscript-to-results audits are preserved verbatim in [NUMERICAL_AUDIT_HISTORY.md](NUMERICAL_AUDIT_HISTORY.md), with immutable links to their original files. The [selected claims-to-evidence audit](CLAIM_EVIDENCE_AUDIT.md) covers Parts 1–20 and remains complementary to this numerical verification record.
