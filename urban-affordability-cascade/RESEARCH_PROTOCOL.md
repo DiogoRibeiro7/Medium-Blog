@@ -572,6 +572,10 @@ without additional defensible data and research design.
    route applies. Do not submit without the researcher's approval.
 2. Request 2019 origin municipality × 2021 AMP destination municipality,
    with all non-AMP Portuguese origins safely aggregated into one category.
+   If a named 18-origin table cannot be released, ask about the separately
+   specified 3-origin-group × 17-destination alternative in
+   [OD_GROUPED_FALLBACK.md](OD_GROUPED_FALLBACK.md). This fallback can
+   identify aggregate Porto↔other-AMP exchange, but not individual pairs.
 3. Require official geographic version, universe, count status, privacy
    treatment, reference dates, citation, license, and source bytes/checksum.
 4. Validate complete scope and Porto/AMP totals. If suppressed, keep residual
