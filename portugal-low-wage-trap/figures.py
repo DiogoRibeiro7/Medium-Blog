@@ -159,7 +159,8 @@ def industries(sectors: a.Panel) -> None:
         ax.set(title=NAMES[geo], xlabel="Cumulative change, %")
         ax.grid(axis="x", alpha=0.22)
         ax.set_axisbelow(True)
-        ax.legend(frameon=False, loc="lower right")
+        # Place the legend outside the bars, including the long Polish support bar.
+        ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2)
     # Use the same horizontal scale to preserve the cross-country contrast.
     xmin = min(ax.get_xlim()[0] for ax in axes)
     xmax = max(ax.get_xlim()[1] for ax in axes)
