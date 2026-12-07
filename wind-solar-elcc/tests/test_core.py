@@ -119,12 +119,13 @@ class DemandTest(unittest.TestCase):
         temp = temp + rng.normal(0, 2, len(t))
         x, names, _ = design(t, temp)
         truth = np.zeros(x.shape[1])
-        truth[[i for i, n in enumerate(names) if n.startswith("hour")]] = np.log(40.0)
-        truth[names.index("cool24_block3")] = 0.03
-        truth[names.index("heat5_block1")] = 0.02
-        load = np.exp(x @ truth + np.where(t.year == 2020, 0.05, 0.0))
+        truth[[i for i, n in enumerate(names) if n.startswith("hour")]] = 40.0
+        truth[names.index("cool24_block3")] = 1.2
+        truth[names.index("heat5_block1")] = 0.8
+        truth[names.index("heat0")] = 0.5
+        load = x @ truth + np.where(t.year == 2020, 2.0, 0.0)
         m = fit(t, temp, load)
-        self.assertAlmostEqual(m.year_effect[2020] - m.year_effect[2018], 0.05, places=4)  # local vs UTC year ends
+        self.assertAlmostEqual(m.year_effect[2020] - m.year_effect[2018], 2.0, delta=0.01)  # local vs UTC year ends
         pred = m.predict(t, temp, year=2018)
         self.assertTrue(np.allclose(pred[t.year == 2018], load[t.year == 2018], rtol=1e-3))
 

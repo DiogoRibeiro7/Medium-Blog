@@ -18,7 +18,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from demand import DemandModel, fit, leave_one_year_out
+from demand import SHED, DemandModel, fit, leave_one_year_out
+from demand import TZ as TEXAS_TZ
 
 TZ = {"gb": "Europe/London", "tx": "America/Chicago"}
 NAME = {"gb": "Great Britain", "tx": "ERCOT"}
@@ -94,6 +95,20 @@ def texas(derived: Path, log: list[str], last: int = 2024) -> tuple[Market, Dema
     counts = tx["wind_cf"].dropna().groupby(tx["wind_cf"].dropna().index.year).size()
     last = min(last, int(counts[counts >= 8700].index.max()))  # the last full year of the plant profiles
     check = leave_one_year_out(obs.index, t_obs.to_numpy(), obs.to_numpy())
+    shed_days = obs.index.tz_localize("UTC").tz_convert(TEXAS_TZ).tz_localize(None).normalize()
+    in_fit = ~((shed_days >= SHED[0]) & (shed_days <= SHED[1]))
+    log.append(
+        f"ERCOT demand model: temperature in the fit from {t_obs[in_fit].min():.1f} to {t_obs[in_fit].max():.1f} C"
+        " (mean of the three cells)"
+    )
+    uri = temp.loc[str(SHED[0].date()) : str(SHED[1].date())]
+    p_uri = pd.Series(model.predict(uri.index, uri.to_numpy(), year=2021), index=uri.index)
+    t_peak = p_uri.idxmax()
+    log.append(
+        f"ERCOT demand model, days of load shed in February 2021 (not in the fit), at the 2021 level: peak"
+        f" {p_uri.max():.2f} GW at {t_peak.tz_localize('UTC').tz_convert(TEXAS_TZ):%Y-%m-%d %H:%M} local,"
+        f" temperature {uri[t_peak]:.1f} C (coldest hour {uri.min():.1f} C)"
+    )
     idx = hourly_index(1980, last)
     temp_all = fill_gaps(temp.reindex(idx))
     demand = model.predict(idx, temp_all.to_numpy())

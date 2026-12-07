@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - main
+      - wind-solar-elcc  # temporary, to verify on the branch; removed before the branch is final
     paths:
       - 'wind-solar-elcc/**'
       - 'data_sources/wind-solar-elcc.json'

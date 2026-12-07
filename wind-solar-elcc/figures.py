@@ -114,7 +114,8 @@ def fig1_risk_hours(r: dict, medium: bool) -> None:
             for s in ax.spines.values():
                 s.set_visible(False)
             head = "without wind and solar" if case == "base" else "with today's wind and solar"
-            ax.set_title(f"{NAME[key]}, {head}", loc="left", fontsize=9 if medium else 7, color=INK)
+            sep = ", " if medium else "\n"
+            ax.set_title(f"{NAME[key]}{sep}{head}", loc="left", fontsize=9 if medium else 6.5, color=INK)
             if j == 0:
                 ax.set_ylabel("month")
             if i == 1:
@@ -151,7 +152,14 @@ def fig2_elcc_curves(r: dict, medium: bool) -> None:
         ax.set_title(TECH[tech], loc="left", fontsize=10 if medium else 7.5, color=INK)
         ax.set_xlabel("installed, share of mean annual peak")
         ax.set_xlim(0, 1.02)
-        ax.set_ylim(bottom=0)
+        top = max(
+            row[f]
+            for k in ("gb", "tx")
+            for t in ("wind", "solar")
+            for row in r[f"{k}_curves"][t]
+            for f in ("average", "marginal")
+        )
+        ax.set_ylim(0, top * 1.08)
         percent(ax, "x")
         percent(ax, "y")
         grid(ax)
@@ -175,9 +183,26 @@ def fig2_elcc_curves(r: dict, medium: bool) -> None:
 
 
 def fig3_weather_years(r: dict, medium: bool) -> None:
-    """ELCC of today's fleets with the standard met in a single weather year."""
-    fig, axes = plt.subplots(2, 1, figsize=size(medium, 6.0, 4.0), sharex=True)
-    for ax, tech in zip(axes, ("wind", "solar"), strict=True):
+    """Where the expected shortfall falls among the weather years, and the ELCC one year at a time."""
+    fig, axes = plt.subplots(
+        3, 1, figsize=size(medium, 8.2, 5.6), sharex=True, gridspec_kw={"height_ratios": [1.0, 1.1, 1.1]}
+    )
+    ax = axes[0]
+    for j, key in enumerate(("gb", "tx")):
+        ly = r[f"{key}_lole_by_year_base"]
+        off = -0.2 if j == 0 else 0.2
+        ax.bar(ly.index + off, ly.to_numpy(), width=0.4, color=COLOR[key], lw=0)
+    ax.axhline(3.0, color=INK2, lw=0.8, ls=":")
+    ax.text(2019.6, 3.0, "3 h/yr", fontsize=7.5 if medium else 5.5, color=INK2, va="bottom", ha="right")
+    ax.set_ylabel("LOLE, hours")
+    ax.set_title(
+        "Expected hours of shortfall in each year, without wind and solar",
+        loc="left",
+        fontsize=10 if medium else 7.5,
+        color=INK,
+    )
+    grid(ax)
+    for ax, tech in zip(axes[1:], ("wind", "solar"), strict=True):
         for j, key in enumerate(("gb", "tx")):
             py = r[f"{key}_peryear_{tech}"]
             bs = r[f"{key}_boot_{tech}"]
@@ -186,25 +211,30 @@ def fig3_weather_years(r: dict, medium: bool) -> None:
             ax.scatter(py.index + off, py.to_numpy(), color=COLOR[key], s=12 if medium else 5, zorder=3)
             ax.axhspan(bs["lo"], bs["hi"], color=COLOR[key], alpha=0.12, lw=0)
             ax.axhline(bs["point"], color=COLOR[key], lw=1.2, ls="--")
-        ax.set_title(f"{TECH[tech]}, today's installed fleet", loc="left", fontsize=10 if medium else 7.5, color=INK)
-        ax.set_ylabel("ELCC, share of installed")
+        ax.set_title(
+            f"{TECH[tech]}: ELCC of today's fleet with the standard met in that year alone",
+            loc="left",
+            fontsize=10 if medium else 7.5,
+            color=INK,
+        )
+        ax.set_ylabel("share of installed")
         top = max(float(r[f"{k}_peryear_{tech}"].max()) for k in ("gb", "tx"))
-        ax.set_ylim(0, top * (1.3 if tech == "wind" else 1.1))
+        ax.set_ylim(0, top * 1.35)
         percent(ax)
         grid(ax)
-    axes[1].set_xlabel("weather year")
+    axes[2].set_xlabel("weather year")
     handles = [
-        plt.Line2D([], [], color=BLUE, marker="o", ls="", label=f"{NAME['gb']}, one year"),
-        plt.Line2D([], [], color=ORANGE, marker="o", ls="", label=f"{NAME['tx']}, one year"),
-        plt.Line2D([], [], color=INK2, ls="--", label="all 40 years, with 95% resampling band"),
+        plt.Line2D([], [], color=BLUE, marker="o", ls="", label=NAME["gb"]),
+        plt.Line2D([], [], color=ORANGE, marker="o", ls="", label=NAME["tx"]),
+        plt.Line2D([], [], color=INK2, ls="--", label="all 40 years, 95% resampling band"),
     ]
-    axes[0].legend(handles=handles, loc="upper left", ncols=3, fontsize=8 if medium else 5.5)
+    axes[1].legend(handles=handles, loc="upper left", ncols=3, fontsize=8 if medium else 5.5)
     if medium:
         frame(
             fig,
-            "ELCC of today's wind and solar estimated from one weather year at a time",
-            "Each stem: the fleet re-sized so that this year alone meets 3 h/yr, then the ELCC in that year.\n"
-            "Dashed: all years pooled, with the 95% interval from resampling whole years.",
+            "Forty weather years: where the shortfall risk falls and what one year says about the ELCC",
+            "Top: loss-of-load expectation by year, conventional fleet sized to 3 h/yr over all forty years.\n"
+            "Below: ELCC of today's fleets if a single weather year were all a planner had, the fleet re-sized to it.",
         )
     save(fig, "fig3_weather_years", medium)
 
@@ -235,7 +265,7 @@ def fig4_how_many_years(r: dict, medium: bool) -> None:
         plt.Line2D([], [], color=ORANGE, lw=4, label=NAME["tx"]),
         plt.Line2D([], [], color=INK2, lw=0.8, ls=":", label="all 40 years"),
     ]
-    axes[1].legend(handles=handles, loc="upper right", fontsize=8 if medium else 6)
+    axes[1].legend(handles=handles, loc="lower right", bbox_to_anchor=(1.0, 0.08), fontsize=8 if medium else 6)
     if medium:
         frame(
             fig,

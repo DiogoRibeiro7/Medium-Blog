@@ -226,6 +226,15 @@ def market_report(m: Market, results: dict) -> None:
             + ", ".join(f"{h:02d}:00 {pct(v)}" for h, v in top.items())
         )
         results[f"{key}_risk_{'base' if f is firm else 'today'}"] = t
+        by_year = pd.Series(lolp(net, fleet, f)).groupby(m.years).sum()
+        top = by_year.sort_values(ascending=False).head(5)
+        print(
+            f"    by weather year: {int((by_year >= 1).sum())} of {m.n_years} years with 1 h or more,"
+            f" {int((by_year < 0.1).sum())} under 0.1 h; the five worst "
+            + ", ".join(f"{y} {v:.1f} h" for y, v in top.items())
+            + f", {pct(top.sum() / by_year.sum())} of all"
+        )
+        results[f"{key}_lole_by_year_{'base' if f is firm else 'today'}"] = by_year
 
     print("\n-- the weather years: ELCC of today's fleets with the standard met in a single year")
     yrs = np.unique(m.years)

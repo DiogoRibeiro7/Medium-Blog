@@ -1,15 +1,21 @@
 """A weather-driven model of ERCOT's hourly demand, so that Texas has the same forty weather years as its wind and sun.
 
 Great Britain's demand comes ready-made in the Reading archive, modelled from ERA5 weather by Bloomfield and
-co-authors. For ERCOT the same is done here: a regression of log hourly native load (2015-2025) on temperature at
+co-authors. For ERCOT the same is done here: a regression of hourly native load (GW, 2015-2025) on temperature at
 Dallas-Fort Worth, Houston and San Antonio, with the calendar, then applied to the temperatures of earlier years.
+
+The model is additive in GW, not multiplicative: each year adds or removes a flat amount of load. Recent growth in
+ERCOT has come largely from loads that run around the clock, and a multiplicative year term scaled the weather
+response with them, overstating the peaks of 2023 to 2025 by 4 to 8 GW in leave-one-year-out tests; the additive
+version misses those peaks by about 1 GW.
 
 Terms, all in local (Central) time:
 - the hour of the day for each kind of day (weekday, Saturday, Sunday or federal holiday);
 - the month, for what the season does besides temperature (daylight, school terms);
-- the year, for growth; predictions use the level of ``LEVEL_YEAR``;
+- the year, for growth, as a flat amount of load; predictions use the level of ``LEVEL_YEAR``;
 - piecewise-linear terms of the hourly mean temperature of the three cells, heating below 15, 10, 5, 0 and -5 C and
-  cooling above 18, 24, 28 and 32 C, each allowed a different slope in six blocks of four hours;
+  cooling above 18, 24, 28 and 32 C; the moderate ones are allowed a different slope in each of six blocks of four
+  hours, the extreme ones (below 0 and -5 C, above 32 C) one slope for the whole day, because few hours inform them;
 - the same kind of terms for the mean temperature of the day and of the day before (buildings store heat).
 
 The days of February 2021 when ERCOT shed load are left out of the fit: the metered load then is not demand.
@@ -26,6 +32,7 @@ import pandas as pd
 TZ = "America/Chicago"
 HEAT = (15.0, 10.0, 5.0, 0.0, -5.0)
 COOL = (18.0, 24.0, 28.0, 32.0)
+EXTREME = ("heat0", "heat-5", "cool32")  # hinges with one slope for all hours
 DAY_HEAT = (15.0, 5.0)
 DAY_COOL = (22.0, 28.0)
 LEVEL_YEAR = 2024
@@ -75,6 +82,9 @@ def design(time_utc: pd.DatetimeIndex, temp: np.ndarray) -> tuple[np.ndarray, li
     hinges = {f"heat{k:g}": np.maximum(k - temp, 0) for k in HEAT}
     hinges |= {f"cool{k:g}": np.maximum(temp - k, 0) for k in COOL}
     for name, v in hinges.items():
+        if name in EXTREME:
+            cols[name] = v
+            continue
         for b in range(6):
             cols[f"{name}_block{b}"] = v * (block == b)
     daily = pd.Series(temp, index=day).groupby(level=0).mean()
@@ -98,11 +108,11 @@ class DemandModel:
     def predict(self, time_utc: pd.DatetimeIndex, temp: np.ndarray, year: int = LEVEL_YEAR) -> np.ndarray:
         """Demand (GW) for the given hours and temperatures, at the level of ``year``."""
         x, _, _ = design(time_utc, temp)
-        return np.exp(x @ self.coef + self.year_effect[year])
+        return x @ self.coef + self.year_effect[year]
 
 
 def fit(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> DemandModel:
-    """Least squares on log demand, with one level per calendar year (local)."""
+    """Least squares on demand (GW), with one level per calendar year (local)."""
     x, names, day = design(time_utc, temp)
     years = day.year.to_numpy()
     ok = np.isfinite(load_gw) & np.isfinite(x).all(axis=1) & (load_gw > 0)
@@ -112,7 +122,7 @@ def fit(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> De
     ys = sorted(set(years[ok]))
     yd = np.column_stack([(years == y).astype(float) for y in ys[1:]])  # first year is in the hour terms
     full = np.hstack([x, yd])
-    beta, *_ = np.linalg.lstsq(full[ok], np.log(load_gw[ok]), rcond=None)
+    beta, *_ = np.linalg.lstsq(full[ok], load_gw[ok], rcond=None)
     k = x.shape[1]
     effect = {ys[0]: 0.0} | {y: float(b) for y, b in zip(ys[1:], beta[k:], strict=True)}
     return DemandModel(coef=beta[:k], names=names, year_effect=effect)
@@ -121,7 +131,7 @@ def fit(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> De
 def leave_one_year_out(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np.ndarray) -> pd.DataFrame:
     """Out-of-sample errors by year: each year predicted by a model fitted on the other years, at its own mean level.
 
-    The level of the held-out year is set so that its mean log demand matches, so the errors measure what the
+    The level of the held-out year is set so that its mean demand matches, so the errors measure what the
     weather and the calendar explain, which is what the reliability model uses (the level is set separately).
     """
     _, _, day = design(time_utc, temp)
@@ -134,9 +144,9 @@ def leave_one_year_out(time_utc: pd.DatetimeIndex, temp: np.ndarray, load_gw: np
         x, _, dh = design(time_utc[held], temp[held])
         ok = np.isfinite(load_gw[held]) & np.isfinite(x).all(axis=1)
         ok &= ~((dh >= SHED[0]) & (dh <= SHED[1]))
-        logp = x[ok] @ m.coef
-        logp += np.mean(np.log(load_gw[held][ok])) - logp.mean()
-        pred, obs = np.exp(logp), load_gw[held][ok]
+        pred = x[ok] @ m.coef
+        pred += np.mean(load_gw[held][ok]) - pred.mean()
+        obs = load_gw[held][ok]
         i_obs, i_pred = int(np.argmax(obs)), int(np.argmax(pred))
         rows.append(
             {
