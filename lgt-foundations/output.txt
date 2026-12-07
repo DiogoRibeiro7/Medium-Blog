@@ -1,0 +1,16 @@
+seed=11: mean-only steps=36, LGT steps=10
+  Gaussian   energy=0.0846 close=0.012
+  Mean-only  energy=0.0148 close=0.043
+  LGT        energy=0.0067 close=0.057
+seed=23: mean-only steps=30, LGT steps=10
+  Gaussian   energy=0.1073 close=0.005
+  Mean-only  energy=0.0154 close=0.083
+  LGT        energy=0.0143 close=0.070
+seed=37: mean-only steps=36, LGT steps=10
+  Gaussian   energy=0.1102 close=0.023
+  Mean-only  energy=0.0133 close=0.070
+  LGT        energy=0.0110 close=0.057
+Means across three seeds:
+  Gaussian   energy=0.1007 close=0.013
+  Mean-only  energy=0.0145 close=0.066
+  LGT        energy=0.0107 close=0.061
