@@ -57,8 +57,7 @@ busts are still observed 20 and 30 years after the trough, even in the 1960-2025
 - AMECO (European Commission), sectoral employment and value added at 2020 prices, downloaded from DBnomics
   by `fetch_long.py`. West Germany to 1991 is chained to unified Germany at 1991.
 
-Both are run by `.github/workflows/recovery-after-busts-data.yml`, which commits the snapshot and
-`data/fetch_log.txt`. Eurostat and AMECO data are reused under Commission Decision 2011/833/EU; they are not
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/f8c4e9e43aee488bcb11b3d792ed8e1670bdf9f3/.github/workflows/recovery-after-busts-data.yml) has been retired. Historical fetch and build scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md). Eurostat and AMECO data are reused under Commission Decision 2011/833/EU; they are not
 relicensed by the repository's licence.
 
 Contact: Diogo Ribeiro, dfr@esmad.ipp.pt
