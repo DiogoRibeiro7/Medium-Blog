@@ -67,6 +67,11 @@ jobs:
           python portugal-low-wage-trap/human_capital.py
           test -s portugal-low-wage-trap/pilot_results/human_capital_panel.csv
           test -s portugal-low-wage-trap/pilot_results/human_capital_report.txt
+          sha256sum --check portugal-low-wage-trap/human_capital_evidence.sha256
+      - name: Decompose productivity growth and reproduce sector evidence
+        run: |
+          python portugal-low-wage-trap/sector_decomposition.py
+          diff -u portugal-low-wage-trap/sector_decomposition_output.txt portugal-low-wage-trap/pilot_results/sector_decomposition_report.txt
       - name: Render publication and print figures
         run: |
           python portugal-low-wage-trap/figures.py
@@ -75,7 +80,9 @@ jobs:
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/innovation_figures.py
           python portugal-low-wage-trap/human_capital_figures.py
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/human_capital_figures.py
-          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation fig5_rd_intensity fig6_rd_2024 fig7_researchers_patents fig8_education_cohorts fig9_occupational_structure fig10_national_emigration; do
+          python portugal-low-wage-trap/sector_decomposition_figures.py
+          BOOKFIG_MEDIA=print python portugal-low-wage-trap/sector_decomposition_figures.py
+          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation fig5_rd_intensity fig6_rd_2024 fig7_researchers_patents fig8_education_cohorts fig9_occupational_structure fig10_national_emigration fig11_sector_decomposition fig12_sector_contributions; do
             test -s "portugal-low-wage-trap/publication_figures/$name.png"
             test -s "portugal-low-wage-trap/print_figures/$name.pdf"
           done
@@ -87,6 +94,7 @@ jobs:
             portugal-low-wage-trap/output.txt
             portugal-low-wage-trap/capital_output.txt
             portugal-low-wage-trap/dynamics_output.txt
+            portugal-low-wage-trap/sector_decomposition_output.txt
             portugal-low-wage-trap/publication_figures/
             portugal-low-wage-trap/print_figures/
           if-no-files-found: error
