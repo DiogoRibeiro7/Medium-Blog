@@ -1,0 +1,95 @@
+{
+  "status": "illustrative assumptions, not estimated lender parameters",
+  "benchmark": "CFPB (2021), Table 6, 2019 median contractual interest rates; published-benchmarks/source.json",
+  "principal_usd": 60000,
+  "term_years": 20,
+  "mortgage": {
+    "annual_default_probability": 0.01,
+    "loss_given_default": 0.2,
+    "annual_conditional_prepay_probability": 0.05,
+    "annual_required_yield_pct": 3.5,
+    "annual_servicing_usd": 120,
+    "upfront_cost_usd": 1000
+  },
+  "chattel": {
+    "annual_conditional_prepay_probability": 0.05,
+    "annual_servicing_usd": 240,
+    "upfront_cost_usd": 1000
+  },
+  "required_yield_premium_pp": [
+    0,
+    1,
+    2
+  ],
+  "loss_given_default_grid": [
+    0.2,
+    0.4,
+    0.6,
+    0.8
+  ],
+  "annual_default_probability_grid": [
+    0.01,
+    0.03,
+    0.05,
+    0.08,
+    0.1
+  ],
+  "sensitivities": [
+    {
+      "label": "Reference chattel",
+      "yield_premium_pp": 1,
+      "loss_given_default": 0.4,
+      "prepay": 0.05,
+      "servicing": 240,
+      "upfront": 1000
+    },
+    {
+      "label": "No additional required yield",
+      "yield_premium_pp": 0,
+      "loss_given_default": 0.4,
+      "prepay": 0.05,
+      "servicing": 240,
+      "upfront": 1000
+    },
+    {
+      "label": "Higher required yield",
+      "yield_premium_pp": 2,
+      "loss_given_default": 0.4,
+      "prepay": 0.05,
+      "servicing": 240,
+      "upfront": 1000
+    },
+    {
+      "label": "No prepayment",
+      "yield_premium_pp": 1,
+      "loss_given_default": 0.4,
+      "prepay": 0,
+      "servicing": 240,
+      "upfront": 1000
+    },
+    {
+      "label": "Faster prepayment",
+      "yield_premium_pp": 1,
+      "loss_given_default": 0.4,
+      "prepay": 0.1,
+      "servicing": 240,
+      "upfront": 1000
+    },
+    {
+      "label": "Equal servicing cost",
+      "yield_premium_pp": 1,
+      "loss_given_default": 0.4,
+      "prepay": 0.05,
+      "servicing": 120,
+      "upfront": 1000
+    },
+    {
+      "label": "Higher upfront cost",
+      "yield_premium_pp": 1,
+      "loss_given_default": 0.4,
+      "prepay": 0.05,
+      "servicing": 240,
+      "upfront": 3000
+    }
+  ]
+}
