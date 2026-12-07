@@ -184,5 +184,23 @@ class TestBoundaryCase(unittest.TestCase):
         self.assertLess(abs((core.cycle_family_lnlnk(u) - 1) / u**2 - mpf(1) / 24), mpf(10) ** -4)
 
 
+class TestRearrangementQ(unittest.TestCase):
+    def test_q_of_psi_is_not_identically_one(self):
+        # x - psi(x) = q(x) (F(x) - ln a) with q(x) = (1 - e^-w)/w, w = (F(x) - ln a)/x
+        a = mpf(49)
+        L = log(a)
+        _, x2, _, _ = core.roots(a)
+        for x in (mpf("1.3"), mpf(2), mpf(3), mpf(6), mpf(20)):
+            w = (core.F(x) - L) / x
+            q = (x - core.psi(x, a)) / (core.F(x) - L)
+            self.assertLess(abs(q - (1 - exp(-w)) / w), mpf(10) ** -30)
+            self.assertGreater(q, 0)
+            self.assertGreater(abs(q - 1), mpf(10) ** -3)
+        for h in (mpf(10) ** -6, -(mpf(10) ** -6)):
+            x = x2 + h
+            q = (x - core.psi(x, a)) / (core.F(x) - L)
+            self.assertLess(abs(q - 1), mpf(10) ** -5)
+
+
 if __name__ == "__main__":
     unittest.main()
