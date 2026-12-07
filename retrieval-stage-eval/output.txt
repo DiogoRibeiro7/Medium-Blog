@@ -195,12 +195,19 @@ BM25: {'k1': 0.9, 'b': 0.4, 'method': 'lucene', 'stopwords': 'en', 'stemmer': 'e
     SCIDOCS    keep      +0.0138  better on 329, worse on 256, equal on 415 queries, top-10 hit gained 79, lost 55
     FiQA-2018  undecided +0.0093  better on 177, worse on 154, equal on 317 queries, top-10 hit gained 50, lost 24, about 3,588 queries to detect it
     keep 4, drop 0, undecided 1
+  standard deviation of per-query differences: 0.113 to 0.365, median 0.210
+  queries needed at the median, 80% power, two-sided 5%: 0.01 -> 3,463, 0.02 -> 866, 0.03 -> 385, 0.05 -> 139
 
 10. CPU time on a GitHub-hosted runner (seconds)
     SciFact    bm25 1, dense-bge-base 1,520, dense-bge-small 238, dense-minilm 131, rerank 643  (4 CPUs)
+      documents per runner-second: dense-bge-base 3.4, dense-bge-small 21.8, dense-minilm 39.6. rerank: 2.14 s per query (50 pairs)
     NFCorpus   bm25 1, dense-bge-base 942, dense-bge-small 318, dense-minilm 186, rerank 444  (4 CPUs)
+      documents per runner-second: dense-bge-base 3.9, dense-bge-small 11.4, dense-minilm 19.5. rerank: 1.37 s per query (50 pairs)
     ArguAna    bm25 2, dense-bge-base 2,346, dense-bge-small 404, dense-minilm 324, rerank 2,670  (4 CPUs)
+      documents per runner-second: dense-bge-base 3.7, dense-bge-small 21.5, dense-minilm 26.7. rerank: 1.90 s per query (50 pairs)
     SCIDOCS    bm25 3, dense-bge-base 5,560, dense-bge-small 1,812, dense-minilm 1,101, rerank 1,344  (4 CPUs)
+      documents per runner-second: dense-bge-base 4.6, dense-bge-small 14.2, dense-minilm 23.3. rerank: 1.34 s per query (50 pairs)
     FiQA-2018  bm25 7, dense-bge-base 8,538, dense-bge-small 1,985, dense-minilm 1,526, rerank 1,125  (4 CPUs)
+      documents per runner-second: dense-bge-base 6.8, dense-bge-small 29.0, dense-minilm 37.8. rerank: 1.74 s per query (50 pairs)
 
 Wrote results/summary.json

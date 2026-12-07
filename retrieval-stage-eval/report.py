@@ -367,7 +367,19 @@ def main() -> None:
         counts = {v: sum(r["verdict"] == v for r in rows.values()) for v in ("keep", "drop", "undecided")}
         print(f"    keep {counts['keep']}, drop {counts['drop']}, undecided {counts['undecided']}")
         gates[f"{new}|{old}"] = {"label": label, "rows": rows, "counts": counts}
+    sds = []
+    for new, old, _label in GATES:
+        for d in DATASETS:
+            a, b = arr(data[d], new, "ndcg10"), arr(data[d], old, "ndcg10")
+            sds.append(float(np.std(a - b, ddof=1)))
+    sd_med = float(np.median(sds))
+    print(f"  standard deviation of per-query differences: {min(sds):.3f} to {max(sds):.3f}, median {sd_med:.3f}")
+    print(
+        "  queries needed at the median, 80% power, two-sided 5%: "
+        + ", ".join(f"{e:.2f} -> {(2.8 * sd_med / e) ** 2:,.0f}" for e in (0.01, 0.02, 0.03, 0.05))
+    )
     summary["gates"] = gates
+    summary["gate_sd"] = {"min": min(sds), "max": max(sds), "median": sd_med}
 
     # 10. Cost -------------------------------------------------------------------------------
     print("\n10. CPU time on a GitHub-hosted runner (seconds)")
@@ -378,6 +390,9 @@ def main() -> None:
             + ", ".join(f"{k} {v:,.0f}" for k, v in t.items())
             + f"  ({data[d]['machine']['cpus']} CPUs)"
         )
+        n_docs, n_q = data[d]["n_docs"], data[d]["n_queries"]
+        rates = ", ".join(f"{k} {n_docs / v:,.1f}" for k, v in t.items() if k.startswith("dense"))
+        print(f"      documents per runner-second: {rates}. rerank: {t['rerank'] / n_q:.2f} s per query (50 pairs)")
     summary["timings"] = {d: data[d]["timings_seconds"] for d in DATASETS}
 
     (HERE / "results" / "summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True, default=float) + "\n")
