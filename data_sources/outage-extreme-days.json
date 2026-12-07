@@ -3,7 +3,7 @@
  "dataset": "outage-extreme-days-sources",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "6b69b2a5f413f535ead8a33a795c1c630537b608",
  "record": [
   "external/eaglei-recorded-electricity-outages/metadata.yaml",
   "external/eia-861-annual-electric-power-industry-report/metadata.yaml",
@@ -12,7 +12,7 @@
  "folder": "outage-extreme-days",
  "target": "outage-extreme-days/.cache",
  "retrieved": "2026-12-07",
- "note": "EAGLE-I county outage records every 15 minutes (12 yearly files, 11.7 GB) are downloaded, checked and reduced to hourly state totals and national 15-minute totals in derived/, then deleted. EIA-861 zips and two CEER reports are kept in .cache. commit is null until the registry pull request that adds these records is merged.",
+ "note": "EAGLE-I county outage records every 15 minutes (12 yearly files, 11.7 GB) are downloaded, checked and reduced to hourly state totals and national 15-minute totals in derived/, then deleted. EIA-861 zips and two CEER reports are kept in .cache. commit is the registry main commit that merged these records.",
  "consumers": [
   "outage-extreme-days/fetch.py"
  ],
