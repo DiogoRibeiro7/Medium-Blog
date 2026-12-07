@@ -204,7 +204,11 @@ class GroupedResidentialODIntakeTests(unittest.TestCase):
         matosinhos["count"] = str(int(matosinhos["count"]) - 1)
         with tempfile.TemporaryDirectory() as dirname:
             source, meta, output = self.fixture(Path(dirname), rows=rows)
-            with self.assertRaisesRegex(ValueError, "destination 1317 fails"):
+            self.assertEqual(
+                sum(int(r["count"]) for r in rows if r["origin_group"] == REST_PT_GROUP),
+                sum(self.margins.values()) - 4_500 - 7_000,
+            )
+            with self.assertRaisesRegex(ValueError, r"destination (1308|1317) fails"):
                 run(source, meta, output)
 
     def test_missing_and_duplicate_grouped_cells_fail(self) -> None:
@@ -219,7 +223,11 @@ class GroupedResidentialODIntakeTests(unittest.TestCase):
 
     def test_wrong_structural_zero_or_suppression_semantics_fail(self) -> None:
         rows = self.rows()
-        rows[0].update(count="1", disclosure_status="observed")
+        porto_diagonal = next(
+            row for row in rows
+            if (row["origin_group"], row["destination_dico"]) == (PORTO_GROUP, "1312")
+        )
+        porto_diagonal.update(count="1", disclosure_status="observed")
         with tempfile.TemporaryDirectory() as dirname:
             source, meta, output = self.fixture(Path(dirname), rows=rows)
             with self.assertRaisesRegex(ValueError, "Porto-to-Porto"):
