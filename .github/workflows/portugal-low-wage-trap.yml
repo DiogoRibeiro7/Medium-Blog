@@ -8,6 +8,7 @@ on:
       - 'data_sources/eurostat-eu-convergence-education.json'
       - 'data_sources/eurostat-services-relative-prices.json'
       - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/eurostat-debt-adjustment-incidence-2026-12-01.json'
       - 'data_sources/world-bank-wdi-innovation-convergence-2026-12-07.json'
       - 'data_sources/oecd-msti-innovation-convergence-2026-12-07.json'
       - '.github/workflows/portugal-low-wage-trap.yml'
@@ -60,13 +61,21 @@ jobs:
           python portugal-low-wage-trap/innovation.py
           test -s portugal-low-wage-trap/pilot_results/innovation_panel.csv
           test -s portugal-low-wage-trap/pilot_results/innovation_models.txt
+          sha256sum --check portugal-low-wage-trap/innovation_evidence.sha256
+      - name: Analyse education occupations and emigration
+        run: |
+          python portugal-low-wage-trap/human_capital.py
+          test -s portugal-low-wage-trap/pilot_results/human_capital_panel.csv
+          test -s portugal-low-wage-trap/pilot_results/human_capital_report.txt
       - name: Render publication and print figures
         run: |
           python portugal-low-wage-trap/figures.py
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
           python portugal-low-wage-trap/innovation_figures.py
           BOOKFIG_MEDIA=print python portugal-low-wage-trap/innovation_figures.py
-          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation fig5_rd_intensity fig6_rd_2024 fig7_researchers_patents; do
+          python portugal-low-wage-trap/human_capital_figures.py
+          BOOKFIG_MEDIA=print python portugal-low-wage-trap/human_capital_figures.py
+          for name in fig1_eu_convergence fig2_international_trajectories fig3_matched_industries fig4_nominal_compensation fig5_rd_intensity fig6_rd_2024 fig7_researchers_patents fig8_education_cohorts fig9_occupational_structure fig10_national_emigration; do
             test -s "portugal-low-wage-trap/publication_figures/$name.png"
             test -s "portugal-low-wage-trap/print_figures/$name.pdf"
           done
