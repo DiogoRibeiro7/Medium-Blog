@@ -145,6 +145,10 @@ and Vale de Cambra 10.023244% of the eligible 2021 population). These are
 **not** directed flows, net migration, inferred departures from Porto or a
 causal effect. The 17×18 named-origin cross-tab and its unsent request are
 still the blocking empirical input for identifying residential exchange.
+A subsequent intake safeguard now validates a future authorized OD release
+against all 17 pinned destination counts individually, not just Porto/AMP
+aggregates; suppressed residuals cannot be reallocated between destinations
+to manufacture a broader or narrower direction-of-movement claim.
 
 **Annual timing / rolling-prediction checkpoint (31 October 2026).** The
 fixed 2019–2025 sold-price and 2020–2025 new-contract rent medians now

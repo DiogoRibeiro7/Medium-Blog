@@ -251,7 +251,11 @@ python residential_od_intake.py \
 ```
 
 The script validates complete geographic coverage, source metadata/hash,
-cell statuses, integer counts, and the two official destination margins.
+cell statuses and integer counts **against all 17 separately observed INE
+indicator 0011631 municipality destination totals**. The aggregate Porto and
+AMP totals must reconcile as well. A count error in one destination cannot be
+cancelled by an opposite error in another. Every suppressed-cell residual is
+bounded *within its own destination* before deriving Porto exchange bounds.
 When some cells are suppressed, it calculates **logical intervals**, assigning
 the unobserved residual only to suppressed cells, including cases where
 the destination margin identifies their aggregate sum exactly. It never

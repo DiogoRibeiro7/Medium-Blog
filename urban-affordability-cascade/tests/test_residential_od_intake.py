@@ -20,6 +20,7 @@ from residential_od_intake import (  # noqa: E402
     REFERENCE_END,
     REFERENCE_START,
     amp_codes,
+    load_official_destination_margins,
     run,
 )
 
@@ -30,17 +31,27 @@ class SyntheticODIntakeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.codes = amp_codes()
-        cls.other_code = next(code for code in cls.codes if code != "1312")
-        cls.second_other = next(code for code in cls.codes if code not in ("1312", cls.other_code))
+        cls.destination_margins = load_official_destination_margins()
+        cls.other_code = "1317"  # Gaia: non-Porto destination with enough observed mass
+        cls.second_other = "1308"  # Matosinhos: distinct destination for cancellation test
+        assert {cls.other_code, cls.second_other, "1312"} <= set(cls.codes)
 
     def rows(self) -> list[dict[str, str]]:
-        """Construct a 306-cell synthetic cross-tab with correct destination sums."""
+        """Build a test-only 306-cell OD grid matching all 17 official margins.
+
+        The source counts are genuine destination margins; the particular
+        previous-municipality allocations below are explicitly SYNTHETIC.
+        """
         counts = {
-            (self.other_code, "1312"): 5_000,
-            (OUTSIDE_AMP, "1312"): 10_724,
-            ("1312", self.other_code): 25_000,
-            (OUTSIDE_AMP, self.other_code): 83_894,
+            (OUTSIDE_AMP, destination): margin
+            for destination, margin in self.destination_margins.items()
         }
+        counts[(self.other_code, "1312")] = 5_000
+        counts[(OUTSIDE_AMP, "1312")] = self.destination_margins["1312"] - 5_000
+        counts[("1312", self.other_code)] = 12_000
+        counts[(OUTSIDE_AMP, self.other_code)] = (
+            self.destination_margins[self.other_code] - 12_000
+        )
         output: list[dict[str, str]] = []
         for origin in (*self.codes, OUTSIDE_AMP):
             for dest in self.codes:
@@ -96,12 +107,14 @@ class SyntheticODIntakeTests(unittest.TestCase):
             self.assertEqual(result["suppressed_cells"], 0)
             self.assertEqual(result["official_destination_margins"]["porto_other_municipality"], 15_724)
             self.assertEqual(result["official_destination_margins"]["rest_amp_other_municipality"], 108_894)
-            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 25_000, "upper": 25_000})
+            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 12_000, "upper": 12_000})
             self.assertEqual(result["other_amp_to_porto_bounds"], {"lower": 5_000, "upper": 5_000})
-            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": 20_000, "upper": 20_000})
+            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": 7_000, "upper": 7_000})
             self.assertTrue(result["direction_point_identified"])
             self.assertEqual(json.loads(output.read_text(encoding="utf-8")), result)
             self.assertEqual(result["source"]["title"], "SYNTHETIC TEST FIXTURE – NOT INE DATA")
+            self.assertEqual(result["municipality_margin_validation"]["municipalities_validated"], 17)
+            self.assertTrue(result["municipality_margin_validation"]["individual_destination_constraints_enforced"])
 
     def test_suppression_forced_by_remaining_mass_is_still_identified(self) -> None:
         data = self.rows()
@@ -112,10 +125,13 @@ class SyntheticODIntakeTests(unittest.TestCase):
             source, meta, out = self.write_fixture(Path(directory), rows=data)
             result = run(source, meta, out)
             self.assertEqual(result["suppressed_cells"], 1)
-            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 25_000, "upper": 25_000})
+            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 12_000, "upper": 12_000})
 
-    def test_two_suppressions_allow_both_net_exchange_signs(self) -> None:
+    def test_suppression_in_different_destinations_cannot_expand_porto_bounds(self) -> None:
         data = self.rows()
+        # One missing Porto-origin cell in Gaia, a different missing REST_PT
+        # cell in Matosinhos. Both destination sums are independently known,
+        # so the first missing count remains exactly identified.
         unknown = {("1312", self.other_code), (OUTSIDE_AMP, self.second_other)}
         for row in data:
             if (row["origin_dico"], row["destination_dico"]) in unknown:
@@ -123,9 +139,24 @@ class SyntheticODIntakeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             source, meta, out = self.write_fixture(Path(directory), rows=data)
             result = run(source, meta, out)
-            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 0, "upper": 25_000})
+            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 12_000, "upper": 12_000})
+            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": 7_000, "upper": 7_000})
+            self.assertTrue(result["direction_point_identified"])
+
+    def test_two_suppressions_within_one_destination_allow_both_signs(self) -> None:
+        data = self.rows()
+        # With both Porto and outside-AMP origins withheld in Gaia, the
+        # observed Gaia destination margin leaves a true bounded interval.
+        unknown = {("1312", self.other_code), (OUTSIDE_AMP, self.other_code)}
+        for row in data:
+            if (row["origin_dico"], row["destination_dico"]) in unknown:
+                row.update(count="", disclosure_status="suppressed")
+        with tempfile.TemporaryDirectory() as directory:
+            source, meta, out = self.write_fixture(Path(directory), rows=data)
+            result = run(source, meta, out)
+            self.assertEqual(result["porto_to_other_amp_bounds"], {"lower": 0, "upper": 18_516})
             self.assertEqual(result["other_amp_to_porto_bounds"], {"lower": 5_000, "upper": 5_000})
-            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": -5_000, "upper": 20_000})
+            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": -5_000, "upper": 13_516})
             self.assertFalse(result["direction_point_identified"])
 
     def test_suppression_in_porto_destination_expands_reverse_flow_bound(self) -> None:
@@ -138,7 +169,7 @@ class SyntheticODIntakeTests(unittest.TestCase):
             source, meta, out = self.write_fixture(Path(directory), rows=data)
             result = run(source, meta, out)
             self.assertEqual(result["other_amp_to_porto_bounds"], {"lower": 0, "upper": 15_724})
-            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": 9_276, "upper": 25_000})
+            self.assertEqual(result["net_toward_other_amp_bounds"], {"lower": -3_724, "upper": 12_000})
 
     def test_missing_or_duplicate_pair_is_rejected(self) -> None:
         data = self.rows()
@@ -192,11 +223,42 @@ class SyntheticODIntakeTests(unittest.TestCase):
     def test_under_margin_complete_table_cannot_pass(self) -> None:
         data = self.rows()
         row = next(r for r in data if r["origin_dico"] == "1312" and r["destination_dico"] == self.other_code)
-        row["count"] = "24999"
+        row["count"] = "11999"
         with tempfile.TemporaryDirectory() as directory:
             source, meta, out = self.write_fixture(Path(directory), rows=data)
             with self.assertRaisesRegex(ValueError, "does not reconcile with the Census margin"):
                 run(source, meta, out)
+
+    def test_cross_destination_offsetting_errors_are_rejected(self) -> None:
+        """The old AMP-only accounting missed +1 in Gaia and -1 in Matosinhos."""
+        data = self.rows()
+        gaia = next(row for row in data if row["origin_dico"] == OUTSIDE_AMP
+                    and row["destination_dico"] == self.other_code)
+        matosinhos = next(row for row in data if row["origin_dico"] == OUTSIDE_AMP
+                          and row["destination_dico"] == self.second_other)
+        gaia["count"] = str(int(gaia["count"]) + 1)
+        matosinhos["count"] = str(int(matosinhos["count"]) - 1)
+        with tempfile.TemporaryDirectory() as directory:
+            source, meta, out = self.write_fixture(Path(directory), rows=data)
+            with self.assertRaisesRegex(ValueError, "destination margin validation"):
+                run(source, meta, out)
+
+    def test_official_municipal_margins_are_source_pinned(self) -> None:
+        observed = load_official_destination_margins()
+        self.assertEqual(len(observed), 17)
+        self.assertEqual(observed["1312"], 15_724)
+        self.assertEqual(observed["1317"], 18_516)
+        self.assertEqual(sum(observed.values()), 124_618)
+
+        # A changed municipal source cannot be accepted by modifying the
+        # derived CSV alone, even when the data appear syntactically valid.
+        original = (Path(__file__).resolve().parents[1] / "data" /
+                    "amp_census2021_municipal_residential_categories.csv")
+        with tempfile.TemporaryDirectory() as directory:
+            changed = Path(directory) / "municipal.csv"
+            changed.write_bytes(original.read_bytes() + b" ")
+            with self.assertRaisesRegex(ValueError, "Pinned official municipal destination"):
+                load_official_destination_margins(csv_path=changed)
 
     def test_wrong_census_window_or_scope_metadata_fails(self) -> None:
         for changes in (
