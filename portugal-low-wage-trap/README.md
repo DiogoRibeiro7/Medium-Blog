@@ -16,6 +16,8 @@ Reuse these exact contracts, not new copies or live providers:
 - [Eurostat convergence and education](../data_sources/eurostat-eu-convergence-education.json), registry commit c5efef4299c409cfd9881317f4166e24ffa40084; GDP and productivity tables updated 2026-11-24T23:00:00+0100.
 - [Eurostat services and relative prices](../data_sources/eurostat-services-relative-prices.json), registry commit 61f630990532bd6bcf6793621d6646d50be23d5c; national accounts/hours updated 2026-11-20T11:00:00+0100, HICP updated 2026-02-06T23:00:00+0100.
 
+- [AMECO autumn 2026 reissue](../data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json), registry commit 572cdcfcfb36cef234c471f33108b89cd1983853; exact archive SHA-256 c7dabc8029bdc69fa56ca67963a83895bbcda0969849eb22b4ef6ec499341dbd. Source: European Commission, DG ECFIN, [AMECO](https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en).
+
 The registry catalogue and original pinned JSON responses were inspected. No private R2 catalogue/Neon availability is asserted. Use the existing shared raw resolver; it supports offline, private R2, and explicitly selected immutable public-registry transport, with checksum validation and a shared cache. Do not create a curated archive dependency with invented hashes. Register this additional consumer only after the pilot is verified.
 
 ## Pilot and measurement
@@ -49,9 +51,24 @@ The four figure scripts produce:
 
 Medium PNG and independently sized print PDF versions are generated and checked in CI, then uploaded with the pilot results. The actual generated images will be pinned for the manuscript after review. Sources: Eurostat; World Bank WDI.
 
+## Capital accumulation and demographic growth accounting
+
+`capital.py` consumes the existing AMECO contract through the shared resolver and checks the raw archive digest again. The unit/series IDs are exact, and the original source metadata for every selected country-series is emitted alongside the results. Annual 1995–2024 observations are used; all years after 2024 are excluded conservatively. Missing observations, including unavailable Japanese or US capital data, remain missing. The pilot requires positive GDP, investment, stock, employment and population endpoints for Portugal and Poland.
+
+For each of the seven benchmark countries it produces:
+
+- `capital_panel.csv`: investment as a share of nominal GDP, separate private and public investment shares, real net capital per hour and per worker, investment and machinery per hour, real compensation index, and the demographic components.
+- `capital_growth_accounting.csv`: log-point changes over 1995–2007, 2007–2013, 2013–2019, 2019–2024 and 2000–2024. The identity GDP/person = GDP/hour × hours/job × domestic jobs/working-age resident × working-age share is verified wherever the four factors are available.
+- `capital_source_metadata.json`: the original series descriptors.
+- `capital_report.txt`: the capital and investment summary and country-by-variable coverage.
+
+This is descriptive accounting. Within-country constant-price ratios are valid for temporal comparisons, not cross-country currency levels. The domestic-jobs ratio is not the LFS employment rate: cross-border commuters and employment outside ages 15–64 can affect it. Net capital stock is a proxy, not capital services. Gross fixed investment in metal products and machinery is broader than automation; it is not an innovation measure. A Cobb–Douglas accounting sensitivity uses fixed capital elasticities 0.25, 0.35 and 0.45; its residual is not an estimate of causal TFP. No sector or asset chain-linked levels are summed.
+
+The CI run generates these new results as an artifact; do not report the numerical capital findings or add them to the manuscript until the immutable archive has been processed and the source metadata, missingness and results have been reviewed. The earlier descriptive output remains unchanged.
+
 ## Next empirical layers (not yet implemented)
 
-1. Inspect actual shared AMECO and existing education/emigration data; extend to capital per hour, real investment and employment and separate working-age population, employment, hours and productivity contributions. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
+1. Review the capital pilot artifact and freeze verified results. Inspect existing education/emigration data. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
 2. Check registry and archived data for business R&D, patent quality, capital formation by asset, enterprise size distributions, firm entry/exit/growth, trade and value-added ownership, skilled emigration and fertility. Register only missing compatible inputs. Cross-country measures must use compatible denominators and coverage.
 3. Decompose sector productivity changes using hours weights and compatible price bases (explicit non-additivity residual for chain-linked data), distinguish within-sector improvement from labour reallocation, and compare within-industry wage and productivity growth.
 4. Prespecify wage shocks (minimum-wage exposure by pre-reform sector/region if supported by data), event-study with anticipation/pretrend tests, cohort-specific exposure and robust inference. Treat macro distributed-lag models as associations, with country/year fixed effects, lags, investment, demographics and sector mix; test reverse prediction and sensitivity to recessions, common shocks, sample selection and benchmark changes. No causal claim from Granger predictability, FE coefficients or a three-country comparison. Do not substitute public aggregates for unavailable matched employer–employee microdata.
@@ -77,6 +94,7 @@ From the repository root, with the shared platform runtime installed and configu
 python scripts/research_data.py portugal-low-wage-trap --backend offline
 python portugal-low-wage-trap/baseline.py
 python portugal-low-wage-trap/analysis.py
+python portugal-low-wage-trap/capital.py
 python -m pip install -r portugal-low-wage-trap/requirements.txt
 python portugal-low-wage-trap/figures.py
 BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
