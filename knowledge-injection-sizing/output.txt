@@ -1,0 +1,124 @@
+Sizing knowledge injection for 100 TB of PDFs
+========================================================================
+
+Published inputs
+  [safedocs_bytes] PDF Association (2023): CC-MAIN-2021-31-PDF-UNTRUNCATED, nearly 8 million PDFs, about 8 TB
+  [safedocs_docs] Foppiano (2026), arXiv:2608.16390: 7,932,654 unique PDFs
+  [safedocs_words] Foppiano (2026): 32,570,135,761 tokens counted by Apache Tika (whitespace/ICU, no OCR)
+  [safedocs_empty] Foppiano (2026): about 8.1% of documents have zero tokens without OCR
+  [capacity] Allen-Zhu and Li (2025), Physics of Language Models 3.3: 2 bits/param at 1000 exposures, about 1 bit/param at 100 (GPT-2), LLaMA architecture up to 1.3x worse at 100
+  [junk] Allen-Zhu and Li (2025), Result 10: with 7/8 junk tokens, capacity up to 20x lower at 100 exposures
+  [entigraph] Yang et al. (2025), Synthetic continued pretraining: 455M synthetic tokens from 1.3M real tokens
+  [llama31_hours] Llama 3.1 model card: 1.46M (8B), 7.0M (70B), 30.84M (405B) H100-80GB hours, about 15T tokens
+  [llama3_flops] Llama 3 Herd of Models: 405B trained with 3.8e25 FLOPs on 15.6T tokens
+  [llama2_hours] Llama 2 paper: 70B pretrained in 1,720,320 A100-80GB hours on 2.0T tokens
+  [h100_peak] NVIDIA H100 SXM datasheet: 989 TFLOP/s dense BF16 (1,979 with sparsity)
+  [a100_peak] NVIDIA A100 datasheet: 312 TFLOP/s dense BF16
+  [embedder] Qwen3-Embedding-0.6B model card: 0.6B parameters, up to 1024 dimensions
+  [diskann] Jayaram Subramanya et al. (2019): a billion points on one workstation with 64 GB RAM and an SSD
+
+Assumptions
+  [tokens_per_word] assumption: 1.3 subword tokens per Tika word (English-like text)
+  [yield_low] assumption: 1 token per KB, a scan-heavy archive (a scanned page of 300 KB to 1 MB holds about 650 tokens once OCR has read it)
+  [yield_high] assumption: 20 tokens per KB, born-digital text with few images (about 650 tokens in 30 KB)
+  [tokens_per_page] assumption: a page of text is about 650 tokens (500 words)
+  [fact_bits] assumption: a fact is 20 bits, one value out of about a million (an amount, a date and a party, a part number)
+  [chunk_tokens] assumption: chunks of 512 tokens
+  [bytes_per_token] assumption: 4 bytes of UTF-8 text per token
+  [pq_bytes] assumption: 32-byte product-quantisation codes in memory
+  [graph_degree] assumption: 64 neighbours of 4 bytes per point in the on-disk graph
+  [query_context] assumption: 10 chunks of 512 tokens put in front of each question
+  [questions_per_day] assumption: 100,000 questions a day
+  [monthly_new] assumption: 1 TB of new PDFs a month
+  [invoice] illustration: an invoice-like page carries about 30 values (header fields and line items)
+  [small_corpus] illustration: a stable 50 MB handbook asked 10,000 questions a day
+
+1. Text yield
+  SafeDocs mean PDF size: 1.01 MB, 4,110 Tika words per PDF
+  SafeDocs yield: 4.07 words per KB, 5.29 tokens per KB (one token per 189 bytes of PDF)
+  Share of SafeDocs PDFs with no text layer: 8.1%
+      low: 1.00 tokens/KB -> D = 100,000,000,000 tokens (0.10 T), about 154,000,000 pages; 0.6% of Llama 3's 15.6T, 5.0% of Llama 2's 2T
+  central: 5.29 tokens/KB -> D = 529,000,000,000 tokens (0.53 T), about 814,000,000 pages; 3.4% of Llama 3's 15.6T, 26.5% of Llama 2's 2T
+     high: 20.0 tokens/KB -> D = 2,000,000,000,000 tokens (2.00 T), about 3,080,000,000 pages; 12.8% of Llama 3's 15.6T, 100.0% of Llama 2's 2T
+  Central: plain text is 2.1% of the PDF bytes
+
+2. Capacity of the weights (20-bit facts)
+  8B:
+    1000 exposures, 2 bits/param: 16,000,000,000 bits = 2.00 GB, 800,000,000 facts; central corpus fits only below one fact per 662 tokens (1.02 pages); low 125, high 2,500
+    100 exposures, GPT-2, 1 bit/param: 8,000,000,000 bits = 1.00 GB, 400,000,000 facts; central corpus fits only below one fact per 1,320 tokens (2.04 pages); low 250, high 5,000
+    100 exposures, LLaMA, 0.77 bits/param: 6,150,000,000 bits = 0.769 GB, 308,000,000 facts; central corpus fits only below one fact per 1,720 tokens (2.65 pages); low 325, high 6,500
+    100 exposures, LLaMA, 7/8 junk, 0.038 bits/param: 308,000,000 bits = 0.0385 GB, 15,400,000 facts; central corpus fits only below one fact per 34,400 tokens (52.9 pages); low 6,500, high 130,000
+  70B:
+    1000 exposures, 2 bits/param: 140,000,000,000 bits = 17.5 GB, 7,000,000,000 facts; central corpus fits only below one fact per 75.6 tokens (0.116 pages); low 14.3, high 286
+    100 exposures, GPT-2, 1 bit/param: 70,000,000,000 bits = 8.75 GB, 3,500,000,000 facts; central corpus fits only below one fact per 151 tokens (0.233 pages); low 28.6, high 571
+    100 exposures, LLaMA, 0.77 bits/param: 53,800,000,000 bits = 6.73 GB, 2,690,000,000 facts; central corpus fits only below one fact per 197 tokens (0.302 pages); low 37.1, high 743
+    100 exposures, LLaMA, 7/8 junk, 0.038 bits/param: 2,690,000,000 bits = 0.337 GB, 135,000,000 facts; central corpus fits only below one fact per 3,930 tokens (6.05 pages); low 743, high 14,900
+  405B:
+    1000 exposures, 2 bits/param: 810,000,000,000 bits = 101 GB, 40,500,000,000 facts; central corpus fits only below one fact per 13.1 tokens (0.0201 pages); low 2.47, high 49.4
+    100 exposures, GPT-2, 1 bit/param: 405,000,000,000 bits = 50.6 GB, 20,200,000,000 facts; central corpus fits only below one fact per 26.1 tokens (0.0402 pages); low 4.94, high 98.8
+    100 exposures, LLaMA, 0.77 bits/param: 312,000,000,000 bits = 38.9 GB, 15,600,000,000 facts; central corpus fits only below one fact per 34.0 tokens (0.0523 pages); low 6.42, high 128
+    100 exposures, LLaMA, 7/8 junk, 0.038 bits/param: 15,600,000,000 bits = 1.95 GB, 779,000,000 facts; central corpus fits only below one fact per 680 tokens (1.05 pages); low 128, high 2,570
+
+3. Exposures
+  EntiGraph amplification: 350x the source tokens
+      low: training tokens at m = 100: 10,000,000,000,000 (0.6x Llama 3's 15.6T); at m = 350: 35,000,000,000,000; at m = 1000: 100,000,000,000,000
+  central: training tokens at m = 100: 52,900,000,000,000 (3.4x Llama 3's 15.6T); at m = 350: 185,000,000,000,000; at m = 1000: 529,000,000,000,000
+     high: training tokens at m = 100: 200,000,000,000,000 (12.8x Llama 3's 15.6T); at m = 350: 700,000,000,000,000; at m = 1000: 2.00e+15
+  Writing 185,000,000,000,000 synthetic tokens with the local 8B model: 2.96e+24 FLOPs, at least 2,410,000 H100-hours (at the 405B run's training throughput, optimistic for decoding)
+  Writing 185,000,000,000,000 synthetic tokens with the local 70B model: 2.59e+25 FLOPs, at least 21,000,000 H100-hours (at the 405B run's training throughput, optimistic for decoding)
+
+4. Continued pretraining compute
+  Llama 2 70B check: 6ND = 8.40e+23 FLOPs, 136 TFLOP/s per A100 = 43.5% of peak
+  Llama 3 405B check: 6ND = 3.79e+25 FLOPs against 3.8e25 reported
+  Llama 3.1 8B: 1,460,000 H100-hours -> 137 TFLOP/s per GPU = 13.9% of dense peak
+  Llama 3.1 70B: 7,000,000 H100-hours -> 250 TFLOP/s per GPU = 25.3% of dense peak
+  Llama 3.1 405B: 30,800,000 H100-hours -> 342 TFLOP/s per GPU = 34.6% of dense peak
+  8B on the central corpus: m=1: 51,500 h, m=10: 515,000 h, m=100: 5,150,000 h, m=350: 18,000,000 h, m=1000: 51,500,000 h
+      low/high at m=100: 973,000 / 19,500,000 h; m=1000 central is 1.7x Llama 3.1 405B's 30.84M h; m=100 central is 0.17x
+  70B on the central corpus: m=1: 247,000 h, m=10: 2,470,000 h, m=100: 24,700,000 h, m=350: 86,400,000 h, m=1000: 247,000,000 h
+      low/high at m=100: 4,670,000 / 93,300,000 h; m=1000 central is 8.0x Llama 3.1 405B's 30.84M h; m=100 central is 0.80x
+  On 8 H100s: 8B m=100: 26,800 days (73.5 years); 70B m=100: 129,000 days (352 years)
+  On 1,024 H100s: 8B m=100: 210 days (0.574 years); 70B m=100: 1,010 days (2.75 years)
+  LoRA: forward plus activation gradients is about 4ND, 67% of 6ND
+
+5. Building the index
+      low: embedding 100,000,000,000 tokens with a 0.6B encoder = 1.20e+20 FLOPs = 97.4 to 243 H100-hours
+  central: embedding 529,000,000,000 tokens with a 0.6B encoder = 6.35e+20 FLOPs = 515 to 1,290 H100-hours
+     high: embedding 2,000,000,000,000 tokens with a 0.6B encoder = 2.40e+21 FLOPs = 1,950 to 4,870 H100-hours
+  Central embedding pass on 8 H100s: 64.4 to 161 hours
+  Central embedding pass on 1,024 H100s: 0.503 to 1.26 hours
+  8B CPT at m=1 costs 40.0 to 99.9 times the embedding pass
+  8B CPT at m=100 costs 4,000 to 9,990 times the embedding pass
+  70B CPT at m=1 costs 192 to 479 times the embedding pass
+  70B CPT at m=100 costs 19,200 to 47,900 times the embedding pass
+      low: 195,000,000 chunks; float32 0.800 TB, float16 0.400 TB, int8 0.200 TB, binary 25.0 GB, PQ codes 6.25 GB, graph 50.0 GB, text 0.400 TB
+  central: 1,030,000,000 chunks; float32 4.23 TB, float16 2.12 TB, int8 1.06 TB, binary 132 GB, PQ codes 33.1 GB, graph 265 GB, text 2.12 TB
+     high: 3,910,000,000 chunks; float32 16.0 TB, float16 8.00 TB, int8 4.00 TB, binary 500 GB, PQ codes 125 GB, graph 1,000 GB, text 8.00 TB
+  Central float32 vectors plus graph plus text: 6.62 TB = 6.6% of the PDFs
+
+6. Reading at question time
+  8B: 5120 context tokens = 81,900,000,000,000 FLOPs, about 0.239 s of one H100 at 342 TFLOP/s
+  70B: 5120 context tokens = 717,000,000,000,000 FLOPs, about 2.09 s of one H100 at 342 TFLOP/s
+  m=1: break-even after 310,000,000 questions (low 58,600,000, high 1,170,000,000); 8.49 years at 100,000 a day
+  m=10: break-even after 3,100,000,000 questions (low 586,000,000, high 11,700,000,000); 84.9 years at 100,000 a day
+  m=100: break-even after 31,000,000,000 questions (low 5,860,000,000, high 117,000,000,000); 849 years at 100,000 a day
+  m=350: break-even after 109,000,000,000 questions (low 20,500,000,000, high 410,000,000,000); 2,970 years at 100,000 a day
+  m=1000: break-even after 310,000,000,000 questions (low 58,600,000,000, high 1,170,000,000,000); 8,490 years at 100,000 a day
+  context 1024: m=100 break-even 155,000,000,000
+  context 20480: m=100 break-even 7,750,000,000
+
+7. A month of new documents (1 TB of PDFs, central yield)
+  8B at m=1: 515 H100-hours
+  8B at m=100: 51,500 H100-hours
+  70B at m=1: 2,470 H100-hours
+  70B at m=100: 247,000 H100-hours
+  5,290,000,000 tokens; embedding them: 5.15 to 12.9 H100-hours
+
+8. Where the balance turns
+  8B: 0.982 facts per page at 2 bits/param, 0.378 at 100 exposures (central corpus)
+  70B: 8.60 facts per page at 2 bits/param, 3.31 at 100 exposures (central corpus)
+  405B: 49.7 facts per page at 2 bits/param, 19.1 at 100 exposures (central corpus)
+  Invoice-like page (30 values of 20 bits): 600 bits per page
+  A 50 MB handbook: 265,000 tokens; 350x amplification with the 8B model: 1.20 H100-hours to write, 9.02 to train; break-even after 54,300 questions = 5.43 days at 10,000 a day; embedding it: 0.928 s of one H100
+
+Wrote results/summary.json
