@@ -59,9 +59,15 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-308 top-level folders: 85 belong to 25 series, 129 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+309 top-level folders: 86 belong to 26 series, 129 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
+
+#### Generative Modelling Beyond Neural Networks
+
+Lifted Gaussian transport, kernel methods and independent generative modelling experiments.
+
+- [`lgt-foundations/`](lgt-foundations/) — Lifted Gaussian Transport: mathematical foundations
 
 #### Causal Inference in Statistics
 
