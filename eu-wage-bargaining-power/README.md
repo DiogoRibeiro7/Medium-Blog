@@ -6,7 +6,6 @@ Computational companion to a Medium article. Question: labour laws are usually d
 
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # Eurostat and OECD snapshot (run by the data workflow; see below)
 python experiments.py        # model: results/model_*.csv, model_summary.txt (about 1 minute on two cores)
 python analysis.py           # data: results/ses_*.csv, oecd_*.csv, floor_elasticities.csv, analysis_summary.txt
 python figures.py            # figures/fig1_*.png ... fig6_*.png
@@ -33,7 +32,9 @@ Five laws map onto five parameters: minimum wage → reserve price m; collective
 - Eurostat: `earn_mw_cur` (minimum wages), `earn_mw_avgr2` (minimum wage relative to mean and median earnings), Structure of Earnings Survey deciles `earn_ses_mdeci`, `earn_ses10_mdeci`, `earn_ses14_mdeci`, `earn_ses18_mdeci`, `earn_ses22_mdeci`, employees and earnings by type of collective pay agreement (`earn_ses10_01` … `earn_ses22_01`, `earn_ses18_19`, `earn_ses22_19`), `earn_ses_pub1s`, `nama_10_gdp`, `nama_10_a10_e`, `une_rt_a`.
 - OECD Data Explorer: `DSD_EARNINGS@MIN2AVE`, `DSD_EARNINGS@DEC_I`, OECD/AIAS ICTWSS `DSD_TUD_CBC@DF_TUD` and `@DF_CBC`, `DSD_EPL@DF_EPL`; EU members plus the UK and the US.
 
-The workspace where the analysis was written cannot reach these APIs, so `.github/workflows/eu-wage-bargaining-power-data.yml` runs `fetch.py` on GitHub's runners and commits the snapshot with `data/fetch_log.txt` (URL, status and SHA-256 of every response). Eurostat data are reused under Commission Decision 2011/833/EU and OECD data under the OECD terms; they are not relicensed by the repository's licence.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/640f313540b6fb991e78ca64050ea9a0082b0a09/.github/workflows/eu-wage-bargaining-power-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Eurostat data are reused under Commission Decision 2011/833/EU and OECD data under the OECD terms; they are not relicensed by the repository's licence.
 
 ## Definitions
 
