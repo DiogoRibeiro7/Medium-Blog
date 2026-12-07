@@ -226,5 +226,18 @@ class TestPeriodDoublingNondegeneracy(unittest.TestCase):
         self.assertLess(abs(m - (1 - 4 * lam)), mpf(10) ** -4)
 
 
+class TestConditioningAtTheFold(unittest.TestCase):
+    def test_rewritten_residual_keeps_double_precision(self):
+        # for a fixed double a next to the fold, x = x0 + t with a Taylor residual recovers both roots to ~1e-16
+        x0, astar = core.fold()
+        af = float(astar * (1 + mpf(10) ** -12))
+        with mp.workdps(60):
+            La = log(mpf(af))
+            x1, x2 = (core.newton(lambda t: core.F(t) - La, core.dF, x0 + d)[0][-1] for d in (mpf("-0.1"), mpf("0.1")))
+            for large, ref in ((True, x2), (False, x1)):
+                got = core.fold_shift_double(af, x0, astar, large=large)
+                self.assertLess(abs(mpf(got) - ref) / ref, mpf("2.3e-16"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,6 +10,7 @@ Everything here uses mpmath, so the printed numbers do not depend on the platfor
 
 from __future__ import annotations
 
+import math
 from contextlib import contextmanager
 from fractions import Fraction
 
@@ -89,6 +90,33 @@ def fold():
     assert ok
     x0 = xs[-1]
     return x0, S(x0)
+
+
+def fold_shift_double(a: float, x0, astar, terms: int = 8, large: bool = True) -> float:
+    """A root of F(x) = ln a near the fold, computed in double precision from a formulation that keeps its digits.
+
+    Direct evaluation of F(x) - ln a near the fold subtracts two numbers close to ln a0, so its rounding error,
+    of order 1e-16, is magnified by the flat function. Here x = x0 + t, and the equation is rewritten as
+    sum_{k>=2} c_k t^k = ln(a/a0), with c_k = F^(k)(x0)/k! (F'(x0) = 0 at the fold). The constants x0 and a0
+    are stored as two doubles each (high and low parts), a - a0 is formed exactly (Sterbenz) before the low part
+    is subtracted, and ln(a/a0) comes from log1p. Every term is then computed with a small relative error, and
+    Newton's method in t, in double precision, returns the root of the given double a to about full precision.
+    """
+    x0_hi = float(x0)
+    x0_lo = float(x0 - mpf(x0_hi))
+    a0_hi = float(astar)
+    a0_lo = float(astar - mpf(a0_hi))
+    c = [float(v) for v in mp.taylor(F, x0, terms)]  # c[k] = F^(k)(x0)/k!
+    rhs = math.log1p(((a - a0_hi) - a0_lo) / a0_hi)
+    t = math.sqrt(rhs / c[2]) * (1.0 if large else -1.0)
+    for _ in range(30):
+        g = sum(c[k] * t**k for k in range(2, terms + 1)) - rhs
+        dg = sum(k * c[k] * t ** (k - 1) for k in range(2, terms + 1))
+        step = g / dg
+        t -= step
+        if abs(step) <= 1e-17 * abs(t):
+            break
+    return x0_hi + (x0_lo + t)
 
 
 def roots(a):

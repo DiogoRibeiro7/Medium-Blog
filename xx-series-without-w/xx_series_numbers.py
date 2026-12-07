@@ -292,6 +292,13 @@ for eps in (mpf(10) ** -8, mpf(10) ** -12):
         La = log(mpf(af))
         exact = core.newton(lambda t, La=La: core.F(t) - La, core.dF, x0 + mpf("0.1"))[0][-1]
         print(f"   large root in double precision for the double nearest to a: relative error {s(abs(mpf(xf) - exact) / exact, 2)}")
+    # the same double a, with the equation rewritten around the fold: x = x0 + t, the residual as a Taylor sum
+    # sum_k c_k t^k - ln(a/a0), constants x0, a0 stored as two doubles each, ln(a/a0) by log1p; all in double
+    xs_fold = core.fold_shift_double(af, x0, astar)
+    print(
+        f"   same double a, equation rewritten around the fold, still in double precision: relative error"
+        f" {s(abs(mpf(xs_fold) - exact) / exact, 2)}"
+    )
 
 # ------------------------------------------------------------------ 9. the series
 section("9. A convergent series for the small root")

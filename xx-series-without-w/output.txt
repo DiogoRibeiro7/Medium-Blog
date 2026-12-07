@@ -126,8 +126,10 @@ a = 1e+06: 500 random starts end at {'1.00482': 500}
 a = 49: relative condition numbers 1/(x|F'(x)|): small root 0.020861, large root 0.13795
 a = a*(1 + 1.0e-8): roots 1.66280276 and 1.66296951, gap 0.00016675 (predicted 0.00016675), condition number 2507.0
    large root in double precision for the double nearest to a: relative error 5.8e-14
+   same double a, equation rewritten around the fold, still in double precision: relative error 5.9e-17
 a = a*(1 + 1.0e-12): roots 1.66288529 and 1.66288696, gap 1.6675e-6 (predicted 1.6675e-6), condition number 2.507e+5
    large root in double precision for the double nearest to a: relative error 1.8e-11
+   same double a, equation rewritten around the fold, still in double precision: relative error 2.7e-17
 
 ==============================================================================
 9. A convergent series for the small root
