@@ -624,6 +624,11 @@ def print_report(res: list[dict], sims: list[dict], cfg: dict) -> None:
         g = ex["grid"][names.index(nm)]
         cells = ", ".join(f"c {grid[j]:.1f}: {g[j, 2]:.0f} changes F1 {g[j, 0]:.3f}" for j in picks)
         print(f"   {nm:16} {cells}")
+        spans = []
+        for k in sorted({int(x) for x in g[:, 2] if x <= 12}):
+            idx = np.flatnonzero(g[:, 2] == k)
+            spans.append(f"{k} at c {grid[idx.min()]:.2f} to {grid[idx.max()]:.2f}")
+        print(f"   {'':16} grid range of each count up to 12: {'; '.join(spans)}")
     if sims:
         print()
         print(

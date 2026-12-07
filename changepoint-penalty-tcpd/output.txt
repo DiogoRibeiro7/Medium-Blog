@@ -149,8 +149,11 @@ seed 20261206; 71 penalties c log n, c from 0.1 to 316; margin 5; 200 simulation
 
 == Penalty paths of the example series (meanvar, exact): changes and F1 at c log n
    nile             c 1.0: 28 changes F1 0.129, c 3.2: 3 changes F1 0.667, c 10.0: 1 changes F1 1.000, c 31.6: 0 changes F1 0.824, c 100.0: 0 changes F1 0.824
+                    grid range of each count up to 12: 0 at c 12.59 to 316.23; 1 at c 5.62 to 11.22; 3 at c 3.16 to 5.01; 4 at c 2.82 to 2.82; 8 at c 2.51 to 2.51; 11 at c 2.24 to 2.24; 12 at c 2.00 to 2.00
    jfk_passengers   c 1.0: 164 changes F1 0.070, c 3.2: 7 changes F1 0.358, c 10.0: 1 changes F1 0.776, c 31.6: 1 changes F1 0.776, c 100.0: 0 changes F1 0.723
+                    grid range of each count up to 12: 0 at c 89.13 to 316.23; 1 at c 8.91 to 79.43; 2 at c 7.94 to 7.94; 3 at c 5.62 to 7.08; 4 at c 4.47 to 5.01; 5 at c 3.55 to 3.98; 7 at c 3.16 to 3.16; 10 at c 2.82 to 2.82
    well_log         c 1.0: 134 changes F1 0.291, c 3.2: 24 changes F1 0.740, c 10.0: 9 changes F1 0.840, c 31.6: 2 changes F1 0.504, c 100.0: 0 changes F1 0.237
+                    grid range of each count up to 12: 0 at c 50.12 to 316.23; 2 at c 31.62 to 44.67; 3 at c 12.59 to 28.18; 4 at c 11.22 to 11.22; 9 at c 8.91 to 10.00; 11 at c 7.94 to 7.94
 
 == Simulation: 500 points, 5 changes of 1 to 2 noise SDs, mean cost with the robust noise scale, exact search
    iid   robust noise SD median 1.01: AIC changes 22 F1 0.396; HQ changes 6 F1 0.852; BIC changes 5 F1 0.939; MBIC changes 5 F1 0.936; BIC long-run, estimated changes 5 F1 0.940
