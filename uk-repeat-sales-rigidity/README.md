@@ -13,15 +13,16 @@ The same estimator applied where nothing should happen is the placebo. That mean
 
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data                      # UK monthly CPI (OECD), committed
-python fetch.py --out data --ppd /scratch/ppd   # also the 5.3 GB Price Paid Data file, not committed
-python build.py --ppd /scratch/ppd/pp-complete.csv --out data --temp /scratch/duck
 python analysis.py                              # results/*.csv and results/summary.txt
 python figures.py                               # figures/fig1_*.png ... fig4_*.png
 python -m pytest -q tests
 ```
 
-`.github/workflows/uk-repeat-sales-rigidity-data.yml` runs the download and the build on GitHub's runners and commits the aggregate tables. On those runners the 5.3 GB file downloads in under a minute and DuckDB builds the pairs in about thirty seconds. `.github/workflows/uk-repeat-sales-rigidity.yml` reruns the tests and the analysis, and fails if `results/summary.txt` changes.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/f8c4e9e43aee488bcb11b3d792ed8e1670bdf9f3/.github/workflows/uk-repeat-sales-rigidity-data.yml) has been retired. Historical fetch and build scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+The historical workflow downloaded the 5.3 GB Price Paid Data file and built the aggregate tables with DuckDB.
+
+`.github/workflows/uk-repeat-sales-rigidity.yml` reruns the tests and the analysis, and fails if `results/summary.txt` changes.
 
 ## Data
 
