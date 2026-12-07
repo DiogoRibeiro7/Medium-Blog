@@ -86,15 +86,20 @@ below remains necessary for that question.
 
 INE has explicitly described a [customer statistical-information request
 service](https://www.ine.pt/ine_novidades/semin/FI_RIIBES_47/files/assets/basic-html/page10.html)
-for more detailed Census data and additional cross-tabulations. Its published
-[request form link](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_ped_informacao)
-is the first route. **The live form was not accessible during this research
-session**; this link is documented by INE, not verified as operational now.
-Do not submit until it is accessible or INE confirms a current alternative.
+for more detailed Census data and additional cross-tabulations. The older
+[direct INE request form](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_ped_informacao)
+was not reachable during the earlier research session; its present
+operation is **not confirmed**. The official Portuguese government's
+[statistical-information service guide](https://www2.gov.pt/pt/servicos/pedir-informacao-estatistica)
+also lists **info@ine.pt** and **+351 21 844 06 95** as contact routes,
+without requiring us to claim the direct form works. These contacts are
+published, not personally tested by this project.
 
 Ask whether the table can be provided without cost or under an academic
-research arrangement **before** commissioning any paid production. Never
-assume that an information request is free.
+research arrangement **before** commissioning any paid production. The
+government guide states that charges depend on INE's tariff. **The
+request is still unsent;** obtain the researcher's approval and confirm
+the current submission process before using either channel.
 
 ### B. Ask about the accredited scientific-research route
 
