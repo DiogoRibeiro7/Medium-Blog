@@ -320,7 +320,7 @@ with mp.workdps(40):
     for r in (mpf("0.9"), mpf("0.99")):
         counts = [core.rouche_zero_count(r / astar * exp(1j * psi), tau) for psi in (0, pi / 2, pi, 3 * pi / 2)]
         print(
-            f"  zeros of z - w Phi(z) inside |z| = tau for |w| = {s(r, 2)}/a* at angles 0, pi/2, pi, 3pi/2:"
+            f"  zeros of z - w Phi(z) in |z| < tau, trapezoidal estimate, |w| = {s(r, 2)}/a* at angles 0, pi/2, pi, 3pi/2:"
             f" {', '.join(s(n, 8) for n in counts)}"
         )
 c = core.lagrange_coefficients(200)
@@ -410,7 +410,7 @@ for box in (
 ):
     n = core.zero_count(a, *[mpf(t) for t in box])
     listed = sum(1 for z in sols + [x1] if box[0] < z.real < box[1] and box[2] < z.imag < box[3])
-    print(f"rectangle [{box[0]}, {box[1]}] x [{box[2]}, {box[3]}]: argument principle {abs(float(n)):.6f}, listed {listed}")
+    print(f"rectangle [{box[0]}, {box[1]}] x [{box[2]}, {box[3]}]: quadrature estimate {abs(float(n)):.6f}, listed {listed}")
 
 # ------------------------------------------------------------------ 13. corrections to the first article
 section("13. Checks behind the corrections to the first article")
@@ -421,7 +421,7 @@ for k in (mpf("1.2"), mpf("1.4")):
     for box in ((0.3, 12.3, -18.2, 18.2), (-12.3, -0.3, 0.3, 18.2), (-12.3, -0.3, -18.2, -0.3)):
         n = core.zero_count(k, *[mpf(t) for t in box], pieces=8, shift=False)
         listed = sum(1 for z in zs if box[0] < z.real < box[1] and box[2] < z.imag < box[3])
-        print(f"z^z = {s(k, 3)} (between 1 and e^(1/e)), rectangle {box}: argument principle {abs(float(n)):.3f}, W0 list {listed}")
+        print(f"z^z = {s(k, 3)} (between 1 and e^(1/e)), rectangle {box}: quadrature estimate {abs(float(n)):.3f}, W0 list {listed}")
 x_small = exp(lambertw(log(mpf("0.8")), -1).real)
 print(f"z^z = 0.8 has the second real root exp(W-1(ln 0.8)) = {s(x_small, 6)}, outside the W0 list")
 with mp.workdps(30):

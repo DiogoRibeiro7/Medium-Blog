@@ -33,7 +33,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 
 **Certified digits.** Interval Newton at 60 digits encloses x₀, a₀, xₚ, aₚ and both roots at a = 49 to about 58 digits.
 
-**Complex solutions of zᶻ = 49(z − 1).** The iteration z ← exp(W₀(ln a + Log(z − 1) + 2πim)) finds one solution per integer m; with the small real root they match the argument-principle counts in every rectangle tested (22 and 88; none in the left half-plane).
+**Complex solutions of zᶻ = 49(z − 1).** The iteration z ← exp(W₀(ln a + Log(z − 1) + 2πim)) finds one solution per integer m; with the small real root they match the argument-principle counts, evaluated by quadrature as numerical estimates, in every rectangle tested (22 and 88; none in the left half-plane).
 
 **Corrections to the earlier article** (section 13 of the output): Proposition 3 holds for every k > 1. The proof is the sharpened last step of its proof, set out in the update note at the end of the published xˣ = 49 article; the argument-principle checks at k = 1.2 and 1.4, both in (1, e^(1/e)), agree with it; 62 terms of the Taylor series of W at 0.3 already give eight digits; at k = k_min(1 + 10⁻¹²) the factor for an error in ln k is 1/p ≈ 4.29 × 10⁵.
 
@@ -65,7 +65,7 @@ All computations use mpmath, so the printed numbers do not depend on the platfor
 - The two-cycle of ψ is found by iterating ψ and then solving the two cycle equations by Newton's method in the variables ln(u − 1) and ln v, with 20 extra digits.
 - The Lagrange coefficients are computed exactly, as fractions, for the first twelve, and in 40-digit arithmetic up to n = 200. The sign pattern of the Taylor coefficients of (1 + ε)^(1 + ε) is checked up to ε²⁰⁰.
 - The enclosures use mpmath's interval arithmetic at 60 digits.
-- The contour integrals use tanh-sinh quadrature on each side of the rectangle, split into six or eight pieces.
+- The contour integrals use tanh-sinh quadrature on each side of the rectangle, split into six or eight pieces. There are no validated error bounds and no proof that no zero lies on a contour, so the counts are numerical estimates, not certificates. The same holds for the trapezoidal-rule count on the circle |z| = τ.
 - The boundary cases (ψ at aₚ, x ← k^(1/x) at k = eᵉ) use mpmath's numerical derivatives at 40 digits for β and γ, and 20-digit iteration for the 10⁵-step orbits; the 100 random starts at aₚ run in double precision.
 
 ## Notes
