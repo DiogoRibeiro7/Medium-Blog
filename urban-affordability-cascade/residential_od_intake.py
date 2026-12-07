@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import io
 import json
 import re
 from dataclasses import asdict, dataclass
@@ -34,6 +35,27 @@ DISCRETE_STATUSES = frozenset({"observed", "suppressed", "structural_zero"})
 CONTRACT_VERSION = "census2021_residential_od_amp_v1"
 REFERENCE_START = "2019-12-31"
 REFERENCE_END = "2021-04-19"
+
+# Official INE 0011631 municipality-category extract archived by merged PR #710.
+# Pin independently of the companion receipt so changed published bytes cannot
+# silently change the constraints applied to a future directed OD release.
+MUNICIPAL_CATEGORIES_CSV = (
+    Path(__file__).resolve().parent / "data" /
+    "amp_census2021_municipal_residential_categories.csv"
+)
+MUNICIPAL_CATEGORIES_PROVENANCE = (
+    Path(__file__).resolve().parent / "data" /
+    "amp_census2021_municipal_residential_categories_provenance.json"
+)
+MUNICIPAL_CSV_SHA256 = "5909719ee693fcfc5fd628acc4fd67e924dd90f1ebdee67cf998506b6fd6d866"
+MUNICIPAL_CSV_FIELDS = (
+    "dico", "municipality", "resident_total_2021", "not_born_2019",
+    "same_residence", "changed_residence", "moved_within_same_parish",
+    "moved_from_other_parish_same_municipality",
+    "moved_from_other_municipality", "moved_from_abroad",
+    "eligible_2019_population", "moved_from_other_municipality_pct_eligible",
+)
+
 
 
 @dataclass(frozen=True, slots=True)
@@ -64,6 +86,56 @@ def amp_codes() -> tuple[str, ...]:
     if len(codes) != 17 or "1312" not in codes:
         raise ValueError("Incomplete 17-municipality AMP geography")
     return codes
+
+
+def load_official_destination_margins(
+    csv_path: Path = MUNICIPAL_CATEGORIES_CSV,
+    provenance_path: Path = MUNICIPAL_CATEGORIES_PROVENANCE,
+) -> dict[str, int]:
+    """Read all 17 pinned 2021 INE *destination*, not origin, category counts.
+
+    Require exact source bytes, the original source-audit receipt, correct
+    geography, canonical nonnegative integer counts and nested total margins.
+    This does NOT establish any municipality of previous residence.
+    """
+    raw = csv_path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    receipt = json.loads(provenance_path.read_text(encoding="utf-8"))
+    if (
+        digest != MUNICIPAL_CSV_SHA256
+        or not isinstance(receipt, dict)
+        or receipt.get("derived_csv_sha256") != digest
+        or receipt.get("indicator_id") != "0011631"
+        or receipt.get("period") != "2021"
+        or receipt.get("unit") != "persons"
+        or receipt.get("municipalities") != 17
+        or receipt.get("source_data_is_named_origin_destination") is not False
+        or receipt.get("residential_displacement_or_housing_causality_established") is not False
+    ):
+        raise ValueError("Pinned official municipal destination CSV or provenance mismatch")
+
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""))
+    if reader.fieldnames != list(MUNICIPAL_CSV_FIELDS):
+        raise ValueError("Unexpected INE municipal destination category schema")
+    codes_to_names = municipality_codes_from_panel()
+    observed: dict[str, int] = {}
+    for line, row in enumerate(reader, 2):
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError(f"Malformed INE municipal category row at line {line}")
+        code = row["dico"]
+        if code not in codes_to_names or code in observed or row["municipality"] != codes_to_names[code]:
+            raise ValueError(f"Unexpected or duplicate municipal DICO identity at line {line}")
+        raw_count = row["moved_from_other_municipality"]
+        if not re.fullmatch(r"0|[1-9][0-9]*", raw_count):
+            raise ValueError(f"Noncanonical municipal destination count at line {line}")
+        observed[code] = int(raw_count)
+
+    if set(observed) != set(codes_to_names) or len(observed) != 17:
+        raise ValueError("Incomplete official municipal destination categories")
+    totals = load_margins()
+    if observed["1312"] != totals.porto or sum(observed.values()) != totals.amp:
+        raise ValueError("Official 17-municipality destination counts do not reconcile")
+    return observed
 
 
 def read_cells(path: Path, *, municipality_codes: Sequence[str]) -> list[ODCell]:
@@ -164,24 +236,57 @@ def _bounds_for_group(
 def audit(
     cells: Sequence[ODCell], *, margins: DestinationMargins,
     codes: Sequence[str], source_metadata: Mapping[str, object],
+    municipal_margins: Mapping[str, int],
 ) -> dict[str, object]:
-    """Bound Porto↔other AMP exchange, respecting explicit cell suppressions.
+    """Validate every destination separately and bound possible Porto exchange.
 
-    Without named origin information the earlier sharp rectangle remains the
-    baseline. A disclosed OD release can tighten it; point identification
-    requires adequate cells, but never identifies a *reason* for relocating.
+    Each destination's observed cells plus suppressed residual must equal its
+    own official 2021 municipality count. The previous metropolitan-only check
+    could let overcounts and undercounts in different destinations cancel.
+    Bounds remain logical constraints, NOT estimated directed migration.
     """
     porto = "1312"
     other_amp = set(codes) - {porto}
-    porto_dest = [c for c in cells if c.destination == porto]
-    rest_dest = [c for c in cells if c.destination != porto]
-    if len(porto_dest) != 18 or len(rest_dest) != 18 * 16:
-        raise ValueError("Incomplete municipality destination grouping")
+    if (
+        len(codes) != 17 or len(set(codes)) != 17 or porto not in codes
+        or set(municipal_margins) != set(codes)
+        or any(type(value) is not int or value < 0 for value in municipal_margins.values())
+        or municipal_margins[porto] != margins.porto
+        or sum(municipal_margins.values()) != margins.amp
+    ):
+        raise ValueError("Incomplete or inconsistent official 17-destination margins")
 
-    x = _bounds_for_group(rest_dest, margin=margins.rest_amp, target_origin={porto})
-    y = _bounds_for_group(porto_dest, margin=margins.porto, target_origin=other_amp)
-    # Independent destination partitions make these net bounds sharp under
-    # the published Porto and AMP margins and the declared suppression mask.
+    by_destination: dict[str, list[ODCell]] = {code: [] for code in codes}
+    for cell in cells:
+        if cell.destination not in by_destination:
+            raise ValueError("OD cell has an unknown destination")
+        by_destination[cell.destination].append(cell)
+
+    porto_out_lower = porto_out_upper = 0
+    inbound_to_porto: GroupBounds | None = None
+    for destination in codes:
+        rows = by_destination[destination]
+        if len(rows) != len(codes) + 1:
+            raise ValueError(f"OD destination {destination} lacks its complete 18-origin grid")
+        target_origins = other_amp if destination == porto else {porto}
+        try:
+            bounds = _bounds_for_group(
+                rows, margin=municipal_margins[destination], target_origin=target_origins,
+            )
+        except ValueError as exc:
+            raise ValueError(
+                f"OD destination {destination}: official destination margin validation failed: {exc}"
+            ) from exc
+        if destination == porto:
+            inbound_to_porto = bounds
+        else:
+            porto_out_lower += bounds.lower
+            porto_out_upper += bounds.upper
+
+    if inbound_to_porto is None:
+        raise ValueError("Porto destination has no validated 2021 marginal count")
+    x = GroupBounds(porto_out_lower, porto_out_upper)
+    y = inbound_to_porto
     net_lower, net_upper = x.lower - y.upper, x.upper - y.lower
     total_suppressed = sum(c.status == "suppressed" for c in cells)
     return {
@@ -203,15 +308,21 @@ def audit(
             "amp_other_municipality": margins.amp,
             "rest_amp_other_municipality": margins.rest_amp,
         },
+        "municipality_margin_validation": {
+            "official_indicator_id": "0011631",
+            "municipalities_validated": len(by_destination),
+            "source_derived_csv_sha256": MUNICIPAL_CSV_SHA256,
+            "individual_destination_constraints_enforced": True,
+        },
         "porto_to_other_amp_bounds": asdict(x),
         "other_amp_to_porto_bounds": asdict(y),
         "net_toward_other_amp_bounds": {"lower": net_lower, "upper": net_upper},
         "direction_point_identified": x.lower == x.upper and y.lower == y.upper,
         "caveats": [
-            "A verified official source and correct disclosure treatment are required; claimed metadata alone cannot prove origin authenticity.",
+            "A verified official OD source and correct disclosure treatment are required; claimed metadata alone cannot prove origin authenticity.",
             "Cells count individuals resident in AMP in 2021, not departures to other regions or subsequent moves.",
             "This is not evidence that housing costs caused a move; no price, tenure or reason variables are present.",
-            "Suppressed cells remain unknown, not zero. Bounds use the two published aggregate destination margins only.",
+            "Suppressed cells remain unknown, not zero. Bounds enforce all 17 independently verified destination margins, not named origins.",
         ],
     }
 
@@ -222,7 +333,10 @@ def run(source_csv: Path, metadata_json: Path, output_json: Path) -> dict[str, o
     metadata = read_metadata(metadata_json, source_bytes=source_bytes)
     codes = amp_codes()
     cells = read_cells(source_csv, municipality_codes=codes)
-    result = audit(cells, margins=load_margins(), codes=codes, source_metadata=metadata)
+    result = audit(
+        cells, margins=load_margins(), codes=codes, source_metadata=metadata,
+        municipal_margins=load_official_destination_margins(),
+    )
     output_json.parent.mkdir(parents=True, exist_ok=True)
     output_json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return result
