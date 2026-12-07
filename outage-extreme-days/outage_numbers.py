@@ -28,6 +28,9 @@ EVENT_FLOOR = 100_000  # customers out in the whole of EAGLE-I for a national ev
 EVENT_GAP_HOURS = 24.0
 EVENT_THRESHOLDS = (250_000, 500_000, 1_000_000)
 RATIO_QUANTILE = 0.8  # threshold of the generalised Pareto fits to annual SAIDI over its own median
+TAIL_QUANTILES = (0.90, 0.95, 0.975)  # sensitivity of the state shape parameters to the threshold
+STATE_CASES = ("California", "Florida", "Louisiana", "Maine", "New York", "Texas")
+WORKED = (("Maine", 2023), ("Florida", 2024))  # the rule as a utility applies it, step by step
 CEER_6 = ("ceer/c16-eqs-72-03_ceer-6thbr_annexes.pdf", "TABLE A.9", "TABLE A.1")
 CEER_7 = ("ceer/7th-Benchmarking-Report-2022.pdf", "TABLE A 2:", "TABLE A 3:")
 LINE = "=" * 100
@@ -71,10 +74,14 @@ def in_sample(saidi: pd.DataFrame, years: int) -> pd.DataFrame:
 
 
 def gpd_by_state(saidi: pd.DataFrame) -> pd.DataFrame:
+    return gpd_by_state_q(saidi, TAIL_QUANTILE)
+
+
+def gpd_by_state_q(saidi: pd.DataFrame, quantile: float) -> pd.DataFrame:
     rows = []
     for st in saidi.columns:
         x = saidi[st].to_numpy()
-        f = fit_gpd(x, float(np.quantile(x, TAIL_QUANTILE)))
+        f = fit_gpd(x, float(np.quantile(x, quantile)))
         rows.append({"state": st, "xi": f.xi, "se": f.xi_se, "sigma": f.sigma, "u": f.threshold, "n": f.exceedances})
     return pd.DataFrame(rows).set_index("state")
 
@@ -124,6 +131,12 @@ def main() -> int:
     )
     top = w.stack().sort_values(ascending=False).head(8)
     print("  largest state-days: " + "; ".join(f"{s} {d.date()} {v:.0f} min" for (d, s), v in top.items()))
+    n_top = int(round(0.01 * len(w)))
+    top_share = w.apply(lambda c: c.nlargest(n_top).sum() / c.sum())
+    print(
+        f"  largest 1% of days ({n_top} of {len(w)}): share of the window's minutes, median state"
+        f" {pct(top_share.median())}, range {pct(top_share.min())} to {pct(top_share.max())}"
+    )
 
     head("Is daily SAIDI log-normal? Standardised log daily SAIDI, all states pooled, 2021-2025")
     z = standardised_logs(w)
@@ -156,6 +169,12 @@ def main() -> int:
         f"  {EARLY[0]}-{EARLY[1]}: median state {early.med_per_year.median():.1f} days a year, share of minutes"
         f" {pct(early.share_minutes.median())}"
     )
+    for s_ in STATE_CASES:
+        r = ins.loc[s_]
+        print(
+            f"    {s_:12s} threshold {r.threshold:5.2f} min, {r.med_per_year:4.1f} days a year,"
+            f" {pct(r.share_minutes)} of minutes"
+        )
     results["in_sample"] = ins
 
     head("The rule as utilities apply it: each year's threshold from the five years before (2020-2025)")
@@ -176,6 +195,18 @@ def main() -> int:
     print(
         f"  median state threshold {med_th.iloc[0]:.2f} min in {th.index[0]}, {med_th.iloc[-1]:.2f} in {th.index[-1]}"
     )
+    for s_, y in WORKED:
+        x = saidi[s_]
+        past = x[(x.index.year >= y - 5) & (x.index.year < y)]
+        t = ieee_threshold(past.to_numpy())
+        cur = x[x.index.year == y]
+        over = cur > t.value
+        print(
+            f"  worked example, {s_} {y}: {t.days} days with outage time in {y - 5}-{y - 1} of {len(past)}, alpha"
+            f" {t.alpha:.2f}, beta {t.beta:.2f}, threshold exp({t.alpha:.2f} + 2.5 x {t.beta:.2f}) = {t.value:.2f} min;"
+            f" {int(over.sum())} major event days in {y}, {pct(cur[over].sum() / cur.sum())} of {cur.sum():.0f} min,"
+            f" largest day {cur.idxmax().date()} {cur.max():.0f} min"
+        )
     results["trail"] = trail
 
     head(f"Generalised Pareto tails of daily SAIDI by state, {WINDOW[0]}-{WINDOW[1]}, threshold at the 95th percentile")
@@ -195,6 +226,12 @@ def main() -> int:
     print(
         f"  {EARLY[0]}-{EARLY[1]}: median xi {g_early.xi.median():.2f}, above 0 in {int((g_early.xi > 0).sum())} states"
     )
+    for q_ in TAIL_QUANTILES:
+        gq = g if q_ == TAIL_QUANTILE else gpd_by_state_q(w, q_)
+        print(
+            f"  threshold at the {100 * q_:g}th percentile: {int(gq.n.median())} exceedances per state, median xi"
+            f" {gq.xi.median():.2f}, above 0 in {int((gq.xi > 0).sum())}, above 1 in {int((gq.xi > 1).sum())}"
+        )
     results["gpd_states"] = g
 
     head("The same with outages shorter than three hours cut to their sustained level (opened series)")
@@ -235,6 +272,11 @@ def main() -> int:
         f"  utility-years: median share {pct(eia.share.median())}, none removed {pct((eia.share == 0).mean())},"
         f" more than half removed {pct((eia.share > 0.5).mean())}"
     )
+    none = eia.share == 0
+    print(
+        f"  median customers of a utility-year: none removed {eia.customers[none].median():,.0f}, some removed"
+        f" {eia.customers[~none].median():,.0f}"
+    )
     results["eia_years"] = yr
 
     st = eia.groupby(["state", "year"])[["w_all", "w_ex", "customers"]].sum().reset_index()
@@ -248,6 +290,10 @@ def main() -> int:
     st_med = st.groupby("state").share.median()
     lo, hi = st_med.idxmin(), st_med.idxmax()
     print(f"  by state, median over the years: from {pct(st_med[lo])} ({lo}) to {pct(st_med[hi])} ({hi})")
+    print(
+        f"  states with a median share below 20%: {int((st_med < 0.2).sum())} of {len(st_med)}, above 50%:"
+        f" {int((st_med > 0.5).sum())}"
+    )
 
     # ------------------------------------------------------------------ Europe
     head("What exceptional events remove in Europe, CEER national unplanned SAIDI")
@@ -296,6 +342,14 @@ def main() -> int:
             "    largest: "
             + "; ".join(f"{r.unit} {r.year} {r.all:.0f} min ({r.ratio:.1f} times)" for r in worst.itertuples())
         )
+    us_x = tails["US states, EIA-861 2013-2025"]["ratio"]
+    for name in ("Europe, CEER 6th report 2002-2014", "Europe, CEER 7th report 2010-2018"):
+        eu_x = tails[name]["ratio"]
+        parts = []
+        for k in (2, 5):
+            table = [[int((us_x > k).sum()), int((us_x <= k).sum())], [int((eu_x > k).sum()), int((eu_x <= k).sum())]]
+            parts.append(f"above {k} times p = {stats.fisher_exact(table).pvalue:.4f}")
+        print(f"  US states against {name[8:]}, Fisher exact test: " + ", ".join(parts))
     results["annual_tails"] = tails
 
     # ------------------------------------------------------------------ national events

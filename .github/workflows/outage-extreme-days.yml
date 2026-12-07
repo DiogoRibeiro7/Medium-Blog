@@ -9,7 +9,6 @@ on:
   push:
     branches:
       - main
-      - outage-extreme-days
     paths:
       - 'outage-extreme-days/**'
       - 'data_sources/outage-extreme-days.json'

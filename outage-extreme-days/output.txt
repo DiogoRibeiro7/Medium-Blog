@@ -14,6 +14,7 @@ Daily outage time (SAIDI, minutes per customer) in US states, EAGLE-I
   days with no record: median state 0.0%, at most 0.7% (Rhode Island)
   daily SAIDI across states: median of medians 0.23 min, of 90th percentiles 1.13, of 99th percentiles 12.20, of maxima 71.1
   largest state-days: Maine 2023-12-19 635 min; Louisiana 2021-08-30 580 min; Louisiana 2021-08-31 563 min; Louisiana 2021-09-01 535 min; South Carolina 2024-09-28 533 min; Louisiana 2021-09-02 527 min; North Carolina 2024-09-28 522 min; Louisiana 2021-09-03 479 min
+  largest 1% of days (18 of 1826): share of the window's minutes, median state 35.8%, range 11.5% to 79.5%
 
 ====================================================================================================
 Is daily SAIDI log-normal? Standardised log daily SAIDI, all states pooled, 2021-2025
@@ -31,6 +32,12 @@ The 2.5-beta rule inside one five-year window (the threshold and the days from t
   2021-2025: days above the threshold per year, median state 9.0 (range 1.8 to 12.8), states above 2.3: 48 of 51
   share of the window's outage minutes on those days: median 49.5%, range 11.1% to 82.0%
   2015-2019: median state 5.4 days a year, share of minutes 38.4%
+    California   threshold  4.24 min, 12.2 days a year, 32.5% of minutes
+    Florida      threshold  3.38 min,  9.0 days a year, 80.1% of minutes
+    Louisiana    threshold 15.13 min,  9.8 days a year, 75.6% of minutes
+    Maine        threshold 16.71 min,  9.4 days a year, 77.5% of minutes
+    New York     threshold  2.71 min, 11.2 days a year, 42.1% of minutes
+    Texas        threshold  6.43 min, 10.8 days a year, 69.5% of minutes
 
 ====================================================================================================
 The rule as utilities apply it: each year's threshold from the five years before (2020-2025)
@@ -42,6 +49,8 @@ The rule as utilities apply it: each year's threshold from the five years before
   2024: median state 10 major event days, 47.8% of the year's minutes
   2025: median state 6 major event days, 41.5% of the year's minutes
   median state threshold 4.85 min in 2020, 5.01 in 2025
+  worked example, Maine 2023: 1826 days with outage time in 2018-2022 of 1826, alpha -1.04, beta 1.70, threshold exp(-1.04 + 2.5 x 1.70) = 24.60 min; 12 major event days in 2023, 85.7% of 2334 min, largest day 2023-12-19 635 min
+  worked example, Florida 2024: 1826 days with outage time in 2019-2023 of 1826, alpha -1.24, beta 0.85, threshold exp(-1.24 + 2.5 x 0.85) = 2.42 min; 25 major event days in 2024, 92.4% of 1475 min, largest day 2024-10-10 374 min
 
 ====================================================================================================
 Generalised Pareto tails of daily SAIDI by state, 2021-2025, threshold at the 95th percentile
@@ -56,6 +65,9 @@ Generalised Pareto tails of daily SAIDI by state, 2021-2025, threshold at the 95
     Louisiana    xi 1.49 (se 0.27)
     Ohio         xi 0.99 (se 0.24)
   2015-2019: median xi 0.82, above 0 in 51 states
+  threshold at the 90th percentile: 183 exceedances per state, median xi 0.90, above 0 in 51, above 1 in 22
+  threshold at the 95th percentile: 92 exceedances per state, median xi 0.79, above 0 in 51, above 1 in 17
+  threshold at the 97.5th percentile: 46 exceedances per state, median xi 0.57, above 0 in 48, above 1 in 8
 
 ====================================================================================================
 The same with outages shorter than three hours cut to their sustained level (opened series)
@@ -83,8 +95,10 @@ What major event days remove in utility reports, EIA-861 (IEEE 1366 standard)
   2025: 130.4 million customers, SAIDI   269 min with major event days,  125 without, 53.4% on major event days
   without major event days: 111 to 132 min; with them: 210 to 666; pooled share on major event days 66.7%
   utility-years: median share 33.9%, none removed 21.8%, more than half removed 34.4%
+  median customers of a utility-year: none removed 17,002, some removed 32,814
   state-years (658): median share 45.7%, pooled 66.7%
   by state, median over the years: from 16.8% (UT) to 76.5% (ME)
+  states with a median share below 20%: 4 of 51, above 50%: 21
 
 ====================================================================================================
 What exceptional events remove in Europe, CEER national unplanned SAIDI
@@ -103,6 +117,8 @@ Annual interruption time against its own median: US states (EIA-861, all events)
     largest: Sweden 2005 913 min (9.0 times); Slovenia 2014 908 min (7.8 times); Italy 2003 546 min (6.0 times); Finland 2002 284 min (3.3 times)
   Europe, CEER 7th report 2010-2018: 230 unit-years, 90th percentile 1.63 times the median, 99th 4.16, above 2 times 7.0%, above 5 times 0.9%, largest 11.3; GPD xi 0.50 (se 0.22, 46 exceedances)
     largest: Slovenia 2014 908 min (11.3 times); Latvia 2010 1073 min (5.1 times); Finland 2011 328 min (4.5 times); Latvia 2011 708 min (3.4 times)
+  US states against CEER 6th report 2002-2014, Fisher exact test: above 2 times p = 0.0011, above 5 times p = 0.0494
+  US states against CEER 7th report 2010-2018, Fisher exact test: above 2 times p = 0.0353, above 5 times p = 0.0375
 
 ====================================================================================================
 National outage events, EAGLE-I: more than 100,000 customers out for three hours
