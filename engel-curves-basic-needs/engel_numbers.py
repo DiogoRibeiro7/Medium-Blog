@@ -512,6 +512,18 @@ def wages_against_prices() -> None:
         print(f"{kind} wage {t0}-{t1}: " + "; ".join(parts))
     pd.DataFrame(out).to_csv(RES / "wages_summary.csv", index=False)
 
+    # Eurostat's metadata: before 2005 the Baltic figures are national estimates, not the OECD's, which may break the series.
+    baltic = ["EE", "LV", "LT"]
+    ch = changes("low", 2000, last).drop(index=baltic, errors="ignore")
+    print(
+        f"low wage 2000-{last} without {', '.join(baltic)} (figures before 2005 not computed by the OECD): "
+        + "; ".join(
+            f"{label[g]} median {pct(ch[g].dropna().median())}, up in {(ch[g].dropna() > 0).sum()} of {ch[g].notna().sum()}"
+            for g in goods
+            if ch[g].notna().sum() > 0
+        )
+    )
+
     print("Low net wage, median change in what it buys, by period (member states with both ends of each period):")
     for t0, t1 in [(2000, 2008), (2008, 2019), (2019, last)]:
         ch = changes("low", t0, t1)
