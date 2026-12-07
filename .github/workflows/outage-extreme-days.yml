@@ -1,0 +1,84 @@
+name: Reproduce outage-extreme-days
+
+on:
+  pull_request:
+    paths:
+      - 'outage-extreme-days/**'
+      - 'data_sources/outage-extreme-days.json'
+      - '.github/workflows/outage-extreme-days.yml'
+  push:
+    branches:
+      - main
+      - outage-extreme-days
+    paths:
+      - 'outage-extreme-days/**'
+      - 'data_sources/outage-extreme-days.json'
+      - '.github/workflows/outage-extreme-days.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: outage-extreme-days/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r outage-extreme-days/requirements.txt
+
+      - name: Lint
+        working-directory: outage-extreme-days
+        run: ruff check . && ruff format --check .
+
+      - name: Test the tail methods on simulated data
+        working-directory: outage-extreme-days
+        run: python -m unittest discover -s tests -v
+
+      # The EAGLE-I files (11.7 GB) are reduced to small tables once; the cache key is the hash of the contract.
+      - name: Restore the sources and the reduced EAGLE-I tables
+        uses: actions/cache@v4
+        with:
+          path: |
+            outage-extreme-days/.cache
+            outage-extreme-days/derived
+          key: outage-extreme-days-${{ hashFiles('data_sources/outage-extreme-days.json', 'outage-extreme-days/fetch.py') }}
+
+      - name: Download, verify and reduce
+        working-directory: outage-extreme-days
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: outage-extreme-days
+        run: |
+          python outage_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=outage-extreme-days/output.txt::output of outage_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: outage-extreme-days
+        run: |
+          python figures.py
+          for f in fig1_lognormal_tail fig2_tail_shape fig3_major_event_days fig4_utility_reports \
+                   fig5_exceptional_events fig6_annual_tails fig7_event_peaks; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

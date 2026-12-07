@@ -1,0 +1,129 @@
+Extreme value theory of power outages and the IEEE 1366 major-event-day rule: US and Europe
+====================================================================================================
+EAGLE-I: 51 states (50 and DC), 4018 local days 2015-01-01 to 2025-12-31, 152.8 million modelled customers (2022)
+  counties with any record: 2014 2152, 2015 2498, 2016 2405, 2017 2887, 2018 2895, 2019 3022, 2020 3069, 2021 3035, 2022 3047, 2023 3049, 2024 3052, 2025 3067
+EIA-861 (IEEE standard): 8607 utility-years, 2013-2025
+CEER 6th (2016): 30 countries, 2002-2014, 267 country-years with all events, 214 with both series
+CEER 7th (2022): 35 countries, 2010-2018, 230 country-years with all events, 183 with both series
+
+====================================================================================================
+Daily outage time (SAIDI, minutes per customer) in US states, EAGLE-I
+====================================================================================================
+  window 2021-2025: median state annual SAIDI 2021 250, 2022 231, 2023 244, 2024 299, 2025 272
+  customer-weighted national SAIDI by year: 2015 154, 2016 203, 2017 430, 2018 324, 2019 276, 2020 511, 2021 506, 2022 371, 2023 394, 2024 692, 2025 317
+  days with no record: median state 0.0%, at most 0.7% (Rhode Island)
+  daily SAIDI across states: median of medians 0.23 min, of 90th percentiles 1.13, of 99th percentiles 12.20, of maxima 71.1
+  largest state-days: Maine 2023-12-19 635 min; Louisiana 2021-08-30 580 min; Louisiana 2021-08-31 563 min; Louisiana 2021-09-01 535 min; South Carolina 2024-09-28 533 min; Louisiana 2021-09-02 527 min; North Carolina 2024-09-28 522 min; Louisiana 2021-09-03 479 min
+
+====================================================================================================
+Is daily SAIDI log-normal? Standardised log daily SAIDI, all states pooled, 2021-2025
+====================================================================================================
+  93103 state-days with outage time, skewness 0.94, excess kurtosis 2.92
+  above alpha + 2.0 beta: observed 3.74%, log-normal 2.275%, ratio 1.6
+  above alpha + 2.5 beta: observed 2.19%, log-normal 0.621%, ratio 3.5
+  above alpha + 3.0 beta: observed 1.34%, log-normal 0.135%, ratio 10.0
+  above alpha + 4.0 beta: observed 0.41%, log-normal 0.003%, ratio 129.5
+  log-normal share above 2.5 beta: 0.621%, 2.27 days a year
+
+====================================================================================================
+The 2.5-beta rule inside one five-year window (the threshold and the days from the same years)
+====================================================================================================
+  2021-2025: days above the threshold per year, median state 9.0 (range 1.8 to 12.8), states above 2.3: 48 of 51
+  share of the window's outage minutes on those days: median 49.5%, range 11.1% to 82.0%
+  2015-2019: median state 5.4 days a year, share of minutes 38.4%
+
+====================================================================================================
+The rule as utilities apply it: each year's threshold from the five years before (2020-2025)
+====================================================================================================
+  2020: median state 10 major event days, 48.1% of the year's minutes
+  2021: median state 5 major event days, 30.4% of the year's minutes
+  2022: median state 5 major event days, 27.5% of the year's minutes
+  2023: median state 7 major event days, 43.8% of the year's minutes
+  2024: median state 10 major event days, 47.8% of the year's minutes
+  2025: median state 6 major event days, 41.5% of the year's minutes
+  median state threshold 4.85 min in 2020, 5.01 in 2025
+
+====================================================================================================
+Generalised Pareto tails of daily SAIDI by state, 2021-2025, threshold at the 95th percentile
+====================================================================================================
+  shape xi: median 0.79, interquartile 0.54 to 1.16, range 0.14 (West Virginia) to 1.90 (South Carolina)
+  xi above 0 in 51 of 51 states, 95% interval above 0 in 49, xi above 1 (no finite mean) in 17
+  exceedances per state 92, median threshold 2.21 min
+    Florida      xi 1.77 (se 0.29)
+    Texas        xi 1.38 (se 0.27)
+    California   xi 0.42 (se 0.15)
+    New York     xi 0.30 (se 0.15)
+    Louisiana    xi 1.49 (se 0.27)
+    Ohio         xi 0.99 (se 0.24)
+  2015-2019: median xi 0.82, above 0 in 51 states
+
+====================================================================================================
+The same with outages shorter than three hours cut to their sustained level (opened series)
+====================================================================================================
+  13.2% of the window's customer-minutes removed by the opening
+  days above the threshold per year: median state 9.0, states above 2.3: 50; share of minutes on those days 55.9%
+  generalised Pareto xi: median 0.80, above 0 in 51 states, interval above 0 in 48, above 1 in 16
+  above alpha + 2.5 beta: 2.23% of state-days
+
+====================================================================================================
+What major event days remove in utility reports, EIA-861 (IEEE 1366 standard)
+====================================================================================================
+  2013:  94.7 million customers, SAIDI   230 min with major event days,  111 without, 51.9% on major event days
+  2014: 107.0 million customers, SAIDI   238 min with major event days,  113 without, 52.6% on major event days
+  2015: 112.8 million customers, SAIDI   210 min with major event days,  117 without, 44.3% on major event days
+  2016: 115.4 million customers, SAIDI   270 min with major event days,  120 without, 55.7% on major event days
+  2017: 117.1 million customers, SAIDI   510 min with major event days,  117 without, 77.1% on major event days
+  2018: 116.0 million customers, SAIDI   351 min with major event days,  121 without, 65.4% on major event days
+  2019: 118.5 million customers, SAIDI   298 min with major event days,  123 without, 58.9% on major event days
+  2020: 119.9 million customers, SAIDI   459 min with major event days,  116 without, 74.7% on major event days
+  2021: 122.6 million customers, SAIDI   478 min with major event days,  126 without, 73.7% on major event days
+  2022: 124.2 million customers, SAIDI   335 min with major event days,  131 without, 60.8% on major event days
+  2023: 126.2 million customers, SAIDI   367 min with major event days,  124 without, 66.2% on major event days
+  2024: 128.9 million customers, SAIDI   666 min with major event days,  132 without, 80.2% on major event days
+  2025: 130.4 million customers, SAIDI   269 min with major event days,  125 without, 53.4% on major event days
+  without major event days: 111 to 132 min; with them: 210 to 666; pooled share on major event days 66.7%
+  utility-years: median share 33.9%, none removed 21.8%, more than half removed 34.4%
+  state-years (658): median share 45.7%, pooled 66.7%
+  by state, median over the years: from 16.8% (UT) to 76.5% (ME)
+
+====================================================================================================
+What exceptional events remove in Europe, CEER national unplanned SAIDI
+====================================================================================================
+  6th report (2016), 2002-2014: 214 country-years in 24 countries; share removed: median 11.1%, pooled 23.9%, none 28.0%, more than half 10.7%
+  7th report (2022), 2010-2018: 183 country-years in 26 countries; share removed: median 22.2%, pooled 37.7%, none 14.8%, more than half 16.4%
+  6th report, median share removed by country: Malta 0.0%, Luxembourg 0.0%, Spain 0.0%, Netherlands 0.0%, Switzerland 0.0%, Denmark 0.2%, Hungary 2.5%, Austria 5.8%, Romania 6.9%, Germany 9.0%, Poland 9.6%, Great Britain 10.3%, France 11.2%, Ireland 13.6%, Sweden 14.1%, Greece 27.8%, Portugal 28.1%, Czech Republic 30.3%, Latvia 35.4%, Croatia 38.5%, Cyprus 39.1%, Italy 40.8%, Slovenia 49.1%, Lithuania 53.9%
+  largest shares: Slovenia 2014 92.2% (71 of 908 min kept); Italy 2003 82.3% (97 of 546 min kept); Ireland 2014 75.9% (101 of 420 min kept); Lithuania 2012 73.4% (77 of 288 min kept); Lithuania 2010 67.9% (83 of 260 min kept); Italy 2012 65.8% (45 of 133 min kept)
+
+====================================================================================================
+Annual interruption time against its own median: US states (EIA-861, all events) and European countries
+====================================================================================================
+  US states, EIA-861 2013-2025: 658 unit-years, 90th percentile 2.24 times the median, 99th 8.63, above 2 times 12.2%, above 5 times 3.5%, largest 16.2; GPD xi 0.61 (se 0.14, 132 exceedances)
+    largest: CT 2020 3034 min (16.2 times); FL 2017 2704 min (15.6 times); AL 2020 3320 min (12.3 times); LA 2021 5904 min (11.7 times)
+  Europe, CEER 6th report 2002-2014: 267 unit-years, 90th percentile 1.55 times the median, 99th 4.21, above 2 times 5.2%, above 5 times 1.1%, largest 9.0; GPD xi 0.61 (se 0.22, 54 exceedances)
+    largest: Sweden 2005 913 min (9.0 times); Slovenia 2014 908 min (7.8 times); Italy 2003 546 min (6.0 times); Finland 2002 284 min (3.3 times)
+  Europe, CEER 7th report 2010-2018: 230 unit-years, 90th percentile 1.63 times the median, 99th 4.16, above 2 times 7.0%, above 5 times 0.9%, largest 11.3; GPD xi 0.50 (se 0.22, 46 exceedances)
+    largest: Slovenia 2014 908 min (11.3 times); Latvia 2010 1073 min (5.1 times); Finland 2011 328 min (4.5 times); Latvia 2011 708 min (3.4 times)
+
+====================================================================================================
+National outage events, EAGLE-I: more than 100,000 customers out for three hours
+====================================================================================================
+  events separated by less than 24 hours are merged
+  largest spikes cut by the opening (customers out as recorded, sustained for three hours): 2017-09-11 14:00 UTC 9,618,864, 2,618,701; 2025-01-08 21:00 UTC 3,575,598, 257,494; 2025-01-10 01:00 UTC 3,105,388, 390,307
+  435 events, 39.5 a year; peaks: median 184,808, 90th percentile 686,811, largest 6,894,239
+    2017-09-11 peak   6,894,239 (as recorded  10,938,822),  33.6 billion customer-minutes above the floor
+    2024-09-27 peak   4,717,497 (as recorded   4,891,102),  34.6 billion customer-minutes above the floor
+    2021-02-16 peak   4,261,060 (as recorded   5,124,660),  18.7 billion customer-minutes above the floor
+    2020-08-05 peak   3,713,055 (as recorded   3,823,727),  16.1 billion customer-minutes above the floor
+    2024-07-08 peak   2,807,933 (as recorded   2,863,744),  13.4 billion customer-minutes above the floor
+    2020-10-29 peak   2,780,811 (as recorded   2,977,626),   8.8 billion customer-minutes above the floor
+    2022-09-29 peak   2,742,001 (as recorded   2,983,580),  25.4 billion customer-minutes above the floor
+    2018-03-03 peak   2,637,496 (as recorded   2,760,628),   8.0 billion customer-minutes above the floor
+    2016-10-09 peak   2,150,939 (as recorded   2,177,348),   7.5 billion customer-minutes above the floor
+    2022-12-24 peak   1,643,697 (as recorded   1,793,688),   2.7 billion customer-minutes above the floor
+  GPD above 250,000: 150 events, xi 0.54 (se 0.13), sigma 234,877
+  GPD above 500,000: 65 events, xi 0.51 (se 0.18), sigma 381,597
+  GPD above 1,000,000: 22 events, xi 0.33 (se 0.37), sigma 877,161
+  5-year event peak (GPD above 500,000): 3,971,689 customers
+  10-year event peak (GPD above 500,000): 5,767,214 customers
+  25-year event peak (GPD above 500,000): 9,364,141 customers
+  Hill tail index of event peaks: k=20 1.64, k=40 1.75, k=80 1.45
