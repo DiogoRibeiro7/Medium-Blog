@@ -8,6 +8,8 @@ This is a reconciliation assembled from **17 separate `Dim2` responses**, not
 an independent download of a single full official matrix. The 136 frozen
 undirected pairs remain labelled a third-party extraction attributed to INE.
 
+The temporary PR-triggered source probes have been retired after the complete November reconciliation and December reconfirmation. Their original configurations remain in [Git history](https://github.com/DiogoRibeiro7/Medium-Blog/tree/944c5418af7a727d4ec6e3649a249cea26e959ed/.github/workflows). For new operator-controlled requests, use the [manual source capture](../.github/workflows/ine-0012340-source-capture.yml) or [manual partition capture](../.github/workflows/ine-0012340-partitioned-capture.yml). The archived responses, manifests, offline audit tools, and study reproducibility workflow remain authoritative for the frozen evidence.
+
 ## What is being tested
 
 The existing 2021 municipal work/study network was reconstructed from a pinned,
@@ -187,7 +189,7 @@ or destination), and geographic dimension 3 (destination or residence).
 All **17 AMP DICO municipality codes** are present in both dimensions
 and agree with the fixed municipal panel.
 
-The [manual partition workflow](../../.github/workflows/ine-0012340-partitioned-capture.yml)
+The [manual partition workflow](../.github/workflows/ine-0012340-partitioned-capture.yml)
 attempts a smaller candidate API request with `Dim2=<municipality DICO>`
 or `Dim3=<municipality DICO>`. A real Arouca response now supports the
 effectiveness of **`Dim2=0104` for that one slice**; other values and the
