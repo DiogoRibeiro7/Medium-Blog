@@ -28,7 +28,7 @@ def index_rows(
 def nonnegative(value: Any) -> float:
     """Validate a finite nonnegative numerical error."""
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError("Expected numerical error")
+        raise TypeError("Expected numerical error")
     if not math.isfinite(value) or value < 0:
         raise ValueError("Expected finite nonnegative error")
     return float(value)
@@ -65,7 +65,7 @@ def consolidate(
                 for mode in ("macro", "level_slope", "trajectory")
             }
             if not all(isinstance(value, bool) for value in support.values()):
-                raise ValueError("Expected boolean hull classifications")
+                raise TypeError("Expected boolean hull classifications")
             errors = {
                 method: nonnegative(p[(*key, method)]["rmse_pp"])
                 for method in ("convex_outcome", "equal_weight", "persistence")

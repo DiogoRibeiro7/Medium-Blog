@@ -493,11 +493,10 @@ def run(
 def verify_frozen_reference(actual: dict[str, Any], frozen: dict[str, Any]) -> str:
     """Distinguish original-source changes from numerical serialization drift.
 
-    A raw-hash difference is tolerated *only* for the two specified
-    derived numerical diagnostics, and only when the original joined
-    panel, all scientifically used columns and the entire substantive
-    feasibility result agree. This is not a claim that all raw files are
-    byte-identical.
+    Derived numerical files may differ when normalized scientific inputs
+    and substantive results agree. Derived audit manifests may also
+    differ, but that is reported separately, not called roundoff or
+    byte-identical reproduction. Original input CSV changes fail closed.
     """
     if actual.get("joined_panel_sha256") != frozen.get(
         "joined_panel_sha256"
@@ -520,11 +519,19 @@ def verify_frozen_reference(actual: dict[str, Any], frozen: dict[str, Any]) -> s
     if not changed:
         return "exact_raw_input_reproduction"
     allowed = {"joint_wdi_hull", "macro_matching_pretrends"}
-    if not changed.issubset(allowed):
+    audit_manifests = {
+        "dynamic_source_audit",
+        "joint_wdi_source_audit",
+        "legal_source_audit",
+        "macro_source_audit",
+    }
+    if not changed.issubset(allowed | audit_manifests):
         raise ValueError(
             "Unexpected raw input differences on unchanged original data: "
             f"{sorted(changed)}"
         )
+    if changed & audit_manifests:
+        return "same_scientific_results_changed_derived_manifests"
     return "same_original_data_and_scientific_inputs_derived_roundoff_only"
 
 

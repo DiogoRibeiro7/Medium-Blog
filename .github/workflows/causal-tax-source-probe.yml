@@ -355,6 +355,9 @@ jobs:
               print("Verified byte-level input-hash and substantive result reproduction")
           elif result == "same_original_data_and_scientific_inputs_derived_roundoff_only":
               print("Same WID/WDI panel and scientific results; permitted derived numerical roundoff differences")
+          elif result == "same_scientific_results_changed_derived_manifests":
+              print("Scientific inputs and results agree; derived audit manifests changed, not exact reproduction")
+              print("Changed raw hashes:", sorted(k for k in actual["input_sha256"] if actual["input_sha256"][k] != frozen["input_sha256"][k]))
           else:
               print("Original study source vintage changed; no exact reproduction claimed")
           PY
