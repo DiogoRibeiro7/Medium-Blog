@@ -136,6 +136,11 @@ def main() -> None:
     print(
         f"Depreciation (consumption of fixed capital) as a share of GDP: 1973 {100 * (1 - us.at[1973, 'n']):.1f}%, 2000 {100 * (1 - us.at[2000, 'n']):.1f}%, 2025 {100 * (1 - us.at[2025, 'n']):.1f}%."
     )
+    cpi_us, pc_us = A["cpi"].loc["USA"], A["pc"].loc["USA"]
+    print(
+        f"Consumer prices in 1980: national CPI {pct(np.log(cpi_us[1980] / cpi_us[1979]))}, consumption deflator {pct(np.log(pc_us[1980] / pc_us[1979]))} "
+        f"(the CPI is the official CPI-U, not the research series); average gap 1973-2025 {100 * (np.log(cpi_us[2025] / cpi_us[1973]) - np.log(pc_us[2025] / pc_us[1973])) / 52:.2f} log points a year."
+    )
     m = MM.xs("USA", level="iso")
     print(
         f"Median-to-mean earnings of full-time employees: 1973 {m[1973]:.3f}, 1993 {m[1993]:.3f}, 1994 {m[1994]:.3f}, 2000 {m[2000]:.3f}, 2025 {m[2025]:.3f}."
@@ -298,6 +303,13 @@ def main() -> None:
         agg[c] = r
         print(f"{name}: productivity {lp(r['productivity'])}, gap to mean pay {lp(r['gap_mean'])} = {terms_line(r, FOUR)}.")
     pd.DataFrame(agg).T.to_csv(RESULTS / f"ameco_aggregates_{t0}_{t1}.csv")
+    for c in ("ROM", "IRL"):
+        ls_c = A["ls"].loc[c]
+        emp_share = A["employees"].loc[c] / A["employment"].loc[c]
+        print(
+            f"{sources.AMECO_TO_ISO.get(c, c)}: adjusted wage share {100 * ls_c[t0]:.1f}% ({t0}) and {100 * ls_c[t1]:.1f}% ({t1}); "
+            f"employees as a share of persons employed {100 * emp_share[t0]:.0f}% and {100 * emp_share[t1]:.0f}%."
+        )
     jp = ameco_factors("JPN")
     print(
         f"Japan adjusted wage share: 2000 {100 * jp.at[2000, 's_net'] * jp.at[2000, 'n']:.1f}%, 2025 {100 * jp.at[2025, 's_net'] * jp.at[2025, 'n']:.1f}%."

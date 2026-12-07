@@ -37,7 +37,7 @@ All numbers are from `output.txt`.
 
 Nothing is stored here. Four contracts in [`../data_sources`](../data_sources) pin each file by URL, size and SHA-256 to records in the data registry ([DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data)):
 
-- `ec-ameco-autumn-2026-2026-11-27-canonical.json`: the AMECO autumn 2026 file (re-issue of 27 November 2026): `RVGDE`, `ALCD0`, `PVGD`, `PCPH`, `ZCPIN`, `UKCT`, `UVGD`, plus `RWCDC` for the identity check and `UWSH`/`UWCH` for wages against compensation. Outturns to 2025; the forecasts 2026–2028 are cut.
+- `ec-ameco-autumn-2026-2026-11-27-canonical.json`: the AMECO autumn 2026 file (re-issue of 27 November 2026): `RVGDE`, `ALCD0`, `PVGD`, `PCPH`, `ZCPIN`, `UKCT`, `UVGD`, plus `RWCDC` for the identity check, `UWSH`/`UWCH` for wages against compensation and `NETN`/`NWTD` for the share of employees in employment. Outturns to 2025; the forecasts 2026–2028 are cut.
 - `oecd-minimum-to-mean-median-wages-2026-12-07.json`: OECD `DSD_EARNINGS@MIN2AVE`, the minimum wage as a percentage of mean and of median full-time earnings, 33 countries, 1960–2025. MEAN / MEDIAN is the median-to-mean ratio.
 - `world-bank-wdi-deflators-cpi-productivity-2026-12-07.json`: WDI `NY.GDP.DEFL.ZS`, `NE.CON.PRVT.CN`, `NE.CON.PRVT.KN`, `FP.CPI.TOTL`, `SL.GDP.PCAP.EM.KD`, all economies, 1990–2025, release 2026-11-11.
 - `penn-world-table-10-01.json`: PWT 10.01 (`labsh`, `rgdpna`, `emp`). PWT 11.0 (October 2025, to 2023) has no pinned mirror yet.

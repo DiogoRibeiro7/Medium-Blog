@@ -2,7 +2,7 @@ Productivity-pay gap decomposition. Natural-log points (100 x change in ln); ter
 A positive term widens the gap between output per worker and real pay.
 
 == Inputs
-AMECO autumn 2026 (re-issue of 27 November 2026), outturns to 2025; series RVGDE, ALCD0, PVGD, PCPH, ZCPIN, UKCT, UVGD, RWCDC, UWSH, UWCH.
+AMECO autumn 2026 (re-issue of 27 November 2026), outturns to 2025; series RVGDE, ALCD0, PVGD, PCPH, ZCPIN, UKCT, UVGD, RWCDC, UWSH, UWCH, NETN, NWTD.
 OECD MIN2AVE: median-to-mean ratio for 33 countries, 1960-2025.
 WDI: 5 indicators, 261 economies with an ISO3 code. PWT 10.01: 183 countries, 1950-2019.
 AMECO identity check (real compensation per employee = productivity x wage share x GDP/consumption deflator), 2000-2025: largest range of the constant across 43 countries 8.2e-07 log units; across 4 aggregates 3.2e-02 (aggregates chain each series separately).
@@ -11,6 +11,7 @@ AMECO identity check (real compensation per employee = productivity x wage share
 Adjusted wage share of GDP: 1973 61.9%, 2000 61.4%, 2025 54.0% (minimum 54.0% in 2025).
 Same share of net domestic product: 1973 70.7%, 2000 72.0%, 2025 64.6%.
 Depreciation (consumption of fixed capital) as a share of GDP: 1973 12.5%, 2000 14.7%, 2025 16.4%.
+Consumer prices in 1980: national CPI +13.5%, consumption deflator +10.8% (the CPI is the official CPI-U, not the research series); average gap 1973-2025 0.47 log points a year.
 Median-to-mean earnings of full-time employees: 1973 0.909, 1993 0.851, 1994 0.788, 2000 0.798, 2025 0.712.
   The 1993-1994 step (CPS redesign year) is -7.7 log points of the 1973-2025 change of -24.4.
 1973-2025: productivity +74.1 (+109.9%); real median pay in CPI prices +9.9 (+10.4%); gap +64.2.
@@ -110,6 +111,8 @@ Countries with the median-to-mean ratio at both ends: 19 (BEL, CZE, ESP, EST, FR
 Robustness 2000-2024 (35 countries, adds AUS, CAN, MEX): variance shares labour share of net output 42%, depreciation 5%, output vs consumer prices 45%, CPI vs consumption deflator 8%.
 European Union (27): productivity +18.3, gap to mean pay +4.7 = labour share of net output -1.5, depreciation +2.8, output vs consumer prices -1.3, CPI vs consumption deflator +4.7.
 Euro area (20): productivity +12.0, gap to mean pay +1.3 = labour share of net output -2.9, depreciation +3.5, output vs consumer prices -0.6, CPI vs consumption deflator +1.3.
+ROU: adjusted wage share 72.2% (2000) and 47.3% (2025); employees as a share of persons employed 53% and 78%.
+IRL: adjusted wage share 47.0% (2000) and 31.8% (2025); employees as a share of persons employed 82% and 86%.
 Japan adjusted wage share: 2000 60.6%, 2025 54.2%.
 Korea in AMECO: adjusted wage share only 2004-2023 (65.2% to 62.4%), so it is not in the 2000-2025 panel.
 

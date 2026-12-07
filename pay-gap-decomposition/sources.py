@@ -31,6 +31,8 @@ AMECO_SERIES = {
     "rwc": ("RWCDC", "3.1.0.0"),  # real compensation per employee, private consumption deflator (identity check)
     "wsh": ("UWSH", "1.0.0.0"),  # gross wages and salaries received by households
     "wch": ("UWCH", "1.0.0.0"),  # compensation of employees received by households
+    "employment": ("NETN", "1.0.0.0"),  # persons employed, total economy, thousands
+    "employees": ("NWTD", "1.0.0.0"),  # employees, all domestic industries, thousands
 }
 # AMECO country codes that differ from ISO 3166 alpha-3 (used by the OECD and the World Bank).
 AMECO_TO_ISO = {"ROM": "ROU"}
