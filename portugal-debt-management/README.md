@@ -9,7 +9,6 @@ it really save, and what risk did it take on in exchange?
 
 ```bash
 pip install -r requirements.txt
-python fetch.py --out data   # or let the data workflow do it
 python -m pytest -q tests
 python imf.py                # early repayment of the IMF loan, 2015-2018
 python european.py           # EFSF 2019 and EFSM 2023-2025 repayments
@@ -20,7 +19,9 @@ python figures.py            # six figures in figures/
 
 ## Data
 
-`fetch.py` downloads, and `.github/workflows/portugal-debt-management-data.yml` refreshes and commits:
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/26a702c7091c368f3748f0f8015aaf7188c76d9f/.github/workflows/portugal-debt-management-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical sources:
 
 - Banco de Portugal BPstat API: direct State debt by instrument (Treasury bonds, bills, savings and
   Treasury certificates, loans in euro and in other currencies, from IGCP data), Portuguese
