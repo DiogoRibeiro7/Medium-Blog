@@ -14,9 +14,19 @@ on:
       - 'data_sources/peak-demand-temperature.json'
       - '.github/workflows/peak-demand-temperature.yml'
   workflow_dispatch:
+    inputs:
+      upstream:
+        description: "Also ask Energy-Charts and Open-Meteo again and list any file they have revised (about two hours)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: peak-demand-temperature-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   reproduce:
@@ -45,23 +55,35 @@ jobs:
         working-directory: peak-demand-temperature
         run: ruff check . && ruff format --check .
 
-      - name: Test the tail methods on simulated data
+      - name: Test the models on simulated data
         working-directory: peak-demand-temperature
         run: python -m unittest discover -s tests -v
 
-      # The Open-Meteo files take about two hours to download within the API's limits, and the EIA-930 files are
-      # reduced to one small table: both are cached, the key is the hash of the contract and of fetch.py.
+      # Energy-Charts, Open-Meteo and GeoNames are read from the copies in the data registry, and EIA-930 from EIA,
+      # reduced to one small table. The cache key depends only on the pinned files (path and SHA-256) and on fetch.py,
+      # so editing the contract's notes or registry commit does not empty it.
+      - name: Key the cache on the pinned files
+        id: pins
+        run: |
+          key=$(python -c "import hashlib, json; f = json.load(open('data_sources/peak-demand-temperature.json'))['files']; print(hashlib.sha256(json.dumps(sorted((e['path'], e['sha256']) for e in f)).encode()).hexdigest()[:16])")
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
       - name: Restore the sources and the reduced EIA-930 table
         uses: actions/cache@v4
         with:
           path: |
             peak-demand-temperature/.cache
             peak-demand-temperature/derived
-          key: peak-demand-temperature-${{ hashFiles('data_sources/peak-demand-temperature.json', 'peak-demand-temperature/fetch.py') }}
+          key: peak-demand-temperature-${{ steps.pins.outputs.key }}-${{ hashFiles('peak-demand-temperature/fetch.py') }}
 
       - name: Download, verify and reduce
         working-directory: peak-demand-temperature
         run: python fetch.py
+
+      - name: Ask the providers again
+        if: github.event_name == 'workflow_dispatch' && inputs.upstream
+        working-directory: peak-demand-temperature
+        run: python fetch.py --upstream
 
       - name: Rerun the analysis and compare with the committed output
         working-directory: peak-demand-temperature

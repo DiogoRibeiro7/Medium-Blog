@@ -1,7 +1,8 @@
 """Download and verify the sources of the peak-demand study, and reduce the EIA-930 files to one small table.
 
-    python fetch.py            # check every file against the contract, reduce EIA-930
-    python fetch.py --pin DIR  # download every source and write DIR/pins.json (sizes and SHA-256) for the contract
+    python fetch.py              # download and check every file against the contract, reduce EIA-930
+    python fetch.py --upstream   # ask the providers again and list any file that no longer matches its pin
+    python fetch.py --pin DIR    # download every source and write DIR/pins.json (sizes and SHA-256) for the contract
 
 Every file in ``../data_sources/peak-demand-temperature.json`` is pinned by URL, size and SHA-256:
 
@@ -17,7 +18,12 @@ Every file in ``../data_sources/peak-demand-temperature.json`` is pinned by URL,
 - GeoNames ``cities15000``, places of 15,000 people or more, as stored in the data registry, to weight the cells
   by the population around them.
 
-Nothing is committed: the tables are rebuilt on every run, or restored from the workflow cache.
+The Energy-Charts and Open-Meteo files are read from the copies stored in the data registry, datasets
+``energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07`` and ``open-meteo-era5-city-cells-2016-2025-2026-12-07``:
+both APIs have to be called slowly, so asking them on every run took about two hours and most of Open-Meteo's daily
+quota. Each contract entry keeps the provider's request as ``source_url``, and ``--upstream`` asks the providers again
+to show whether they have revised anything. EIA-930 is read from EIA. Nothing is committed here: the tables are rebuilt
+on every run, or restored from the workflow cache.
 """
 
 from __future__ import annotations
@@ -121,6 +127,7 @@ PACE = {
     "api.energy-charts.info": 25.0,
     "archive-api.open-meteo.com": 20.0,
     "www.eia.gov": 1.0,
+    "raw.githubusercontent.com": 0.1,
 }
 
 
@@ -164,7 +171,7 @@ def download(url: str, dest: Path, tries: int = 8) -> None:
             time.sleep(20 * (attempt + 1))
 
 
-def download_all(todo: dict[str, str], after=None) -> None:
+def download_all(todo: dict[str, str], after=None, root: Path = CACHE) -> None:
     """Download ``todo`` (name -> url), one queue per host so each host's pace is kept while hosts run in parallel.
 
     ``after(name, path)`` runs once a file is on disk, in the host's thread (used to reduce and delete EIA-930).
@@ -177,10 +184,10 @@ def download_all(todo: dict[str, str], after=None) -> None:
 
     def run(h: str) -> None:
         for i, (name, url) in enumerate(queues[h]):
-            download(url, CACHE / name)
+            download(url, root / name)
             print(f"{h}: {i + 1}/{len(queues[h])} {name}", flush=True)
             if after:
-                after(name, CACHE / name)
+                after(name, root / name)
             time.sleep(PACE.get(h, 2.0))
 
     with ThreadPoolExecutor(max_workers=max(1, len(queues))) as ex:
@@ -311,9 +318,37 @@ def fetch_all() -> dict[str, Path]:
     return paths
 
 
+def check_upstream() -> int:
+    """Download every file that has a provider request (``source_url``) again and list those that changed.
+
+    GeoNames is left out: it rebuilds ``cities15000`` every day, which is why the study reads a stored copy. The files
+    go to ``.cache-upstream`` and the study's own cache is not touched.
+    """
+    files = json.loads(CONTRACT.read_text())["files"]
+    entries = {e["path"]: e for e in files if e.get("source_url") and not e["path"].startswith("geonames/")}
+    target = HERE / ".cache-upstream"
+    changed: list[str] = []
+
+    def compare(name: str, path: Path) -> None:
+        e = entries[name]
+        if path.stat().st_size != e["bytes"] or sha256(path) != e["sha256"]:
+            changed.append(f"{name}: {path.stat().st_size} bytes, sha256 {sha256(path)}")
+
+    todo = {n: e["source_url"] for n, e in entries.items() if not (target / n).exists()}
+    for n in set(entries) - set(todo):
+        compare(n, target / n)
+    download_all(todo, after=compare, root=target)
+    print(f"{len(entries)} provider files checked, {len(changed)} differ from the pins")
+    for line in sorted(changed):
+        print("  " + line)
+    return 1 if changed else 0
+
+
 def main() -> int:
     if len(sys.argv) == 3 and sys.argv[1] == "--pin":
         return pin(Path(sys.argv[2]))
+    if len(sys.argv) == 2 and sys.argv[1] == "--upstream":
+        return check_upstream()
     paths = fetch_all()
     print(f"{len(paths)} files verified or built")
     return 0

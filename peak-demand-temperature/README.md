@@ -16,7 +16,7 @@ All numbers are from `output.txt`.
 
 ## Data
 
-Sources are pinned by URL, size and SHA-256 in [`../data_sources/peak-demand-temperature.json`](../data_sources/peak-demand-temperature.json) and registered in the [data registry](https://github.com/DiogoRibeiro7/data). Nothing is committed here.
+Sources are pinned by URL, size and SHA-256 in [`../data_sources/peak-demand-temperature.json`](../data_sources/peak-demand-temperature.json) and registered in the [data registry](https://github.com/DiogoRibeiro7/data). Nothing is committed here. The Energy-Charts and Open-Meteo files are read from the copies the registry stores (datasets `energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07` and `open-meteo-era5-city-cells-2016-2025-2026-12-07`), because both APIs must be called slowly. Each contract entry keeps the provider's request as `source_url`.
 
 - **Energy-Charts** (Fraunhofer ISE): the `Load` series of France, Spain, Italy and Germany, one `/public_power` response a year, 2016-2025, CC BY 4.0. The German responses for 2016 to 2024 are those of `merit-order-effect`.
 - **EIA-930** (U.S. Energy Information Administration): hourly demand of every balancing authority, twenty six-month files, reduced to ERCOT, PJM, CAISO, NYISO and ISO-NE. EIA's adjusted demand is used where it exists. Public domain.
@@ -41,7 +41,7 @@ python peak_numbers.py > output.txt         # every number in the article, resul
 python figures.py                           # publication_figures/ (Medium) and figures/print/ (book)
 ```
 
-Run with `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`, as the workflow does. A first download takes about two hours, because the Open-Meteo API limits the requests an hour, and the workflow caches it. The workflow `.github/workflows/peak-demand-temperature.yml` runs all of this from a clean checkout and fails if `output.txt` changes.
+Run with `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`, as the workflow does. The download takes a few minutes, most of it the EIA-930 files, and the workflow caches it. `python fetch.py --upstream` asks Energy-Charts and Open-Meteo again and lists any file that no longer matches its pin; it takes about two hours, because of the APIs' limits, and the workflow runs it only when started by hand with `upstream` ticked. The workflow `.github/workflows/peak-demand-temperature.yml` runs all of this from a clean checkout and fails if `output.txt` changes.
 
 ## Files
 
