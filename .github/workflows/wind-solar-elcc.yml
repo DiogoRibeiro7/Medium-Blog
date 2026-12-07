@@ -1,0 +1,96 @@
+name: Reproduce wind-solar-elcc
+
+on:
+  pull_request:
+    paths:
+      - 'wind-solar-elcc/**'
+      - 'data_sources/wind-solar-elcc.json'
+      - '.github/workflows/wind-solar-elcc.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'wind-solar-elcc/**'
+      - 'data_sources/wind-solar-elcc.json'
+      - '.github/workflows/wind-solar-elcc.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: wind-solar-elcc/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r wind-solar-elcc/requirements.txt
+
+      - name: Lint
+        working-directory: wind-solar-elcc
+        run: ruff check . && ruff format --check .
+
+      - name: Test the reliability model and the demand model on fixed inputs
+        working-directory: wind-solar-elcc
+        run: python -m unittest discover -s tests -v
+
+      # Most files are the same vintage as two earlier studies: fetch.py reads them from those caches when the pinned
+      # size and SHA-256 agree, and downloads only what is missing.
+      - name: Restore the wind-solar-droughts archives
+        uses: actions/cache/restore@v4
+        with:
+          path: wind-solar-droughts/.cache
+          key: wind-solar-droughts-${{ hashFiles('data_sources/wind-solar-droughts.json') }}
+
+      - name: Restore the merit-order-effect sources
+        uses: actions/cache/restore@v4
+        with:
+          path: merit-order-effect/.cache
+          key: merit-order-effect-${{ hashFiles('data_sources/merit-order-effect.json') }}
+          restore-keys: merit-order-effect-
+
+      - name: Restore this study's own downloads
+        uses: actions/cache@v4
+        with:
+          path: wind-solar-elcc/.cache
+          key: wind-solar-elcc-${{ hashFiles('data_sources/wind-solar-elcc.json') }}
+          restore-keys: wind-solar-elcc-
+
+      - name: Download, verify and build the tables
+        working-directory: wind-solar-elcc
+        run: python fetch.py build
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: wind-solar-elcc
+        run: |
+          python elcc_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=wind-solar-elcc/output.txt::output of elcc_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: wind-solar-elcc
+        run: |
+          python figures.py
+          for f in fig1_risk_hours fig2_elcc_curves fig3_weather_years fig4_how_many_years fig5_event_durations \
+                   fig6_shortcuts; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

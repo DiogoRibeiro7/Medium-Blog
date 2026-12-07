@@ -1,0 +1,184 @@
+Capacity credit of wind and solar by Monte Carlo reliability: Great Britain and ERCOT, weather years 1980-2019
+Conventional fleet: units of 0.5 GW available 92%, sized to LOLE 3 h/yr; sequential Monte Carlo with mean repair 50 h.
+GB: 350640 hours 1980-2019, hours filled {'demand': 0, 'wind_cf': 0, 'solar_cf': 0}, demand unit GW
+ERCOT demand model: temperature in the fit from -9.1 to 41.0 C (mean of the three cells)
+ERCOT demand model, days of load shed in February 2021 (not in the fit), at the 2021 level: peak 82.17 GW at 2021-02-16 07:00 local, temperature -13.0 C (coldest hour -13.0 C)
+ERCOT: 394488 hours 1980-2024, hours filled {'wind_cf': 288, 'solar_cf': 288, 't2m': 0}; load observed 2015-01-01 to 2025-09-30, 93714 hours
+ERCOT wind: 163 plants, 27.75 GW in EIA-860 2020
+ERCOT solar: 76 plants, 4.86 GW in EIA-860 2020
+
+-- ERCOT demand model: each year predicted by a fit on the other years, at its own mean level
+  2015: 8712 h, MAPE 3.1%, peak observed 69.62 GW, predicted peak 72.13 GW, predicted at the observed peak hour 71.76 GW
+  2016: 8736 h, MAPE 3.1%, peak observed 71.09 GW, predicted peak 70.42 GW, predicted at the observed peak hour 70.42 GW
+  2017: 8712 h, MAPE 3.2%, peak observed 69.50 GW, predicted peak 69.92 GW, predicted at the observed peak hour 69.92 GW
+  2018: 8712 h, MAPE 2.9%, peak observed 73.31 GW, predicted peak 75.08 GW, predicted at the observed peak hour 73.49 GW
+  2019: 8712 h, MAPE 2.9%, peak observed 74.67 GW, predicted peak 74.93 GW, predicted at the observed peak hour 74.23 GW
+  2020: 8736 h, MAPE 3.5%, peak observed 74.33 GW, predicted peak 75.44 GW, predicted at the observed peak hour 73.62 GW
+  2021: 8448 h, MAPE 2.9%, peak observed 73.65 GW, predicted peak 71.33 GW, predicted at the observed peak hour 69.93 GW
+  2022: 8711 h, MAPE 2.8%, peak observed 80.04 GW, predicted peak 80.10 GW, predicted at the observed peak hour 78.77 GW
+  2023: 8712 h, MAPE 2.7%, peak observed 85.46 GW, predicted peak 86.96 GW, predicted at the observed peak hour 85.58 GW
+  2024: 8736 h, MAPE 3.0%, peak observed 85.20 GW, predicted peak 84.00 GW, predicted at the observed peak hour 83.60 GW
+  2025: 6523 h, MAPE 3.0%, peak observed 83.68 GW, predicted peak 83.67 GW, predicted at the observed peak hour 83.67 GW
+  pooled MAPE 3.0%; level used: 2024
+  the multiplicative version (log demand, one percentage level per year), same test: pooled MAPE 3.2%; predicted peak minus observed: 2022 +1.13 GW, 2023 +7.83 GW, 2024 +4.02 GW, 2025 +6.10 GW
+
+====================================================================================================
+Great Britain
+====================================================================================================
+  weather years 1980-2019 (40), 350640 hours
+  demand: mean 38.38 GW, mean annual peak 57.30 GW, highest 61.03 GW
+  month of the annual peak: 1: 19, 2: 8, 11: 1, 12: 12
+  three highest hours: 1987-01-12 17:00 (61.03 GW), 1987-01-12 18:00 (60.88 GW), 1987-01-13 17:00 (60.72 GW)
+  local hour (starting) of the annual peak: 17: 40
+  mean capacity factor: wind 0.351, solar 0.107
+  in the 10 highest-demand hours of each year: wind 0.275, solar 0.007
+  in the 100 highest-demand hours of each year: wind 0.349, solar 0.019
+
+-- conventional fleet sized to LOLE 3 h/yr without wind or solar: 126 units of 0.5 GW (63.0 GW) available 92%, plus 0.488 GW firm; expected available 58.45 GW, +2.0% over the mean annual peak
+  check: LOLE 3.001 h/yr, EUE 3.280 GWh/yr
+
+-- wind: ELCC as a share of installed capacity (installed as a share of the mean annual peak)
+    1.0% (  0.57 GW): average  28.4%, marginal step  28.4%
+    5.0% (  2.87 GW): average  24.5%, marginal step  23.6%
+   10.0% (  5.73 GW): average  21.3%, marginal step  18.1%
+   20.0% ( 11.46 GW): average  17.4%, marginal step  13.5%
+   30.0% ( 17.19 GW): average  15.1%, marginal step  10.5%
+   40.0% ( 22.92 GW): average  13.6%, marginal step   9.1%
+   50.0% ( 28.65 GW): average  12.4%, marginal step   7.8%
+   60.0% ( 34.38 GW): average  11.5%, marginal step   6.9%
+   80.0% ( 45.84 GW): average  10.2%, marginal step   6.3%
+  100.0% ( 57.30 GW): average   9.2%, marginal step   5.3%
+
+-- solar: ELCC as a share of installed capacity (installed as a share of the mean annual peak)
+    1.0% (  0.57 GW): average   0.9%, marginal step   0.9%
+    5.0% (  2.87 GW): average   1.0%, marginal step   1.0%
+   10.0% (  5.73 GW): average   1.0%, marginal step   0.9%
+   20.0% ( 11.46 GW): average   0.8%, marginal step   0.6%
+   30.0% ( 17.19 GW): average   0.6%, marginal step   0.4%
+   40.0% ( 22.92 GW): average   0.6%, marginal step   0.4%
+   50.0% ( 28.65 GW): average   0.5%, marginal step   0.3%
+   60.0% ( 34.38 GW): average   0.5%, marginal step   0.2%
+   80.0% ( 45.84 GW): average   0.4%, marginal step   0.2%
+  100.0% ( 57.30 GW): average   0.4%, marginal step   0.2%
+
+-- today's fleets: wind 33.00 GW (57.6% of the peak), solar 21.00 GW (36.6%)
+  wind alone: ELCC 3.87 GW (11.7%); solar alone: 0.12 GW (0.6%)
+  together: 4.11 GW (7.6% of the 54.00 GW), against 3.99 GW for the two apart: +0.12 GW
+  on that system re-sized to 3 h/yr (conventional -4.11 GW), the next 0.57 GW: wind 8.2%, solar 0.6%
+
+-- when the risk falls: share of the LOLE by season and local time
+  without wind and solar: Dec-Feb 97.9%, Jun-Sep 0.0%; top hours 17:00 44.2%, 18:00 39.4%, 19:00 8.0%, 16:00 6.1%
+    by weather year: 23 of 40 years with 1 h or more, 0 under 0.1 h; the five worst 2010 18.5 h, 1982 11.8 h, 1995 10.7 h, 1981 10.7 h, 1987 10.3 h, 51.6% of all
+  with today's fleets, re-sized: Dec-Feb 95.3%, Jun-Sep 0.0%; top hours 17:00 41.6%, 18:00 39.0%, 19:00 10.2%, 16:00 6.7%
+    by weather year: 29 of 40 years with 1 h or more, 3 under 0.1 h; the five worst 2010 15.0 h, 1995 10.4 h, 2001 7.3 h, 1981 7.3 h, 2006 6.7 h, 39.0% of all
+
+-- the weather years: ELCC of today's fleets with the standard met in a single year
+  wind: median 12.0%, range 4.7% (2006) to 18.9% (2017), interquartile 9.9% to 14.0%
+    all 40 years: 11.7%, 95% interval from 1000 resamples of years 10.7% to 12.6%
+    with only n years (500 draws, 5th-95th percentile): n=1: 6.3%-17.4%; n=3: 8.6%-14.5%; n=5: 9.5%-13.7%; n=10: 10.2%-13.2%; n=20: 10.8%-12.6%
+    the lowest tenth of the draws of 3 years: 90.0% include 2006 or 2001
+  solar: median 0.4%, range 0.0% (2010) to 2.8% (2018), interquartile 0.2% to 0.7%
+    all 40 years: 0.6%, 95% interval from 1000 resamples of years 0.4% to 0.8%
+    with only n years (500 draws, 5th-95th percentile): n=1: 0.1%-1.6%; n=3: 0.2%-1.3%; n=5: 0.2%-1.0%; n=10: 0.3%-0.9%; n=20: 0.4%-0.8%
+    the lowest tenth of the draws of 3 years: 72.0% include 2010 or 1981
+
+-- sequential Monte Carlo: units fail and are repaired (mean repair 50 h), 50 passes over the years
+  without wind and solar: LOLE 2.95 h/yr, 1.391 events/yr, mean event 2.12 h, longest 12 h, events of 12 h or more 0.1%, EUE 3.147 GWh/yr, mean worst-hour shortfall 1.11 GW
+  with today's fleets, re-sized: LOLE 2.99 h/yr, 1.376 events/yr, mean event 2.18 h, longest 14 h, events of 12 h or more 0.0%, EUE 3.995 GWh/yr, mean worst-hour shortfall 1.42 GW
+
+-- capacity factor shortcuts against the ELCC of the first 1% of peak
+  wind: ELCC 28.4%; mean CF 35.1%; CF in the 100 highest-demand hours 34.9%; in the 100 highest net-load hours with today's fleets 9.9%
+  solar: ELCC 0.9%; mean CF 10.7%; CF in the 100 highest-demand hours 1.9%; in the 100 highest net-load hours with today's fleets 2.2%
+
+-- sensitivity: average ELCC of today's fleets under other assumptions
+  units of 0.25 GW   wind 11.3%, solar 0.5%
+  units of 1 GW      wind 12.5%, solar 0.9%
+  availability 88%   wind 12.0%, solar 0.7%
+  availability 95%   wind 11.5%, solar 0.6%
+  target 0.5 h/yr    wind 10.8%, solar 0.3%
+  target 10 h/yr     wind 12.7%, solar 0.9%
+
+====================================================================================================
+ERCOT
+====================================================================================================
+  weather years 1980-2019 (40), 350640 hours
+  demand: mean 51.95 GW, mean annual peak 82.83 GW, highest 89.64 GW
+  month of the annual peak: 1: 1, 6: 4, 7: 7, 8: 24, 9: 2, 12: 2
+  annual peaks outside June to September: 1982-01-11 07:00 (81.73 GW), 1983-12-24 21:00 (82.84 GW), 1989-12-23 07:00 (89.34 GW)
+  three highest hours: 2000-09-05 15:00 (89.64 GW), 1989-12-23 07:00 (89.34 GW), 2011-08-28 15:00 (89.03 GW)
+  local hour (starting) of the annual peak: 07: 2, 15: 11, 16: 19, 17: 5, 18: 2, 21: 1
+  mean capacity factor: wind 0.373, solar 0.206
+  in the 10 highest-demand hours of each year: wind 0.238, solar 0.444
+  in the 100 highest-demand hours of each year: wind 0.268, solar 0.407
+
+-- conventional fleet sized to LOLE 3 h/yr without wind or solar: 186 units of 0.5 GW (93.0 GW) available 92%, plus 0.331 GW firm; expected available 85.89 GW, +3.7% over the mean annual peak
+  check: LOLE 2.998 h/yr, EUE 4.918 GWh/yr
+
+-- wind: ELCC as a share of installed capacity (installed as a share of the mean annual peak)
+    1.0% (  0.83 GW): average  25.8%, marginal step  25.8%
+    5.0% (  4.14 GW): average  24.8%, marginal step  24.6%
+   10.0% (  8.28 GW): average  23.7%, marginal step  22.7%
+   20.0% ( 16.57 GW): average  21.7%, marginal step  19.6%
+   30.0% ( 24.85 GW): average  20.0%, marginal step  16.8%
+   40.0% ( 33.13 GW): average  18.6%, marginal step  14.4%
+   50.0% ( 41.41 GW): average  17.4%, marginal step  12.4%
+   60.0% ( 49.70 GW): average  16.3%, marginal step  11.1%
+   80.0% ( 66.26 GW): average  14.6%, marginal step   9.4%
+  100.0% ( 82.83 GW): average  13.3%, marginal step   8.1%
+
+-- solar: ELCC as a share of installed capacity (installed as a share of the mean annual peak)
+    1.0% (  0.83 GW): average  38.5%, marginal step  38.5%
+    5.0% (  4.14 GW): average  36.1%, marginal step  35.4%
+   10.0% (  8.28 GW): average  32.7%, marginal step  29.4%
+   20.0% ( 16.57 GW): average  25.9%, marginal step  19.0%
+   30.0% ( 24.85 GW): average  20.5%, marginal step   9.6%
+   40.0% ( 33.13 GW): average  16.6%, marginal step   5.2%
+   50.0% ( 41.41 GW): average  14.1%, marginal step   3.7%
+   60.0% ( 49.70 GW): average  12.2%, marginal step   2.8%
+   80.0% ( 66.26 GW): average   9.5%, marginal step   1.7%
+  100.0% ( 82.83 GW): average   7.8%, marginal step   1.0%
+
+-- today's fleets: wind 37.45 GW (45.2% of the peak), solar 38.59 GW (46.6%)
+  wind alone: ELCC 6.72 GW (17.9%); solar alone: 5.72 GW (14.8%)
+  together: 15.37 GW (20.2% of the 76.04 GW), against 12.44 GW for the two apart: +2.93 GW
+  on that system re-sized to 3 h/yr (conventional -15.37 GW), the next 0.83 GW: wind 20.8%, solar 3.4%
+
+-- when the risk falls: share of the LOLE by season and local time
+  without wind and solar: Dec-Feb 7.6%, Jun-Sep 92.4%; top hours 16:00 21.2%, 15:00 19.7%, 17:00 17.4%, 18:00 13.7%
+    by weather year: 14 of 40 years with 1 h or more, 14 under 0.1 h; the five worst 2011 61.1 h, 2000 18.4 h, 1989 8.9 h, 2012 4.5 h, 2013 4.2 h, 81.0% of all
+  with today's fleets, re-sized: Dec-Feb 32.5%, Jun-Sep 67.5%; top hours 19:00 49.5%, 20:00 13.6%, 18:00 9.5%, 07:00 3.7%
+    by weather year: 20 of 40 years with 1 h or more, 9 under 0.1 h; the five worst 2011 22.0 h, 1983 19.4 h, 1989 14.4 h, 2000 9.4 h, 2012 6.2 h, 59.5% of all
+
+-- the weather years: ELCC of today's fleets with the standard met in a single year
+  wind: median 16.7%, range 9.5% (2007) to 24.6% (2018), interquartile 14.0% to 19.1%
+    all 40 years: 17.9%, 95% interval from 1000 resamples of years 15.8% to 19.3%
+    with only n years (500 draws, 5th-95th percentile): n=1: 11.1%-23.8%; n=3: 12.8%-21.8%; n=5: 13.7%-19.7%; n=10: 14.9%-19.6%; n=20: 16.0%-19.3%
+    the lowest tenth of the draws of 3 years: 76.0% include 2010 or 1988
+  solar: median 13.3%, range 1.3% (1983) to 18.8% (1995), interquartile 11.8% to 15.0%
+    all 40 years: 14.8%, 95% interval from 1000 resamples of years 12.1% to 16.4%
+    with only n years (500 draws, 5th-95th percentile): n=1: 9.6%-18.3%; n=3: 3.9%-16.6%; n=5: 6.7%-16.4%; n=10: 11.0%-16.6%; n=20: 12.5%-16.4%
+    the lowest tenth of the draws of 3 years: 100.0% include 1989 or 1983
+
+-- sequential Monte Carlo: units fail and are repaired (mean repair 50 h), 50 passes over the years
+  without wind and solar: LOLE 3.00 h/yr, 0.842 events/yr, mean event 3.57 h, longest 19 h, events of 12 h or more 0.1%, EUE 4.869 GWh/yr, mean worst-hour shortfall 1.72 GW
+  with today's fleets, re-sized: LOLE 2.96 h/yr, 1.562 events/yr, mean event 1.90 h, longest 15 h, events of 12 h or more 3.0%, EUE 8.570 GWh/yr, mean worst-hour shortfall 2.41 GW
+
+-- capacity factor shortcuts against the ELCC of the first 1% of peak
+  wind: ELCC 25.8%; mean CF 37.3%; CF in the 100 highest-demand hours 26.8%; in the 100 highest net-load hours with today's fleets 24.0%
+  solar: ELCC 38.5%; mean CF 20.6%; CF in the 100 highest-demand hours 40.7%; in the 100 highest net-load hours with today's fleets 5.5%
+
+-- sensitivity: average ELCC of today's fleets under other assumptions
+  units of 0.25 GW   wind 17.8%, solar 14.9%
+  units of 1 GW      wind 18.3%, solar 14.9%
+  availability 88%   wind 18.1%, solar 14.8%
+  availability 95%   wind 17.9%, solar 14.8%
+  target 0.5 h/yr    wind 15.9%, solar 11.7%
+  target 10 h/yr     wind 18.9%, solar 15.5%
+
+====================================================================================================
+ERCOT with the weather of 2020-2024 added (1980-2024), today's fleets
+====================================================================================================
+  wind: ELCC 13.5%
+  solar: ELCC 15.3%
+  years with the most LOLE (hours): 2023 58.3, 2011 39.7, 2000 11.8, 1989 6.0, 2022 2.6
+  share of all LOLE in those five years: 87.8%
