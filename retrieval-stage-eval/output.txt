@@ -10,11 +10,12 @@ Packages: PyStemmer 3.1.0, bm25s 0.3.17, huggingface-hub 2.6.0, numpy 2.5.5, sci
 BM25: {'k1': 0.9, 'b': 0.4, 'method': 'lucene', 'stopwords': 'en', 'stemmer': 'english'}; fusion: RRF k = 60; depth 100; rerank depth 50; bootstrap 10,000 resamples over queries
 
 1. Datasets (test split, queries with at least one relevant document)
-  SciFact      5,183 documents    300 queries  1.13 relevant per query  graded=False
-  NFCorpus     3,633 documents    323 queries  38.19 relevant per query  graded=True
-  ArguAna      8,674 documents  1,406 queries  1.00 relevant per query  graded=False
-  SCIDOCS     25,657 documents  1,000 queries  4.93 relevant per query  graded=False
-  FiQA-2018   57,638 documents    648 queries  2.63 relevant per query  graded=False
+   query terms: distinct BM25 tokens after stop words and stemming
+  SciFact      5,183 documents    300 queries  1.13 relevant per query  graded=False  median query 9 distinct terms
+  NFCorpus     3,633 documents    323 queries  38.19 relevant per query  graded=True  median query 2 distinct terms
+  ArguAna      8,674 documents  1,406 queries  1.00 relevant per query  graded=False  median query 86 distinct terms
+  SCIDOCS     25,657 documents  1,000 queries  4.93 relevant per query  graded=False  median query 8 distinct terms
+  FiQA-2018   57,638 documents    648 queries  2.63 relevant per query  graded=False  median query 7 distinct terms
   3,677 queries in all
 
 2. Mean per query: nDCG@10 / recall@10 / recall@100 / no relevant document in the top 10

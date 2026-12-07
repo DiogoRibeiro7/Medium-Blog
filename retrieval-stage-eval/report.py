@@ -135,13 +135,15 @@ def main() -> None:
 
     # 1. Datasets --------------------------------------------------------------------------
     print("\n1. Datasets (test split, queries with at least one relevant document)")
+    print("   query terms: distinct BM25 tokens after stop words and stemming")
     total_q = 0
     for d in DATASETS:
         r = data[d]
         total_q += r["n_queries"]
         print(
             f"  {LABEL[d]:<10} {r['n_docs']:>7,} documents  {r['n_queries']:>5,} queries  "
-            f"{r['mean_relevant_per_query']:.2f} relevant per query  graded={r['graded']}"
+            f"{r['mean_relevant_per_query']:.2f} relevant per query  graded={r['graded']}  "
+            f"median query {np.median(r['features']['n_terms']):.0f} distinct terms"
         )
         summary["datasets"][d] = {
             "n_docs": r["n_docs"],
