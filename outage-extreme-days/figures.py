@@ -133,10 +133,21 @@ def fig1_lognormal_tail(r: dict, medium: bool) -> None:
 
 def fig2_tail_shape(r: dict, medium: bool) -> None:
     g = r["gpd_states"].sort_values("xi")
+    ln = r["lognormal_xi"].reindex(g.index)
     fig, ax = plt.subplots(figsize=size(medium, 7.2, 5.4))
     y = np.arange(len(g))
     ax.hlines(y, g.xi - 1.96 * g.se, g.xi + 1.96 * g.se, color=GREY, lw=1.4 if medium else 0.8)
-    ax.plot(g.xi, y, "o", color=US, ms=4.5 if medium else 2.6)
+    ax.plot(
+        ln.q95,
+        y,
+        "|",
+        color=INK2,
+        ms=7 if medium else 4,
+        mew=1.2 if medium else 0.7,
+        label="log-normal, 95th percentile",
+    )
+    ax.plot(g.xi, y, "o", color=US, ms=4.5 if medium else 2.6, label="fitted ξ")
+    ax.legend(loc="lower right", frameon=False, fontsize=7.5 if medium else 5.5)
     ax.axvline(0, color=INK2, lw=0.8)
     ax.axvline(1, color=INK2, lw=0.6, ls=(0, (3, 2)))
     ax.text(1.02, len(g) - 1, "above 1: no finite mean", fontsize=7.5 if medium else 5.5, color=INK2, va="top")
@@ -148,9 +159,9 @@ def fig2_tail_shape(r: dict, medium: bool) -> None:
     if medium:
         frame(
             fig,
-            "Every state's daily outage time has a heavy tail",
+            "Most states' daily outage time has a tail heavier than a log-normal's",
             "Shape of a generalised Pareto distribution fitted to daily SAIDI above each state's 95th percentile,"
-            " 2021-2025.\nξ = 0 is an exponential tail, ξ > 0 a power-law tail.",
+            " 2021-2025.\nTicks: 95th percentile of the shape fitted to 500 log-normal samples with the state's α, β.",
             bottom_in=0.95,
         )
     save(fig, "fig2_tail_shape", medium)

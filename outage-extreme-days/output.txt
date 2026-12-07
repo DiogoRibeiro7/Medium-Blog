@@ -68,6 +68,8 @@ Generalised Pareto tails of daily SAIDI by state, 2021-2025, threshold at the 95
   threshold at the 90th percentile: 183 exceedances per state, median xi 0.90, above 0 in 51, above 1 in 22
   threshold at the 95th percentile: 92 exceedances per state, median xi 0.79, above 0 in 51, above 1 in 17
   threshold at the 97.5th percentile: 46 exceedances per state, median xi 0.57, above 0 in 48, above 1 in 8
+  log-normal with each state's alpha and beta, 500 simulated samples per state, threshold at the 95th percentile: simulated xi median 0.28 (states from 0.13 to 0.53), simulated 95th percentile 0.51; observed xi above the simulated 95th percentile in 38 of 51 states
+  log-normal with each state's alpha and beta, 500 simulated samples per state, threshold at the 97.5th percentile: simulated xi median 0.24 (states from 0.10 to 0.47), simulated 95th percentile 0.57; observed xi above the simulated 95th percentile in 27 of 51 states
 
 ====================================================================================================
 The same with outages shorter than three hours cut to their sustained level (opened series)

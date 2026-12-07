@@ -31,6 +31,8 @@ RATIO_QUANTILE = 0.8  # threshold of the generalised Pareto fits to annual SAIDI
 TAIL_QUANTILES = (0.90, 0.95, 0.975)  # sensitivity of the state shape parameters to the threshold
 STATE_CASES = ("California", "Florida", "Louisiana", "Maine", "New York", "Texas")
 WORKED = (("Maine", 2023), ("Florida", 2024))  # the rule as a utility applies it, step by step
+LOGNORMAL_SIMS = 500  # simulated log-normal five-year samples per state, to see what xi a log-normal gives
+SIM_SEED = 1366
 CEER_6 = ("ceer/c16-eqs-72-03_ceer-6thbr_annexes.pdf", "TABLE A.9", "TABLE A.1")
 CEER_7 = ("ceer/7th-Benchmarking-Report-2022.pdf", "TABLE A 2:", "TABLE A 3:")
 LINE = "=" * 100
@@ -231,6 +233,26 @@ def main() -> int:
         print(
             f"  threshold at the {100 * q_:g}th percentile: {int(gq.n.median())} exceedances per state, median xi"
             f" {gq.xi.median():.2f}, above 0 in {int((gq.xi > 0).sum())}, above 1 in {int((gq.xi > 1).sum())}"
+        )
+    rng = np.random.default_rng(SIM_SEED)
+    for q_ in (TAIL_QUANTILE, TAIL_QUANTILES[-1]):
+        obs = g if q_ == TAIL_QUANTILE else gpd_by_state_q(w, q_)
+        sim_med, sim_hi, beyond = [], [], 0
+        for s_ in w.columns:
+            x = w[s_].to_numpy()
+            lx = np.log(x[x > 0])
+            draws = np.exp(rng.normal(lx.mean(), lx.std(ddof=1), (LOGNORMAL_SIMS, len(lx))))
+            xi = np.array([fit_gpd(d, float(np.quantile(d, q_))).xi for d in draws])
+            sim_med.append(np.median(xi))
+            sim_hi.append(np.quantile(xi, 0.95))
+            beyond += int(obs.xi[s_] > np.quantile(xi, 0.95))
+        if q_ == TAIL_QUANTILE:
+            results["lognormal_xi"] = pd.DataFrame({"median": sim_med, "q95": sim_hi}, index=w.columns)
+        print(
+            f"  log-normal with each state's alpha and beta, {LOGNORMAL_SIMS} simulated samples per state, threshold at"
+            f" the {100 * q_:g}th percentile: simulated xi median {np.median(sim_med):.2f} (states from"
+            f" {min(sim_med):.2f} to {max(sim_med):.2f}), simulated 95th percentile {np.median(sim_hi):.2f};"
+            f" observed xi above the simulated 95th percentile in {beyond} of {len(w.columns)} states"
         )
     results["gpd_states"] = g
 
