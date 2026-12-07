@@ -21,6 +21,8 @@ and the rule trains on all the data.
 | `be380f8` | the same CSV stored as a plain file instead of a Git LFS pointer (identical SHA-256) |
 | `59d7c61` | analysis code, committed before the test data were read |
 
+The one-time availability probe workflow has been retired; its [original configuration](https://github.com/DiogoRibeiro7/Medium-Blog/blob/71e30771a966a33eebcc233e0348cba19703680b/.github/workflows/backward-evaluation-episode-end-probe.yml) remains in Git history. The committed probe script and logs are retained as pre-registration evidence and should not be overwritten by a fresh availability check. The data and reproducibility workflows remain available.
+
 ## Files
 
 - `PREREGISTRATION.md`: the rule, the schemes, the criteria H1–H3 and the verdict rule, the ten test
