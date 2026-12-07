@@ -1,0 +1,45 @@
+name: Reproduce lgt-financial-risk
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-financial-risk/**'
+      - '.github/workflows/lgt-financial-risk.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lgt-financial-risk/**'
+      - '.github/workflows/lgt-financial-risk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: lgt-financial-risk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: lgt-financial-risk/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce all risk scenarios and verify evidence
+        run: |
+          cp results.csv "$RUNNER_TEMP/expected.csv"
+          rm figures/*.png
+          python experiment.py > "$RUNNER_TEMP/output.txt"
+          cat "$RUNNER_TEMP/output.txt"
+          python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv
+          test -s figures/fidelity-tail-risk.png
+          test -s figures/tail-calibration.png
+          test -s figures/loss-survival.png
