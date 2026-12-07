@@ -6,7 +6,7 @@ The screen is the single-supplier variant of the European Commission's 2021 depe
 
 ## Scripts
 
-- `fetch_panel.py`: downloads the panel from Eurostat Comext (run by GitHub Actions, one range of years per job).
+- `fetch_panel.py`: downloads the panel from Eurostat Comext (historically run in one job per range of years).
 - `panel.py`: builds the panel, flags each product and year, dates durable entries (flagged in two consecutive years after three unflagged years) and traces the run-up to each entry.
 - `warning.py`: the forecasts. For every product unflagged in t-2, t-1 and t, the target is a durable entry within three years. Five scores: a near-miss rule (no fitting), a logistic model on year-t levels, a logistic model with changes and supplier dynamics, gradient-boosted trees, and the boosted-tree probability times the value at stake. Rolling evaluation: the scores for year T come from models fitted on origins whose outcomes were known by T. Also: product-cluster bootstrap intervals, lead times before each entry, feature-group ablation and permutation importance, and a five-year horizon.
 - `figures.py`: the nine figures.
@@ -15,7 +15,9 @@ The screen is the single-supplier variant of the European Commission's 2021 depe
 
 ## Data
 
-Fetched by GitHub Actions (`.github/workflows/dependency-early-warning-data.yml`) into `data/parts/`, from Comext DS-045409 (EU trade since 1988 by HS2-4-6 and CN8), reporter EU27_2020:
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28b8d5d2640c6e2ac10788cae74cffd7d8812187/.github/workflows/dependency-early-warning-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical inputs in `data/parts/` came from Comext DS-045409 (EU trade since 1988 by HS2-4-6 and CN8), reporter EU27_2020:
 
 - `totals_*.csv.gz`: imports and exports with partners outside (EXT_EU27_2020) and inside (INT_EU27_2020) the EU, every HS 6-digit code and year.
 - `summary_*.csv.gz`: extra-EU imports in euros and in 100 kg, the Herfindahl index of outside suppliers (all partners) and the number of suppliers, by product and year.
