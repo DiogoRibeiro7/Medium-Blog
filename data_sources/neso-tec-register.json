@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "dataset": "neso-tec-register",
+ "layer": "external",
+ "repository": "DiogoRibeiro7/data",
+ "commit": null,
+ "record": "external/neso-tec-register/metadata.yaml",
+ "folder": "queue-competing-risks",
+ "target": "queue-competing-risks/.cache",
+ "retrieved": "2026-12-07",
+ "note": "NESO's Transmission Entry Capacity register as published on 4 December 2026. NESO replaces the file twice a week under the same resource, so the live URL will not serve these bytes for long: the data registry stores them as neso-tec-register-2026-12-04, acquired from this pin, and queue-competing-risks reads that stored copy.",
+ "consumers": [
+  "queue-competing-risks/fetch.py"
+ ],
+ "files": [
+  {
+   "path": "neso/tec-register-2026-12-04.csv",
+   "url": "https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-04-december-2026.csv",
+   "bytes": 418630,
+   "sha256": "92d521246b5b678f9c71e7ae6d3a423b42c107597f665f6390c007fc2254e247",
+   "source": "National Energy System Operator (NESO), Transmission Entry Capacity (TEC) register, 4 December 2026, NESO Open Data Licence"
+  }
+ ]
+}
