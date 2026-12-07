@@ -151,6 +151,10 @@ The [published benchmark analysis](published-benchmarks/README.md) independently
 
 The [denial decomposition](denial-decomposition/README.md) uses exact published UNC counts to separate loan-size and agency composition from within-stratum denial contrasts. It also compares distinct 2019, 2021 and 2022 pricing and market-structure benchmarks without treating them as a harmonized panel. Run `python denial_decomposition.py --check --figures figures/denial-decomposition` offline. The loan-level pilot remains blocked.
 
+## Credit risk and lending-cost sensitivity
+
+The [credit-cost frontier](credit-cost-frontier/README.md) models discounted cash flows at the published 2019 median coupons under explicitly hypothetical default, recovery, prepayment, servicing and required-yield assumptions. It computes the annual conditional default probability producing equal NPV with a standardized mortgage reference, and separate cost sensitivities. Run `python credit_cost_frontier.py --check --figures figures/credit-cost-frontier` offline. These are scenarios, not lender risk or profit estimates.
+
 ## Population and outcomes
 
 Primary sample: one-unit, first-lien, principal-residence, home-purchase

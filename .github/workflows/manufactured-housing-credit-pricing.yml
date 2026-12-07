@@ -59,6 +59,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Reproduce illustrative credit-cost frontiers offline
+        run: python credit_cost_frontier.py --check --figures figures/credit-cost-frontier
+      - name: Upload credit-cost scenario evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufactured-housing-credit-cost-frontier
+          path: |
+            manufactured-housing-credit-pricing/credit-cost-frontier/results.json
+            manufactured-housing-credit-pricing/figures/credit-cost-frontier/*.png
+          if-no-files-found: error
+          retention-days: 30
+
   pilot:
     # External access is blocked. Require an explicit attempt, not a
     # misleading automatic pass or repeated requests after a 403.

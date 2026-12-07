@@ -1,0 +1,568 @@
+{
+  "analysis_type": "illustrative expected discounted cash flows; not estimated profit or risk",
+  "activity_year_of_rate_benchmarks": 2019,
+  "principal_usd": 60000,
+  "term_years": 20,
+  "mortgage_coupon_pct": 4.9,
+  "chattel_coupon_pct": 8.6,
+  "mortgage_scenario": {
+    "npv_usd": 2479.86,
+    "pv_credit_losses_usd": 777.89,
+    "pv_servicing_usd": 1065.73,
+    "lifetime_default_probability": 0.116046,
+    "lifetime_prepay_probability": 0.590746,
+    "maturity_probability": 0.293208
+  },
+  "frontier": [
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 20,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 13.87485,
+      "implied_lifetime_default_pct": 73.24852
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 40,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 8.02385,
+      "implied_lifetime_default_pct": 57.93861
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 60,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 5.62898,
+      "implied_lifetime_default_pct": 47.17304
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 80,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 4.33168,
+      "implied_lifetime_default_pct": 39.56648
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 20,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 10.24547,
+      "implied_lifetime_default_pct": 65.15821
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 40,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 5.86138,
+      "implied_lifetime_default_pct": 48.38838
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 60,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 4.09607,
+      "implied_lifetime_default_pct": 38.02026
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 80,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 3.14609,
+      "implied_lifetime_default_pct": 31.19791
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 20,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 6.45201,
+      "implied_lifetime_default_pct": 51.29794
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 40,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 3.64867,
+      "implied_lifetime_default_pct": 34.929
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 60,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 2.53971,
+      "implied_lifetime_default_pct": 26.29946
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 80,
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 1.94698,
+      "implied_lifetime_default_pct": 21.0512
+    }
+  ],
+  "npv_grid": [
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 20,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 16916.74,
+      "npv_difference_vs_mortgage_usd": 14436.88
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 20,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 13597.43,
+      "npv_difference_vs_mortgage_usd": 11117.57
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 20,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 10792.13,
+      "npv_difference_vs_mortgage_usd": 8312.28
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 20,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": 7346.93,
+      "npv_difference_vs_mortgage_usd": 4867.07
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 20,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": 5453.91,
+      "npv_difference_vs_mortgage_usd": 2974.05
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 40,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 16087.09,
+      "npv_difference_vs_mortgage_usd": 13607.23
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 40,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 11338.69,
+      "npv_difference_vs_mortgage_usd": 8858.83
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 40,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 7357.75,
+      "npv_difference_vs_mortgage_usd": 4877.89
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 40,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": 2513.82,
+      "npv_difference_vs_mortgage_usd": 33.96
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 40,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -124.5,
+      "npv_difference_vs_mortgage_usd": -2604.36
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 60,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 15257.44,
+      "npv_difference_vs_mortgage_usd": 12777.58
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 60,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 9079.96,
+      "npv_difference_vs_mortgage_usd": 6600.1
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 60,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 3923.36,
+      "npv_difference_vs_mortgage_usd": 1443.51
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 60,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -2319.29,
+      "npv_difference_vs_mortgage_usd": -4799.15
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 60,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -5702.9,
+      "npv_difference_vs_mortgage_usd": -8182.76
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 80,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 14427.79,
+      "npv_difference_vs_mortgage_usd": 11947.93
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 80,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 6821.23,
+      "npv_difference_vs_mortgage_usd": 4341.37
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 80,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 488.98,
+      "npv_difference_vs_mortgage_usd": -1990.88
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 80,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -7152.4,
+      "npv_difference_vs_mortgage_usd": -9632.26
+    },
+    {
+      "yield_premium_pp": 0,
+      "lgd_pct": 80,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -11281.31,
+      "npv_difference_vs_mortgage_usd": -13761.17
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 20,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 12096.37,
+      "npv_difference_vs_mortgage_usd": 9616.51
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 20,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 9375.22,
+      "npv_difference_vs_mortgage_usd": 6895.36
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 20,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 7068.66,
+      "npv_difference_vs_mortgage_usd": 4588.8
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 20,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": 4225.41,
+      "npv_difference_vs_mortgage_usd": 1745.55
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 20,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": 2657.14,
+      "npv_difference_vs_mortgage_usd": 177.28
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 40,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 11310.1,
+      "npv_difference_vs_mortgage_usd": 8830.24
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 40,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 7227,
+      "npv_difference_vs_mortgage_usd": 4747.14
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 40,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 3791.42,
+      "npv_difference_vs_mortgage_usd": 1311.57
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 40,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -407.73,
+      "npv_difference_vs_mortgage_usd": -2887.59
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 40,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -2705.37,
+      "npv_difference_vs_mortgage_usd": -5185.23
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 60,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 10523.83,
+      "npv_difference_vs_mortgage_usd": 8043.97
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 60,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 5078.78,
+      "npv_difference_vs_mortgage_usd": 2598.92
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 60,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 514.19,
+      "npv_difference_vs_mortgage_usd": -1965.67
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 60,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -5040.87,
+      "npv_difference_vs_mortgage_usd": -7520.73
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 60,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -8067.88,
+      "npv_difference_vs_mortgage_usd": -10547.74
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 80,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 9737.56,
+      "npv_difference_vs_mortgage_usd": 7257.71
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 80,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 2930.55,
+      "npv_difference_vs_mortgage_usd": 450.69
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 80,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": -2763.05,
+      "npv_difference_vs_mortgage_usd": -5242.91
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 80,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -9674.01,
+      "npv_difference_vs_mortgage_usd": -12153.87
+    },
+    {
+      "yield_premium_pp": 1,
+      "lgd_pct": 80,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -13430.39,
+      "npv_difference_vs_mortgage_usd": -15910.25
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 20,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 7744.76,
+      "npv_difference_vs_mortgage_usd": 5264.9
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 20,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 5540.44,
+      "npv_difference_vs_mortgage_usd": 3060.58
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 20,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 3667.07,
+      "npv_difference_vs_mortgage_usd": 1187.21
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 20,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": 1350.15,
+      "npv_difference_vs_mortgage_usd": -1129.71
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 20,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": 67.79,
+      "npv_difference_vs_mortgage_usd": -2412.06
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 40,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 6998.25,
+      "npv_difference_vs_mortgage_usd": 4518.39
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 40,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 3493.91,
+      "npv_difference_vs_mortgage_usd": 1014.05
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 40,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": 535.01,
+      "npv_difference_vs_mortgage_usd": -1944.85
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 40,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -3097.2,
+      "npv_difference_vs_mortgage_usd": -5577.06
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 40,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -5093.4,
+      "npv_difference_vs_mortgage_usd": -7573.26
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 60,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 6251.75,
+      "npv_difference_vs_mortgage_usd": 3771.89
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 60,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": 1447.38,
+      "npv_difference_vs_mortgage_usd": -1032.48
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 60,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": -2597.06,
+      "npv_difference_vs_mortgage_usd": -5076.92
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 60,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -7544.56,
+      "npv_difference_vs_mortgage_usd": -10024.42
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 60,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -10254.6,
+      "npv_difference_vs_mortgage_usd": -12734.46
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 80,
+      "annual_pd_pct": 1,
+      "chattel_npv_usd": 5505.24,
+      "npv_difference_vs_mortgage_usd": 3025.38
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 80,
+      "annual_pd_pct": 3,
+      "chattel_npv_usd": -599.15,
+      "npv_difference_vs_mortgage_usd": -3079.01
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 80,
+      "annual_pd_pct": 5,
+      "chattel_npv_usd": -5729.13,
+      "npv_difference_vs_mortgage_usd": -8208.99
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 80,
+      "annual_pd_pct": 8,
+      "chattel_npv_usd": -11991.91,
+      "npv_difference_vs_mortgage_usd": -14471.77
+    },
+    {
+      "yield_premium_pp": 2,
+      "lgd_pct": 80,
+      "annual_pd_pct": 10,
+      "chattel_npv_usd": -15415.79,
+      "npv_difference_vs_mortgage_usd": -17895.65
+    }
+  ],
+  "one_at_a_time_sensitivity": [
+    {
+      "label": "Reference chattel",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 5.86138,
+      "implied_lifetime_default_pct": 48.38838
+    },
+    {
+      "label": "No additional required yield",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 8.02385,
+      "implied_lifetime_default_pct": 57.93861
+    },
+    {
+      "label": "Higher required yield",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 3.64867,
+      "implied_lifetime_default_pct": 34.929
+    },
+    {
+      "label": "No prepayment",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 6.39515,
+      "implied_lifetime_default_pct": 73.33345
+    },
+    {
+      "label": "Faster prepayment",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 5.25077,
+      "implied_lifetime_default_pct": 32.60195
+    },
+    {
+      "label": "Equal servicing cost",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 6.35731,
+      "implied_lifetime_default_pct": 50.84804
+    },
+    {
+      "label": "Higher upfront cost",
+      "status": "interior_equal_npv",
+      "equal_npv_annual_pd_pct": 4.57129,
+      "implied_lifetime_default_pct": 41.08404
+    }
+  ]
+}
