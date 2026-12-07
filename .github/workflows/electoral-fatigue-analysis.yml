@@ -30,3 +30,5 @@ jobs:
         run: python -m compileall -q build_panel.py normalize_parlgov.py describe_pilot.py fit_baseline.py tests
       - name: Run deterministic offline panel tests
         run: python -m unittest discover -s tests -v
+      - name: Verify frozen reference output
+        run: python reference_output.py --check
