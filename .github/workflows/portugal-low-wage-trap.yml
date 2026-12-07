@@ -48,6 +48,11 @@ jobs:
           diff -u portugal-low-wage-trap/output.txt "$RUNNER_TEMP/low-wage-output.txt"
       - name: Run AMECO capital and growth accounting
         run: python portugal-low-wage-trap/capital.py
+      - name: Verify committed capital and dynamic evidence
+        run: |
+          diff -u portugal-low-wage-trap/capital_output.txt portugal-low-wage-trap/pilot_results/capital_report.txt
+          python portugal-low-wage-trap/dynamics.py > portugal-low-wage-trap/pilot_results/dynamics_report.txt
+          diff -u portugal-low-wage-trap/dynamics_output.txt portugal-low-wage-trap/pilot_results/dynamics_report.txt
       - name: Render publication and print figures
         run: |
           python portugal-low-wage-trap/figures.py
@@ -62,6 +67,8 @@ jobs:
           path: |
             portugal-low-wage-trap/pilot_results/
             portugal-low-wage-trap/output.txt
+            portugal-low-wage-trap/capital_output.txt
+            portugal-low-wage-trap/dynamics_output.txt
             portugal-low-wage-trap/publication_figures/
             portugal-low-wage-trap/print_figures/
           if-no-files-found: error

@@ -1,0 +1,29 @@
+AMECO WAGE, INVESTMENT AND PRODUCTIVITY — LAGGED ASSOCIATIONS
+1995–2024 levels; origin years 1996–2023 (h=1) or 1996–2021 (h=3).
+Predictors: annual log growth, outcome: subsequent annualised log growth.
+Country and origin-year fixed effects; control current outcome growth and
+current productivity growth for pay/investment and pay/capital pairs.
+No p-values: seven country clusters and overlapping horizons.
+
+predictor outcome h n beta EU5_n EU5_beta no2020_21_n no2020_21_beta leave_one_out_min leave_one_out_max
+pay productivity 1 196 +0.130 140 +0.157 168 +0.128 +0.082 +0.181
+pay productivity 3 182 +0.165 130 +0.216 147 +0.156 +0.132 +0.202
+productivity pay 1 196 -0.011 140 -0.015 168 +0.010 -0.040 +0.047
+productivity pay 3 182 -0.192 130 -0.267 147 -0.134 -0.239 -0.157
+pay investment 1 196 +0.182 140 +0.247 168 +0.222 -0.051 +0.269
+pay investment 3 182 -0.162 130 -0.139 147 -0.222 -0.233 -0.098
+investment pay 1 196 +0.055 140 +0.049 168 +0.080 +0.004 +0.083
+investment pay 3 182 +0.068 130 +0.068 147 +0.081 +0.044 +0.092
+pay capital 1 196 +0.016 140 +0.039 168 +0.081 -0.028 +0.035
+pay capital 3 182 +0.131 130 +0.145 147 +0.239 +0.112 +0.150
+capital pay 1 196 -0.142 140 -0.055 168 -0.121 -0.315 -0.064
+capital pay 3 182 -0.163 130 -0.100 147 -0.107 -0.339 -0.108
+
+Coefficients are log points of subsequent annual growth per current log point.
+Pay is real compensation per employee (consumption deflator); output, gross
+investment and net capital are constant-price quantities per domestic worker.
+Year effects remove common origin-year shocks ex post; not a forecast test.
+Country exclusion ranges are sensitivity checks, not confidence intervals.
+Common denominator changes, anticipation, omitted variables and reverse
+causality remain possible. No identification of wage-policy shocks.
+Source: European Commission, DG ECFIN, AMECO; pinned autumn 2026 reissue.

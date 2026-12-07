@@ -1,0 +1,38 @@
+AMECO CAPITAL AND GROWTH ACCOUNTING — AUTUMN 2026 REISSUE
+Actual/estimated years 1995–2024; all 2025+ excluded. No cross-country currency levels.
+
+Investment (% nominal GDP), 2000, 2007, 2013, 2019, 2024
+country 2000 2007 2013 2019 2024
+PRT 28.0 22.5 14.8 18.4 20.5
+POL 23.8 22.7 18.8 19.1 17.2
+CZE 31.1 29.7 24.8 25.8 26.6
+ESP 26.0 29.9 17.6 20.3 20.5
+DEU 22.9 19.7 19.6 21.0 20.5
+JPN 29.7 26.5 25.5 27.2 28.0
+USA 23.1 22.3 19.8 21.3 21.5
+
+2000–2024: log-point changes and capital-accounting sensitivity
+country GDP_pc GDP_hour hours_worker jobs_working_age working_age_share K_hour K_worker I_hour machinery_hour real_pay K_contribution_a35 residual_a35
+PRT 19.0 18.1 0.2 7.4 -6.7 20.8 21.0 -5.5 60.2 16.4 7.3 10.9
+POL 86.5 70.3 -4.0 26.0 -5.8 73.6 69.7 69.7 94.1 57.3 25.8 44.5
+CZE 49.3 49.0 -5.4 14.4 -8.7 36.7 31.4 54.5 54.5 51.4 12.9 36.1
+ESP 19.3 16.6 -6.5 12.7 -3.4 34.3 27.7 4.7 14.4 3.4 12.0 4.6
+DEU 22.9 20.0 -8.5 19.1 -7.7 12.6 4.1 9.2 18.2 11.1 4.4 15.6
+JPN 18.3 22.3 -11.9 21.8 -13.9 15.1 3.3 6.4 21.8 -4.8 5.3 17.1
+USA 31.0 38.3 -4.5 0.7 -3.4 42.3 37.7 40.3 NA 25.2 14.8 23.5
+
+Coverage: observed annual cells per country (out of 30)
+country gdp_real gdp_nominal investment_real investment_nominal investment_private_nominal investment_government_nominal machinery_real capital_real capital_consumption_real population working_age employment hours pay_real_index wage_share_pct
+PRT 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+POL 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+CZE 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+ESP 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+DEU 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+JPN 30 30 30 30 30 30 30 30 30 30 30 30 30 30 30
+USA 30 30 30 30 30 30 0 30 30 30 30 30 30 30 30
+
+Domestic employment / resident working-age population is not a survey employment rate.
+Net capital stock is not capital services. Machinery includes non-automation assets.
+Fixed elasticities 0.25, 0.35, 0.45 are scenarios, not identified causal effects.
+The residual includes labour quality, utilisation, allocation, measurement and model error.
+Source: European Commission, DG ECFIN, AMECO; immutable registry snapshot.

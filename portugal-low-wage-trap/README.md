@@ -1,6 +1,6 @@
 # The low-wage trap: Portugal's incomplete convergence
 
-Status: reproducible descriptive evidence from the verified pilot (PR #899, workflow run 47718258449). Not a causal estimate.
+Status: reproducible descriptive and lagged-association evidence. Initial verified pilot: PR #899, run 47718258449; verified capital extension: PR #902, run 47720585194, artifact 16017592065. New dynamic results were calculated locally from that verified capital panel and are checked by CI. Not causal estimates.
 
 ## Question and hypotheses
 
@@ -53,7 +53,7 @@ Medium PNG and independently sized print PDF versions are generated and checked 
 
 ## Capital accumulation and demographic growth accounting
 
-`capital.py` consumes the existing AMECO contract through the shared resolver and checks the raw archive digest again. The unit/series IDs are exact, and the original source metadata for every selected country-series is emitted alongside the results. Annual 1995–2024 observations are used; all years after 2024 are excluded conservatively. Missing observations, including unavailable Japanese or US capital data, remain missing. The pilot requires positive GDP, investment, stock, employment and population endpoints for Portugal and Poland.
+`capital.py` consumes the existing AMECO contract through the shared resolver and checks the raw archive digest again. The unit/series IDs are exact, and the original source metadata for every selected country-series is emitted alongside the results. Annual 1995–2024 observations are used; all years after 2024 are excluded conservatively. Missing observations remain missing. All core series are complete for the seven countries; the US machinery series is unavailable in this vintage. The pilot requires positive GDP, investment, stock, employment and population endpoints for Portugal and Poland.
 
 For each of the seven benchmark countries it produces:
 
@@ -64,14 +64,34 @@ For each of the seven benchmark countries it produces:
 
 This is descriptive accounting. Within-country constant-price ratios are valid for temporal comparisons, not cross-country currency levels. The domestic-jobs ratio is not the LFS employment rate: cross-border commuters and employment outside ages 15–64 can affect it. Net capital stock is a proxy, not capital services. Gross fixed investment in metal products and machinery is broader than automation; it is not an innovation measure. A Cobb–Douglas accounting sensitivity uses fixed capital elasticities 0.25, 0.35 and 0.45; its residual is not an estimate of causal TFP. No sector or asset chain-linked levels are summed.
 
-The CI run generates these new results as an artifact; do not report the numerical capital findings or add them to the manuscript until the immutable archive has been processed and the source metadata, missingness and results have been reviewed. The earlier descriptive output remains unchanged.
+The capital artifact from run 47720585194 was downloaded, checked against its advertised SHA-256 (6bed284c59c3931db1012e34d330817a881c4c4a2f2bab6fdd399f122c4f15b0), and inspected. [capital_output.txt](capital_output.txt) freezes the verified capital report; CI regenerates and compares it exactly. All core series are complete. Portugal's investment share fell from 28.0% in 2000 to 14.8% in 2013, recovering to 20.5% in 2024; Poland's share moved from 23.8% to 17.2% over 2000–2024. Capital per hour grew by 20.8 log points in Portugal and 73.6 in Poland (approximately 23% and 109% in ordinary percentage changes). These differences do not identify the causes of the investment or productivity trajectories.
+
+## Bidirectional wage, investment and productivity dynamics
+
+`dynamics.py` uses that exact AMECO panel. The exposure is current annual log growth of real compensation per employee, real GDP per domestic worker, gross fixed capital formation per domestic worker or net capital per domestic worker. The dependent variable is subsequent one- or three-year annualised log growth. Each regression controls for current growth of the dependent variable and includes country and origin-year fixed effects; pay/investment and pay/capital pairs additionally control for current productivity growth.
+
+Six directed pairs are tested at both horizons (12 main estimates). All specifications are reported, including the five European countries alone, exclusion of any window touching 2020–2021, and leave-one-country-out ranges. The latter are sensitivity diagnostics, not confidence intervals. The seven-country panel is too small to rely on ordinary cluster-asymptotic inference, and overlapping outcomes create additional serial dependence. No p-values are claimed. This is retrospective conditional association, not a forecast validation or a wage-policy experiment. Differencing and fixed effects do not eliminate simultaneity, omitted variables, changes in workforce composition or mechanical associations through common denominators. Pay is per employee, rather than per all workers; national accounts quantities are per domestic worker. These measures are comparable in growth rates within countries, not currency levels across countries.
+
+[dynamics_output.txt](dynamics_output.txt) records every model. The seven-country pay-to-productivity slope is +0.130 at one year and +0.165 for subsequent annualised three-year growth. Both remain positive in every reported leave-one-out fit. The reverse slope is close to zero at one year and negative at three years. Pay-to-net-capital growth is positive at three years (+0.131), but the corresponding gross-investment slope is negative (-0.162). The one-year pay-to-investment slope also changes sign under country exclusion. Thus the results do not support an unconditional claim that faster pay growth always precedes greater investment. These slopes describe conditional associations in growth rates, not the effect of legislated wage increases or the impact of persistently low wage levels.
+
+## Innovation measurement gaps
+
+The canonical catalogue was searched before acquisition. Existing foreign-patent-ownership, high-growth enterprise and venture-capital external references used by the UK innovation study are not verified comparable country-year inputs for this study. Machinery expenditure and capital accumulation cannot stand in for innovation or business R&D.
+
+| Required evidence | Candidate official source | Required checks before acquisition |
+| --- | --- | --- |
+| Gross domestic R&D expenditure / GDP | [World Bank WDI GB.XPD.RSDV.GD.ZS](https://data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS) (UNESCO UIS) | Annual coverage across seven benchmark countries, provider vintage and flags, redistribution rights |
+| Business enterprise R&D, R&D personnel and technology outputs | [OECD Main Science and Technology Indicators](https://www.oecd.org/en/data/datasets/main-science-and-technology-indicators.html) | Distinguish business-performed from business-financed R&D; match numerator, denominator and unit; document release and breaks |
+| Patents and domestic value capture | OECD patent statistics, existing external registry entries | Prefer comparable priority-year patent-family measures; distinguish inventor residence from applicant ownership; do not treat raw patent counts as innovation quality |
+
+No new acquisition or innovation estimate is claimed here. A separate registry change should introduce a reviewed immutable snapshot for genuinely missing inputs before a companion consumes them.
 
 ## Next empirical layers (not yet implemented)
 
-1. Review the capital pilot artifact and freeze verified results. Inspect existing education/emigration data. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
+1. Inspect existing education/emigration data. For Japan's pre-1995 history, identify an appropriate constant-PPP series and immutable vintage rather than backcasting the current PPP series.
 2. Check registry and archived data for business R&D, patent quality, capital formation by asset, enterprise size distributions, firm entry/exit/growth, trade and value-added ownership, skilled emigration and fertility. Register only missing compatible inputs. Cross-country measures must use compatible denominators and coverage.
 3. Decompose sector productivity changes using hours weights and compatible price bases (explicit non-additivity residual for chain-linked data), distinguish within-sector improvement from labour reallocation, and compare within-industry wage and productivity growth.
-4. Prespecify wage shocks (minimum-wage exposure by pre-reform sector/region if supported by data), event-study with anticipation/pretrend tests, cohort-specific exposure and robust inference. Treat macro distributed-lag models as associations, with country/year fixed effects, lags, investment, demographics and sector mix; test reverse prediction and sensitivity to recessions, common shocks, sample selection and benchmark changes. No causal claim from Granger predictability, FE coefficients or a three-country comparison. Do not substitute public aggregates for unavailable matched employer–employee microdata.
+4. Extend the completed descriptive bidirectional growth models with appropriate innovation, demographic and sector variables once verified. Prespecify wage shocks (minimum-wage exposure by pre-reform sector/region if supported by data), event-study with anticipation/pretrend tests, cohort-specific exposure and robust inference. No causal claim from Granger predictability, FE coefficients or a three-country comparison. Do not substitute public aggregates for unavailable matched employer–employee microdata.
 5. Produce verified output.txt, results, figures for Medium and print, literature audit, and a 5,000+ word British English manuscript in the private editorial repository. Pin its companion version tag only after verified outputs are committed and merged.
 
 ## Literature to examine
@@ -94,8 +114,9 @@ From the repository root, with the shared platform runtime installed and configu
 python scripts/research_data.py portugal-low-wage-trap --backend offline
 python portugal-low-wage-trap/baseline.py
 python portugal-low-wage-trap/analysis.py
-python portugal-low-wage-trap/capital.py
 python -m pip install -r portugal-low-wage-trap/requirements.txt
+python portugal-low-wage-trap/capital.py
+python portugal-low-wage-trap/dynamics.py
 python portugal-low-wage-trap/figures.py
 BOOKFIG_MEDIA=print python portugal-low-wage-trap/figures.py
 python -m unittest discover -s portugal-low-wage-trap/tests -v
