@@ -1,0 +1,96 @@
+name: Reproduce retrieval-stage-eval
+
+on:
+  pull_request:
+    paths:
+      - 'retrieval-stage-eval/**'
+      - 'data_sources/beir-benchmark-subsets.json'
+      - '.github/workflows/retrieval-stage-eval.yml'
+  push:
+    branches:
+      - main
+      - retrieval-stage-eval
+    paths:
+      - 'retrieval-stage-eval/**'
+      - 'data_sources/beir-benchmark-subsets.json'
+      - '.github/workflows/retrieval-stage-eval.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retrieval-stage-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TORCH_VERSION: '2.15.0'
+  # Discovery runs on the working branch resolve unpinned files and model revisions and print them.
+  UNPINNED: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/retrieval-stage-eval') && '--allow-unpinned' || '' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: retrieval-stage-eval/requirements.txt
+      - name: Install the light dependencies
+        run: python -m pip install numpy==2.5.5 scipy==1.18.1 bm25s==0.3.17 PyStemmer==3.1.0 ruff==0.16.9
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+  experiment:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [scifact, nfcorpus, arguana, scidocs, fiqa]
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      TOKENIZERS_PARALLELISM: 'false'
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: retrieval-stage-eval/requirements.txt
+      - name: Cache the BEIR zip
+        uses: actions/cache@v4
+        with:
+          path: retrieval-stage-eval/data/${{ matrix.dataset }}.zip
+          key: beir-${{ matrix.dataset }}-${{ hashFiles('retrieval-stage-eval/config.json') }}
+      - name: Cache model weights
+        uses: actions/cache@v4
+        with:
+          path: .hf
+          key: hf-${{ hashFiles('retrieval-stage-eval/config.json') }}
+      - name: Install CPU PyTorch and the pinned dependencies
+        run: |
+          python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+          python -m pip freeze | sort
+      - name: Fetch and check the dataset
+        run: python fetch.py --dataset ${{ matrix.dataset }} $UNPINNED
+      - name: Run every retriever and score every query
+        run: python run.py --dataset ${{ matrix.dataset }} $UNPINNED
+      - name: Keep the per-query results
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.dataset }}
+          path: retrieval-stage-eval/results/${{ matrix.dataset }}.json

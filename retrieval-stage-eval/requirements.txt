@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+bm25s==0.3.17
+PyStemmer==3.1.0
+sentence-transformers==6.3.0
+matplotlib==3.11.2
+ruff==0.16.9
