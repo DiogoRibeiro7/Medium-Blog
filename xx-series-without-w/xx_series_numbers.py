@@ -385,6 +385,15 @@ for k, X in encl.items():
     print(f"{k:7s} {d[:52]}   ({len(d.replace('.', '')) - 1} digits shared by both ends)")
 for k, w in widths.items():
     print(f"widths {k:7s}", ", ".join(mp.nstr(t, 2) for t in w))
+flip = core.flip_coefficient_enclosure()
+for k in ("psi'", "flip", "dmu/da"):
+    X = flip[k]
+    print(
+        f"{k:7s} at (x*, a_PD): [{mp.nstr(core.to_mpf(X.a), 15)}, {mp.nstr(core.to_mpf(X.b), 15)}],"
+        f" width {mp.nstr(core.to_mpf(X.delta.b), 2)}"
+    )
+p1, c_iv, dmu_iv = flip["psi'"], flip["flip"], flip["dmu/da"]
+print(f"psi' encloses -1: {p1.a <= -1 <= p1.b}; flip coefficient positive: {c_iv.a > 0}; d mu/d a negative: {dmu_iv.b < 0}")
 
 # ------------------------------------------------------------------ 12. complex solutions
 section("12. Complex solutions of z^z = a(z - 1), a = 49")

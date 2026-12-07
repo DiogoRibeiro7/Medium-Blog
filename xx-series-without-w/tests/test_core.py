@@ -257,5 +257,18 @@ class TestRadiusByRouche(unittest.TestCase):
         mp.dps = 40
 
 
+class TestFlipCoefficientCertified(unittest.TestCase):
+    def test_interval_enclosure_proves_the_sign(self):
+        flip = core.flip_coefficient_enclosure()
+        self.assertTrue(flip["psi'"].a <= -1 <= flip["psi'"].b)
+        self.assertGreater(flip["flip"].a, 0)
+        self.assertLess(flip["dmu/da"].b, 0)
+        self.assertLess(core.to_mpf(flip["flip"].delta.b), mpf(10) ** -40)
+        # agrees with the 40-digit numerical derivatives
+        xs, ap = core.period_doubling()
+        _, _, _, kappa, _ = core.flip_coefficients(lambda t: core.psi(t, ap), xs)
+        self.assertLess(abs(kappa - core.to_mpf(flip["flip"].a)), mpf(10) ** -30)
+
+
 if __name__ == "__main__":
     unittest.main()

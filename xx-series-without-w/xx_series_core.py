@@ -437,6 +437,30 @@ def _certified_constants():
     }
 
 
+def flip_coefficient_enclosure():
+    """Interval enclosures, at 60 digits, of psi', psi'', psi''', the flip coefficient and d mu/d a at (x*, a_PD).
+
+    psi(x) = exp(h(x)) with h = L/x and L = ln a + ln(x - 1), so psi' = e^h h', psi'' = e^h (h'' + h'^2) and
+    psi''' = e^h (h''' + 3 h' h'' + h'^3). Everything is evaluated over the certified boxes for x* and a_PD from
+    interval Newton; the true point lies in the box, so each enclosure contains the true value.
+    """
+    with interval_dps(60):
+        encl, _ = _certified_constants()
+        x, a = encl["x*"], encl["a_PD"]
+        one = iv.mpf(1)
+        L = iv.log(a) + iv.log(x - 1)
+        L1, L2, L3 = one / (x - 1), -one / (x - 1) ** 2, 2 * one / (x - 1) ** 3
+        h = L / x
+        h1 = L1 / x - L / x**2
+        h2 = L2 / x - 2 * L1 / x**2 + 2 * L / x**3
+        h3 = L3 / x - 3 * L2 / x**2 + 6 * L1 / x**3 - 6 * L / x**4
+        e = iv.exp(h)
+        p1, p2, p3 = e * h1, e * (h2 + h1**2), e * (h3 + 3 * h1 * h2 + h1**3)
+        c = p2**2 / 4 + p3 / 6
+        dmu = -(one / x + one / (x - 1) ** 2) / (2 * a)
+        return {"psi'": p1, "psi''": p2, "psi'''": p3, "flip": c, "dmu/da": dmu}
+
+
 def to_mpf(t):
     """mpmath interval endpoints are point intervals; unwrap one to an mpf without rounding."""
     if hasattr(t, "_mpi_"):

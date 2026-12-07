@@ -175,6 +175,10 @@ widths x0      0.02, 3.9e-6, 1.1e-13, 4.0e-29, 3.1e-60
 widths x*      0.055, 8.7e-5, 1.1e-10, 7.9e-23, 2.2e-47, 9.3e-61
 widths x2(49)  0.0028, 4.0e-8, 4.2e-18, 2.3e-38, 1.2e-60
 widths x1(49)  2.6e-7, 1.8e-14, 4.5e-29, 1.4e-58
+psi'    at (x*, a_PD): [-1.0, -1.0], width 3.9e-60
+flip    at (x*, a_PD): [0.00776335773083184, 0.00776335773083184], width 2.1e-60
+dmu/da  at (x*, a_PD): [-0.002986625342363, -0.002986625342363], width 1.0e-62
+psi' encloses -1: True; flip coefficient positive: True; d mu/d a negative: True
 
 ==============================================================================
 12. Complex solutions of z^z = a(z - 1), a = 49

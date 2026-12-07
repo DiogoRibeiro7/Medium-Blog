@@ -31,7 +31,7 @@ All numbers below are printed by `xx_series_numbers.py` into `output.txt`.
 
 **Bounds.** For a > 4, exp W(ln a) < x₂ < y₊(a) with y₊^(y₊ − 1) = a: 3.2780 < 3.7228 < 3.8738 at a = 49.
 
-**Certified digits.** Interval Newton at 60 digits encloses x₀, a₀, xₚ, aₚ and both roots at a = 49 to about 58 digits.
+**Certified digits.** Interval Newton at 60 digits encloses x₀, a₀, xₚ, aₚ and both roots at a = 49 to about 58 digits. Over the certified boxes for xₚ and aₚ, interval arithmetic also encloses ψ′ (it contains −1), the flip coefficient ψ″²/4 + ψ‴/6 in an interval of width 2 × 10⁻⁶⁰ around 0.00776335773083184, and dμ/da around −0.00298662534, so the supercritical type and the transversality of the period-doubling are proved, not only computed.
 
 **Complex solutions of zᶻ = 49(z − 1).** The iteration z ← exp(W₀(ln a + Log(z − 1) + 2πim)) finds one solution per integer m; with the small real root they match the argument-principle counts, evaluated by quadrature as numerical estimates, in every rectangle tested (22 and 88; none in the left half-plane).
 
