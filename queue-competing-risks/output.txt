@@ -1,0 +1,233 @@
+Competing risks from application to operation: US interconnection queues and the GB planning pipeline
+====================================================================================================
+LBNL: 38201 requests, status {'withdrawn': 24221, 'active': 8513, 'operational': 4789, 'suspended': 668, 'unknown': 10}
+LBNL generation requests with a known status: 37990
+LBNL requests with a request date: 37327; without the date of their outcome: 9908; with the outcome dated before the request (dropped): 54
+US timed sample (CAISO, MISO, PJM): 15465 requests; left out for a missing outcome date: 356 ({'withdrawn': 326, 'operational': 30})
+REPD: 14968 projects, last date in the file 2026-10-31
+REPD projects of 1 MW or more with an application date: 8947, of which in Great Britain: 8640 (Northern Ireland left out)
+REPD projects dropped for a missing or earlier-than-application outcome date: 51 ({'Operational': 24, 'Revised': 14, 'Application Withdrawn': 4, 'Application Refused': 3, 'Decommissioned': 3, 'Abandoned': 1, 'Planning Permission Expired': 1, 'Application Submitted': 1})
+TEC register of 4 December 2026: 2185 rows, 2049 projects
+
+samples from 2000: US 15343 requests (2605 GW), end of data 2025-12-31;
+  GB 8309 projects (386 GW), end of data 2026-10-31
+  US outcomes: waiting 3315, operational 1826, withdrawn 10202
+  GB outcomes: waiting 3215, operational 2462, refused 1004, withdrawn 440, lapsed 619, revised 569
+  GB outcome dates that stand in for an undated event: 1188 (14.3%)
+
+====================================================================================================
+Cumulative incidence (Aalen-Johansen), years from request or application
+====================================================================================================
+  US, CAISO + MISO + PJM, requests: 15343 projects
+    operational  1y   1.5%   2y   3.7%   3y   5.6%   5y   9.9%  10y  17.0%  15y  18.5%
+    withdrawn    1y  22.8%   2y  40.2%   3y  49.7%   5y  68.3%  10y  76.8%  15y  79.0%
+    waiting      1y  75.7%   2y  56.2%   3y  44.7%   5y  21.9%  10y   6.2%  15y   2.5%
+  GB, REPD projects of 1 MW or more: 8309 projects
+    operational  1y   6.4%   2y  15.4%   3y  20.6%   5y  29.9%  10y  44.0%  15y  46.7%
+    refused      1y   5.5%   2y   9.6%   3y  11.4%   5y  13.1%  10y  14.0%  15y  14.1%
+    withdrawn    1y   2.7%   2y   4.1%   3y   4.8%   5y   5.6%  10y   6.3%  15y   6.5%
+    lapsed       1y   0.1%   2y   0.7%   3y   1.5%   5y   7.5%  10y  13.3%  15y  15.7%
+    revised      1y   2.8%   2y   4.0%   3y   5.0%   5y   6.5%  10y   9.7%  15y  11.1%
+    waiting      1y  82.4%   2y  66.2%   3y  56.7%   5y  37.4%  10y  12.7%  15y   5.9%
+  GB, every exit other than operation together: 8309 projects
+    operational  1y   6.4%   2y  15.4%   3y  20.6%   5y  29.9%  10y  44.0%  15y  46.7%
+    not built    1y  11.1%   2y  18.4%   3y  22.7%   5y  32.7%  10y  43.3%  15y  47.4%
+    waiting      1y  82.4%   2y  66.2%   3y  56.7%   5y  37.4%  10y  12.7%  15y   5.9%
+  95% bootstrap intervals of the share operational: US 5y 9.3%-10.4%, 10y 16.3%-17.8%; GB 5y 28.8%-31.1%, 10y 42.6%-45.5%
+
+  weighted by capacity (share of MW):
+  US by MW: 15343 projects, 2604.9 GW
+    operational  1y   0.3%   2y   0.9%   3y   1.7%   5y   4.8%  10y  12.5%  15y  15.1%
+    withdrawn    1y  22.5%   2y  44.8%   3y  55.1%   5y  70.7%  10y  79.8%  15y  82.3%
+    waiting      1y  77.2%   2y  54.4%   3y  43.2%   5y  24.5%  10y   7.6%  15y   2.6%
+  GB by MW: 8309 projects, 385.7 GW
+    operational  1y   0.9%   2y   2.7%   3y   4.3%   5y  11.0%  10y  40.4%  15y  47.9%
+    refused      1y   2.4%   2y   4.7%   3y   5.9%   5y   8.7%  10y  10.1%  15y  10.1%
+    withdrawn    1y   1.5%   2y   2.3%   3y   2.9%   5y   3.7%  10y   4.1%  15y   4.6%
+    lapsed       1y   0.1%   2y   0.6%   3y   1.0%   5y   3.6%  10y   6.6%  15y  12.6%
+    revised      1y   1.4%   2y   2.0%   3y   3.4%   5y   4.6%  10y   7.1%  15y  10.1%
+    waiting      1y  93.7%   2y  87.7%   3y  82.4%   5y  68.4%  10y  31.6%  15y  14.7%
+
+====================================================================================================
+The naive estimate: 1 - Kaplan-Meier with the other outcomes treated as censoring
+====================================================================================================
+  US: 5y naive 20.8% vs Aalen-Johansen 9.9%; 10y naive 57.0% vs Aalen-Johansen 17.0%; 15y naive 70.5% vs Aalen-Johansen 18.5%
+  GB: 5y naive 38.4% vs Aalen-Johansen 29.9%; 10y naive 66.6% vs Aalen-Johansen 44.0%; 15y naive 74.8% vs Aalen-Johansen 46.7%
+
+====================================================================================================
+How long: durations of the projects that reached each outcome (years)
+====================================================================================================
+  US: operational median 3.43, withdrawn median 1.63
+  GB: operational median 2.05, refused median 1.13, withdrawn median 0.96, lapsed median 3.57, revised median 1.51
+  GB built: median 0.41 years from application to permission and 1.46 from permission to operation (2380 projects)
+  GB median years to operation by application period: 2000-2004 3.50, 2005-2009 4.87, 2010-2014 1.66, 2015-2017 1.43, 2018-2020 3.11, 2021- 2.64
+  US median years to operation by request period: 2000-2004 2.28, 2005-2009 2.69, 2010-2014 3.41, 2015-2017 4.43, 2018-2020 4.25, 2021- 1.20
+
+====================================================================================================
+By period of entry: share operational and share out without being built
+====================================================================================================
+  US 2000-2004   599  operational 2y 17.9%, 3y 24.2%, 5y 34.7%, 10y 41.1%;  out without being built 2y 41.9%, 3y 48.6%, 5y 51.8%, 10y 54.6%
+  US 2005-2009  2000  operational 2y 9.9%, 3y 14.6%, 5y 19.7%, 10y 24.8%;  out without being built 2y 36.1%, 3y 46.5%, 5y 60.1%, 10y 71.5%
+  US 2010-2014  2224  operational 2y 5.6%, 3y 9.0%, 5y 14.8%, 10y 20.2%;  out without being built 2y 55.5%, 3y 64.4%, 5y 72.3%, 10y 77.8%
+  US 2015-2017  1885  operational 2y 3.3%, 3y 5.4%, 5y 12.4%, 10y n/a;  out without being built 2y 48.2%, 3y 57.3%, 5y 65.9%, 10y n/a
+  US 2018-2020  3209  operational 2y 1.4%, 3y 2.1%, 5y 4.4%, 10y n/a;  out without being built 2y 36.9%, 3y 43.7%, 5y 62.0%, 10y n/a
+  US 2021-      5426  operational 2y 0.0%, 3y 0.0%, 5y n/a, 10y n/a;  out without being built 2y 34.2%, 3y 46.4%, 5y n/a, 10y n/a
+  GB 2000-2004   383  operational 2y 14.9%, 3y 25.3%, 5y 44.9%, 10y 61.1%;  out without being built 2y 16.2%, 3y 21.9%, 5y 24.3%, 10y 31.9%
+  GB 2005-2009   703  operational 2y 6.3%, 3y 12.2%, 5y 27.6%, 10y 50.6%;  out without being built 2y 13.2%, 3y 17.5%, 5y 27.6%, 10y 42.2%
+  GB 2010-2014  2306  operational 2y 31.9%, 3y 39.8%, 5y 48.1%, 10y 53.0%;  out without being built 2y 26.6%, 3y 32.0%, 5y 39.1%, 10y 43.8%
+  GB 2015-2017  1088  operational 2y 28.6%, 3y 32.1%, 5y 34.7%, 10y 37.5%;  out without being built 2y 24.5%, 3y 29.5%, 5y 47.7%, 10y 52.1%
+  GB 2018-2020   574  operational 2y 5.9%, 3y 9.8%, 5y 16.9%, 10y n/a;  out without being built 2y 13.4%, 3y 16.0%, 5y 28.2%, 10y n/a
+  GB 2021-      3255  operational 2y 1.0%, 3y n/a, 5y n/a, 10y n/a;  out without being built 2y 11.8%, 3y n/a, 5y n/a, 10y n/a
+
+====================================================================================================
+By technology: share operational
+====================================================================================================
+  US Battery         2374  operational 5y 2.2%, 10y 9.2%; out 5y 78.8%, 10y 84.4%
+  US Gas             1499  operational 5y 26.8%, 10y 33.6%; out 5y 59.0%, 10y 64.1%
+  US Offshore wind     88  operational 5y 0.0%, 10y 2.0%; out 5y 68.8%, 10y 92.2%
+  US Other           1197  operational 5y 31.4%, 10y 37.1%; out 5y 51.8%, 10y 56.7%
+  US Solar           6369  operational 5y 5.2%, 10y 15.8%; out 5y 70.4%, 10y 78.8%
+  US Solar+battery   1512  operational 5y 0.7%, 10y 7.4%; out 5y 70.8%, 10y 74.9%
+  US Wind            2304  operational 5y 13.0%, 10y 17.1%; out 5y 66.6%, 10y 78.9%
+  GB Battery         1590  operational 5y 13.6%, 10y 30.7%; out 5y 27.7%, 10y 30.4%
+  GB Offshore wind    105  operational 5y 17.0%, 10y 74.3%; out 5y 5.7%, 10y 5.7%
+  GB Other           1051  operational 5y 33.7%, 10y 44.0%; out 5y 29.5%, 10y 42.7%
+  GB Solar           3522  operational 5y 38.9%, 10y 43.3%; out 5y 28.8%, 10y 34.9%
+  GB Wind            2041  operational 5y 21.2%, 10y 37.4%; out 5y 44.2%, 10y 54.3%
+
+====================================================================================================
+By place: share operational
+====================================================================================================
+  US CAISO             2817  operational 5y 3.3%, 10y 11.4%
+  US MISO              5159  operational 5y 10.8%, 10y 14.8%
+  US PJM               7367  operational 5y 12.1%, 10y 20.1%
+  GB England           5611  operational 5y 33.0%, 10y 45.8%
+  GB Scotland          2126  operational 5y 20.3%, 10y 38.6%
+  GB Wales              572  operational 5y 35.3%, 10y 45.7%
+  every US region, requests of 2000-2015, status at the end of 2025 (no dates needed):
+    CAISO       1300  operational 14.4%, withdrawn 81.5%, waiting 4.2%
+    ERCOT        705  operational 32.8%, withdrawn 63.5%, waiting 3.7%
+    ISO-NE       391  operational 35.0%, withdrawn 64.5%, waiting 0.5%
+    MISO        1527  operational 25.4%, withdrawn 72.8%, waiting 1.8%
+    NYISO        477  operational 31.7%, withdrawn 67.3%, waiting 1.0%
+    PJM         2785  operational 28.7%, withdrawn 71.0%, waiting 0.3%
+    SPP          944  operational 21.9%, withdrawn 77.5%, waiting 0.5%
+    Southeast    633  operational 14.4%, withdrawn 82.6%, waiting 3.0%
+    West        3026  operational 20.4%, withdrawn 75.3%, waiting 4.3%
+
+====================================================================================================
+Cause-specific Cox models, entries 2000-2020
+reference levels: solar, 2010-2014, PJM or England; log MW per unit of log capacity
+====================================================================================================
+  US operational: 9909 projects, 1824 events
+    tech: Wind                   HR   1.13  [ 0.95,  1.34]  p 0.156
+    tech: Battery                HR   0.57  [ 0.43,  0.75]  p 7.83e-05
+    tech: Solar+battery          HR   0.77  [ 0.56,  1.05]  p 0.103
+    tech: Gas                    HR   3.10  [ 2.69,  3.56]  p 5.23e-56
+    tech: Offshore wind          HR   0.12  [ 0.02,  0.85]  p 0.0338
+    tech: Other                  HR   2.20  [ 1.88,  2.57]  p 5.35e-23
+    period: 2000-2004            HR   1.57  [ 1.33,  1.85]  p 1.52e-07
+    period: 2005-2009            HR   0.99  [ 0.86,  1.14]  p 0.884
+    period: 2015-2017            HR   0.86  [ 0.74,  0.99]  p 0.0349
+    period: 2018-2020            HR   0.33  [ 0.27,  0.39]  p 4.43e-34
+    region: CAISO                HR   0.61  [ 0.53,  0.72]  p 7.64e-10
+    region: MISO                 HR   1.01  [ 0.90,  1.14]  p 0.837
+    log MW                       HR   0.78  [ 0.76,  0.80]  p 1.18e-81
+      per doubling of capacity   HR   0.84
+  US withdrawn: 9909 projects, 7033 events
+    tech: Wind                   HR   1.04  [ 0.96,  1.12]  p 0.383
+    tech: Battery                HR   1.06  [ 0.97,  1.16]  p 0.191
+    tech: Solar+battery          HR   0.72  [ 0.64,  0.80]  p 8.49e-09
+    tech: Gas                    HR   0.98  [ 0.90,  1.07]  p 0.692
+    tech: Offshore wind          HR   1.09  [ 0.83,  1.43]  p 0.55
+    tech: Other                  HR   0.82  [ 0.74,  0.91]  p 9.71e-05
+    period: 2000-2004            HR   0.77  [ 0.68,  0.87]  p 2.36e-05
+    period: 2005-2009            HR   0.78  [ 0.73,  0.85]  p 3.16e-10
+    period: 2015-2017            HR   0.75  [ 0.70,  0.81]  p 1.43e-13
+    period: 2018-2020            HR   0.67  [ 0.62,  0.72]  p 5.12e-27
+    region: CAISO                HR   1.23  [ 1.15,  1.32]  p 5.48e-09
+    region: MISO                 HR   1.01  [ 0.95,  1.07]  p 0.84
+    log MW                       HR   0.97  [ 0.95,  0.98]  p 3.34e-05
+      per doubling of capacity   HR   0.98
+  GB operational: 5054 projects, 2377 events
+    tech: Wind                   HR   0.21  [ 0.19,  0.25]  p 2.61e-110
+    tech: Battery                HR   0.58  [ 0.47,  0.72]  p 7.5e-07
+    tech: Offshore wind          HR   0.52  [ 0.37,  0.72]  p 9.21e-05
+    tech: Other                  HR   0.20  [ 0.17,  0.22]  p 8.04e-128
+    period: 2000-2004            HR   1.39  [ 1.19,  1.62]  p 3.26e-05
+    period: 2005-2009            HR   0.98  [ 0.86,  1.12]  p 0.796
+    period: 2015-2017            HR   0.38  [ 0.34,  0.43]  p 8.03e-56
+    period: 2018-2020            HR   0.15  [ 0.12,  0.18]  p 1.31e-78
+    country: Scotland            HR   0.87  [ 0.78,  0.97]  p 0.0163
+    country: Wales               HR   0.78  [ 0.67,  0.91]  p 0.00113
+    log MW                       HR   0.76  [ 0.73,  0.79]  p 4.66e-43
+      per doubling of capacity   HR   0.83
+  GB refused: 5054 projects, 808 events
+    tech: Wind                   HR   2.32  [ 1.91,  2.83]  p 5.07e-17
+    tech: Battery                HR   0.16  [ 0.07,  0.34]  p 1.9e-06
+    tech: Offshore wind          HR   0.29  [ 0.09,  0.94]  p 0.0384
+    tech: Other                  HR   0.53  [ 0.40,  0.69]  p 2.74e-06
+    period: 2000-2004            HR   0.66  [ 0.51,  0.85]  p 0.00123
+    period: 2005-2009            HR   0.47  [ 0.38,  0.58]  p 5.99e-12
+    period: 2015-2017            HR   1.10  [ 0.92,  1.33]  p 0.299
+    period: 2018-2020            HR   0.28  [ 0.19,  0.41]  p 7.29e-11
+    country: Scotland            HR   0.70  [ 0.59,  0.83]  p 6.16e-05
+    country: Wales               HR   0.64  [ 0.49,  0.84]  p 0.00145
+    log MW                       HR   0.95  [ 0.89,  1.01]  p 0.1
+      per doubling of capacity   HR   0.96
+  GB lapsed: 5054 projects, 609 events
+    tech: Wind                   HR   0.18  [ 0.14,  0.25]  p 6.11e-28
+    tech: Battery                HR   1.02  [ 0.78,  1.34]  p 0.871
+    tech: Offshore wind          HR   0.06  [ 0.01,  0.41]  p 0.00462
+    tech: Other                  HR   0.56  [ 0.45,  0.70]  p 2.6e-07
+    period: 2000-2004            HR   0.48  [ 0.31,  0.75]  p 0.00145
+    period: 2005-2009            HR   0.84  [ 0.65,  1.10]  p 0.203
+    period: 2015-2017            HR   1.28  [ 1.04,  1.59]  p 0.0225
+    period: 2018-2020            HR   0.32  [ 0.23,  0.44]  p 1.16e-12
+    country: Scotland            HR   0.87  [ 0.70,  1.08]  p 0.201
+    country: Wales               HR   0.92  [ 0.70,  1.22]  p 0.572
+    log MW                       HR   0.77  [ 0.72,  0.83]  p 5.24e-13
+      per doubling of capacity   HR   0.84
+
+====================================================================================================
+Operational within five years, entries 2000-2020 (logistic regression)
+every entry in these samples was followed at least five years; 'standardised' is the average prediction
+with every entry set to that technology, other covariates as observed
+====================================================================================================
+  US: no entry of Offshore wind was operational within five years; folded into Other
+  US: 9909 entries, 13.2% operational within five years
+    Solar          standardised 7.2%, observed 6.5%  (4153 entries)
+    Wind           standardised 12.7%, observed 13.9%  (1975 entries)
+    Battery        standardised 4.9%, observed 5.0%  (798 entries)
+    Solar+battery  standardised 4.1%, observed 1.6%  (570 entries)
+    Gas            standardised 27.7%, observed 27.5%  (1338 entries)
+    Other          standardised 22.3%, observed 32.0%  (1075 entries)
+    log MW coefficient -0.363 (odds ratio per doubling 0.78)
+  GB: 5054 entries, 38.6% operational within five years
+    Solar          standardised 58.0%, observed 57.5%  (1987 entries)
+    Wind           standardised 20.1%, observed 22.0%  (1731 entries)
+    Battery        standardised 54.5%, observed 23.9%  (339 entries)
+    Offshore wind  standardised 42.7%, observed 19.1%  (68 entries)
+    Other          standardised 28.0%, observed 35.8%  (929 entries)
+    log MW coefficient -0.463 (odds ratio per doubling 0.73)
+
+====================================================================================================
+Sensitivity of the GB curves
+====================================================================================================
+  sensitivity: 671 projects awaiting construction past their expiry counted as lapsed
+  overdue permissions counted as lapsed: operational 10y 40.8%, lapsed 10y 23.4%, waiting 10y 6.8%
+  lapsed, abandoned and revised projects treated as still waiting at their last record: operational 5y 32.7%, 10y 53.7%
+  applications from 2021, 150 kW and above (7269) vs 1 MW and above (3255): operational 2y 1.3% vs 1.0%
+
+====================================================================================================
+What waits today
+====================================================================================================
+  US, every region: 8983 requests still waiting at the end of 2025, 1980 GW; entered 2021 or later 74.4%
+    by technology (GW): Solar+battery 563, Solar 424, Battery 403, Gas 244, Wind 199, Other 122, Offshore wind 25
+  GB REPD, 1 MW or more: 3215 projects waiting, 271.6 GW: Awaiting Construction 2077, Application Submitted 797, Under Construction 335, Appeal Lodged 6
+    awaiting construction: 2077 projects, 152.7 GW, permission granted before 2021: 162
+  GB TEC register of 4 December 2026: 81.8 GW connected, 591.4 GW contracted to connect on 1685 projects not built
+    by status (GW): Scoping 479.5, Awaiting Consents 56.1, Consents Approved 48.1, Under Construction/Commissioning 7.7
+    by gate (GW): Gate 1 334.2, Gate 2 25.9, none 231.4
+    contracted to take effect in 2030 or later: 81.2%
+    with storage in the plant type: 414.4 GW, without: 177.0 GW

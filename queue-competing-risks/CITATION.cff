@@ -1,0 +1,83 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Competing-risks survival analysis of US interconnection queues and the British planning pipeline"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/queue-competing-risks"
+references:
+  - type: data
+    title: "Queued Up: 2026 Edition, Characteristics of Power Plants Seeking Transmission Interconnection As of the End of 2025 (data file)"
+    authors:
+      - family-names: Rand
+        given-names: "J."
+      - family-names: Cheyette
+        given-names: "A."
+      - family-names: Talley
+        given-names: "C."
+      - family-names: Zhang
+        given-names: "S."
+      - family-names: Gorman
+        given-names: "W."
+      - family-names: Wiser
+        given-names: "R."
+      - family-names: Seel
+        given-names: "J."
+      - family-names: Jeong
+        given-names: "S."
+      - family-names: Kahrl
+        given-names: "F."
+    institution:
+      name: Lawrence Berkeley National Laboratory
+    year: 2026
+    url: "https://emp.lbl.gov/queues"
+    license: CC-BY-4.0
+    notes: "Compiled with GridTracker (interconnection.fyi)."
+  - type: data
+    title: "Renewable Energy Planning Database: quarterly extract, Q3 2026"
+    authors:
+      - name: Department for Energy Security and Net Zero
+    year: 2026
+    url: "https://www.gov.uk/government/publications/renewable-energy-planning-database-quarterly-extract"
+    notes: "Open Government Licence v3.0."
+  - type: data
+    title: "Transmission Entry Capacity (TEC) register, 4 December 2026"
+    authors:
+      - name: National Energy System Operator
+    year: 2026
+    url: "https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register"
+    notes: "NESO Open Data Licence. Supported by National Energy SO Open Data."
+  - type: article
+    title: "An empirical transition matrix for non-homogeneous Markov chains based on censored observations"
+    authors:
+      - family-names: Aalen
+        given-names: Odd O.
+      - family-names: Johansen
+        given-names: Søren
+    journal: "Scandinavian Journal of Statistics"
+    year: 1978
+    volume: 5
+    issue: 3
+    start: 141
+    end: 150
+  - type: article
+    title: "Tutorial in biostatistics: competing risks and multi-state models"
+    authors:
+      - family-names: Putter
+        given-names: Hein
+      - family-names: Fiocco
+        given-names: Marta
+      - family-names: Geskus
+        given-names: Ronald B.
+    journal: "Statistics in Medicine"
+    year: 2007
+    volume: 26
+    issue: 11
+    start: 2389
+    end: 2430
+    doi: "10.1002/sim.2712"
