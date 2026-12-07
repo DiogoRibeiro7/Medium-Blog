@@ -28,6 +28,12 @@ class DisposableArtifactTests(unittest.TestCase):
             "project/.coverage.12",
             "a.pyc",
             "backup.swp",
+            "statistical-evidence-and-decisions/paper/main.aux",
+            "statistical-evidence-and-decisions/paper/main.fdb_latexmk",
+            "statistical-evidence-and-decisions/paper/main.fls",
+            "statistical-evidence-and-decisions/paper/main.log",
+            "statistical-evidence-and-decisions/paper/main.out",
+            "statistical-evidence-and-decisions/paper/main.synctex.gz",
         )
         for path in examples:
             with self.subTest(path=path):
@@ -42,6 +48,9 @@ class DisposableArtifactTests(unittest.TestCase):
             "eu-wheat-weather/docs/panel/weather.csv",
             "clima_portugal/kadabra.ipynb",
             "HeartRate.RData",
+            "statistical-evidence-and-decisions/paper/main.pdf",
+            "statistical-evidence-and-decisions/paper/main.tex",
+            "statistical-evidence-and-decisions/paper/cumulative-difference.csv",
             "R_code/study_data.csv",
             "Django-Charts/__init__.py",
             "data/my__pycache__notes.txt",
