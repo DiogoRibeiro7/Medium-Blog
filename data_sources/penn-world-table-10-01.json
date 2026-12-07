@@ -18,6 +18,8 @@
   "consumers": [
     "estado-novo-legacy/legacy_numbers.py",
     "wild-bootstrap-few-treated/fetch.py",
-    "wild-bootstrap-few-treated/wcb_numbers.py"
+    "wild-bootstrap-few-treated/wcb_numbers.py",
+    "pay-gap-decomposition/fetch.py",
+    "pay-gap-decomposition/sources.py"
   ]
 }

@@ -1,0 +1,158 @@
+Productivity-pay gap decomposition. Natural-log points (100 x change in ln); terms add up exactly.
+A positive term widens the gap between output per worker and real pay.
+
+== Inputs
+AMECO autumn 2026 (re-issue of 27 November 2026), outturns to 2025; series RVGDE, ALCD0, PVGD, PCPH, ZCPIN, UKCT, UVGD, RWCDC, UWSH, UWCH.
+OECD MIN2AVE: median-to-mean ratio for 33 countries, 1960-2025.
+WDI: 5 indicators, 261 economies with an ISO3 code. PWT 10.01: 183 countries, 1950-2019.
+AMECO identity check (real compensation per employee = productivity x wage share x GDP/consumption deflator), 2000-2025: largest range of the constant across 43 countries 8.2e-07 log units; across 4 aggregates 3.2e-02 (aggregates chain each series separately).
+
+== United States, AMECO total economy and OECD median-to-mean ratio
+Adjusted wage share of GDP: 1973 61.9%, 2000 61.4%, 2025 54.0% (minimum 54.0% in 2025).
+Same share of net domestic product: 1973 70.7%, 2000 72.0%, 2025 64.6%.
+Depreciation (consumption of fixed capital) as a share of GDP: 1973 12.5%, 2000 14.7%, 2025 16.4%.
+Median-to-mean earnings of full-time employees: 1973 0.909, 1993 0.851, 1994 0.788, 2000 0.798, 2025 0.712.
+  The 1993-1994 step (CPS redesign year) is -7.7 log points of the 1973-2025 change of -24.4.
+1973-2025: productivity +74.1 (+109.9%); real median pay in CPI prices +9.9 (+10.4%); gap +64.2.
+  terms: labour share of net output +9.1, depreciation +4.5, output vs consumer prices +2.0, CPI vs consumption deflator +24.3, median vs mean pay +24.4.
+  shares of the gap: labour share of net output 14%, depreciation 7%, output vs consumer prices 3%, CPI vs consumption deflator 38%, median vs mean pay 38%.
+  gap per year 1.24 log points; real mean pay in CPI prices +34.3; gap to mean pay +39.8.
+1973-1995: productivity +25.9 (+29.6%); real median pay in CPI prices -7.2 (-7.0%); gap +33.2.
+  terms: labour share of net output +1.1, depreciation +2.5, output vs consumer prices +5.1, CPI vs consumption deflator +12.9, median vs mean pay +11.6.
+  shares of the gap: labour share of net output 3%, depreciation 8%, output vs consumer prices 15%, CPI vs consumption deflator 39%, median vs mean pay 35%.
+  gap per year 1.51 log points; real mean pay in CPI prices +4.3; gap to mean pay +21.6.
+1995-2025: productivity +48.2 (+61.9%); real median pay in CPI prices +17.1 (+18.7%); gap +31.1.
+  terms: labour share of net output +8.0, depreciation +2.0, output vs consumer prices -3.1, CPI vs consumption deflator +11.4, median vs mean pay +12.8.
+  shares of the gap: labour share of net output 26%, depreciation 6%, output vs consumer prices -10%, CPI vs consumption deflator 37%, median vs mean pay 41%.
+  gap per year 1.04 log points; real mean pay in CPI prices +30.0; gap to mean pay +18.2.
+2000-2025: productivity +35.8 (+43.0%); real median pay in CPI prices +7.3 (+7.5%); gap +28.5.
+  terms: labour share of net output +10.8, depreciation +1.9, output vs consumer prices -3.5, CPI vs consumption deflator +7.8, median vs mean pay +11.4.
+  shares of the gap: labour share of net output 38%, depreciation 7%, output vs consumer prices -12%, CPI vs consumption deflator 27%, median vs mean pay 40%.
+  gap per year 1.14 log points; real mean pay in CPI prices +18.7; gap to mean pay +17.1.
+2015-2025: productivity +13.9 (+14.9%); real median pay in CPI prices +8.5 (+8.8%); gap +5.4.
+  terms: labour share of net output +4.0, depreciation +0.5, output vs consumer prices -1.7, CPI vs consumption deflator +3.9, median vs mean pay -1.3.
+  shares of the gap: labour share of net output 75%, depreciation 9%, output vs consumer prices -32%, CPI vs consumption deflator 72%, median vs mean pay -24%.
+  gap per year 0.54 log points; real mean pay in CPI prices +7.2; gap to mean pay +6.7.
+Index 1973 = 100 in 2025: productivity 210; mean pay in GDP prices 183; in consumption prices 180; in CPI prices 141; median pay in CPI prices 110.
+Cumulative labour-share term since 1973: -1.8 by 2000, +5.9 by 2014, peak +9.1 in 2025, +9.1 by 2025.
+Ten-year windows 1973-1983 to 2015-2025 (gap above 2 log points: 42 of 43): labour-share term as a share of the gap from -23% to 75%; median 11%.
+  1973-1983: gap +17.6, labour-share term -1.2 (-7%).
+  1985-1995: gap +17.1, labour-share term +0.3 (2%).
+  1995-2005: gap +11.8, labour-share term +1.7 (14%).
+  2005-2015: gap +13.8, labour-share term +2.2 (16%).
+  2015-2025: gap +5.4, labour-share term +4.0 (75%).
+Twelve specifications 1973-2025: gap from +9.1 (net, GDP deflator, mean) to +64.2 (gross, CPI, median).
+  gross productivity, CPI                 , mean   pay: +39.8
+  gross productivity, CPI                 , median pay: +64.2
+  gross productivity, consumption deflator, mean   pay: +15.6
+  gross productivity, consumption deflator, median pay: +40.0
+  gross productivity, GDP deflator        , mean   pay: +13.6
+  gross productivity, GDP deflator        , median pay: +38.0
+  net   productivity, CPI                 , mean   pay: +35.3
+  net   productivity, CPI                 , median pay: +59.7
+  net   productivity, consumption deflator, mean   pay: +11.1
+  net   productivity, consumption deflator, median pay: +35.5
+  net   productivity, GDP deflator        , mean   pay: +9.1
+  net   productivity, GDP deflator        , median pay: +33.5
+Twelve specifications 2000-2025: gap from +7.4 (net, consumption deflator, mean) to +28.5 (gross, CPI, median).
+  gross productivity, CPI                 , mean   pay: +17.1
+  gross productivity, CPI                 , median pay: +28.5
+  gross productivity, consumption deflator, mean   pay: +9.3
+  gross productivity, consumption deflator, median pay: +20.7
+  gross productivity, GDP deflator        , mean   pay: +12.8
+  gross productivity, GDP deflator        , median pay: +24.2
+  net   productivity, CPI                 , mean   pay: +15.2
+  net   productivity, CPI                 , median pay: +26.5
+  net   productivity, consumption deflator, mean   pay: +7.4
+  net   productivity, consumption deflator, median pay: +18.7
+  net   productivity, GDP deflator        , mean   pay: +10.8
+  net   productivity, GDP deflator        , median pay: +22.2
+Net productivity, CPI, median pay (the circulating chart's choices) 1973-2025: gap +59.7, of which labour share +9.1 (15%).
+Wages and salaries over compensation (households, AMECO, last outturn 2021): 1973 0.872, 2021 0.821; using wages instead of compensation would add +6.0 log points to the 1973-2021 gap.
+
+== AMECO panel 2000-2025: gap to mean pay in CPI prices, four terms; dispersion where the OECD has it
+32 countries with complete data at both ends; left out for missing data: ALB, AUS, CAN, KOR, MEX, MKD, MNE, NOR, NZL, SRB, TUR.
+Median productivity growth +26.5; median gap to mean pay -2.3; gap negative (pay grew faster than productivity) in 19 of 32.
+Median terms: labour share of net output -0.8, depreciation +1.5, output vs consumer prices -4.6, CPI vs consumption deflator +2.3.
+Largest term in absolute value: labour share of net output 13, depreciation 2, output vs consumer prices 15, CPI vs consumption deflator 2.
+Labour share of net output fell (term > 0) in 15 of 32.
+Cross-country variance of the gap to mean pay owed to each term (Cov(term, gap) / Var(gap), 2000 bootstrap draws over countries, 90% interval):
+  labour share of net output: 42% [24%, 53%]
+  depreciation: 6% [-6%, 13%]
+  output vs consumer prices: 48% [31%, 68%]
+  CPI vs consumption deflator: 5% [-1%, 14%]
+Correlation of the gap with the labour-share term 0.53 (R squared 0.29).
+Spearman rank correlation of the gap and the labour-share term 0.60.
+Five largest gaps: IRL, JPN, USA, SVK, POL. Five largest falls in the net labour share: ROU, IRL, HRV, POL, USA.
+  USA: productivity +35.8, gap to mean +17.1 = labour share of net output +10.8, depreciation +1.9, output vs consumer prices -3.5, CPI vs consumption deflator +7.8, dispersion +11.4, gap to median +28.5.
+  JPN: productivity +10.9, gap to mean +21.8 = labour share of net output +7.2, depreciation +3.9, output vs consumer prices +4.7, CPI vs consumption deflator +5.9, dispersion +1.2, gap to median +23.0.
+  DEU: productivity +11.9, gap to mean -2.2 = labour share of net output -4.1, depreciation +4.2, output vs consumer prices -1.6, CPI vs consumption deflator -0.7.
+  FRA: productivity +13.2, gap to mean -2.5 = labour share of net output -8.4, depreciation +4.5, output vs consumer prices -1.1, CPI vs consumption deflator +2.5, dispersion +0.8, gap to median -1.7.
+  ITA: productivity -4.4, gap to mean +0.4 = labour share of net output -3.3, depreciation +2.8, output vs consumer prices +1.4, CPI vs consumption deflator -0.4.
+  ESP: productivity +10.0, gap to mean +6.4 = labour share of net output +0.6, depreciation +3.6, output vs consumer prices +0.5, CPI vs consumption deflator +1.7, dispersion -4.1, gap to median +2.4.
+  PRT: productivity +17.9, gap to mean -5.4 = labour share of net output +2.1, depreciation +3.4, output vs consumer prices -6.2, CPI vs consumption deflator -4.7, dispersion -2.2, gap to median -7.5.
+  GBR: productivity +17.0, gap to mean -4.1 = labour share of net output -6.3, depreciation +2.2, output vs consumer prices -6.9, CPI vs consumption deflator +7.0, dispersion +0.9, gap to median -3.2.
+  IRL: productivity +76.7, gap to mean +41.6 = labour share of net output +28.0, depreciation +11.2, output vs consumer prices -1.2, CPI vs consumption deflator +3.6, dispersion +10.9, gap to median +52.5.
+  POL: productivity +70.0, gap to mean +12.4 = labour share of net output +12.2, depreciation -3.7, output vs consumer prices -0.2, CPI vs consumption deflator +4.1, dispersion +3.3, gap to median +15.7.
+  ROU: productivity +112.4, gap to mean -10.2 = labour share of net output +48.5, depreciation -6.3, output vs consumer prices -55.4, CPI vs consumption deflator +3.0, dispersion +5.3, gap to median -4.9.
+  BGR: productivity +67.2, gap to mean -41.7 = labour share of net output -14.8, depreciation -1.6, output vs consumer prices -32.6, CPI vs consumption deflator +7.3.
+  EST: productivity +55.0, gap to mean -35.0 = labour share of net output -16.9, depreciation +2.6, output vs consumer prices -20.6, CPI vs consumption deflator -0.1, dispersion -6.1, gap to median -41.1.
+  LUX: productivity -9.3, gap to mean -30.3 = labour share of net output -5.6, depreciation +0.8, output vs consumer prices -27.1, CPI vs consumption deflator +1.7, dispersion +6.3, gap to median -24.0.
+  NLD: productivity +13.5, gap to mean +3.6 = labour share of net output +2.8, depreciation +0.8, output vs consumer prices +1.0, CPI vs consumption deflator -1.0, dispersion +6.4, gap to median +9.9.
+  SWE: productivity +24.1, gap to mean -8.6 = labour share of net output -4.4, depreciation +3.5, output vs consumer prices -6.7, CPI vs consumption deflator -1.0.
+Countries with the median-to-mean ratio at both ends: 19 (BEL, CZE, ESP, EST, FRA, GBR, GRC, HUN, IRL, JPN, LTU, LUX, LVA, NLD, POL, PRT, ROU, SVK, USA). Variance of the gap to median pay:
+  labour share of net output: 38% [26%, 46%]
+  depreciation: 5% [-5%, 12%]
+  output vs consumer prices: 29% [18%, 49%]
+  CPI vs consumption deflator: 7% [4%, 13%]
+  median vs mean pay: 20% [9%, 29%]
+  median dispersion term +0.8; median pay fell behind mean pay (term > 0) in 10 of 19.
+Robustness 2000-2024 (35 countries, adds AUS, CAN, MEX): variance shares labour share of net output 42%, depreciation 5%, output vs consumer prices 45%, CPI vs consumption deflator 8%.
+European Union (27): productivity +18.3, gap to mean pay +4.7 = labour share of net output -1.5, depreciation +2.8, output vs consumer prices -1.3, CPI vs consumption deflator +4.7.
+Euro area (20): productivity +12.0, gap to mean pay +1.3 = labour share of net output -2.9, depreciation +3.5, output vs consumer prices -0.6, CPI vs consumption deflator +1.3.
+Japan adjusted wage share: 2000 60.6%, 2025 54.2%.
+Korea in AMECO: adjusted wage share only 2004-2023 (65.2% to 62.4%), so it is not in the 2000-2025 panel.
+
+== Broad panel 2000-2016: PWT 10.01 labour share and output per worker, WDI deflators and CPI (three terms, gross labour share)
+66 countries. Left out: no labour share at both ends 46; labour share carried forward before the end year 54; labour share nearly constant (imputed) 2; missing prices or output 14; inflation above 15% a year 1.
+  Inflation above 15%: IRN.
+Median productivity growth +25.6; median gap to mean pay -0.6; gap negative in 35 of 66.
+Labour share fell (term > 0) in 38 of 66. Median terms: labour share of GDP +0.8, output vs consumer prices -3.2, CPI vs consumption deflator +1.2.
+Cross-country variance of the gap to mean pay owed to each term (90% bootstrap interval):
+  labour share of GDP: 44% [26%, 60%]
+  output vs consumer prices: 32% [21%, 45%]
+  CPI vs consumption deflator: 24% [10%, 36%]
+Correlation of the gap with the labour-share term 0.60 (R squared 0.36); Spearman 0.64.
+Gap and labour-share term of opposite sign in 17 of 66 countries.
+Largest term in absolute value: labour share of GDP 28, output vs consumer prices 25, CPI vs consumption deflator 13.
+  CHN: productivity +108.4, gap to mean -18.7 = labour share of GDP +1.0, output vs consumer prices -23.2, CPI vs consumption deflator +3.5.
+  IND: productivity +88.0, gap to mean +25.5 = labour share of GDP +14.0, output vs consumer prices +2.0, CPI vs consumption deflator +9.5.
+  KOR: productivity +43.2, gap to mean +3.6 = labour share of GDP -2.6, output vs consumer prices +4.1, CPI vs consumption deflator +2.0.
+  USA: productivity +20.6, gap to mean +10.2 = labour share of GDP +7.0, output vs consumer prices -1.5, CPI vs consumption deflator +4.6.
+  JPN: productivity +9.3, gap to mean +13.8 = labour share of GDP +2.9, output vs consumer prices +2.3, CPI vs consumption deflator +8.6.
+  DEU: productivity +11.0, gap to mean +5.5 = labour share of GDP +3.8, output vs consumer prices +0.6, CPI vs consumption deflator +1.0.
+  GBR: productivity +12.2, gap to mean -1.0 = labour share of GDP +0.4, output vs consumer prices -6.3, CPI vs consumption deflator +4.9.
+  FRA: productivity +11.3, gap to mean -0.2 = labour share of GDP -0.8, output vs consumer prices -3.3, CPI vs consumption deflator +3.9.
+  BRA: productivity +9.4, gap to mean -29.3 = labour share of GDP -7.6, output vs consumer prices -6.4, CPI vs consumption deflator -15.3.
+  MEX: productivity +1.0, gap to mean -8.0 = labour share of GDP +7.5, output vs consumer prices -3.8, CPI vs consumption deflator -11.7.
+  ZAF: productivity +19.1, gap to mean -22.8 = labour share of GDP -1.3, output vs consumer prices -10.7, CPI vs consumption deflator -10.8.
+  TUR: productivity +46.6, gap to mean -8.4 = labour share of GDP -16.0, output vs consumer prices -4.2, CPI vs consumption deflator +11.8.
+  RUS: productivity +45.8, gap to mean -34.6 = labour share of GDP -10.7, output vs consumer prices -19.1, CPI vs consumption deflator -4.7.
+  THA: productivity +44.9, gap to mean -4.5 = labour share of GDP +2.7, output vs consumer prices -2.2, CPI vs consumption deflator -5.0.
+Robustness 1995-2016: 60 countries; variance shares labour share of GDP 27%, output vs consumer prices 22%, CPI vs consumption deflator 51%.
+Robustness 2000-2014: 71 countries; variance shares labour share of GDP 31%, output vs consumer prices 22%, CPI vs consumption deflator 47%.
+Cross-check, United States 2000-2016: labour-share term +7.0 in PWT, +8.3 with the AMECO gross adjusted wage share.
+
+== China: PWT 10.01 labour share and output per worker, WDI prices; WDI extension to 2024
+PWT labour share: 1995 56.7%, minimum 54.8% in 2010, 2016 58.6%; last year it changes 2016 (2017-2019 repeat 2016).
+1995-2016: productivity +128.0 (+259.7%); implied real mean pay in CPI prices +150.0 (+348.3%); gap -22.0 = labour share of GDP -3.3, output vs consumer prices -23.0, CPI vs consumption deflator +4.3.
+1995-2010: productivity +98.6 (+168.1%); implied real mean pay in CPI prices +114.8 (+215.1%); gap -16.1 = labour share of GDP +3.4, output vs consumer prices -22.3, CPI vs consumption deflator +2.7.
+2010-2016: productivity +29.4 (+34.2%); implied real mean pay in CPI prices +35.3 (+42.3%); gap -5.9 = labour share of GDP -6.7, output vs consumer prices -0.8, CPI vs consumption deflator +1.6.
+Output per worker 1995-2016: PWT +128.0, WDI (ILO employment) +173.2.
+WDI 2016-2024: output per worker +44.5; output-vs-consumer-price term -2.6; CPI-vs-deflator term +0.6.
+WDI 2021-2024: output-vs-consumer-price term +1.7 (GDP deflator +0.6%, consumption deflator +2.4%).
+
+== Korea and India, PWT and WDI
+Korea 2000-2016: productivity +43.2, gap to mean pay +3.6 = labour share of GDP -2.6, output vs consumer prices +4.1, CPI vs consumption deflator +2.0; output-price term as a share of the gap 116%.
+Korea 1995-2016: productivity +67.2, gap to mean pay +22.1 = labour share of GDP +8.1, output vs consumer prices +17.9, CPI vs consumption deflator -4.0; output-price term as a share of the gap 81%.
+India 2000-2016: productivity +88.0, gap to mean pay +25.5 = labour share of GDP +14.0, output vs consumer prices +2.0, CPI vs consumption deflator +9.5.

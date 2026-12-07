@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-minimum-to-mean-median-wages-2026-12-07",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "a9e1048824d7bc2b135329f8ac2cbd8fbb21175c",
+  "record": "datasets/oecd-minimum-to-mean-median-wages-2026-12-07/metadata.yaml",
+  "folder": "pay-gap-decomposition",
+  "target": "pay-gap-decomposition/data/oecd-minimum-to-mean-median-wages-2026-12-07",
+  "retrieved": "2026-12-07",
+  "note": "One OECD SDMX-CSV response (DSD_EARNINGS@MIN2AVE): the minimum wage as a percentage of the mean and of the median earnings of full-time employees, 33 countries, 1960-2025, stored in the data registry and read at a fixed commit. MEAN / MEDIAN is the median-to-mean earnings ratio. Israel 2000 is published as 0 and read as missing. CRLF line endings are part of the bytes.",
+  "files": [
+    {
+      "path": "raw/min2ave.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/oecd-minimum-to-mean-median-wages-2026-12-07/raw/min2ave.csv",
+      "bytes": 964256,
+      "sha256": "e015af4392a5dd2393e666cf2b0deec3a96fb6583b2cca0185c46d39c9e0724e"
+    },
+    {
+      "path": "raw/manifest.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/oecd-minimum-to-mean-median-wages-2026-12-07/raw/manifest.json",
+      "bytes": 880,
+      "sha256": "95bc58880ce8501dba283cef81fa1a84a4beacb256863de37b52000f298634aa"
+    }
+  ],
+  "consumers": [
+    "pay-gap-decomposition/fetch.py",
+    "pay-gap-decomposition/sources.py"
+  ]
+}

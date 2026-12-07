@@ -1,0 +1,75 @@
+name: Reproduce pay-gap-decomposition
+
+on:
+  pull_request:
+    paths:
+      - 'pay-gap-decomposition/**'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/oecd-minimum-to-mean-median-wages-2026-12-07.json'
+      - 'data_sources/world-bank-wdi-deflators-cpi-productivity-2026-12-07.json'
+      - 'data_sources/penn-world-table-10-01.json'
+      - '.github/workflows/pay-gap-decomposition.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'pay-gap-decomposition/**'
+      - 'data_sources/ec-ameco-autumn-2026-2026-11-27-canonical.json'
+      - 'data_sources/oecd-minimum-to-mean-median-wages-2026-12-07.json'
+      - 'data_sources/world-bank-wdi-deflators-cpi-productivity-2026-12-07.json'
+      - 'data_sources/penn-world-table-10-01.json'
+      - '.github/workflows/pay-gap-decomposition.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: pay-gap-decomposition
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pay-gap-decomposition/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned input files
+        # Every file is read from a registry snapshot at a fixed commit, so the bytes cannot change.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        run: |
+          python pay_gap_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=pay-gap-decomposition/output.txt::output of pay_gap_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_us_staircase fig2_us_periods fig3_us_specifications fig4_ameco_panel fig5_gap_vs_labour_share fig6_china; do
+            test -s "publication_figures/$f.png"
+          done
