@@ -83,8 +83,9 @@ def read_metadata(path: Path, *, source_bytes: bytes) -> dict[str, Any]:
 
     for field in ("source_title", "source_citation", "license", "disclosure_policy"):
         value = raw.get(field)
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError(f"Missing grouped residential OD source field: {field}")
+        if (not isinstance(value, str) or not value.strip()
+                or "<" in value or ">" in value):
+            raise ValueError(f"Missing or placeholder grouped residential OD source field: {field}")
 
     digest = hashlib.sha256(source_bytes).hexdigest()
     if raw.get("source_csv_sha256") != digest:
