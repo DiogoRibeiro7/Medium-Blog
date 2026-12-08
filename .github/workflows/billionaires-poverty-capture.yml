@@ -1,12 +1,7 @@
 name: Capture public billionaire-poverty source snapshots
 
+# Live acquisition is opt-in; routine PR validation uses frozen evidence and offline tests.
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/billionaires-poverty-capture.yml"
-      - "billionaires-poverty-audit/source_pipeline.py"
-      - "billionaires-poverty-audit/source_preflight.py"
-      - "billionaires-poverty-audit/tests/**"
   workflow_dispatch:
 
 permissions:

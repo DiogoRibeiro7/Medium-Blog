@@ -5,11 +5,15 @@ on:
     paths:
       - "billionaires-poverty-audit/**"
       - ".github/workflows/billionaires-poverty-source-checks.yml"
+      - ".github/workflows/billionaires-poverty-capture.yml"
+      - ".github/workflows/billionaires-poverty-citizenship.yml"
   push:
     branches: [main]
     paths:
       - "billionaires-poverty-audit/**"
       - ".github/workflows/billionaires-poverty-source-checks.yml"
+      - ".github/workflows/billionaires-poverty-capture.yml"
+      - ".github/workflows/billionaires-poverty-citizenship.yml"
   workflow_dispatch:
 
 permissions:
