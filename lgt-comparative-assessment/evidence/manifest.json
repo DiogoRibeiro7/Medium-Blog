@@ -1,0 +1,23 @@
+{
+  "design_sha256": "2ba80ac4b1147455fb43a21005922c25cea6873ae232df88bc6e9e126d6bad8a",
+  "git_commits": [
+    "4bd39dec43e7b22b59f556be419f2f79a038837b"
+  ],
+  "run_ids": [
+    "48048334318"
+  ],
+  "run_attempts": [
+    "1"
+  ],
+  "files": {
+    "candidates.csv": "ae8c659cbc825fc2f60fbead9d241941898b00c6c4b02d5df60716cc9cd03775",
+    "environment.json": "be7e4906ced2648db19eb413443858124e121348f7df63184c11a471028cd46e",
+    "failures.json": "f502f50efd9ac6041cf265ecee0fa4dbaec4b3f5b265b9e55ccdd763fbfe8e30",
+    "figures/energy-frontier.png": "badf2ac17394f350f11f8113a5ab0da311174ddf96418175f34b5b5a5d8adc90",
+    "figures/structured_energy-frontier.png": "191c0452e0bb68a5c34718b04fb528d5f57abfcd3afe7344a34c636cbd5b6ded",
+    "paired.csv": "fc364552dd26fa3925001808577918870bf70195e35623d13ddcc16e46510eeb",
+    "resources.csv": "11c0d9cc6bc32365bb812a82466a0a3a388d4b16c997137ad64216692cd199f0",
+    "results.csv": "893cd1edb6d3c01cacc76742c1b989fc7bf02577962b900193001722f3048490",
+    "summary.csv": "6e2460807b1c50f7b642bab47730297c7842d60843703e7828c94f19abfd1b87"
+  }
+}
