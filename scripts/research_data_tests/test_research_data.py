@@ -27,6 +27,26 @@ from scripts.research_data import (
 
 
 class ResearchDataTests(unittest.TestCase):
+    def test_procurement_paths_match_original_fetchers(self) -> None:
+        for project, count in (("portugal-procurement-thresholds", 20), ("bid-rigging-screens", 3)):
+            with self.subTest(project=project):
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    for source in document["files"]:
+                        path = Path(project) / "data"
+                        if project == "portugal-procurement-thresholds":
+                            path /= document["dataset"]
+                        expected.append((path / source["path"]).as_posix())
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                self.assertEqual(actual, expected)
+
     def test_existing_contracts_preserve_exact_consumer_paths_and_pins(self) -> None:
         for project, names in PROJECTS.items():
             contracts = project_contracts(ROOT, project)

@@ -12,7 +12,7 @@ Companion code for Part 2 of the series *Public Investment, Debt and the Rules*.
 
 ## Data
 
-No data are committed here. `fetch.py` downloads three pinned datasets of the registry [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), each checked by size and SHA-256 against the contracts in `../data_sources/`:
+No data are committed here. `fetch.py` resolves three pinned datasets through the shared cache from the registry [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), each checked by size and SHA-256 against the contracts in `../data_sources/`:
 
 * `portal-base-contracts-extract-2026-11-29`: a pseudonymised extract of the IMPIC files of 29 November 2026 (one gzipped CSV per year, 42 columns). Suppliers are integer codes; no supplier, bidder or invited-firm name and no free text. The raw files are identified in the registry by URL, size, SHA-1 and SHA-256.
 * `ine-portugal-municipal-population-2023`: INE indicator 0008273, resident population by municipality, 2023.
@@ -29,9 +29,11 @@ No data are committed here. `fetch.py` downloads three pinned datasets of the re
 
 ## Reproduce
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```bash
 pip install -r requirements.txt
-python fetch.py
+python fetch.py --backend registry  # verifies pinned inputs in their original data paths
 python -m unittest discover -s tests
 python analysis.py > output.txt   # about two minutes; must match the committed file
 python figures.py

@@ -135,3 +135,19 @@ unit tests, exact committed-result checks and figures remain unchanged.
 Public reproduction uses the pinned registry objects; no original-provider
 requests or private credentials are required. Historical R2 coverage is
 not certified by this migration.
+
+## Procurement and bid-screen consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `portugal-procurement-thresholds` | data/dataset/derived or raw | 20 |
+| `bid-rigging-screens` | data/raw | 3 |
+
+All 23 original destinations and contract pins are retained. The BASE
+extract remains the existing pseudonymised snapshot, with no change to
+its content or redistribution policy. Mendeley inputs retain their exact
+CRLF bytes. Public reproduction uses the pinned registry objects, and
+internal research may reuse verified cache objects or explicitly select
+R2. No live provider requests, new redistribution or private credentials
+are needed for public reproduction. Historical R2 coverage remains
+unverified.
