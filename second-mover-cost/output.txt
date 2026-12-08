@@ -1,0 +1,206 @@
+1. THE PANEL
+Rows (model x price x date): 73; models: 66; organizations: 10
+Dates from 2021-11-20 to 2025-02-05
+  MMLU          rows with a score: 59
+  GPQA Diamond  rows with a score: 57
+  MATH-500      rows with a score: 51
+  MATH 5        rows with a score: 45
+Rows dated later than the model's release (price observations): 20
+Rows by organization: OpenAI 22, Meta 14, Anthropic 9, Google 9, Mistral AI 8, Cohere 5, DeepSeek 3, AI21 Labs 1, Reka AI 1, Microsoft 1
+Open-weight rows (priced by third-party hosts): 26
+
+2. FRONTIER RECORDS
+  MMLU          2021-11-20 GPT-3 175B (davinci)         OpenAI     score  43.9  $60.00 per M tokens
+  MMLU          2022-11-30 GPT-3.5                      OpenAI     score  64.8  $20.00 per M tokens
+  MMLU          2023-03-06 GPT-3.5 Turbo                OpenAI     score  68.0  $2.00 per M tokens
+  MMLU          2023-03-14 GPT-4-0314                   OpenAI     score  86.0  $37.50 per M tokens
+  MMLU          2023-11-06 GPT-4 Turbo                  OpenAI     score  87.0  $15.00 per M tokens
+  MMLU          2024-06-20 Claude-3.5-Sonnet-2024-06    Anthropic  score  88.0  $6.00 per M tokens
+  MMLU          2024-08-06 GPT-4o-2024-08               OpenAI     score  89.0  $4.38 per M tokens
+  GPQA Diamond  2023-03-14 GPT-4-0314                   OpenAI     score  33.0  $37.50 per M tokens
+  GPQA Diamond  2023-11-06 GPT-4 Turbo                  OpenAI     score  50.0  $15.00 per M tokens
+  GPQA Diamond  2024-05-13 GPT-4o-2024-05               OpenAI     score  53.0  $7.50 per M tokens
+  GPQA Diamond  2024-06-20 Claude-3.5-Sonnet-2024-06    Anthropic  score  56.0  $6.00 per M tokens
+  GPQA Diamond  2024-09-12 o1-preview                   OpenAI     score  69.7  $26.25 per M tokens
+  GPQA Diamond  2024-12-17 o1                           OpenAI     score  75.8  $26.25 per M tokens
+  MATH-500      2023-06-13 GPT-3.5-Turbo-2023-06        OpenAI     score  44.0  $3.25 per M tokens
+  MATH-500      2023-11-06 GPT-4 Turbo                  OpenAI     score  74.0  $15.00 per M tokens
+  MATH-500      2024-05-13 GPT-4o-2024-05               OpenAI     score  79.0  $7.50 per M tokens
+  MATH-500      2024-08-06 GPT-4o-2024-08               OpenAI     score  80.0  $4.38 per M tokens
+  MATH-500      2024-09-12 o1-mini                      OpenAI     score  94.0  $5.25 per M tokens
+  MATH-500      2024-12-17 o1                           OpenAI     score  97.0  $26.25 per M tokens
+  MATH 5        2023-06-13 GPT-4-0613                   OpenAI     score  23.0  $37.50 per M tokens
+  MATH 5        2023-11-06 GPT-4 Turbo                  OpenAI     score  36.0  $15.00 per M tokens
+  MATH 5        2024-05-13 GPT-4o-2024-05               OpenAI     score  48.0  $7.50 per M tokens
+  MATH 5        2024-09-12 o1-mini                      OpenAI     score  84.3  $5.25 per M tokens
+  MATH 5        2024-12-17 o1                           OpenAI     score  94.4  $26.25 per M tokens
+  MATH 5        2025-01-31 o3-mini                      OpenAI     score  95.2  $1.93 per M tokens
+Records: 25; by organization: OpenAI 23, Anthropic 2
+
+3. KAPLAN-MEIER, ALL FOUR BENCHMARKS POOLED (tolerance 0 points)
+  rival_parity: a model from another organization reaches the record score
+  half_price: any model reaches the record score at half the record price or less
+  tenth_price: any model reaches the record score at a tenth of the record price or less
+  half_price_same_org: a model from the pioneer's own organization does it at half the price
+  half_price_other_org: a model from another organization does it at half the price
+  rival_parity           events 21 of 25, median  4.4 months, still waiting at 6 months 49%, at 12 months 15%
+  half_price             events 22 of 25, median  4.8 months, still waiting at 6 months 44%, at 12 months 0%
+  tenth_price            events 20 of 25, median  8.4 months, still waiting at 6 months 70%, at 12 months 27%
+  half_price_same_org    events 20 of 25, median  6.2 months, still waiting at 6 months 52%, at 12 months 0%
+  half_price_other_org   events 20 of 25, median  7.5 months, still waiting at 6 months 62%, at 12 months 16%
+By benchmark:
+ MMLU
+   rival_parity           events  7 of  7, median  8.9 months, still waiting at 6 months 71%, at 12 months 43%
+   half_price             events  6 of  7, median  7.8 months, still waiting at 6 months 86%, at 12 months 0%
+   tenth_price            events  6 of  7, median 14.3 months, still waiting at 6 months 86%, at 12 months 69%
+   half_price_same_org    events  5 of  7, median  7.8 months, still waiting at 6 months 86%, at 12 months 0%
+   half_price_other_org   events  6 of  7, median  8.9 months, still waiting at 6 months 100%, at 12 months 50%
+ GPQA Diamond
+   rival_parity           events  5 of  6, median  3.9 months, still waiting at 6 months 21%, at 12 months 0%
+   half_price             events  5 of  6, median  4.4 months, still waiting at 6 months 40%, at 12 months 0%
+   tenth_price            events  5 of  6, median  7.0 months, still waiting at 6 months 80%, at 12 months 20%
+   half_price_same_org    events  4 of  6, median  7.8 months, still waiting at 6 months 80%, at 12 months 0%
+   half_price_other_org   events  5 of  6, median  4.4 months, still waiting at 6 months 40%, at 12 months 0%
+ MATH-500
+   rival_parity           events  5 of  6, median  4.4 months, still waiting at 6 months 42%, at 12 months 0%
+   half_price             events  6 of  6, median  2.2 months, still waiting at 6 months 17%, at 12 months 0%
+   tenth_price            events  5 of  6, median  2.2 months, still waiting at 6 months 50%, at 12 months 0%
+   half_price_same_org    events  6 of  6, median  4.6 months, still waiting at 6 months 17%, at 12 months 0%
+   half_price_other_org   events  5 of  6, median  4.4 months, still waiting at 6 months 42%, at 12 months 0%
+ MATH 5
+   rival_parity           events  4 of  6, median  4.4 months, still waiting at 6 months 50%, at 12 months 0%
+   half_price             events  5 of  6, median  4.3 months, still waiting at 6 months 20%, at 12 months 0%
+   tenth_price            events  4 of  6, median  8.4 months, still waiting at 6 months 60%, at 12 months 0%
+   half_price_same_org    events  5 of  6, median  4.6 months, still waiting at 6 months 20%, at 12 months 0%
+   half_price_other_org   events  4 of  6, median  4.4 months, still waiting at 6 months 50%, at 12 months 0%
+First rival to match a record: open-weight model in 7 of 21 cases; by organization: Google 5, Anthropic 5, DeepSeek 4, Meta 3, OpenAI 2, Mistral AI 2
+Record by record (months; * = still waiting when the panel ends):
+  MMLU          GPT-3 175B (davinci)       rival_parity 19.9 (Llama-2-Chat-13B); half_price  9.4 (GPT-3 175B (davinci)); tenth_price 15.5 (GPT-3.5 Turbo)
+  MMLU          GPT-3.5                    rival_parity 12.0 (Llama 2-70B Chat); half_price  3.2 (GPT-3.5 Turbo); tenth_price  3.2 (GPT-3.5 Turbo)
+  MMLU          GPT-3.5 Turbo              rival_parity  8.9 (Llama 2-70B Chat); half_price  8.0 (GPT-3.5-Turbo-2023-11); tenth_price 14.2 (Gemini-1.5-Flash-2024-05)
+  MMLU          GPT-4-0314                 rival_parity 14.3 (Gemini-1.5-Pro-2024-05); half_price  7.8 (GPT-4 Turbo); tenth_price 14.3 (Gemini-1.5-Pro-2024-05)
+  MMLU          GPT-4 Turbo                rival_parity  7.5 (Claude-3.5-Sonnet-2024-06); half_price  6.2 (GPT-4o-2024-05); tenth_price 15.0 (Gemini 2.0 Flash)
+  MMLU          Claude-3.5-Sonnet-2024-06  rival_parity  1.5 (GPT-4o-2024-08); half_price  7.6 (Gemini 2.0 Flash); tenth_price  7.6 (Gemini 2.0 Flash)
+  MMLU          GPT-4o-2024-08             rival_parity  2.5 (Claude-3.5-Sonnet-2024-10); half_price  6.0* (nan); tenth_price  6.0* (nan)
+  GPQA Diamond  GPT-4-0314                 rival_parity 11.5 (Mistral-Large-2024-02); half_price  7.8 (GPT-4 Turbo); tenth_price 11.7 (Claude-3-Haiku)
+  GPQA Diamond  GPT-4 Turbo                rival_parity  3.9 (Claude-3-Opus); half_price  6.2 (GPT-4o-2024-05); tenth_price 13.2 (Phi 4)
+  GPQA Diamond  GPT-4o-2024-05             rival_parity  1.2 (Claude-3.5-Sonnet-2024-06); half_price  4.4 (Gemini-1.5-Pro-2024-09); tenth_price  7.0 (Phi 4)
+  GPQA Diamond  Claude-3.5-Sonnet-2024-06  rival_parity  2.8 (o1-mini); half_price  3.2 (Gemini-1.5-Pro-2024-09); tenth_price  6.2 (DeepSeek-V3)
+  GPQA Diamond  o1-preview                 rival_parity  4.3 (DeepSeek-R1); half_price  4.3 (DeepSeek-R1); tenth_price  4.3 (DeepSeek-R1)
+  GPQA Diamond  o1                         rival_parity  1.6* (nan); half_price  1.6* (nan); tenth_price  1.6* (nan)
+  MATH-500      GPT-3.5-Turbo-2023-06      rival_parity  8.5 (Mistral-Small-2024-02); half_price  4.8 (GPT-3.5-Turbo-2023-11); tenth_price 10.9 (Gemini-1.5-Flash-2024-05)
+  MATH-500      GPT-4 Turbo                rival_parity 10.2 (DeepSeek-Coder-V2 236B); half_price  6.2 (GPT-4o-2024-05); tenth_price  8.4 (GPT-4o-mini)
+  MATH-500      GPT-4o-2024-05             rival_parity  4.4 (Gemini-1.5-Flash-2024-09); half_price  2.2 (GPT-4o-mini); tenth_price  2.2 (GPT-4o-mini)
+  MATH-500      GPT-4o-2024-08             rival_parity  1.6 (Gemini-1.5-Flash-2024-09); half_price  1.6 (Gemini-1.5-Flash-2024-09); tenth_price  1.6 (Gemini-1.5-Flash-2024-09)
+  MATH-500      o1-mini                    rival_parity  4.3 (DeepSeek-R1); half_price  4.3 (DeepSeek-R1); tenth_price  4.8* (nan)
+  MATH-500      o1                         rival_parity  1.6* (nan); half_price  1.5 (o3-mini); tenth_price  1.5 (o3-mini)
+  MATH 5        GPT-4-0613                 rival_parity  8.7 (Claude-3-Opus); half_price  4.8 (GPT-4 Turbo); tenth_price 10.2 (Mistral-8x22)
+  MATH 5        GPT-4 Turbo                rival_parity  6.5 (Gemini-1.5-Pro-2024-05); half_price  6.2 (GPT-4o-2024-05); tenth_price  8.4 (GPT-4o-mini)
+  MATH 5        GPT-4o-2024-05             rival_parity  4.4 (Gemini-1.5-Flash-2024-09); half_price  2.2 (GPT-4o-mini); tenth_price  2.2 (GPT-4o-mini)
+  MATH 5        o1-mini                    rival_parity  4.3 (DeepSeek-R1); half_price  4.3 (DeepSeek-R1); tenth_price  4.8* (nan)
+  MATH 5        o1                         rival_parity  1.6* (nan); half_price  1.5 (o3-mini); tenth_price  1.5 (o3-mini)
+  MATH 5        o3-mini                    rival_parity  0.2* (nan); half_price  0.2* (nan); tenth_price  0.2* (nan)
+
+4. WHO FOLLOWS: first model of each other organization to reach each record
+  Google      reached 17 records, median 10.6 months later, median price 0.029 of the record price (1/34)
+  DeepSeek    reached 17 records, median 10.2 months later, median price 0.054 of the record price (1/19)
+  Anthropic   reached 14 records, median  8.7 months later, median price 0.400 of the record price (1/2)
+  Microsoft   reached 13 records, median 13.2 months later, median price 0.008 of the record price (1/122)
+  Meta        reached 10 records, median 11.1 months later, median price 0.071 of the record price (1/14)
+  Mistral AI  reached  8 records, median 11.6 months later, median price 0.117 of the record price (1/9)
+  AI21 Labs   reached  5 records, median 18.3 months later, median price 0.175 of the record price (1/6)
+  Cohere      reached  4 records, median 18.9 months later, median price 0.230 of the record price (1/4)
+  Reka AI     reached  4 records, median 19.9 months later, median price 0.715 of the record price (1/1)
+  OpenAI      reached  2 records, median  2.2 months later, median price 0.802 of the record price (1/1)
+Cheapest first follower of each record, by organization: Microsoft 13, DeepSeek 4, Google 3, Anthropic 1
+Google matched 17 records: 12 with a Flash model, 5 with a Pro model; median price ratio of the Flash matches 0.014
+Google's first matches:
+  MATH-500      GPT-4o-2024-08             matched by Gemini-1.5-Flash-2024-09    1.6 months later at 0.030 of the price
+  GPQA Diamond  Claude-3.5-Sonnet-2024-06  matched by Gemini-1.5-Pro-2024-09      3.2 months later at 0.365 of the price
+  GPQA Diamond  GPT-4o-2024-05             matched by Gemini-1.5-Pro-2024-09      4.4 months later at 0.292 of the price
+  MATH-500      GPT-4o-2024-05             matched by Gemini-1.5-Flash-2024-09    4.4 months later at 0.017 of the price
+  MATH 5        GPT-4o-2024-05             matched by Gemini-1.5-Flash-2024-09    4.4 months later at 0.017 of the price
+  MATH 5        GPT-4 Turbo                matched by Gemini-1.5-Pro-2024-05      6.5 months later at 0.146 of the price
+  MMLU          Claude-3.5-Sonnet-2024-06  matched by Gemini 2.0 Flash            7.6 months later at 0.029 of the price
+  MATH-500      GPT-4 Turbo                matched by Gemini-1.5-Flash-2024-09   10.6 months later at 0.009 of the price
+  GPQA Diamond  GPT-4 Turbo                matched by Gemini-1.5-Pro-2024-09     10.6 months later at 0.146 of the price
+  MATH-500      GPT-3.5-Turbo-2023-06      matched by Gemini-1.5-Flash-2024-05   10.9 months later at 0.040 of the price
+  MATH 5        GPT-4-0613                 matched by Gemini-1.5-Flash-2024-05   10.9 months later at 0.003 of the price
+  GPQA Diamond  GPT-4-0314                 matched by Gemini-1.5-Flash-2024-05   13.9 months later at 0.003 of the price
+  MMLU          GPT-3.5 Turbo              matched by Gemini-1.5-Flash-2024-05   14.2 months later at 0.065 of the price
+  MMLU          GPT-4-0314                 matched by Gemini-1.5-Pro-2024-05     14.3 months later at 0.058 of the price
+  MMLU          GPT-4 Turbo                matched by Gemini 2.0 Flash           15.0 months later at 0.012 of the price
+  MMLU          GPT-3.5                    matched by Gemini-1.5-Flash-2024-05   17.3 months later at 0.007 of the price
+  MMLU          GPT-3 175B (davinci)       matched by Gemini-1.5-Flash-2024-05   29.6 months later at 0.002 of the price
+
+5. FOLLOWER DISCOUNT CURVE: cheapest price of the record level after L months / record price
+   0 months: records followed this long 25, median ratio 1.000, quartiles 1.000 to 1.000
+   3 months: records followed this long 21, median ratio 1.000, quartiles 0.875 to 1.000
+   6 months: records followed this long 18, median ratio 0.865, quartiles 0.246 to 1.000
+   9 months: records followed this long 11, median ratio 0.233, quartiles 0.165 to 0.400
+  12 months: records followed this long 11, median ratio 0.040, quartiles 0.011 to 0.242
+  18 months: records followed this long  7, median ratio 0.022, quartiles 0.005 to 0.042
+  24 months: records followed this long  2, median ratio 0.006, quartiles 0.005 to 0.008
+
+6. PRICE OF A FIXED CAPABILITY: annual decline of the cheapest model at or above a threshold
+  MMLU          >=  60: 9 new lows,    15.6x per year, 90% bootstrap interval    8.9x to     43.7x
+  MMLU          >=  70: 6 new lows,   100.5x per year, 90% bootstrap interval   43.9x to    936.5x
+  MMLU          >=  80: 6 new lows,    28.0x per year, 90% bootstrap interval   13.5x to    254.3x
+  MMLU          >=  85: 5 new lows,    21.3x per year, no interval (fewer than half the replicates have 5 new lows)
+  GPQA Diamond  >=  30: 6 new lows,    62.9x per year, 90% bootstrap interval   24.9x to    269.5x
+  GPQA Diamond  >=  40: 6 new lows,   160.1x per year, 90% bootstrap interval   45.5x to   2155.9x
+  GPQA Diamond  >=  50: 6 new lows,    46.4x per year, 90% bootstrap interval   15.9x to    891.4x
+  MATH-500      >=  50: 8 new lows,   372.2x per year, 90% bootstrap interval  124.1x to   6957.6x
+  MATH-500      >=  70: 7 new lows,   435.1x per year, 90% bootstrap interval  101.2x to 387885.9x
+  MATH-500      >=  80: 3 new lows, too few to fit (need 5)
+  MATH 5        >=  20: 7 new lows,   263.9x per year, 90% bootstrap interval   70.9x to  35653.3x
+  MATH 5        >=  40: 5 new lows,   679.3x per year, no interval (fewer than half the replicates have 5 new lows)
+Thresholds fitted: 11; median factor 101x per year; range 16x to 679x
+
+7. ROBUSTNESS
+ Tolerance of 3 points (a follower counts if it scores at least the record minus 3):
+   rival_parity           events 23 of 25, median  4.3 months, still waiting at 6 months 35%, at 12 months 9%
+   half_price             events 24 of 25, median  4.3 months, still waiting at 6 months 33%, at 12 months 0%
+   tenth_price            events 24 of 25, median  5.8 months, still waiting at 6 months 50%, at 12 months 17%
+   half_price_same_org    events 21 of 25, median  6.2 months, still waiting at 6 months 50%, at 12 months 0%
+   half_price_other_org   events 23 of 25, median  4.4 months, still waiting at 6 months 48%, at 12 months 13%
+ Without the 20 late-dated rows (53 rows left):
+   rival_parity           events 21 of 25, median  4.4 months, still waiting at 6 months 49%, at 12 months 15%
+   half_price             events 22 of 25, median  4.8 months, still waiting at 6 months 44%, at 12 months 0%
+   tenth_price            events 20 of 25, median  8.4 months, still waiting at 6 months 70%, at 12 months 27%
+   half_price_same_org    events 20 of 25, median  6.2 months, still waiting at 6 months 52%, at 12 months 0%
+   half_price_other_org   events 20 of 25, median  7.5 months, still waiting at 6 months 62%, at 12 months 16%
+ Open-weight rows removed (records and followers alike):
+   rival_parity           events 18 of 25, median  8.5 months, still waiting at 6 months 63%, at 12 months 19%
+   half_price             events 22 of 25, median  4.8 months, still waiting at 6 months 44%, at 12 months 0%
+   tenth_price            events 20 of 25, median  8.4 months, still waiting at 6 months 70%, at 12 months 27%
+   half_price_same_org    events 20 of 25, median  6.2 months, still waiting at 6 months 52%, at 12 months 0%
+   half_price_other_org   events 17 of 25, median  8.5 months, still waiting at 6 months 77%, at 12 months 19%
+
+8. MODEL BOOTSTRAP OF THE KAPLAN-MEIER MEDIANS (models drawn with replacement, all their rows kept)
+  rival_parity median  4.4 months, 90% bootstrap interval  2.6 to  8.5 (500 of 500 replicates reach a median)
+  half_price   median  4.8 months, 90% bootstrap interval  3.9 to  7.4 (500 of 500 replicates reach a median)
+  tenth_price  median  8.4 months, 90% bootstrap interval  6.5 to 12.4 (500 of 500 replicates reach a median)
+
+9. GOOGLE'S OWN FOLLOWERS, 2025-2026 (Artificial Analysis, from the registry anchors)
+  Gemini 3 Pro -> 3 Flash       29 days later, index -2 points, cost ratio 0.50 (Artificial Analysis: '2x cheaper' to run its index)
+                               the price of a fixed capability over that many days: x0.82 at Epoch's 13x a year, x0.71 at its 75x a year for new state of the art, x0.69 at this panel's median 101x
+  Gemini 4 Carbon -> 4 Neon     21 days later, index +1 points, cost ratio 0.83 ($6.44 against $7.76 per index task)
+                               the price of a fixed capability over that many days: x0.86 at Epoch's 13x a year, x0.78 at its 75x a year for new state of the art, x0.77 at this panel's median 101x
+  Gemini 3 Flash -> 3.5 Flash  153 days later, index +9 points, cost ratio 5.00 (Artificial Analysis: 'over 5x more costly' to run its index (a lower bound); +9 points on the May 2026 index)
+                               the price of a fixed capability over that many days: x0.34 at Epoch's 13x a year, x0.16 at its 75x a year for new state of the art, x0.14 at this panel's median 101x
+  Neon's token prices are 0.75 of Carbon's (input 0.75); it uses 1.15x the output tokens; output-side product 0.862
+  Measured cost ratio 0.830: Neon's discount is 17%, of which the price list explains all and token use takes some back
+  Carbon's own index score moved from 59 (28 October) to 60 (18 November) without a new model
+  Coding-agent cost per task (18 November): Neon $6.86, Claude Opus 5.5 $12.61 (0.54 of it), Claude Fable 5.2 $15.47 (0.44 of it)
+
+10. THE TRAINING SIDE AND THE CAPITAL BILL
+  0.25 years behind: follower needs 0.760 of the pioneer's compute; the pioneer's next run uses 1.50x; ratio 2.0
+  0.50 years behind: follower needs 0.577 of the pioneer's compute; the pioneer's next run uses 2.24x; ratio 3.9
+  1.00 years behind: follower needs 0.333 of the pioneer's compute; the pioneer's next run uses 5.00x; ratio 15.0
+  1.50 years behind: follower needs 0.192 of the pioneer's compute; the pioneer's next run uses 11.18x; ratio 58.1
+  2.00 years behind: follower needs 0.111 of the pioneer's compute; the pioneer's next run uses 25.00x; ratio 225.0
+  Frontier training cost grows 2.4x a year (amortized hardware and energy, Epoch)
+  Alphabet capex: 2025 $91.45bn; 2026 guidance $175-185bn in February, $195-205bn in July (midpoint $200bn, 2.19x 2025)
+  Q3 2026 capex $51.4bn; trailing twelve months to Q3 2026 $159.8bn
+  DeepSeek-V3 final training run $5.576M (2.788M H800 hours at $2): the 2026 capex midpoint is 35,868 such runs; one quarter of Alphabet capex (Q3 2026) is 9,210

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "The second model at a capability level: Kaplan-Meier on frontier AI records and prices, 2021-2026"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/second-mover-cost"
+references:
+  - type: data
+    title: "LLM inference price trends: price and benchmark panel (llm-benchmark-efficiency)"
+    authors:
+      - name: "Epoch AI"
+    repository-code: "https://github.com/epoch-research/llm-benchmark-efficiency"
+    notes: "Prices and most scores from Artificial Analysis. Pinned at commit 34b923314338360d1b1bbed6ec30d9299e54fdae."
+  - type: data
+    title: "Frontier AI models, 2025-2026: score, cost and spending anchors"
+    authors:
+      - family-names: Ribeiro
+        given-names: Diogo
+    repository-code: "https://github.com/DiogoRibeiro7/data/tree/main/datasets/frontier-model-price-anchors-2026-12-08"
+    notes: "Compiled from Artificial Analysis, Epoch AI, Alphabet, DeepSeek-AI and others, cited per row."
