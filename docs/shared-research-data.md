@@ -70,3 +70,20 @@ present in the private mirror. Report that for controlled historical
 backfill rather than silently repinning or using an implicit fallback.
 This migration does not certify live R2 coverage or migrate external and
 restricted inputs.
+
+## Registry-relative Eurostat consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `food-vat-shares` | data/raw | 7 |
+| `services-relative-prices` | data/raw | 5 |
+| `eu-material-use` | data/raw | 10 |
+| `services-energy-time` | data/raw | 7 |
+
+These four studies keep all 29 original file destinations and canonical
+contract pins. The services-relative-prices contract is also used by
+`portugal-low-wage-trap` under its existing dataset-prefixed layout.
+Both layouts can reuse identical objects in the same content-addressed
+cache. No live Eurostat queries or private credentials are required for
+public reproduction. Private mirror coverage of historical pins remains
+subject to the same explicit backfill policy.
