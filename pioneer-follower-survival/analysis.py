@@ -203,6 +203,12 @@ def main() -> None:
         if not row.empty:
             lo, hi = float(row["lower"].iloc[-1]), float(row["upper"].iloc[-1])
         print(f"Still leading after {h} years: {pct(M.km_survival_at(km, h))} (95% interval {pct(lo)} to {pct(hi)})")
+    s4 = M.km_survival_at(km, 4)
+    at_risk_4 = int((p["tenure"] > 4).sum())
+    print(
+        f"Pioneers still leading after 4 years: {at_risk_4}; of those, still leading after 6 years {pct(M.km_survival_at(km, 6) / s4)}, "
+        f"after 10 years {pct(M.km_survival_at(km, 10) / s4)}, after 20 years {pct(M.km_survival_at(km, 20) / s4)} (conditional Kaplan-Meier)"
+    )
     left = p["exit_year"].notna()
     print(
         f"Pioneers that left their category by the last observation: {int(left.sum())} of {len(p)} ({pct(left.mean())}); "
