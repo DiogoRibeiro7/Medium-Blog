@@ -5,6 +5,7 @@ import argparse
 import csv
 from collections import defaultdict
 from itertools import product
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -201,6 +202,20 @@ def main() -> None:
         "results": [r for r in results if r["status"] != "ok"],
     }, indent=2)+"\n", encoding="utf-8")
     figures(summary, args.output/"figures")
+    # Pin the complete generated bundle; verify these hashes before publication.
+    provenance = {
+        "design_sha256": hashlib.sha256((Path(__file__).parent/"design.json").read_bytes()).hexdigest(),
+        "git_commits": sorted({r["git_commit"] for r in env}),
+        "run_ids": sorted({r["run_id"] for r in env}),
+        "run_attempts": sorted({r["run_attempt"] for r in env}),
+        "files": {p.relative_to(args.output).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in sorted(args.output.rglob("*")) if p.is_file() and p.name != "manifest.json"},
+    }
+    if {r["design_sha256"] for r in env} != {provenance["design_sha256"]}:
+        raise ValueError("Worker design hash does not match aggregation design")
+    if len(provenance["git_commits"]) != 1 or len(provenance["run_ids"]) != 1:
+        raise ValueError("Mixed workflow runs or source commits")
+    (args.output/"manifest.json").write_text(json.dumps(provenance, indent=2)+"\n", encoding="utf-8")
     print(f"Validated {len(results)} results, {len(candidates)} candidates, {len(paired)} paired contrasts.")
     print(f"Completed releases: {sum(r['status']=='ok' for r in results)}/{len(results)}")
 

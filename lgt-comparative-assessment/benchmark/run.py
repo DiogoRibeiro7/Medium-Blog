@@ -5,6 +5,7 @@ import argparse
 import csv
 from dataclasses import asdict
 import importlib.metadata
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -45,6 +46,10 @@ def environment() -> Row:
                         if line.startswith("model name")), cpu)
     return dict(platform=platform.platform(), cpu=cpu, logical_cpus=os.cpu_count(),
                 python=platform.python_version(), threads=1,
+                git_commit=os.environ.get("GITHUB_SHA", ""),
+                run_id=os.environ.get("GITHUB_RUN_ID", ""),
+                run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT", ""),
+                design_sha256=hashlib.sha256((Path(__file__).parent/"design.json").read_bytes()).hexdigest(),
                 packages={name: importlib.metadata.version(name)
                           for name in ("numpy", "scipy", "scikit-learn", "torch", "matplotlib")})
 
@@ -130,7 +135,9 @@ def run_cell(law: str, n: int, d: int, output: Path, smoke: bool = False) -> Non
                            "--n", str(n), "--d", str(d), "--seed", str(seed),
                            "--tier", tier, "--family", family]
                 # Unexpected process crashes fail the cell; never fabricate a result.
-                proc = subprocess.run(command, check=True, capture_output=True, text=True)
+                proc = subprocess.run(command, check=False, capture_output=True, text=True)
+                if proc.returncode:
+                    raise RuntimeError(f"Worker failed: {command}; exit={proc.returncode}\n{proc.stderr}\n{proc.stdout}")
                 payload = json.loads(proc.stdout)
                 records["results"].append(payload["result"])
                 records["candidates"].extend(payload["candidates"])

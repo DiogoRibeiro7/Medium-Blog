@@ -30,7 +30,7 @@ For the full aggregation, run all 12 law/size/dimension combinations into distin
 python aggregate.py /tmp/lgt-cells /tmp/lgt-evidence
 ```
 
-CI uploads the full evidence and figures under `lgt-comparative-benchmark-evidence`. The two independent smoke runs compare numerical results and candidate logs byte for byte on the same host; timing and RSS are excluded. This gate is not a second full-grid reproduction. Full runs on another host may differ numerically or in resource costs; review selection changes and reproduction before freezing publication evidence. No workflow pushes artifacts to main automatically.
+CI uploads the full evidence and figures under `lgt-comparative-benchmark-evidence`, with a SHA-256 manifest, design fingerprint and workflow/source commit identifiers. Preserve the manifest and original worker environments when freezing the evidence. The two independent smoke runs compare numerical results and candidate logs byte for byte on the same host; timing and RSS are excluded. This gate is not a second full-grid reproduction. Full runs on another host may differ numerically or in resource costs; review selection changes and reproduction before freezing publication evidence. No workflow pushes artifacts to main automatically.
 
 ## Status
 
