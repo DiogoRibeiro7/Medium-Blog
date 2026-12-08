@@ -1,11 +1,8 @@
 name: EU Okun live Eurostat validation
 
+# Live provider requests are an explicit new-vintage audit, not PR reproduction.
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - "eu-okun-law/**"
-      - ".github/workflows/eu-okun-law-live.yml"
 
 permissions:
   contents: read
