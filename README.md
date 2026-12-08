@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-323 top-level folders: 96 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
+324 top-level folders: 97 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -76,6 +76,7 @@ Lifted Gaussian transport, kernel methods and independent generative modelling e
 - [`lgt-bayesian-posterior/`](lgt-bayesian-posterior/) — Reusable Bayesian posterior samplers with lifted Gaussian transport
 - [`lgt-pde-solutions/`](lgt-pde-solutions/) — Generative modelling of PDE solutions: can statistical transport respect physics?
 - [`lgt-anomaly-detection/`](lgt-anomaly-detection/) — Anomaly detection through lifted Gaussian geometry
+- [`lgt-regularisation/`](lgt-regularisation/) — Generalisation or memorisation? Regularisation in lifted Gaussian transport
 
 #### Causal Inference in Statistics
 
