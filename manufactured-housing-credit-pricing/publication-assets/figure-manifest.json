@@ -1,0 +1,91 @@
+{
+  "files": [
+    {
+      "bytes": 65210,
+      "path": "medium/cross_study_pricing.png",
+      "sha256": "fb3149576899b42e6dc11071247ce0dbe69c519f06c1d673bcfc0fa9b2f070a5"
+    },
+    {
+      "bytes": 64918,
+      "path": "medium/denial_decomposition.png",
+      "sha256": "1c243bb2729e1fea2b0fc2793b406c89e355abe98ebf857174696e0b033b478a"
+    },
+    {
+      "bytes": 107454,
+      "path": "medium/equal_npv_frontier.png",
+      "sha256": "37ccc92056a06727a1241772d88ed3e8c2b111044dd866086a14d5fd594e4a18"
+    },
+    {
+      "bytes": 86429,
+      "path": "medium/npv_sensitivity.png",
+      "sha256": "05dbfd6ea2f2b27fc7f93ef010399a0dcb8bae6791ad8f0af0a40febf789abde"
+    },
+    {
+      "bytes": 104469,
+      "path": "medium/published_amortization.png",
+      "sha256": "7b38ea5a8fb9fc2244a60034a2d5c3e27f705317e4c2a81a5292eaf31e94047b"
+    },
+    {
+      "bytes": 58739,
+      "path": "medium/published_direct_owners.png",
+      "sha256": "1a92f14ccafe6388a0e52355ce163ba58ef4b3640d369cf6906f55e2a6eb0f18"
+    },
+    {
+      "bytes": 53811,
+      "path": "medium/published_pricing.png",
+      "sha256": "a988e8bef8b76464e89b8e50a83d86aabbebd59230bdc6b90eb2d2fe3bcdc0c8"
+    },
+    {
+      "bytes": 19777,
+      "path": "print/cross_study_pricing.pdf",
+      "sha256": "f37823e35faa5924246623a52a4d986b1c348074458771604f9c89c0108beaa9"
+    },
+    {
+      "bytes": 17191,
+      "path": "print/denial_decomposition.pdf",
+      "sha256": "34ebbc8ae49084c0432773466e8bdb9fc5fbef7d6c17918da6df905aeb255879"
+    },
+    {
+      "bytes": 19352,
+      "path": "print/equal_npv_frontier.pdf",
+      "sha256": "001ddddbfc2fd40bffc5b23e0bade09e06ad4eacafd2170a2cc5da762322000d"
+    },
+    {
+      "bytes": 22278,
+      "path": "print/npv_sensitivity.pdf",
+      "sha256": "8615f10f9a60b5cfd8deef67b391ba4bc26fc2d7b17d11506cba5cd72e458501"
+    },
+    {
+      "bytes": 18973,
+      "path": "print/published_amortization.pdf",
+      "sha256": "2f511f927df137858c16e0be89218831bd1677bb89b7f2471052ec5e0ffdac56"
+    },
+    {
+      "bytes": 16715,
+      "path": "print/published_direct_owners.pdf",
+      "sha256": "7ec750df470cf4e1dcbac4b16b1ea79f97f265c1abdd9b120cb8aa1e627b88e6"
+    },
+    {
+      "bytes": 15650,
+      "path": "print/published_pricing.pdf",
+      "sha256": "3789392cea537a1f18b482ddad51bad38735493fad0a4f359fff42b5fbad5f9d"
+    }
+  ],
+  "input_sha256": {
+    "credit-cost-frontier/assumptions.json": "e686cbb073ffc973a7397a9d10c6a35ad17aa52d4144b2696e13f1eb6bd6af59",
+    "credit-cost-frontier/results.json": "2fd143f5c3d04c1bf8516f796caecd95191d345f134147ab3459c3efa2116d0e",
+    "credit_cost_frontier.py": "043127f953100a828148ec01284e8cf0ac2c3f30da0519f790ab30614a1edf6a",
+    "denial-decomposition/results.json": "d82ab59a46a3cd733f4f14fa90a335b22a71b01be2c4153c2235207aa5f2c30a",
+    "denial-decomposition/source.json": "fd1495a439ea49943654f2ae54e19d5f6de8b53b2b0dea8820008b9ca2a80464",
+    "denial_decomposition.py": "7c13da5f30dced2edf02327dbdcb13d451cb69ed41fda849d3682eb0d91b058c",
+    "publication.py": "d49bd0158fcf8795af5535a6a405ce8aa9dd1d8937ea2ece5b44dd4271a5d08d",
+    "published-benchmarks/results.json": "5112d743cf1346d1c2ea85c69fbc94695693d45d81f329437a0548fa80f750ab",
+    "published-benchmarks/source.json": "94171871f111eef6b255d00a41ead837104ef7d03f20b10f56db430747f0a1e0",
+    "published_benchmarks.py": "efb0fa5f1512533ef7f0180240b7712bb3277e688299671e183fa6e61a0b3cfe",
+    "requirements.txt": "82c71061401cf11e0d16b407f02a4da32d030f1f89f5cca18458d5fa2ad4dc92"
+  },
+  "matplotlib_version": "3.10.3",
+  "python_version": "3.12.16",
+  "schema_version": 1,
+  "source_commit": "be0abd137c58968c35de356dc5524d30fd399abe"
+}
