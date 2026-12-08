@@ -6,10 +6,12 @@ In June 2026 INE added about 600,000 residents to Portugal's population for 2022
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror) for the twenty canonical inputs. The frozen forecast remains separately pinned at the original study commit. Put a verified copy at `data/portugal-gdp-bayesian-revision/forecast_2027-03.json`, or explicitly add `--fetch-study` to retrieve it from that commit. An invalid existing copy is never silently replaced. Public reproduction explicitly selects registry transport and forecast retrieval, without querying the original statistical providers.
+
 ```
 pip install -r requirements.txt
 pip install --no-deps "git+https://github.com/DiogoRibeiro7/portugal-gdp-bayesian-revision@aa85afce3b60145b1c2aecd2ad3743bb3a9236a5"
-python fetch.py                  # downloads and checks the 21 pinned inputs into data/
+python fetch.py --backend registry --fetch-study  # verifies all 21 original input pins
 python -m unittest discover -s tests -v
 OPENBLAS_NUM_THREADS=1 python analysis.py > output.txt     # about two minutes
 python figures.py                # publication_figures/fig1 ... fig5

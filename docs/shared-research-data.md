@@ -151,3 +151,21 @@ internal research may reuse verified cache objects or explicitly select
 R2. No live provider requests, new redistribution or private credentials
 are needed for public reproduction. Historical R2 coverage remains
 unverified.
+
+## Wage dynamics and GDP revision consumers
+
+| Project | Layout | Pinned registry files |
+| --- | --- | ---: |
+| `europe-pay-ratchet` | data/external | 2 |
+| `portugal-gdp-population-revision-precision` | data/dataset/raw | 20 |
+
+All 22 canonical destinations and pins are retained. The pay-ratchet
+consumer uses exact, reviewed aliases and rejects other destinations;
+its former revision override is retired because the contracts are immutable.
+The GDP revision consumer also requires one separately pinned forecast
+from the study repository. Its fetcher checks the original size and digest,
+and contacts that repository only with explicit `--fetch-study` consent.
+The forecast is not added to the registry or R2 by this migration.
+Public CI explicitly selects registry transport and the frozen forecast
+retrieval. Internal offline runs require a verified local forecast file.
+Historical R2 coverage remains unverified.
