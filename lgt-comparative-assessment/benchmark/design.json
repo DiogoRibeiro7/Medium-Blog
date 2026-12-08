@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "namespace": [
+    20261208,
+    1202
+  ],
+  "laws": [
+    "Gaussian",
+    "Curved mixture",
+    "Student"
+  ],
+  "training_sizes": [
+    128,
+    512
+  ],
+  "dimensions": [
+    2,
+    8
+  ],
+  "seeds": [
+    101,
+    127,
+    149,
+    173,
+    199
+  ],
+  "validation_n": 512,
+  "test_n": 512,
+  "fit_particles": 192,
+  "probe_n": 256,
+  "release_n": 256,
+  "timing_release_n": 2048,
+  "rank": 24,
+  "ridge": 0.001,
+  "gaussian_ridge": 0.00001,
+  "flow_widths": [
+    0.2,
+    0.5,
+    1,
+    2,
+    4
+  ],
+  "guard_fraction": 0.5,
+  "backtracking_trials": 12,
+  "tiers": {
+    "small": {
+      "flow_attempts": 4,
+      "vae_epochs": 15,
+      "gmm_iterations": 100
+    },
+    "large": {
+      "flow_attempts": 12,
+      "vae_epochs": 45,
+      "gmm_iterations": 300
+    }
+  },
+  "families": [
+    "Gaussian",
+    "Bootstrap",
+    "GMM",
+    "KDE",
+    "Mean-only",
+    "LGT",
+    "VAE",
+    "Oracle"
+  ],
+  "candidates": {
+    "Gaussian": [
+      "fixed"
+    ],
+    "Bootstrap": [
+      "fixed"
+    ],
+    "GMM": [
+      "k=1",
+      "k=2",
+      "k=4",
+      "k=8"
+    ],
+    "KDE": [
+      "h=0.1",
+      "h=0.25",
+      "h=0.5",
+      "h=0.8"
+    ],
+    "Mean-only": [
+      "zero",
+      "fixed=0.5",
+      "fixed=1",
+      "guarded"
+    ],
+    "LGT": [
+      "zero",
+      "fixed=0.5",
+      "fixed=1",
+      "guarded"
+    ],
+    "VAE": [
+      "width=16;beta=0.1",
+      "width=16;beta=1",
+      "width=32;beta=0.1",
+      "width=32;beta=1"
+    ],
+    "Oracle": [
+      "known"
+    ]
+  },
+  "primary_metrics": [
+    "energy",
+    "structured_energy"
+  ],
+  "secondary_metrics": [
+    "marginal_w1",
+    "sign_mass_error",
+    "joint_tail_error",
+    "es95_error"
+  ],
+  "context_metrics": [
+    "close",
+    "exact",
+    "mia_auc"
+  ],
+  "primary_contrasts": [
+    [
+      "LGT",
+      "Mean-only"
+    ],
+    [
+      "LGT",
+      "Gaussian"
+    ],
+    [
+      "LGT",
+      "GMM"
+    ],
+    [
+      "LGT",
+      "KDE"
+    ],
+    [
+      "LGT",
+      "VAE"
+    ]
+  ],
+  "selection_metric": "validation_energy",
+  "selection_tie": "first candidate in design order",
+  "neural": {
+    "latent_max": 4,
+    "activation": "tanh",
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "batch_size": 128,
+    "log_variance_bounds": [
+      -6,
+      3
+    ]
+  },
+  "gmm": {
+    "n_init": 3,
+    "covariance_type": "full",
+    "reg_covar": 0.00001,
+    "require_convergence": true
+  },
+  "thread_limit": 1
+}
