@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-335 top-level folders: 103 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 43 not yet sorted.
+336 top-level folders: 103 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 44 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -505,6 +505,7 @@ Add these folders to `projects.yml`.
 - [`house-techno-origins/`](house-techno-origins/) — House and techno: the cities, the machines and who earns now
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
 - [`loneliness-gdp-interpretation/`](loneliness-gdp-interpretation/) — Loneliness, GDP and the limits of interpretation
+- [`mip-vs-heuristics-orlib/`](mip-vs-heuristics-orlib/) — Mixed-integer programming against heuristics on 94 OR-Library instances
 - [`moderate-rent-ceiling/`](moderate-rent-ceiling/) — Where the EUR 2,300 "moderate rent" ceiling sat against real rents, Portugal 2017-2025
 - [`oecd-health-austerity/`](oecd-health-austerity/) — OECD health spending cuts and mortality: an event study
 - [`oecd-health-spending-outcomes/`](oecd-health-spending-outcomes/) — OECD health spending and outcomes
