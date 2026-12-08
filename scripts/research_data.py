@@ -56,6 +56,10 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         AMECO,
         "eurostat-wages-house-prices-2026-12-07.json",
     ),
+    "portugal-quality-of-life": ("eurostat-europe-quality-of-life-2026-12-01.json",),
+    "football-owner-of-last-resort": ("european-football-club-control-2026-27.json",),
+    "franchise-relocation": ("sports-franchise-relocation-1950-2025.json",),
+    "auction-entry-boem": ("boem-gulf-of-mexico-lease-sale-bids.json",),
     "food-vat-shares": ("eurostat-food-vat-incidence.json",),
     "services-relative-prices": ("eurostat-services-relative-prices.json",),
     "eu-material-use": ("eurostat-material-use.json",),
@@ -109,6 +113,9 @@ FLAT_LAYOUT = frozenset(
         "detroit-berlin-techno-heritage",
         "ibiza-history",
         "portugal-rave-decade",
+        "portugal-quality-of-life",
+        "football-owner-of-last-resort",
+        "franchise-relocation",
     }
 )
 # Keep the full registry-relative path (data/raw/...), without a dataset directory.
@@ -116,6 +123,9 @@ RELATIVE_LAYOUT = frozenset(
     {"food-vat-shares", "services-relative-prices", "eu-material-use", "services-energy-time"}
 )
 
+
+# Only these reviewed consumers omit the leading registry raw directory.
+RAW_STRIPPED_LAYOUT = frozenset({"auction-entry-boem"})
 
 # Named, reviewed consumer subdirectories; never derive aliases from untrusted input.
 NAMED_FLAT_LAYOUT: dict[str, dict[str, str]] = {
@@ -141,10 +151,20 @@ def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
         prefix = PurePosixPath("datasets") / contract.dataset
         for item in contract.files:
             relative = item.source_path.relative_to(prefix)
+            destination = PurePosixPath(project) / "data"
+            if project in RAW_STRIPPED_LAYOUT:
+                # Preserve the reviewed nested layout, without accepting arbitrary aliases.
+                if len(relative.parts) < 2 or relative.parts[0] != "raw":
+                    raise RawDataError("Expected a raw-prefixed registry path.")
+                destination /= relative.relative_to("raw")
+                if item.destination != destination:
+                    raise RawDataError("Unexpected destination for a raw-stripped layout.")
+                files.append(replace(item, destination=destination))
+                continue
+
             # Other aliases need their own reviewed mapping.
             if item.destination.parts[-len(relative.parts) :] != relative.parts:
                 raise RawDataError("A local file alias requires an explicit layout mapping.")
-            destination = PurePosixPath(project) / "data"
             if named_folders is not None:
                 destination = destination / named_folders[name] / relative.name
             elif project in FLAT_LAYOUT:

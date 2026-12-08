@@ -117,3 +117,21 @@ archive already selected by other studies. The adapter rejects incomplete
 named-layout mappings. No live provider requests or private credentials
 are needed for public reproduction; private historical mirror coverage
 remains unverified.
+
+## Quality of life, sports and auction consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `portugal-quality-of-life` | flat data | 13 |
+| `football-owner-of-last-resort` | flat data | 1 |
+| `franchise-relocation` | flat data | 3 |
+| `auction-entry-boem` | data/boem and data/case_study | 23 |
+
+All 40 original destinations and contract pins are retained. The BOEM
+consumer deliberately omits only the leading registry `raw/` directory,
+retaining all nested paths. The adapter verifies its declared destination
+against that mapping and rejects other aliases. The bid-table rebuild,
+unit tests, exact committed-result checks and figures remain unchanged.
+Public reproduction uses the pinned registry objects; no original-provider
+requests or private credentials are required. Historical R2 coverage is
+not certified by this migration.
