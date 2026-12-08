@@ -45,6 +45,32 @@ class ResearchDataTests(unittest.TestCase):
                     self.assertEqual(item.pin.sha256, source["sha256"])
                     self.assertEqual(item.pin.size_bytes, source["bytes"])
 
+    def test_music_history_flat_layout_preserves_original_fetch_destinations(self) -> None:
+        expected_counts = {
+            "san-francisco-dance-floor": 9,
+            "detroit-berlin-techno-heritage": 6,
+            "ibiza-history": 11,
+            "portugal-rave-decade": 5,
+        }
+        for project, count in expected_counts.items():
+            with self.subTest(project=project):
+                self.assertIn(project, FLAT_LAYOUT)
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    expected.extend(
+                        (Path(project) / "data" / Path(source["path"]).name).as_posix()
+                        for source in document["files"]
+                    )
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(actual, expected)
+
     def test_registry_relative_layout_preserves_original_fetch_destinations(self) -> None:
         expected_counts = {
             "food-vat-shares": 7,
