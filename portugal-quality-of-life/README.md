@@ -6,9 +6,11 @@ The article makes the case that Portugal, near the bottom of western Europe on G
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the pinned Eurostat responses into data/
+python fetch.py --backend registry  # verifies pinned inputs into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # about ten seconds
 python figures.py                # publication_figures/fig1 ... fig5
