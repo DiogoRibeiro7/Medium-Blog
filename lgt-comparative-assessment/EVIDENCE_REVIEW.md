@@ -6,7 +6,7 @@ The first full run of the frozen unconditional-generation benchmark completed su
 
 The original 395,997-byte ZIP was downloaded and its SHA-256 independently matched the GitHub artifact digest. All nine manifest-listed files and the manifest itself were hashed independently. The run used synthetic PR merge checkout `4bd39dec43e7b22b59f556be419f2f79a038837b`; the original benchmark code and frozen design are also available at PR head `4e417d2027065ca526c9b860929c55953696f153`. Their Git blob identities match the merged benchmark implementation. [evidence-lock.json](evidence-lock.json) records the source blobs, run, archive digest and each file digest.
 
-The separate local audit recomputed all 960 validation selection decisions and their candidate inventories, checked common split fingerprints, reproduced all 192 cell summaries including resource means, and recomputed all 240 paired differences, sample SDs and win/tie/loss counts. All agreed. This is independent verification of the committed numerical evidence from the original run; it is not an independent full-grid retraining or cross-runner numerical reproduction.
+The separate local audit recomputed all 960 validation selection decisions and their candidate inventories, checked common split fingerprints, reproduced all 192 cell summaries including resource means, and recomputed all 240 paired differences, sample SDs and win/tie/loss counts. All agreed. This is independent verification of the numerical evidence from the original run; it is not an independent full-grid retraining or cross-runner numerical reproduction.
 
 ## Selected prespecified comparisons
 
@@ -25,7 +25,9 @@ The original plots cover n=512, d=8 separately for each law and contain no poole
 
 ## Evidence transfer and offline verification
 
-The evidence directory is populated only by the guarded staging job in [the evidence workflow](../.github/workflows/lgt-comparative-evidence.yml). It downloads the single pinned artifact, verifies its exact archive hash and full contents, then commits the original files without alteration to the named review branch. It never writes to main. Once the files are present, routine verification requires no artifact download or training.
+The one-time guarded staging job in [run 48051613334](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/48051613334) downloaded the exact pinned artifact, verified its archive hash and full contents, and committed all ten original files to the review branch at [991f8ccc](https://github.com/DiogoRibeiro7/Medium-Blog/commit/991f8ccc3df4b59fa9c9a328aee544965e5c102d). Independent comparison of all ten Git blob IDs against the locally downloaded ZIP confirmed byte-identical storage, including the two original PNG figures. No retraining or reinterpretation of the machine-dependent timings was involved.
+
+The one-time write-enabled transfer job was retired before the evidence PR was opened. [Routine verification](../.github/workflows/lgt-comparative-evidence.yml) is read-only and requires neither a network download of the artifact nor training. The complete files are under [evidence/](evidence/).
 
 With full repository history, run from the repository root:
 
@@ -33,6 +35,4 @@ With full repository history, run from the repository root:
 python lgt-comparative-assessment/verify_evidence.py
 ```
 
-If GitHub Actions cannot stage the artifact, download that exact ZIP from the run, check out the review branch, run `python lgt-comparative-assessment/verify_evidence.py --archive /path/to/lgt-comparative-benchmark-evidence.zip`, then stage only `lgt-comparative-assessment/evidence/` and push the review branch. The verifier refuses to replace any non-identical existing directory.
-
-Do not mark the evidence committed until the original files are present in the branch and the offline verifier passes. Retire the one-time transfer job after merge; retain the read-only verification and immutable provenance. An independent full-grid retraining on a second environment remains open, as does the editorial manuscript review.
+The verifier also supports importing the original pinned ZIP with `--archive`; it refuses to replace any non-identical existing directory. Retain the immutable evidence and source history even if the historical Actions artifact expires. An independent full-grid retraining on a second environment remains open, as does the editorial manuscript review.

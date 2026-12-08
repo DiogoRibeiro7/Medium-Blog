@@ -1,6 +1,6 @@
 # Lifted Gaussian transport: comparative empirical assessment
 
-Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark completed on hosted CI. [Evidence review](EVIDENCE_REVIEW.md) documents the independently audited first-run artifact, its immutable lock and transfer procedure. No new claim of compute-matched superiority, neural superiority or real-data performance is made.
+Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark completed on hosted CI. [Evidence review](EVIDENCE_REVIEW.md) documents the independently audited first-run artifact and immutable lock. All original files are committed under [evidence/](evidence/). No new claim of compute-matched superiority, neural superiority or real-data performance is made.
 
 ## Research question
 
@@ -55,4 +55,4 @@ Development validation: all 13 checks and all source row counts/pairings passed 
 
 ## Phase B evidence and next step
 
-The frozen unconditional design and implementation remain in [benchmark/](benchmark/README.md). [Evidence review](EVIDENCE_REVIEW.md) documents the completed run and independent audit, [the immutable lock](evidence-lock.json) pins the original artifact, and `verify_evidence.py` checks the frozen files and recomputes all summaries offline. The historical benchmark README describes the implementation-time status; this review is the later status record. Preserve the actual artifact files before drafting the final manuscript. The smoke replay is not a second full-grid reproduction.
+The frozen unconditional design and implementation remain in [benchmark/](benchmark/README.md). [Evidence review](EVIDENCE_REVIEW.md) documents the completed run and independent audit, [the immutable lock](evidence-lock.json) pins the original artifact, and `verify_evidence.py` checks the frozen files and recomputes all summaries offline. The historical benchmark README describes the implementation-time status; this review is the later status record. The actual artifact files are preserved under [evidence/](evidence/), including the original figures. The smoke replay is not a second full-grid reproduction. The next step is editorial synthesis, with the remaining reproducibility limitation stated explicitly.
