@@ -3,7 +3,7 @@
  "dataset": "preprocessing-leakage-cv-sources",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "90c30c6c9f878d1ab9c2dfe8642dc6f498e06cbb",
  "record": [
   "external/uci-secom/metadata.yaml",
   "external/uci-sonar-mines-rocks/metadata.yaml",
@@ -14,7 +14,7 @@
  "folder": "preprocessing-leakage-cv",
  "target": "preprocessing-leakage-cv/.cache",
  "retrieved": "2026-12-08",
- "note": "Five UCI Machine Learning Repository datasets, read from third-party GitHub copies pinned to commits (the UCI site could not be reached from the retrieval environment) and verified by size and SHA-256 at each run. Sonar, Spambase and Ionosphere are the tab-separated PMLB tables served through GitHub's Git LFS media endpoint. SECOM is the pair of UCI files. Diabetes 130-US hospitals is the UCI diabetic_data.csv, served by three independent repositories with identical bytes. Each dataset is a single fixed release and carries no provider release stamp, so no file has source_updated. The five registry records are proposed on the DiogoRibeiro7/data branch source/preprocessing-leakage-uci; commit is null until they are on main.",
+ "note": "Five UCI Machine Learning Repository datasets, read from third-party GitHub copies pinned to commits (the UCI site could not be reached from the retrieval environment) and verified by size and SHA-256 at each run. Sonar, Spambase and Ionosphere are the tab-separated PMLB tables served through GitHub's Git LFS media endpoint. SECOM is the pair of UCI files. Diabetes 130-US hospitals is the UCI diabetic_data.csv, served by three independent repositories with identical bytes. Each dataset is a single fixed release and carries no provider release stamp, so no file has source_updated. The five registry records are on DiogoRibeiro7/data main at the pinned commit.",
  "consumers": [
   "preprocessing-leakage-cv/analysis.py"
  ],

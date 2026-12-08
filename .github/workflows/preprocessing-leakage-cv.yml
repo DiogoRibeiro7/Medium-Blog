@@ -6,14 +6,14 @@ on:
       - 'preprocessing-leakage-cv/**'
       - 'data_sources/preprocessing-leakage-cv.json'
       - '.github/workflows/preprocessing-leakage-cv.yml'
-  push:
-    branches:
-      - main
-    paths:
-      - 'preprocessing-leakage-cv/**'
-      - 'data_sources/preprocessing-leakage-cv.json'
-      - '.github/workflows/preprocessing-leakage-cv.yml'
   workflow_dispatch:
+
+# The full rerun takes about an hour. It runs on the pull request only: the merged folder is the one the pull
+# request tested, so a second run on main would repeat it. Run it by hand to recheck main. A new push to the pull
+# request cancels the run of the older commit.
+concurrency:
+  group: preprocessing-leakage-cv-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
