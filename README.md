@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-329 top-level folders: 100 belong to 26 series, 131 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
+330 top-level folders: 101 belong to 26 series, 131 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -191,6 +191,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`outage-extreme-days/`](outage-extreme-days/) — Major event days under extreme value theory: US outage records and European reliability statistics
 - [`peak-demand-temperature/`](peak-demand-temperature/) — Segmented and quantile regression of daily peak electricity demand on temperature
 - [`dynamic-pricing-london/`](dynamic-pricing-london/) — Difference in differences on a dynamic-pricing trial: Low Carbon London, 2013
+- [`rooftop-solar-diffusion/`](rooftop-solar-diffusion/) — Bass diffusion models on two solar registers: the Marktstammdatenregister and Tracking the Sun
 
 ### Series: economics and economic history
 
