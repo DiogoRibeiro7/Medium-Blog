@@ -1,10 +1,7 @@
 name: Exploratory 2026 Forbes citizenship association
 
+# Live acquisition is opt-in; routine PR validation uses frozen evidence and offline tests.
 on:
-  pull_request:
-    paths:
-      - "billionaires-poverty-audit/**"
-      - ".github/workflows/billionaires-poverty-citizenship.yml"
   workflow_dispatch:
 
 permissions:
