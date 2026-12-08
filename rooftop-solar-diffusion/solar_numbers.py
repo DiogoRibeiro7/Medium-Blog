@@ -37,6 +37,11 @@ def n(x: float) -> str:
     return f"{x:,.0f}"
 
 
+def sig(x: float) -> str:
+    """A fitted quantity, to three significant digits: the optimiser does not pin down more on every machine."""
+    return f"{float(f'{x:.3g}'):,.0f}" if abs(x) >= 1000 else f"{x:.3g}"
+
+
 def pct(x: float, d: int = 1) -> str:
     return f"{100 * x:.{d}f}%"
 
@@ -61,20 +66,20 @@ def describe_fit(name: str, f: dif.Fit, seen: float) -> dict:
     if f.at_cap:
         m_txt = "at the cap (not bounded by the data)"
     elif f.at_floor:
-        m_txt = f"{n(p['m'])}, on its floor (the adopters already seen)"
+        m_txt = f"{n(seen)}, on its floor (the adopters already seen)"
     else:
-        m_txt = f"{n(p['m'])} (se {n(f.m_se)})"
+        m_txt = f"{sig(p['m'])} (se {sig(f.m_se)})"
     c = dif.CURVES[f.curve]
     edge = [
         k
         for k, lo, hi in zip(c.names[1:], c.lower[1:], c.upper[1:], strict=True)
         if p[k] <= lo * 1.001 + 1e-12 or p[k] >= hi * 0.999
     ]
-    rest = ", ".join(f"{k} {g(v, 4)}" for k, v in p.items() if k != "m")
+    rest = ", ".join(f"{k} {g(v)}" for k, v in p.items() if k != "m")
     if edge:
         rest += f" ({', '.join(edge)} on a bound)"
     peak_txt = f"peak in {Y0 + peak:.1f}" if peak is not None else "no interior peak"
-    line(f"{name} {f.curve}: m {m_txt}, m / adopters seen {p['m'] / seen:.2f}, {rest}, {peak_txt}, RMSE {n(f.rmse)} a year")
+    line(f"{name} {f.curve}: m {m_txt}, m / adopters seen {p['m'] / seen:.3g}, {rest}, {peak_txt}, RMSE {sig(f.rmse)} a year")
     return {
         "curve": f.curve,
         "params": p,
@@ -304,8 +309,8 @@ def main() -> int:
         p = f2.params
         single = dif.fit("bass", y)
         line(
-            f"{labels[k]} two Bass waves: second launch {Y0 + tau}, m1 {n(p['m1'])} (p1 {g(p['p1'])}, q1 {g(p['q1'])}),"
-            f" m2 {n(p['m2'])} (p2 {g(p['p2'])}, q2 {g(p['q2'])}), RMSE {n(f2.rmse)} a year,"
+            f"{labels[k]} two Bass waves: second launch {Y0 + tau}, m1 {sig(p['m1'])} (p1 {g(p['p1'])}, q1 {g(p['q1'])}),"
+            f" m2 {sig(p['m2'])} (p2 {g(p['p2'])}, q2 {g(p['q2'])}), RMSE {sig(f2.rmse)} a year,"
             f" {f2.sse / single.sse:.2f} of the one-wave Bass sum of squares;"
             f" BIC one wave {dif.bic(single, 3):.1f}, two waves {dif.bic(f2, 7):.1f} (launch year counted as a parameter)"
         )
@@ -330,9 +335,9 @@ def main() -> int:
             if r.at_cap:
                 txt = "at the cap"
             elif r.at_floor:
-                txt = f"{n(r.m)}, on its floor, {r.m / total:.2f} x installed by 2025"
+                txt = f"{n(r.seen)}, on its floor, {r.seen / total:.2f} x installed by 2025"
             else:
-                txt = f"{n(r.m)} ({r.ratio:.2f} x seen, {r.m / total:.2f} x installed by 2025)"
+                txt = f"{sig(r.m)} ({r.ratio:.3g} x seen, {r.m / total:.3g} x installed by 2025)"
             pf = " (on its floor)" if r.p <= 1.001e-7 else ""
             line(f"{labels[k]} Bass with data to {int(r['last'])}: seen {n(r.seen)}, m {txt}, p {g(r.p)}{pf}, q {g(r.q)}")
         inner = b[~b.at_cap & ~b.at_floor]
@@ -361,12 +366,12 @@ def main() -> int:
     gbm = dif.fit_gbm(yca, price.to_numpy(float))
     gp = gbm.params
     line(
-        f"California Bass: m {n(bass_ca.params['m'])}, p {g(bass_ca.params['p'])}, q {g(bass_ca.params['q'])},"
-        f" RMSE {n(bass_ca.rmse)}"
+        f"California Bass: m {sig(bass_ca.params['m'])}, p {g(bass_ca.params['p'])}, q {g(bass_ca.params['q'])},"
+        f" RMSE {sig(bass_ca.rmse)}"
     )
     line(
-        f"California generalised Bass: m {n(gp['m'])}, p {g(gp['p'])}, q {g(gp['q'])}, beta {gp['beta']:.2f}, RMSE {n(gbm.rmse)},"
-        f" {gbm.sse / bass_ca.sse:.2f} of the Bass sum of squares"
+        f"California generalised Bass: m {sig(gp['m'])}, p {g(gp['p'])}, q {g(gp['q'])}, beta {gp['beta']:.2f},"
+        f" RMSE {sig(gbm.rmse)}, {gbm.sse / bass_ca.sse:.2f} of the Bass sum of squares"
     )
     line(
         f"price change 2000-2025: {price[Y1] / price[Y0] - 1:+.0%}; 2016-2017: {price[2017] / price[2016] - 1:+.0%};"
@@ -386,7 +391,7 @@ def main() -> int:
         txt = (
             "at the cap"
             if r["at_cap"]
-            else f"{n(r['m'])} ({r['m'] / r['seen']:.2f} x seen{', on its floor' if r['at_floor'] else ''})"
+            else f"{sig(r['m'])} ({r['m'] / r['seen']:.3g} x seen{', on its floor' if r['at_floor'] else ''})"
         )
         line(f"plug-in Bass with data 2019-{2019 + r['cutoff'] - 1}: seen {n(r['seen'])}, m {txt}, p {g(r['p'])}, q {g(r['q'])}")
     out["plug_rolling"] = fits

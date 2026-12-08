@@ -58,47 +58,47 @@ Germany first wave: peak 2011 (160,745), trough 2015 (36,152), trough / first pe
 California: 2016 153,507, 2017 117,685 (-23%), 2023 240,958, 2024 142,060 (-41%)
 
 == 4. One curve for the whole period ==
-Germany household rooftop bass: m 3,502,240, on its floor (the adopters already seen), m / adopters seen 1.00, p 1e-07, q 0.6442 (p on a bound), peak in 2024.3, RMSE 76,471 a year
-Germany household rooftop logistic: m 3,502,240, on its floor (the adopters already seen), m / adopters seen 1.00, r 0.6997, t0 24.31, peak in 2024.3, RMSE 75,450 a year
-Germany household rooftop gompertz: m 3,998,999 (se 975,153), m / adopters seen 1.14, b 1e+04, c 0.3792 (b on a bound), peak in 2024.3, RMSE 79,855 a year
-Germany household rooftop two Bass waves: second launch 2017, m1 1,114,015 (p1 0.00259, q1 0.449), m2 2,595,299 (p2 0.000698, q2 1.04), RMSE 35,817 a year, 0.22 of the one-wave Bass sum of squares; BIC one wave 594.5, two waves 568.1 (launch year counted as a parameter)
+Germany household rooftop bass: m 3,502,240, on its floor (the adopters already seen), m / adopters seen 1, p 1e-07, q 0.644 (p on a bound), peak in 2024.3, RMSE 76,500 a year
+Germany household rooftop logistic: m 3,502,240, on its floor (the adopters already seen), m / adopters seen 1, r 0.7, t0 24.3, peak in 2024.3, RMSE 75,400 a year
+Germany household rooftop gompertz: m 4,000,000 (se 975,000), m / adopters seen 1.14, b 1e+04, c 0.379 (b on a bound), peak in 2024.3, RMSE 79,900 a year
+Germany household rooftop two Bass waves: second launch 2017, m1 1,110,000 (p1 0.00259, q1 0.449), m2 2,600,000 (p2 0.000698, q2 1.04), RMSE 35,800 a year, 0.22 of the one-wave Bass sum of squares; BIC one wave 594.5, two waves 568.1 (launch year counted as a parameter)
 Germany household rooftop two waves, second launch year by sum of squares: 2015 0.22, 2016 0.22, 2018 0.22, 2019 0.22
-US stable states residential bass: m 3,639,143 (se 369,700), m / adopters seen 1.38, p 0.0007912, q 0.2629, peak in 2022.0, RMSE 30,545 a year
-US stable states residential logistic: m 3,650,120 (se 376,027), m / adopters seen 1.39, r 0.2636, t0 22.02, peak in 2022.0, RMSE 30,545 a year
-US stable states residential gompertz: m 4,812,186 (se 737,124), m / adopters seen 1.83, b 17.22, c 0.1286, peak in 2022.1, RMSE 29,838 a year
-US stable states residential two Bass waves: second launch 2018, m1 1,302,078 (p1 3.33e-05, q1 0.588), m2 1,438,635 (p2 0.0141, q2 0.761), RMSE 12,497 a year, 0.17 of the one-wave Bass sum of squares; BIC one wave 546.8, two waves 513.3 (launch year counted as a parameter)
+US stable states residential bass: m 3,640,000 (se 370,000), m / adopters seen 1.38, p 0.000791, q 0.263, peak in 2022.0, RMSE 30,500 a year
+US stable states residential logistic: m 3,650,000 (se 376,000), m / adopters seen 1.39, r 0.264, t0 22, peak in 2022.0, RMSE 30,500 a year
+US stable states residential gompertz: m 4,810,000 (se 737,000), m / adopters seen 1.83, b 17.2, c 0.129, peak in 2022.1, RMSE 29,800 a year
+US stable states residential two Bass waves: second launch 2018, m1 1,300,000 (p1 3.33e-05, q1 0.588), m2 1,440,000 (p2 0.0141, q2 0.761), RMSE 12,500 a year, 0.17 of the one-wave Bass sum of squares; BIC one wave 546.8, two waves 513.3 (launch year counted as a parameter)
 US stable states residential two waves, second launch year by sum of squares: 2016 0.18, 2017 0.19, 2019 0.17, 2020 0.24
 
 == 5. The ceiling as the data arrive ==
 Germany household rooftop Bass with data to 2005: seen 106,904, m at the cap, p 4.5e-05, q 0.365
-Germany household rooftop Bass with data to 2006: seen 146,479, m 747,923 (5.11 x seen, 0.21 x installed by 2025), p 0.00731, q 0.361
-Germany household rooftop Bass with data to 2007: seen 191,973, m 430,661 (2.24 x seen, 0.12 x installed by 2025), p 0.0109, q 0.424
-Germany household rooftop Bass with data to 2008: seen 259,970, m 16,628,768 (63.96 x seen, 4.75 x installed by 2025), p 0.000425, q 0.265
+Germany household rooftop Bass with data to 2006: seen 146,479, m 748,000 (5.11 x seen, 0.214 x installed by 2025), p 0.00731, q 0.361
+Germany household rooftop Bass with data to 2007: seen 191,973, m 431,000 (2.24 x seen, 0.123 x installed by 2025), p 0.0109, q 0.424
+Germany household rooftop Bass with data to 2008: seen 259,970, m 16,600,000 (64 x seen, 4.75 x installed by 2025), p 0.000425, q 0.265
 Germany household rooftop Bass with data to 2009: seen 360,530, m at the cap, p 1.61e-05, q 0.295
 Germany household rooftop Bass with data to 2010: seen 498,109, m at the cap, p 1.05e-05, q 0.31
-Germany household rooftop Bass with data to 2011: seen 658,854, m 4,063,367 (6.17 x seen, 1.16 x installed by 2025), p 0.00122, q 0.33
-Germany household rooftop Bass with data to 2012: seen 774,103, m 1,058,139 (1.37 x seen, 0.30 x installed by 2025), p 0.00116, q 0.533
-Germany household rooftop Bass with data to 2013: seen 862,084, m 971,686 (1.13 x seen, 0.28 x installed by 2025), p 0.000819, q 0.583
-Germany household rooftop Bass with data to 2014: seen 914,931, m 940,817 (1.03 x seen, 0.27 x installed by 2025), p 0.000665, q 0.61
+Germany household rooftop Bass with data to 2011: seen 658,854, m 4,060,000 (6.17 x seen, 1.16 x installed by 2025), p 0.00122, q 0.33
+Germany household rooftop Bass with data to 2012: seen 774,103, m 1,060,000 (1.37 x seen, 0.302 x installed by 2025), p 0.00116, q 0.533
+Germany household rooftop Bass with data to 2013: seen 862,084, m 972,000 (1.13 x seen, 0.277 x installed by 2025), p 0.000819, q 0.583
+Germany household rooftop Bass with data to 2014: seen 914,931, m 941,000 (1.03 x seen, 0.269 x installed by 2025), p 0.000665, q 0.61
 Germany household rooftop Bass with data to 2015: seen 951,083, m 951,083, on its floor, 0.27 x installed by 2025, p 0.000708, q 0.603
 Germany household rooftop Bass with data to 2016: seen 990,485, m 990,485, on its floor, 0.28 x installed by 2025, p 0.000946, q 0.57
 Germany household rooftop Bass with data to 2017: seen 1,041,323, m 1,041,323, on its floor, 0.30 x installed by 2025, p 0.00138, q 0.527
 Germany household rooftop Bass with data to 2018: seen 1,096,251, m 1,096,251, on its floor, 0.31 x installed by 2025, p 0.00199, q 0.483
 Germany household rooftop Bass with data to 2019: seen 1,178,784, m 1,178,784, on its floor, 0.34 x installed by 2025, p 0.00331, q 0.418
-Germany household rooftop Bass with data to 2020: seen 1,328,158, m 1,497,577 (1.13 x seen, 0.43 x installed by 2025), p 0.00921, q 0.248
+Germany household rooftop Bass with data to 2020: seen 1,328,158, m 1,500,000 (1.13 x seen, 0.428 x installed by 2025), p 0.00921, q 0.248
 Germany household rooftop Bass with data to 2021: seen 1,517,945, m at the cap, p 1.98e-05, q 0.068
 Germany household rooftop Bass with data to 2022: seen 1,805,529, m at the cap, p 1.05e-05, q 0.103
-Germany household rooftop Bass with data to 2023: seen 2,514,900, m 32,650,156 (12.98 x seen, 9.32 x installed by 2025), p 1e-07 (on its floor), q 0.521
-Germany household rooftop Bass with data to 2024: seen 3,089,212, m 4,160,311 (1.35 x seen, 1.19 x installed by 2025), p 1e-07 (on its floor), q 0.629
+Germany household rooftop Bass with data to 2023: seen 2,514,900, m 32,700,000 (13 x seen, 9.32 x installed by 2025), p 1e-07 (on its floor), q 0.521
+Germany household rooftop Bass with data to 2024: seen 3,089,212, m 4,160,000 (1.35 x seen, 1.19 x installed by 2025), p 1e-07 (on its floor), q 0.629
 Germany household rooftop Bass with data to 2025: seen 3,502,240, m 3,502,240, on its floor, 1.00 x installed by 2025, p 1e-07 (on its floor), q 0.644
 Germany household rooftop: of 21 cut-offs (data to 2005 ... 2025), m at the cap 5, on its floor 6, inside 10; ceilings below the 3,502,240 units installed by 2025: 11 of the 15 bounded ones before 2025
 Germany household rooftop h=1 (16 cut-offs, last year seen 2009 to 2024): naive median APE 32%; bass median APE 61%, beats naive in 4 of 16; logistic median APE 61%, beats naive in 5 of 16; gompertz median APE 64%, beats naive in 2 of 16
 Germany household rooftop h=2 (15 cut-offs, last year seen 2009 to 2023): naive median APE 50%; bass median APE 84%, beats naive in 3 of 15; logistic median APE 84%, beats naive in 3 of 15; gompertz median APE 87%, beats naive in 3 of 15
 Germany household rooftop h=3 (14 cut-offs, last year seen 2009 to 2022): naive median APE 66%; bass median APE 95%, beats naive in 2 of 14; logistic median APE 95%, beats naive in 2 of 14; gompertz median APE 88%, beats naive in 1 of 14
-US stable states residential Bass with data to 2005: seen 14,306, m 22,047 (1.54 x seen, 0.01 x installed by 2025), p 0.0116, q 0.801
-US stable states residential Bass with data to 2006: seen 21,048, m 63,775 (3.03 x seen, 0.02 x installed by 2025), p 0.00844, q 0.477
+US stable states residential Bass with data to 2005: seen 14,306, m 22,000 (1.54 x seen, 0.00838 x installed by 2025), p 0.0116, q 0.801
+US stable states residential Bass with data to 2006: seen 21,048, m 63,800 (3.03 x seen, 0.0243 x installed by 2025), p 0.00844, q 0.477
 US stable states residential Bass with data to 2007: seen 31,248, m at the cap, p 2.19e-05, q 0.357
-US stable states residential Bass with data to 2008: seen 42,228, m 106,062 (2.51 x seen, 0.04 x installed by 2025), p 0.00486, q 0.457
+US stable states residential Bass with data to 2008: seen 42,228, m 106,000 (2.51 x seen, 0.0403 x installed by 2025), p 0.00486, q 0.457
 US stable states residential Bass with data to 2009: seen 61,735, m at the cap, p 1.13e-05, q 0.345
 US stable states residential Bass with data to 2010: seen 88,672, m at the cap, p 7.46e-06, q 0.352
 US stable states residential Bass with data to 2011: seen 125,975, m at the cap, p 5.48e-06, q 0.347
@@ -106,16 +106,16 @@ US stable states residential Bass with data to 2012: seen 178,950, m at the cap,
 US stable states residential Bass with data to 2013: seen 263,505, m at the cap, p 1.82e-06, q 0.381
 US stable states residential Bass with data to 2014: seen 385,637, m at the cap, p 1.19e-06, q 0.385
 US stable states residential Bass with data to 2015: seen 567,375, m at the cap, p 7.61e-07, q 0.389
-US stable states residential Bass with data to 2016: seen 767,007, m 1,706,443 (2.22 x seen, 0.65 x installed by 2025), p 6.36e-05, q 0.514
-US stable states residential Bass with data to 2017: seen 930,822, m 1,218,327 (1.31 x seen, 0.46 x installed by 2025), p 1.95e-05, q 0.631
-US stable states residential Bass with data to 2018: seen 1,098,861, m 1,393,653 (1.27 x seen, 0.53 x installed by 2025), p 4.84e-05, q 0.555
-US stable states residential Bass with data to 2019: seen 1,279,787, m 1,683,957 (1.32 x seen, 0.64 x installed by 2025), p 0.000144, q 0.461
-US stable states residential Bass with data to 2020: seen 1,457,764, m 1,935,166 (1.33 x seen, 0.74 x installed by 2025), p 0.000269, q 0.404
-US stable states residential Bass with data to 2021: seen 1,674,400, m 2,439,751 (1.46 x seen, 0.93 x installed by 2025), p 0.000564, q 0.329
-US stable states residential Bass with data to 2022: seen 1,966,830, m 3,957,198 (2.01 x seen, 1.50 x installed by 2025), p 0.000989, q 0.241
-US stable states residential Bass with data to 2023: seen 2,278,352, m 5,760,076 (2.53 x seen, 2.19 x installed by 2025), p 0.000985, q 0.207
-US stable states residential Bass with data to 2024: seen 2,465,009, m 3,981,825 (1.62 x seen, 1.51 x installed by 2025), p 0.000904, q 0.246
-US stable states residential Bass with data to 2025: seen 2,629,704, m 3,639,143 (1.38 x seen, 1.38 x installed by 2025), p 0.000791, q 0.263
+US stable states residential Bass with data to 2016: seen 767,007, m 1,710,000 (2.22 x seen, 0.649 x installed by 2025), p 6.36e-05, q 0.514
+US stable states residential Bass with data to 2017: seen 930,822, m 1,220,000 (1.31 x seen, 0.463 x installed by 2025), p 1.95e-05, q 0.631
+US stable states residential Bass with data to 2018: seen 1,098,861, m 1,390,000 (1.27 x seen, 0.53 x installed by 2025), p 4.84e-05, q 0.555
+US stable states residential Bass with data to 2019: seen 1,279,787, m 1,680,000 (1.32 x seen, 0.64 x installed by 2025), p 0.000144, q 0.461
+US stable states residential Bass with data to 2020: seen 1,457,764, m 1,940,000 (1.33 x seen, 0.736 x installed by 2025), p 0.000269, q 0.404
+US stable states residential Bass with data to 2021: seen 1,674,400, m 2,440,000 (1.46 x seen, 0.928 x installed by 2025), p 0.000564, q 0.329
+US stable states residential Bass with data to 2022: seen 1,966,830, m 3,960,000 (2.01 x seen, 1.5 x installed by 2025), p 0.000989, q 0.241
+US stable states residential Bass with data to 2023: seen 2,278,352, m 5,760,000 (2.53 x seen, 2.19 x installed by 2025), p 0.000985, q 0.207
+US stable states residential Bass with data to 2024: seen 2,465,009, m 3,980,000 (1.62 x seen, 1.51 x installed by 2025), p 0.000904, q 0.246
+US stable states residential Bass with data to 2025: seen 2,629,704, m 3,640,000 (1.38 x seen, 1.38 x installed by 2025), p 0.000791, q 0.263
 US stable states residential: of 21 cut-offs (data to 2005 ... 2025), m at the cap 8, on its floor 0, inside 13; ceilings below the 2,629,704 units installed by 2025: 9 of the 12 bounded ones before 2025
 US stable states residential h=1 (16 cut-offs, last year seen 2009 to 2024): naive median APE 24%; bass median APE 27%, beats naive in 7 of 16; logistic median APE 27%, beats naive in 7 of 16; gompertz median APE 17%, beats naive in 7 of 16
 US stable states residential h=2 (15 cut-offs, last year seen 2009 to 2023): naive median APE 39%; bass median APE 31%, beats naive in 8 of 15; logistic median APE 31%, beats naive in 8 of 15; gompertz median APE 26%, beats naive in 8 of 15
@@ -125,15 +125,15 @@ US stable states residential h=3 (14 cut-offs, last year seen 2009 to 2022): nai
 host-owned California systems with a price between 1 and 25 dollars a watt: 1,179,481
 median price, nominal dollars per watt DC: 2000 8.74, 2001 8.39, 2002 8.51, 2003 7.97, 2004 7.58, 2005 7.33, 2006 7.74, 2007 8.05, 2008 7.94, 2009 7.61, 2010 6.74, 2011 6.36, 2012 5.50, 2013 4.79, 2014 4.42, 2015 4.41, 2016 4.14, 2017 4.03, 2018 4.00, 2019 3.86, 2020 3.94, 2021 3.96, 2022 4.21, 2023 4.25, 2024 4.41, 2025 4.37
 systems behind each median: 2000 52, 2001 431, 2002 882, 2003 1,236, 2004 2,343, 2005 2,091, 2006 3,293, 2007 6,045, 2008 7,071, 2009 10,831, 2010 12,274, 2011 13,317, 2012 12,061, 2013 13,910, 2014 10,495, 2015 45,186, 2016 82,496, 2017 77,340, 2018 85,581, 2019 92,260, 2020 88,685, 2021 116,472, 2022 169,376, 2023 182,629, 2024 78,078, 2025 64,981
-California Bass: m 2,796,278, p 0.000821, q 0.261, RMSE 25,178
-California generalised Bass: m 2,782,071, p 0.000914, q 0.261, beta 0.49, RMSE 25,112, 0.99 of the Bass sum of squares
+California Bass: m 2,800,000, p 0.000821, q 0.261, RMSE 25,200
+California generalised Bass: m 2,780,000, p 0.000914, q 0.261, beta 0.49, RMSE 25,100, 0.99 of the Bass sum of squares
 price change 2000-2025: -50%; 2016-2017: -3%; 2023-2024: +4%
 
 == 7. A second product: plug-in units ==
 plug-in Bass with data 2019-2022: seen 82,891, m at the cap, p 1.16e-06, q 1.84
-plug-in Bass with data 2019-2023: seen 370,484, m 917,664 (2.48 x seen), p 8.51e-05, q 1.93
-plug-in Bass with data 2019-2024: seen 816,831, m 1,053,803 (1.29 x seen), p 9.66e-05, q 1.85
-plug-in Bass with data 2019-2025: seen 1,254,809, m 1,609,017 (1.28 x seen), p 0.000754, q 1.26
+plug-in Bass with data 2019-2023: seen 370,484, m 918,000 (2.48 x seen), p 8.51e-05, q 1.93
+plug-in Bass with data 2019-2024: seen 816,831, m 1,050,000 (1.29 x seen), p 9.66e-05, q 1.85
+plug-in Bass with data 2019-2025: seen 1,254,809, m 1,610,000 (1.28 x seen), p 0.000754, q 1.26
 
 == 8. Regions ==
 German Kreise: 397 regions with at least 1,000 units 2000-2025; m at the cap in 127, on its floor in 38, inside in 232, of which p on its floor (1e-7) in 231
