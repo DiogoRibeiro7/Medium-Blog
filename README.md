@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-330 top-level folders: 101 belong to 26 series, 131 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
+331 top-level folders: 101 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -353,6 +353,7 @@ Method studies on public and simulated data.
 - [`org-chart-agents/`](org-chart-agents/) — Org charts for language-model agents
 - [`org-chart-task-fit/`](org-chart-task-fit/) — What stays fixed when an agent organisation changes tasks
 - [`pinn-crossover-dimension/`](pinn-crossover-dimension/) — PINNs against classical ground-state solvers, one to eight dimensions
+- [`pioneer-follower-survival/`](pioneer-follower-survival/) — Pioneers, richer followers and who took the lead: competing risks on 81 market entries
 - [`post-cutoff-forecasting/`](post-cutoff-forecasting/) — Forecasting after the cutoff
 - [`prescribing-individuals/`](prescribing-individuals/) — Prescribing for a patient, not an age group
 - [`retrieval-stage-eval/`](retrieval-stage-eval/) — Retrieval measured on its own: BM25, dense, hybrid and reranked retrieval on five BEIR test sets
