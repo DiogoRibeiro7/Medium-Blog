@@ -30,7 +30,7 @@ Both reference rates are floored at zero.
 
 ## Data
 
-- **Euribor.** Eurostat's monthly averages (`irt_st_m`), downloaded by `fetch_data.py` and checked against a pinned SHA-256. Euribor is a benchmark of the European Money Markets Institute, so it is not committed.
+- **Euribor.** Eurostat's monthly averages (`irt_st_m`), retrieved or reused locally by `fetch_data.py` and checked against a pinned SHA-256. Euribor is a benchmark of the European Money Markets Institute, so it is not committed.
 - **Committed snapshot** in `data/`, taken from Eurostat on 19 November 2026:
   - euro yield curves (`irt_h_euryld_m` for 1999–2005, `irt_euryld_m` from September 2004), par and spot rates;
   - the euro-area HICP (`prc_hicp_minr`);
@@ -61,7 +61,7 @@ python mortgage_numbers.py > output.txt    # every number in the article
 python figures.py                          # figures/
 ```
 
-The [fixed-or-variable workflow](../.github/workflows/fixed-or-variable.yml) runs the tests, reproduces the numbers and draws the figures. It fails if `output.txt` changes. The Euribor input is still downloaded and checked against its pinned digest because it is not redistributed in the repository. Routine pull requests and main-branch pushes do not repeat the optional live snapshot comparison.
+The [fixed-or-variable workflow](../.github/workflows/fixed-or-variable.yml) runs the tests, reproduces the numbers and draws the figures. It fails if `output.txt` changes. The Euribor input is retrieved from Eurostat and checked against its original pinned digest because it is not redistributed in the repository. If the Statistics API is unavailable, the retrieval tries Eurostat's SDMX 2.1 API for the same series and cutoff. Both paths must reproduce the original SHA-256. An existing `data/raw/euribor.csv` can be reused offline if it matches that digest; a mismatch fails rather than silently replacing the input. If neither endpoint is available, a legally obtained, digest-matching local copy is required. Routine pull requests and main-branch pushes do not repeat the optional live snapshot comparison.
 
 To compare the archived snapshot with current Eurostat data, run `python fetch_data.py` separately in a clean checkout, or manually dispatch the workflow with `compare_live` enabled. This comparison does not overwrite the snapshot unless `--write` is explicitly supplied locally. Follow the [shared research data reuse policy](../docs/shared-research-data.md) before acquiring a new vintage.
 
