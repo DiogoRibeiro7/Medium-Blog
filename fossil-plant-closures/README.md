@@ -21,7 +21,7 @@ Sources are pinned by URL, size and SHA-256 in [`../data_sources/fossil-plant-cl
 - **United States.** EIA-860, Annual Electric Generator Report, every year from 2011 to 2025: the operable generators and the retired ones in each year's file. 2011 fixes each unit's fuel at the start of the window.
 - **Germany.** Bundesnetzagentur, Kraftwerksliste, 5 November 2026 (from the Marktstammdatenregister): every unit at a site of 10 MW or more, in operation, in a reserve, temporarily closed or finally closed since 2011, with the year of commissioning, the year of final closure and the legal route of closure.
 
-EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its list several times a year, so the 2025 and BNetzA pins will stop matching the live URLs. Snapshots in the data registry are the durable fix.
+EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its list several times a year, so those pins stop matching the live URLs. The EIA-860 file for 2025 and the power plant list are therefore read from the copies stored in the [data registry](https://github.com/DiogoRibeiro7/data) (datasets `eia-860-generators-2025-2026-12-08` and `bnetza-kraftwerksliste-2026-12-08`). The files for 2011 to 2024 come from the EIA archive.
 
 ## Units and events
 

@@ -25,7 +25,7 @@ Sources are pinned by URL, size and SHA-256 in [`../data_sources/wind-farm-agein
 - **United States.** EIA-923 (EIA-906/920 before 2008) net generation by plant, 2001–2025, and EIA-860 2025 generators, operable and retired.
 - **Weather, United States.** The simulated capacity factor of each plant from PNNL, v1.2.0, [doi:10.5281/zenodo.16414713](https://doi.org/10.5281/zenodo.16414713), CC0. It uses the plant's 2020 turbines and hub height, so it measures the weather alone.
 
-The Danish files are replaced by the agency every two months (the historical file once a year), and EIA moves the current year's files to its archive, so the pinned hashes will stop matching the live URLs. Snapshots in the data registry are the durable fix.
+The Danish files are replaced by the agency every two months (the historical file once a year), and EIA moves the current year's files to its archive, so the pinned hashes stop matching the live URLs. The three Danish files and the EIA-923 and EIA-860 files for 2025 are therefore read from the copies stored in the [data registry](https://github.com/DiogoRibeiro7/data) (datasets `ens-stamdataregister-vindkraftanlaeg-2026-12-08`, `eia-923-generation-2025-2026-12-08` and `eia-860-generators-2025-2026-12-08`). The EIA-923 files for 2001 to 2024 come from the EIA archive.
 
 ## Samples
 
