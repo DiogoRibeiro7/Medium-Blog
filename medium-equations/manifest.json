@@ -3866,5 +3866,39 @@
    "name": "eq05",
    "tex": "e_i = p_i\\bigl(\\gamma(\\mathrm{CLV}_i - d) - f\\bigr) - (1 - p_i)(d + f)"
   }
+ ],
+ "operations-and-decisions/mip-vs-heuristics-orlib": [
+  {
+   "name": "eq01",
+   "tex": "\\min \\sum_{j} c_j x_j \\quad \\text{subject to} \\quad \\sum_{j \\in J_i} x_j \\ge 1 \\ \\text{for every row } i, \\qquad x_j \\in \\{0, 1\\}"
+  },
+  {
+   "name": "eq02",
+   "tex": "\\min \\sum_i f_i y_i + \\sum_i \\sum_j c_{ij} x_{ij} \\quad \\text{subject to} \\quad \\sum_i x_{ij} = 1, \\quad x_{ij} \\le y_i, \\quad y_i \\in \\{0, 1\\}, \\quad x_{ij} \\ge 0"
+  },
+  {
+   "name": "eq03",
+   "tex": "\\min \\sum_i \\sum_j c_{ij} x_{ij} \\quad \\text{subject to} \\quad \\sum_i x_{ij} = 1 \\ \\text{for every job } j, \\quad \\sum_j a_{ij} x_{ij} \\le b_i \\ \\text{for every agent } i, \\quad x_{ij} \\in \\{0, 1\\}"
+  },
+  {
+   "name": "eq04",
+   "tex": "L(u) = \\sum_i u_i + \\sum_j \\min\\Big(0,\\ c_j - \\sum_{i\\,:\\,j \\in J_i} u_i\\Big) \\ \\le\\ z^{*} \\quad \\text{for every } u \\ge 0"
+  },
+  {
+   "name": "eq05",
+   "tex": "\\text{gap} = 100 \\times \\frac{z - z^{*}}{z^{*}}"
+  },
+  {
+   "name": "eq06",
+   "tex": "z_{\\text{greedy}} \\ \\le\\ H(d)\\, z_{\\text{LP}} \\ \\le\\ H(d)\\, z^{*}, \\qquad H(d) = 1 + \\frac{1}{2} + \\frac{1}{3} + \\cdots + \\frac{1}{d}"
+  },
+  {
+   "name": "eq07",
+   "tex": "\\frac{z - z^{*}}{z^{*}} \\ \\le\\ \\frac{z - z_{\\text{LB}}}{z_{\\text{LB}}} \\quad \\text{for every lower bound } z_{\\text{LB}} \\le z^{*}"
+  },
+  {
+   "name": "eq08",
+   "tex": "\\text{strong: } x_{ij} \\le y_i \\ \\text{for every } i, j \\qquad\\qquad \\text{weak: } \\sum_j x_{ij} \\le n\\, y_i \\ \\text{for every } i"
+  }
  ]
 }

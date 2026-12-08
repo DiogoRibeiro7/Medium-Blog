@@ -1,0 +1,235 @@
+HiGHS 1.16.1, one thread, node limit 2,000, optimality gap 0
+Lagrangian heuristic: 1000 subgradient iterations, a cover every fifth
+Gaps in % above the optimal or best known value; nodes are branch-and-bound nodes
+
+Set covering (55 instances)
+  instance   size                              best      greedy  improved  LP bound   MIP@root  MIP@100  MIP@1k  MIP@limit  bound@limit  proved  nodes  nodes-to-best
+  scp41      200 rows x 1000 columns               429.00      1.17      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp42      200 rows x 1000 columns               512.00      3.32      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp43      200 rows x 1000 columns               516.00      4.07      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp44      200 rows x 1000 columns               494.00      2.43      0.20      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp45      200 rows x 1000 columns               512.00      1.17      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp46      200 rows x 1000 columns               560.00      6.07      0.18      0.49       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp47      200 rows x 1000 columns               430.00      3.95      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp48      200 rows x 1000 columns               492.00      6.71      0.00      0.68       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp49      200 rows x 1000 columns               641.00      3.74      0.00      0.38       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp410     200 rows x 1000 columns               514.00      2.72      0.00      0.10       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp51      200 rows x 2000 columns               253.00      6.32      1.19      0.70       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp52      200 rows x 2000 columns               302.00      9.27      1.99      0.74       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp53      200 rows x 2000 columns               226.00      2.65      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp54      200 rows x 2000 columns               242.00      3.31      0.00      0.62       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp55      200 rows x 2000 columns               211.00      0.47      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp56      200 rows x 2000 columns               213.00      5.63      0.00      0.23       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp57      200 rows x 2000 columns               293.00      4.44      1.02      0.42       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp58      200 rows x 2000 columns               288.00      7.99      0.35      0.35       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp59      200 rows x 2000 columns               279.00      4.66      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scp510     200 rows x 2000 columns               265.00      4.53      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpa1      300 rows x 3000 columns               253.00      3.16      3.16      2.44       0.40      0.00     0.00       0.00         0.00     yes        9         8
+  scpa2      300 rows x 3000 columns               252.00      7.14      1.98      1.79       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpa3      300 rows x 3000 columns               232.00      5.60      1.72      1.72       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpa4      300 rows x 3000 columns               234.00      3.42      1.71      1.11       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpa5      300 rows x 3000 columns               236.00      4.66      0.42      0.47       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpb1      300 rows x 3000 columns                69.00      5.80      1.45      6.46       0.00      0.00     0.00       0.00         0.00     yes        7         0
+  scpb2      300 rows x 3000 columns                76.00      2.63      2.63      8.81       0.00      0.00     0.00       0.00         0.00     yes      312         0
+  scpb3      300 rows x 3000 columns                80.00      2.50      1.25      7.30       0.00      0.00     0.00       0.00         0.00     yes       19         0
+  scpb4      300 rows x 3000 columns                79.00      5.06      3.80      9.85       0.00      0.00     0.00       0.00         0.00     yes      415         0
+  scpb5      300 rows x 3000 columns                72.00      4.17      2.78      6.02       0.00      0.00     0.00       0.00         0.00     yes       11         0
+  scpc1      400 rows x 4000 columns               227.00      4.41      2.20      1.41       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpc2      400 rows x 4000 columns               219.00      2.28      1.37      2.81       0.00      0.00     0.00       0.00         0.00     yes        9         0
+  scpc3      400 rows x 4000 columns               243.00      6.17      3.29      3.46       0.00      0.00     0.00       0.00         0.00     yes       96         0
+  scpc4      400 rows x 4000 columns               219.00      8.22      3.20      2.35       0.00      0.00     0.00       0.00         0.00     yes        7         0
+  scpc5      400 rows x 4000 columns               215.00      1.86      1.86      1.56       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  scpnre1    500 rows x 5000 columns                29.00      3.45      3.45     26.28       0.00      0.00     0.00       0.00        17.24      no     2000         0
+  scpnre2    500 rows x 5000 columns                30.00      6.67      6.67     25.47       3.33      3.33     0.00       0.00        20.00      no     2000       606
+  scpnre3    500 rows x 5000 columns                27.00     14.81     11.11     24.13       0.00      0.00     0.00       0.00        14.81      no     2000         0
+  scpnre4    500 rows x 5000 columns                28.00     14.29      7.14     23.74       0.00      0.00     0.00       0.00        14.29      no     2000         0
+  scpnre5    500 rows x 5000 columns                28.00     10.71      3.57     23.85       0.00      0.00     0.00       0.00        14.29      no     2000         0
+  scpnrf1    500 rows x 5000 columns                14.00     14.29      0.00     37.18       0.00      0.00     0.00       0.00        21.43      no     2000         0
+  scpnrf2    500 rows x 5000 columns                15.00      6.67      6.67     33.38       0.00      0.00     0.00       0.00        20.00      no     2000         0
+  scpnrf3    500 rows x 5000 columns                14.00     21.43     14.29     32.20       0.00      0.00     0.00       0.00        14.29      no     2000         0
+  scpnrf4    500 rows x 5000 columns                14.00     21.43      7.14     39.49       0.00      0.00     0.00       0.00        28.57      no     2000         0
+  scpnrf5    500 rows x 5000 columns                13.00     15.38     15.38     39.73       7.69      7.69     7.69       0.00        23.08      no     2000      1398
+  scpnrg1    1000 rows x 10000 columns             176.00      7.39      7.39      9.16       0.00      0.00     0.00       0.00         7.95      no     2000         0
+  scpnrg2    1000 rows x 10000 columns             154.00      4.55      4.55      7.74       0.65      0.65     0.00       0.00         6.49      no     2000       404
+  scpnrg3    1000 rows x 10000 columns             166.00      9.04      8.43     10.68       0.60      0.60     0.60       0.00         9.64      no     2000      1305
+  scpnrg4    1000 rows x 10000 columns             168.00      7.74      7.74     11.34       0.00      0.00     0.00       0.00        10.12      no     2000         0
+  scpnrg5    1000 rows x 10000 columns             168.00      7.74      6.55     11.77       0.00      0.00     0.00       0.00        10.71      no     2000         0
+  scpnrh1    1000 rows x 10000 columns              63.00      9.52      7.94     23.61       1.59      1.59     0.00       0.00        20.63      no     2000       604
+  scpnrh2    1000 rows x 10000 columns              63.00     15.87     11.11     22.80       1.59      1.59     0.00       0.00        20.63      no     2000       103
+  scpnrh3    1000 rows x 10000 columns              59.00      6.78      6.78     23.39       0.00      0.00     0.00       0.00        20.34      no     2000         0
+  scpnrh4    1000 rows x 10000 columns              58.00     15.52     10.34     24.07       0.00      0.00     0.00       0.00        20.69      no     2000         0
+  scpnrh5    1000 rows x 10000 columns              55.00     10.91      7.27     22.96       0.00      0.00     0.00       0.00        20.00      no     2000         0
+  by set: mean gap % of greedy, improved, MIP at root, at 1,000 nodes and at the limit,
+  LP bound below best (%), instances proved optimal, median nodes when proved
+    4     greedy 3.54  improved 0.04  MIP root 0.00  1k 0.00  limit 0.00  LP 0.16  proved 10/10  median nodes 1
+    5     greedy 4.93  improved 0.45  MIP root 0.00  1k 0.00  limit 0.00  LP 0.31  proved 10/10  median nodes 1
+    A     greedy 4.80  improved 1.80  MIP root 0.08  1k 0.00  limit 0.00  LP 1.51  proved 5/5  median nodes 1
+    B     greedy 4.03  improved 2.38  MIP root 0.00  1k 0.00  limit 0.00  LP 7.69  proved 5/5  median nodes 19
+    C     greedy 4.59  improved 2.38  MIP root 0.00  1k 0.00  limit 0.00  LP 2.32  proved 5/5  median nodes 7
+    NRE   greedy 9.99  improved 6.39  MIP root 0.67  1k 0.00  limit 0.00  LP 24.69  proved 0/5  median nodes -
+    NRF   greedy 15.84  improved 8.70  MIP root 1.54  1k 1.54  limit 0.00  LP 36.39  proved 0/5  median nodes -
+    NRG   greedy 7.29  improved 6.93  MIP root 0.25  1k 0.12  limit 0.00  LP 10.14  proved 0/5  median nodes -
+    NRH   greedy 11.72  improved 8.69  MIP root 0.63  1k 0.00  limit 0.00  LP 23.37  proved 0/5  median nodes -
+
+Facility location (15 instances)
+  instance   size                              best      greedy  improved  LP bound   MIP@root  MIP@100  MIP@1k  MIP@limit  bound@limit  proved  nodes  nodes-to-best
+  cap71      16 facilities x 50 customers       932615.75      0.00      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap72      16 facilities x 50 customers       977799.40      0.38      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap73      16 facilities x 50 customers      1010641.45      0.18      0.18      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap74      16 facilities x 50 customers      1034976.97      0.00      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap101     25 facilities x 50 customers       796648.44      0.11      0.11      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap102     25 facilities x 50 customers       854704.20      0.15      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap103     25 facilities x 50 customers       893782.11      0.14      0.14      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap104     25 facilities x 50 customers       928941.75      0.00      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap131     50 facilities x 50 customers       793439.56      0.11      0.11      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap132     50 facilities x 50 customers       851495.32      0.15      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap133     50 facilities x 50 customers       893076.71      0.11      0.11      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  cap134     50 facilities x 50 customers       928941.75      0.00      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  capa       100 facilities x 1000 customers   17156454.48      4.35      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  capb       100 facilities x 1000 customers   12979071.58      1.18      0.79      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  capc       100 facilities x 1000 customers   11505594.33      3.84      0.40      0.05       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  by set: mean gap % of greedy, improved, MIP at root, at 1,000 nodes and at the limit,
+  LP bound below best (%), instances proved optimal, median nodes when proved
+    VII   greedy 0.14  improved 0.05  MIP root 0.00  1k 0.00  limit 0.00  LP 0.00  proved 4/4  median nodes 1
+    X     greedy 0.10  improved 0.06  MIP root 0.00  1k 0.00  limit 0.00  LP 0.00  proved 4/4  median nodes 1
+    XIII  greedy 0.09  improved 0.06  MIP root 0.00  1k 0.00  limit 0.00  LP 0.00  proved 4/4  median nodes 1
+    ABC   greedy 3.12  improved 0.40  MIP root 0.00  1k 0.00  limit 0.00  LP 0.02  proved 3/3  median nodes 1
+
+Generalised assignment (24 instances)
+  instance   size                              best      greedy  improved  LP bound   MIP@root  MIP@100  MIP@1k  MIP@limit  bound@limit  proved  nodes  nodes-to-best
+  a05100     5 agents x 100 jobs                  1698.00      0.00      0.00      0.02       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  a05200     5 agents x 200 jobs                  3235.00      0.00      0.00      0.01       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  a10100     10 agents x 100 jobs                 1360.00      0.00      0.00      0.11       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  a10200     10 agents x 200 jobs                 2623.00      0.00      0.00      0.00       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  a20100     20 agents x 100 jobs                 1158.00      0.00      0.00      0.08       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  a20200     20 agents x 200 jobs                 2339.00      0.04      0.04      0.07       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  b05100     5 agents x 100 jobs                  1843.00      3.58      1.57      0.63       0.00      0.00     0.00       0.00         0.00     yes      204         0
+  b05200     5 agents x 200 jobs                  3552.00      7.38      1.89      0.13       0.00      0.00     0.00       0.00         0.00     yes      599         0
+  b10100     10 agents x 100 jobs                 1407.00      8.60      2.27      0.45       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  b10200     10 agents x 200 jobs                 2827.00      9.90      3.43      0.42       0.00      0.00     0.00       0.00         0.00     yes      323         0
+  b20100     20 agents x 100 jobs                 1166.00      8.15      6.00      0.93       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  b20200     20 agents x 200 jobs                 2339.00      4.06      1.71      0.34       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  c05100     5 agents x 100 jobs                  1931.00      5.96      2.43      0.36       0.00      0.00     0.00       0.00         0.00     yes       11         0
+  c05200     5 agents x 200 jobs                  3456.00      5.90      0.81      0.15       0.00      0.00     0.00       0.00         0.00     yes      113         0
+  c10100     10 agents x 100 jobs                 1402.00      9.42      3.28      1.07       0.07      0.07     0.00       0.00         0.00     yes      236       229
+  c10200     10 agents x 200 jobs                 2806.00      6.59      2.78      0.38       0.04      0.04     0.04       0.00         0.00     yes     1263      1252
+  c20100     20 agents x 100 jobs                 1243.00      9.65      4.75      1.93       0.00      0.00     0.00       0.00         0.00     yes        1         0
+  c20200     20 agents x 200 jobs                 2391.00     11.38      5.48      0.59       0.04      0.04     0.00       0.00         0.00     yes      510       392
+  d05100     5 agents x 100 jobs                  6353.00      9.55      4.82      0.12       0.13      0.13     0.05       0.05         0.06      no     2000         -
+  d05200     5 agents x 200 jobs                 12742.00      8.33      6.21      0.05       0.09      0.09     0.06       0.06         0.02      no     2000         -
+  d10100     10 agents x 100 jobs                 6348.00      8.60      7.09      0.39       0.72      0.72     0.54       0.32         0.20      no     2000         -
+  d10200     10 agents x 200 jobs                12432.00     10.01      7.52      0.11       0.39      0.27     0.15       0.15         0.07      no     2000         -
+  d20100     20 agents x 100 jobs                 6190.00     11.49      7.32      0.77       1.58      1.58     1.21       0.52         0.39      no     2000         -
+  d20200     20 agents x 200 jobs                12241.00     12.70      7.59      0.19       0.90      0.90     0.90       0.86         0.12      no     2000         -
+  by set: mean gap % of greedy, improved, MIP at root, at 1,000 nodes and at the limit,
+  LP bound below best (%), instances proved optimal, median nodes when proved
+    A     greedy 0.01  improved 0.01  MIP root 0.00  1k 0.00  limit 0.00  LP 0.05  proved 6/6  median nodes 1
+    B     greedy 6.95  improved 2.81  MIP root 0.00  1k 0.00  limit 0.00  LP 0.48  proved 6/6  median nodes 102
+    C     greedy 8.15  improved 3.26  MIP root 0.02  1k 0.01  limit 0.00  LP 0.75  proved 6/6  median nodes 174
+    D     greedy 10.12  improved 6.76  MIP root 0.64  1k 0.48  limit 0.33  LP 0.27  proved 0/6  median nodes -
+
+Solver against heuristics, instances where the solver's solution is at least as good
+  set covering            root >= greedy 55/55  root >= improved 55/55  (strictly better 40)  best value found: greedy 0, improved 15, solver 55  proved 35/55 (26 at the root)
+  facility location       root >= greedy 15/15  root >= improved 15/15  (strictly better 7)  best value found: greedy 4, improved 8, solver 15  proved 15/15 (15 at the root)
+  generalised assignment  root >= greedy 24/24  root >= improved 24/24  (strictly better 19)  best value found: greedy 5, improved 5, solver 18  proved 18/24 (10 at the root)
+
+Set covering bounds: Lagrangian against LP relaxation, % below best
+  scp41     LP 0.00  Lagrangian 0.21
+  scp42     LP 0.00  Lagrangian 0.19
+  scp43     LP 0.00  Lagrangian 0.09
+  scp44     LP 0.00  Lagrangian 0.01
+  scp45     LP 0.00  Lagrangian 0.18
+  scp46     LP 0.49  Lagrangian 0.51
+  scp47     LP 0.00  Lagrangian 0.21
+  scp48     LP 0.68  Lagrangian 0.69
+  scp49     LP 0.38  Lagrangian 0.42
+  scp410    LP 0.10  Lagrangian 0.19
+  scp51     LP 0.70  Lagrangian 0.73
+  scp52     LP 0.74  Lagrangian 0.79
+  scp53     LP 0.00  Lagrangian 0.40
+  scp54     LP 0.62  Lagrangian 0.63
+  scp55     LP 0.00  Lagrangian 0.35
+  scp56     LP 0.23  Lagrangian 0.42
+  scp57     LP 0.42  Lagrangian 0.44
+  scp58     LP 0.35  Lagrangian 0.37
+  scp59     LP 0.00  Lagrangian 0.35
+  scp510    LP 0.00  Lagrangian 0.37
+  scpa1     LP 2.44  Lagrangian 2.52
+  scpa2     LP 1.79  Lagrangian 1.87
+  scpa3     LP 1.72  Lagrangian 1.79
+  scpa4     LP 1.11  Lagrangian 1.22
+  scpa5     LP 0.47  Lagrangian 0.49
+  scpb1     LP 6.46  Lagrangian 6.66
+  scpb2     LP 8.81  Lagrangian 8.93
+  scpb3     LP 7.30  Lagrangian 7.40
+  scpb4     LP 9.85  Lagrangian 9.99
+  scpb5     LP 6.02  Lagrangian 6.12
+  scpc1     LP 1.41  Lagrangian 1.46
+  scpc2     LP 2.81  Lagrangian 2.91
+  scpc3     LP 3.46  Lagrangian 3.53
+  scpc4     LP 2.35  Lagrangian 2.45
+  scpc5     LP 1.56  Lagrangian 1.64
+  scpnre1   LP 26.28  Lagrangian 26.98
+  scpnre2   LP 25.47  Lagrangian 26.34
+  scpnre3   LP 24.13  Lagrangian 24.70
+  scpnre4   LP 23.74  Lagrangian 24.37
+  scpnre5   LP 23.85  Lagrangian 24.60
+  scpnrf1   LP 37.18  Lagrangian 38.30
+  scpnrf2   LP 33.38  Lagrangian 35.54
+  scpnrf3   LP 32.20  Lagrangian 35.10
+  scpnrf4   LP 39.49  Lagrangian 41.33
+  scpnrf5   LP 39.73  Lagrangian 41.54
+  scpnrg1   LP 9.16  Lagrangian 9.36
+  scpnrg2   LP 7.74  Lagrangian 7.89
+  scpnrg3   LP 10.68  Lagrangian 10.97
+  scpnrg4   LP 11.34  Lagrangian 11.57
+  scpnrg5   LP 11.77  Lagrangian 12.05
+  scpnrh1   LP 23.61  Lagrangian 24.36
+  scpnrh2   LP 22.80  Lagrangian 23.57
+  scpnrh3   LP 23.39  Lagrangian 23.89
+  scpnrh4   LP 24.07  Lagrangian 24.61
+  scpnrh5   LP 22.96  Lagrangian 23.42
+
+Instance structure
+  Set covering by set: density (% of row-column pairs covered), cost range, largest column
+  (rows covered, d) and Chvatal's factor H(d), largest greedy cost over the LP bound and over best
+    4     density   2.0  costs 1-100  d 10-12  H(d) 2.93-3.10  greedy/LP 1.074  greedy/best 1.067
+    5     density   2.0  costs 1-100  d 10-13  H(d) 2.93-3.18  greedy/LP 1.101  greedy/best 1.093
+    A     density   2.0  costs 1-100  d 16-17  H(d) 3.38-3.44  greedy/LP 1.091  greedy/best 1.071
+    B     density   5.0  costs 1-100  d 29-29  H(d) 3.96-3.96  greedy/LP 1.165  greedy/best 1.058
+    C     density   2.0  costs 1-100  d 18-21  H(d) 3.50-3.65  greedy/LP 1.108  greedy/best 1.082
+    NRE   density  10.0  costs 1-100  d 72-73  H(d) 4.86-4.87  greedy/LP 1.513  greedy/best 1.148
+    NRF   density  20.0  costs 1-100  d 132-132  H(d) 5.46-5.46  greedy/LP 2.007  greedy/best 1.214
+    NRG   density   2.0  costs 1-100  d 40-41  H(d) 4.28-4.30  greedy/LP 1.221  greedy/best 1.090
+    NRH   density   5.0  costs 1-100  d 74-74  H(d) 4.89-4.89  greedy/LP 1.521  greedy/best 1.159
+  Facility location: facilities open in the optimum, after greedy ADD and after local search,
+  and fixed costs as % of the optimal total
+    cap71     optimum  11  greedy  11  local search  11  fixed share   8.0
+    cap72     optimum   9  greedy  10  local search   9  fixed share  10.2
+    cap73     optimum   5  greedy   4  local search   4  fixed share   6.9
+    cap74     optimum   4  greedy   4  local search   4  fixed share   7.2
+    cap101    optimum  15  greedy  14  local search  14  fixed share  13.2
+    cap102    optimum  11  greedy  11  local search  11  fixed share  14.6
+    cap103    optimum   8  greedy   6  local search   6  fixed share  13.7
+    cap104    optimum   4  greedy   4  local search   4  fixed share   8.1
+    cap131    optimum  15  greedy  14  local search  14  fixed share  13.2
+    cap132    optimum  11  greedy  11  local search  11  fixed share  14.7
+    cap133    optimum   8  greedy   7  local search   7  fixed share  13.7
+    cap134    optimum   4  greedy   4  local search   4  fixed share   8.1
+    capa      optimum   4  greedy   5  local search   4  fixed share  34.0
+    capb      optimum   7  greedy   7  local search   7  fixed share  31.6
+    capc      optimum   9  greedy  10  local search  10  fixed share  35.1
+  Generalised assignment by type: total capacity over the total load if every job went to its
+  lightest agent and to an average agent, correlation of cost with resource use (mean over
+  instances), and published values proven optimal (lower bound equal to the best known value)
+    A     capacity/lightest  2.88  capacity/average  1.25  corr(cost, use) -0.02  proven 6/6
+    B     capacity/lightest  1.93  capacity/average  0.83  corr(cost, use) +0.01  proven 6/6
+    C     capacity/lightest  1.84  capacity/average  0.80  corr(cost, use) -0.01  proven 6/6
+    D     capacity/lightest  4.90  capacity/average  0.80  corr(cost, use) -0.98  proven 2/6
+  Type D: published lower bound and best known value, the solver's bound and solution at the limit
+    d05100    published     6353 to     6353  solver     6349.0 to     6356
+    d05200    published    12742 to    12742  solver    12739.0 to    12750
+    d10100    published     6345 to     6348  solver     6335.0 to     6368
+    d10200    published    12426 to    12432  solver    12423.0 to    12451
+    d20100    published     6177 to     6190  solver     6166.0 to     6222
+    d20200    published    12230 to    12241  solver    12226.0 to    12346

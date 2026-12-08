@@ -1,0 +1,66 @@
+name: Reproduce mip-vs-heuristics-orlib
+
+on:
+  pull_request:
+    paths:
+      - 'mip-vs-heuristics-orlib/**'
+      - 'data_sources/mip-vs-heuristics-orlib.json'
+      - '.github/workflows/mip-vs-heuristics-orlib.yml'
+  workflow_dispatch:
+
+# The full rerun runs on the pull request only: the merged folder is the one the pull request tested, so a second
+# run on main would repeat it. Run it by hand to recheck main. A new push to the pull request cancels the run of the
+# older commit.
+concurrency:
+  group: mip-vs-heuristics-orlib-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: mip-vs-heuristics-orlib
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: mip-vs-heuristics-orlib/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the parsers, the heuristics and the solver against enumeration on small instances
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the study and compare with the committed output
+        run: |
+          python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
+          if ! python check_output.py output.txt "$RUNNER_TEMP/output.txt"; then
+            diff -u output.txt "$RUNNER_TEMP/output.txt" || true
+            echo "::error file=mip-vs-heuristics-orlib/output.txt::rerun output differs from the committed output.txt beyond rounding"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_gaps fig2_anytime fig3_lp_gap; do
+            test -s "figures/$f.png"
+          done
