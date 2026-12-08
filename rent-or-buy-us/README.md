@@ -26,7 +26,7 @@ python rentbuy_numbers.py > output.txt   # every number in the article; about a 
 python figures.py                        # figures/fig1-fig3
 ```
 
-CI reruns everything and fails if `output.txt` changes.
+Routine CI verifies all 30 canonical registry inputs, runs lint, the nine method tests and the shared resolver tests without contacting the external financial providers. Full numerical reproduction is a separate, explicit mode of the same workflow: select **Run workflow**, enable `reproduce_external`, and run it. That mode still verifies all four external input pins, compares the complete output with `output.txt` and checks every figure. It fails on missing, unavailable or changed inputs; no result is reported as fully reproduced when that mode is not run. External retrieval in hosted CI is bounded to 20 minutes. To run the full reproduction locally, use the commands above, or omit `--fetch-external` when the exact external files are already available locally.
 
 ## Model (`rentbuy_core.py`)
 

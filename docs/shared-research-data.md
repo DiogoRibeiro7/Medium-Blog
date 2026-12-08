@@ -194,3 +194,9 @@ No external source is an implicit fallback for a canonical failure.
 A missing or revised external source can still block reproduction;
 do not change pins or redistribute restricted material to bypass this.
 Historical R2 coverage remains unverified.
+
+The `rent-or-buy-us` workflow uses routine canonical-only validation and
+explicit full reproduction via the `reproduce_external` workflow input.
+This prevents a live FRED or archive outage from blocking unrelated routine
+checks. Full reproduction still fails closed, retains its exact output
+comparison and figure checks, and requires the original external pins.

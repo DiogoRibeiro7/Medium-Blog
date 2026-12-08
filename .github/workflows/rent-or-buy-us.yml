@@ -28,6 +28,12 @@ on:
       - 'data_sources/damodaran-historical-returns.json'
       - '.github/workflows/rent-or-buy-us.yml'
   workflow_dispatch:
+    inputs:
+      reproduce_external:
+        description: 'Retrieve pinned external files and perform full numerical reproduction'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -75,12 +81,27 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/.dpl-runtime/python/src
         run: python -m unittest discover -s ../scripts/research_data_tests -v
 
-      - name: Resolve canonical snapshots and explicitly retrieve pinned external inputs
+      - name: Verify all canonical registry inputs
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python ../scripts/research_data.py rent-or-buy-us --backend registry
+
+      - name: Report routine validation scope
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.reproduce_external }}
+        run: |
+          echo '### Routine validation: canonical inputs and methods' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Lint, unit tests, shared resolver tests and all 30 canonical files verified.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Full numerical reproduction and figure generation require manual dispatch with reproduce_external enabled.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify and retrieve pinned external inputs (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduce_external }}
+        timeout-minutes: 20
         env:
           PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
         run: python fetch.py --backend registry --fetch-external
 
-      - name: Rerun the analysis and compare with the committed output
+      - name: Rerun the analysis and compare with the committed output (full reproduction)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduce_external }}
         run: |
           python rentbuy_numbers.py > "$RUNNER_TEMP/output.txt"
           if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
@@ -89,7 +110,8 @@ jobs:
             exit 1
           fi
 
-      - name: Check every figure is drawn
+      - name: Check every figure is drawn (full reproduction)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduce_external }}
         run: |
           python figures.py
           for f in fig1_us_by_purchase_year fig2_metros_by_purchase_year fig3_when_saving_decides; do
