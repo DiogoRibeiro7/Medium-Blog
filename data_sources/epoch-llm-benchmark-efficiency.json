@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "epoch-llm-benchmark-efficiency",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "2e89661924398d20b3f161d955cebc589f7feda9",
+  "record": "external/epoch-llm-benchmark-efficiency/metadata.yaml",
+  "folder": "second-mover-cost",
+  "target": "second-mover-cost/data/epoch",
+  "supply": "download from the pinned upstream commit at each run; the bytes are not stored in the registry or here",
+  "retrieved": "2026-12-08",
+  "files": [
+    {
+      "path": "data/aa_data_with_math5.csv",
+      "url": "https://raw.githubusercontent.com/epoch-research/llm-benchmark-efficiency/34b923314338360d1b1bbed6ec30d9299e54fdae/data/aa_data_with_math5.csv",
+      "bytes": 2784,
+      "sha256": "323cda04c6711662f24ce11a12a3b26c4529df12da701f35765e68f0bc608899",
+      "source_updated": "2025-03-13T11:32:35-0700"
+    },
+    {
+      "path": "data/epoch_ai_price_data_not_in_aa_with_benchmarks.csv",
+      "url": "https://raw.githubusercontent.com/epoch-research/llm-benchmark-efficiency/34b923314338360d1b1bbed6ec30d9299e54fdae/data/epoch_ai_price_data_not_in_aa_with_benchmarks.csv",
+      "bytes": 1855,
+      "sha256": "e3164f4ec72f8ec7a995c998251729b8e4f4630ec989197f7559d26ca9771f76",
+      "source_updated": "2025-03-13T11:32:35-0700"
+    }
+  ],
+  "consumers": [
+    "second-mover-cost/fetch.py",
+    "second-mover-cost/panel.py"
+  ]
+}

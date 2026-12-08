@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-327 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
+329 top-level folders: 100 belong to 26 series, 131 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -356,6 +356,7 @@ Method studies on public and simulated data.
 - [`prescribing-individuals/`](prescribing-individuals/) — Prescribing for a patient, not an age group
 - [`retrieval-stage-eval/`](retrieval-stage-eval/) — Retrieval measured on its own: BM25, dense, hybrid and reranked retrieval on five BEIR test sets
 - [`second-count-prediction/`](second-count-prediction/) — Does the agreement of two counts predict the smallest loss they can catch?
+- [`second-mover-cost/`](second-mover-cost/) — The second model at a capability level: Kaplan-Meier on frontier records and AI prices
 - [`statistical-evidence-and-decisions/`](statistical-evidence-and-decisions/) — Statistical evidence and decisions
 - [`synthetic-data-evaluation/`](synthetic-data-evaluation/) — Evaluating synthetic tabular data: fidelity, utility, privacy and valid inference
 - [`tenure-by-age-at-hire/`](tenure-by-age-at-hire/) — How long new hires stay, by age at hire
@@ -517,6 +518,7 @@ Add these folders to `projects.yml`.
 - [`simulated-annealing-feature-selection/`](simulated-annealing-feature-selection/) — Simulated annealing for feature selection, tested against stepwise selection and the lasso on rows it never saw
 - [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`spending-line-multipliers/`](spending-line-multipliers/) — Spending-line multipliers: wages, pensions and the other lines
+- [`star-subgroup-multiplicity/`](star-subgroup-multiplicity/) — Subgroup analysis in the Tennessee STAR experiment: Holm, Benjamini–Hochberg, empirical Bayes and a relabelling null
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis

@@ -1,0 +1,72 @@
+name: Reproduce second-mover-cost
+
+on:
+  pull_request:
+    paths:
+      - 'second-mover-cost/**'
+      - 'data_sources/epoch-llm-benchmark-efficiency.json'
+      - 'data_sources/frontier-model-price-anchors-2026-12-08.json'
+      - '.github/workflows/second-mover-cost.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'second-mover-cost/**'
+      - 'data_sources/epoch-llm-benchmark-efficiency.json'
+      - 'data_sources/frontier-model-price-anchors-2026-12-08.json'
+      - '.github/workflows/second-mover-cost.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: second-mover-cost
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: second-mover-cost/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the methods
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch the pinned input files
+        # Every file is read from a registry snapshot or an upstream repository at a fixed commit, so the bytes cannot change.
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        # About four minutes: 500 model-bootstrap replicates, twice.
+        run: |
+          python analysis.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=second-mover-cost/output.txt::output of analysis.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_records_and_staircase fig2_kaplan_meier fig3_follower_discount fig4_who_follows fig5_google_pairs fig6_compute_gap; do
+            test -s "publication_figures/$f.png"
+          done
