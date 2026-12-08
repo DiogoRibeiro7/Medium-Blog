@@ -1,0 +1,92 @@
+
+== Data
+EIA state emissions: 1990-2024, 52 geographies
+US donor states: 33 (AL, AR, AZ, CO, FL, GA, IA, IL, IN, KS, KY, LA, MI, MN, MO, MS, MT, NC, ND, NE, NM, NV, OH, OK, OR, SC, SD, TN, TX, UT, WI, WV, WY)
+US states dropped for emitting under 1.0 Mt a year before 2009: ID
+RGGI-9 power-sector CO2, Mt: 1990 156, 2005 158, 2008 130, 2012 96.1, 2024 72.7
+RGGI-9 change: 2005-2008 -18.1%, 2008-2012 -25.9%, 2008-2024 -44%
+Donor states' total change: 2005-2008 -1.17%, 2008-2012 -12.1%, 2008-2024 -38.2%
+Share of the RGGI-9 pre-period emissions by state: NY 39.5%, MD 20.7%, MA 17.7%, CT 7.48%, DE 4.91%, ME 4.12%, NH 3.83%, RI 1.79%, VT 0.0226%
+UK CO2 from 1.A.1.a (DESNZ), Mt: 1990 203, 2000 158, 2012 158, 2013 147, 2016 81.6, 2020 48.9, 2024 37
+European donors: 26 (AT, BE, BG, CY, CZ, DE, DK, EE, EL, ES, FI, FR, HR, HU, IE, IT, LT, LV, MT, NL, PL, PT, RO, SE, SI, SK), dropped as too small: LU, NO
+Donors' total, Mt: 2012 1060, 2016 932, 2020 642; change 2012-2016 -12%, UK -48.3%
+
+== United States: two-way fixed effects, eight RGGI states (without Vermont) and the donor states
+Observations 1435, states 41, treated states 8
+TWFE coefficient -0.369 log points (-30.9%), cluster-robust SE 0.128, 95% interval -46.2% to -11.2%
+Weighted by pre-period emissions: -0.441 (-35.6%), SE 0.0606
+Randomization inference, 2000 random sets of 8 states (seed 20090101): share with |coefficient| >= observed 0.0005, 2.5-97.5 percentiles -0.223 to 0.206
+Event study (reference 2008, ends binned at -10 and +10), coefficient (SE):
+  e-10 0.225 (0.083), e-9 0.109 (0.075), e-8 0.141 (0.093), e-7 0.148 (0.1), e-6 0.151 (0.061), e-5 0.111 (0.071), e-4 0.151 (0.05), e-3 0.0538 (0.041), e-2 0.0754 (0.022), e+0 -0.0859 (0.053), e+1 -0.0885 (0.055), e+2 -0.123 (0.072), e+3 -0.121 (0.074), e+4 -0.211 (0.074), e+5 -0.25 (0.069), e+6 -0.187 (0.084), e+7 -0.224 (0.11), e+8 -0.329 (0.14), e+9 -0.293 (0.15), e+10 -0.219 (0.18)
+Mean of the coefficients from -8 to -2: 0.119; from 0 to +2: -0.0992; from +8 to +10: -0.28
+
+== United States: the RGGI-9 aggregate against the donor states, three weightings (post-period 2009-2024)
+DiD: effect -0.45 log points (-36.2%), pre-period RMSPE 0.123, post-period RMSPE 0.456
+  by period: 2009-2011 -30%, 2012-2014 -37%, 2015-2017 -38.9%, 2018-2020 -41.4%, 2021-2024 -33.9%
+SC: effect -0.35 log points (-29.5%), pre-period RMSPE 0.0587, post-period RMSPE 0.36
+  weights: MI 0.79, NV 0.17, MT 0.038; donors with weight above 0.01: 3
+  by period: 2009-2011 -20.2%, 2012-2014 -26.7%, 2015-2017 -31.2%, 2018-2020 -36.8%, 2021-2024 -31.1%
+SDID: effect -0.271 log points (-23.7%), pre-period RMSPE 0.0702, post-period RMSPE 0.373
+  weights: MI 0.13, NV 0.12, ND 0.099, WY 0.095, TN 0.085, OH 0.083; donors with weight above 0.01: 14
+  time weights: 2001 0.45, 2008 0.55
+  by period: 2009-2011 -14.6%, 2012-2014 -23.5%, 2015-2017 -28.1%, 2018-2020 -29.9%, 2021-2024 -22.1%
+In-space placebos (33 donors refitted as if treated):
+  DiD: rank by post/pre RMSPE ratio 8 of 34 (p 0.24), rank by |effect| 2 of 34 (p 0.059), SD of placebo effects 0.197 log points; highest ratios NE 5.99, AR 5.33, TN 5.02
+  SC: rank by post/pre RMSPE ratio 13 of 34 (p 0.38), rank by |effect| 1 of 34 (p 0.029), SD of placebo effects 0.164 log points; highest ratios TX 23.4, IN 16.5, LA 16.4
+  SDID: rank by post/pre RMSPE ratio 11 of 34 (p 0.32), rank by |effect| 4 of 34 (p 0.12), SD of placebo effects 0.148 log points; highest ratios TX 10.5, NE 9.81, IN 9.34
+  SC, placebos with pre-period RMSPE at most twice the treated unit's: 32; rank by |effect| 1 of 33
+SC leaving out each donor with weight: MI -34.6%, MT -29.9%, NV -32.8%
+Backdated start 2006 (pre-period 1990-2005), gap in log points by year:
+  DiD: 2005 -0.0865, 2006 -0.194, 2007 -0.182, 2008 -0.286, 2009 -0.376, 2010 -0.367
+  SC: 2005 -0.0183, 2006 -0.119, 2007 -0.118, 2008 -0.203, 2009 -0.284, 2010 -0.289
+  SDID: 2005 -0.0218, 2006 -0.148, 2007 -0.12, 2008 -0.224, 2009 -0.308, 2010 -0.291
+Pre-period 1995-2008: DiD -32.9%, SC -23.3%, SDID -23.3%
+Without Ohio and West Virginia (neighbours in PJM): DiD -37%, SC -29.5%, SDID -24.9%
+
+== United States: generation, retail sales and imports of the RGGI-9
+Net generation: DiD -21% (pre RMSPE 0.0584), SC -13.4% (pre RMSPE 0.0156), SDID -9.77% (pre RMSPE 0.0254)
+Retail sales: DiD -16.1% (pre RMSPE 0.0635), SC -3.67% (pre RMSPE 0.0247), SDID -1.32% (pre RMSPE 0.0284)
+Net imports as a share of retail sales (sales minus generation, losses ignored): 1990 1.88%, 2000 6.87%, 2005 4.09%, 2008 5.81%, 2012 10%, 2016 14.8%, 2020 16.7%, 2024 13.7%
+RGGI-9 generation, TWh: 2008 322, 2016 288, 2024 279; retail sales: 2008 342, 2016 338, 2024 323
+RGGI-9 coal share of generation: 2005 21.9%, 2008 21.9%, 2012 8.66%, 2016 6.47%, 2024 1.03%; gas share: 2005 24.9%, 2008 30.5%, 2012 44.1%, 2016 42.9%, 2024 51.1%
+
+== New Jersey: in RGGI 2009-2011, out 2012-2019, back from 2020 (same donors, pre-period 1990-2008)
+NJ power-sector CO2, Mt: 2008 20.1, 2011 16.9, 2016 21.1, 2019 18.9, 2024 13.9
+  DiD: in 2009-2011 -14.4%, out 2012-2019 4.28%, back 2020-2024 7.07%; pre RMSPE 0.071
+  SC: in 2009-2011 -6.86%, out 2012-2019 17.5%, back 2020-2024 23.4%; pre RMSPE 0.0544
+  SDID: in 2009-2011 -11.6%, out 2012-2019 7.91%, back 2020-2024 10.9%; pre RMSPE 0.0618
+
+== UK Carbon Price Support: the UK against EU and EEA donors, three weightings (post-period 2013-2020)
+DiD: effect -0.324 log points (-27.7%), pre-period RMSPE 0.0389, post-period RMSPE 0.408
+SC: effect -0.361 log points (-30.3%), pre-period RMSPE 0.0227, post-period RMSPE 0.438
+  weights: IE 0.34, CY 0.16, ES 0.15, DE 0.11, MT 0.11, FI 0.063; donors with weight above 0.01: 8
+SDID: effect -0.312 log points (-26.8%), pre-period RMSPE 0.0322, post-period RMSPE 0.41
+  weights: ES 0.07, CY 0.06, FR 0.055, MT 0.054, DE 0.053, IE 0.052; donors with weight above 0.01: 26
+  time weights: 2011 0.6, 2012 0.4
+In-space placebos (26 donors refitted as if treated):
+  DiD: rank by post/pre RMSPE ratio 1 of 27 (p 0.037), rank by |effect| 4 of 27 (p 0.15), SD of placebo effects 0.234 log points; highest ratios UK 10.5, MT 7.23, NL 7.02
+  SC: rank by post/pre RMSPE ratio 2 of 27 (p 0.074), rank by |effect| 4 of 27 (p 0.15), SD of placebo effects 0.245 log points; highest ratios DE 22.1, UK 19.3, EL 18.2
+  SDID: rank by post/pre RMSPE ratio 2 of 27 (p 0.074), rank by |effect| 3 of 27 (p 0.11), SD of placebo effects 0.221 log points; highest ratios MT 13.3, UK 12.7, PL 11.5
+  SC, placebos with pre-period RMSPE at most twice the treated unit's: 13; rank by |effect| 3 of 14
+SC leaving out each donor with weight: CY -24.4%, DE -28.3%, EE -32%, ES -31.9%, FI -26.1%, FR -31.3%, IE -26.6%, MT -34.8%
+Pre-period 1990-2012 (26 donors): DiD -27.5%, SC -26.3%, SDID -25.8%
+Pre-period 1995-2012 (26 donors): DiD -26.1%, SC -33.7%, SDID -27.7%
+Pre-period 2005-2012 (28 donors): DiD -28.1%, SC -26.3%, SDID -21.3%
+Without Malta and Cyprus: DiD -28%, SC -33.4%, SDID -31.5%
+Ember lifecycle emissions as the outcome: DiD -28.9%, SC -25.5%, SDID -24.6%
+SC backdated to 2010 (pre-period 2000-2009), gap by year: 2008 0.0146, 2009 -0.0152, 2010 0.0602, 2011 -0.0767, 2012 0.0842, 2013 0.141, 2014 -0.00494, 2015 -0.215
+SC gap by year (main design): 2010 0.0129, 2011 -0.0392, 2012 0.0285, 2013 0.0861, 2014 -0.0671, 2015 -0.203, 2016 -0.413, 2017 -0.56, 2018 -0.576, 2019 -0.566, 2020 -0.586, 2021 -0.579, 2022 -0.621, 2023 -0.617, 2024 -0.708
+  DiD: 2013-2017 -17.3%, 2018-2020 -42.2%, 2021-2024 (UK ETS) -39.3%
+  SC: 2013-2017 -20.7%, 2018-2020 -43.8%, 2021-2024 (UK ETS) -46.8%
+  SDID: 2013-2017 -17.6%, 2018-2020 -42.1%, 2021-2024 (UK ETS) -40.6%
+
+== UK: coal share, imports and demand
+Coal share of generation, UK vs the SC weights applied to the donors: 2005 33.8% vs 18.2%, 2012 39.2% vs 14.5%, 2014 29.6% vs 13.1%, 2016 9.04% vs 12.3%, 2018 5.04% vs 8.78%, 2020 1.84% vs 3.79%
+UK net imports, TWh: 2008 11, 2012 11.9, 2014 20.5, 2016 17.8, 2018 19.1, 2020 14.2, 2024 22.3
+UK demand, TWh: 2008 400, 2012 376, 2016 357, 2020 324, 2024 307; generation, TWh: 2008 389, 2012 364, 2016 339, 2020 310, 2024 284
+
+== EU ETS: exposure design (donors only, 2005-2024, dose = lifecycle carbon intensity 2015-2017, reference 2017)
+Countries 26; intensity, kg CO2e per kWh: min 0.0421 (SE), median 0.341, max 0.817 (PL)
+Coefficient on intensity x year (SE): 2005 -0.449 (0.32), 2006 -0.492 (0.33), 2007 -0.303 (0.31), 2008 -0.222 (0.3), 2009 -0.302 (0.3), 2010 -0.425 (0.28), 2011 -0.158 (0.27), 2012 -0.0988 (0.28), 2013 -0.129 (0.24), 2014 0.22 (0.25), 2015 0.00147 (0.14), 2016 -0.145 (0.11), 2018 -0.0234 (0.12), 2019 -0.107 (0.2), 2020 -0.26 (0.31), 2021 -0.195 (0.29), 2022 0.434 (0.39), 2023 -0.121 (0.35), 2024 0.00608 (0.4)
+Mean coefficient 2005-2012: -0.306; 2019-2021: -0.187
+2019-2021 against 2013-2018: -0.174 log points per kg/kWh (SE 0.246)

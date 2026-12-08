@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "dataset": "carbon-pricing-power-emissions-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "d013c9d1c08db42e1d313c0a6440b6986a7bac51",
+  "record": [
+    "external/eia-state-electricity-data/metadata.yaml",
+    "external/desnz-final-uk-greenhouse-gas-emissions/metadata.yaml",
+    "external/eurostat-greenhouse-gas-inventory/metadata.yaml",
+    "external/ember-yearly-electricity-data/metadata.yaml",
+    "datasets/eia-state-electricity-data-2026-12-08/metadata.yaml",
+    "datasets/desnz-final-uk-ghg-emissions-1990-2024-by-source/metadata.yaml",
+    "datasets/eurostat-power-sector-co2-crf1a1a-2026-12-08/metadata.yaml",
+    "datasets/ember-yearly-electricity-data-2026-12-08/metadata.yaml"
+  ],
+  "folder": "carbon-pricing-power-emissions",
+  "target": "carbon-pricing-power-emissions/.cache",
+  "retrieved": "2026-12-08",
+  "note": "Pinned by URL, size and SHA-256. Every file is read from the copy the data registry stores (at the registry commit that stored them, c23d381), because EIA, Ember and Eurostat replace their files in place and the DESNZ series is revised at every edition; source_url keeps each provider's address, and fetch.py --upstream downloads it again to show any revision. commit is the registry main commit that merged these records (pull request 387).",
+  "consumers": [
+    "carbon-pricing-power-emissions/fetch.py"
+  ],
+  "files": [
+    {
+      "path": "eia/emission_annual.xlsx",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/eia-state-electricity-data-2026-12-08/raw/emission_annual.xlsx",
+      "source_url": "https://www.eia.gov/electricity/data/state/emission_annual.xlsx",
+      "bytes": 2108776,
+      "sha256": "cc481709f244412561b9bd65b7363ef204c92a91cf091f51f5c08397f9b9cdc1",
+      "source": "EIA, estimated power-sector CO2, SO2 and NOx by state, producer type and energy source, 1990-2024 (public domain)"
+    },
+    {
+      "path": "eia/annual_generation_state.xlsx",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/eia-state-electricity-data-2026-12-08/raw/annual_generation_state.xlsx",
+      "source_url": "https://www.eia.gov/electricity/data/state/annual_generation_state.xlsx",
+      "bytes": 2681286,
+      "sha256": "678535c21b30c98bb1dc27632ec12db1beb3687f3bb524e4c8850f7d89fe71a1",
+      "source": "EIA, net generation by state, producer type and energy source, 1990-2025 (public domain)"
+    },
+    {
+      "path": "eia/hs861_1990_2009.xlsx",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/eia-state-electricity-data-2026-12-08/raw/hs861_1990_2009.xlsx",
+      "source_url": "https://www.eia.gov/electricity/data/state/xls/861/HS861%201990-2009.xlsx",
+      "bytes": 437938,
+      "sha256": "2452643578e3cead0c227d46d4cd19c78b3d4b3143c12e39e8372c9336638fb6",
+      "source": "EIA, retail sales of electricity by state and sector, 1990-2009, Form EIA-861 (public domain)"
+    },
+    {
+      "path": "eia/hs861_2010_2025.xlsx",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/eia-state-electricity-data-2026-12-08/raw/hs861_2010_2025.xlsx",
+      "source_url": "https://www.eia.gov/electricity/data/state/xls/861/HS861%202010-.xlsx",
+      "bytes": 487659,
+      "sha256": "e4c74d03f4a6b8c68045e3d2d3392b81bb5230f5d9989edd3c7046611092af16",
+      "source": "EIA, retail sales of electricity by state and sector, 2010-2025, Form EIA-861 (public domain)"
+    },
+    {
+      "path": "desnz/final-greenhouse-gas-emissions-2024-by-source-datasets.xlsx",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/desnz-final-uk-ghg-emissions-1990-2024-by-source/raw/final-greenhouse-gas-emissions-2024-by-source-datasets.xlsx",
+      "source_url": "https://assets.publishing.service.gov.uk/media/69ca3ef3471d520038d0f819/final-greenhouse-gas-emissions-2024-by-source-datasets.xlsx",
+      "bytes": 17029768,
+      "sha256": "c51c9095fd31d31657e4ce531b5a10cdc89dd78ff6eeaa92bc742d06e63a57b9",
+      "source": "DESNZ, final UK greenhouse gas emissions statistics 1990-2024, dataset of emissions by source (Open Government Licence v3.0)"
+    },
+    {
+      "path": "eurostat/env_air_gge_crf1a1a_co2.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/eurostat-power-sector-co2-crf1a1a-2026-12-08/raw/env_air_gge_crf1a1a_co2.json",
+      "source_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/env_air_gge?format=JSON&lang=en&src_crf=CRF1A1A&airpol=CO2&unit=MIO_T",
+      "bytes": 20766,
+      "sha256": "eeaeb7cb723f2bc0cc7a15b8d2146c60df500619b4e1f6d7cff14ecb023bd960",
+      "source": "Eurostat, env_air_gge, CO2 from public electricity and heat production (CRF 1.A.1.a), 1990-2024"
+    },
+    {
+      "path": "ember/release_generation_yearly_global.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/c23d38113f9bfa3c8fe2a17ac0c7f2385f5a0933/datasets/ember-yearly-electricity-data-2026-12-08/raw/release_generation_yearly_global.csv",
+      "source_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+      "bytes": 16149413,
+      "sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81",
+      "source": "Ember, yearly electricity data, global release of 8 December 2026 (CC BY 4.0)"
+    }
+  ]
+}
