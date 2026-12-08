@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Bass diffusion models on two solar registers: the Marktstammdatenregister and Tracking the Sun"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/rooftop-solar-diffusion"
+references:
+  - type: data
+    title: "Marktstammdatenregister, Gesamtdatenexport of 1 October 2026"
+    authors:
+      - name: "Bundesnetzagentur"
+    year: 2026
+    url: "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+  - type: data
+    title: "Tracking the Sun public data file, 28 July 2026"
+    authors:
+      - name: "Lawrence Berkeley National Laboratory"
+    year: 2026
+    url: "https://trackingthesun.lbl.gov/"
+  - type: data
+    title: "Form EIA-861 Annual Electric Power Industry Report, detailed data files, net metering 2013-2025"
+    authors:
+      - name: "U.S. Energy Information Administration"
+    year: 2026
+    url: "https://www.eia.gov/electricity/data/eia861/"
+  - type: article
+    title: "A new product growth for model consumer durables"
+    authors:
+      - family-names: Bass
+        given-names: Frank M.
+    year: 1969
+    journal: "Management Science"
+    volume: 15
+    issue: 5
+    start: 215
+    end: 227
+  - type: article
+    title: "Why the Bass model fits without decision variables"
+    authors:
+      - family-names: Bass
+        given-names: Frank M.
+      - family-names: Krishnan
+        given-names: Trichy V.
+      - family-names: Jain
+        given-names: Dipak C.
+    year: 1994
+    journal: "Marketing Science"
+    volume: 13
+    issue: 3
+    start: 203
+    end: 223
+  - type: article
+    title: "Nonlinear least squares estimation of new product diffusion models"
+    authors:
+      - family-names: Srinivasan
+        given-names: V.
+      - family-names: Mason
+        given-names: Charlotte H.
+    year: 1986
+    journal: "Marketing Science"
+    volume: 5
+    issue: 2
+    start: 169
+    end: 178
