@@ -47,6 +47,15 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "eurostat-services-relative-prices.json",
         AMECO,
     ),
+    "golden-rule-fixed-baseline": (
+        "eurostat-government-spending-gdp-golden-rule-fixed-baseline.json",
+        "eurostat-government-capital-subsectors-2026-12-01.json",
+    ),
+    "engel-curves-basic-needs": (
+        "eurostat-engel-basic-needs-2026-12-06.json",
+        AMECO,
+        "eurostat-wages-house-prices-2026-12-07.json",
+    ),
     "food-vat-shares": ("eurostat-food-vat-incidence.json",),
     "services-relative-prices": ("eurostat-services-relative-prices.json",),
     "eu-material-use": ("eurostat-material-use.json",),
@@ -108,11 +117,24 @@ RELATIVE_LAYOUT = frozenset(
 )
 
 
+# Named, reviewed consumer subdirectories; never derive aliases from untrusted input.
+NAMED_FLAT_LAYOUT: dict[str, dict[str, str]] = {
+    "engel-curves-basic-needs": {
+        "eurostat-engel-basic-needs-2026-12-06.json": "eurostat",
+        AMECO: "ameco",
+        "eurostat-wages-house-prices-2026-12-07.json": "wages",
+    },
+}
+
+
 def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
     """Retain original contract identities while rebasing local destinations."""
     if project not in PROJECTS:
         raise RawDataError("Unknown migrated research project.")
     contracts: list[RawContract] = []
+    named_folders = NAMED_FLAT_LAYOUT.get(project)
+    if named_folders is not None and set(named_folders) != set(PROJECTS[project]):
+        raise RawDataError("A named layout must map every selected contract exactly.")
     for name in PROJECTS[project]:
         contract = read_raw_contract(root / "data_sources" / name)
         files = []
@@ -123,7 +145,9 @@ def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
             if item.destination.parts[-len(relative.parts) :] != relative.parts:
                 raise RawDataError("A local file alias requires an explicit layout mapping.")
             destination = PurePosixPath(project) / "data"
-            if project in FLAT_LAYOUT:
+            if named_folders is not None:
+                destination = destination / named_folders[name] / relative.name
+            elif project in FLAT_LAYOUT:
                 destination /= relative.name
             elif project in RELATIVE_LAYOUT:
                 destination /= relative

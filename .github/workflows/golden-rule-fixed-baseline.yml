@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'golden-rule-fixed-baseline/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/eurostat-government-spending-gdp-golden-rule-fixed-baseline.json'
       - 'data_sources/eurostat-government-capital-subsectors-2026-12-01.json'
       - '.github/workflows/golden-rule-fixed-baseline.yml'
@@ -12,6 +14,8 @@ on:
       - main
     paths:
       - 'golden-rule-fixed-baseline/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/eurostat-government-spending-gdp-golden-rule-fixed-baseline.json'
       - 'data_sources/eurostat-government-capital-subsectors-2026-12-01.json'
       - '.github/workflows/golden-rule-fixed-baseline.yml'
@@ -33,6 +37,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out pinned platform resolver
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
+          path: .dpl-runtime
+          sparse-checkout: python/src/data_platform_lab
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -46,11 +59,18 @@ jobs:
       - name: Lint
         run: ruff check . && ruff format --check .
 
+      - name: Shared consumer integration tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/.dpl-runtime/python/src
+        run: python -m unittest discover -s ../scripts/research_data_tests -v
+
       - name: Test the rules
         run: python -m unittest discover -s tests -v
 
-      - name: Fetch the pinned registry files
-        run: python fetch.py
+      - name: Resolve pinned data through the shared public-registry transport
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python fetch.py --backend registry
 
       - name: Rerun the analysis and compare with the committed output
         run: |

@@ -15,6 +15,7 @@ from unittest.mock import patch
 from data_platform_lab.research.raw import RawDataError
 from scripts.research_data import (
     FLAT_LAYOUT,
+    NAMED_FLAT_LAYOUT,
     PROJECTS,
     RELATIVE_LAYOUT,
     ROOT,
@@ -35,7 +36,9 @@ class ResearchDataTests(unittest.TestCase):
                 self.assertEqual(contract.commit, document["commit"])
                 for source, item in zip(document["files"], contract.files, strict=True):
                     expected = Path(project) / "data"
-                    if project in FLAT_LAYOUT:
+                    if project in NAMED_FLAT_LAYOUT:
+                        expected = expected / NAMED_FLAT_LAYOUT[project][name] / Path(source["path"]).name
+                    elif project in FLAT_LAYOUT:
                         expected /= Path(source["path"]).name
                     elif project in RELATIVE_LAYOUT:
                         expected /= source["path"]
@@ -44,6 +47,40 @@ class ResearchDataTests(unittest.TestCase):
                     self.assertEqual(item.destination.as_posix(), expected.as_posix())
                     self.assertEqual(item.pin.sha256, source["sha256"])
                     self.assertEqual(item.pin.size_bytes, source["bytes"])
+
+    def test_fiscal_and_engel_paths_match_original_fetchers(self) -> None:
+        # Independent copy of the original consumer layout, not the resolver mapping.
+        cases = {
+            "golden-rule-fixed-baseline": (7, {}),
+            "engel-curves-basic-needs": (
+                21,
+                {
+                    "eurostat-engel-basic-needs-2026-12-06.json": "eurostat",
+                    "ec-ameco-autumn-2026-2026-11-27-canonical.json": "ameco",
+                    "eurostat-wages-house-prices-2026-12-07.json": "wages",
+                },
+            ),
+        }
+        for project, (count, folders) in cases.items():
+            with self.subTest(project=project):
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    for source in document["files"]:
+                        path = Path(project) / "data"
+                        if folders:
+                            path = path / folders[name] / Path(source["path"]).name
+                        else:
+                            path = path / document["dataset"] / source["path"]
+                        expected.append(path.as_posix())
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                self.assertEqual(actual, expected)
 
     def test_music_history_flat_layout_preserves_original_fetch_destinations(self) -> None:
         expected_counts = {

@@ -103,3 +103,17 @@ Detroit/Berlin can reuse the Detroit population object from house-techno-origins
 Cache reuse depends on exact content identity, not dataset name. Public
 reproduction requires no original-provider requests or private credentials;
 private historical mirror coverage is not certified by this migration.
+
+## Fiscal rules and household consumption consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `golden-rule-fixed-baseline` | data/dataset/raw | 7 |
+| `engel-curves-basic-needs` | data/eurostat, data/ameco, data/wages | 21 |
+
+All 28 original destinations and contract pins are retained. The Engel
+study preserves its explicitly named subdirectories and reuses the AMECO
+archive already selected by other studies. The adapter rejects incomplete
+named-layout mappings. No live provider requests or private credentials
+are needed for public reproduction; private historical mirror coverage
+remains unverified.
