@@ -3,7 +3,7 @@
   "dataset": "ibm-telco-customer-churn",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": "1fff03b9934f8f46a004d5e10239ea4223b5a511",
+  "commit": "86a077b79fe11fb30fbdd9e2a96f958fcbb0b09a",
   "record": "external/ibm-telco-customer-churn/metadata.yaml",
   "folder": "churn-expected-maximum-profit",
   "target": "churn-expected-maximum-profit/.cache",
