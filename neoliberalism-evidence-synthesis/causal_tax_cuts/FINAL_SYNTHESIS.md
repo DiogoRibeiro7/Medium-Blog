@@ -21,6 +21,24 @@ All outcome RMSE values below are percentage points of the top-1% income share. 
 
 Only Finland at horizon zero beats both baselines descriptively. At horizon five neither does. Three chronological holdouts do not support formal inference. The donor pools condition on future outcome availability and policy exposure, so this is not prospective prediction. Outcome-only weights need not be unique. A poor fit is not a test of the null of zero causal effect.
 
+## Post-synthesis donor-screening clarification (PR #855)
+
+The subsequent [as-of donor validation](ASOF_DONOR_VALIDATION.md)
+adds a distinct retrospective screening diagnostic: candidate donors are
+chosen using only the training-window outcomes and event flags, rather than
+using the original fixed h=0/h=5 pools that depended on future records.
+At evaluation time it separately counts selected candidates whose held-out
+outcome is unavailable. This is a **methodological extension**, not an
+identified causal estimator or independent historical-vintage replication.
+
+The historical panel and country universe still reflect today's surviving
+observations; reform cases are selected retrospectively. The RMSE numbers in
+the table above belong **only** to the earlier, fixed-pool study and must not
+be represented as results from the new as-of method. The as-of script's
+quantitative results have not been independently frozen and audited in this
+synthesis, so none are asserted here. This addition does not change the
+stopping decision below.
+
 ## Interpretation for publication
 
 Tax reforms are packages, not interchangeable binary interventions. Finland's 1986 statutory corporate rate reduction coexisted with delayed cash collection adjustments and capital-gains base broadening. Germany's 2008 corporate reform preceded a separate 2009 capital-income stage and coincided with the global financial crisis. These facts complicate attribution, even with macroeconomic overlap.
@@ -31,4 +49,4 @@ The existing evidence is sufficient to explain why our proposed policy-specific 
 
 No new policy-specific ATT, confidence interval or p-value is reported. Further work needs a new exposure definition and identification strategy, not another specification selected for better fit. Close the current diagnostic branch and carry its negative findings into the two editorial manuscripts. The public companion retains the code, frozen earlier results and reproducible workflow. Numerical values here are rounded from the verified consolidated artifact; the source workflow regenerates the underlying manifest.
 
-For methods see [FINAL_FEASIBILITY.md](FINAL_FEASIBILITY.md), [CONVEX_APPROXIMATION.md](CONVEX_APPROXIMATION.md), and [HELDOUT_PREFIT.md](HELDOUT_PREFIT.md).
+For methods see [FINAL_FEASIBILITY.md](FINAL_FEASIBILITY.md), [CONVEX_APPROXIMATION.md](CONVEX_APPROXIMATION.md), [HELDOUT_PREFIT.md](HELDOUT_PREFIT.md), and [ASOF_DONOR_VALIDATION.md](ASOF_DONOR_VALIDATION.md).
