@@ -60,6 +60,12 @@ PROJECTS: dict[str, tuple[str, ...]] = {
     "football-owner-of-last-resort": ("european-football-club-control-2026-27.json",),
     "franchise-relocation": ("sports-franchise-relocation-1950-2025.json",),
     "auction-entry-boem": ("boem-gulf-of-mexico-lease-sale-bids.json",),
+    "portugal-procurement-thresholds": (
+        "portal-base-contracts-extract-2026-11-29.json",
+        "ine-portugal-municipal-population-2023.json",
+        "eurostat-government-ppp-off-balance-2026-12-01.json",
+    ),
+    "bid-rigging-screens": ("imhof-wallimann-bid-rigging-tenders.json",),
     "food-vat-shares": ("eurostat-food-vat-incidence.json",),
     "services-relative-prices": ("eurostat-services-relative-prices.json",),
     "eu-material-use": ("eurostat-material-use.json",),
@@ -120,7 +126,13 @@ FLAT_LAYOUT = frozenset(
 )
 # Keep the full registry-relative path (data/raw/...), without a dataset directory.
 RELATIVE_LAYOUT = frozenset(
-    {"food-vat-shares", "services-relative-prices", "eu-material-use", "services-energy-time"}
+    {
+        "food-vat-shares",
+        "services-relative-prices",
+        "eu-material-use",
+        "services-energy-time",
+        "bid-rigging-screens",
+    }
 )
 
 
