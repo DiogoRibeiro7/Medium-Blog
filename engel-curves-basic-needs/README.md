@@ -40,10 +40,12 @@ Nothing is stored here. Three contracts in [`../data_sources`](../data_sources) 
 
 ## Reproduce
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v   # the methods on constructed data with known answers
-python fetch.py                           # 21 pinned files into data/
+python fetch.py --backend registry        # verified pinned files in original data paths
 python engel_numbers.py > output.txt      # every number in the article; writes results/
 python figures.py                         # publication_figures/fig1 ... fig9
 ```
@@ -62,7 +64,7 @@ The workflow `.github/workflows/engel-curves-basic-needs.yml` runs all of this f
 
 ## Files
 
-- `fetch.py`: download and verify the pinned files.
+- `fetch.py`: resolve and verify the pinned files through the shared cache.
 - `jsonstat.py`: read a JSON-stat 2.0 response into a table.
 - `engel_core.py`: cells, cash shares, real spending, least squares with clustered errors, the Engel fit, the decomposition, rank correlation, wages and prices.
 - `engel_numbers.py`: every number, in order, and the tables in `results/`.

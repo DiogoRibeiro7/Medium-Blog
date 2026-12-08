@@ -6,9 +6,11 @@ The article compares four fiscal-rule designs on the same EU budgets: the 3% def
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 pip install -r requirements.txt
-python fetch.py                       # downloads and checks seven pinned files into data/
+python fetch.py --backend registry        # verified pinned files in original data paths
 python -m unittest discover -s tests -v
 python analysis.py > output.txt       # a few seconds
 python figures.py                     # publication_figures/fig1 ... fig6
