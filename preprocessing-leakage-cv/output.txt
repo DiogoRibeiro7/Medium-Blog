@@ -1,0 +1,108 @@
+Datasets
+  sonar: rows 208, features 60, positives 97
+  ionosphere: rows 351, features 34, positives 225
+  spambase: rows 4601, features 57, positives 1813
+  secom: rows 1567, positives 104, columns 590, kept 474, missing_share 0.0454, missing_share_kept 0.0554
+  diabetes: rows 101766, patients 71518, kept 99343, kept_patients 69990, positives 11314, positive_share 0.1139, levels {'diag_1': 716, 'diag_2': 748, 'diag_3': 787, 'medical_specialty': 73}, singletons {'diag_1': 84, 'diag_2': 125, 'diag_3': 122, 'medical_specialty': 9}, rare_rows 3605, patients_with_repeats 16341, rows_of_repeaters 45694
+
+Design: 75/25 development/test split per repetition, 5-fold cross-validation on development, logistic regression (C = 1) unless stated
+  repetitions with real labels: sonar 200, ionosphere 200, spambase 100, secom 100, diabetes 10
+  repetitions with permuted labels: sonar 200, ionosphere 200, spambase 100, secom 50, diabetes 5
+
+Cross-validated AUC fitted before the split (leaky) and inside the folds (honest), and test AUC
+  gap = leaky minus honest, mean [95% interval over repetitions]
+  sonar      real standardisation                            leaky 0.841  honest 0.841  test 0.854  gap +0.000 [+0.000, +0.001]  honest-test -0.014
+  sonar      real PCA (10 components)                        leaky 0.859  honest 0.851  test 0.864  gap +0.008 [+0.006, +0.009]  honest-test -0.013
+  sonar      real feature selection (top 10)                 leaky 0.808  honest 0.785  test 0.785  gap +0.023 [+0.020, +0.026]  honest-test -0.000
+  ionosphere real standardisation                            leaky 0.896  honest 0.897  test 0.900  gap -0.000 [-0.000, +0.000]  honest-test -0.004
+  ionosphere real PCA (5 components)                         leaky 0.890  honest 0.890  test 0.895  gap -0.001 [-0.001, +0.000]  honest-test -0.005
+  ionosphere real feature selection (top 5)                  leaky 0.871  honest 0.870  test 0.867  gap +0.000 [-0.001, +0.001]  honest-test +0.004
+  spambase   real standardisation                            leaky 0.970  honest 0.970  test 0.972  gap +0.000 [+0.000, +0.000]  honest-test -0.002
+  spambase   real PCA (10 components)                        leaky 0.946  honest 0.945  test 0.947  gap +0.001 [+0.001, +0.001]  honest-test -0.002
+  spambase   real feature selection (top 10)                 leaky 0.946  honest 0.942  test 0.945  gap +0.003 [+0.003, +0.004]  honest-test -0.003
+  secom      real median imputation                          leaky 0.650  honest 0.649  test 0.674  gap +0.000 [-0.000, +0.000]  honest-test -0.025
+  secom      real kNN imputation                             leaky 0.647  honest 0.647  test 0.671  gap -0.000 [-0.001, +0.001]  honest-test -0.024
+  secom      real standardisation                            leaky 0.651  honest 0.649  test 0.674  gap +0.001 [+0.000, +0.002]  honest-test -0.025
+  secom      real PCA (20 components)                        leaky 0.652  honest 0.651  test 0.655  gap +0.001 [-0.001, +0.004]  honest-test -0.004
+  secom      real feature selection (top 20)                 leaky 0.733  honest 0.685  test 0.701  gap +0.048 [+0.043, +0.053]  honest-test -0.017
+  secom      real random oversampling                        leaky 0.951  honest 0.647  test 0.669  gap +0.305 [+0.299, +0.310]  honest-test -0.022
+  secom      real SMOTE                                      leaky 0.953  honest 0.645  test 0.667  gap +0.308 [+0.302, +0.313]  honest-test -0.022
+  diabetes   real target encoding, plain means               leaky 0.702  honest 0.660  test 0.658  gap +0.043 [+0.042, +0.044]  honest-test +0.002
+                    cross-fitted encoder                     cv 0.669  test 0.667
+  diabetes   real target encoding, plain means (boosting)    leaky 0.705  honest 0.651  test 0.653  gap +0.055 [+0.053, +0.056]  honest-test -0.002
+                    cross-fitted encoder                     cv 0.669  test 0.668
+  diabetes   real patient grouping                           leaky 0.670  honest 0.669  test 0.667  gap +0.001 [-0.000, +0.002]  honest-test +0.003
+  diabetes   real patient grouping (boosting)                leaky 0.669  honest 0.669  test 0.668  gap +0.001 [+0.000, +0.001]  honest-test +0.001
+  diabetes   real random oversampling                        leaky 0.655  honest 0.659  test 0.658  gap -0.004 [-0.006, -0.002]  honest-test +0.001
+                    oversampled then row-wise folds          cv 0.705
+  sonar      null standardisation                            leaky 0.499  honest 0.499  test 0.496  gap -0.000 [-0.000, +0.000]  honest-test +0.003
+  sonar      null PCA (10 components)                        leaky 0.499  honest 0.500  test 0.495  gap -0.000 [-0.003, +0.002]  honest-test +0.005
+  sonar      null feature selection (top 10)                 leaky 0.579  honest 0.502  test 0.499  gap +0.077 [+0.071, +0.084]  honest-test +0.003
+  ionosphere null standardisation                            leaky 0.504  honest 0.504  test 0.502  gap -0.000 [-0.000, +0.000]  honest-test +0.002
+  ionosphere null PCA (5 components)                         leaky 0.500  honest 0.500  test 0.496  gap +0.000 [-0.001, +0.001]  honest-test +0.004
+  ionosphere null feature selection (top 5)                  leaky 0.568  honest 0.502  test 0.503  gap +0.067 [+0.062, +0.071]  honest-test -0.001
+  spambase   null standardisation                            leaky 0.501  honest 0.501  test 0.500  gap -0.000 [-0.000, +0.000]  honest-test +0.000
+  spambase   null PCA (10 components)                        leaky 0.500  honest 0.500  test 0.501  gap +0.000 [-0.000, +0.001]  honest-test -0.001
+  spambase   null feature selection (top 10)                 leaky 0.531  honest 0.499  test 0.502  gap +0.032 [+0.030, +0.034]  honest-test -0.003
+  secom      null median imputation                          leaky 0.497  honest 0.497  test 0.508  gap +0.000 [-0.000, +0.000]  honest-test -0.011
+  secom      null kNN imputation                             leaky 0.498  honest 0.500  test 0.512  gap -0.002 [-0.004, +0.000]  honest-test -0.011
+  secom      null standardisation                            leaky 0.496  honest 0.497  test 0.508  gap -0.001 [-0.002, +0.001]  honest-test -0.011
+  secom      null PCA (20 components)                        leaky 0.495  honest 0.495  test 0.494  gap -0.000 [-0.004, +0.004]  honest-test +0.001
+  secom      null feature selection (top 20)                 leaky 0.641  honest 0.489  test 0.510  gap +0.152 [+0.139, +0.166]  honest-test -0.021
+  secom      null random oversampling                        leaky 0.915  honest 0.497  test 0.507  gap +0.418 [+0.407, +0.429]  honest-test -0.010
+  secom      null SMOTE                                      leaky 0.920  honest 0.497  test 0.507  gap +0.423 [+0.412, +0.434]  honest-test -0.010
+  diabetes   null target encoding, plain means               leaky 0.603  honest 0.501  test 0.500  gap +0.103 [+0.099, +0.107]  honest-test +0.000
+                    cross-fitted encoder                     cv 0.504  test 0.501
+  diabetes   null patient grouping                           leaky 0.501  honest 0.504  test 0.501  gap -0.002 [-0.005, +0.000]  honest-test +0.003
+  diabetes   null random oversampling                        leaky 0.498  honest 0.500  test 0.500  gap -0.002 [-0.007, +0.003]  honest-test -0.000
+                    oversampled then row-wise folds          cv 0.601
+
+Repetition by repetition, real labels: honest estimate against test AUC
+  sd of (honest - test), correlation of honest with test, range of test and of leaky across repetitions
+  sonar      standardisation                            sd 0.068  correlation -0.67  test 0.751 to 0.976  leaky 0.766 to 0.936
+  sonar      PCA (10 components)                        sd 0.065  correlation -0.58  test 0.737 to 0.990  leaky 0.770 to 0.945
+  sonar      feature selection (top 10)                 sd 0.079  correlation -0.58  test 0.607 to 0.921  leaky 0.727 to 0.894
+  ionosphere standardisation                            sd 0.053  correlation -0.62  test 0.772 to 0.977  leaky 0.821 to 0.948
+  ionosphere PCA (5 components)                         sd 0.049  correlation -0.74  test 0.776 to 0.985  leaky 0.855 to 0.931
+  ionosphere feature selection (top 5)                  sd 0.058  correlation -0.80  test 0.762 to 0.975  leaky 0.830 to 0.936
+  spambase   standardisation                            sd 0.005  correlation -0.80  test 0.960 to 0.979  leaky 0.965 to 0.975
+  spambase   PCA (10 components)                        sd 0.008  correlation -0.59  test 0.927 to 0.962  leaky 0.938 to 0.955
+  spambase   feature selection (top 10)                 sd 0.008  correlation +0.05  test 0.923 to 0.959  leaky 0.931 to 0.956
+  secom      median imputation                          sd 0.064  correlation -0.37  test 0.540 to 0.790  leaky 0.578 to 0.740
+  secom      kNN imputation                             sd 0.065  correlation -0.37  test 0.552 to 0.782  leaky 0.567 to 0.734
+  secom      standardisation                            sd 0.064  correlation -0.37  test 0.540 to 0.790  leaky 0.573 to 0.733
+  secom      PCA (20 components)                        sd 0.067  correlation -0.61  test 0.549 to 0.798  leaky 0.591 to 0.710
+  secom      feature selection (top 20)                 sd 0.072  correlation -0.49  test 0.577 to 0.818  leaky 0.673 to 0.777
+  secom      random oversampling                        sd 0.063  correlation -0.34  test 0.532 to 0.778  leaky 0.934 to 0.968
+  secom      SMOTE                                      sd 0.062  correlation -0.34  test 0.532 to 0.773  leaky 0.935 to 0.969
+
+What the step is worth: AUC with the step minus AUC without it, on the same splits
+  hospital rows: plain encoder minus cross-fitted encoder; mean [95% interval over repetitions]
+  sonar      PCA (10 components)                        leaky +0.018 [+0.014, +0.022]  honest +0.011 [+0.007, +0.014]  test +0.010 [+0.005, +0.015]
+  sonar      feature selection (top 10)                 leaky -0.033 [-0.038, -0.028]  honest -0.056 [-0.060, -0.051]  test -0.069 [-0.076, -0.062]
+  ionosphere PCA (5 components)                         leaky -0.007 [-0.010, -0.004]  honest -0.007 [-0.010, -0.003]  test -0.006 [-0.011, -0.000]
+  ionosphere feature selection (top 5)                  leaky -0.026 [-0.029, -0.023]  honest -0.026 [-0.029, -0.023]  test -0.034 [-0.040, -0.027]
+  spambase   PCA (10 components)                        leaky -0.024 [-0.024, -0.023]  honest -0.024 [-0.025, -0.024]  test -0.024 [-0.025, -0.023]
+  spambase   feature selection (top 10)                 leaky -0.024 [-0.025, -0.023]  honest -0.028 [-0.028, -0.027]  test -0.027 [-0.028, -0.025]
+  secom      kNN imputation                             leaky -0.004 [-0.006, -0.001]  honest -0.002 [-0.004, -0.000]  test -0.003 [-0.006, -0.000]
+  secom      PCA (20 components)                        leaky +0.001 [-0.005, +0.007]  honest +0.001 [-0.005, +0.007]  test -0.019 [-0.031, -0.008]
+  secom      feature selection (top 20)                 leaky +0.082 [+0.076, +0.088]  honest +0.035 [+0.028, +0.042]  test +0.027 [+0.016, +0.038]
+  secom      random oversampling                        leaky +0.301 [+0.295, +0.306]  honest -0.003 [-0.003, -0.002]  test -0.005 [-0.006, -0.004]
+  secom      SMOTE                                      leaky +0.302 [+0.296, +0.307]  honest -0.005 [-0.005, -0.004]  test -0.008 [-0.009, -0.006]
+  diabetes   target encoding, plain means               leaky +0.033 [+0.032, +0.033]  honest -0.010 [-0.011, -0.009]  test -0.009 [-0.010, -0.007]
+  diabetes   target encoding, plain means (boosting)    leaky +0.037 [+0.036, +0.038]  honest -0.018 [-0.019, -0.017]  test -0.014 [-0.017, -0.012]
+
+Feature selection on pure noise: top 10 of p Gaussian features, coin-flip labels, leaky 5-fold AUC
+  mean (sd) over 20 data sets; the honest value is 0.5 by construction
+  n  100, p   50: 0.674 (0.052)
+  n  100, p  500: 0.840 (0.037)
+  n  100, p 5000: 0.900 (0.030)
+  n  300, p   50: 0.616 (0.026)
+  n  300, p  500: 0.725 (0.026)
+  n  300, p 5000: 0.778 (0.017)
+  n 1000, p   50: 0.573 (0.019)
+  n 1000, p  500: 0.627 (0.008)
+  n 1000, p 5000: 0.667 (0.010)
+  n 3000, p   50: 0.536 (0.007)
+  n 3000, p  500: 0.575 (0.007)
+  n 3000, p 5000: 0.599 (0.006)

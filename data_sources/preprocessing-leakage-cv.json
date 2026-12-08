@@ -1,0 +1,74 @@
+{
+ "schema_version": 1,
+ "dataset": "preprocessing-leakage-cv-sources",
+ "layer": "external",
+ "repository": "DiogoRibeiro7/data",
+ "commit": null,
+ "record": [
+  "external/uci-secom/metadata.yaml",
+  "external/uci-sonar-mines-rocks/metadata.yaml",
+  "external/uci-spambase/metadata.yaml",
+  "external/uci-ionosphere/metadata.yaml",
+  "external/uci-diabetes-130-us-hospitals/metadata.yaml"
+ ],
+ "folder": "preprocessing-leakage-cv",
+ "target": "preprocessing-leakage-cv/.cache",
+ "retrieved": "2026-12-08",
+ "note": "Five UCI Machine Learning Repository datasets, read from third-party GitHub copies pinned to commits (the UCI site could not be reached from the retrieval environment) and verified by size and SHA-256 at each run. Sonar, Spambase and Ionosphere are the tab-separated PMLB tables served through GitHub's Git LFS media endpoint. SECOM is the pair of UCI files. Diabetes 130-US hospitals is the UCI diabetic_data.csv, served by three independent repositories with identical bytes. Each dataset is a single fixed release and carries no provider release stamp, so no file has source_updated. The five registry records are proposed on the DiogoRibeiro7/data branch source/preprocessing-leakage-uci; commit is null until they are on main.",
+ "consumers": [
+  "preprocessing-leakage-cv/analysis.py"
+ ],
+ "files": [
+  {
+   "path": "secom.data",
+   "url": "https://raw.githubusercontent.com/Aylin1/SECOM_Project/c6e3cc0a06b60155aafb6c06bb7cb39b7cf96d14/data/secom.data",
+   "mirrors": [
+    "https://raw.githubusercontent.com/halinh1512/Predictive-Model-Semiconductor-SECOM/a4aff0133c2e2dce5311721fdb3874f7c3b956ba/Data/secom.data"
+   ],
+   "bytes": 5388416,
+   "sha256": "4503bdb42e63687d1c7586bdc1796df9a7cb5ae9cc9c0443d84957a446de3aaf",
+   "source": "McCann, M. and Johnston, A. (2008). SECOM. UCI Machine Learning Repository, doi:10.24432/C54305, CC BY 4.0. 1,567 production runs, 590 measurements per run"
+  },
+  {
+   "path": "secom_labels.data",
+   "url": "https://raw.githubusercontent.com/Aylin1/SECOM_Project/c6e3cc0a06b60155aafb6c06bb7cb39b7cf96d14/data/secom_labels.data",
+   "mirrors": [
+    "https://raw.githubusercontent.com/halinh1512/Predictive-Model-Semiconductor-SECOM/a4aff0133c2e2dce5311721fdb3874f7c3b956ba/Data/secom_labels.data"
+   ],
+   "bytes": 39071,
+   "sha256": "2fb2e8b5dfe77ba96ecf0960ff00f2ba9311795383a8342d4588a7cb37c816ef",
+   "source": "SECOM labels: -1 pass, 1 fail, with the time stamp of each run"
+  },
+  {
+   "path": "sonar.tsv.gz",
+   "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/sonar/sonar.tsv.gz",
+   "bytes": 28731,
+   "sha256": "64378cabaecdb50e2e1e644c1d6bc359f0627ebe313870ad09e1e41ed972529b",
+   "source": "Sejnowski, T. and Gorman, R. P. (1988). Connectionist Bench (Sonar, Mines vs. Rocks). UCI Machine Learning Repository, doi:10.24432/C5T01Q, CC BY 4.0. PMLB copy (Romano et al. 2021)"
+  },
+  {
+   "path": "spambase.tsv.gz",
+   "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/spambase/spambase.tsv.gz",
+   "bytes": 132367,
+   "sha256": "735e8d43f7ee78ac54ca17404510e95f4c8b364a721e4d9532a1b3221ed70961",
+   "source": "Hopkins, M., Reeber, E., Forman, G. and Suermondt, J. (1999). Spambase. UCI Machine Learning Repository, doi:10.24432/C53G6X, CC BY 4.0. PMLB copy (Romano et al. 2021)"
+  },
+  {
+   "path": "ionosphere.tsv.gz",
+   "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/ionosphere/ionosphere.tsv.gz",
+   "bytes": 31351,
+   "sha256": "adb6fc877404f2b55f6d59fc7322265c733f5cf0ae6d7c2e52c3468733630023",
+   "source": "Sigillito, V., Wing, S., Hutton, L. and Baker, K. (1989). Ionosphere. UCI Machine Learning Repository, doi:10.24432/C5W01B, CC BY 4.0. PMLB copy (Romano et al. 2021)"
+  },
+  {
+   "path": "diabetic_data.csv",
+   "url": "https://media.githubusercontent.com/media/nico-koltermann/IST-data-science-33/4d9f7a0cae9f20c3fa72adb68dadf2d651b23de9/src/data/diabetic_data.csv",
+   "mirrors": [
+    "https://media.githubusercontent.com/media/HJoonKwon/machine-learning-engineering-for-production/c757a9cd63f07ef04489dc044b0d072a2993e803/course2/week1-programming-assignment/data/diabetic_data.csv"
+   ],
+   "bytes": 19159383,
+   "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+   "source": "Clore, J., Cios, K., DeShazo, J. and Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999-2008. UCI Machine Learning Repository, doi:10.24432/C5230J, CC BY 4.0. 101,766 inpatient encounters of patients with diabetes"
+  }
+ ]
+}

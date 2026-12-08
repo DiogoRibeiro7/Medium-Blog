@@ -1,0 +1,180 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Preprocessing leakage in cross-validation: imputation, scaling, PCA, feature selection, oversampling, SMOTE and target encoding fitted before and inside the folds on five UCI datasets"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/preprocessing-leakage-cv"
+references:
+  - type: data
+    title: "SECOM"
+    authors:
+      - family-names: McCann
+        given-names: Michael
+      - family-names: Johnston
+        given-names: Adrian
+    year: 2008
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: "10.24432/C54305"
+  - type: data
+    title: "Connectionist Bench (Sonar, Mines vs. Rocks)"
+    authors:
+      - family-names: Sejnowski
+        given-names: Terry
+      - family-names: Gorman
+        given-names: R. Paul
+    year: 1988
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: "10.24432/C5T01Q"
+  - type: data
+    title: "Spambase"
+    authors:
+      - family-names: Hopkins
+        given-names: Mark
+      - family-names: Reeber
+        given-names: Erik
+      - family-names: Forman
+        given-names: George
+      - family-names: Suermondt
+        given-names: Jaap
+    year: 1999
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: "10.24432/C53G6X"
+  - type: data
+    title: "Ionosphere"
+    authors:
+      - family-names: Sigillito
+        given-names: V.
+      - family-names: Wing
+        given-names: S.
+      - family-names: Hutton
+        given-names: L.
+      - family-names: Baker
+        given-names: K.
+    year: 1989
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: "10.24432/C5W01B"
+  - type: data
+    title: "Diabetes 130-US Hospitals for Years 1999-2008"
+    authors:
+      - family-names: Clore
+        given-names: John
+      - family-names: Cios
+        given-names: Krzysztof
+      - family-names: DeShazo
+        given-names: Jon
+      - family-names: Strack
+        given-names: Beata
+    year: 2014
+    publisher:
+      name: "UCI Machine Learning Repository"
+    doi: "10.24432/C5230J"
+  - type: article
+    title: "Impact of HbA1c measurement on hospital readmission rates: analysis of 70,000 clinical database patient records"
+    authors:
+      - family-names: Strack
+        given-names: Beata
+      - family-names: DeShazo
+        given-names: Jonathan P.
+      - family-names: Gennings
+        given-names: Chris
+      - family-names: Olmo
+        given-names: Juan L.
+      - family-names: Ventura
+        given-names: Sebastian
+      - family-names: Cios
+        given-names: Krzysztof J.
+      - family-names: Clore
+        given-names: John N.
+    year: 2014
+    journal: "BioMed Research International"
+    volume: 2014
+    start: 781670
+    doi: "10.1155/2014/781670"
+  - type: article
+    title: "PMLB v1.0: an open-source dataset collection for benchmarking machine learning methods"
+    authors:
+      - family-names: Romano
+        given-names: Joseph D.
+      - family-names: Le
+        given-names: Trang T.
+      - family-names: La Cava
+        given-names: William
+      - family-names: Gregg
+        given-names: John T.
+      - family-names: Goldberg
+        given-names: Daniel J.
+      - family-names: Chakraborty
+        given-names: Praneel
+      - family-names: Ray
+        given-names: Natasha L.
+      - family-names: Himmelstein
+        given-names: Daniel
+      - family-names: Fu
+        given-names: Weixuan
+      - family-names: Moore
+        given-names: Jason H.
+    year: 2022
+    journal: "Bioinformatics"
+    volume: 38
+    issue: 3
+    start: 878
+    end: 880
+    doi: "10.1093/bioinformatics/btab727"
+  - type: article
+    title: "SMOTE: synthetic minority over-sampling technique"
+    authors:
+      - family-names: Chawla
+        given-names: Nitesh V.
+      - family-names: Bowyer
+        given-names: Kevin W.
+      - family-names: Hall
+        given-names: Lawrence O.
+      - family-names: Kegelmeyer
+        given-names: W. Philip
+    year: 2002
+    journal: "Journal of Artificial Intelligence Research"
+    volume: 16
+    start: 321
+    end: 357
+    doi: "10.1613/jair.953"
+  - type: article
+    title: "Selection bias in gene extraction on the basis of microarray gene-expression data"
+    authors:
+      - family-names: Ambroise
+        given-names: Christophe
+      - family-names: McLachlan
+        given-names: Geoffrey J.
+    year: 2002
+    journal: "Proceedings of the National Academy of Sciences"
+    volume: 99
+    issue: 10
+    start: 6562
+    end: 6566
+    doi: "10.1073/pnas.102102699"
+  - type: article
+    title: "Leakage in data mining: formulation, detection, and avoidance"
+    authors:
+      - family-names: Kaufman
+        given-names: Shachar
+      - family-names: Rosset
+        given-names: Saharon
+      - family-names: Perlich
+        given-names: Claudia
+      - family-names: Stitelman
+        given-names: Ori
+    year: 2012
+    journal: "ACM Transactions on Knowledge Discovery from Data"
+    volume: 6
+    issue: 4
+    start: 15
+    doi: "10.1145/2382577.2382579"
