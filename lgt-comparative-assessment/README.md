@@ -1,6 +1,6 @@
 # Lifted Gaussian transport: comparative empirical assessment
 
-Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark is implemented in [benchmark/](benchmark/README.md); numerical evidence is not yet verified or committed. No new claim of compute-matched superiority, neural superiority or real-data performance is made.
+Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark completed on hosted CI. [Evidence review](EVIDENCE_REVIEW.md) documents the independently audited first-run artifact, its immutable lock and transfer procedure. No new claim of compute-matched superiority, neural superiority or real-data performance is made.
 
 ## Research question
 
@@ -51,8 +51,8 @@ node reproduce.mjs --check
 
 The check resolves every pinned historical commit/path to its exact blob, verifies the Git object hash, parses strict row shapes, validates all unit pairings and reruns the 13 numerical/protocol checks. It compares the regenerated CSV byte for byte with the committed evidence. Run without `--check` to intentionally regenerate the CSV. No third-party packages, network calls, credentials or mutable source vintages are needed after checkout with full history.
 
-Development validation: all 13 checks and all source row counts/pairings passed in the connector execution environment using the same pure aggregation functions used by the Node script. The evidence was generated directly from the pinned source files read from GitHub, checking returned blob identifiers. The full hosted Git checkout reproduction has not yet run.
+Development validation: all 13 checks and all source row counts/pairings passed in the connector execution environment using the same pure aggregation functions used by the Node script. The evidence was generated directly from the pinned source files read from GitHub, checking returned blob identifiers. Hosted Git checkout reproduction passed alongside the fresh benchmark on [run 48048334297](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/48048334297).
 
-## Next phase
+## Phase B evidence and next step
 
-The original series plan calls for a fresh comparative benchmark with controlled compute and tuning budgets, including appropriate neural alternatives. [The protocol](BENCHMARK_PROTOCOL.md) defines the prospective design and acceptance criteria. The frozen design and implementation are in [benchmark/](benchmark/README.md). No fresh benchmark result or final manuscript should be reported until those runs are available and verified.
+The frozen unconditional design and implementation remain in [benchmark/](benchmark/README.md). [Evidence review](EVIDENCE_REVIEW.md) documents the completed run and independent audit, [the immutable lock](evidence-lock.json) pins the original artifact, and `verify_evidence.py` checks the frozen files and recomputes all summaries offline. The historical benchmark README describes the implementation-time status; this review is the later status record. Preserve the actual artifact files before drafting the final manuscript. The smoke replay is not a second full-grid reproduction.

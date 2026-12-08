@@ -1,6 +1,6 @@
 # Phase B — prospective comparative benchmark protocol
 
-Status: initial unconditional stratum frozen and implemented in [benchmark/](benchmark/README.md); execution and verified evidence pending. Phase A is a retrospective synthesis and must not be used as if it were an independently preregistered hypothesis test.
+Status: initial unconditional stratum executed successfully and independently audited; see [evidence review](EVIDENCE_REVIEW.md). The exact first-run artifact is pinned for transfer to the review branch. Phase A is a retrospective synthesis and must not be used as if it were an independently preregistered hypothesis test.
 
 ## Scope and estimands
 
@@ -35,8 +35,8 @@ Calculate paired within-cell differences using independent replication units, wi
 
 - [x] Freeze a machine-readable experimental design and distinct seed list.
 - [x] Implement the initial unconditional benchmark, neural and classical controls, independent validation/test separation, budget logging and failure handling (validation pending).
-- [ ] Run deterministic correctness tests and reproduce numerical evidence locally and on hosted CI; keep machine-dependent timings separate.
-- [ ] Commit complete results, selection records, resource measurements, failure inventory and original figures with immutable source provenance.
+- [x] Run deterministic correctness tests and a repeated hosted smoke run; execute the complete hosted benchmark and independently recompute the archived summaries locally. Machine-dependent timings remain separate. A second full-grid training run on an independent environment is not claimed.
+- [ ] Commit the complete verified artifact files (including results, selection records, resource measurements, failure inventory and original figures). The immutable lock and guarded branch transfer are supplied; the gate is satisfied only after the actual files are staged and verified.
 - [ ] Review the observed evidence against the protocol, document any deviations, and pin the manuscript to the merged companion release.
 
-Any deviation requires a documented reason. The initial unconditional design is frozen; trajectory/conditional extensions and verified timing evidence remain open.
+Any deviation requires a documented reason. The initial unconditional design is frozen; the original resource measurements are hardware-specific. Trajectory/conditional extensions, independent full-grid retraining, and final editorial review remain open.

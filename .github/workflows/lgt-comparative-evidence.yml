@@ -1,0 +1,95 @@
+name: Verify frozen LGT comparative evidence
+
+on:
+  push:
+    branches:
+      - main
+      - research/lgt-comparative-evidence
+    paths:
+      - 'lgt-comparative-assessment/evidence/**'
+      - 'lgt-comparative-assessment/evidence-lock.json'
+      - 'lgt-comparative-assessment/verify_evidence.py'
+      - '.github/workflows/lgt-comparative-evidence.yml'
+  pull_request:
+    paths:
+      - 'lgt-comparative-assessment/evidence/**'
+      - 'lgt-comparative-assessment/evidence-lock.json'
+      - 'lgt-comparative-assessment/verify_evidence.py'
+      - '.github/workflows/lgt-comparative-evidence.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lgt-comparative-evidence-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    # One-time transfer only to the owner's explicitly named review branch.
+    if: >-
+      github.repository == 'DiogoRibeiro7/Medium-Blog' &&
+      ((github.event_name == 'push' && github.ref == 'refs/heads/research/lgt-comparative-evidence') ||
+       (github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'research/lgt-comparative-evidence' &&
+        github.base_ref == 'main'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/lgt-comparative-evidence
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Import the immutable first-run artifact if absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = research/lgt-comparative-evidence
+          if test -d lgt-comparative-assessment/evidence; then
+            python lgt-comparative-assessment/verify_evidence.py
+          else
+            curl --fail --silent --show-error --location --retry 3 \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/16163600479/zip" \
+              --output "$RUNNER_TEMP/lgt-evidence.zip"
+            python lgt-comparative-assessment/verify_evidence.py --archive "$RUNNER_TEMP/lgt-evidence.zip"
+          fi
+      - name: Commit only audited evidence to the review branch
+        run: |
+          set -euo pipefail
+          git config core.autocrlf false
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- lgt-comparative-assessment/evidence
+          if git diff --cached --quiet; then
+            echo "Pinned evidence already committed."
+          else
+            git diff --cached --name-only
+            git commit -m "Preserve verified Phase B benchmark evidence from run 48048334318"
+            python lgt-comparative-assessment/verify_evidence.py
+            git push origin HEAD:refs/heads/research/lgt-comparative-evidence
+          fi
+
+  verify:
+    needs: stage
+    if: ${{ always() && (needs.stage.result == 'success' || needs.stage.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.stage.result == 'success' && 'research/lgt-comparative-evidence' || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python lgt-comparative-assessment/verify_evidence.py

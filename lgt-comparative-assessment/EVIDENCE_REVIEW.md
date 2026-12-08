@@ -1,0 +1,38 @@
+# Phase B evidence review
+
+## Provenance and completion
+
+The first full run of the frozen unconditional-generation benchmark completed successfully on 8 December 2026: [run 48048334318](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/48048334318), attempt 1, [artifact 16163600479](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/48048334318/artifacts/16163600479). All fourteen jobs succeeded. Nine unit tests passed and the repeated eight-family smoke run reproduced both deterministic evidence files byte for byte. All 960 family/tier releases and 2,760 candidate evaluations succeeded. The failure inventory is empty. The 60 independent groups produced 192 cell-level summaries and 240 primary paired contrasts.
+
+The original 395,997-byte ZIP was downloaded and its SHA-256 independently matched the GitHub artifact digest. All nine manifest-listed files and the manifest itself were hashed independently. The run used synthetic PR merge checkout `4bd39dec43e7b22b59f556be419f2f79a038837b`; the original benchmark code and frozen design are also available at PR head `4e417d2027065ca526c9b860929c55953696f153`. Their Git blob identities match the merged benchmark implementation. [evidence-lock.json](evidence-lock.json) records the source blobs, run, archive digest and each file digest.
+
+The separate local audit recomputed all 960 validation selection decisions and their candidate inventories, checked common split fingerprints, reproduced all 192 cell summaries including resource means, and recomputed all 240 paired differences, sample SDs and win/tie/loss counts. All agreed. This is independent verification of the committed numerical evidence from the original run; it is not an independent full-grid retraining or cross-runner numerical reproduction.
+
+## Selected prespecified comparisons
+
+All values below are means of the five independent seeds in the stated cell. Lower energy is better. The comparisons are descriptive; they are not pooled rankings or significance claims.
+
+- Curved mixture, n=512, d=2, large setting: LGT global/structured energy 0.011044, compared with Gaussian 0.113293, means-only 0.016838, GMM 0.009188, KDE 0.005775 and VAE 0.040615. LGT beats the matched means-only transport in four of five seeds and the tested VAE in all five. GMM and KDE have lower mean discrepancy.
+- Curved mixture, n=512, d=8, large setting: LGT global energy 0.017474 and structured energy 0.091850, compared with Gaussian 0.017366 and 0.133960. The global score does not reflect the substantial mean improvement in the first two coordinates. The matched means-only policy has structured energy 0.124264; LGT improves three seeds and ties two. GMM (0.007989), KDE (0.009194) and VAE (0.050404) all have lower mean structured energy than LGT. The GMM and KDE beat LGT on this metric in all five seeds.
+- In the Gaussian law, large setting, 15 of 20 LGT fits select zero steps; in the Student law, 11 of 20 do. These counts describe the predeclared groups, not a population-wide probability or pooled rank. The source control remains a necessary baseline.
+- In the 512-row eight-dimensional curved mixture, large setting, mean release-distance membership AUC is 0.513445 for LGT, 0.691124 for KDE and 0.687820 for the bootstrap control. The attack is a narrow disclosure diagnostic, not a privacy guarantee. The bootstrap copies training observations by construction.
+
+## Resource interpretation
+
+The first benchmark records single-threaded CPU resource measurements from GitHub-hosted workers. Each law/size/dimension cell ran its families and both settings on the same runner. Five distinct CPU models occur across the twelve cells. Wall-clock time, process CPU time and lifetime process RSS are preserved as measured, not re-estimated on another machine. Comparisons are meaningful only within the stated cell and hardware context; no cross-host speed ranking or strict time-budget equivalence follows. Fit/search time includes lazy estimator imports but excludes interpreter startup and common split preparation. VAE capacity and training budgets are deliberately limited, not an optimally tuned neural baseline. The oracle is not a fitted competitor.
+
+The original plots cover n=512, d=8 separately for each law and contain no pooled rank. Reuse the exact PNGs from the artifact. The final manuscript must retain the negative findings, zero-step decisions, unequal actual computation, finite independent sample sizes and lack of real-data or formal privacy claims.
+
+## Evidence transfer and offline verification
+
+The evidence directory is populated only by the guarded staging job in [the evidence workflow](../.github/workflows/lgt-comparative-evidence.yml). It downloads the single pinned artifact, verifies its exact archive hash and full contents, then commits the original files without alteration to the named review branch. It never writes to main. Once the files are present, routine verification requires no artifact download or training.
+
+With full repository history, run from the repository root:
+
+```bash
+python lgt-comparative-assessment/verify_evidence.py
+```
+
+If GitHub Actions cannot stage the artifact, download that exact ZIP from the run, check out the review branch, run `python lgt-comparative-assessment/verify_evidence.py --archive /path/to/lgt-comparative-benchmark-evidence.zip`, then stage only `lgt-comparative-assessment/evidence/` and push the review branch. The verifier refuses to replace any non-identical existing directory.
+
+Do not mark the evidence committed until the original files are present in the branch and the offline verifier passes. Retire the one-time transfer job after merge; retain the read-only verification and immutable provenance. An independent full-grid retraining on a second environment remains open, as does the editorial manuscript review.
