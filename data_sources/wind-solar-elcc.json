@@ -3,7 +3,7 @@
   "dataset": "wind-solar-elcc-sources",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": null,
+  "commit": "50bd00e713fd960624b60363a19959ea476d3c2d",
   "record": [
     "external/reading-era5-country-energy-1979-2019/metadata.yaml",
     "external/pnnl-tgw-wind-solar-plant-profiles/metadata.yaml",
@@ -13,7 +13,7 @@
   "folder": "wind-solar-elcc",
   "target": "wind-solar-elcc/.cache",
   "retrieved": "2026-12-06",
-  "note": "The Reading and PNNL archives are the files of wind-solar-droughts (Part 1) and the ERCOT native load and the 2015-2025 Open-Meteo files are the files of merit-order-effect (Part 4), with the same URLs, sizes and SHA-256; fetch.py reads them from those folders' caches when the pins agree. The 1980-2014 Open-Meteo files (2 m temperature at three Texas load cells) are new to this study. commit is null until the registry pull request that adds this consumer is merged.",
+  "note": "The Reading and PNNL archives are the files of wind-solar-droughts (Part 1) and the ERCOT native load and the 2015-2025 Open-Meteo files are the files of merit-order-effect (Part 4), with the same URLs, sizes and SHA-256, and fetch.py reads them from those folders' caches when the pins agree. The 1980-2014 Open-Meteo files (2 m temperature at three Texas load cells) are new to this study. The registry records were merged in DiogoRibeiro7/data PR #365.",
   "consumers": [
     "wind-solar-elcc/fetch.py"
   ],

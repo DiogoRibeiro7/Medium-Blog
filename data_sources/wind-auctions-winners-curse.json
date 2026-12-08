@@ -3,7 +3,7 @@
  "dataset": "wind-auctions-winners-curse-sources",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "68c7a4e08bb5ac44c9677e37c1b4dea84aa36880",
  "record": [
   "external/bnetza-onshore-wind-tenders/metadata.yaml",
   "external/boem-offshore-wind-lease-sales/metadata.yaml",
@@ -12,7 +12,7 @@
  "folder": "wind-auctions-winners-curse",
  "target": "wind-auctions-winners-curse/.cache",
  "retrieved": "2026-12-06",
- "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The Bundesnetzagentur workbook and results page, BOEM's sale table and lease table, and NYSERDA's contract table are updated in place by their providers (after each tender round, sale or quarterly refresh), so a revision upstream will stop them matching; the round-by-round PDFs of the six sales do not change. source_updated is the date the provider prints on the file: the workbook's 'Stand', the sale table's 'Updated', the lease page's last update, and NYSERDA's 'Data Through Date'. The three registry records are proposed on the DiogoRibeiro7/data branch wind-auctions-winners-curse; commit is null until they are on main. A snapshot of these exact files in the registry would keep this run reproducible after the providers update them.",
+ "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The Bundesnetzagentur workbook and results page, BOEM's sale table and lease table, and NYSERDA's contract table are updated in place by their providers (after each tender round, sale or quarterly refresh), so a revision upstream will stop them matching. The round-by-round PDFs of the six sales do not change. source_updated is the date the provider prints on the file: the workbook's 'Stand', the sale table's 'Updated', the lease page's last update, and NYSERDA's 'Data Through Date'. The three registry records were merged in DiogoRibeiro7/data PR #360. A snapshot of these exact files in the registry would keep this run reproducible after the providers update them.",
  "consumers": [
   "wind-auctions-winners-curse/fetch.py"
  ],

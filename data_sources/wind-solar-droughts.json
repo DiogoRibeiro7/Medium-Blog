@@ -3,7 +3,7 @@
   "dataset": "wind-solar-droughts-sources",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": null,
+  "commit": "50bd00e713fd960624b60363a19959ea476d3c2d",
   "record": [
     "external/reading-era5-country-energy-1979-2019/metadata.yaml",
     "external/pnnl-tgw-wind-solar-plant-profiles/metadata.yaml"
@@ -11,7 +11,7 @@
   "folder": "wind-solar-droughts",
   "target": "wind-solar-droughts/.cache",
   "retrieved": "2026-12-05",
-  "note": "Both archives are too large for the registry's canonical snapshots (573 MB and 3.1 GB), so they are pinned here by URL, size and SHA-256 and downloaded at each run. The two external records in DiogoRibeiro7/data are not yet created; commit is null until they are.",
+  "note": "Both archives are too large for the registry's canonical snapshots (573 MB and 3.1 GB), so they are pinned here by URL, size and SHA-256 and downloaded at each run. The two external records (reading-era5-country-energy-1979-2019 and pnnl-tgw-wind-solar-plant-profiles) were merged in DiogoRibeiro7/data PR #365.",
   "files": [
     {
       "path": "reading_ERA5_energy_hourly.zip",
