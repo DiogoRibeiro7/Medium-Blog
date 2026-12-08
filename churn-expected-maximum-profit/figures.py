@@ -57,7 +57,7 @@ def profit_curve(p: np.ndarray, y: np.ndarray, shares: np.ndarray) -> np.ndarray
     return cum[np.round(shares * len(y)).astype(int)]
 
 
-def fig1_profit_curve(res: dict, scores: dict, best: str, out: Path) -> None:
+def fig2_profit_curve(res: dict, scores: dict, best: str, out: Path) -> None:
     y = scores["y"]
     shares = np.linspace(0, 1, 701)
     fig, ax = plt.subplots(figsize=(10.5, 5.8))
@@ -110,11 +110,11 @@ def fig1_profit_curve(res: dict, scores: dict, best: str, out: Path) -> None:
         "Economics of Verbraken et al. (2013): CLV 200, incentive 10, contact 1, mean acceptance 0.3.",
     )
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(out / "fig1_profit_curve.png", dpi=200)
+    fig.savefig(out / "fig2_profit_curve.png", dpi=200)
     plt.close(fig)
 
 
-def fig2_models_and_rules(res: dict, best: str, out: Path) -> None:
+def fig1_models_and_rules(res: dict, best: str, out: Path) -> None:
     s = res["summary"]
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 5.4), gridspec_kw={"width_ratios": [1, 1.15]})
     grid(ax1)
@@ -169,7 +169,7 @@ def fig2_models_and_rules(res: dict, best: str, out: Path) -> None:
     ax2.set_title(f"Campaign rules move profit more ({A.LABELS[best].lower()} in blue)", loc="left", fontsize=10.5)
     note(fig, "Means over 10 repetitions of 5-fold cross-validation; lines on the left span the 10 repetitions.")
     fig.tight_layout(rect=(0, 0.03, 1, 1), w_pad=3)
-    fig.savefig(out / "fig2_models_and_rules.png", dpi=200)
+    fig.savefig(out / "fig1_models_and_rules.png", dpi=200)
     plt.close(fig)
 
 
@@ -250,8 +250,8 @@ def main() -> None:
     res = json.loads((src / "results.json").read_text())
     scores = dict(np.load(src / "scores.npz"))
     best = max(A.MODELS, key=lambda m: np.mean(res["summary"][m]["empc"]))
-    fig1_profit_curve(res, scores, best, out)
-    fig2_models_and_rules(res, best, out)
+    fig1_models_and_rules(res, best, out)
+    fig2_profit_curve(res, scores, best, out)
     fig3_economics(res, out)
     fig4_acceptance(res, out)
 

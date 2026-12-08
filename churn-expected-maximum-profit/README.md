@@ -26,7 +26,7 @@ IBM's Telco Customer Churn sample: 7,043 customers of a fictional telecommunicat
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v   # profit measures against brute force and closed forms, data handling
-python analysis.py > output.txt           # everything, about 14 minutes on 2 cores
+python analysis.py > output.txt           # everything, 10 to 15 minutes on 2 cores
 python figures.py                         # figures/fig1 to fig4, from results/
 python analysis.py --quick                # 2 repetitions and 1 tuning repetition, in results/quick/
 python analysis.py --from-results         # reprint the report from results/ without recomputing

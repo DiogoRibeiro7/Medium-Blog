@@ -364,6 +364,17 @@ def best_share(score: np.ndarray, y: np.ndarray, econ: Economics = BASE) -> floa
     return float(np.argmax(cum) / len(y))
 
 
+SHARES = np.round(np.arange(0.05, 1.0001, 0.05), 2)
+
+
+def profit_at_shares(score: np.ndarray, y: np.ndarray, shares: np.ndarray, econ: Economics = BASE) -> np.ndarray:
+    """Profit per customer, at the mean acceptance rate, of contacting each share from the top score down."""
+    order = np.argsort(-score, kind="mergesort")
+    per = np.where(y[order] == 1, econ.gain(), -econ.cost)
+    cum = np.r_[0.0, np.cumsum(per)] / len(y)
+    return cum[np.round(shares * len(y)).astype(int)]
+
+
 def brier(p: np.ndarray, y: np.ndarray) -> float:
     """Mean squared error of the probabilities."""
     return float(np.mean((p - y) ** 2))
@@ -479,6 +490,7 @@ def summarise(cv: dict[str, list[Repeat]], y: np.ndarray) -> dict:
                 "mpc": pm.mpc,
                 "mpc_share": pm.mpc_share,
                 "mean_p": float(rep.p.mean()),
+                "curve": profit_at_shares(rep.p, y, SHARES).tolist(),
             }
             for k, flag in rep.flags.items():
                 row[f"profit_{k}"] = campaign_profit(flag, y)
@@ -791,6 +803,15 @@ def print_report(res: dict) -> None:
         print(f"    MPC at gamma 0.3 {mean_range(r['mpc'])}, share {mean_range(r['mpc_share'])}")
         for k in RULES:
             print(f"    rule {k:14s} profit {mean_range(r['profit_' + k])}, share {mean_range(r['share_' + k])}")
+
+    print("\nProfit per customer against the share contacted from the top score down, mean over repetitions")
+    print("  shares: " + " ".join(f"{v:.2f}" for v in SHARES))
+    for m in MODELS:
+        curve = np.mean(np.array(s[m]["curve"]), axis=0)
+        print(f"  {m:16s} " + " ".join(f"{v:.2f}" for v in curve))
+    curve = np.mean(np.array(s["logistic"]["curve"]), axis=0)
+    near = SHARES[curve >= curve.max() - 0.25]
+    print(f"  logistic: within 0.25 of its best grid value for shares {near.min():.2f} to {near.max():.2f}")
 
     auc_m = np.array([np.mean(s[m]["auc"]) for m in MODELS])
     empc_m = np.array([np.mean(s[m]["empc"]) for m in MODELS])

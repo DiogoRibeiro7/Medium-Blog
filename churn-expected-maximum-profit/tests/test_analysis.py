@@ -91,6 +91,12 @@ class ProfitMeasures(unittest.TestCase):
         best = max(range(6), key=lambda k: a.campaign_profit(a.top_share(s, k / 5), y))
         self.assertAlmostEqual(a.best_share(s, y), best / 5)
 
+    def test_profit_at_shares_matches_top_share(self):
+        s, y = scores_with_ties(3, n=200)
+        shares = np.array([0.1, 0.25, 0.5, 1.0])
+        expected = [a.campaign_profit(a.top_share(s, q), y) for q in shares]
+        np.testing.assert_allclose(a.profit_at_shares(s, y, shares), expected, atol=1e-12)
+
     def test_lift_and_brier(self):
         y = np.array([1] * 10 + [0] * 90, dtype=np.int8)
         s = np.linspace(1, 0, 100)
