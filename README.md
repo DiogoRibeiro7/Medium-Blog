@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-327 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
+328 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -517,6 +517,7 @@ Add these folders to `projects.yml`.
 - [`simulated-annealing-feature-selection/`](simulated-annealing-feature-selection/) — Simulated annealing for feature selection, tested against stepwise selection and the lasso on rows it never saw
 - [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`spending-line-multipliers/`](spending-line-multipliers/) — Spending-line multipliers: wages, pensions and the other lines
+- [`star-subgroup-multiplicity/`](star-subgroup-multiplicity/) — Subgroup analysis in the Tennessee STAR experiment: Holm, Benjamini–Hochberg, empirical Bayes and a relabelling null
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis
