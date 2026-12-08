@@ -1,0 +1,66 @@
+name: Reproduce churn-expected-maximum-profit
+
+on:
+  pull_request:
+    paths:
+      - 'churn-expected-maximum-profit/**'
+      - 'data_sources/ibm-telco-customer-churn.json'
+      - '.github/workflows/churn-expected-maximum-profit.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'churn-expected-maximum-profit/**'
+      - 'data_sources/ibm-telco-customer-churn.json'
+      - '.github/workflows/churn-expected-maximum-profit.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: churn-expected-maximum-profit
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: churn-expected-maximum-profit/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the profit measures and the data handling
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the study and compare with the committed output
+        run: |
+          python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
+          if ! python check_output.py output.txt "$RUNNER_TEMP/output.txt"; then
+            diff -u output.txt "$RUNNER_TEMP/output.txt" || true
+            echo "::error file=churn-expected-maximum-profit/output.txt::rerun output differs from the committed output.txt beyond rounding"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_models_and_rules fig2_profit_curve fig3_economics fig4_acceptance; do
+            test -s "figures/$f.png"
+          done

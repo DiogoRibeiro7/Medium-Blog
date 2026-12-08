@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Expected maximum profit (EMPC) for churn models: seven classifiers and five campaign rules on the IBM Telco sample"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/churn-expected-maximum-profit"
+references:
+  - type: article
+    title: "A novel profit maximizing metric for measuring classification performance of customer churn prediction models"
+    authors:
+      - family-names: Verbraken
+        given-names: Thomas
+      - family-names: Verbeke
+        given-names: Wouter
+      - family-names: Baesens
+        given-names: Bart
+    year: 2013
+    journal: "IEEE Transactions on Knowledge and Data Engineering"
+    volume: 25
+    issue: 5
+    start: 961
+    end: 973
+    doi: "10.1109/TKDE.2012.50"
+  - type: data
+    title: "Telco Customer Churn sample"
+    authors:
+      - name: "IBM"
+    url: "https://github.com/IBM/telco-customer-churn-on-icp4d"
+    commit: "d5371f5d83a446ad5673cbcca3b814b926491f8a"
+  - type: article
+    title: "Defection detection: measuring and understanding the predictive accuracy of customer churn models"
+    authors:
+      - family-names: Neslin
+        given-names: Scott A.
+      - family-names: Gupta
+        given-names: Sunil
+      - family-names: Kamakura
+        given-names: Wagner
+      - family-names: Lu
+        given-names: Junxiang
+      - family-names: Mason
+        given-names: Charlotte H.
+    year: 2006
+    journal: "Journal of Marketing Research"
+    volume: 43
+    issue: 2
+    start: 204
+    end: 211
