@@ -12,6 +12,11 @@ on:
       - 'pension-inflation/**'
       - '.github/workflows/pension-inflation.yml'
   workflow_dispatch:
+    inputs:
+      compare_live:
+        description: 'Compare the frozen snapshot with current OECD and Eurostat responses'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,9 +51,6 @@ jobs:
       - name: Test the methods on cases with a known answer
         run: python -m unittest discover -s tests -v
 
-      - name: Compare the committed snapshot with the OECD and Eurostat
-        run: python fetch_data.py
-
       - name: Rerun the analysis and compare with the committed output
         run: |
           python pension_numbers.py > "$RUNNER_TEMP/output.txt"
@@ -64,3 +66,7 @@ jobs:
           for f in fig1_fan fig2_heatmap fig3_rules fig4_level_vs_indexed fig5_portugal; do
             test -s "figures/$f.png"
           done
+
+      - name: Compare the committed snapshot with the OECD and Eurostat (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.compare_live }}
+        run: python fetch_data.py

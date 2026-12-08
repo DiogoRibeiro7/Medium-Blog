@@ -38,7 +38,7 @@ The committed snapshot is in `data/`, taken on 20 November 2026:
 - **HICP.** Eurostat `prc_hicp_aind`: annual average index.
 - **Portuguese pension updates.** `portugal_updates.csv` is transcribed by hand from the ordinances in the Diário da República. Each row names its source. `portugal_first_bracket_coefficients.csv` is the official cumulative table used to check the transcription.
 
-`fetch_data.py` downloads the OECD and Eurostat series again and reports whether the snapshot still matches.
+`fetch_data.py` optionally downloads the OECD and Eurostat series again and reports whether the snapshot still matches. This is a separate source-vintage comparison, not a prerequisite for reproducing the analysis. It never replaces the committed snapshot unless explicitly invoked with `--write`.
 
 ## Method notes
 
@@ -59,12 +59,13 @@ The committed snapshot is in `data/`, taken on 20 November 2026:
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v    # the methods on cases with a known answer
-python fetch_data.py                       # snapshot compared with the OECD and Eurostat
 python pension_numbers.py > output.txt     # every number in the article
 python figures.py                          # figures/
 ```
 
-The workflow `.github/workflows/pension-inflation.yml` runs all of this, and fails if `output.txt` changes.
+The workflow [pension-inflation.yml](../.github/workflows/pension-inflation.yml) runs these checks against the committed data, and fails if `output.txt` changes. It does not query OECD or Eurostat on routine pull requests or main-branch pushes.
+
+To compare with the current source vintage, run `python fetch_data.py` separately in a clean checkout, or manually dispatch the workflow with `compare_live` enabled. The comparison reports source differences without overwriting the archived inputs. Follow the [shared research data reuse policy](../docs/shared-research-data.md) before acquiring a new vintage.
 
 ## Limits
 
