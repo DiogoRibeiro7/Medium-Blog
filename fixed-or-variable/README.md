@@ -56,12 +56,14 @@ Both reference rates are floored at zero.
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v    # the methods on cases with a known answer
-python fetch_data.py                       # Euribor, checked against its digest; snapshot compared with Eurostat
+python -c "from fetch_data import euribor_csv; print(euribor_csv())"
 python mortgage_numbers.py > output.txt    # every number in the article
 python figures.py                          # figures/
 ```
 
-The workflow `.github/workflows/fixed-or-variable.yml` runs all of this and fails if `output.txt` changes.
+The [fixed-or-variable workflow](../.github/workflows/fixed-or-variable.yml) runs the tests, reproduces the numbers and draws the figures. It fails if `output.txt` changes. The Euribor input is still downloaded and checked against its pinned digest because it is not redistributed in the repository. Routine pull requests and main-branch pushes do not repeat the optional live snapshot comparison.
+
+To compare the archived snapshot with current Eurostat data, run `python fetch_data.py` separately in a clean checkout, or manually dispatch the workflow with `compare_live` enabled. This comparison does not overwrite the snapshot unless `--write` is explicitly supplied locally. Follow the [shared research data reuse policy](../docs/shared-research-data.md) before acquiring a new vintage.
 
 ## Limits
 
