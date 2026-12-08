@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Difference in differences on a dynamic-pricing trial: Low Carbon London, 2013"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/dynamic-pricing-london"
+references:
+  - type: data
+    title: "SmartMeter Energy Consumption Data in London Households (Low Carbon London)"
+    authors:
+      - name: "UK Power Networks"
+    year: 2015
+    url: "https://data.london.gov.uk/dataset/smartmeter-energy-use-data-in-london-households"
+  - type: thesis
+    title: "Dynamic time-of-use electricity pricing for residential demand response: design and analysis of the Low Carbon London smart-metering trial"
+    authors:
+      - family-names: Schofield
+        given-names: James
+    year: 2015
+    institution:
+      name: "Imperial College London"
+    url: "https://spiral.imperial.ac.uk/handle/10044/1/25575"

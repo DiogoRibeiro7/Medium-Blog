@@ -150,14 +150,17 @@ def reduce_readings(zip_path: Path) -> dict:
 def fetch_all() -> dict[str, Path]:
     """Download what is missing, check both files against the contract and reduce the readings once per pin."""
     files = json.loads(CONTRACT.read_text())["files"]
+    marker = DERIVED / "readings.key"
+    want = key(files)
+    reduced = marker.exists() and marker.read_text().strip() == want and READINGS.exists()
     for e in files:
+        if reduced and e["path"].startswith("lcl/"):
+            continue  # the monthly files were built from these pinned bytes (see key)
         path = CACHE / e["path"]
         if not path.exists():
             download(e["url"], path)
         check(e, path)
-    marker = DERIVED / "readings.key"
-    want = key(files)
-    if not (marker.exists() and marker.read_text().strip() == want and READINGS.exists()):
+    if not reduced:
         DERIVED.mkdir(exist_ok=True)
         log = reduce_readings(CACHE / "lcl" / "LCL-FullData.zip")
         (DERIVED / "readings_log.json").write_text(json.dumps(log, indent=2) + "\n")

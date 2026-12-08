@@ -354,6 +354,7 @@ folders:
   org-chart-task-fit: ml-and-statistical-methods
   outage-extreme-days: {group: energy-chain, part: 9}
   peak-demand-temperature: {group: energy-chain, part: 10}
+  dynamic-pricing-london: {group: energy-chain, part: 11}
   outlier-is-not-an-error: statistics-for-data-scientists
   pandemic-inflation-unequal-recovery: {group: us-political-economy, part: 8}
   pca-vs-latent-factors-for-data-scientists: statistics-for-data-scientists
