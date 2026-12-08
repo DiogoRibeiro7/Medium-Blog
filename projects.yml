@@ -299,6 +299,7 @@ folders:
   housing-supply-counterfactual: housing
   hybrid-discrepancy-generators: {group: contact-centre-synthetic-data, part: 2}
   iberian-electricity-lp: operations-and-decisions
+  iberian-exception-prices: {group: energy-chain, part: 14}
   ibiza-history: history-measured
   ie-lu-fund-intermediation: {group: europe-low-wage-path, part: 105}
   imperfect-test-prevalence: science-and-mathematics
