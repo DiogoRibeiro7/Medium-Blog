@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dataset": "pioneers-and-followers-2026-12-08",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "77ca0b088865ebb9609a9b69d95de0b71ce712b5",
+  "record": "datasets/pioneers-and-followers-2026-12-08/metadata.yaml",
+  "folder": "pioneer-follower-survival",
+  "target": "pioneer-follower-survival/data/entrants",
+  "retrieved": "2026-12-08",
+  "note": "One hand-compiled table with sources per row: 81 entries (21 pioneers, 60 followers) in 21 product categories, with entry, leadership and exit years and money and complementary-asset codes.",
+  "files": [
+    {
+      "path": "raw/entrants.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/77ca0b088865ebb9609a9b69d95de0b71ce712b5/datasets/pioneers-and-followers-2026-12-08/raw/entrants.csv",
+      "bytes": 39042,
+      "sha256": "e32f92dc3019884ba45c3a5745d01e0e826be92eef7416676fc02c189e0970a6",
+      "source_updated": "2026-12-08"
+    }
+  ],
+  "consumers": [
+    "pioneer-follower-survival/fetch.py",
+    "pioneer-follower-survival/panel.py"
+  ]
+}
