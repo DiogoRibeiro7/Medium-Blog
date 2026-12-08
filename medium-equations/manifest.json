@@ -3788,5 +3788,35 @@
    "name": "eq07",
    "tex": "|\\delta| \\ > \\ \\sigma \\sqrt{\\beta\\, \\frac{m_1 + m_2}{m_1\\, m_2}}"
   }
+ ],
+ "statistics-for-data-scientists/star-subgroup-multiplicity": [
+  {
+   "name": "eq01",
+   "tex": "y_{is} = \\alpha_s + \\beta_k\\, T_i + \\varepsilon_{is}, \\qquad i \\in \\text{subgroup } k"
+  },
+  {
+   "name": "eq02",
+   "tex": "y_{is} = \\alpha_s + b\\, T_i + c\\, S_{ki} + d_k\\, T_i S_{ki} + \\varepsilon_{is}"
+  },
+  {
+   "name": "eq03",
+   "tex": "y_i^{(0)} = y_i - \\hat\\theta\\, T_i, \\qquad y_i^{*} = y_i^{(0)} + \\hat\\theta\\, T_i^{*}"
+  },
+  {
+   "name": "eq04",
+   "tex": "\\text{reject } H_{(1)}, \\dots, H_{(r)}, \\quad r = \\max\\Big\\{ j : p_{(i)} \\le \\frac{\\alpha}{m - i + 1} \\ \\text{for all } i \\le j \\Big\\}"
+  },
+  {
+   "name": "eq05",
+   "tex": "\\text{reject } H_{(1)}, \\dots, H_{(r)}, \\quad r = \\max\\Big\\{ j : p_{(j)} \\le \\frac{j}{m}\\, q \\Big\\}"
+  },
+  {
+   "name": "eq06",
+   "tex": "\\hat\\tau^2 = \\max\\left(0,\\ \\frac{Q - (K-1)}{\\sum_k w_k - \\sum_k w_k^2 \\big/ \\sum_k w_k}\\right), \\qquad Q = \\sum_k w_k\\,(\\hat\\beta_k - \\bar\\beta)^2"
+  },
+  {
+   "name": "eq07",
+   "tex": "\\tilde\\beta_k = \\hat\\mu + \\frac{\\hat\\tau^2}{\\hat\\tau^2 + s_k^2}\\,\\big(\\hat\\beta_k - \\hat\\mu\\big)"
+  }
  ]
 }
