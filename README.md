@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-331 top-level folders: 101 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
+332 top-level folders: 101 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 42 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -510,6 +510,7 @@ Add these folders to `projects.yml`.
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`preferential-attachment-citations/`](preferential-attachment-citations/) — Measuring the Barabási–Albert attachment rule on arXiv citations
+- [`preprocessing-leakage-cv/`](preprocessing-leakage-cv/) — Preprocessing leakage in cross-validation: eight steps fitted before and inside the folds on five UCI datasets
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
 - [`psd-name-outlived-party/`](psd-name-outlived-party/) — The PSD: the name and the position
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?
