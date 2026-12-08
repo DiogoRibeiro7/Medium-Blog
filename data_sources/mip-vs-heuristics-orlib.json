@@ -1,0 +1,763 @@
+{
+ "schema_version": 1,
+ "dataset": "mip-vs-heuristics-orlib-sources",
+ "layer": "external",
+ "repository": "DiogoRibeiro7/data",
+ "commit": null,
+ "record": [
+  "external/orlib-set-covering/metadata.yaml",
+  "external/orlib-uncapacitated-facility-location/metadata.yaml",
+  "external/orlib-generalised-assignment/metadata.yaml"
+ ],
+ "folder": "mip-vs-heuristics-orlib",
+ "target": "mip-vs-heuristics-orlib/.cache",
+ "retrieved": "2026-12-08",
+ "note": "Instances from J. E. Beasley's OR-Library (MIT licence), read from GitHub copies pinned to commits because the OR-Library site could not be reached from the retrieval environment, and verified by size and SHA-256 at each run. Where a second independent copy exists it is listed as a mirror with identical bytes. The optimal facility location values come with UflLib's optimal assignments, which analysis.py re-evaluates. The set covering and generalised assignment values are published optimal or best known values compiled in two repositories (charlyisidore/scp and rafaelmartinelli/AssignmentProblems.jl). Each file is a fixed release with no provider stamp, so no file has source_updated. The three registry records are proposed on the DiogoRibeiro7/data branch source/orlib-mip-benchmarks; commit is null until they are on main.",
+ "consumers": [
+  "mip-vs-heuristics-orlib/analysis.py"
+ ],
+ "files": [
+  {
+   "path": "scp41.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp41.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp41.txt"
+   ],
+   "bytes": 20562,
+   "sha256": "85788fe18b2af8034fea25619a8ce0e8db1c870935854f73d9be4bb721ae445e",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp42.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp42.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp42.txt"
+   ],
+   "bytes": 20428,
+   "sha256": "08094a5dda03cdc4975e5750978131f45462645ff1f44abd0816c05cf706edd7",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp43.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp43.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp43.txt"
+   ],
+   "bytes": 20401,
+   "sha256": "19e94d9825584b00fb795af2bd3cd17d1e21966ad75c563c8b936da8b83c4105",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp44.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp44.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp44.txt"
+   ],
+   "bytes": 20531,
+   "sha256": "253cc2e40df68757edb97b272d4b844000297b40894532bd85e33e2e045a6c68",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp45.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp45.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp45.txt"
+   ],
+   "bytes": 20262,
+   "sha256": "05ddb202c92a26623036486fadd089f73d5ec0ce8cfc262ca44f17a3b9de8863",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp46.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp46.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp46.txt"
+   ],
+   "bytes": 20855,
+   "sha256": "465c0a82beed8789cf0ae6104c035925d4539b6967956428cd8fbafe65a1c316",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp47.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp47.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp47.txt"
+   ],
+   "bytes": 20149,
+   "sha256": "74bcc2f3544a37c4ef0f18cce72285a665137e9b509fb48e8ab1be581c10a9db",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp48.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp48.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp48.txt"
+   ],
+   "bytes": 20554,
+   "sha256": "5c1137889bc04ea982f21ce9783c16fb88092d628fd9fe739150821cc03f3be8",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp49.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp49.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp49.txt"
+   ],
+   "bytes": 20355,
+   "sha256": "4239aa79093ee7cb00ec2958ad5f6e092b0f099742cbd2822bd8ad9177c18c79",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp410.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp410.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/set4/scp410.txt"
+   ],
+   "bytes": 20123,
+   "sha256": "d10d8531380a005299a4dce4c08a77c11568cdbd484a0ccf1da3a3e7c65b5187",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp51.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp51.txt",
+   "bytes": 44155,
+   "sha256": "c97d8cb7b00e8528efb9114565c02292fd5efa147ce4bf8e6208df843d1a60f8",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp52.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp52.txt",
+   "bytes": 44205,
+   "sha256": "070585918b02d5eee078b03373b6cc4e6d5b1643da06e4b18a3f06963cd1f1b0",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp53.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp53.txt",
+   "bytes": 44312,
+   "sha256": "15bf4cdf3e88040b11f9991389c5285001fa665f8a22fc1b17f30a9616a8131a",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp54.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp54.txt",
+   "bytes": 43921,
+   "sha256": "ff32fd1cb0eadd2f056a5eb7b08ba60934253ef2546b449159d5c379d7c803ab",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp55.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp55.txt",
+   "bytes": 43595,
+   "sha256": "939e60400a50bd9ca400e90242e5d9085fa7350a74c8827ecc328dfc74f84395",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp56.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp56.txt",
+   "bytes": 44197,
+   "sha256": "1cbb7f77759117fb18c15be5c6b1f79dbf85999ed1f98ba6710b5db82d8e04c9",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp57.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp57.txt",
+   "bytes": 44615,
+   "sha256": "f953675a5252b8108cf438307eefc95edab69ff057bbc4fc601e02b9ff60e51f",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp58.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp58.txt",
+   "bytes": 43835,
+   "sha256": "23868d4492a4dc1d8879d20fff14aecfe0bbe9181515395a4ad175f69502fbaa",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp59.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp59.txt",
+   "bytes": 43637,
+   "sha256": "cc8bf6b4f4f56ac076041e2f28578e25438bb6de19d32c57432f28de2d255d96",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scp510.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scp510.txt",
+   "bytes": 44238,
+   "sha256": "e7d521e4d2df266cb80d87d9f43604bac0805d2bb634b959b21a2f934cb32e87",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpa1.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpa1.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setA/scpa1.txt"
+   ],
+   "bytes": 97110,
+   "sha256": "e47f63dcaf249b141396a0ad9dbb34ace7b97de3d5554907e0bbf5389a5bf39d",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpa2.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpa2.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setA/scpa2.txt"
+   ],
+   "bytes": 97016,
+   "sha256": "e8fd17b3e0e505c905531d561f4f594a592d23963fb4bff4115fcf0e58b307de",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpa3.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpa3.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setA/scpa3.txt"
+   ],
+   "bytes": 97052,
+   "sha256": "f94819f246404fec3e84ea05c04dacca271a1c8f93cfb2dc398dd693d9eda7a9",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpa4.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpa4.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setA/scpa4.txt"
+   ],
+   "bytes": 97021,
+   "sha256": "bee46166d53b16141d0148cbe25b16da358bb0de8b7b2ae935c70a302cd481d3",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpa5.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpa5.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setA/scpa5.txt"
+   ],
+   "bytes": 97012,
+   "sha256": "676c40fc9a984507922345cefb59a6b1f5ff42256e8913e4d470d151eb625255",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpb1.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpb1.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setB/scpb1.txt"
+   ],
+   "bytes": 225212,
+   "sha256": "301b3235b29af5e20f4f4478d5e0f8a472ade9139495fb74d8a9c70811c91fc1",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpb2.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpb2.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setB/scpb2.txt"
+   ],
+   "bytes": 225038,
+   "sha256": "d89600b2f4c6300199063aa84346e537819e2ff7837873e911ba2fdeefd059ff",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpb3.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpb3.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setB/scpb3.txt"
+   ],
+   "bytes": 225263,
+   "sha256": "fb76451bf349d1ecdbcfad1dbf12902e901a306b5caa9be78095ea7860cb0924",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpb4.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpb4.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setB/scpb4.txt"
+   ],
+   "bytes": 225215,
+   "sha256": "2af8da888923351f192fc7b604e8b3aca58fdb7b65dfa9660a824669742b6e22",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpb5.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpb5.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setB/scpb5.txt"
+   ],
+   "bytes": 225198,
+   "sha256": "ba760cb95a5294a4b64f8fbddb67f4030833f89817c869d64d94208d4b1a72cf",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpc1.txt",
+   "url": "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setC/scpc1.txt",
+   "bytes": 170051,
+   "sha256": "2edb7c60a7b237184d2d1bd2e0548626e7cb68274fb5ed8729ff3c96274f30b4",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpc2.txt",
+   "url": "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setC/scpc2.txt",
+   "bytes": 169702,
+   "sha256": "e5eee8ff791b3cef6d798d22de4adef0c29ace58c956557c9ac57e2366f04b4c",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpc3.txt",
+   "url": "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setC/scpc3.txt",
+   "bytes": 169682,
+   "sha256": "ee57a67bdedf79cd8fd4db862d5c24534a29ce485b11a67d18e07107bdf2e515",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpc4.txt",
+   "url": "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setC/scpc4.txt",
+   "bytes": 169724,
+   "sha256": "50f6664962ab5310c0f69cd1c7279da4a8df6ababe6b1ff8af6817e44d606b6c",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpc5.txt",
+   "url": "https://raw.githubusercontent.com/Melissabr20/MaximumCoveringProblem-x-ParticleSwarmOptimization/c7190a75a913d616be93d63038ba3bc78f2524b6/Benchmark/setC/scpc5.txt",
+   "bytes": 169664,
+   "sha256": "964524c45719d928d9f8f78da721e118c8cd5ca3e8406b25e74e7499bb9911ac",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnre1.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnre1.txt",
+   "bytes": 1243844,
+   "sha256": "d47ed62600f686c0a37c61f51606c5eba42ff0201fcdd9cb824fbb4ed823e0df",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnre2.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnre2.txt",
+   "bytes": 1243435,
+   "sha256": "305ffd74282d5280351465b0362f78c99a296fbd8ffee188461b48c8bdfc5b23",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnre3.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnre3.txt",
+   "bytes": 1243514,
+   "sha256": "53237a6e9e7210edc5a5123c568cbd047234121d49850a9b7756dfd529fad821",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnre4.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnre4.txt",
+   "bytes": 1243363,
+   "sha256": "337726599934cda5d44d5c2df965a3a9958f3e6da5e4b6ab82f7134b1dc0f1d9",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnre5.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnre5.txt",
+   "bytes": 1243736,
+   "sha256": "8ab78be03043f8ac1934dc0e82ae9b70ef21038799f597a5047ebd32f9fca666",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrf1.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrf1.txt",
+   "bytes": 2470947,
+   "sha256": "85685258dee69f21aedd8cf6246ebf51a8e7e93e40e61d71fc2beaed54362370",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrf2.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrf2.txt",
+   "bytes": 2470699,
+   "sha256": "6b60e0d6fae1ed81a9b1c6c6e6bf616cea4846668df12fb1f512b065040fdb98",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrf3.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrf3.txt",
+   "bytes": 2470758,
+   "sha256": "63ee594cfe45332cd30481e27772c548559a25feec2995e2e56b04ebce3f47d6",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrf4.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrf4.txt",
+   "bytes": 2471049,
+   "sha256": "00763b8683d0880f5c05d67825418c4b7631a712a8641bb7a473ab46192b89c9",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrf5.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrf5.txt",
+   "bytes": 2471133,
+   "sha256": "fa44b2c468f1291745952cb86f4a3c4062ee8536502ff30949aa9f55ca526665",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrg1.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrg1.txt",
+   "bytes": 1039042,
+   "sha256": "ca3b01d305d33db1cd01b4cb8e8d2718e2d5773387afc6dd1a4cdb1945722dd4",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrg2.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrg2.txt",
+   "bytes": 1038805,
+   "sha256": "11cf31e6a1b850d0efca5873f10072335c52404acca62c9c83a5aaf396521b54",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrg3.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrg3.txt",
+   "bytes": 1039319,
+   "sha256": "bb408dc057bb2bc04bcc6334acb440b8014c459d186b6dc6342bcebc0bd13e29",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrg4.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrg4.txt",
+   "bytes": 1039026,
+   "sha256": "07597c9bd064cb0210807104d59a2ddc7d7f7a5ee39ecdd113931fed6649777d",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrg5.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrg5.txt",
+   "bytes": 1038997,
+   "sha256": "d2ac940bef937984a5d1b720fdd9a8dc3478dcfad73fa58a6bc44fb11d980400",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrh1.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrh1.txt",
+   "bytes": 2544309,
+   "sha256": "7bc0e64eb601ba6327b356dafb041206d0f7c84f7867d97a6bdb07d3998f95c2",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrh2.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrh2.txt",
+   "bytes": 2544411,
+   "sha256": "77b710c07e045d39ea9ebb5739adecb2476c85b6d0ebcb6209a310eb999a210c",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrh3.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrh3.txt",
+   "bytes": 2544330,
+   "sha256": "7adad74e197e807f0c0fb72ccfbc804f7fb9756c2a8e19baf2e9938c16805d89",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrh4.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrh4.txt",
+   "bytes": 2544457,
+   "sha256": "ada7e3e4b547626623e7bc0c990abac5ca8296b469fdbb26ceafd2e4beb49fda",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "scpnrh5.txt",
+   "url": "https://raw.githubusercontent.com/caerbannogwhite/set-covering-problem/9b46677abe627d23927519c1a48c0419bca68657/data/scpnrh5.txt",
+   "bytes": 2544360,
+   "sha256": "827afb4d69ce6acfcb379f1b0f3a380b04c9bb99f44e2d436d4ed8535cb89b8c",
+   "source": "J. E. Beasley, OR-Library, set covering"
+  },
+  {
+   "path": "cap71.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap71.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap71.txt"
+   ],
+   "bytes": 10228,
+   "sha256": "dda7a533a674bd5c82766f58aa3ccb995f9cf7f776210f9aa1a7a49406ded8dc",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap71.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/70/cap71.txt.opt",
+   "bytes": 127,
+   "sha256": "300c5c3e23ddb014cb16c76797c3943d0ee9edb98843cbbb213838da9767fa3b",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap72.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap72.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap72.txt"
+   ],
+   "bytes": 10243,
+   "sha256": "fbbc19aef762f3db1d1ba79500fee3268b36e4d482d6062a81153787b58174e1",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap72.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/70/cap72.txt.opt",
+   "bytes": 125,
+   "sha256": "ccb47196eb93d1e10c1bc04a61e6b6a1584eac75a55a1839433f3a483ed7b45a",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap73.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap73.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap73.txt"
+   ],
+   "bytes": 10243,
+   "sha256": "36ed79748e049e01fe7e2f254aeb62ef64ebef5090caf770083242089352c703",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap73.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/70/cap73.txt.opt",
+   "bytes": 143,
+   "sha256": "5cb5d572fa3dbf5b2488c230f809041b2daa166ec783b8bcabbf32e2687576ff",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap74.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap74.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap74.txt"
+   ],
+   "bytes": 10243,
+   "sha256": "a740928ead01307256663517055486660d8303b6c61b1a0b2b1e9f2b2fc3af06",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap74.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/70/cap74.txt.opt",
+   "bytes": 159,
+   "sha256": "3e240b26ece7525bbe3d294f64477e822b620fa4f1e34860677bd6314b3763c5",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap101.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap101.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap101.txt"
+   ],
+   "bytes": 15781,
+   "sha256": "7f1d0e32808b8c1bd9e3f49ee42dd758abb5a157da63ed52182f22bd14919ebe",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap101.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/100/cap101.txt.opt",
+   "bytes": 134,
+   "sha256": "5628857a683dac60d03045a5e3d0096a09d2d4bafdfd4d8afa7ed2d382cf03a0",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap102.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap102.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap102.txt"
+   ],
+   "bytes": 15805,
+   "sha256": "52725adf3d065fa7e6f365817c9ba5d9cec1261f93403b30fd15e00dd2cb8b40",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap102.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/100/cap102.txt.opt",
+   "bytes": 143,
+   "sha256": "552df2e4276476259d40ec2c9351a6ea6943607c7d78d19b5ea09808b6ddf1c0",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap103.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap103.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap103.txt"
+   ],
+   "bytes": 15805,
+   "sha256": "c22544480223e067fad39960171796d681e44b5e20041c4280779b9d57b65198",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap103.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/100/cap103.txt.opt",
+   "bytes": 144,
+   "sha256": "6588faf23153a557e30cbe73975ee56afc5bd85944bfa734caf77b2445cdc8ab",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap104.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap104.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap104.txt"
+   ],
+   "bytes": 15805,
+   "sha256": "cc4c0ab975191650dc12d85d7c93b6cc649ec5a448a29218fa39953451e16833",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap104.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/100/cap104.txt.opt",
+   "bytes": 163,
+   "sha256": "418491daac6ee73c1a64f15d25a5b5e5e86bcf6c324d920284b00b5eee51865e",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap131.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap131.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap131.txt"
+   ],
+   "bytes": 31314,
+   "sha256": "3ea70c64d029f21a2065b588c4ffa7b0d60cab6ee82fd7775360e0f7e007b36a",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap131.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/130/cap131.txt.opt",
+   "bytes": 155,
+   "sha256": "74cd1454197a00a6b456bb865d7eead98a6f8d5bcc8a48c29e21aac2357e06ba",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap132.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap132.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap132.txt"
+   ],
+   "bytes": 31363,
+   "sha256": "f9826bdee15ab1b0594170a9fafbcee7911e8dcf61e441886883fab77a4c1886",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap132.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/130/cap132.txt.opt",
+   "bytes": 156,
+   "sha256": "2fc370698b95f041f1b44d36673b4159a38c4ec3da2e334472c7c3732f4830cc",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap133.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap133.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap133.txt"
+   ],
+   "bytes": 31363,
+   "sha256": "c200ca2e51cd58b3b3fc5a43c584aa3c4c5b6ddee91fd90983c998ebdb90f402",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap133.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/130/cap133.txt.opt",
+   "bytes": 155,
+   "sha256": "fdc8eb4cfbf0d6c1a40bef54e35e719d49711b7fb7a9b14c2be675beccf3aa0b",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "cap134.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/cap134.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/cap134.txt"
+   ],
+   "bytes": 31363,
+   "sha256": "664737506cac1ac7c641e7daf618602e890a53d04cfde31389c98fff38112d7b",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "cap134.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/130/cap134.txt.opt",
+   "bytes": 163,
+   "sha256": "dbdd54463c6a3f2d6af762354b0bc79aa5675810ac02484f7277f5f4c20b5435",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "capa.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/capa.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/capa.txt"
+   ],
+   "bytes": 1212349,
+   "sha256": "99df07aec953ac1e1d5e63578a0600aa3b899606a6a19fc1dfcf1a24739783f8",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "capa.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/a-c/capa.txt.opt",
+   "bytes": 3015,
+   "sha256": "b1f904c68be9c54caef5ce7e65c69216f25c497b82197f9bdfcaa232da1da7ff",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "capb.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/capb.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/capb.txt"
+   ],
+   "bytes": 1213497,
+   "sha256": "1f35015e05b629877ae805f737c575e50ece0c71d4b818c7b63c0687f14f7728",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "capb.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/a-c/capb.txt.opt",
+   "bytes": 3015,
+   "sha256": "70afa75027fdc1de2fbf619d4337adda98fc42f57e37da4b26b734eafbd6ad8b",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "capc.txt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/capc.txt",
+   "mirrors": [
+    "https://raw.githubusercontent.com/Yasaswini-ch/Hybrid-MLGA-CFLP/3f3a68aeab8d0e886161ef495c1d73285bc126ac/data/raw/capc.txt"
+   ],
+   "bytes": 1212824,
+   "sha256": "0c6e58103427b45c23829ab1a5b9fa92d01a3bfe0bac29085e3246ff23753011",
+   "source": "J. E. Beasley, OR-Library, uncapacitated warehouse location"
+  },
+  {
+   "path": "capc.txt.opt",
+   "url": "https://raw.githubusercontent.com/3mrullah/BinCSA/b366b1b0c866967970fa9f2b4d4328ba71bb881a/ORLIB-uncap/a-c/capc.txt.opt",
+   "bytes": 2900,
+   "sha256": "bdaa3b7bad0a7721184068021b45de04b8f912550d3e5c0f73ab2d5d7fdda153",
+   "source": "UflLib (Max Planck Institute for Informatics): optimal assignment and value"
+  },
+  {
+   "path": "gapa.txt",
+   "url": "https://raw.githubusercontent.com/kunlei/large-scale-opt-python/3564e9be421d78a398056aaae58953dc3413e225/data/gap/gapa.txt",
+   "bytes": 64474,
+   "sha256": "cc6b50abf72f2862bb8b3fdc928372102f12b3ab4a15da2ec9a0beabba2dad30",
+   "source": "J. E. Beasley, OR-Library, generalised assignment (Chu and Beasley 1997)"
+  },
+  {
+   "path": "gapb.txt",
+   "url": "https://raw.githubusercontent.com/kunlei/large-scale-opt-python/3564e9be421d78a398056aaae58953dc3413e225/data/gap/gapb.txt",
+   "bytes": 64451,
+   "sha256": "67f8374979cef7767109108a48fb0a60d310d15cde0fbdae38d543be17255f60",
+   "source": "J. E. Beasley, OR-Library, generalised assignment (Chu and Beasley 1997)"
+  },
+  {
+   "path": "gapc.txt",
+   "url": "https://raw.githubusercontent.com/kunlei/large-scale-opt-python/3564e9be421d78a398056aaae58953dc3413e225/data/gap/gapc.txt",
+   "bytes": 64369,
+   "sha256": "a031252f57febef30067deeaf48a44ab3ab93ccc6e10bf95a775a8646025a0eb",
+   "source": "J. E. Beasley, OR-Library, generalised assignment (Chu and Beasley 1997)"
+  },
+  {
+   "path": "gapd.txt",
+   "url": "https://raw.githubusercontent.com/kunlei/large-scale-opt-python/3564e9be421d78a398056aaae58953dc3413e225/data/gap/gapd.txt",
+   "bytes": 67118,
+   "sha256": "4e9e843ff7766d65a0d0b370b2ca79d2b468709ba1e39f470553c3d13873d52b",
+   "source": "J. E. Beasley, OR-Library, generalised assignment (Chu and Beasley 1997)"
+  },
+  {
+   "path": "scp_best.txt",
+   "url": "https://raw.githubusercontent.com/charlyisidore/scp/340df63e795dd9e324a3f5d7fdc4d6f3838a5949/best.txt",
+   "bytes": 1025,
+   "sha256": "f7c8ec01c92be6075f0ff67b46391d99a76703db78de3b120ded28b3c84e10a4",
+   "source": "optimal or best known set covering values, compiled in charlyisidore/scp"
+  },
+  {
+   "path": "gap_bounds.txt",
+   "url": "https://raw.githubusercontent.com/rafaelmartinelli/AssignmentProblems.jl/416b73566baf6193a37e0dabced2473ae10388f5/data/bounds.txt",
+   "bytes": 5027,
+   "sha256": "3fd964dc05c017948f166ca08d8ada340148db350f7a87c31cebfcfea2d00d04",
+   "source": "lower and upper bounds of the generalised assignment instances, compiled in rafaelmartinelli/AssignmentProblems.jl (MIT)"
+  }
+ ]
+}

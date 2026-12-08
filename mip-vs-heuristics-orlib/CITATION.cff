@@ -1,0 +1,76 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Mixed-integer programming against greedy, local-search and Lagrangian heuristics on OR-Library set covering, facility location and generalised assignment instances"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/mip-vs-heuristics-orlib"
+references:
+  - type: article
+    title: "OR-Library: distributing test problems by electronic mail"
+    authors:
+      - family-names: Beasley
+        given-names: J. E.
+    year: 1990
+    journal: "Journal of the Operational Research Society"
+    volume: 41
+    issue: 11
+    start: 1069
+    end: 1072
+    doi: "10.1057/jors.1990.166"
+  - type: article
+    title: "A Lagrangian heuristic for set-covering problems"
+    authors:
+      - family-names: Beasley
+        given-names: J. E.
+    year: 1990
+    journal: "Naval Research Logistics"
+    volume: 37
+    issue: 1
+    start: 151
+    end: 164
+    doi: "10.1002/1520-6750(199002)37:1<151::AID-NAV3220370110>3.0.CO;2-2"
+  - type: article
+    title: "A genetic algorithm for the generalised assignment problem"
+    authors:
+      - family-names: Chu
+        given-names: P. C.
+      - family-names: Beasley
+        given-names: J. E.
+    year: 1997
+    journal: "Computers & Operations Research"
+    volume: 24
+    issue: 1
+    start: 17
+    end: 23
+    doi: "10.1016/S0305-0548(96)00032-9"
+  - type: article
+    title: "A greedy heuristic for the set-covering problem"
+    authors:
+      - family-names: Chvátal
+        given-names: Václav
+    year: 1979
+    journal: "Mathematics of Operations Research"
+    volume: 4
+    issue: 3
+    start: 233
+    end: 235
+    doi: "10.1287/moor.4.3.233"
+  - type: article
+    title: "Parallelizing the dual revised simplex method"
+    authors:
+      - family-names: Huangfu
+        given-names: Q.
+      - family-names: Hall
+        given-names: J. A. J.
+    year: 2018
+    journal: "Mathematical Programming Computation"
+    volume: 10
+    start: 119
+    end: 142
+    doi: "10.1007/s12532-017-0130-5"
