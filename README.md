@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-334 top-level folders: 102 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 43 not yet sorted.
+335 top-level folders: 103 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 43 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -193,6 +193,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`dynamic-pricing-london/`](dynamic-pricing-london/) — Difference in differences on a dynamic-pricing trial: Low Carbon London, 2013
 - [`rooftop-solar-diffusion/`](rooftop-solar-diffusion/) — Bass diffusion models on two solar registers: the Marktstammdatenregister and Tracking the Sun
 - [`carbon-pricing-power-emissions/`](carbon-pricing-power-emissions/) — Difference in differences and synthetic control on carbon pricing: RGGI and the UK Carbon Price Support
+- [`iberian-exception-prices/`](iberian-exception-prices/) — Synthetic control on the Iberian exception: Spain's wholesale price under the 2022-2023 gas price cap
 
 ### Series: economics and economic history
 
