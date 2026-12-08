@@ -3788,5 +3788,27 @@
    "name": "eq07",
    "tex": "|\\delta| \\ > \\ \\sigma \\sqrt{\\beta\\, \\frac{m_1 + m_2}{m_1\\, m_2}}"
   }
+ ],
+ "operations-and-decisions/churn-expected-maximum-profit": [
+  {
+   "name": "eq01",
+   "tex": "\\text{profit}(t;\\gamma) = \\pi \\, \\mathrm{TPR}(t)\\,\\bigl(\\gamma(\\mathrm{CLV} - d) - f\\bigr) - (1-\\pi)\\,\\mathrm{FPR}(t)\\,(d + f)"
+  },
+  {
+   "name": "eq02",
+   "tex": "p^{*} = \\frac{d + f}{\\gamma(\\mathrm{CLV} - d) + d}"
+  },
+  {
+   "name": "eq03",
+   "tex": "\\mathrm{MPC} = \\max_{t}\\ \\text{profit}(t;\\bar{\\gamma}), \\qquad \\mathrm{EMPC} = \\int_0^1 \\max_{t}\\ \\text{profit}(t;\\gamma)\\, h(\\gamma)\\, d\\gamma"
+  },
+  {
+   "name": "eq04",
+   "tex": "\\mathrm{AUC} = \\int_0^1 \\mathrm{TPR}\\; d\\,\\mathrm{FPR} = \\Pr\\bigl(s_{\\text{churner}} > s_{\\text{stayer}}\\bigr)"
+  },
+  {
+   "name": "eq05",
+   "tex": "e_i = p_i\\bigl(\\gamma(\\mathrm{CLV}_i - d) - f\\bigr) - (1 - p_i)(d + f)"
+  }
  ]
 }
