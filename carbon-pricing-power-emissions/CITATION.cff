@@ -1,0 +1,80 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Difference in differences and synthetic control on carbon pricing: RGGI and the UK Carbon Price Support"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/carbon-pricing-power-emissions"
+references:
+  - type: data
+    title: "State electricity historical tables: emissions 1990-2024, net generation 1990-2025, retail sales 1990-2025"
+    authors:
+      - name: "U.S. Energy Information Administration"
+    year: 2026
+    url: "https://www.eia.gov/electricity/data/state/"
+  - type: data
+    title: "Final UK greenhouse gas emissions statistics: 1990 to 2024, dataset of emissions by source"
+    authors:
+      - name: "Department for Energy Security and Net Zero"
+    year: 2026
+    url: "https://www.gov.uk/government/statistics/final-uk-greenhouse-gas-emissions-statistics-1990-to-2024"
+  - type: data
+    title: "Greenhouse gas emissions by source sector (env_air_gge)"
+    authors:
+      - name: "Eurostat"
+    year: 2026
+    url: "https://ec.europa.eu/eurostat/databrowser/view/env_air_gge/default/table"
+  - type: data
+    title: "Yearly electricity data, global release of 8 December 2026"
+    authors:
+      - name: "Ember"
+    year: 2026
+    url: "https://ember-energy.org/data/yearly-electricity-data/"
+  - type: article
+    title: "Synthetic control methods for comparative case studies: estimating the effect of California's tobacco control program"
+    authors:
+      - family-names: Abadie
+        given-names: Alberto
+      - family-names: Diamond
+        given-names: Alexis
+      - family-names: Hainmueller
+        given-names: Jens
+    year: 2010
+    journal: "Journal of the American Statistical Association"
+    volume: 105
+    issue: 490
+    start: 493
+    end: 505
+  - type: article
+    title: "Synthetic difference-in-differences"
+    authors:
+      - family-names: Arkhangelsky
+        given-names: Dmitry
+      - family-names: Athey
+        given-names: Susan
+      - family-names: Hirshberg
+        given-names: David A.
+      - family-names: Imbens
+        given-names: Guido W.
+      - family-names: Wager
+        given-names: Stefan
+    year: 2021
+    journal: "American Economic Review"
+    volume: 111
+    issue: 12
+    start: 4088
+    end: 4118
+  - type: article
+    title: "Carbon pricing and power sector decarbonization: Evidence from the UK"
+    authors:
+      - family-names: Leroutier
+        given-names: Marion
+    year: 2022
+    journal: "Journal of Environmental Economics and Management"
+    volume: 111
+    start: 102580
