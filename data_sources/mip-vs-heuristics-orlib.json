@@ -3,7 +3,7 @@
  "dataset": "mip-vs-heuristics-orlib-sources",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "ce4e37b620468a15cefd25f1383dc282b100ab3c",
  "record": [
   "external/orlib-set-covering/metadata.yaml",
   "external/orlib-uncapacitated-facility-location/metadata.yaml",
@@ -12,7 +12,7 @@
  "folder": "mip-vs-heuristics-orlib",
  "target": "mip-vs-heuristics-orlib/.cache",
  "retrieved": "2026-12-08",
- "note": "Instances from J. E. Beasley's OR-Library (MIT licence), read from GitHub copies pinned to commits because the OR-Library site could not be reached from the retrieval environment, and verified by size and SHA-256 at each run. Where a second independent copy exists it is listed as a mirror with identical bytes. The optimal facility location values come with UflLib's optimal assignments, which analysis.py re-evaluates. The set covering and generalised assignment values are published optimal or best known values compiled in two repositories (charlyisidore/scp and rafaelmartinelli/AssignmentProblems.jl). Each file is a fixed release with no provider stamp, so no file has source_updated. The three registry records are proposed on the DiogoRibeiro7/data branch source/orlib-mip-benchmarks; commit is null until they are on main.",
+ "note": "Instances from J. E. Beasley's OR-Library (MIT licence), read from GitHub copies pinned to commits because the OR-Library site could not be reached from the retrieval environment, and verified by size and SHA-256 at each run. Where a second independent copy exists it is listed as a mirror with identical bytes. The optimal facility location values come with UflLib's optimal assignments, which analysis.py re-evaluates. The set covering and generalised assignment values are published optimal or best known values compiled in two repositories (charlyisidore/scp and rafaelmartinelli/AssignmentProblems.jl). Each file is a fixed release with no provider stamp, so no file has source_updated. The three registry records are on DiogoRibeiro7/data main, pinned at the commit above.",
  "consumers": [
   "mip-vs-heuristics-orlib/analysis.py"
  ],
