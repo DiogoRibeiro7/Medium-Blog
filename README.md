@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-326 top-level folders: 99 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
+327 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -78,6 +78,7 @@ Lifted Gaussian transport, kernel methods and independent generative modelling e
 - [`lgt-anomaly-detection/`](lgt-anomaly-detection/) — Anomaly detection through lifted Gaussian geometry
 - [`lgt-regularisation/`](lgt-regularisation/) — Generalisation or memorisation? Regularisation in lifted Gaussian transport
 - [`lgt-representation-geometry/`](lgt-representation-geometry/) — Beyond fixed kernels: adaptive representation geometry and lifting-ratio optimisation
+- [`lgt-comparative-assessment/`](lgt-comparative-assessment/) — Lifted Gaussian transport: comparative empirical assessment
 
 #### Causal Inference in Statistics
 
