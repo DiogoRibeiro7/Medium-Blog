@@ -3,7 +3,7 @@
   "dataset": "rooftop-solar-diffusion-sources",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": null,
+  "commit": "1a11f325fb1c917f4601eb6e91af39ced982e5fe",
   "record": [
     "external/lbnl-tracking-the-sun/metadata.yaml",
     "datasets/mastr-solar-units-extract-2026-10-01/metadata.yaml",
@@ -12,7 +12,7 @@
   "folder": "rooftop-solar-diffusion",
   "target": "rooftop-solar-diffusion/.cache",
   "retrieved": "2026-12-08",
-  "note": "Pinned by URL, size and SHA-256 as downloaded on a GitHub runner on 8 December 2026. Tracking the Sun is downloaded from the Google Drive file that Berkeley Lab links (source_url) on each run; it is compressed with Deflate64, which fetch.py reads through Info-ZIP's unzip, and the registry keeps a private R2 copy. The Marktstammdatenregister export of 1 October 2026 is 3.2 GB and takes 40 to 70 minutes to download, so the solar units are read from the column-reduced extract the data registry stores, at the registry commit that stored it; mastr_upstream names the export and the registry script that builds the extract, and fetch.py --upstream rebuilds it. The thirteen EIA-861 zips are the same files and pins as in outage-extreme-days. commit stays null until the registry pull request that adds these records is merged.",
+  "note": "Pinned by URL, size and SHA-256 as downloaded on a GitHub runner on 8 December 2026. Tracking the Sun is downloaded from the Google Drive file that Berkeley Lab links (source_url) on each run; it is compressed with Deflate64, which fetch.py reads through Info-ZIP's unzip, and the registry keeps a private R2 copy. The Marktstammdatenregister export of 1 October 2026 is 3.2 GB and takes 40 to 70 minutes to download, so the solar units are read from the column-reduced extract the data registry stores, at the registry commit that stored it; mastr_upstream names the export and the registry script that builds the extract, and fetch.py --upstream rebuilds it. The thirteen EIA-861 zips are the same files and pins as in outage-extreme-days. commit is the registry merge that added these records (DiogoRibeiro7/data#382); the extract's URLs point to the commit that stored its files, bf1dfd7, which that merge contains.",
   "consumers": [
     "rooftop-solar-diffusion/fetch.py"
   ],
