@@ -1,0 +1,27 @@
+name: Reproduce lgt-comparative-assessment
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-comparative-assessment/**'
+      - '.github/workflows/lgt-comparative-assessment.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lgt-comparative-assessment/**'
+      - '.github/workflows/lgt-comparative-assessment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node lgt-comparative-assessment/reproduce.mjs --check
