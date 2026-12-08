@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "dataset": "rooftop-solar-diffusion-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/lbnl-tracking-the-sun/metadata.yaml",
+    "datasets/mastr-solar-units-extract-2026-10-01/metadata.yaml",
+    "external/eia-861-annual-electric-power-industry-report/metadata.yaml"
+  ],
+  "folder": "rooftop-solar-diffusion",
+  "target": "rooftop-solar-diffusion/.cache",
+  "retrieved": "2026-12-08",
+  "note": "Pinned by URL, size and SHA-256 as downloaded on a GitHub runner on 8 December 2026. Tracking the Sun is downloaded from the Google Drive file that Berkeley Lab links (source_url) on each run; it is compressed with Deflate64, which fetch.py reads through Info-ZIP's unzip, and the registry keeps a private R2 copy. The Marktstammdatenregister export of 1 October 2026 is 3.2 GB and takes 40 to 70 minutes to download, so the solar units are read from the column-reduced extract the data registry stores, at the registry commit that stored it; mastr_upstream names the export and the registry script that builds the extract, and fetch.py --upstream rebuilds it. The thirteen EIA-861 zips are the same files and pins as in outage-extreme-days. commit stays null until the registry pull request that adds these records is merged.",
+  "consumers": [
+    "rooftop-solar-diffusion/fetch.py"
+  ],
+  "mastr_upstream": {
+    "file": "Gesamtdatenexport_20261001_26.1.zip",
+    "url": "https://download.marktstammdatenregister.de/Stichtag/Gesamtdatenexport_20261001_26.1.zip",
+    "bytes": 3218297640,
+    "sha256": "3084c3849082b3fda1e21e0067e8b678542dc6f35980bf1edb63996d2578ebbf",
+    "script_url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/scripts/extract_mastr_solar_units.py",
+    "script_bytes": 10812,
+    "script_sha256": "0755b1fc0d4433e1e0b262e64075641458e3aabdea84cd4b8cc206ac4304831a"
+  },
+  "files": [
+    {
+      "path": "tts/TTS_LBNL_public_file_28-Jul-2026.zip",
+      "url": "https://drive.usercontent.google.com/download?id=1oveEmHwabXYmASZ1_4UK16jIXJ4WyyLY&export=download&confirm=t",
+      "source_url": "https://bit.ly/trackingthesun2026",
+      "bytes": 252277242,
+      "sha256": "75f3b4a5cdf6c0188296d97a1955c46ee80e90fcc8a6b2f39c41b7f13e0af8a1",
+      "source": "Lawrence Berkeley National Laboratory, Tracking the Sun public data file of 28 July 2026: 3,995,665 distributed photovoltaic systems installed in the United States, 1998-2025 (CC BY 4.0)"
+    },
+    {
+      "path": "mastr/solar_units_land_01.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_01.csv.gz",
+      "bytes": 1961599,
+      "sha256": "b8243446c55b8446959a9071c4297bb38aee6301509cfc947dd4fff32bee84aa",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Schleswig-Holstein, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_02.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_02.csv.gz",
+      "bytes": 218901,
+      "sha256": "ea7eb9592c518efb03949bdc0ba488207e45f2ca44dd049a75674230310e6c98",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Hamburg, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_03.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_03.csv.gz",
+      "bytes": 6503378,
+      "sha256": "7a1136795167e59e3d2cb826c39b0b8c18ed6753b308e3d5c7da9406cb5005df",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Niedersachsen, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_04.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_04.csv.gz",
+      "bytes": 126506,
+      "sha256": "b84fbf709fd3531260334b9d722f125a72fb35d7f3a3fc08d84cb642b9431b93",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Bremen, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_05.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_05.csv.gz",
+      "bytes": 10416369,
+      "sha256": "6d46b2a9d09703f5ad01526983af18e46a81c434574db616c07b97c2bcaf34b7",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Nordrhein-Westfalen, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_06.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_06.csv.gz",
+      "bytes": 3789186,
+      "sha256": "203af6918d70eb157fe3b21e05f1ae90c77cb752d93e51510a1bd61a3eddb406",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Hessen, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_07.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_07.csv.gz",
+      "bytes": 3527081,
+      "sha256": "e882643d4602644d69c8ff78deb774e4d5b948528d1a40ce3dc873a0172ccaf3",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Rheinland-Pfalz, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_08.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_08.csv.gz",
+      "bytes": 9762730,
+      "sha256": "6bf5f59235c702c4179c849d268731d8df17a2967d2f8915bbb7738a7cd7a90c",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Baden-Württemberg, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_09.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_09.csv.gz",
+      "bytes": 14432309,
+      "sha256": "34709fa7b7477c771b10096abb3c0f4b7461347e90b35c8ef2d8cbef75bcc469",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Bayern, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_10.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_10.csv.gz",
+      "bytes": 613473,
+      "sha256": "7296a175ce75f5bf480c8fcbc89e918dbd7782e8f853b3e03677f405ed64c2c9",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Saarland, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_11.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_11.csv.gz",
+      "bytes": 393039,
+      "sha256": "bcfca707197a028b012ef641c9d700c54c22983ed762f260441fdf5bbe00ea12",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Berlin, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_12.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_12.csv.gz",
+      "bytes": 1710302,
+      "sha256": "c0f3af9426ec0292653dc8f8178f5a0c0da1aeab504ffde14bcbcc815deadced",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Brandenburg, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_13.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_13.csv.gz",
+      "bytes": 844667,
+      "sha256": "2b823d9845c20c180c0d302adc3e21efaa58a2e1a934a190e4deaa38f4959061",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Mecklenburg-Vorpommern, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_14.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_14.csv.gz",
+      "bytes": 1965988,
+      "sha256": "876eb6800ffd5b3fda8785d2fb64e9617dca8373a9222159108c9a59fd0563a2",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Sachsen, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_15.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_15.csv.gz",
+      "bytes": 1259824,
+      "sha256": "de9a44383f41f82061fb195979ff12d3dee3d776f1c8b99e60134c85e65aab37",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Sachsen-Anhalt, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_16.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_16.csv.gz",
+      "bytes": 1240032,
+      "sha256": "9d7767cd1e2d33b1ccc836aff60622e61d08b555e97315d28e5a0d824a9b402f",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of Thüringen, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/solar_units_land_xx.csv.gz",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/solar_units_land_xx.csv.gz",
+      "bytes": 844,
+      "sha256": "daf5d991e2fc84381c5e19dee1e8422c8ddf7f2b3e918305de52eb471f62d3ca",
+      "source": "Bundesnetzagentur, Marktstammdatenregister, export of 1 October 2026 (dl-de/by-2-0): solar units of units without a municipality key, column-reduced extract stored by the data registry (dataset mastr-solar-units-extract-2026-10-01)"
+    },
+    {
+      "path": "mastr/manifest.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/bf1dfd7965032ff56f5054289f9958ae36a691aa/datasets/mastr-solar-units-extract-2026-10-01/derived/manifest.json",
+      "bytes": 14920,
+      "sha256": "cfb50cd651ddfec45a3a1b566f85db052849761e67e26f668f4ebb876dcd7f76",
+      "source": "Manifest of the MaStR extract (codes and labels, checks, hashes), data registry dataset mastr-solar-units-extract-2026-10-01"
+    },
+    {
+      "path": "eia/f8612013.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612013.zip",
+      "bytes": 3245855,
+      "sha256": "10263d78531c426a28dc36281ca45fcdbfc0b8e69e8dfd74463985c11d533c9b",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2013 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612014.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612014.zip",
+      "bytes": 3411489,
+      "sha256": "7b53e6f1ef401c71fd99d4351b3d8529636efbea7fab93b61dc1fff7b4c065bd",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2014 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612015.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612015.zip",
+      "bytes": 4391160,
+      "sha256": "a8ab1ac504f9d62ed83acf7bcce8000aefb360c0a9d1b66e8c97761557e49ef1",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2015 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612016.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612016.zip",
+      "bytes": 4930673,
+      "sha256": "8cbcd008780c2861ca10e4dfc3e44fddc4d3db3cb4cbd34f40eccbd673485515",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2016 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612017.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612017.zip",
+      "bytes": 5981558,
+      "sha256": "474d391ce1814af24334aec2c94a6421295f00d262fb8cfc153a5dea197dcc14",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2017 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612018.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612018.zip",
+      "bytes": 6030180,
+      "sha256": "90f1d9e34665d91347d476ade7ff88261896a158eda640b7ec7002b8027eb8f8",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2018 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612019.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612019.zip",
+      "bytes": 5348318,
+      "sha256": "25043e6baa8f6bf28892b22b06877b9efef2a22b19dd32e0f3b0c9b720e222e9",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2019 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612020.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612020.zip",
+      "bytes": 4453359,
+      "sha256": "abed9f678bd7f7d97dced210205eb9c894d0536ee5ec0041a45e3c329d41e616",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2020 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612021.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612021.zip",
+      "bytes": 4427163,
+      "sha256": "6008618e91bc0e70d841ebbc19283b96b66d7ac95e20b3ad553bd31a20cd7bd4",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2021 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612022.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612022.zip",
+      "bytes": 4387531,
+      "sha256": "fe2530295d931c3bc2340918a389745c378e0e6dc960db7c6269b52a616247e0",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2022 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612023.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612023.zip",
+      "bytes": 4604583,
+      "sha256": "0acd67ab84cdaef09fd47b4449f2c944f8731c2b3c695ec3a97bb6c0690a4d61",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2023 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612024.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/zip/f8612024.zip",
+      "bytes": 4568208,
+      "sha256": "77ce49c60ac5a6bad50c442fc401aad5404a21da875dc5cbaba353af5ede54de",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2024 (public domain): net-metering table"
+    },
+    {
+      "path": "eia/f8612025.zip",
+      "url": "https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip",
+      "bytes": 4756816,
+      "sha256": "f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396",
+      "source": "U.S. Energy Information Administration, Form EIA-861 detailed data files, 2025 (public domain): net-metering table"
+    }
+  ]
+}
