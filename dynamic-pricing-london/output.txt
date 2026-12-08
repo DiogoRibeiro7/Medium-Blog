@@ -1,0 +1,115 @@
+
+== Data
+  readings 167,932,474 half-hourly rows of 5,566 households (4,443 flat rate, 1,123 dynamic tariff); 5,560 rows off the half-hour grid (all Null) and 115,453 repeated household-half-hours dropped
+  2013 panel (90% of 2013): 1,038 dynamic, 4,071 flat
+  before-and-during panel: 890 dynamic, 3,473 flat
+  after panel: 881 dynamic, 3,371 flat
+
+== Price schedule of 2013
+  half hours: High 788, Low 1,660, Normal 15,072
+  prices (p/kWh): High 67.2, Normal 11.76, Low 3.99, flat rate 14.228; High/Normal 5.71, Low/Normal 0.34
+  CM High: 25 events (3 h x2, 4 h x1, 6 h x22)
+  CM Low: 44 events (2 h x2, 5 h x1, 6 h x14, 12 h x16, 15 h x1, 18 h x6, 19 h x2, 30 h x2)
+  SF High: 44 events (3 h x24, 6 h x12, 12 h x7, 24 h x1)
+  SF Low: 48 events (3 h x24, 6 h x12, 12 h x9, 24 h x3)
+  supply-following start hours: 02:00 x6, 05:00 x20, 08:00 x6, 11:00 x18, 14:00 x6, 17:00 x18, 20:00 x6, 23:00 x12
+  constraint-management High events: 25, starting at 07:00 x2, 10:00 x1, 17:00 x22; months 1, 2, 3, 4, 5, 10, 11, 12
+
+== Clock alignment
+  High 3 h, winter (10), -1.5 h to +4.5 h:+2 +0 -0 -7 -9 -10 -10 -9 -10 +0 +1 +1 | as labelled: +0 +2 +0 +0 -7 -9 -10 -10 -9 -10 +0 +1
+  High 3 h, summer (14), -1.5 h to +4.5 h:+1 +2 -1 -5 -5 -5 -5 -6 -7 -0 +2 +3 | as labelled: +1 -1 -5 -5 -4 -5 -6 -7 -1 -0 +2 +1
+  Low 3 h, winter (9), -1.5 h to +4.5 h:-2 -2 -1 +15 +17 +15 +13 +12 +9 +5 +1 -0 | as labelled: -2 -2 -2 -1 +15 +17 +15 +12 +12 +9 +4 +1
+  Low 3 h, summer (15), -1.5 h to +4.5 h:-3 -2 -1 +16 +15 +13 +13 +11 +10 +4 +1 +0 | as labelled: -2 -1 +15 +13 +13 +13 +11 +10 +4 +3 +1 -1
+
+== Before the tariff: July to December 2012
+  mean kWh per half hour: dynamic 0.1924, flat 0.2042 (-5.8%)
+
+== Supply-following events (randomly timed)
+  households: 1,038 dynamic, 4,069 flat
+  High before (44 events): 0.4% (-0.2% to 1.2%); dynamic group alone 0.3%, flat group -0.2%
+  High during (44 events): -6.7% (-7.5% to -5.9%); dynamic group alone -6.7%, flat group 0.0%
+  High after  (44 events): 1.0% (0.3% to 1.6%); dynamic group alone 1.6%, flat group 0.6%
+  High during, group means: -6.7%; placebo p = 0.001, 95% of placebo effects within +-0.7%
+  Low before (48 events): -1.9% (-2.5% to -1.2%); dynamic group alone -3.1%, flat group -1.2%
+  Low during (48 events): 12.0% (10.4% to 13.6%); dynamic group alone 11.2%, flat group -0.7%
+  Low after  (48 events): 0.7% (0.1% to 1.3%); dynamic group alone 0.6%, flat group -0.1%
+  Low during, group means: 12.0%; placebo p = 0.001, 95% of placebo effects within +-0.6%
+  High: dynamic households' reference consumption 394 W, change net of the flat group -29 W per household
+  High: arc elasticity against the Normal price -0.049
+  Low: dynamic households' reference consumption 388 W, change net of the flat group +48 W per household
+  Low: arc elasticity against the Normal price -0.115
+
+== Supply-following events by duration, start and season
+  High 3 h (24): -6.7% (-7.8% to -5.7%)
+  High 6 h (12): -7.0% (-8.1% to -5.9%)
+  High 12 h (7): -6.4% (-7.6% to -5.3%)
+  High 24 h (1): -4.9% (-7.3% to -2.4%)
+  High Oct-Mar (20): -7.7% (-8.9% to -6.7%)
+  High Apr-Sep (24): -5.8% (-6.8% to -5.0%)
+  High starting night 23:00-04:59 (9): -3.4% (-4.6% to -2.1%)
+  High starting morning 05:00-10:59 (11): -7.3% (-8.8% to -6.0%)
+  High starting midday 11:00-16:59 (12): -9.3% (-10.6% to -8.1%)
+  High starting evening 17:00-22:59 (12): -5.9% (-7.0% to -4.8%)
+  Low 3 h (24): 14.1% (12.0% to 16.2%)
+  Low 6 h (12): 12.1% (10.4% to 14.0%)
+  Low 12 h (9): 7.9% (6.6% to 9.5%)
+  Low 24 h (3): 7.8% (6.1% to 9.3%)
+  Low Oct-Mar (22): 12.8% (11.0% to 14.7%)
+  Low Apr-Sep (26): 11.4% (9.9% to 13.1%)
+  Low starting night 23:00-04:59 (9): 9.5% (7.3% to 12.1%)
+  Low starting morning 05:00-10:59 (15): 11.4% (9.8% to 13.1%)
+  Low starting midday 11:00-16:59 (12): 17.1% (14.7% to 19.5%)
+  Low starting evening 17:00-22:59 (12): 9.9% (8.3% to 11.5%)
+
+== Constraint-management events (placed on network peaks)
+  High before (25 events): 6.1% (4.9% to 7.5%); dynamic group alone 8.9%, flat group 2.6%
+  High during (25 events): -5.4% (-6.4% to -4.6%); dynamic group alone -3.9%, flat group 1.6%
+  High after  (25 events): 3.0% (1.9% to 4.1%); dynamic group alone 2.7%, flat group -0.2%
+  Low before (44 events): -3.6% (-4.4% to -2.8%); dynamic group alone -2.1%, flat group 1.6%
+  Low during (44 events): 3.9% (3.0% to 4.7%); dynamic group alone 4.9%, flat group 1.0%
+  Low after  (44 events): -3.4% (-4.1% to -2.6%); dynamic group alone -1.3%, flat group 2.1%
+  supply-following High events starting at 17:00 (9): -6.0% (-7.2% to -4.8%); flat group 0.9%
+
+== Households: split-sample response to supply-following High events
+  households with both halves: 1,038 dynamic, 4,063 flat
+  quartile 1 on odd events: odd events -23.5%, even events -18.6% (medians, net of the flat group)
+  quartile 2 on odd events: odd events -9.6%, even events -6.1% (medians, net of the flat group)
+  quartile 3 on odd events: odd events -2.7%, even events -1.8% (medians, net of the flat group)
+  quartile 4 on odd events: odd events 5.9%, even events -2.2% (medians, net of the flat group)
+  flat group, quartile 1 on odd events: odd -11.1%, even -0.7%
+  flat group, quartile 4 on odd events: odd 13.0%, even 0.1%
+  rank correlation between halves: dynamic 0.41, flat 0.01
+  dynamic households below the flat group's 5th percentile of the combined response: 26.3% (5% expected with no response)
+
+== Supply-following High events by consumption before the tariff
+  low third (178 W average): -7.9% (-9.4% to -6.5%)
+  middle third (357 W average): -7.1% (-8.4% to -5.9%)
+  high third (749 W average): -6.1% (-7.5% to -5.0%)
+
+== Being on the tariff: monthly difference in differences (July-December 2012 = 0)
+  2012-07: -1.6% (-3.7% to 0.5%)
+  2012-08: 0.2% (-1.7% to 1.9%)
+  2012-09: -1.7% (-2.9% to -0.5%)
+  2012-10: 0.7% (-0.4% to 2.0%)
+  2012-11: 1.6% (0.3% to 3.2%)
+  2012-12: 0.8% (-1.2% to 2.8%)
+  2013-01: 0.2% (-2.3% to 2.6%)
+  2013-02: -1.3% (-3.8% to 1.2%)
+  2013-03: -2.3% (-5.0% to 0.4%)
+  2013-04: -3.8% (-5.9% to -1.7%)
+  2013-05: -4.0% (-5.9% to -2.0%)
+  2013-06: -3.5% (-5.4% to -1.4%)
+  2013-07: -1.9% (-4.0% to 0.2%)
+  2013-08: -0.6% (-3.2% to 1.8%)
+  2013-09: -4.0% (-6.5% to -1.7%)
+  2013-10: -3.2% (-6.4% to -0.2%)
+  2013-11: -3.0% (-5.5% to -0.4%)
+  2013-12: -1.9% (-4.9% to 1.2%)
+  2014-01: -1.1% (-4.1% to 1.6%)
+  2014-02: -0.9% (-3.7% to 1.9%)
+  2013 average: -2.5% (-3.8% to -1.1%)
+  2014 Jan-Feb average: -1.0% (-3.6% to 1.7%)
+  largest monthly deviation before the tariff: 1.7%
+  households still reading in 2014, 2013: -2.6% (-3.9% to -1.3%)
+  households still reading in 2014, 2014 Jan-Feb: -0.9% (-3.4% to 1.4%)
+  16:00-20:00 only, 2013 average: -3.7% (-5.0% to -2.2%)
