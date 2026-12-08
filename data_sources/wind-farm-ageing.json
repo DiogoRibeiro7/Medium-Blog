@@ -3,7 +3,7 @@
   "dataset": "wind-farm-ageing-sources",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": null,
+  "commit": "f29e57adfeb26cb985f8c60f1a1940645f0b6e80",
   "record": [
     "external/ens-stamdataregister-vindkraftanlaeg/metadata.yaml",
     "external/eia-923-generation/metadata.yaml",
@@ -12,28 +12,31 @@
   "folder": "wind-farm-ageing",
   "target": "wind-farm-ageing/.cache",
   "retrieved": "2026-12-05",
-  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The Danish Energy Agency replaces its three register files every two months (the historical file once a year), and EIA moves the current year to its archive when the next one is released, so these pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null). The PNNL and University of Reading archives are pinned in wind-solar-droughts.json and reused.",
+  "note": "Pinned by URL, size and SHA-256. The three Danish register files and the EIA-923 and EIA-860 files for 2025 are read from the copies stored in DiogoRibeiro7/data (datasets ens-stamdataregister-vindkraftanlaeg-2026-12-08, eia-923-generation-2025-2026-12-08 and eia-860-generators-2025-2026-12-08), because the Danish Energy Agency replaces its files every few months and EIA moves the current year to its archive. The source_url field gives the original link. The EIA-923 files for 2001 to 2024 are downloaded from the EIA archive at each run. The PNNL and University of Reading archives are pinned in wind-solar-droughts.json and reused.",
   "files": [
     {
       "path": "ens_vinddata.xlsx",
-      "url": "https://ens.dk/media/8748/download",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/ens-stamdataregister-vindkraftanlaeg-2026-12-08/raw/ens_vinddata.xlsx",
       "bytes": 2579350,
       "sha256": "167e8bf514f13cfd7d69846bcda97d64824e8213304c5c9d92b26ce8c772fba9",
-      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)",
+      "source_url": "https://ens.dk/media/8748/download"
     },
     {
       "path": "ens_parkproduktion.xlsx",
-      "url": "https://ens.dk/media/8747/download",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/ens-stamdataregister-vindkraftanlaeg-2026-12-08/raw/ens_parkproduktion.xlsx",
       "bytes": 182718,
       "sha256": "fb9ebc0a18ec1914b5abe176d5930391bf887a70c0eb8b154c4fa645c4e32995",
-      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)",
+      "source_url": "https://ens.dk/media/8747/download"
     },
     {
       "path": "ens_historiske_vinddata.xlsx",
-      "url": "https://ens.dk/media/8746/download",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/ens-stamdataregister-vindkraftanlaeg-2026-12-08/raw/ens_historiske_vinddata.xlsx",
       "bytes": 1280243,
       "sha256": "e08632169f78cbfe6cbe6eb9c8c15cc21ac4c1bab9c7478115a3c8afe9fe92b4",
-      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)"
+      "source": "Energistyrelsen (Danish Energy Agency), Stamdataregister for vindkraftanlæg (master data register of wind turbines)",
+      "source_url": "https://ens.dk/media/8746/download"
     },
     {
       "path": "f906920_2001.zip",
@@ -205,17 +208,19 @@
     },
     {
       "path": "f923_2025.zip",
-      "url": "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/eia-923-generation-2025-2026-12-08/raw/f923_2025.zip",
       "bytes": 23340452,
       "sha256": "1bff7092a86f6678c069c986829da5a23104048fc1aafb65b0776e3c904284de",
-      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report"
+      "source": "U.S. Energy Information Administration, Form EIA-923 (EIA-906/920 before 2008), Power Plant Operations Report",
+      "source_url": "https://www.eia.gov/electricity/data/eia923/xls/f923_2025.zip"
     },
     {
       "path": "eia8602025.zip",
-      "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/eia-860-generators-2025-2026-12-08/raw/eia8602025.zip",
       "bytes": 23622347,
       "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
-      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025"
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025",
+      "source_url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip"
     }
   ],
   "consumers": [

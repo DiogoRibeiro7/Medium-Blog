@@ -8,6 +8,10 @@ Sources (nothing is committed to this repository):
 - Denmark: Energistyrelsen, Stamdataregister for vindkraftanlæg (master data register of wind turbines):
   current turbines, park production, and turbines decommissioned more than three years ago.
 - United States: EIA-923 (generation by plant and month) and EIA-860 (plant and generator data).
+
+``build`` downloads each file from the URL in ../data_sources/wind-farm-ageing.json: the copies stored in the data
+registry for the Danish files and the 2025 EIA files, which the providers replace or move, and EIA's archive for the
+other years. ``probe`` still reads the providers' own links.
 - PNNL wind plant configurations and simulated capacity factors (the archive pinned for wind-solar-droughts,
   reused from that study's Actions cache).
 """
@@ -290,9 +294,10 @@ def build(out: Path) -> int:
     log: list[str] = []
     out.mkdir(parents=True, exist_ok=True)
     pins = {f["path"]: f for f in json.loads(CONTRACT.read_text())["files"]}
-    for name, url in {**ENS, **EIA}.items():
+    for name in {**ENS, **EIA}:
         dest = CACHE / name
         pin = pins[name]
+        url = pin["url"]  # the contract's URL: a registry copy for files the providers replace, else the provider
         if not (dest.exists() and dest.stat().st_size == pin["bytes"]):
             download(url, dest)
         size, digest = dest.stat().st_size, sha256(dest)

@@ -3,7 +3,7 @@
   "dataset": "fossil-plant-closures-sources",
   "layer": "external",
   "repository": "DiogoRibeiro7/data",
-  "commit": null,
+  "commit": "f29e57adfeb26cb985f8c60f1a1940645f0b6e80",
   "record": [
     "external/eia-860-generators/metadata.yaml",
     "external/bnetza-kraftwerksliste/metadata.yaml"
@@ -11,7 +11,7 @@
   "folder": "fossil-plant-closures",
   "target": "fossil-plant-closures/.cache",
   "retrieved": "2026-12-05",
-  "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The EIA-860 files for 2011 to 2025 are all needed, because a plant whose last generator retires drops out of later files; the 2025 file is the one already pinned for wind-farm-ageing. EIA moves the current year to its archive when the next year is released, and the Bundesnetzagentur replaces its power plant list several times a year (the version parameter of the URL changes), so the 2025 and BNetzA pins will stop matching the live URLs; snapshots in DiogoRibeiro7/data are the durable fix and are not yet created (commit is null).",
+  "note": "Pinned by URL, size and SHA-256. The EIA-860 files for 2011 to 2025 are all needed, because a plant whose last generator retires drops out of later files. The 2025 file and the Bundesnetzagentur power plant list are read from the copies stored in DiogoRibeiro7/data (datasets eia-860-generators-2025-2026-12-08 and bnetza-kraftwerksliste-2026-12-08), because EIA moves the current year to its archive and the Bundesnetzagentur replaces its list several times a year. The source_url field gives the original link. The files for 2011 to 2024 are downloaded from the EIA archive at each run.",
   "files": [
     {
       "path": "eia8602011.zip",
@@ -113,17 +113,19 @@
     },
     {
       "path": "eia8602025.zip",
-      "url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/eia-860-generators-2025-2026-12-08/raw/eia8602025.zip",
       "bytes": 23622347,
       "sha256": "2b27929d26cc1da9ad6a530da1cac6718cd8496098ee560c4d47cfffd96d08ba",
-      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025"
+      "source": "U.S. Energy Information Administration, Form EIA-860, Annual Electric Generator Report, 2025",
+      "source_url": "https://www.eia.gov/electricity/data/eia860/xls/eia8602025.zip"
     },
     {
       "path": "bnetza_kraftwerksliste_2026-11-05.xlsx",
-      "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste.xlsx?__blob=publicationFile&v=18",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/6bb8af67cedd6fc25f7ac50d6794fd9bca519a18/datasets/bnetza-kraftwerksliste-2026-12-08/raw/bnetza_kraftwerksliste_2026-11-05.xlsx",
       "bytes": 392569,
       "sha256": "b27a4ada1b89957b40a974d901910ac1c997e4ea4159fc3ce2ecc9c973957267",
-      "source": "Bundesnetzagentur, Kraftwerksliste (data from the Marktstammdatenregister, 5 November 2026)"
+      "source": "Bundesnetzagentur, Kraftwerksliste (data from the Marktstammdatenregister, 5 November 2026)",
+      "source_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/Erzeugungskapazitaeten/Kraftwerksliste/_DL/Kraftwerksliste.xlsx?__blob=publicationFile&v=18"
     }
   ],
   "consumers": [
