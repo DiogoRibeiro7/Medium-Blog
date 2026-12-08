@@ -169,3 +169,28 @@ The forecast is not added to the registry or R2 by this migration.
 Public CI explicitly selects registry transport and the frozen forecast
 retrieval. Internal offline runs require a verified local forecast file.
 Historical R2 coverage remains unverified.
+
+## Mixed finance and macroeconomic consumers
+
+| Project | Canonical files | External files |
+| --- | ---: | ---: |
+| `long-horizon-stock-risk` | 3 | 1 |
+| `rent-or-buy-us` | 30 | 4 |
+| `us-germany-gdp-gap` | 5 | 1 |
+
+All 38 canonical and six external file destinations retain their original
+pins. Canonical files use the shared resolver with explicit registry,
+R2 or offline transport. External references use a separate reviewed
+URL and path allowlist and exact size and SHA-256 verification. They
+are materialized only in the consumer's existing ignored data directory,
+never stored in the shared cache, data registry or R2 by this migration.
+
+`python fetch.py` is offline by default and requires all external files
+to be present and valid. For public reproduction use
+`python fetch.py --backend registry --fetch-external`; for an internal R2
+run use `python fetch.py --backend r2` with verified local external files,
+adding `--fetch-external` only if deliberate external retrieval is required.
+No external source is an implicit fallback for a canonical failure.
+A missing or revised external source can still block reproduction;
+do not change pins or redistribute restricted material to bypass this.
+Historical R2 coverage remains unverified.

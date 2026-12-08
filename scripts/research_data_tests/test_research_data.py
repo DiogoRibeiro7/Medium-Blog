@@ -91,6 +91,34 @@ class ResearchDataTests(unittest.TestCase):
         self.assertEqual(len(set(expected)), 20)
         self.assertEqual(actual, expected)
 
+    def test_mixed_finance_preserves_canonical_destinations(self) -> None:
+        counts = {"long-horizon-stock-risk": 3, "rent-or-buy-us": 30, "us-germany-gdp-gap": 5}
+        folders = {
+            "ec-ameco-autumn-2026-2026-11-27-canonical.json": "ameco",
+            "oecd-share-prices-bond-yields-cpi.json": "oecd-share-prices",
+            "oecd-household-balance-sheets-usa-deu-2026-12-04.json": "oecd-household",
+        }
+        for project, count in counts.items():
+            with self.subTest(project=project):
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    for source in document["files"]:
+                        path = Path(project) / "data"
+                        if project == "us-germany-gdp-gap":
+                            path = path / folders[name] / Path(source["path"]).name
+                        else:
+                            path = path / Path(name).stem / source["path"]
+                        expected.append(path.as_posix())
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                self.assertEqual(actual, expected)
+
     def test_existing_contracts_preserve_exact_consumer_paths_and_pins(self) -> None:
         for project, names in PROJECTS.items():
             contracts = project_contracts(ROOT, project)
