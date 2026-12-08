@@ -1,9 +1,10 @@
 # Manufactured housing credit pricing: 2019 pilot
 
 This project investigates whether manufactured-home lending costs and access to
-credit vary by collateral type, lender and market concentration. The pilot uses
-2019 public loan/application records. The eight-year analysis and risk-adjusted
-models are later stages, not results of this pilot.
+credit vary by collateral type, lender and market concentration. The planned pilot uses
+2019 public loan/application records but remains blocked at acquisition.
+Three offline analyses of published aggregates and hypothetical scenarios
+are available; the eight-year and individual risk-adjusted analyses are not.
 
 ## Inputs and provenance
 
@@ -154,6 +155,29 @@ The [denial decomposition](denial-decomposition/README.md) uses exact published 
 ## Credit risk and lending-cost sensitivity
 
 The [credit-cost frontier](credit-cost-frontier/README.md) models discounted cash flows at the published 2019 median coupons under explicitly hypothetical default, recovery, prepayment, servicing and required-yield assumptions. It computes the annual conditional default probability producing equal NPV with a standardized mortgage reference, and separate cost sensitivities. Run `python credit_cost_frontier.py --check --figures figures/credit-cost-frontier` offline. These are scenarios, not lender risk or profit estimates.
+
+## Consolidated evidence and publication assets
+
+The [evidence synthesis](EVIDENCE.md) reconciles the three offline analyses,
+their source populations, scenario assumptions and interpretation limits.
+Build both publication layouts from a clean checkout of this project:
+
+```bash
+python publication.py --source-commit "$(git rev-parse HEAD)" --output figures/publication
+python publication.py --verify --output figures/publication
+```
+
+This checks all three numerical outputs before generating seven PNGs, seven
+117 mm PDFs and a SHA-256 manifest. The regular offline CI uploads this
+package; the separate, main-only staging job prepares a review branch
+`publication/manufactured-housing-assets-v1` after a relevant main push or
+explicit `stage_publication=true` dispatch. It never writes to main and
+never replaces an existing review branch or committed asset directory.
+Inspect both figure layouts before opening or merging the assets PR.
+Once merged, `publication-assets/` contains the permanent reviewed package;
+CI validates its source and figure hashes. If the underlying inputs change,
+regenerate and review a new package deliberately. The existing raw-data
+cache and pilot figures remain ignored.
 
 ## Population and outcomes
 
