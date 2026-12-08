@@ -6,9 +6,11 @@ The essay argues that techno was made in Detroit, that Berlin built a culture, a
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the six pinned tables into data/
+python fetch.py --backend registry  # verifies pinned files into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig3
@@ -25,7 +27,7 @@ Nothing is stored here. Two contracts pin six files by URL, size and SHA-256 at 
 
 ## Scripts
 
-- `fetch.py`: downloads the pinned tables and stops on any mismatch.
+- `fetch.py`: resolves the pinned files through the shared cache and stops on any mismatch.
 - `analysis.py`: prints `output.txt` in six sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the three figures in `publication_figures/`.
 - `tests/test_data.py`: checks on the tables (the study's spending equals tourists x days x daily spend, its 23% share matches the Senate's 2017 guests, one Love Parade row per year with the 1999 record, money rows carry an amount, the counts quoted in the article).

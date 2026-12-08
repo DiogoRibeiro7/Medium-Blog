@@ -87,3 +87,19 @@ Both layouts can reuse identical objects in the same content-addressed
 cache. No live Eurostat queries or private credentials are required for
 public reproduction. Private mirror coverage of historical pins remains
 subject to the same explicit backfill policy.
+
+## Additional flat-layout music history consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `san-francisco-dance-floor` | flat data | 9 |
+| `detroit-berlin-techno-heritage` | flat data | 6 |
+| `ibiza-history` | flat data | 11 |
+| `portugal-rave-decade` | flat data | 5 |
+
+All 31 original destinations and contract pins are retained. The Ibiza
+study can reuse the HICP object from services-relative-prices, and
+Detroit/Berlin can reuse the Detroit population object from house-techno-origins.
+Cache reuse depends on exact content identity, not dataset name. Public
+reproduction requires no original-provider requests or private credentials;
+private historical mirror coverage is not certified by this migration.

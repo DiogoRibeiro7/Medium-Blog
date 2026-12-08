@@ -67,6 +67,24 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "eurostat-debt-adjustment-incidence-2026-12-01.json",
         AMECO,
     ),
+    "san-francisco-dance-floor": (
+        "sfdph-aids-cases-deaths-1980-2025-2026-12-04.json",
+        "sf-rent-board-ellis-notices-1997-2026-2026-12-04.json",
+        "san-francisco-dance-floor-1966-2025-2026-12-04.json",
+        "san-francisco-dance-floor-bls-rent.json",
+    ),
+    "detroit-berlin-techno-heritage": (
+        "detroit-berlin-techno-heritage-2026-12-02.json",
+        "house-techno-origins-and-earnings-2026-12-01-detroit-population.json",
+    ),
+    "ibiza-history": (
+        "ibiza-tourism-clubs-history-2026-12-02.json",
+        "ibiza-tourism-clubs-history-2026-12-02-spain-hicp.json",
+    ),
+    "portugal-rave-decade": (
+        "eurostat-portugal-births-age-groups-2026-12-02.json",
+        "portugal-electronic-music-1990s-2026-12-02.json",
+    ),
     "house-techno-origins": ("house-techno-origins-and-earnings-2026-12-01.json",),
     "new-york-dance-clubs": (
         "new-york-dance-clubs-1977-2018-2026-12-03.json",
@@ -74,7 +92,16 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "new-york-dance-clubs-bls-rent.json",
     ),
 }
-FLAT_LAYOUT = frozenset({"house-techno-origins", "new-york-dance-clubs"})
+FLAT_LAYOUT = frozenset(
+    {
+        "house-techno-origins",
+        "new-york-dance-clubs",
+        "san-francisco-dance-floor",
+        "detroit-berlin-techno-heritage",
+        "ibiza-history",
+        "portugal-rave-decade",
+    }
+)
 # Keep the full registry-relative path (data/raw/...), without a dataset directory.
 RELATIVE_LAYOUT = frozenset(
     {"food-vat-shares", "services-relative-prices", "eu-material-use", "services-energy-time"}

@@ -6,9 +6,11 @@ The essay tells the history of San Francisco dance culture as one arc: the gay d
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the nine pinned files into data/
+python fetch.py --backend registry  # verifies pinned files into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 and fig2
@@ -29,7 +31,7 @@ The original providers are the San Francisco Department of Public Health, the Sa
 
 ## Scripts
 
-- `fetch.py`: downloads the pinned files and stops on any mismatch.
+- `fetch.py`: resolves the pinned files through the shared cache and stops on any mismatch.
 - `analysis.py`: prints `output.txt` in seven sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the two figures in `publication_figures/`.
 - `tests/test_data.py`: checks on the files (the AIDS table against its printed totals and its own stock-and-flow identity, the eviction exhibit's totals and missing years, the venue codes and sources, the Burning Man series and the coverage of the price indexes).
