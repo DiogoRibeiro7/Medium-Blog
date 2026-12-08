@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "dataset": "fortune500-lists-cmusam",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "77ca0b088865ebb9609a9b69d95de0b71ce712b5",
+  "record": "external/fortune500-lists-cmusam/metadata.yaml",
+  "folder": "pioneer-follower-survival",
+  "target": "pioneer-follower-survival/data/fortune500",
+  "supply": "download from the pinned upstream commit at each run; the bytes are not stored in the registry or here",
+  "retrieved": "2026-12-08",
+  "files": [
+    {
+      "path": "csv/fortune500-1960.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1960.csv",
+      "bytes": 14802,
+      "sha256": "b7835c35f5bcab2bdd551bbdbfd22505fb759123e363ad21c85a610a55d6562c",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1961.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1961.csv",
+      "bytes": 14867,
+      "sha256": "2f3a03647e36173df2a8ee94fc256fc52fb7d4c0a0a31ad214c08322c5d3b828",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1964.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1964.csv",
+      "bytes": 14800,
+      "sha256": "c516e7db66544982a561bbe513e914eeeb80fea308db87578a5234fe5a17225f",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1968.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1968.csv",
+      "bytes": 14792,
+      "sha256": "95cd9429814ea3820537ed4e6fbf226106483d4c0a2e5671d31620d538c1e614",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1971.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1971.csv",
+      "bytes": 14768,
+      "sha256": "1b1c1e9b8bb40bb74ca82932162312d38d661935431ce8054280815428b77388",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1976.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1976.csv",
+      "bytes": 14980,
+      "sha256": "3d1869067b99804eea6e57ee4440066c6c8515c3e7b9e3dd106f8dcbfa14bf0b",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1977.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1977.csv",
+      "bytes": 14999,
+      "sha256": "a788364ea2193ce1d482ce4e373e8ddb6d99b98955d9ac0603a9029d4e48f412",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1978.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1978.csv",
+      "bytes": 15062,
+      "sha256": "f98119e48c3b3fa50876c9d7cc80247c6f6cd69d12831c2f8b1a2fad5dfeb434",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1979.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1979.csv",
+      "bytes": 15147,
+      "sha256": "a000a034893d2d7bbb38cf38f8cd1ce43e0992e98799914a8ab65ff7d8953ba3",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1996.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1996.csv",
+      "bytes": 16030,
+      "sha256": "e5593d778692b22f7c8b29445a2d989c4ddfa7c8f113f6a128c6368c1d1cc8ef",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-1999.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-1999.csv",
+      "bytes": 16082,
+      "sha256": "3a757f9dbd9f105d91296e0ebf254c153beb19dffa467bdb77743a55cf1548ea",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2002.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2002.csv",
+      "bytes": 16288,
+      "sha256": "c73b04235d3749a2b624cb2c684cf680cba04367602e12352ecc95ed8dd8b52c",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2006.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2006.csv",
+      "bytes": 16394,
+      "sha256": "34a2b7d0eb9b7c98fe5eb9ed1a7a67b34ffdefe24a2c04c37eb85c637dff8662",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2007.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2007.csv",
+      "bytes": 15795,
+      "sha256": "1ac5d32922bbeae644349235020d02f9d1a7767a05bfc06b077aba524c594f6e",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2009.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2009.csv",
+      "bytes": 16320,
+      "sha256": "f8f5441ad642f09e9b157eeef77f73430f7e7385c996d8c03b7a059ea7e4dd53",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2010.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2010.csv",
+      "bytes": 16624,
+      "sha256": "e162ba41082aa0f71b2b8a7e4158c00885f40c775e695151460b382b96273578",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2011.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2011.csv",
+      "bytes": 16701,
+      "sha256": "a06697bf0215410863efa6055b1193e66a0acf02ee27ff9efbd2ddf7695ca309",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2012.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2012.csv",
+      "bytes": 16474,
+      "sha256": "24d1a6d1ffe9d56731c746495bb4dd2a79c4d9d9468fc07819325964d30b43ac",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2017.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2017.csv",
+      "bytes": 15347,
+      "sha256": "782b063341c2b7e371e1aa8dc2c24e00c58816e40f99ed8a7232b47ea792b3ca",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2018.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2018.csv",
+      "bytes": 17487,
+      "sha256": "6cc095fc02900ff7546b471a4d657cefb32d651fd0ba75fd50d47668e568ce0a",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    },
+    {
+      "path": "csv/fortune500-2019.csv",
+      "url": "https://raw.githubusercontent.com/cmusam/fortune500/29ef4c3e10c60eea841f98fdd3c1fac4f597842c/csv/fortune500-2019.csv",
+      "bytes": 16499,
+      "sha256": "d0399ef720dbb9f46d3ff1e7131586afcf5f9c4341dcf312cc385912ed74159d",
+      "source_updated": "2019-12-05T02:17:02-05:00"
+    }
+  ],
+  "consumers": [
+    "pioneer-follower-survival/fetch.py",
+    "pioneer-follower-survival/panel.py"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "frontier-model-price-anchors-2026-12-08",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "2e89661924398d20b3f161d955cebc589f7feda9",
+  "record": "datasets/frontier-model-price-anchors-2026-12-08/metadata.yaml",
+  "folder": "second-mover-cost",
+  "target": "second-mover-cost/data/anchors",
+  "retrieved": "2026-12-08",
+  "note": "Two hand-compiled tables with a source per row: Artificial Analysis scores, costs per index task and token prices of Google's Gemini models 2025-2026 and GPT-6 Astra, and scalar anchors (Alphabet capex, DeepSeek-V3 training run, Epoch AI trend rates, coding-agent costs).",
+  "files": [
+    {
+      "path": "raw/model_observations.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2e89661924398d20b3f161d955cebc589f7feda9/datasets/frontier-model-price-anchors-2026-12-08/raw/model_observations.csv",
+      "bytes": 3077,
+      "sha256": "1a73bc1361f8e4c2967c3ea3ca6c3fc5ffd316b431ba046400fea5462d9f2f8b",
+      "source_updated": "2026-12-08"
+    },
+    {
+      "path": "raw/anchors.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/2e89661924398d20b3f161d955cebc589f7feda9/datasets/frontier-model-price-anchors-2026-12-08/raw/anchors.csv",
+      "bytes": 6615,
+      "sha256": "3e6afabc4013e06117e24524b784dc540beca7e6694913138c0f4a57a2c19a65",
+      "source_updated": "2026-12-08"
+    }
+  ],
+  "consumers": [
+    "second-mover-cost/fetch.py",
+    "second-mover-cost/panel.py"
+  ]
+}

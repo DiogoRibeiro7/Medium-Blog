@@ -15,7 +15,9 @@ from unittest.mock import patch
 from data_platform_lab.research.raw import RawDataError
 from scripts.research_data import (
     FLAT_LAYOUT,
+    NAMED_FLAT_LAYOUT,
     PROJECTS,
+    RAW_STRIPPED_LAYOUT,
     RELATIVE_LAYOUT,
     ROOT,
     PublicRegistryMirror,
@@ -25,6 +27,26 @@ from scripts.research_data import (
 
 
 class ResearchDataTests(unittest.TestCase):
+    def test_procurement_paths_match_original_fetchers(self) -> None:
+        for project, count in (("portugal-procurement-thresholds", 20), ("bid-rigging-screens", 3)):
+            with self.subTest(project=project):
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    for source in document["files"]:
+                        path = Path(project) / "data"
+                        if project == "portugal-procurement-thresholds":
+                            path /= document["dataset"]
+                        expected.append((path / source["path"]).as_posix())
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                self.assertEqual(actual, expected)
+
     def test_existing_contracts_preserve_exact_consumer_paths_and_pins(self) -> None:
         for project, names in PROJECTS.items():
             contracts = project_contracts(ROOT, project)
@@ -35,15 +57,120 @@ class ResearchDataTests(unittest.TestCase):
                 self.assertEqual(contract.commit, document["commit"])
                 for source, item in zip(document["files"], contract.files, strict=True):
                     expected = Path(project) / "data"
-                    if project in FLAT_LAYOUT:
+                    if project in NAMED_FLAT_LAYOUT:
+                        expected = expected / NAMED_FLAT_LAYOUT[project][name] / Path(source["path"]).name
+                    elif project in FLAT_LAYOUT:
                         expected /= Path(source["path"]).name
-                    elif project in RELATIVE_LAYOUT:
+                    elif project in RELATIVE_LAYOUT or project in RAW_STRIPPED_LAYOUT:
                         expected /= source["path"]
                     else:
                         expected /= Path(contract.dataset) / source["path"]
                     self.assertEqual(item.destination.as_posix(), expected.as_posix())
                     self.assertEqual(item.pin.sha256, source["sha256"])
                     self.assertEqual(item.pin.size_bytes, source["bytes"])
+
+    def test_new_single_contract_consumers_preserve_original_destinations(self) -> None:
+        cases = {
+            "portugal-quality-of-life": (13, True),
+            "football-owner-of-last-resort": (1, True),
+            "franchise-relocation": (3, True),
+            "auction-entry-boem": (23, False),
+        }
+        for project, (count, flatten) in cases.items():
+            with self.subTest(project=project):
+                (name,) = PROJECTS[project]
+                document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                (contract,) = project_contracts(ROOT, project)
+                expected = [
+                    (
+                        Path(project)
+                        / "data"
+                        / (Path(source["path"]).name if flatten else source["path"])
+                    ).as_posix()
+                    for source in document["files"]
+                ]
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                self.assertEqual([item.destination.as_posix() for item in contract.files], expected)
+
+    def test_raw_stripped_layout_rejects_unreviewed_alias(self) -> None:
+        project = "auction-entry-boem"
+        (name,) = PROJECTS[project]
+        document = json.loads((ROOT / "data_sources" / name).read_bytes())
+        for field in ("path", "target"):
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as directory:
+                # Keep the source URL and pin intact, but change the local destination.
+                modified = json.loads(json.dumps(document))
+                if field == "path":
+                    modified["files"][0]["path"] = "unexpected/data.zip"
+                else:
+                    modified["target"] = "other-project/data"
+                root = Path(directory)
+                sources = root / "data_sources"
+                sources.mkdir()
+                (sources / name).write_text(json.dumps(modified), encoding="utf-8")
+                with self.assertRaises(RawDataError):
+                    project_contracts(root, project)
+
+    def test_fiscal_and_engel_paths_match_original_fetchers(self) -> None:
+        # Independent copy of the original consumer layout, not the resolver mapping.
+        cases = {
+            "golden-rule-fixed-baseline": (7, {}),
+            "engel-curves-basic-needs": (
+                21,
+                {
+                    "eurostat-engel-basic-needs-2026-12-06.json": "eurostat",
+                    "ec-ameco-autumn-2026-2026-11-27-canonical.json": "ameco",
+                    "eurostat-wages-house-prices-2026-12-07.json": "wages",
+                },
+            ),
+        }
+        for project, (count, folders) in cases.items():
+            with self.subTest(project=project):
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    for source in document["files"]:
+                        path = Path(project) / "data"
+                        if folders:
+                            path = path / folders[name] / Path(source["path"]).name
+                        else:
+                            path = path / document["dataset"] / source["path"]
+                        expected.append(path.as_posix())
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                self.assertEqual(actual, expected)
+
+    def test_music_history_flat_layout_preserves_original_fetch_destinations(self) -> None:
+        expected_counts = {
+            "san-francisco-dance-floor": 9,
+            "detroit-berlin-techno-heritage": 6,
+            "ibiza-history": 11,
+            "portugal-rave-decade": 5,
+        }
+        for project, count in expected_counts.items():
+            with self.subTest(project=project):
+                self.assertIn(project, FLAT_LAYOUT)
+                expected = []
+                for name in PROJECTS[project]:
+                    document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                    expected.extend(
+                        (Path(project) / "data" / Path(source["path"]).name).as_posix()
+                        for source in document["files"]
+                    )
+                self.assertEqual(len(expected), count)
+                self.assertEqual(len(set(expected)), count)
+                actual = [
+                    item.destination.as_posix()
+                    for contract in project_contracts(ROOT, project)
+                    for item in contract.files
+                ]
+                self.assertEqual(actual, expected)
 
     def test_registry_relative_layout_preserves_original_fetch_destinations(self) -> None:
         expected_counts = {

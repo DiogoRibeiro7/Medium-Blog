@@ -6,9 +6,11 @@ The essay tells the history of electronic dance music in Portugal from Frágil a
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the five pinned files into data/
+python fetch.py --backend registry  # verifies pinned files into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig4
@@ -27,7 +29,7 @@ The original providers are Eurostat (from Statistics Portugal) for births and po
 
 ## Scripts
 
-- `fetch.py`: downloads the pinned files and stops on any mismatch.
+- `fetch.py`: resolves the pinned files through the shared cache and stops on any mismatch.
 - `analysis.py`: prints `output.txt` in six sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the four figures in `publication_figures/`.
 - `tests/test_data.py`: checks on the files (births for every year from 1960 to 2025 with the 1962 peak, the break-in-series flag only on 2022 and on every age group, the age bands below the total, each five-year band followed five years later within a few percent of its size between 1990 and 2016, the music tables' shapes, sources, dates and catalogue order).

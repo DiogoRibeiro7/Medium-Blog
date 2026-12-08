@@ -4,9 +4,11 @@ Computational companion to a Medium article. Question: statistical screens for b
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py              # downloads the three stored files and checks their SHA-256
+python fetch.py --backend registry  # verifies pinned inputs in their original data paths
 python screens.py            # results/summary.txt and results/*.csv (about 15 minutes on two cores)
 python figures.py            # figures/fig1_*.png ... fig5_*.png
 python -m pytest -q tests
@@ -24,7 +26,7 @@ Wallimann, H. (2021). *Detecting bid-rigging coalitions in different countries a
 
 A row is a coalition of three firms that bid together in at least three tenders, in one period (cartel or competitive). In each shared tender nine screens are computed from the three firms' bids, and each screen is summarised across tenders by its minimum, maximum, mean and median, giving 36 features. The screens are: coefficient of variation (`cvbid`), skewness (`skew1`), absolute difference between the two lowest bids (`D`, in the currency of the bids), relative distance (`RD1`), normalised distance (`RDnorm`), alternative distance (`RDalter`), percentage difference (`Diffperc`), spread (`Spread`) and the Kolmogorov-Smirnov statistic against a uniform distribution (`Kolmo_stat`). `number_project` is the number of tenders the coalition shares.
 
-The data are not stored in this repository. The exact Mendeley files are stored in the data registry as [`datasets/imhof-wallimann-bid-rigging-tenders-2026-12-02`](https://github.com/DiogoRibeiro7/data/tree/2b87573933d62dd0995436cd70ef96eeec25b033/datasets/imhof-wallimann-bid-rigging-tenders-2026-12-02), each matching the SHA-256 that Mendeley Data publishes for it, and [`data_sources/imhof-wallimann-bid-rigging-tenders.json`](../data_sources/imhof-wallimann-bid-rigging-tenders.json) reads them at registry commit `2b87573933d6`, with the Mendeley URL kept as `source_url`. `fetch.py` downloads `Swissdata_addpred.csv`, `Japanesedata.csv` and `Italiandata.csv` into `data/raw/`, stops if a checksum differs, and every table is rebuilt from them at each run. The upstream files use CRLF line endings; the checksums are of the upstream bytes.
+The data are not stored in this repository. The exact Mendeley files are stored in the data registry as [`datasets/imhof-wallimann-bid-rigging-tenders-2026-12-02`](https://github.com/DiogoRibeiro7/data/tree/2b87573933d62dd0995436cd70ef96eeec25b033/datasets/imhof-wallimann-bid-rigging-tenders-2026-12-02), each matching the SHA-256 that Mendeley Data publishes for it, and [`data_sources/imhof-wallimann-bid-rigging-tenders.json`](../data_sources/imhof-wallimann-bid-rigging-tenders.json) reads them at registry commit `2b87573933d6`, with the Mendeley URL kept as `source_url`. `fetch.py` resolves `Swissdata_addpred.csv`, `Japanesedata.csv` and `Italiandata.csv` through the shared cache into `data/raw/`, stops if a checksum differs, and every table is rebuilt from them at each run. The upstream files use CRLF line endings; the checksums are of the upstream bytes.
 
 ## Analyses (`screens.py`)
 

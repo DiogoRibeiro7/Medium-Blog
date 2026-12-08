@@ -87,3 +87,67 @@ Both layouts can reuse identical objects in the same content-addressed
 cache. No live Eurostat queries or private credentials are required for
 public reproduction. Private mirror coverage of historical pins remains
 subject to the same explicit backfill policy.
+
+## Additional flat-layout music history consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `san-francisco-dance-floor` | flat data | 9 |
+| `detroit-berlin-techno-heritage` | flat data | 6 |
+| `ibiza-history` | flat data | 11 |
+| `portugal-rave-decade` | flat data | 5 |
+
+All 31 original destinations and contract pins are retained. The Ibiza
+study can reuse the HICP object from services-relative-prices, and
+Detroit/Berlin can reuse the Detroit population object from house-techno-origins.
+Cache reuse depends on exact content identity, not dataset name. Public
+reproduction requires no original-provider requests or private credentials;
+private historical mirror coverage is not certified by this migration.
+
+## Fiscal rules and household consumption consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `golden-rule-fixed-baseline` | data/dataset/raw | 7 |
+| `engel-curves-basic-needs` | data/eurostat, data/ameco, data/wages | 21 |
+
+All 28 original destinations and contract pins are retained. The Engel
+study preserves its explicitly named subdirectories and reuses the AMECO
+archive already selected by other studies. The adapter rejects incomplete
+named-layout mappings. No live provider requests or private credentials
+are needed for public reproduction; private historical mirror coverage
+remains unverified.
+
+## Quality of life, sports and auction consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `portugal-quality-of-life` | flat data | 13 |
+| `football-owner-of-last-resort` | flat data | 1 |
+| `franchise-relocation` | flat data | 3 |
+| `auction-entry-boem` | data/boem and data/case_study | 23 |
+
+All 40 original destinations and contract pins are retained. The BOEM
+consumer deliberately omits only the leading registry `raw/` directory,
+retaining all nested paths. The adapter verifies its declared destination
+against that mapping and rejects other aliases. The bid-table rebuild,
+unit tests, exact committed-result checks and figures remain unchanged.
+Public reproduction uses the pinned registry objects; no original-provider
+requests or private credentials are required. Historical R2 coverage is
+not certified by this migration.
+
+## Procurement and bid-screen consumers
+
+| Project | Layout | Pinned files |
+| --- | --- | ---: |
+| `portugal-procurement-thresholds` | data/dataset/derived or raw | 20 |
+| `bid-rigging-screens` | data/raw | 3 |
+
+All 23 original destinations and contract pins are retained. The BASE
+extract remains the existing pseudonymised snapshot, with no change to
+its content or redistribution policy. Mendeley inputs retain their exact
+CRLF bytes. Public reproduction uses the pinned registry objects, and
+internal research may reuse verified cache objects or explicitly select
+R2. No live provider requests, new redistribution or private credentials
+are needed for public reproduction. Historical R2 coverage remains
+unverified.

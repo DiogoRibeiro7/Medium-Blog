@@ -1,0 +1,66 @@
+name: Reproduce preprocessing-leakage-cv
+
+on:
+  pull_request:
+    paths:
+      - 'preprocessing-leakage-cv/**'
+      - 'data_sources/preprocessing-leakage-cv.json'
+      - '.github/workflows/preprocessing-leakage-cv.yml'
+  workflow_dispatch:
+
+# The full rerun takes about an hour. It runs on the pull request only: the merged folder is the one the pull
+# request tested, so a second run on main would repeat it. Run it by hand to recheck main. A new push to the pull
+# request cancels the run of the older commit.
+concurrency:
+  group: preprocessing-leakage-cv-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: preprocessing-leakage-cv
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: preprocessing-leakage-cv/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the encoders, the resamplers, the folds and the leak on synthetic data
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the study and compare with the committed output
+        run: |
+          python analysis.py --workers 4 > "$RUNNER_TEMP/output.txt"
+          if ! python check_output.py output.txt "$RUNNER_TEMP/output.txt"; then
+            diff -u output.txt "$RUNNER_TEMP/output.txt" || true
+            echo "::error file=preprocessing-leakage-cv/output.txt::rerun output differs from the committed output.txt beyond rounding"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_leaky_vs_honest fig2_permuted_labels fig3_selection_on_noise fig4_hospital_readmissions fig5_secom_repetitions; do
+            test -s "figures/$f.png"
+          done

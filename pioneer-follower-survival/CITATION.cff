@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Pioneers, richer followers and who took the lead: competing-risks survival analysis of 81 market entries, 1948-2026"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/pioneer-follower-survival"
+references:
+  - type: data
+    title: "Pioneers and followers in 21 product categories, 1948-2026: entry, leadership, exit, money and complementary assets"
+    authors:
+      - family-names: Ribeiro
+        given-names: Diogo
+    repository-code: "https://github.com/DiogoRibeiro7/data/tree/main/datasets/pioneers-and-followers-2026-12-08"
+    notes: "Compiled by hand from company histories, court findings, market-share reports and other sources, cited per row."
+  - type: data
+    title: "Fortune 500 lists, 1955-2019"
+    authors:
+      - name: "cmusam"
+    repository-code: "https://github.com/cmusam/fortune500"
+    notes: "Transcriptions of the Fortune 500 lists published by Fortune. Pinned at commit 29ef4c3e10c60eea841f98fdd3c1fac4f597842c; 21 list years used."

@@ -1,0 +1,176 @@
+
+== 1. Data ==
+81 entries in 21 categories: 7 classic (first seller before 1990), 14 tech
+21 pioneers and 60 followers; 41 rows carry a contested year or code
+Entries from 1948 to 2019; statuses confirmed up to 2026
+Money codes among followers: fortune500 19, fortune500_one_listed 10, cited 7, judged 17, none 7
+Fortune 500 check: 29 follower codes recomputed from the lists, 29 agree with the coded value
+  kodak-instant: list 1977, entrant $5,438M, incumbent $950M (500th firm $328M) -> 1
+  ibm-copiers: list 1971, entrant $7,504M, incumbent $1,719M (500th firm $166M) -> 1
+  kodak-copiers: list 1976, entrant $4,958M, incumbent $4,094M (500th firm $297M) -> 1
+  cocacola-tab-dietcoke: list 1964, entrant $637M, incumbent absent (500th firm $86M) -> 1
+  pepsico-dietpepsi: list 1964, entrant $218M, incumbent absent (500th firm $86M) -> 1
+  meisterbrau-lite: list 1968, entrant absent, incumbent $147M (500th firm $131M) -> 0
+  miller-lite: list 1976, entrant $2,564M, incumbent absent (500th firm $297M) -> 1
+  anheuserbusch-light: list 1978, entrant $1,838M, incumbent $3,850M (500th firm $355M) -> 0
+  coors-light: list 1979, entrant $625M, incumbent $4,969M (500th firm $380M) -> 0
+  douglas-dc8: list 1960, entrant $884M, incumbent $1,612M (500th firm $72M) -> 0
+  gd-convair880: list 1961, entrant $1,988M, incumbent $1,555M (500th firm $72M) -> 1
+  google-chrome: list 2009, entrant $21,796M, incumbent $60,420M (500th firm $4,634M) -> 0
+  dec-altavista: list 1996, entrant $13,813M, incumbent absent (500th firm $2,430M) -> 1
+  microsoft-msn-bing: list 1999, entrant $14,484M, incumbent absent (500th firm $2,896M) -> 1
+  google-plus: list 2012, entrant $37,905M, incumbent absent (500th firm $4,770M) -> 1
+  google-maps: list 2006, entrant $6,139M, incumbent $43,652M (500th firm $3,960M) -> 0
+  apple-ipod: list 2002, entrant $5,363M, incumbent absent (500th firm $3,042M) -> 1
+  microsoft-zune: list 2007, entrant $44,282M, incumbent $19,315M (500th firm $4,323M) -> 1
+  bn-nook: list 2010, entrant $5,596M, incumbent $24,509M (500th firm $4,162M) -> 0
+  apple-ipad: list 2011, entrant $65,225M, incumbent $62,484M (500th firm $4,386M) -> 1
+  hp-touchpad: list 2012, entrant $127,245M, incumbent $108,249M (500th firm $4,770M) -> 1
+  amazon-kindlefire: list 2012, entrant $48,077M, incumbent $108,249M (500th firm $4,770M) -> 0
+  google-home: list 2017, entrant $90,272M, incumbent $135,987M (500th firm $5,145M) -> 0
+  apple-homepod: list 2019, entrant $265,595M, incumbent $232,887M (500th firm $5,575M) -> 1
+  google-cloud: list 2009, entrant $21,796M, incumbent $19,166M (500th firm $4,634M) -> 1
+  microsoft-azure: list 2011, entrant $62,484M, incumbent $34,204M (500th firm $4,386M) -> 1
+  amazon-primevideo: list 2012, entrant $48,077M, incumbent absent (500th firm $4,770M) -> 1
+  disney-plus: list 2019, entrant $59,434M, incumbent $15,794M (500th firm $5,575M) -> 1
+  microsoft-teams: list 2018, entrant $89,950M, incumbent absent (500th firm $5,429M) -> 1
+
+== 2. How long pioneers kept the lead (Kaplan-Meier) ==
+21 pioneers; 16 lost the lead, 5 still led when last observed (censored)
+Median tenure as leader: 8 years
+Still leading after 5 years: 62% (95% interval 38% to 79%)
+Still leading after 10 years: 38% (95% interval 18% to 58%)
+Still leading after 20 years: 26% (95% interval 9% to 47%)
+Pioneers still leading after 4 years: 15; of those, still leading after 6 years 80%, after 10 years 53%, after 20 years 37% (conditional Kaplan-Meier)
+Pioneers that left their category by the last observation: 10 of 21 (48%); Golder and Tellis report 47% for 50 categories
+Pioneers never displaced: Haloid Xerox (Plain-paper copiers, observed 1959-1996); eBay (Online auctions, observed 1995-2007); Amazon (Cloud infrastructure, observed 2006-2026); Netflix (Subscription video streaming, observed 2007-2026); Amazon (Smart speakers, observed 2014-2025)
+Pioneers with assets at entry: 5 (Royal Crown Cola, GeoSystems Global (AOL from 2000), Microsoft, Amazon, Netflix); 3 lost the lead, expected 5.2 if assets made no difference; log-rank chi2 = 1.52, p = 0.218
+  classic: 7 pioneers, 6 lost the lead, median tenure 8 years
+  tech: 14 pioneers, 10 lost the lead, median tenure 5 years
+
+== 3. Who displaced the pioneer ==
+16 categories in which a follower took the lead from the pioneer or after the pioneer left
+Displacer's parent richer than the leader it entered against: 6; not richer: 5; no leader to compare (pioneer already gone) or unknown: 5
+Displacer already owned a channel, default or catalogue reaching the buyers (assets): 10 of 16
+Richer and with assets: 5
+Years from the pioneer's entry to the displacer's entry: median 5.0, mean 6.4 (Golder and Tellis: early leaders entered 13 years after pioneers on average)
+Years from the pioneer's entry to the change of leader: median 6.0, range 0 to 60
+Years from the displacer's entry to its lead: median 0.5
+  Instant photography: Polaroid (1948) -> Fuji Photo Film (entered 1981, led 2008); money n/a [none], assets 1
+  Jet airliners: de Havilland (1952) -> Boeing (entered 1958, led 1958); money 1 [judged], assets 0
+  Diet cola: Royal Crown Cola (1958) -> Coca-Cola (entered 1963, led 1970); money 1 [fortune500_one_listed], assets 1
+  Light beer: Rheingold Breweries (1967) -> Philip Morris (Miller Brewing) (entered 1975, led 1975); money 1 [fortune500_one_listed], assets 1
+  CT scanners: EMI (1972) -> General Electric (entered 1976, led 1980); money 1 [judged], assets 1
+  PC spreadsheets: Software Arts / VisiCorp (1979) -> Lotus Development (entered 1983, led 1983); money 0 [cited], assets 0
+  Smartphones: IBM (1994) -> Nokia (entered 1996, led 1996); money n/a [none], assets 1
+  Web search: WebCrawler (University of Washington; AOL from 1995) (1994) -> Yahoo (entered 1995, led 1997); money 0 [cited], assets 0
+  Web browsers: Netscape Communications (1994) -> Microsoft (entered 1995, led 1998); money 1 [cited], assets 1
+  Web mapping: GeoSystems Global (AOL from 2000) (1996) -> Google (entered 2005, led 2009); money 0 [fortune500], assets 1
+  Social networks: SixDegrees (1997) -> Friendster (entered 2002, led 2002); money n/a [none], assets 0
+  E-readers: NuvoMedia (Gemstar from 2000) (1998) -> Sony (entered 2004, led 2004); money n/a [none], assets 1
+  MP3 players: Saehan Information Systems (1998) -> Diamond Multimedia (SONICblue from 1999) (entered 1998, led 1998); money n/a [none], assets 1
+  Music streaming subscriptions: Listen.com, then RealNetworks (2001) -> Spotify (entered 2008, led 2011); money 0 [judged], assets 0
+  Tablets: Microsoft (2002) -> Apple (entered 2010, led 2010); money 1 [fortune500], assets 1
+  Team chat: HipChat (Atlassian from 2012) (2010) -> Slack Technologies (entered 2014, led 2015); money 0 [cited], assets 0
+
+== 4. Followers: leading, leaving, still in the race (competing risks) ==
+60 followers: 28 led, 13 left without leading, 19 still in the race when last observed
+Within 5 years of entry: led 37%, left without leading 8%
+Within 10 years of entry: led 40%, left without leading 18%
+Within 20 years of entry: led 47%, left without leading 25%
+Followers that led took a median of 2 years from entry (range 0 to 29)
+All follower leads by money of the new leader against the leader it entered against: richer 10, not richer 12, no comparison 6
+
+== 5. Money: richer than the leader at entry ==
+Richer: 32 followers; led 10 (31%), left without leading 11 (34%), still racing 11
+Not richer: 21 followers; led 12 (57%), left without leading 2 (10%), still racing 7
+Fisher exact test, led or not by money: p = 0.089
+Followers with no money code (no leader at entry, or no comparable figures): 7
+  money 1: led within 10 years 31%, left without leading within 10 years 28%
+  money 0: led within 10 years 48%, left without leading within 10 years 10%
+Difference in the share leading within 10 years (richer minus not): -17 points, 95% category bootstrap -52 to +16 (2000 of 2000 replicates)
+
+== 6. Assets: a channel, default position or catalogue reaching the buyers ==
+With assets: 42 followers; led 18 (43%), left without leading 9 (21%), still racing 15
+Without: 18 followers; led 10 (56%), left without leading 4 (22%), still racing 4
+Fisher exact test, led or not by assets: p = 0.409
+  assets 1: led within 10 years 36%, left without leading within 10 years 19%
+  assets 0: led within 10 years 50%, left without leading within 10 years 17%
+Difference in the share leading within 10 years (assets minus none): -14 points, 95% category bootstrap -40 to +18 (2000 of 2000 replicates)
+
+== 7. Money and assets together ==
+money 1, assets 1: 26 followers, led 8, left 8, racing 10
+money 1, assets 0: 6 followers, led 2, left 3, racing 1
+money 0, assets 1: 11 followers, led 6, left 1, racing 4
+money 0, assets 0: 10 followers, led 6, left 1, racing 3
+Mantel-Haenszel odds ratio of leading, richer vs not, within assets strata: 0.36
+Mantel-Haenszel odds ratio of leading, assets vs none, within money strata: 0.84
+Share that led, richer minus not, standardized over assets: -25 points (95% category bootstrap -51 to -1, 2000 replicates)
+Share that led, assets minus none, standardized over money: -4 points (95% category bootstrap -38 to +33, 2000 replicates)
+
+== 8. Whom they entered against: the pioneer, or a follower that already led ==
+Entered while the pioneer led: 30 followers; led 13 (43%), left without leading 6, still racing 11
+  money 1: 20 followers, led 6, left 5, racing 9
+  money 0: 8 followers, led 5, left 1, racing 2
+Entered after a follower took over or the pioneer left: 30 followers; led 15 (50%), left without leading 7, still racing 8
+  money 1: 12 followers, led 4, left 6, racing 2
+  money 0: 13 followers, led 7, left 1, racing 5
+Against the pioneer, richer vs not: Fisher p = 0.200
+The 5 pioneers never displaced faced 12 followers, 10 of them richer; 3 of those followers have left
+Entered within 5 years of the pioneer: 24 followers, led 11 (46%), left without leading 3
+Entered later: 36 followers, led 17 (47%), left without leading 10
+Median entry 7 years after the pioneer; richer followers 6, not richer 9
+
+== 9. Rich followers that did not lead ==
+22 richer followers never led; 11 of them left the category
+  General Dynamics - Convair 880 and 990 (Jet airliners, 1960): left after 3 years; assets 1
+  PepsiCo - Patio Diet Cola, then Diet Pepsi (Diet cola, 1963): still in, 57 years after entry; assets 1
+  IBM - IBM Copier (Plain-paper copiers, 1970): left after 18 years; assets 1
+  Eastman Kodak - Kodak Ektaprint (Plain-paper copiers, 1975): left after 21 years; assets 1
+  Eastman Kodak - Kodak EK4/EK6 instant cameras (Instant photography, 1976): left after 10 years; assets 1
+  Digital Equipment - AltaVista (Web search, 1995): left after 18 years; assets 0
+  Microsoft - MSN Search, then Bing (Web search, 1998): still in, 15 years after entry; assets 1
+  Yahoo - Yahoo Auctions (Online auctions, 1998): left after 9 years; assets 1
+  Amazon - Amazon Auctions (Online auctions, 1999): still in, 8 years after entry; assets 1
+  Google - Orkut (Social networks, 2004): left after 10 years; assets 0
+  Microsoft - Zune (MP3 players, 2006): left after 5 years; assets 0
+  Google - Google App Engine, then Google Cloud (Cloud infrastructure, 2008): still in, 18 years after entry; assets 0
+  Hulu (NBCUniversal, News Corp and Disney) - Hulu Plus (Subscription video streaming, 2010): still in, 12 years after entry; assets 1
+  Samsung Electronics - Galaxy Tab (Tablets, 2010): still in, 15 years after entry; assets 1
+  Microsoft - Windows Azure (Cloud infrastructure, 2010): still in, 16 years after entry; assets 1
+  Google - Google+ (Social networks, 2011): left after 8 years; assets 1
+  Amazon - Prime Instant Video (Subscription video streaming, 2011): still in, 11 years after entry; assets 1
+  Hewlett-Packard - TouchPad (Tablets, 2011): left after 0 years; assets 1
+  Google - Google Play Music All Access (Music streaming subscriptions, 2013): left after 7 years; assets 1
+  Apple - Apple Music (Music streaming subscriptions, 2015): still in, 5 years after entry; assets 1
+  Apple - HomePod (Smart speakers, 2018): still in, 7 years after entry; assets 1
+  Walt Disney - Disney+ (with Hulu and ESPN+) (Subscription video streaming, 2019): still in, 7 years after entry; assets 1
+
+== 10. Followers that led without being richer ==
+  Anheuser-Busch - Natural Light, then Bud Light (Light beer, entered 1977, led after 17 years): not richer, assets 1
+  Lotus Development - Lotus 1-2-3 (PC spreadsheets, entered 1983, led after 0 years): not richer, assets 0
+  Microsoft - Microsoft Excel (PC spreadsheets, entered 1985, led after 8 years): not richer, assets 1
+  Yahoo - Yahoo directory and search (Web search, entered 1995, led after 2 years): not richer, assets 0
+  Google - Google Search (Web search, entered 1998, led after 4 years): not richer, assets 0
+  Facebook - Facebook (Social networks, entered 2004, led after 4 years): not richer, assets 0
+  Google - Google Maps (Web mapping, entered 2005, led after 4 years): not richer, assets 1
+  Apple - iPhone (Smartphones, entered 2007, led after 16 years): not richer, assets 1
+  Amazon - Kindle (E-readers, entered 2007, led after 1 years): not richer, assets 1
+  Google - Chrome (Web browsers, entered 2008, led after 4 years): not richer, assets 1
+  Spotify - Spotify (Music streaming subscriptions, entered 2008, led after 3 years): not richer, assets 0
+  Slack Technologies - Slack (Team chat, entered 2014, led after 1 years): not richer, assets 0
+
+== 11. Sensitivity ==
+Baseline: 53 followers | richer led 10/32 (31%) vs not richer 12/21 (57%), Fisher p = 0.089, MH odds ratio given assets 0.36 | with assets 14/37 (38%) vs without 8/16 (50%), Fisher p = 0.545, MH odds ratio given money 0.84
+Without judged money codes: 36 followers | richer led 6/21 (29%) vs not richer 9/15 (60%), Fisher p = 0.090, MH odds ratio given assets 0.28 | with assets 10/26 (38%) vs without 5/10 (50%), Fisher p = 0.709, MH odds ratio given money 1.04
+Fortune 500 money codes only: 29 followers | richer led 5/20 (25%) vs not richer 3/9 (33%), Fisher p = 0.675, MH odds ratio given assets 0.56 | with assets 8/24 (33%) vs without 0/5 (0%), Fisher p = 0.283, MH odds ratio given money inf
+Uncontested rows only: 32 followers | richer led 3/18 (17%) vs not richer 8/14 (57%), Fisher p = 0.027, MH odds ratio given assets 0.14 | with assets 8/26 (31%) vs without 3/6 (50%), Fisher p = 0.390, MH odds ratio given money 1.03
+Alternative codes: 53 followers | richer led 12/32 (38%) vs not richer 13/21 (62%), Fisher p = 0.099, MH odds ratio given assets 0.29 | with assets 19/41 (46%) vs without 6/12 (50%), Fisher p = 1.000, MH odds ratio given money 1.82
+Classic categories: 16 followers | richer led 4/9 (44%) vs not richer 3/7 (43%), Fisher p = 1.000, MH odds ratio given assets 0.96 | with assets 5/11 (45%) vs without 2/5 (40%), Fisher p = 1.000, MH odds ratio given money 1.23
+Tech categories: 37 followers | richer led 6/23 (26%) vs not richer 9/14 (64%), Fisher p = 0.038, MH odds ratio given assets 0.23 | with assets 9/26 (35%) vs without 6/11 (55%), Fisher p = 0.295, MH odds ratio given money 0.58
+Pioneer median tenure with the alternative codes: 8 years
+
+== 12. What the data can and cannot say ==
+Money is coded for 53 of 60 followers; 17 of those codes are judgements without a cited figure
+The categories were chosen because their histories are documented; the sample leans towards changes of leader and says nothing about how often pioneers lose in general
+Leader years for 41 rows are uncertain; the alternative codes in section 11 move the conclusions by the amounts shown there

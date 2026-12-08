@@ -358,12 +358,14 @@ folders:
   outage-extreme-days: {group: energy-chain, part: 9}
   peak-demand-temperature: {group: energy-chain, part: 10}
   dynamic-pricing-london: {group: energy-chain, part: 11}
+  rooftop-solar-diffusion: {group: energy-chain, part: 12}
   outlier-is-not-an-error: statistics-for-data-scientists
   pandemic-inflation-unequal-recovery: {group: us-political-economy, part: 8}
   pca-vs-latent-factors-for-data-scientists: statistics-for-data-scientists
   pension-inflation: economics-and-society
   perishable-order-decisions: operations-and-decisions
   pinn-crossover-dimension: ml-and-statistical-methods
+  pioneer-follower-survival: ml-and-statistical-methods
   pipeline-time-correctness: {group: correctness-over-time, part: 1}
   portugal-2010-contagion: {group: euro-crisis, part: 5}
   portugal-building-ecosystem: housing
@@ -413,6 +415,7 @@ folders:
   san-francisco-dance-floor: history-measured
   scripts: {group: tooling, title: "Repository checks and shared fetch scripts"}
   second-count-prediction: ml-and-statistical-methods
+  second-mover-cost: ml-and-statistical-methods
   sequential-change-detection-for-data-scientists: statistics-for-data-scientists
   short_time_series: archive
   significance-selection-winners-curse: statistics-for-data-scientists

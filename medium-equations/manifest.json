@@ -3819,6 +3819,32 @@
    "tex": "\\tilde\\beta_k = \\hat\\mu + \\frac{\\hat\\tau^2}{\\hat\\tau^2 + s_k^2}\\,\\big(\\hat\\beta_k - \\hat\\mu\\big)"
   }
  ],
+ "ml-and-statistical-methods/preprocessing-leakage-cv": [
+  {
+   "name": "eq01",
+   "tex": "\\widehat{\\mathrm{AUC}}_{\\mathrm{CV}} = \\frac{1}{K}\\sum_{k=1}^{K} \\mathrm{AUC}\\big(\\hat f_{-k},\\, D_k\\big)"
+  },
+  {
+   "name": "eq02",
+   "tex": "\\hat f^{\\,\\mathrm{honest}}_{-k} = g\\big(\\,\\cdot\\,;\\ \\hat\\beta(D_{-k}),\\ \\hat\\theta(D_{-k})\\big), \\qquad \\hat f^{\\,\\mathrm{leaky}}_{-k} = g\\big(\\,\\cdot\\,;\\ \\hat\\beta(D_{-k}),\\ \\hat\\theta(D)\\big)"
+  },
+  {
+   "name": "eq03",
+   "tex": "\\mathbb{E}\\Big[\\max_{1 \\le j \\le p} |r_j|\\Big] \\approx \\sqrt{\\frac{2 \\ln p}{n}}"
+  },
+  {
+   "name": "eq04",
+   "tex": "\\Pr(\\text{no copy of a row in the training folds}) = \\Big(\\frac{1}{K}\\Big)^{c-1}"
+  },
+  {
+   "name": "eq05",
+   "tex": "\\hat\\mu_c = \\frac{1}{n_c}\\sum_{i\\,:\\,c_i = c} y_i"
+  },
+  {
+   "name": "eq06",
+   "tex": "\\tilde\\mu_c = \\lambda_c\\,\\hat\\mu_c + (1 - \\lambda_c)\\,\\bar y, \\qquad \\lambda_c = \\frac{n_c}{n_c + m}"
+  }
+ ],
  "operations-and-decisions/churn-expected-maximum-profit": [
   {
    "name": "eq01",

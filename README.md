@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-328 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
+332 top-level folders: 101 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 42 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -191,6 +191,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`outage-extreme-days/`](outage-extreme-days/) — Major event days under extreme value theory: US outage records and European reliability statistics
 - [`peak-demand-temperature/`](peak-demand-temperature/) — Segmented and quantile regression of daily peak electricity demand on temperature
 - [`dynamic-pricing-london/`](dynamic-pricing-london/) — Difference in differences on a dynamic-pricing trial: Low Carbon London, 2013
+- [`rooftop-solar-diffusion/`](rooftop-solar-diffusion/) — Bass diffusion models on two solar registers: the Marktstammdatenregister and Tracking the Sun
 
 ### Series: economics and economic history
 
@@ -352,10 +353,12 @@ Method studies on public and simulated data.
 - [`org-chart-agents/`](org-chart-agents/) — Org charts for language-model agents
 - [`org-chart-task-fit/`](org-chart-task-fit/) — What stays fixed when an agent organisation changes tasks
 - [`pinn-crossover-dimension/`](pinn-crossover-dimension/) — PINNs against classical ground-state solvers, one to eight dimensions
+- [`pioneer-follower-survival/`](pioneer-follower-survival/) — Pioneers, richer followers and who took the lead: competing risks on 81 market entries
 - [`post-cutoff-forecasting/`](post-cutoff-forecasting/) — Forecasting after the cutoff
 - [`prescribing-individuals/`](prescribing-individuals/) — Prescribing for a patient, not an age group
 - [`retrieval-stage-eval/`](retrieval-stage-eval/) — Retrieval measured on its own: BM25, dense, hybrid and reranked retrieval on five BEIR test sets
 - [`second-count-prediction/`](second-count-prediction/) — Does the agreement of two counts predict the smallest loss they can catch?
+- [`second-mover-cost/`](second-mover-cost/) — The second model at a capability level: Kaplan-Meier on frontier records and AI prices
 - [`statistical-evidence-and-decisions/`](statistical-evidence-and-decisions/) — Statistical evidence and decisions
 - [`synthetic-data-evaluation/`](synthetic-data-evaluation/) — Evaluating synthetic tabular data: fidelity, utility, privacy and valid inference
 - [`tenure-by-age-at-hire/`](tenure-by-age-at-hire/) — How long new hires stay, by age at hire
@@ -507,6 +510,7 @@ Add these folders to `projects.yml`.
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`preferential-attachment-citations/`](preferential-attachment-citations/) — Measuring the Barabási–Albert attachment rule on arXiv citations
+- [`preprocessing-leakage-cv/`](preprocessing-leakage-cv/) — Preprocessing leakage in cross-validation: eight steps fitted before and inside the folds on five UCI datasets
 - [`productivity-hours-denominator/`](productivity-hours-denominator/) — The denominator decides: EU labour productivity with national-accounts and Labour Force Survey hours, 2009–2026
 - [`psd-name-outlived-party/`](psd-name-outlived-party/) — The PSD: the name and the position
 - [`rent-or-buy-us/`](rent-or-buy-us/) — Rent or buy in sixteen US metropolitan areas, 1987-2025: does forced saving decide?

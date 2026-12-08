@@ -47,6 +47,25 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "eurostat-services-relative-prices.json",
         AMECO,
     ),
+    "golden-rule-fixed-baseline": (
+        "eurostat-government-spending-gdp-golden-rule-fixed-baseline.json",
+        "eurostat-government-capital-subsectors-2026-12-01.json",
+    ),
+    "engel-curves-basic-needs": (
+        "eurostat-engel-basic-needs-2026-12-06.json",
+        AMECO,
+        "eurostat-wages-house-prices-2026-12-07.json",
+    ),
+    "portugal-quality-of-life": ("eurostat-europe-quality-of-life-2026-12-01.json",),
+    "football-owner-of-last-resort": ("european-football-club-control-2026-27.json",),
+    "franchise-relocation": ("sports-franchise-relocation-1950-2025.json",),
+    "auction-entry-boem": ("boem-gulf-of-mexico-lease-sale-bids.json",),
+    "portugal-procurement-thresholds": (
+        "portal-base-contracts-extract-2026-11-29.json",
+        "ine-portugal-municipal-population-2023.json",
+        "eurostat-government-ppp-off-balance-2026-12-01.json",
+    ),
+    "bid-rigging-screens": ("imhof-wallimann-bid-rigging-tenders.json",),
     "food-vat-shares": ("eurostat-food-vat-incidence.json",),
     "services-relative-prices": ("eurostat-services-relative-prices.json",),
     "eu-material-use": ("eurostat-material-use.json",),
@@ -67,6 +86,24 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "eurostat-debt-adjustment-incidence-2026-12-01.json",
         AMECO,
     ),
+    "san-francisco-dance-floor": (
+        "sfdph-aids-cases-deaths-1980-2025-2026-12-04.json",
+        "sf-rent-board-ellis-notices-1997-2026-2026-12-04.json",
+        "san-francisco-dance-floor-1966-2025-2026-12-04.json",
+        "san-francisco-dance-floor-bls-rent.json",
+    ),
+    "detroit-berlin-techno-heritage": (
+        "detroit-berlin-techno-heritage-2026-12-02.json",
+        "house-techno-origins-and-earnings-2026-12-01-detroit-population.json",
+    ),
+    "ibiza-history": (
+        "ibiza-tourism-clubs-history-2026-12-02.json",
+        "ibiza-tourism-clubs-history-2026-12-02-spain-hicp.json",
+    ),
+    "portugal-rave-decade": (
+        "eurostat-portugal-births-age-groups-2026-12-02.json",
+        "portugal-electronic-music-1990s-2026-12-02.json",
+    ),
     "house-techno-origins": ("house-techno-origins-and-earnings-2026-12-01.json",),
     "new-york-dance-clubs": (
         "new-york-dance-clubs-1977-2018-2026-12-03.json",
@@ -74,11 +111,42 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "new-york-dance-clubs-bls-rent.json",
     ),
 }
-FLAT_LAYOUT = frozenset({"house-techno-origins", "new-york-dance-clubs"})
+FLAT_LAYOUT = frozenset(
+    {
+        "house-techno-origins",
+        "new-york-dance-clubs",
+        "san-francisco-dance-floor",
+        "detroit-berlin-techno-heritage",
+        "ibiza-history",
+        "portugal-rave-decade",
+        "portugal-quality-of-life",
+        "football-owner-of-last-resort",
+        "franchise-relocation",
+    }
+)
 # Keep the full registry-relative path (data/raw/...), without a dataset directory.
 RELATIVE_LAYOUT = frozenset(
-    {"food-vat-shares", "services-relative-prices", "eu-material-use", "services-energy-time"}
+    {
+        "food-vat-shares",
+        "services-relative-prices",
+        "eu-material-use",
+        "services-energy-time",
+        "bid-rigging-screens",
+    }
 )
+
+
+# Only these reviewed consumers omit the leading registry raw directory.
+RAW_STRIPPED_LAYOUT = frozenset({"auction-entry-boem"})
+
+# Named, reviewed consumer subdirectories; never derive aliases from untrusted input.
+NAMED_FLAT_LAYOUT: dict[str, dict[str, str]] = {
+    "engel-curves-basic-needs": {
+        "eurostat-engel-basic-needs-2026-12-06.json": "eurostat",
+        AMECO: "ameco",
+        "eurostat-wages-house-prices-2026-12-07.json": "wages",
+    },
+}
 
 
 def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
@@ -86,17 +154,32 @@ def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
     if project not in PROJECTS:
         raise RawDataError("Unknown migrated research project.")
     contracts: list[RawContract] = []
+    named_folders = NAMED_FLAT_LAYOUT.get(project)
+    if named_folders is not None and set(named_folders) != set(PROJECTS[project]):
+        raise RawDataError("A named layout must map every selected contract exactly.")
     for name in PROJECTS[project]:
         contract = read_raw_contract(root / "data_sources" / name)
         files = []
         prefix = PurePosixPath("datasets") / contract.dataset
         for item in contract.files:
             relative = item.source_path.relative_to(prefix)
+            destination = PurePosixPath(project) / "data"
+            if project in RAW_STRIPPED_LAYOUT:
+                # Preserve the reviewed nested layout, without accepting arbitrary aliases.
+                if len(relative.parts) < 2 or relative.parts[0] != "raw":
+                    raise RawDataError("Expected a raw-prefixed registry path.")
+                destination /= relative.relative_to("raw")
+                if item.destination != destination:
+                    raise RawDataError("Unexpected destination for a raw-stripped layout.")
+                files.append(replace(item, destination=destination))
+                continue
+
             # Other aliases need their own reviewed mapping.
             if item.destination.parts[-len(relative.parts) :] != relative.parts:
                 raise RawDataError("A local file alias requires an explicit layout mapping.")
-            destination = PurePosixPath(project) / "data"
-            if project in FLAT_LAYOUT:
+            if named_folders is not None:
+                destination = destination / named_folders[name] / relative.name
+            elif project in FLAT_LAYOUT:
                 destination /= relative.name
             elif project in RELATIVE_LAYOUT:
                 destination /= relative

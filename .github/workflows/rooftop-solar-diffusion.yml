@@ -1,0 +1,103 @@
+name: Reproduce rooftop-solar-diffusion
+
+on:
+  pull_request:
+    paths:
+      - 'rooftop-solar-diffusion/**'
+      - 'data_sources/rooftop-solar-diffusion.json'
+      - '.github/workflows/rooftop-solar-diffusion.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'rooftop-solar-diffusion/**'
+      - 'data_sources/rooftop-solar-diffusion.json'
+      - '.github/workflows/rooftop-solar-diffusion.yml'
+  workflow_dispatch:
+    inputs:
+      upstream:
+        description: 'Also rebuild the MaStR extract from the 3.2 GB export (40-70 minutes)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: rooftop-solar-diffusion-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: rooftop-solar-diffusion/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r rooftop-solar-diffusion/requirements.txt
+
+      - name: Lint
+        working-directory: rooftop-solar-diffusion
+        run: ruff check . && ruff format --check .
+
+      - name: Test the curves, the forecasts and the readers on synthetic data
+        working-directory: rooftop-solar-diffusion
+        run: python -m unittest discover -s tests -v
+
+      # Tracking the Sun (252 MB zip, 2.4 GB CSV) is reduced to one Parquet file; the MaStR extract and the EIA zips
+      # are kept as downloaded. The key depends only on the pinned files and on fetch.py, so editing the contract's notes
+      # or registry commit does not empty the cache.
+      - name: Key the cache on the pinned files
+        id: pins
+        run: |
+          key=$(python -c "import hashlib, json; f = json.load(open('data_sources/rooftop-solar-diffusion.json'))['files']; print(hashlib.sha256(json.dumps(sorted((e['path'], e['sha256']) for e in f)).encode()).hexdigest()[:16])")
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the reduced and downloaded files
+        uses: actions/cache@v4
+        with:
+          path: |
+            rooftop-solar-diffusion/derived/tts.parquet
+            rooftop-solar-diffusion/derived/tts.key
+            rooftop-solar-diffusion/derived/tts_log.json
+            rooftop-solar-diffusion/.cache/mastr
+            rooftop-solar-diffusion/.cache/eia
+          key: rooftop-solar-diffusion-${{ steps.pins.outputs.key }}-${{ hashFiles('rooftop-solar-diffusion/fetch.py') }}
+
+      - name: Download, verify and reduce
+        working-directory: rooftop-solar-diffusion
+        run: python fetch.py ${{ inputs.upstream && '--upstream' || '' }}
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: rooftop-solar-diffusion
+        run: |
+          python solar_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=rooftop-solar-diffusion/output.txt::output of solar_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: rooftop-solar-diffusion
+        run: |
+          python figures.py
+          for f in fig1_yearly_adopters fig2_coverage fig3_ceiling_path fig4_forecast_errors fig5_regional_q fig6_registration_lag; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done
