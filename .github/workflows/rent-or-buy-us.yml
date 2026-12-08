@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'rent-or-buy-us/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_mixed_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/bls-cpi-rent-us-metros.json'
       - 'data_sources/census-acs-housing-costs-msa.json'
       - 'data_sources/sp-corelogic-case-shiller-datahub.json'
@@ -15,6 +18,9 @@ on:
       - main
     paths:
       - 'rent-or-buy-us/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_mixed_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/bls-cpi-rent-us-metros.json'
       - 'data_sources/census-acs-housing-costs-msa.json'
       - 'data_sources/sp-corelogic-case-shiller-datahub.json'
@@ -39,6 +45,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out pinned platform resolver
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
+          path: .dpl-runtime
+          sparse-checkout: python/src/data_platform_lab
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -55,8 +70,15 @@ jobs:
       - name: Test the readers and the replay on cases with a known answer
         run: python -m unittest discover -s tests -v
 
-      - name: Fetch every input and check it against the registry contracts
-        run: python fetch.py
+      - name: Shared consumer integration tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/.dpl-runtime/python/src
+        run: python -m unittest discover -s ../scripts/research_data_tests -v
+
+      - name: Resolve canonical snapshots and explicitly retrieve pinned external inputs
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python fetch.py --backend registry --fetch-external
 
       - name: Rerun the analysis and compare with the committed output
         run: |
