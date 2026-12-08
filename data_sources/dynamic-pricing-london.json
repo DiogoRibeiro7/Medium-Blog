@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "low-carbon-london-smart-meters",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": "external/low-carbon-london-smart-meters/metadata.yaml",
+  "folder": "dynamic-pricing-london",
+  "target": "dynamic-pricing-london/.cache",
+  "retrieved": "2026-12-07",
+  "note": "Low Carbon London smart-meter readings and the 2013 dynamic time-of-use price schedule, from the London Datastore (UK Power Networks, CC BY 4.0), pinned by URL, size and SHA-256 as downloaded on a GitHub runner on 7 December 2026. Both files carry an HTTP Last-Modified of 21 October 2025: the provider replaced them then, and the readings file now has four columns (no ACORN group). The archive is compressed with Deflate64, which fetch.py reads through Info-ZIP's unzip. commit stays null until the registry pull request that adds these records is merged.",
+  "consumers": [
+    "dynamic-pricing-london/fetch.py"
+  ],
+  "files": [
+    {
+      "path": "lcl/LCL-FullData.zip",
+      "url": "https://data.london.gov.uk/download/vqm0d/3527bf39-d93e-4071-8451-df2ade1ea4f2/LCL-FullData.zip",
+      "bytes": 801674949,
+      "sha256": "68a35598cc8e70898a7651c482216fb096a0a6910c2d180c616632dfc7a9b014",
+      "source": "UK Power Networks, Low Carbon London: half-hourly smart-meter readings of 5,566 London households, November 2011 to February 2014, London Datastore (CC BY 4.0)"
+    },
+    {
+      "path": "tariffs/Tariffs.xlsx",
+      "url": "https://data.london.gov.uk/download/vqm0d/14855047-44c2-4856-8a48-e5649200e6ce/Tariffs.xlsx",
+      "bytes": 245384,
+      "sha256": "8a2eff6dcb737aee96cfa6c357d2947604d7f812896405c2ab5f98433d2cb150",
+      "source": "UK Power Networks, Low Carbon London: dynamic time-of-use price signal of every half hour of 2013, London Datastore (CC BY 4.0)"
+    }
+  ]
+}
