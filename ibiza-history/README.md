@@ -6,9 +6,11 @@ The essay tells the history of Ibiza from the hippie years of the 1960s through 
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live provider requests.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the eleven pinned files into data/
+python fetch.py --backend registry  # verifies pinned files into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # well under a second
 python figures.py                # publication_figures/fig1 ... fig5
@@ -27,7 +29,7 @@ The original providers are the INE and the island press for population, Joan Vil
 
 ## Scripts
 
-- `fetch.py`: downloads the pinned files and stops on any mismatch.
+- `fetch.py`: resolves the pinned files through the shared cache and stops on any mismatch.
 - `analysis.py`: prints `output.txt` in seven sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the five figures in `publication_figures/`.
 - `tests/test_data.py`: checks on the tables (the implied 1978 population matches the source's own estimate, lodging types add up to the printed totals and the implied beds reproduce the printed averages, Fiesta is first in every year, the top-five shares are consistent with the hotel Herfindahl index and not with the all-lodgings one, the 2025 monthly airport figures add up to Aena's printed cumulative totals, the IMS growth rates match the reports, spending per tourist matches AETIB).
