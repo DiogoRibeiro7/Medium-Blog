@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Engel curves for basic needs in the EU: food, housing and the poorest fifth's budget, 1988-2020"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.2.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/engel-curves-basic-needs"
+references:
+  - type: data
+    title: "Eurostat: household budgets by income fifth 1988-2020, HICP prices and weights for food, rent and energy, and EU-SILC housing costs, tenure and deprivation by poverty status"
+    authors:
+      - name: "Eurostat"
+    repository-code: "https://github.com/DiogoRibeiro7/data/tree/main/datasets/eurostat-engel-basic-needs-2026-12-06"
+  - type: data
+    title: "AMECO, autumn 2026 release"
+    authors:
+      - name: "European Commission, DG ECFIN"
+    repository-code: "https://github.com/DiogoRibeiro7/data/tree/main/datasets/ec-ameco-autumn-2026-2026-11-27"
+  - type: data
+    title: "Eurostat: net earnings, minimum wages and house price index"
+    authors:
+      - name: "Eurostat"
+    repository-code: "https://github.com/DiogoRibeiro7/data/tree/main/datasets/eurostat-wages-house-prices-2026-12-07"

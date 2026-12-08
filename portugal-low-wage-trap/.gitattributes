@@ -1,0 +1,4 @@
+# Freeze exact reviewed evidence bytes; keep compact derived CSVs in Git, not LFS.
+results/** -filter !diff !merge -text
+publication_figures/** -text
+print_figures/** -text

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "repository": "DiogoRibeiro7/Medium-Blog",
+  "workflow_run_id": 48048334318,
+  "workflow_run_attempt": 1,
+  "artifact_id": 16163600479,
+  "artifact_name": "lgt-comparative-benchmark-evidence",
+  "archive_bytes": 395997,
+  "archive_sha256": "9e27954242079c06ff64213b483df59da7068af0cc1c954b962e18c23b790245",
+  "manifest_sha256": "816c27ae9f76e0df86569f3ccbab7f69652a1c1f9210303ee18bd0843a31657a",
+  "source_head": "4e417d2027065ca526c9b860929c55953696f153",
+  "run_checkout": "4bd39dec43e7b22b59f556be419f2f79a038837b",
+  "design_sha256": "2ba80ac4b1147455fb43a21005922c25cea6873ae232df88bc6e9e126d6bad8a",
+  "source_blobs": {
+    "benchmark/aggregate.py": "c6d06ca923a67de5d4ec3756a975a1d57ce7e7be",
+    "benchmark/check_replay.py": "f03af851ab54fb6d0d24dcc7b8e59b2f3a65073b",
+    "benchmark/data.py": "d303f2f28789833bef1ddc1571c09a64e5fddc64",
+    "benchmark/design.json": "2b4a0a1f695b1f1e0f4187f29d444988632bff55",
+    "benchmark/flow.py": "4443acf68737e239376dc5d0adc18ac326afd9f3",
+    "benchmark/models.py": "025c637811783d125a3945c7b56b699697686a12",
+    "benchmark/requirements-neural.txt": "18042df020cc3322c24f9270c9ef76a3409e9b21",
+    "benchmark/requirements.txt": "7cfa43ef37caeac75416d584075971b7b45bc265",
+    "benchmark/run.py": "a313313a6c98e63405a23ad590ed1d0982f7196a",
+    "benchmark/tests/test_benchmark.py": "fbbcdc22c4a7ee4a6d8d8dc759c310d3c6925a69"
+  },
+  "workflow_blob": "44b1cd497eda4b2b3a4c918b32bbb3b7b43d04ab",
+  "files": {
+    "candidates.csv": "ae8c659cbc825fc2f60fbead9d241941898b00c6c4b02d5df60716cc9cd03775",
+    "environment.json": "be7e4906ced2648db19eb413443858124e121348f7df63184c11a471028cd46e",
+    "failures.json": "f502f50efd9ac6041cf265ecee0fa4dbaec4b3f5b265b9e55ccdd763fbfe8e30",
+    "figures/energy-frontier.png": "badf2ac17394f350f11f8113a5ab0da311174ddf96418175f34b5b5a5d8adc90",
+    "figures/structured_energy-frontier.png": "191c0452e0bb68a5c34718b04fb528d5f57abfcd3afe7344a34c636cbd5b6ded",
+    "paired.csv": "fc364552dd26fa3925001808577918870bf70195e35623d13ddcc16e46510eeb",
+    "resources.csv": "11c0d9cc6bc32365bb812a82466a0a3a388d4b16c997137ad64216692cd199f0",
+    "results.csv": "893cd1edb6d3c01cacc76742c1b989fc7bf02577962b900193001722f3048490",
+    "summary.csv": "6e2460807b1c50f7b642bab47730297c7842d60843703e7828c94f19abfd1b87"
+  },
+  "counts": {
+    "results": 960,
+    "candidates": 2760,
+    "resources": 960,
+    "environment": 960,
+    "summary": 192,
+    "paired": 240,
+    "independent_groups": 60,
+    "candidate_failures": 0,
+    "release_failures": 0
+  }
+}

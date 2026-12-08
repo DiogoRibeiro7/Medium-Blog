@@ -43,7 +43,9 @@ The permutation test is seeded, so a rerun with the pinned versions reproduces t
 
 ## Data
 
-`fetch.py` downloads every industry of `nama_10_a10`, `nama_10_a10_e`, `nama_10_a64` and `nama_10_a64_e` for Portugal, Spain, Italy and Greece from the Eurostat SDMX API, keeping each value's flag. The snapshot in `data/` was downloaded by the workflow `.github/workflows/portugal-labour-share-industries-data.yml` on 21 October 2026, and `data/fetch_log.txt` records what each request returned. Rerunning that workflow refreshes the snapshot and commits it if Eurostat has revised anything.
+`fetch.py` downloads every industry of `nama_10_a10`, `nama_10_a10_e`, `nama_10_a64` and `nama_10_a64_e` for Portugal, Spain, Italy and Greece from the Eurostat SDMX API, keeping each value's flag. The snapshot in `data/` was downloaded on 21 October 2026, and `data/fetch_log.txt` records what each request returned.
+
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/26a702c7091c368f3748f0f8015aaf7188c76d9f/.github/workflows/portugal-labour-share-industries-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
 
 2025 is in the snapshot but provisional and is not used. Section 2 of the analysis also reads Portugal's mixed income (B.3g) and the national aggregates from the first article's snapshot in `../portugal-labour-share/data/`.
 

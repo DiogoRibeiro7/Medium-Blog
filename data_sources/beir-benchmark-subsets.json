@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "dataset": "beir-benchmark-subsets",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "e3593ffedffc3e27e94cf9866bc9bb449d03b1f1",
+  "record": "external/beir-benchmark-subsets/metadata.yaml",
+  "folder": "retrieval-stage-eval",
+  "target": "retrieval-stage-eval/data",
+  "files": [
+    {
+      "path": "external/scifact.zip",
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip",
+      "bytes": 2816079,
+      "md5": "5f7d1de60b170fc8027bb7898e2efca1",
+      "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
+    },
+    {
+      "path": "external/nfcorpus.zip",
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip",
+      "bytes": 2448432,
+      "md5": "a89dba18a62ef92f7d323ec890a0d38d",
+      "sha256": "efe5be03f8c5b86a5870102d0599d227c8c6e2484328e68c6522560385671b0b"
+    },
+    {
+      "path": "external/arguana.zip",
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/arguana.zip",
+      "bytes": 3773617,
+      "md5": "8ad3e3c2a5867cdced806d6503f29b99",
+      "sha256": "cfdf79adce27a401b3cd3ea267903134dbfab2c6afeb95d7fe5724a00bf7557b"
+    },
+    {
+      "path": "external/scidocs.zip",
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scidocs.zip",
+      "bytes": 142471588,
+      "md5": "38121350fc3a4d2f48850f6aff52e4a9",
+      "sha256": "96640201687767c9b1fcc5af7a80b90fb325b37fa25329c2586c25edcfa17ef1"
+    },
+    {
+      "path": "external/fiqa.zip",
+      "url": "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/fiqa.zip",
+      "bytes": 17948027,
+      "md5": "17918ed23cd04fb15047f73e6c3bd9d9",
+      "sha256": "32c7df99ed21252fdfb2cf3f5673502a8d245ee0c44c4a133570d92ce2b3ad02"
+    }
+  ],
+  "consumers": [
+    "retrieval-stage-eval/fetch.py"
+  ]
+}

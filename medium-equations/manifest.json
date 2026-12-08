@@ -3759,6 +3759,36 @@
    "tex": "L_i \\approx \\frac{1}{R} \\sum_{r=1}^{R} \\prod_{j=1}^{n_i} f(y_{ij} \\mid \\sigma u_{ir})"
   }
  ],
+ "ml-and-statistical-methods/changepoint-penalty-tcpd": [
+  {
+   "name": "eq01",
+   "tex": "\\min_{k,\\ \\tau_1 < \\dots < \\tau_k} \\ \\sum_{j=0}^{k} C\\big(y_{\\tau_j+1}, \\dots, y_{\\tau_{j+1}}\\big) \\ + \\ \\beta\\, k"
+  },
+  {
+   "name": "eq02",
+   "tex": "C_{\\text{mean}}(y_{a+1:b}) = \\frac{1}{\\sigma^2} \\sum_{t=a+1}^{b} \\big(y_t - \\bar y_{a+1:b}\\big)^2"
+  },
+  {
+   "name": "eq03",
+   "tex": "C_{\\text{meanvar}}(y_{a+1:b}) = m\\,\\big(\\log 2\\pi + \\log \\hat\\sigma^2_{a+1:b} + 1\\big)"
+  },
+  {
+   "name": "eq04",
+   "tex": "\\begin{gathered} \\beta_{\\text{AIC}} = 2(p+1), \\qquad \\beta_{\\text{HQ}} = 2(p+1)\\log\\log n, \\\\ \\beta_{\\text{BIC}} = (p+1)\\log n, \\qquad \\beta_{\\text{MBIC}} = (p+2)\\log n + \\sum_j \\log m_j \\end{gathered}"
+  },
+  {
+   "name": "eq05",
+   "tex": "F(t) = \\min_{0 \\le s < t} \\Big[\\, F(s) + C(y_{s+1:t}) + \\beta \\,\\Big]"
+  },
+  {
+   "name": "eq06",
+   "tex": "\\sigma^2_{\\text{LR}} = \\sigma^2\\, \\frac{1+\\phi}{1-\\phi}, \\qquad \\hat\\phi = \\frac{\\widehat{\\operatorname{Var}}(y_t - y_{t-2})}{\\widehat{\\operatorname{Var}}(y_t - y_{t-1})} - 1"
+  },
+  {
+   "name": "eq07",
+   "tex": "|\\delta| \\ > \\ \\sigma \\sqrt{\\beta\\, \\frac{m_1 + m_2}{m_1\\, m_2}}"
+  }
+ ],
  "statistics-for-data-scientists/star-subgroup-multiplicity": [
   {
    "name": "eq01",

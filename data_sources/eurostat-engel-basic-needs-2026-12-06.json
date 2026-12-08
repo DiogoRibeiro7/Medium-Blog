@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "dataset": "eurostat-engel-basic-needs-2026-12-06",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "469118dc7c0ed1b288244ee39e2f37a83e41933f",
+  "record": "datasets/eurostat-engel-basic-needs-2026-12-06/metadata.yaml",
+  "folder": "engel-curves-basic-needs",
+  "target": "engel-curves-basic-needs/data/eurostat-engel-basic-needs-2026-12-06",
+  "retrieved": "2026-12-06",
+  "note": "Seventeen Eurostat API responses (budget-survey structure and spending by income fifth in every wave 1988-2020, HICP indices and weights for food, rent and energy, EU-SILC poverty after housing costs, housing cost burden, tenure and deprivation items by poverty status), stored in the data registry and read at a fixed commit, so a Eurostat revision cannot change this run.",
+  "files": [
+    {
+      "path": "raw/hbs_str_t223.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/hbs_str_t223.json",
+      "bytes": 180469,
+      "sha256": "e46657c8f9d0f4a43d367819cbb8b5656561a4fb504f1f116191292ba927e881",
+      "source_updated": "2025-10-22T23:00:00+0200"
+    },
+    {
+      "path": "raw/hbs_exp_t133.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/hbs_exp_t133.json",
+      "bytes": 14443,
+      "sha256": "56a608e6aaadbb7e06a70ee146ba271304106f6354ec7bddeb0bc676e92ed1e0",
+      "source_updated": "2025-10-22T23:00:00+0200"
+    },
+    {
+      "path": "raw/prc_hicp_aind.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/prc_hicp_aind.json",
+      "bytes": 48345,
+      "sha256": "ab064e149b79f18fe52d59b84d7126da2eb7aa90cd76837774e7b74bd25a78de",
+      "source_updated": "2026-02-06T23:00:00+0100"
+    },
+    {
+      "path": "raw/prc_hicp_inw.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/prc_hicp_inw.json",
+      "bytes": 20252,
+      "sha256": "9d6b9e5df723d0fb0dec7e7d1515d625714b3608d8b2fe71e2086a1e443a5139",
+      "source_updated": "2025-08-20T11:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_li02.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_li02.json",
+      "bytes": 21598,
+      "sha256": "5c5c57ad0343cbd8846730ca61ceed9844c08dc31d6aac148c266fa0c2a68308",
+      "source_updated": "2026-10-20T11:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_li45.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_li45.json",
+      "bytes": 11173,
+      "sha256": "6dc91f933f380a783335a7f983fc51ff13675265ac0219c65077d587084c970b",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mded01.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mded01.json",
+      "bytes": 26011,
+      "sha256": "60e613bec24cd3757fcef8188ef3361ae624db0aad222e516a95e9d15f7ab771",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_lvho07a.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_lvho07a.json",
+      "bytes": 24912,
+      "sha256": "a0f354578768dff1018edbd8deecc2cf92ea0093925ad4cb74e64d06045682ef",
+      "source_updated": "2026-10-29T23:00:00+0100"
+    },
+    {
+      "path": "raw/ilc_lvho02.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_lvho02.json",
+      "bytes": 158638,
+      "sha256": "edf84f4dff4763d3b5909628d9557e6733e1ffc0e4005f5aa61dc8111bfc3653",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mdes01.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mdes01.json",
+      "bytes": 25039,
+      "sha256": "67e6c532e0be9c4c54c3cc2b25d31c2119f3aad7e863fb7a6a60990790aab455",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mdes03.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mdes03.json",
+      "bytes": 25062,
+      "sha256": "6507ae98eac49138c654ee989cc16f20a35e2ee4bd2264c285beca7d1f724a6c",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mdes04.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mdes04.json",
+      "bytes": 26027,
+      "sha256": "34583e85dd49fde37a488d59744bba704a715c82171c5641f141933f5701ef1e",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mdes06.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mdes06.json",
+      "bytes": 24525,
+      "sha256": "2c9b62c667e66634e81bed0965aaadaae250c86d37a320b614bf1ab254442163",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mdes07.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mdes07.json",
+      "bytes": 25048,
+      "sha256": "df7238d9a913b4f0015cda79a995667c494b3277fbaa6f32a25e66917f28b01a",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mddu06a.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mddu06a.json",
+      "bytes": 15595,
+      "sha256": "d5ceef52131ad681ce73da4b7bbfd0fc06eabc0b4bf4679b250d4cf632fcc5ae",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mddu07a.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mddu07a.json",
+      "bytes": 15260,
+      "sha256": "d80073b09dfdbe9e74bbfb1ff8ea0bb4bf50c46371c52a81f1474ae5993a1fc6",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    },
+    {
+      "path": "raw/ilc_mdes10a.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/469118dc7c0ed1b288244ee39e2f37a83e41933f/datasets/eurostat-engel-basic-needs-2026-12-06/raw/ilc_mdes10a.json",
+      "bytes": 15649,
+      "sha256": "f989cbbda350635fa73c13e5febc5fd276bdada93bc0efede9079ff1cf48638f",
+      "source_updated": "2026-10-20T23:00:00+0200"
+    }
+  ]
+}

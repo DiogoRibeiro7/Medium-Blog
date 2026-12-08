@@ -1,0 +1,254 @@
+Battery on the day-ahead market: predict, then optimise. Germany and ERCOT.
+Battery 1 MW, 2 MWh, round trip 85%, one cycle a day at most. Test 2024-01-01 to 2025-09-30. Models refitted each quarter.
+SPO+: Adam, learning rate 0.001, L2 0.0001, batches of 64 days.
+
+====================================================================================================
+Germany (DE-LU), EUR/MWh
+====================================================================================================
+days with prices: 2438 from 2019-01-15 to 2025-09-30; test days 636 from 2024-01-01 to 2025-09-30
+features: set A 40 per hour; set B 49 per hour
+hour (starting) of the highest mean price, by year: 2019 19:00, 2020 19:00, 2021 19:00, 2022 19:00, 2023 19:00, 2024 19:00, 2025 19:00
+set B: the transmission operators' day-ahead load, wind and solar forecasts (known before the auction)
+  2024: mean price 78.54, median daily max-min spread 96.32, negative hours 457, hours above 1000 0
+  2025: mean price 88.30, median daily max-min spread 124.85, negative hours 515, hours above 1000 0
+
+-- settings chosen on 2023 (models fitted on 2019 to 2022)
+  set A (prices and calendar only)
+    ridge penalty by MAE: 1: 18.61, 10: 18.54, 100: 18.43, 1000: 19.70
+    chosen penalty 100
+    boosting iterations by MAE: 100: 19.14, 200: 18.83, 400: 18.75, 800: 18.76
+    chosen iterations 400
+    SPO+ capture on 2023 by pass (0 = the ridge): 0.869 0.871 0.878 0.876 0.874 0.874 0.876 0.877 0.877 0.876 0.877 0.877 0.877 0.879 0.878 0.880
+    chosen passes 15
+  set B (plus fundamentals)
+    ridge penalty by MAE: 1: 15.80, 10: 15.62, 100: 14.83, 1000: 14.87
+    chosen penalty 100
+    boosting iterations by MAE: 100: 12.97, 200: 13.10, 400: 13.05, 800: 13.12
+    chosen iterations 100
+    SPO+ capture on 2023 by pass (0 = the ridge): 0.935 0.944 0.946 0.945 0.945 0.944 0.945 0.944 0.947 0.946 0.947 0.946 0.944 0.945 0.943 0.946
+    chosen passes 8
+
+-- 2023, the year the settings were chosen on (not a clean test: shown for the change of regime)
+  yesterday's prices       MAE   27.09   capture 78.4%
+  28-day hourly profile    MAE   31.76   capture 85.9%
+  ridge, set A             MAE   18.43   capture 86.9%
+  boosting, set A          MAE   18.75   capture 85.4%
+  SPO+ on ridge, set A     MAE   19.07   capture 88.0%
+  ridge, set B             MAE   14.83   capture 93.5%
+  boosting, set B          MAE   12.97   capture 93.4%
+  SPO+ on ridge, set B     MAE   16.66   capture 94.7%
+  perfect foresight 2023: 53,900 EUR per MW
+  ridge A minus yesterday's prices in 2023: 4,615 EUR per MW
+
+-- perfect foresight, test period
+  total 126,630 EUR per MW, 72,722 per MW-year
+  2024: 65,040 per MW-year (364 days)
+  2025: 83,003 per MW-year (272 days)
+  daily profit: median 183.4, mean 199.1, max 1419.0
+  share earned on the best days: top 1% 4.7%, top 5% 14.5%, top 10% 23.6%
+  best days (profit; prices by hour starting):
+    2024-12-12 1,419; highest 936.28 at 17:00, lowest 107.35 at 03:00
+    2024-11-06 1,314; highest 820.11 at 17:00, lowest 95.47 at 02:00
+    2024-09-03 921; highest 656.37 at 19:00, lowest 82.69 at 13:00
+    2025-01-20 769; highest 583.40 at 17:00, lowest 114.41 at 03:00
+    2025-05-11 747; highest 124.86 at 20:00, lowest -250.32 at 13:00
+  per day on average: bought 2.323 MWh, sold 1.974 MWh; days with a negative price 28.8%, negative hours 6.4%
+  hours (starting) with the most buying: 13:00 -0.58, 14:00 -0.52, 03:00 -0.28; most selling: 20:00 +0.44, 19:00 +0.43, 18:00 +0.32
+
+-- forecasts, test period (capture = profit as a share of perfect foresight)
+  model                        MAE     RMSE  rank r  capture  per MW-year loss days
+  yesterday's prices         26.93    42.55   0.749    86.0%       62,524        14
+  last week's prices         32.51    52.53   0.783    85.1%       61,920        14
+  28-day hourly profile      27.61    41.82   0.830    90.3%       65,668         9
+  ridge, set A               19.62    32.16   0.865    92.1%       66,970         9
+  boosting, set A            19.82    32.13   0.850    90.1%       65,519        12
+  SPO+ on ridge, set A       20.72    33.24   0.857    92.6%       67,305        10
+  ridge, set B               17.84    32.26   0.930    95.4%       69,350         4
+  boosting, set B            14.44    25.16   0.939    95.4%       69,345         4
+  SPO+ on ridge, set B       21.14    37.60   0.931    96.1%       69,919         4
+  capture by year:
+    2024: naive_d1 83.0%, naive_d7 83.2%, profile28 88.3%, ridge_a 90.0%, boosting_a 88.2%, spo_a 90.7%, ridge_b 94.6%, boosting_b 94.9%, spo_b 95.4%
+    2025: naive_d1 89.1%, naive_d7 87.2%, profile28 92.4%, ridge_a 94.3%, boosting_a 92.1%, spo_a 94.5%, ridge_b 96.2%, boosting_b 95.9%, spo_b 96.9%
+  order by MAE (best first):     boosting_b, ridge_b, ridge_a, boosting_a, spo_a, spo_b, naive_d1, profile28, naive_d7
+  order by capture (best first): spo_b, ridge_b, boosting_b, spo_a, ridge_a, profile28, boosting_a, naive_d1, naive_d7
+  rank correlation between MAE and lost capture across the nine forecasts: 0.60
+  SPO+ on ridge, set A minus ridge, set A: +335 EUR per MW-year, MAE +5.6%
+  SPO+ on ridge, set B minus ridge, set B: +569 EUR per MW-year, MAE +18.5%
+  ridge, set B minus ridge, set A: +2,380 EUR per MW-year, MAE -9.1%
+
+-- differences in capture, points of perfect-foresight profit, 95% interval from 2000 resamples of weeks
+  SPO+ on ridge, set A   minus ridge, set A            +0.46 [ +0.01,  +0.93]  share of resamples <= 0: 0.024
+  SPO+ on ridge, set B   minus ridge, set B            +0.78 [ +0.36,  +1.25]  share of resamples <= 0: 0.000
+  SPO+ on ridge, set B   minus boosting, set B         +0.79 [ +0.07,  +1.49]  share of resamples <= 0: 0.017
+  boosting, set A        minus ridge, set A            -2.00 [ -3.06,  -0.90]  share of resamples <= 0: 1.000
+  boosting, set B        minus ridge, set B            -0.01 [ -0.67,  +0.72]  share of resamples <= 0: 0.502
+  ridge, set B           minus ridge, set A            +3.27 [ +2.06,  +4.69]  share of resamples <= 0: 0.000
+  ridge, set A           minus 28-day hourly profile   +1.79 [ +0.17,  +3.58]  share of resamples <= 0: 0.015
+  28-day hourly profile  minus yesterday's prices      +4.32 [ +1.94,  +6.81]  share of resamples <= 0: 0.000
+  yesterday's prices     minus last week's prices      +0.83 [ -1.68,  +3.43]  share of resamples <= 0: 0.249
+
+-- level or shape: capture with the forecast, with its daily mean replaced by the cleared mean,
+   and with the cleared shape moved to the forecast's daily mean
+  yesterday's prices       forecast 86.0%, true level 86.1%, true shape 99.9%
+  28-day hourly profile    forecast 90.3%, true level 90.2%, true shape 99.9%
+  ridge, set A             forecast 92.1%, true level 92.0%, true shape 100.0%
+  ridge, set B             forecast 95.4%, true level 95.4%, true shape 100.0%
+  boosting, set B          forecast 95.4%, true level 95.3%, true shape 100.0%
+  SPO+ on ridge, set B     forecast 96.1%, true level 96.1%, true shape 100.0%
+
+-- does a day's error predict a day's lost money? Spearman correlation across test days
+  yesterday's prices       daily MAE vs lost money +0.38; share of lost money on the 5% best days 8.6%
+  last week's prices       daily MAE vs lost money +0.25; share of lost money on the 5% best days 12.5%
+  28-day hourly profile    daily MAE vs lost money +0.25; share of lost money on the 5% best days 14.0%
+  ridge, set A             daily MAE vs lost money +0.21; share of lost money on the 5% best days 8.2%
+  boosting, set A          daily MAE vs lost money +0.22; share of lost money on the 5% best days 9.4%
+  SPO+ on ridge, set A     daily MAE vs lost money +0.15; share of lost money on the 5% best days 8.7%
+  ridge, set B             daily MAE vs lost money +0.05; share of lost money on the 5% best days 14.1%
+  boosting, set B          daily MAE vs lost money +0.10; share of lost money on the 5% best days 12.8%
+  SPO+ on ridge, set B     daily MAE vs lost money -0.02; share of lost money on the 5% best days 14.9%
+
+-- example day (figure 5): the largest SPO+ gain over the ridge, set B, on a day its error was larger
+  Sunday 2025-05-11
+  cleared  MAE    0.0, earned     747; net sold by hour: 12:00 -0.20, 13:00 -1.00, 14:00 -1.00, 19:00 +0.84, 20:00 +1.00
+    prices: 98 95 95 95 95 95 88 66 5 -0 -12 -52 -213 -250 -231 -110 -19 -0 86 117 125 110 98 85
+  ridge B  MAE   54.3, earned     574; net sold by hour: 11:00 -1.00, 12:00 +0.16, 13:00 -1.00, 14:00 -0.35, 19:00 +0.84, 20:00 +1.00
+    prices: 92 76 68 63 59 54 24 -13 -65 -123 -202 -227 -212 -238 -219 -165 -92 -24 38 79 89 61 50 40
+  SPO+ B   MAE   61.5, earned     690; net sold by hour: 11:00 -0.35, 12:00 +0.16, 13:00 -1.00, 14:00 -1.00, 19:00 +0.84, 20:00 +1.00
+    prices: 93 62 55 48 44 50 37 1 -65 -148 -239 -270 -265 -307 -278 -212 -106 -29 58 119 129 93 73 56
+
+-- battery duration (power 1 MW): capture with 1 and 4 MWh (SPO+ was trained for 2 MWh)
+  1 MWh: perfect 39,003 per MW-year
+    naive_d1 85.3%, naive_d7 83.9%, profile28 89.3%, ridge_a 91.1%, boosting_a 88.2%, spo_a 91.2%, ridge_b 94.0%, boosting_b 94.2%, spo_b 95.3%
+  4 MWh: perfect 122,555 per MW-year
+    naive_d1 86.3%, naive_d7 86.4%, profile28 91.0%, ridge_a 92.5%, boosting_a 91.8%, spo_a 92.6%, ridge_b 96.2%, boosting_b 96.9%, spo_b 96.8%
+
+====================================================================================================
+ERCOT (hub average), USD/MWh
+====================================================================================================
+days with prices: 2437 from 2019-01-15 to 2025-09-29; test days 635 from 2024-01-01 to 2025-09-29
+features: set A 40 per hour; set B 51 per hour
+hour (starting) of the highest mean price, by year: 2019 16:00, 2020 16:00, 2021 08:00, 2022 16:00, 2023 19:00, 2024 19:00, 2025 19:00
+set B: ERA5 weather at delivery, a perfect weather forecast (an upper bound, not a feasible forecast)
+  2024: mean price 28.12, median daily max-min spread 43.37, negative hours 16, hours above 1000 8
+  2025: mean price 33.32, median daily max-min spread 49.30, negative hours 14, hours above 1000 0
+
+-- settings chosen on 2023 (models fitted on 2019 to 2022)
+  set A (prices and calendar only)
+    ridge penalty by MAE: 1: 34.31, 10: 34.19, 100: 33.66, 1000: 32.79
+    chosen penalty 1000
+    boosting iterations by MAE: 100: 29.90, 200: 31.27, 400: 32.40, 800: 32.69
+    chosen iterations 100
+    SPO+ capture on 2023 by pass (0 = the ridge): 0.807 0.818 0.836 0.857 0.876 0.890 0.871 0.889 0.888 0.889 0.888 0.869 0.870 0.874 0.883 0.875
+    chosen passes 5
+  set B (plus fundamentals)
+    ridge penalty by MAE: 1: 31.64, 10: 31.44, 100: 31.11, 1000: 32.10
+    chosen penalty 100
+    boosting iterations by MAE: 100: 28.66, 200: 27.97, 400: 27.50, 800: 27.27
+    chosen iterations 800
+    SPO+ capture on 2023 by pass (0 = the ridge): 0.825 0.841 0.880 0.893 0.897 0.906 0.901 0.906 0.908 0.910 0.907 0.906 0.909 0.913 0.913 0.914
+    chosen passes 15
+
+-- 2023, the year the settings were chosen on (not a clean test: shown for the change of regime)
+  yesterday's prices       MAE   33.86   capture 91.4%
+  28-day hourly profile    MAE   44.01   capture 91.1%
+  ridge, set A             MAE   32.79   capture 80.7%
+  boosting, set A          MAE   29.90   capture 92.0%
+  SPO+ on ridge, set A     MAE   37.90   capture 89.0%
+  ridge, set B             MAE   31.11   capture 82.5%
+  boosting, set B          MAE   27.27   capture 88.5%
+  SPO+ on ridge, set B     MAE   42.87   capture 91.4%
+  perfect foresight 2023: 130,841 USD per MW
+  yesterday's prices minus ridge A in 2023: 14,084 USD per MW, of which the 10 days with the largest gap 70.7% (2023-08-10 to 2023-09-08)
+    day: perfect, yesterday, ridge A; highest price cleared, in yesterday's prices, in the ridge forecast
+    2023-08-10: 3,822, 3,748, 2,292; 2496 at 19:00, 726 at 19:00, 295 at 16:00
+    2023-08-15: 5,335, 5,333, 4,299; 3288 at 19:00, 1000 at 19:00, 330 at 16:00
+    2023-08-16: 2,862, 2,861, 2,118; 1970 at 19:00, 3288 at 19:00, 1176 at 16:00
+    2023-08-20: 1,490, 1,121, 366; 968 at 19:00, 428 at 19:00, 244 at 16:00
+    2023-08-23: 1,780, 1,262, 449; 1184 at 19:00, 141 at 19:00, 137 at 16:00
+    2023-08-24: 6,830, 6,830, 5,861; 3900 at 19:00, 1184 at 19:00, 476 at 19:00
+    2023-08-25: 7,540, 7,210, 6,124; 4192 at 19:00, 3900 at 19:00, 1610 at 16:00
+    2023-09-06: 1,783, 1,782, 971; 1273 at 19:00, 131 at 19:00, 81 at 16:00
+    2023-09-07: 4,537, 4,536, 3,188; 2718 at 19:00, 1273 at 19:00, 394 at 16:00
+    2023-09-08: 4,010, 4,008, 3,073; 2388 at 19:00, 2718 at 19:00, 647 at 16:00
+
+-- perfect foresight, test period
+  total 78,883 USD per MW, 45,373 per MW-year
+  2024: 50,669 per MW-year (364 days)
+  2025: 38,260 per MW-year (271 days)
+  daily profit: median 70.1, mean 124.2, max 3815.2
+  share earned on the best days: top 1% 16.3%, top 5% 35.7%, top 10% 45.7%
+  best days (profit; prices by hour starting):
+    2024-05-08 3,815; highest 2221.48 at 19:00, lowest 7.33 at 03:00
+    2024-01-16 2,734; highest 1869.31 at 07:00, lowest 78.68 at 15:00
+    2024-05-26 2,358; highest 1519.75 at 20:00, lowest 5.90 at 08:00
+    2024-01-15 1,531; highest 1048.35 at 07:00, lowest 84.57 at 15:00
+    2025-02-20 1,306; highest 813.12 at 07:00, lowest 38.27 at 15:00
+  per day on average: bought 2.308 MWh, sold 1.962 MWh; days with a negative price 1.4%, negative hours 0.2%
+  hours (starting) with the most buying: 09:00 -0.48, 10:00 -0.32, 02:00 -0.24; most selling: 19:00 +0.62, 20:00 +0.49, 18:00 +0.33
+
+-- forecasts, test period (capture = profit as a share of perfect foresight)
+  model                        MAE     RMSE  rank r  capture  per MW-year loss days
+  yesterday's prices         13.19    57.37   0.744    86.5%       39,250         7
+  last week's prices         16.81    66.15   0.721    83.3%       37,796         4
+  28-day hourly profile      13.10    47.27   0.803    87.5%       39,705         4
+  ridge, set A               11.71    46.99   0.802    92.4%       41,934         2
+  boosting, set A            10.79    46.57   0.804    90.0%       40,816         3
+  SPO+ on ridge, set A       12.11    48.39   0.811    93.4%       42,388         2
+  ridge, set B               10.65    45.81   0.855    93.1%       42,264         1
+  boosting, set B             9.87    45.26   0.870    92.2%       41,815         1
+  SPO+ on ridge, set B       12.41    51.08   0.859    95.1%       43,150         1
+  capture by year:
+    2024: naive_d1 88.1%, naive_d7 81.8%, profile28 88.9%, ridge_a 92.9%, boosting_a 92.7%, spo_a 93.6%, ridge_b 92.7%, boosting_b 91.0%, spo_b 95.4%
+    2025: naive_d1 83.7%, naive_d7 85.9%, profile28 84.9%, ridge_a 91.6%, boosting_a 85.1%, spo_a 93.0%, ridge_b 93.9%, boosting_b 94.3%, spo_b 94.6%
+  order by MAE (best first):     boosting_b, ridge_b, boosting_a, ridge_a, spo_a, spo_b, profile28, naive_d1, naive_d7
+  order by capture (best first): spo_b, spo_a, ridge_b, ridge_a, boosting_b, boosting_a, profile28, naive_d1, naive_d7
+  rank correlation between MAE and lost capture across the nine forecasts: 0.50
+  SPO+ on ridge, set A minus ridge, set A: +454 USD per MW-year, MAE +3.5%
+  SPO+ on ridge, set B minus ridge, set B: +886 USD per MW-year, MAE +16.6%
+  ridge, set B minus ridge, set A: +330 USD per MW-year, MAE -9.0%
+
+-- differences in capture, points of perfect-foresight profit, 95% interval from 2000 resamples of weeks
+  SPO+ on ridge, set A   minus ridge, set A            +1.00 [ +0.38,  +1.74]  share of resamples <= 0: 0.001
+  SPO+ on ridge, set B   minus ridge, set B            +1.95 [ +0.82,  +3.37]  share of resamples <= 0: 0.000
+  SPO+ on ridge, set B   minus boosting, set B         +2.94 [ -0.14,  +7.88]  share of resamples <= 0: 0.046
+  boosting, set A        minus ridge, set A            -2.46 [ -5.57,  -0.41]  share of resamples <= 0: 0.995
+  boosting, set B        minus ridge, set B            -0.99 [ -6.44,  +2.69]  share of resamples <= 0: 0.614
+  ridge, set B           minus ridge, set A            +0.73 [ -0.80,  +2.18]  share of resamples <= 0: 0.166
+  ridge, set A           minus 28-day hourly profile   +4.91 [ +1.41,  +9.00]  share of resamples <= 0: 0.000
+  28-day hourly profile  minus yesterday's prices      +1.00 [ -1.13,  +2.89]  share of resamples <= 0: 0.180
+  yesterday's prices     minus last week's prices      +3.20 [ -2.27,  +9.42]  share of resamples <= 0: 0.140
+
+-- level or shape: capture with the forecast, with its daily mean replaced by the cleared mean,
+   and with the cleared shape moved to the forecast's daily mean
+  yesterday's prices       forecast 86.5%, true level 85.2%, true shape 99.9%
+  28-day hourly profile    forecast 87.5%, true level 83.6%, true shape 100.0%
+  ridge, set A             forecast 92.4%, true level 88.9%, true shape 99.9%
+  ridge, set B             forecast 93.1%, true level 93.1%, true shape 100.0%
+  boosting, set B          forecast 92.2%, true level 92.2%, true shape 99.8%
+  SPO+ on ridge, set B     forecast 95.1%, true level 95.1%, true shape 100.0%
+
+-- does a day's error predict a day's lost money? Spearman correlation across test days
+  yesterday's prices       daily MAE vs lost money +0.46; share of lost money on the 5% best days 34.9%
+  last week's prices       daily MAE vs lost money +0.34; share of lost money on the 5% best days 31.6%
+  28-day hourly profile    daily MAE vs lost money +0.32; share of lost money on the 5% best days 28.3%
+  ridge, set A             daily MAE vs lost money +0.22; share of lost money on the 5% best days 6.5%
+  boosting, set A          daily MAE vs lost money +0.36; share of lost money on the 5% best days 25.0%
+  SPO+ on ridge, set A     daily MAE vs lost money +0.30; share of lost money on the 5% best days 9.5%
+  ridge, set B             daily MAE vs lost money +0.27; share of lost money on the 5% best days 21.5%
+  boosting, set B          daily MAE vs lost money +0.29; share of lost money on the 5% best days 41.7%
+  SPO+ on ridge, set B     daily MAE vs lost money +0.19; share of lost money on the 5% best days 10.0%
+
+-- example day (figure 5): the largest SPO+ gain over the ridge, set B, on a day its error was larger
+  Monday 2024-08-19
+  cleared  MAE    0.0, earned     709; net sold by hour: 03:00 -0.17, 08:00 -1.00, 09:00 -1.00, 19:00 +1.00, 20:00 +0.84
+    prices: 22 20 17 16 17 17 19 18 16 16 20 27 37 50 67 57 63 63 144 524 260 55 33 24
+  ridge B  MAE   30.5, earned     609; net sold by hour: 02:00 -1.00, 03:00 -0.35, 07:00 +0.16, 09:00 -1.00, 18:00 +0.84, 19:00 +1.00
+    prices: 16 16 15 15 16 20 26 27 16 14 19 31 44 61 78 96 109 95 112 183 101 44 32 24
+  SPO+ B   MAE   31.7, earned     709; net sold by hour: 02:00 -0.35, 06:00 +0.16, 08:00 -1.00, 09:00 -1.00, 19:00 +1.00, 20:00 +0.84
+    prices: 22 10 5 5 6 17 29 21 -1 -3 11 33 54 78 95 101 107 97 131 237 136 39 28 12
+
+-- battery duration (power 1 MW): capture with 1 and 4 MWh (SPO+ was trained for 2 MWh)
+  1 MWh: perfect 25,654 per MW-year
+    naive_d1 83.5%, naive_d7 80.2%, profile28 83.3%, ridge_a 89.4%, boosting_a 86.0%, spo_a 90.4%, ridge_b 91.4%, boosting_b 90.7%, spo_b 92.8%
+  4 MWh: perfect 67,855 per MW-year
+    naive_d1 85.2%, naive_d7 83.0%, profile28 86.8%, ridge_a 88.9%, boosting_a 89.6%, spo_a 90.0%, ridge_b 92.1%, boosting_b 92.2%, spo_b 93.7%

@@ -62,7 +62,7 @@ python -m unittest discover -s tests      # tests of the shared tools
 
 `erp.py` holds Portugal's reference pricing rule and the conversions it needs: the pack-size factor and the strength and pack adjustment of Infarmed's form, the average (ambulatory) and lowest (hospital) rules, the six retail-price tiers and their inverse, the factors that turn Spanish and Italian retail prices into ex-factory prices, the French margins and their inverse, a molecule-name key that works across five languages, a strength parser, and the choice of the most similar reference presentation. `part3/countries.py` turns each country's file into the same table.
 
-Parts 2 to 7 and the follow-ups read public files that `partN/fetch.py` (or `followupN/fetch.py`) downloads and reduces. A second workflow (`.github/workflows/taxation-efficiency-drug-prices-data.yml`) runs it on a part or follow-up branch, or on demand, and commits the reduced files to its `data` folder with a log of what each download returned, so the analysis runs from a fixed snapshot.
+Parts 2 to 7 and the follow-ups read public files that `partN/fetch.py` (or `followupN/fetch.py`) downloads and reduces. Reproduce from the committed data snapshots; do not refresh them in place. Historical acquisition workflows have been retired: [taxation-efficiency-drug-prices-data.yml](https://github.com/DiogoRibeiro7/Medium-Blog/blob/ef4218baad8519643e7d039689fd8f4a154db526/.github/workflows/taxation-efficiency-drug-prices-data.yml). Fetch scripts, inputs and logs remain archived. New acquisitions must follow the [shared research data reuse policy](../docs/shared-research-data.md).
 
 Set `OMP_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1` to reproduce the committed output exactly.
 

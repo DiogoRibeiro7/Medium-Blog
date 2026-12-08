@@ -21,6 +21,8 @@ and the rule trains on all the data.
 | `be380f8` | the same CSV stored as a plain file instead of a Git LFS pointer (identical SHA-256) |
 | `59d7c61` | analysis code, committed before the test data were read |
 
+The one-time availability probe workflow has been retired; its [original configuration](https://github.com/DiogoRibeiro7/Medium-Blog/blob/71e30771a966a33eebcc233e0348cba19703680b/.github/workflows/backward-evaluation-episode-end-probe.yml) remains in Git history. The committed probe script and logs are retained as pre-registration evidence and should not be overwritten by a fresh availability check. The reproducibility workflow remains available.
+
 ## Files
 
 - `PREREGISTRATION.md`: the rule, the schemes, the criteria H1–H3 and the verdict rule, the ten test
@@ -44,6 +46,8 @@ and the rule trains on all the data.
   paths, verdict logic).
 
 ## Run
+
+Reproduction uses the committed inputs under `data/`, including their original fetch logs. Do not refresh them in place: a new retrieval can change data vintages, availability, or inclusion decisions. The original acquisition workflow is preserved [in Git history](https://github.com/DiogoRibeiro7/Medium-Blog/blob/984e70b6211047ae39c8bfc9bc1971e0a29d3d32/.github/workflows/backward-evaluation-episode-end-data.yml); it has been retired from the active tree. For a separately reviewed study requiring a new vintage, follow the [shared research data reuse policy](../docs/shared-research-data.md). The historical `fetch.py` is retained for provenance and can write to a separate, new directory using `--out`; it is not part of reproduction of the frozen results.
 
 ```bash
 python -m pip install -r requirements.txt

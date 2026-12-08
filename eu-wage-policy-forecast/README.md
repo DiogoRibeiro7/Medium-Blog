@@ -17,7 +17,7 @@ python figures.py
 python -m pytest -q tests
 ```
 
-`python fetch.py --out data` refreshes the data snapshot; the workflow `.github/workflows/eu-wage-policy-forecast-data.yml` does that on GitHub and commits the result, because the Eurostat and OECD APIs are not reachable from every machine. `.github/workflows/eu-wage-policy-forecast.yml` reruns everything on each change and checks that the three summaries are unchanged.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/640f313540b6fb991e78ca64050ea9a0082b0a09/.github/workflows/eu-wage-policy-forecast-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md). `.github/workflows/eu-wage-policy-forecast.yml` reruns everything on each change and checks that the three summaries are unchanged.
 
 ## What it does
 

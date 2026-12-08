@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from mpmath import exp, iv, lambertw, log, mp, mpc, mpf  # noqa: E402
+from mpmath import exp, iv, lambertw, log, mp, mpc, mpf, sqrt  # noqa: E402
 
 import xx_series_core as core  # noqa: E402
 
@@ -137,6 +137,137 @@ class TestComplex(unittest.TestCase):
         z = exp(lambertw(log(mpf(49)) + 2j * mp.pi))
         self.assertGreater(abs(core.f_complex(z, 49)), 1)
         mp.dps = 40
+
+
+class TestBoundaryCase(unittest.TestCase):
+    """Multiplier exactly -1: the next two Taylor coefficients decide."""
+
+    def test_flip_coefficients_of_a_known_map(self):
+        # f(x) = -x + x^2 + x^3 at 0: beta = 1, gamma = 1, kappa = 2, Schwarzian = -6 - 6 = -12
+        d1, beta, gamma, kappa, schw = core.flip_coefficients(lambda x: -x + x**2 + x**3, mpf(0))
+        for got, want in ((d1, -1), (beta, 1), (gamma, 1), (kappa, 2), (schw, -12)):
+            self.assertLess(abs(got - want), mpf(10) ** -25)
+        # and two steps of it really are x - 2 kappa x^3 to leading order
+        f = lambda x: -x + x**2 + x**3  # noqa: E731
+        d = mpf(10) ** -5
+        self.assertLess(abs((f(f(d)) - d) / d**3 + 2 * kappa), mpf(10) ** -3)
+
+    def test_tower_at_e_to_the_e(self):
+        e_ = mp.e
+        k = exp(e_)
+        d1, beta, gamma, kappa, _ = core.flip_coefficients(lambda t: core.tower_map(t, k), e_)
+        self.assertLess(abs(d1 + 1), mpf(10) ** -30)
+        self.assertLess(abs(beta - 3 / (2 * e_)), mpf(10) ** -30)
+        self.assertLess(abs(gamma + 13 / (6 * e_**2)), mpf(10) ** -30)
+        self.assertLess(abs(kappa - 1 / (12 * e_**2)), mpf(10) ** -30)
+        _, _, _, kappa_A, _ = core.flip_coefficients(lambda t: core.tower_inverse(t, k), e_)
+        self.assertLess(abs(kappa_A + 1 / (12 * e_**2)), mpf(10) ** -30)
+
+    def test_psi_at_the_period_doubling_value(self):
+        xs, ap = core.period_doubling()
+        d1, _, _, kappa, schw = core.flip_coefficients(lambda t: core.psi(t, ap), xs)
+        self.assertLess(abs(d1 + 1), mpf(10) ** -30)
+        self.assertGreater(kappa, 0)
+        self.assertLess(abs(schw + 6 * kappa), mpf(10) ** -25)
+
+    def test_cycle_family_never_reaches_e_to_the_e(self):
+        for s_ in (mpf("0.1"), mpf(1), mpf(10), mpf(1000)):
+            u = log(1 + 1 / s_)
+            a, b = (1 + 1 / s_) ** s_, (1 + 1 / s_) ** (s_ + 1)
+            self.assertLess(abs(a**b - b**a), mpf(10) ** -25)
+            self.assertLess(abs(log(b * log(a)) - core.cycle_family_lnlnk(u)), mpf(10) ** -30)
+            self.assertGreater(core.cycle_family_lnlnk(u), 1)
+            self.assertGreater(core.cycle_family_slope(u), 0)
+            self.assertLess(abs(core.cycle_family_slope(u) - mp.diff(core.cycle_family_lnlnk, u)), mpf(10) ** -25)
+        # the limit u -> 0 is ln ln k -> 1, with ln ln k - 1 ~ u^2 / 24
+        u = mpf(10) ** -4
+        self.assertLess(abs((core.cycle_family_lnlnk(u) - 1) / u**2 - mpf(1) / 24), mpf(10) ** -4)
+
+
+class TestRearrangementQ(unittest.TestCase):
+    def test_q_of_psi_is_not_identically_one(self):
+        # x - psi(x) = q(x) (F(x) - ln a) with q(x) = (1 - e^-w)/w, w = (F(x) - ln a)/x
+        a = mpf(49)
+        L = log(a)
+        _, x2, _, _ = core.roots(a)
+        for x in (mpf("1.3"), mpf(2), mpf(3), mpf(6), mpf(20)):
+            w = (core.F(x) - L) / x
+            q = (x - core.psi(x, a)) / (core.F(x) - L)
+            self.assertLess(abs(q - (1 - exp(-w)) / w), mpf(10) ** -30)
+            self.assertGreater(q, 0)
+            self.assertGreater(abs(q - 1), mpf(10) ** -3)
+        for h in (mpf(10) ** -6, -(mpf(10) ** -6)):
+            x = x2 + h
+            q = (x - core.psi(x, a)) / (core.F(x) - L)
+            self.assertLess(abs(q - 1), mpf(10) ** -5)
+
+
+class TestPeriodDoublingNondegeneracy(unittest.TestCase):
+    def test_flip_coefficient_and_transversality(self):
+        xs, ap = core.period_doubling()
+        f = lambda t: core.psi(t, ap)  # noqa: E731
+        c = mp.diff(f, xs, 2) ** 2 / 4 + mp.diff(f, xs, 3) / 6
+        _, _, _, kappa, _ = core.flip_coefficients(f, xs)
+        self.assertLess(abs(c - kappa), mpf(10) ** -30)
+        self.assertLess(abs(c - mpf("0.00776336")), mpf(10) ** -8)  # the reviewer's independent value
+        dmu = core.period_doubling_transversality(xs, ap)
+        dmu_num = mp.diff(lambda t: core.multipliers(core.roots(t)[1])["psi"], ap)
+        self.assertLess(abs(dmu - dmu_num), mpf(10) ** -25)
+        self.assertLess(dmu, 0)
+
+    def test_normal_form_predicts_the_cycle_near_a_pd(self):
+        xs, ap = core.period_doubling()
+        _, _, _, c, _ = core.flip_coefficients(lambda t: core.psi(t, ap), xs)
+        dmu = core.period_doubling_transversality(xs, ap)
+        a = mpf(64)
+        p, q, m = core.two_cycle(a)
+        lam = -dmu * (a - ap)
+        self.assertLess(abs((q - p) / 2 / sqrt(lam / c) - 1), mpf(10) ** -2)
+        self.assertLess(abs(m - (1 - 4 * lam)), mpf(10) ** -4)
+
+
+class TestConditioningAtTheFold(unittest.TestCase):
+    def test_rewritten_residual_keeps_double_precision(self):
+        # for a fixed double a next to the fold, x = x0 + t with a Taylor residual recovers both roots to ~1e-16
+        x0, astar = core.fold()
+        af = float(astar * (1 + mpf(10) ** -12))
+        with mp.workdps(60):
+            La = log(mpf(af))
+            x1, x2 = (core.newton(lambda t: core.F(t) - La, core.dF, x0 + d)[0][-1] for d in (mpf("-0.1"), mpf("0.1")))
+            for large, ref in ((True, x2), (False, x1)):
+                got = core.fold_shift_double(af, x0, astar, large=large)
+                self.assertLess(abs(mpf(got) - ref) / ref, mpf("2.3e-16"))
+
+
+class TestRadiusByRouche(unittest.TestCase):
+    def test_phi_is_largest_at_tau_on_the_circle(self):
+        x0, astar = core.fold()
+        tau = x0 - 1
+        self.assertLess(abs(tau / core.lagrange_phi(tau) - 1 / astar), mpf(10) ** -30)
+        self.assertLess(abs(tau * (1 + log(1 + tau)) - 1), mpf(10) ** -30)
+        ratios = core.phi_circle_ratios(tau, 720)
+        self.assertLess(abs(ratios[0] - 1), mpf(10) ** -30)
+        self.assertLess(max(ratios[1:]), 1)
+
+    def test_one_zero_inside_the_circle(self):
+        mp.dps = 25
+        x0, astar = core.fold()
+        for w in (mpf("0.5") / astar, mpc(0, 1) * mpf("0.95") / astar):
+            self.assertAlmostEqual(float(core.rouche_zero_count(w, x0 - 1, n=1500)), 1.0, places=8)
+        mp.dps = 40
+
+
+class TestFlipCoefficientCertified(unittest.TestCase):
+    def test_interval_enclosure_proves_the_sign(self):
+        flip = core.flip_coefficient_enclosure()
+        self.assertTrue(flip["psi'"].a <= -1 <= flip["psi'"].b)
+        self.assertGreater(flip["flip"].a, 0)
+        self.assertLess(flip["dmu/da"].b, 0)
+        self.assertLess(core.to_mpf(flip["flip"].delta.b), mpf(10) ** -40)
+        # agrees with the 40-digit numerical derivatives
+        xs, ap = core.period_doubling()
+        _, _, _, kappa, _ = core.flip_coefficients(lambda t: core.psi(t, ap), xs)
+        self.assertLess(abs(kappa - core.to_mpf(flip["flip"].a)), mpf(10) ** -30)
 
 
 if __name__ == "__main__":

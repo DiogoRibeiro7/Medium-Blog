@@ -15,6 +15,7 @@ from scipy import integrate, special
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import analysis as A  # noqa: E402
+import check_output as C  # noqa: E402
 
 
 def toy() -> A.Clustered:
@@ -152,6 +153,21 @@ class TestFit(unittest.TestCase):
         f = A.fit(d, "laplace")
         np.testing.assert_allclose(f.theta[:3], [-1.3983, -0.9919, -1.1282], atol=1e-3)
         self.assertAlmostEqual(f.sigma, 0.6421, delta=1e-3)
+
+
+class TestCheckOutput(unittest.TestCase):
+    def test_rounding_passes_and_real_changes_fail(self) -> None:
+        base = ["sigma 4.007 (SE 0.380) in 199 data sets, error 7.5e-11 and <1e-12"]
+        self.assertEqual(C.compare(base, ["sigma 4.019 (SE 0.381) in 198 data sets, error 7.6e-11 and <1e-12"]), [])
+        self.assertTrue(C.compare(base, ["sigma 4.107 (SE 0.380) in 199 data sets, error 7.5e-11 and <1e-12"]))
+        self.assertTrue(C.compare(base, ["sigma 4.007 (SE 0.380) in 190 data sets, error 7.5e-11 and <1e-12"]))
+        self.assertTrue(C.compare(base, ["sigma 4.007 (SE 0.380) in 199 data sets, error 9.5e-11 and <1e-12"]))
+        self.assertTrue(C.compare(base, ["sigma 4.007 (SE 0.380) in 199 data sets, error 7.5e-11 or <1e-12"]))
+        self.assertTrue(C.compare(base, base + ["extra line"]))
+
+    def test_errors_below_the_floor_print_alike(self) -> None:
+        self.assertEqual(A.small(0.0), A.small(1.8e-15))
+        self.assertEqual(A.small(3.3e-6), "3.3e-06")
 
 
 class TestFetch(unittest.TestCase):

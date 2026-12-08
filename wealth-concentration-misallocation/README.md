@@ -4,9 +4,10 @@ Computational companion to a Medium article. Question: is concentrated wealth ec
 
 ## Run
 
+Reproduce the study using the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/7b6f5ed0c1490d5091d4a0e57b0b4925c50b59b9/.github/workflows/wealth-concentration-misallocation-data.yml) has been retired. Its fetch script, original input tables, request logs and available provenance remain archived. Any new vintage requires a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md), rather than replacing these inputs. The historical fetcher accepts `--out` for a separate, new directory.
+
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # WID, PWT 11.0, WDI and the billionaire database (run by the data workflow; see below)
 python experiments.py        # simulations: results/sim_*.csv, model_summary.txt (about 6 minutes on two cores)
 python analysis.py           # cross-country: results/panel_*.csv, spec_curve_test.csv, billionaire_*.csv, analysis_summary.txt (about 3 minutes)
 python figures.py            # figures/fig1_*.png ... fig6_*.png
@@ -36,7 +37,7 @@ Burn-in 350 years, averages over the next 100, three seeds.
 - **World Bank WDI**: GDP in current US dollars (`NY.GDP.MKTP.CD`) and the country list (ISO codes, income groups). CC BY 4.0.
 - **Billionaire Characteristics Database** (Freund and Oliver 2016, PIIE Working Paper 16-1), Forbes lists of 1996, 2001 and 2014 with the source of each fortune, as redistributed by the CORGIS project. The `was political` and `was founder` fields are constant in that copy and are not used.
 
-The workspace where the analysis was written cannot reach WID, DataverseNL or the World Bank API, so `.github/workflows/wealth-concentration-misallocation-data.yml` runs `fetch.py` on GitHub's runners and commits the tidy tables with `data/fetch_log.txt` (URL, status, size and SHA-256 of every response, including the 900 MB WID archive, which is not committed). The data are reused under their providers' terms and are not relicensed by the repository's licence.
+The original acquisition used GitHub-hosted runners to execute `fetch.py` and commit the tidy tables with `data/fetch_log.txt` (URL, status, size and SHA-256 of every response, including the 900 MB WID archive, which is not committed). The data are reused under their providers' terms and are not relicensed by the repository's licence.
 
 ## Cross-country analysis (`analysis.py`)
 

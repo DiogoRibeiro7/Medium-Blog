@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Retrieval-augmented generation vs continued pretraining: sizing knowledge capacity and compute for 100 TB of PDFs"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/knowledge-injection-sizing"
+references:
+  - type: conference-paper
+    title: "Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws"
+    authors:
+      - family-names: Allen-Zhu
+        given-names: Zeyuan
+      - family-names: Li
+        given-names: Yuanzhi
+    year: 2025
+    conference:
+      name: "International Conference on Learning Representations (ICLR)"
+    url: "https://arxiv.org/abs/2404.05405"
+  - type: conference-paper
+    title: "Synthetic continued pretraining"
+    authors:
+      - family-names: Yang
+        given-names: Zitong
+      - family-names: Band
+        given-names: Neil
+      - family-names: Li
+        given-names: Shuangping
+      - family-names: Candès
+        given-names: Emmanuel
+      - family-names: Hashimoto
+        given-names: Tatsunori
+    year: 2025
+    conference:
+      name: "International Conference on Learning Representations (ICLR)"
+    url: "https://arxiv.org/abs/2409.07431"
+  - type: article
+    title: "Counting Documents Is Not Counting Text: Unit Bias in Web-PDF Corpus Statistics"
+    authors:
+      - family-names: Foppiano
+        given-names: Luca
+    year: 2026
+    url: "https://arxiv.org/abs/2608.16390"
+  - type: article
+    title: "The Llama 3 Herd of Models"
+    authors:
+      - name: "Llama Team, AI @ Meta"
+    year: 2024
+    url: "https://arxiv.org/abs/2407.21783"
+  - type: conference-paper
+    title: "DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node"
+    authors:
+      - family-names: Jayaram Subramanya
+        given-names: Suhas
+    year: 2019
+    conference:
+      name: "Advances in Neural Information Processing Systems 32 (NeurIPS 2019)"
+    url: "https://papers.nips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html"

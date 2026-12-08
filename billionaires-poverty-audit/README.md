@@ -21,6 +21,8 @@ python -m unittest discover -s tests -p "test_publication_analysis.py" -v
 
 The CI workflow [`billionaires-poverty-figures.yml`](../.github/workflows/billionaires-poverty-figures.yml) runs the tests and `--check` on every pull request that touches these files.
 
+Routine pull requests also run the [offline source-contract checks](../.github/workflows/billionaires-poverty-source-checks.yml). The earlier [public-source capture](../.github/workflows/billionaires-poverty-capture.yml) and [exploratory citizenship reconstruction](../.github/workflows/billionaires-poverty-citizenship.yml) workflows are manual-only: they contact live providers and may retrieve a different vintage. They remain available for intentional source research, not as reproduction of the frozen publication panel. See [source-capture instructions](PUBLIC_SOURCE_CAPTURE.md) and the [shared research data reuse policy](../docs/shared-research-data.md) before acquiring a new vintage.
+
 ## Status and evidence classification (history)
 
 *The notes below describe the earlier reconstruction attempt and remain for provenance.*

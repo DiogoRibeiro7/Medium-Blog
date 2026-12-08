@@ -1,0 +1,36 @@
+Gaussian material seed 11: GMM=4; GP=4; mean/LGT=1/16
+Gaussian material seed 23: GMM=8; GP=4; mean/LGT=25/25
+Gaussian material seed 37: GMM=8; GP=4; mean/LGT=14/20
+Gaussian material seed 51: GMM=8; GP=4; mean/LGT=0/0
+Gaussian material seed 79: GMM=8; GP=4; mean/LGT=25/25
+Mixture material seed 11: GMM=4; GP=4; mean/LGT=0/25
+Mixture material seed 23: GMM=8; GP=4; mean/LGT=25/25
+Mixture material seed 37: GMM=2; GP=4; mean/LGT=0/22
+Mixture material seed 51: GMM=4; GP=4; mean/LGT=1/25
+Mixture material seed 79: GMM=2; GP=4; mean/LGT=0/25
+
+Gaussian material: five-seed means
+model               joint_energy   field_energy         qoi_w1 qoi_mass_error      qoi_width    relative_l2       residual   flux_balance   work_balance       boundary
+Gaussian-POD           0.0177971      0.0285319      0.0111352        0.02825       0.149251       0.239508        1.54769       0.402268        2.60761              0
+GMM-POD                0.0123043     0.00793952     0.00409619          0.017       0.140389      0.0699857       0.630474      0.0958984        0.07337              0
+Mean-only-POD          0.0152663       0.019086     0.00891813          0.023       0.139611       0.220785        1.39442       0.367018       0.974146              0
+LGT-POD                0.0135668      0.0143706     0.00627229         0.0255       0.139789       0.144251        1.06725       0.244869       0.720393              0
+GMM-GP                 0.0121501     0.00801449     0.00389001          0.011       0.137436     0.00800368        0.42747      0.0232347     0.00607861              0
+GMM-solve              0.0121332     0.00798371     0.00389651          0.011       0.137373              0    5.76152e-14    5.24758e-15    3.85104e-16              0
+LGT-Galerkin           0.0122462     0.00848284     0.00406169         0.0115       0.132606      0.0149899       0.302216      0.0185467     0.00129695              0
+LGT-solve              0.0119879     0.00797117     0.00392533          0.013       0.132359              0    5.92797e-14    5.42074e-15    3.93838e-16              0
+Oracle-POD            0.00987213     0.00691844     0.00296485        0.01625       0.136655     0.00783073       0.435915      0.0236216     0.00658534              0
+Oracle-solve          0.00985907     0.00689576      0.0029674          0.016       0.136663              0    5.75296e-14     5.1443e-15    3.78862e-16              0
+
+Mixture material: five-seed means
+model               joint_energy   field_energy         qoi_w1 qoi_mass_error      qoi_width    relative_l2       residual   flux_balance   work_balance       boundary
+Gaussian-POD            0.043967      0.0271965      0.0122732         0.0495       0.251888        0.40638         2.0761       0.594617        1.30115              0
+GMM-POD                0.0104677     0.00724682     0.00540078        0.01025       0.226576      0.0568839       0.386953       0.072026      0.0535762              0
+Mean-only-POD          0.0417542      0.0251991      0.0121778        0.04675       0.248175       0.399778        2.03824       0.586365        1.25243              0
+LGT-POD                0.0214468      0.0134117     0.00941519        0.02825       0.228836       0.182332       0.871929       0.255231       0.338183              0
+GMM-GP                 0.0100307     0.00662232     0.00548325         0.0125       0.227067     0.00519208       0.245434      0.0113599     0.00343707              0
+GMM-solve              0.0100315     0.00662353     0.00548824         0.0125       0.227005              0    5.26814e-14    4.29608e-15    3.69518e-16              0
+LGT-Galerkin           0.0242207      0.0168381      0.0125388          0.023       0.246267     0.00932029       0.172322       0.008152     0.00116911              0
+LGT-solve              0.0242444      0.0168831      0.0126279          0.021       0.246123              0    5.40333e-14    4.41213e-15    3.82993e-16              0
+Oracle-POD              0.014448      0.0105124     0.00551612        0.00475       0.229917     0.00478097       0.244049      0.0112447      0.0028292              0
+Oracle-solve           0.0144463      0.0105063     0.00551462         0.0045        0.22993              0    5.25497e-14    4.24028e-15    3.74176e-16              0

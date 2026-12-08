@@ -8,7 +8,6 @@ changed since the reform of March 2025?
 
 ```bash
 pip install -r requirements.txt
-python fetch.py --out data   # or let the data workflow do it
 python -m pytest -q tests
 python investment.py         # net investment, capital stock, subsectors, functions
 python space.py              # balances against the brake, fiscal room, counterfactual debt
@@ -18,8 +17,9 @@ python figures.py            # six figures in figures/
 
 ## Data
 
-`fetch.py` downloads from Eurostat, and `.github/workflows/german-public-investment-data.yml`
-refreshes and commits: government accounts by subsector (`gov_10a_main`: gross fixed capital
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28b8d5d2640c6e2ac10788cae74cffd7d8812187/.github/workflows/german-public-investment-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical Eurostat sources: government accounts by subsector (`gov_10a_main`: gross fixed capital
 formation, consumption of fixed capital, investment grants paid, interest, net lending), debt
 (`gov_10dd_edpt1`), GDP (`nama_10_gdp`), population (`nama_10_pe`), net fixed assets of general
 government (`nama_10_nfa_bs`), investment by function (`gov_10a_exp`) and quarterly investment and

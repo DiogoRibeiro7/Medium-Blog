@@ -1,6 +1,6 @@
 # Dependent Data: Autocorrelation, Effective Sample Size, and Uncertainty
 
-Companion study for *A Thousand Observations Are Not a Thousand Replicates: Autocorrelation, Effective Sample Size, and the Block Bootstrap*, article #10 in the [series index](../ARTICLES.md).
+Companion study for *A Thousand Observations Are Not a Thousand Replicates: Autocorrelation, Effective Sample Size, and the Block Bootstrap*.
 
 This project examines inference and forecast evaluation when observations are temporally dependent. All numerical results arise from **seeded synthetic data**, not from patients, companies, devices, or measured operational systems.
 

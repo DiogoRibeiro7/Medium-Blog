@@ -176,3 +176,8 @@ productivity-hours-denominator/**/*.csv -filter -diff -merge text
 
 # Preserve the audited publication CSV bytes (including original line endings).
 government-spending-gdp-accounting/publication/*.csv -filter -diff -merge -text
+
+# Preserve the original benchmark artifact bytes in ordinary Git (no LFS conversion).
+lgt-comparative-assessment/evidence/**/*.csv -filter -diff -merge -text
+lgt-comparative-assessment/evidence/**/*.json -filter -diff -merge -text
+lgt-comparative-assessment/evidence/**/*.png -filter -diff -merge -text

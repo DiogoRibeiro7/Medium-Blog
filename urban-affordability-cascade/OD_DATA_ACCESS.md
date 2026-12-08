@@ -39,7 +39,11 @@ attempt 3, which validated **17/17 municipalities**. Exact raw 2021 JSON
 responses, the original SHA-256-bearing receipt and a losslessly compressed
 copy of the matching official metadata are pinned under
 `data/ine_0011631_amp17_2021_source/`. No synthetic observations enter the
-published data.
+published data. The temporary PR-triggered capture workflow is retired;
+its original configuration remains in [Git history](https://github.com/DiogoRibeiro7/Medium-Blog/blob/944c5418af7a727d4ec6e3649a249cea26e959ed/.github/workflows/ine-0011631-porto-categories-pr-probe.yml).
+The reusable capture scripts and their offline tests remain available. This
+retirement does not resolve the separate, outstanding request for named
+residential origin–destination data.
 
 The offline audit in `ine_residential_municipal_audit.py` checks the official
 indicator/period/geography/sex/category identities, all 24 cells per
@@ -82,15 +86,20 @@ below remains necessary for that question.
 
 INE has explicitly described a [customer statistical-information request
 service](https://www.ine.pt/ine_novidades/semin/FI_RIIBES_47/files/assets/basic-html/page10.html)
-for more detailed Census data and additional cross-tabulations. Its published
-[request form link](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_ped_informacao)
-is the first route. **The live form was not accessible during this research
-session**; this link is documented by INE, not verified as operational now.
-Do not submit until it is accessible or INE confirms a current alternative.
+for more detailed Census data and additional cross-tabulations. The older
+[direct INE request form](https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_ped_informacao)
+was not reachable during the earlier research session; its present
+operation is **not confirmed**. The official Portuguese government's
+[statistical-information service guide](https://www2.gov.pt/pt/servicos/pedir-informacao-estatistica)
+also lists **info@ine.pt** and **+351 21 844 06 95** as contact routes,
+without requiring us to claim the direct form works. These contacts are
+published, not personally tested by this project.
 
 Ask whether the table can be provided without cost or under an academic
-research arrangement **before** commissioning any paid production. Never
-assume that an information request is free.
+research arrangement **before** commissioning any paid production. The
+government guide states that charges depend on INE's tariff. **The
+request is still unsent;** obtain the researcher's approval and confirm
+the current submission process before using either channel.
 
 ### B. Ask about the accredited scientific-research route
 
@@ -149,51 +158,45 @@ The source should include:
 5. The official source's own aggregate control totals and any quality flags.
 
 If the 18-origin grouping is not releasable, ask INE for the **smallest
-permitted safe alternative**, such as Porto versus rest of AMP versus rest
-of Portugal, broken down by the 17 destinations. Do not request personal
-identifiers, geocoded addresses or small-cell disclosure.
+permitted safe alternative**, with three previous-residence origin groups
+(PORTO, OTHER_AMP, REST_PT) crossed with the same 17 destination
+municipalities. **OTHER_AMP must exclude the destination municipality
+itself**, because the target population is people from another municipality.
+A new strict 51-cell offline intake and its exact, privacy-safe contract are
+documented in [OD_GROUPED_FALLBACK.md](OD_GROUPED_FALLBACK.md). Do not
+request personal identifiers, geocoded addresses or small-cell disclosure.
+A grouped cross-tab would identify Porto's aggregate exchange if enough
+cells were released, but would not identify each individual municipality
+pair or any housing-price causal effect.
 
-## 4. Request text, for review and submission (not sent)
+## 4. Reproducible request packet, for approval (not sent)
 
-**Assunto: Pedido de apuramento estatístico especial — Censos 2021,
-mobilidade residencial entre municípios da Área Metropolitana do Porto**
+The canonical, ready-to-review **European Portuguese** request and its
+17-row, source-verified municipal destination-total annex are in
+[INE_OD_REQUEST_PACKET_PT.md](INE_OD_REQUEST_PACKET_PT.md). It asks first for
+the 17-destination × 18-origin official cross-tab specified above, with the
+3-origin-group alternative in [OD_GROUPED_FALLBACK.md](OD_GROUPED_FALLBACK.md)
+if the primary disclosure is unavailable. The older embedded request draft
+was superseded to avoid maintaining two inconsistent versions.
 
-> Exmos. Senhores,
->
-> Encontro-me a desenvolver um estudo científico sobre a evolução dos custos
-> da habitação e a mobilidade residencial na Área Metropolitana do Porto.
-> Pretendo averiguar a disponibilidade de um apuramento agregado e
-> anonimizado dos Censos 2021, com base na pergunta 10 do questionário
-> individual: município de residência a 31 de dezembro de 2019, cruzado com
-> município de residência à data dos Censos (19 de abril de 2021).
->
-> Solicito, se for possível, o número de pessoas residentes em 2021 em cada
-> um dos 17 municípios da Área Metropolitana do Porto que, em 31 de dezembro
-> de 2019, residiam noutro município português. Pretendia distinguir os
-> 17 municípios da AMP como origens e agregar os restantes municípios do país
-> numa única categoria. Não necessito de microdados individuais nem de
-> quaisquer elementos de identificação pessoal.
->
-> A finalidade inicial é verificar os movimentos residenciais efetivos entre
-> o Porto e os municípios envolventes, sem pressupor que tenham sido causados
-> pelo preço da habitação. Seria importante conhecer os códigos territoriais,
-> as regras de confidencialidade e os eventuais valores suprimidos, de modo
-> a permitir a reconciliação com os totais publicados (15 724 residentes
-> no Porto e 124 618 na AMP na categoria de proveniência de outro município).
->
-> Agradecia a indicação de disponibilidade, condições de reutilização,
-> eventuais custos e, se existir, a possibilidade de acesso gratuito para
-> investigação científica. Se o apuramento solicitado não puder ser divulgado,
-> agradecia informação sobre a desagregação territorial mais próxima que
-> possa ser disponibilizada e os procedimentos atuais para apresentação
-> de um pedido ao abrigo de um protocolo de investigação.
->
-> Com os melhores cumprimentos,
->
-> Diogo Ribeiro
+From this directory, **without network or email access**:
 
-Before submission, confirm the institutional affiliation and preferred
-contact details. Do not assert institutional authorization without it.
+```bash
+python ine_od_request_packet.py --check
+python ine_od_request_packet.py --output /tmp/ine-od-request-review.md
+```
+
+The packet is generated deterministically from the archived, SHA-256-pinned
+INE indicator `0011631` 17-municipality category table and preserves the
+independently verified Porto/AMP reconciliation. No named origin count is
+fabricated. The exact requested statistical universe, the 17 destination
+identifiers and suppressed-cell conditions are written out for INE.
+
+**Submission has not occurred.** The text still needs the investigator's
+preferred signature, reply contact and any actually approved institutional
+affiliation. INE must confirm feasibility, service channel, price, publication
+permission and whether a research concession is available **before** any
+paid production or data acquisition is authorized.
 
 ## 5. Normalized research-intake contract
 
@@ -247,7 +250,11 @@ python residential_od_intake.py \
 ```
 
 The script validates complete geographic coverage, source metadata/hash,
-cell statuses, integer counts, and the two official destination margins.
+cell statuses and integer counts **against all 17 separately observed INE
+indicator 0011631 municipality destination totals**. The aggregate Porto and
+AMP totals must reconcile as well. A count error in one destination cannot be
+cancelled by an opposite error in another. Every suppressed-cell residual is
+bounded *within its own destination* before deriving Porto exchange bounds.
 When some cells are suppressed, it calculates **logical intervals**, assigning
 the unobserved residual only to suppressed cells, including cases where
 the destination margin identifies their aggregate sum exactly. It never

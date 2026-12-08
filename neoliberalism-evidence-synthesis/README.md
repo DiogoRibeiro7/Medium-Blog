@@ -1,10 +1,6 @@
 # Neoliberalism, work, distribution and housing: an evidence audit
 
-**Causal work in progress:** [major-tax-cut identification and auditable
-matching code](causal_tax_cuts/README.md). The implementation is validated on
-synthetic inputs, but the authors' actual treatment-event file and harmonised
-outcomes have not been imported; **no independently replicated causal effect
-is claimed**.
+**Completed design feasibility audit:** [final tax-cut research synthesis](causal_tax_cuts/FINAL_SYNTHESIS.md). The authors' treatment-event file and harmonised WID/WDI outcomes were imported and audited; no independently replicated causal effect or identified policy-specific ATT is claimed.
 
 A reproducible empirical companion to two Medium essays by Diogo Ribeiro:
 
@@ -58,7 +54,7 @@ The five high-resolution PNGs are built from the frozen datasets by [`figures.py
 
 Suggested precise captions, placement in the essays and alternative text are in [FIGURE_GUIDE.md](FIGURE_GUIDE.md).
 
-## Reproduce entirely offline
+## Reproduce the descriptive companion offline
 
 Requires Python 3.10 or newer. From this folder:
 
@@ -78,7 +74,7 @@ python figures.py
 
 `analysis.py --check` verifies the **SHA-256 of every frozen input** from `data/manifest.json` and compares its derived CSV and JSON with the committed results byte for byte. The figures are generated offline and validated as PNGs in unit tests; rendered pixels are not compared across operating systems and font-library versions.
 
-The [source manifest](data/manifest.json) pins the source-repository revision and records the single substantive extraction: a balanced subset of the existing Eurostat FTE salary snapshot (five geographies, 2015–2025). All other CSV files are unmodified copies of public, already documented research outputs. No invented data and no external API calls are involved.
+The [source manifest](data/manifest.json) pins the source-repository revision and records the single substantive extraction: a balanced subset of the existing Eurostat FTE salary snapshot (five geographies, 2015–2025). All other CSV files are unmodified copies of public, already documented research outputs. No invented data or external API calls are involved in this offline descriptive companion. The separate [tax-cut source workflow](../.github/workflows/causal-tax-source-probe.yml) retrieves official inputs only on explicit manual dispatch. Routine pull requests retain offline tests and frozen-output verification; a live probe is a separate investigation, not a requirement for reproduction.
 
 ## Identification and what **cannot** be concluded
 

@@ -1,0 +1,79 @@
+name: Reproduce queue-competing-risks
+
+on:
+  pull_request:
+    paths:
+      - 'queue-competing-risks/**'
+      - 'data_sources/queue-competing-risks.json'
+      - '.github/workflows/queue-competing-risks.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'queue-competing-risks/**'
+      - 'data_sources/queue-competing-risks.json'
+      - '.github/workflows/queue-competing-risks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: queue-competing-risks/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r queue-competing-risks/requirements.txt
+
+      - name: Lint
+        working-directory: queue-competing-risks
+        run: ruff check . && ruff format --check .
+
+      - name: Test the estimators on fixed inputs
+        working-directory: queue-competing-risks
+        run: python -m unittest discover -s tests -v
+
+      - name: Restore this study's downloads
+        uses: actions/cache@v4
+        with:
+          path: queue-competing-risks/.cache
+          key: queue-competing-risks-${{ hashFiles('data_sources/queue-competing-risks.json') }}
+
+      - name: Download and verify the three source files
+        working-directory: queue-competing-risks
+        run: python fetch.py
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: queue-competing-risks
+        run: |
+          python queue_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=queue-competing-risks/output.txt::output of queue_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: queue-competing-risks
+        run: |
+          python figures.py
+          for f in fig1_outcome_shares fig2_naive_estimate fig3_entry_cohorts fig4_technology fig5_hazard_ratios; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

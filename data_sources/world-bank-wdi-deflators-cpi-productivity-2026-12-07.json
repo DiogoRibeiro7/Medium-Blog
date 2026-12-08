@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dataset": "world-bank-wdi-deflators-cpi-productivity-2026-12-07",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "a9e1048824d7bc2b135329f8ac2cbd8fbb21175c",
+  "record": "datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/metadata.yaml",
+  "folder": "pay-gap-decomposition",
+  "target": "pay-gap-decomposition/data/world-bank-wdi-deflators-cpi-productivity-2026-12-07",
+  "retrieved": "2026-12-07",
+  "note": "Five WDI (source 2) responses for all economies, 1990-2025: GDP deflator, household consumption at current and constant local currency, CPI and GDP per person employed, all with release stamp 2026-11-11, stored in the data registry and read at a fixed commit.",
+  "files": [
+    {
+      "path": "raw/NY.GDP.DEFL.ZS.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/NY.GDP.DEFL.ZS.json",
+      "bytes": 2246262,
+      "sha256": "86609ab78fc4da256737e78e362da5021d50cd71ff7be794e850e96f6cca9b0b",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/NE.CON.PRVT.CN.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/NE.CON.PRVT.CN.json",
+      "bytes": 2427746,
+      "sha256": "4d192fa475a24b34251903cb1832615c8df95beb2caa8aae0ef0e6aa4e8c72d3",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/NE.CON.PRVT.KN.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/NE.CON.PRVT.KN.json",
+      "bytes": 2435100,
+      "sha256": "282071f66e533ba15ea324f4a02f3dc3625e4d027ef3fa9304598cbaf35d299c",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/FP.CPI.TOTL.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/FP.CPI.TOTL.json",
+      "bytes": 2118797,
+      "sha256": "8ca73924d01e6494431820e27eb62b16a452606437aa1e204c92dbc7a4242d3a",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/SL.GDP.PCAP.EM.KD.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/SL.GDP.PCAP.EM.KD.json",
+      "bytes": 2311126,
+      "sha256": "2e367a1a99a38437084edb6a399afb49100b6a2d071c18b118420bdfd9600d1c",
+      "source_updated": "2026-11-11"
+    },
+    {
+      "path": "raw/manifest.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/a9e1048824d7bc2b135329f8ac2cbd8fbb21175c/datasets/world-bank-wdi-deflators-cpi-productivity-2026-12-07/raw/manifest.json",
+      "bytes": 3058,
+      "sha256": "c984f99dcc8da236fd72e74b679d3295815af096648e745270dbbbf66ce08f86"
+    }
+  ],
+  "consumers": [
+    "pay-gap-decomposition/fetch.py",
+    "pay-gap-decomposition/sources.py"
+  ]
+}

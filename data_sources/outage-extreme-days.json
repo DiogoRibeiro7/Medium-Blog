@@ -1,0 +1,217 @@
+{
+ "schema_version": 1,
+ "dataset": "outage-extreme-days-sources",
+ "layer": "external",
+ "repository": "DiogoRibeiro7/data",
+ "commit": "6b69b2a5f413f535ead8a33a795c1c630537b608",
+ "record": [
+  "external/eaglei-recorded-electricity-outages/metadata.yaml",
+  "external/eia-861-annual-electric-power-industry-report/metadata.yaml",
+  "external/ceer-benchmarking-quality-of-supply/metadata.yaml"
+ ],
+ "folder": "outage-extreme-days",
+ "target": "outage-extreme-days/.cache",
+ "retrieved": "2026-12-07",
+ "note": "EAGLE-I county outage records every 15 minutes (12 yearly files, 11.7 GB) are downloaded, checked and reduced to hourly state totals and national 15-minute totals in derived/, then deleted. EIA-861 zips and two CEER reports are kept in .cache. commit is the registry main commit that merged these records.",
+ "consumers": [
+  "outage-extreme-days/fetch.py"
+ ],
+ "files": [
+  {
+   "path": "ceer/7th-Benchmarking-Report-2022.pdf",
+   "url": "https://ceer.eu/wp-content/uploads/2024/04/7th-Benchmarking-Report-2022.pdf",
+   "bytes": 34210323,
+   "sha256": "73dbb21d007dd2aab35e9c4625a5fde9fa907922ae207494bb9ab7383e6c868a",
+   "source": "CEER and ECRB (2022), 7th CEER-ECRB Benchmarking Report on the Quality of Electricity and Gas Supply, Ref. C22-EQS-103-03"
+  },
+  {
+   "path": "ceer/c16-eqs-72-03_ceer-6thbr_annexes.pdf",
+   "url": "https://www.nve.no/Media/4865/4-c16-eqs-72-03_ceer-6thbr_annexes-lists.pdf",
+   "bytes": 701913,
+   "sha256": "1fd2465c5e35d9b690d45a03a6be04ab7d874364108df4b319720f8c0b75517b",
+   "source": "CEER (2016), 6th CEER Benchmarking Report on the Quality of Electricity and Gas Supply, annexes, Ref. C16-EQS-72-03, as published by NVE (Norwegian Water Resources and Energy Directorate)"
+  },
+  {
+   "path": "eia/f8612013.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612013.zip",
+   "bytes": 3245855,
+   "sha256": "10263d78531c426a28dc36281ca45fcdbfc0b8e69e8dfd74463985c11d533c9b",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2013. Public domain"
+  },
+  {
+   "path": "eia/f8612014.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612014.zip",
+   "bytes": 3411489,
+   "sha256": "7b53e6f1ef401c71fd99d4351b3d8529636efbea7fab93b61dc1fff7b4c065bd",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2014. Public domain"
+  },
+  {
+   "path": "eia/f8612015.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612015.zip",
+   "bytes": 4391160,
+   "sha256": "a8ab1ac504f9d62ed83acf7bcce8000aefb360c0a9d1b66e8c97761557e49ef1",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2015. Public domain"
+  },
+  {
+   "path": "eia/f8612016.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612016.zip",
+   "bytes": 4930673,
+   "sha256": "8cbcd008780c2861ca10e4dfc3e44fddc4d3db3cb4cbd34f40eccbd673485515",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2016. Public domain"
+  },
+  {
+   "path": "eia/f8612017.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612017.zip",
+   "bytes": 5981558,
+   "sha256": "474d391ce1814af24334aec2c94a6421295f00d262fb8cfc153a5dea197dcc14",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2017. Public domain"
+  },
+  {
+   "path": "eia/f8612018.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612018.zip",
+   "bytes": 6030180,
+   "sha256": "90f1d9e34665d91347d476ade7ff88261896a158eda640b7ec7002b8027eb8f8",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2018. Public domain"
+  },
+  {
+   "path": "eia/f8612019.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612019.zip",
+   "bytes": 5348318,
+   "sha256": "25043e6baa8f6bf28892b22b06877b9efef2a22b19dd32e0f3b0c9b720e222e9",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2019. Public domain"
+  },
+  {
+   "path": "eia/f8612020.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612020.zip",
+   "bytes": 4453359,
+   "sha256": "abed9f678bd7f7d97dced210205eb9c894d0536ee5ec0041a45e3c329d41e616",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2020. Public domain"
+  },
+  {
+   "path": "eia/f8612021.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612021.zip",
+   "bytes": 4427163,
+   "sha256": "6008618e91bc0e70d841ebbc19283b96b66d7ac95e20b3ad553bd31a20cd7bd4",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2021. Public domain"
+  },
+  {
+   "path": "eia/f8612022.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612022.zip",
+   "bytes": 4387531,
+   "sha256": "fe2530295d931c3bc2340918a389745c378e0e6dc960db7c6269b52a616247e0",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2022. Public domain"
+  },
+  {
+   "path": "eia/f8612023.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/archive/zip/f8612023.zip",
+   "bytes": 4604583,
+   "sha256": "0acd67ab84cdaef09fd47b4449f2c944f8731c2b3c695ec3a97bb6c0690a4d61",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2023. Public domain"
+  },
+  {
+   "path": "eia/f8612024.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/zip/f8612024.zip",
+   "bytes": 4568208,
+   "sha256": "77ce49c60ac5a6bad50c442fc401aad5404a21da875dc5cbaba353af5ede54de",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2024. Public domain"
+  },
+  {
+   "path": "eia/f8612025.zip",
+   "url": "https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip",
+   "bytes": 4756816,
+   "sha256": "f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396",
+   "source": "U.S. Energy Information Administration, Form EIA-861 annual electric power industry report, detailed data 2025. Public domain"
+  },
+  {
+   "path": "eaglei/eaglei_MCC.csv",
+   "url": "https://ndownloader.figshare.com/files/42547708",
+   "bytes": 40584,
+   "sha256": "d7fbe0d60ea71273f68bd744408059491fbc7f85b6254882d17783d7762bf65e",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2014.csv",
+   "url": "https://ndownloader.figshare.com/files/42547717",
+   "bytes": 78056250,
+   "sha256": "f292a9f99066ac686df69767c535b218e70b4d4e748840ec620eda3340f914c9",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2015.csv",
+   "url": "https://ndownloader.figshare.com/files/42547822",
+   "bytes": 598963737,
+   "sha256": "49de89b3427d564efbd9c80183caf4e9777966f7e319d4b30d682c1c0d064505",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2016.csv",
+   "url": "https://ndownloader.figshare.com/files/42547825",
+   "bytes": 619779314,
+   "sha256": "2c1b364a3b06aee56326174c4644750ea86ba9be4585c5e40eeb7835431bfc9c",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2017.csv",
+   "url": "https://ndownloader.figshare.com/files/42547828",
+   "bytes": 698796929,
+   "sha256": "47479c4fd645ec69685447f90baa51f08a85e776cedf612279b3e41c13147c8d",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2018.csv",
+   "url": "https://ndownloader.figshare.com/files/42547879",
+   "bytes": 999210542,
+   "sha256": "85e0a864aa272e75892e181f1da4754ed78f7bf0bef75a279d8ab381baa7db70",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2019.csv",
+   "url": "https://ndownloader.figshare.com/files/42547885",
+   "bytes": 1102778792,
+   "sha256": "4cc277a138b326bd0e1f203558539a9422b40dacdf439e3d5b58ee71d7462d27",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2020.csv",
+   "url": "https://ndownloader.figshare.com/files/42547894",
+   "bytes": 1170699724,
+   "sha256": "2a20b62e5245b1b9d4fcedc1bdbaf691bb1e17f75094975c8c6cb854f52e721a",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2021.csv",
+   "url": "https://ndownloader.figshare.com/files/42547891",
+   "bytes": 1141058232,
+   "sha256": "e3e7ac40a40d92d92488501881ab381b8931833e486941424ac55ea20ffde319",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2022.csv",
+   "url": "https://ndownloader.figshare.com/files/42547897",
+   "bytes": 1187596176,
+   "sha256": "ff8b58ae30fcbaf290f820bcd4f1420e536994bc9f0a87bb80991130478461b0",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2023.csv",
+   "url": "https://ndownloader.figshare.com/files/44574907",
+   "bytes": 1199752423,
+   "sha256": "c028f42dae8522ecfb787ad0b6461cfc809bb04856eef20cb389e486d5657f7e",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2024.csv",
+   "url": "https://ndownloader.figshare.com/files/53581661",
+   "bytes": 1444846424,
+   "sha256": "d5d75ea4ef3943446aaf0623e9b451cb4e7796d20cc379de9cf497106ebab2e6",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  },
+  {
+   "path": "eaglei/eaglei_outages_2025.csv",
+   "url": "https://ndownloader.figshare.com/files/62164877",
+   "bytes": 1402347695,
+   "sha256": "4148a4a3b26e58024403cef98ccb324d1656f476613d6afff4451e33faf468c9",
+   "source": "Brelsford, C. et al., EAGLE-I recorded electricity outages 2014-2025, Oak Ridge National Laboratory, figshare doi:10.6084/m9.figshare.24237376 v4"
+  }
+ ]
+}

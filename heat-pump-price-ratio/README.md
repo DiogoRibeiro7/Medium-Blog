@@ -49,12 +49,13 @@ Each price file holds all taxes and levies (`I_TAX`), prices without VAT and oth
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v    # the definitions on cases with a known answer
-python fetch_data.py                       # download from Eurostat and compare with the snapshot
 python heat_numbers.py > output.txt        # every number in the article
 python figures.py                          # figures/
 ```
 
-The workflow `.github/workflows/heat-pump-price-ratio.yml` runs all of this, and fails if `output.txt` changes.
+The [heat-pump-price-ratio workflow](../.github/workflows/heat-pump-price-ratio.yml) runs the tests, reproduces the numbers and draws the figures. It fails if `output.txt` changes. Routine pull requests and main-branch pushes do not repeat the optional live snapshot comparison.
+
+To compare the archived snapshot with current Eurostat data, run `python fetch_data.py` separately in a clean checkout, or manually dispatch the workflow with `compare_live` enabled. This comparison does not overwrite the snapshot unless `--write` is explicitly supplied locally. Follow the [shared research data reuse policy](../docs/shared-research-data.md) before acquiring a new vintage.
 
 ## Limits
 

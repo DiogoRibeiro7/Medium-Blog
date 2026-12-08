@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "dataset": "queue-competing-risks-sources",
+ "layer": "external",
+ "repository": "DiogoRibeiro7/data",
+ "commit": "40f163672014d9c28575663a048abad12e1ce080",
+ "record": [
+  "external/lbnl-queued-up-interconnection-queues/metadata.yaml",
+  "external/desnz-renewable-energy-planning-database/metadata.yaml",
+  "external/neso-tec-register/metadata.yaml",
+  "datasets/neso-tec-register-2026-12-04/metadata.yaml"
+ ],
+ "folder": "queue-competing-risks",
+ "target": "queue-competing-risks/.cache",
+ "retrieved": "2026-12-07",
+ "note": "The LBNL data file and the REPD are read from their publishers, pinned by size and SHA-256. The NESO TEC register changes twice a week and keeps no history, so the copy of 4 December 2026 is read from the data registry (dataset neso-tec-register-2026-12-04, at the registry's main commit that merged it), with NESO's URL as source_url.",
+ "consumers": [
+  "queue-competing-risks/fetch.py"
+ ],
+ "files": [
+  {
+   "path": "lbnl/lbnl_ix_queue_data_file_thru2025.xlsx",
+   "url": "https://eta-publications.lbl.gov/sites/default/files/2026-05/lbnl_ix_queue_data_file_thru2025.xlsx",
+   "bytes": 15571236,
+   "sha256": "794582d3281c6a305e9615fcfec3fae9dc85be2165216d33760b677e976a08b6",
+   "source": "Rand, J. et al. (2026). Queued Up: 2026 Edition, data file through 2025. Lawrence Berkeley National Laboratory and GridTracker. CC BY 4.0"
+  },
+  {
+   "path": "desnz/REPD_Publication_Q3_2026.csv",
+   "url": "https://assets.publishing.service.gov.uk/media/6af42ff0a4004bdbe54e54a5/REPD_Publication_Q3_2026.csv",
+   "bytes": 5219160,
+   "sha256": "48e76c49f33a1090e78108d1ea9bfe689b35963ea3be1bb4f6516d038a5ff862",
+   "source": "Department for Energy Security and Net Zero, Renewable Energy Planning Database, October 2026. Open Government Licence v3.0"
+  },
+  {
+   "path": "neso/tec-register-2026-12-04.csv",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/40f163672014d9c28575663a048abad12e1ce080/datasets/neso-tec-register-2026-12-04/raw/neso/tec-register-2026-12-04.csv",
+   "source_url": "https://api.neso.energy/dataset/cbd45e54-e6e2-4a38-99f1-8de6fd96d7c1/resource/17becbab-e3e8-473f-b303-3806f43a6a10/download/tec-register-04-december-2026.csv",
+   "bytes": 418630,
+   "sha256": "92d521246b5b678f9c71e7ae6d3a423b42c107597f665f6390c007fc2254e247",
+   "source": "National Energy System Operator, TEC register of 4 December 2026, NESO Open Data Licence (Supported by National Energy SO Open Data)"
+  }
+ ]
+}

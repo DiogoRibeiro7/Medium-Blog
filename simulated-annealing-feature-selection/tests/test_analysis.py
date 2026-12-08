@@ -15,6 +15,7 @@ from sklearn.metrics import roc_auc_score
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import analysis as A  # noqa: E402
+import check_output as C  # noqa: E402
 
 
 class TestScores(unittest.TestCase):
@@ -131,6 +132,25 @@ class TestPinnedDownloads(unittest.TestCase):
                     A.fetch("bad.bin", cache)
             finally:
                 del A.SOURCES["test.bin"], A.SOURCES["bad.bin"]
+
+
+class TestCheckOutput(unittest.TestCase):
+    def test_rounding_passes_and_real_changes_fail(self) -> None:
+        base = ["sa_cv_1000        26.6     0.967   0.962 +0.004 [+0.002,+0.006]    29/1       0.66"]
+        ok = ["sa_cv_1000        26.8     0.967   0.963 +0.004 [-0.000,+0.006]    29/1       0.65"]
+        self.assertEqual(C.compare(base, ok), [])
+        self.assertTrue(
+            C.compare(base, ["sa_cv_1000        28.6     0.967   0.962 +0.004 [+0.002,+0.006]    29/1       0.66"])
+        )
+        self.assertTrue(
+            C.compare(base, ["sa_cv_1000        26.6     0.967   0.912 +0.004 [+0.002,+0.006]    29/1       0.66"])
+        )
+        self.assertTrue(
+            C.compare(base, ["sa_cv_1000        26.6     0.967   0.962 +0.004 [+0.002,+0.006]    24/6       0.66"])
+        )
+        self.assertTrue(
+            C.compare(base, ["sa_1000           26.6     0.967   0.962 +0.004 [+0.002,+0.006]    29/1       0.66"])
+        )
 
 
 if __name__ == "__main__":

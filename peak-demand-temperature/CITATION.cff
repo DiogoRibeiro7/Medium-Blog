@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Segmented and quantile regression of daily peak electricity demand on temperature: four European countries and five US grids"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/peak-demand-temperature"
+references:
+  - type: data
+    title: "Energy-Charts: public net electricity generation and load"
+    authors:
+      - name: "Fraunhofer Institute for Solar Energy Systems ISE"
+    year: 2026
+    url: "https://api.energy-charts.info"
+  - type: data
+    title: "Form EIA-930, Hourly Electric Grid Monitor, six-month balance files 2016-2025"
+    authors:
+      - name: U.S. Energy Information Administration
+    year: 2026
+    url: "https://www.eia.gov/electricity/gridmonitor/"
+  - type: article
+    title: "The ERA5 global reanalysis"
+    authors:
+      - family-names: Hersbach
+        given-names: Hans
+      - name: "et al."
+    journal: "Quarterly Journal of the Royal Meteorological Society"
+    year: 2020
+    volume: 146
+    doi: "10.1002/qj.3803"
+  - type: data
+    title: "GeoNames cities15000"
+    authors:
+      - name: GeoNames
+    year: 2026
+    url: "https://download.geonames.org/export/dump/"
+  - type: article
+    title: "Estimating regression models with unknown break-points"
+    authors:
+      - family-names: Muggeo
+        given-names: Vito M. R.
+    journal: "Statistics in Medicine"
+    year: 2003
+    volume: 22
+    doi: "10.1002/sim.1545"
+  - type: article
+    title: "Regression quantiles"
+    authors:
+      - family-names: Koenker
+        given-names: Roger
+      - family-names: Bassett
+        given-names: Gilbert
+    journal: "Econometrica"
+    year: 1978
+    volume: 46

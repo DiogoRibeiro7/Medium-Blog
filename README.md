@@ -17,7 +17,7 @@ Recent articles link to their folder at a pinned commit or tag, so their figures
 - Merge pull requests with a merge commit, not a squash or a rebase, so the commit an article pins stays in the history of `main`.
 - Do not rewrite the history of `main` or rename a folder an article links to. Older folders keep their original names, spaces included, for this reason. If a folder has to move, leave a README in its place that says where it went, as [`portugal-housing-generations/`](portugal-housing-generations/) does.
 
-Some older folders still hold an `article.md`. It is a short notice pointing to the private repository, not the manuscript; [`scripts/check_public_editorial.py`](scripts/check_public_editorial.py) fails the build if a full manuscript is committed here. The move of the manuscripts is recorded in [EDITORIAL_MIGRATION.md](EDITORIAL_MIGRATION.md).
+Some older folders still hold an `article.md`. It is a short notice pointing to the private repository, not the manuscript; [`scripts/check_public_editorial.py`](scripts/check_public_editorial.py) fails the build if a full manuscript is committed here.
 
 ## What a project folder contains
 
@@ -59,9 +59,26 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-298 top-level folders: 80 belong to 25 series, 124 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 37 not yet sorted.
+327 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
+
+#### Generative Modelling Beyond Neural Networks
+
+Lifted Gaussian transport, kernel methods and independent generative modelling experiments.
+
+- [`lgt-foundations/`](lgt-foundations/) — Lifted Gaussian Transport: mathematical foundations
+- [`lgt-time-series/`](lgt-time-series/) — Lifted Gaussian Transport for multivariate time series
+- [`lgt-change-point/`](lgt-change-point/) — Detecting change through the geometry of distributions
+- [`lgt-tabular/`](lgt-tabular/) — Synthetic tabular data without deep learning
+- [`lgt-conditional-forecasting/`](lgt-conditional-forecasting/) — Conditional lifted Gaussian transport for probabilistic forecasting
+- [`lgt-financial-risk/`](lgt-financial-risk/) — Financial risk scenarios with lifted Gaussian transport
+- [`lgt-bayesian-posterior/`](lgt-bayesian-posterior/) — Reusable Bayesian posterior samplers with lifted Gaussian transport
+- [`lgt-pde-solutions/`](lgt-pde-solutions/) — Generative modelling of PDE solutions: can statistical transport respect physics?
+- [`lgt-anomaly-detection/`](lgt-anomaly-detection/) — Anomaly detection through lifted Gaussian geometry
+- [`lgt-regularisation/`](lgt-regularisation/) — Generalisation or memorisation? Regularisation in lifted Gaussian transport
+- [`lgt-representation-geometry/`](lgt-representation-geometry/) — Beyond fixed kernels: adaptive representation geometry and lifting-ratio optimisation
+- [`lgt-comparative-assessment/`](lgt-comparative-assessment/) — Lifted Gaussian transport: comparative empirical assessment
 
 #### Causal Inference in Statistics
 
@@ -166,6 +183,14 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`wind-solar-droughts/`](wind-solar-droughts/) — Wind and solar droughts in Europe and the contiguous US, 1980–2019
 - [`wind-farm-ageing/`](wind-farm-ageing/) — Wind-farm ageing in Denmark and the United States: mixed-effects models
 - [`fossil-plant-closures/`](fossil-plant-closures/) — Coal and gas plant closures in the United States and Germany: survival analysis with left truncation
+- [`merit-order-effect/`](merit-order-effect/) — The merit-order effect of wind and solar in Germany and ERCOT: instrumental variables with weather
+- [`wind-auctions-winners-curse/`](wind-auctions-winners-curse/) — The winner's curse in wind auctions: order statistics on German tenders, US offshore leases and New York contracts
+- [`battery-predict-then-optimise/`](battery-predict-then-optimise/) — Predict, then optimise: a battery on the day-ahead market in Germany and ERCOT
+- [`wind-solar-elcc/`](wind-solar-elcc/) — Capacity credit of wind and solar by Monte Carlo reliability: Great Britain and ERCOT
+- [`queue-competing-risks/`](queue-competing-risks/) — Competing risks from application to operation: US interconnection queues and the British planning pipeline
+- [`outage-extreme-days/`](outage-extreme-days/) — Major event days under extreme value theory: US outage records and European reliability statistics
+- [`peak-demand-temperature/`](peak-demand-temperature/) — Segmented and quantile regression of daily peak electricity demand on temperature
+- [`dynamic-pricing-london/`](dynamic-pricing-london/) — Difference in differences on a dynamic-pricing trial: Low Carbon London, 2013
 
 ### Series: economics and economic history
 
@@ -306,6 +331,7 @@ Standalone 'X is not Y' guides, each with a simulation study.
 
 Method studies on public and simulated data.
 
+- [`agent-equivalence-tests/`](agent-equivalence-tests/) — Equivalence testing for AI agent comparisons: thirty agent designs and their simplest baselines, reanalysed
 - [`agent-eval-runs/`](agent-eval-runs/) — How many runs does an agent comparison need?
 - [`agent-size-evaluation/`](agent-size-evaluation/) — Evaluating over-engineering in LLM coding agents
 - [`agreement-regimes/`](agreement-regimes/) — The p95 rule after a change of regime, and forward in time
@@ -317,6 +343,7 @@ Method studies on public and simulated data.
 - [`edge-of-stability/`](edge-of-stability/) — Gradient descent at the edge of stability
 - [`hansard-classifier-drift/`](hansard-classifier-drift/) — Classifier drift in Hansard
 - [`hmc-bayesian-pinns/`](hmc-bayesian-pinns/) — HMC and the geometry of Bayesian inverse PDEs
+- [`knowledge-injection-sizing/`](knowledge-injection-sizing/) — Retrieval-augmented generation vs continued pretraining: sizing knowledge capacity and compute for 100 TB of PDFs
 - [`large-data-short-history/`](large-data-short-history/) — Selection, dependence, historical coverage and measurement
 - [`llm-spending-centre/`](llm-spending-centre/) — The centre of a language model: secondary-data analysis
 - [`mc-dropout-posterior/`](mc-dropout-posterior/) — Testing MC dropout as a posterior
@@ -327,11 +354,13 @@ Method studies on public and simulated data.
 - [`pinn-crossover-dimension/`](pinn-crossover-dimension/) — PINNs against classical ground-state solvers, one to eight dimensions
 - [`post-cutoff-forecasting/`](post-cutoff-forecasting/) — Forecasting after the cutoff
 - [`prescribing-individuals/`](prescribing-individuals/) — Prescribing for a patient, not an age group
+- [`retrieval-stage-eval/`](retrieval-stage-eval/) — Retrieval measured on its own: BM25, dense, hybrid and reranked retrieval on five BEIR test sets
 - [`second-count-prediction/`](second-count-prediction/) — Does the agreement of two counts predict the smallest loss they can catch?
 - [`statistical-evidence-and-decisions/`](statistical-evidence-and-decisions/) — Statistical evidence and decisions
 - [`synthetic-data-evaluation/`](synthetic-data-evaluation/) — Evaluating synthetic tabular data: fidelity, utility, privacy and valid inference
 - [`tenure-by-age-at-hire/`](tenure-by-age-at-hire/) — How long new hires stay, by age at hire
 - [`verifier-is-not-intelligence/`](verifier-is-not-intelligence/) — A verifier is not an intelligence
+- [`wild-bootstrap-few-treated/`](wild-bootstrap-few-treated/) — The wild cluster bootstrap with few treated countries: placebo reforms on fifty years of Penn World Table data
 
 #### Operations and Decisions
 
@@ -378,6 +407,7 @@ Prices, labour, taxes, growth and elections.
 
 - [`civility-and-political-change/`](civility-and-political-change/) — When Power Calls for Civility
 - [`electoral-fatigue-analysis/`](electoral-fatigue-analysis/) — The Cost of Governing: Is Electoral Defeat a Mathematical Inevitability?
+- [`engel-curves-basic-needs/`](engel-curves-basic-needs/) — Engel curves for basic needs in the EU: food, housing and the poorest fifth's budget, 1988–2020
 - [`eu-okun-law/`](eu-okun-law/) — Okun's law revisited: an EU-27 empirical study
 - [`europe-pay-ratchet/`](europe-pay-ratchet/) — Asymmetric responses of pay to unemployment in twelve EU countries, 1970-2025
 - [`felt-inflation/`](felt-inflation/) — Frequent purchases, official inflation and perceived prices
@@ -401,6 +431,7 @@ Prices, labour, taxes, growth and elections.
 - [`portugal-iva-zero/`](portugal-iva-zero/) — Pass-through of Portugal's zero VAT on 46 food products (IVA Zero) in official prices
 - [`portugal-labour-share/`](portugal-labour-share/) — Portugal's labour share under eighteen definitions
 - [`portugal-labour-share-industries/`](portugal-labour-share-industries/) — Portugal's labour share by industry, 1995–2024
+- [`portugal-low-wage-trap/`](portugal-low-wage-trap/) — The low-wage trap: Portugal's incomplete convergence
 - [`portugal-quality-of-life/`](portugal-quality-of-life/) — Portugal against 29 European countries, beyond GDP per head
 - [`portugal-realtime-output-gap/`](portugal-realtime-output-gap/) — Real-Time Output Gaps and Fiscal Rules: Portugal and the EU, 2011–2022
 - [`social-contract-break-dates/`](social-contract-break-dates/) — Dating the end of the postwar social contract: trend breaks in American, British and European data
@@ -454,6 +485,7 @@ Add these folders to `projects.yml`.
 - [`ambulance-tour-length/`](ambulance-tour-length/) — Tour length and the hours that size an ambulance roster
 - [`auction-entry-boem/`](auction-entry-boem/) — One more bidder or a higher minimum bid: BOEM's Gulf lease sales, 2013–2026
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
+- [`changepoint-penalty-tcpd/`](changepoint-penalty-tcpd/) — Penalty selection for change-point detection: PELT and binary segmentation on the Turing Change Point Dataset
 - [`debt-limit-who-pays/`](debt-limit-who-pays/) — Who pays when debt reaches its limit
 - [`decoding-loops/`](decoding-loops/) — Repetition loops in eight open language models: model size against the decoding rule
 - [`eu-funds-absorption/`](eu-funds-absorption/) — EU funds: the fiscal rules or the capacity to spend
@@ -463,6 +495,7 @@ Add these folders to `projects.yml`.
 - [`glmm-laplace-vs-quadrature/`](glmm-laplace-vs-quadrature/) — Numerical integration for logistic mixed models: Laplace against adaptive Gauss–Hermite quadrature
 - [`golden-rule-fixed-baseline/`](golden-rule-fixed-baseline/) — A golden rule for public investment with a fixed baseline, EU27, 1995-2025
 - [`growth-finite-world/`](growth-finite-world/) — Corporate growth on a finite planet: valuation, earnings and energy, 1871–2024
+- [`heat-cold-accounting-boundaries/`](heat-cold-accounting-boundaries/) — Heat and cold deaths under warming: a specification curve over accounting boundaries
 - [`house-techno-origins/`](house-techno-origins/) — House and techno: the cities, the machines and who earns now
 - [`letter-loops/`](letter-loops/) — Greedy letter chains in 36 languages: where "follow the likeliest next letter" ends, and why
 - [`loneliness-gdp-interpretation/`](loneliness-gdp-interpretation/) — Loneliness, GDP and the limits of interpretation
@@ -470,6 +503,7 @@ Add these folders to `projects.yml`.
 - [`oecd-health-austerity/`](oecd-health-austerity/) — OECD health spending cuts and mortality: an event study
 - [`oecd-health-spending-outcomes/`](oecd-health-spending-outcomes/) — OECD health spending and outcomes
 - [`org-chart-blind-tester/`](org-chart-blind-tester/) — Blind testers, anchored testers and testers from another model family
+- [`pay-gap-decomposition/`](pay-gap-decomposition/) — The productivity-pay gap, decomposed: United States 1973–2025, Europe 2000–2025, a broad panel and China
 - [`pca-monitoring-pumps/`](pca-monitoring-pumps/) — Principal components, and PCA monitoring of pumps across an operating envelope
 - [`portugal-procurement-thresholds/`](portugal-procurement-thresholds/) — Portuguese direct awards: thresholds, repeat suppliers and what a bid is worth
 - [`preferential-attachment-citations/`](preferential-attachment-citations/) — Measuring the Barabási–Albert attachment rule on arXiv citations
@@ -503,7 +537,7 @@ A folder missing from `projects.yml` is not an error: the list shows it under "N
 
 ## Older material
 
-The folders in the historical archive, and the notebooks and images at the top level, hold the code behind older articles. They stay at their original paths because published articles link to them, and they are not guaranteed to run unchanged with current libraries. [docs/REPOSITORY_ARCHITECTURE.md](docs/REPOSITORY_ARCHITECTURE.md) sets out how a folder is classified, and [REPOSITORY_ROADMAP.md](REPOSITORY_ROADMAP.md) the plan for auditing the older folders.
+The folders in the historical archive, and the notebooks and images at the top level, hold the code behind older articles. They stay at their original paths because published articles link to them, and they are not guaranteed to run unchanged with current libraries. [Repository architecture and maintenance](docs/REPOSITORY_ARCHITECTURE.md) describes the classification and audit policy.
 
 The `verify_*.py` scripts at the top level audit the published results of the twenty-part causal inference series in [`causal_inference_statistics/`](causal_inference_statistics/).
 

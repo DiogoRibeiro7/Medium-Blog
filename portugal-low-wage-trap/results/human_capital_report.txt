@@ -1,0 +1,119 @@
+HUMAN CAPITAL, OCCUPATIONS AND EMIGRATION — DESCRIPTIVE EVIDENCE
+Eurostat LFS and migration; WDI population (2026-11-11).
+NA = missing; a pipe-separated suffix in brackets retains source flags.
+
+1. Education attainment (% resident age group) and unemployment (% labour force, age 25–64)
+geo year tertiary_Y25-64 tertiary_Y25-34 tertiary_Y55-64 low_Y25-64 unemployment_tertiary unemployment_low unemployment_tertiary_minus_low_pp
+PT 2000 8.80 12.80 4.70 80.80 2.40 3.40 -1.00
+PT 2007 13.60 21.40 7.40 72.70 6.50 8.00 -1.50
+PT 2011 17.20[b] 27.60[b] 10.90[b] 65.40[b] 7.80[b] 13.30[b] -5.50[b]
+PT 2013 19.30 30.00 11.50 60.20 11.40 17.10 -5.70
+PT 2019 26.40 38.00 15.00 47.70 4.70 6.40 -1.70
+PT 2024 31.40 43.20 18.30 38.50 4.00 6.70 -2.70
+PL 2000 11.40[b] 14.30[b] 9.80[b] 20.20[b] 4.90[b] 21.40[b] -16.50[b]
+PL 2007 18.70 30.00 12.30 13.70 3.80 15.50 -11.70
+PL 2011 23.30 39.00 12.80 11.10 4.40 16.80 -12.40
+PL 2013 25.80 41.80 13.20 9.90 5.00 19.30 -14.30
+PL 2019 32.40[b] 44.60[b] 15.90[b] 7.30[b] 1.80[b] 8.10[b] -6.30[b]
+PL 2024 39.50 45.70 21.80 5.20 1.30 8.10 -6.80
+CZ 2000 11.50 11.70 9.60 13.90 2.60 19.70 -17.10
+CZ 2007 13.70 15.50 10.70 9.50 1.50 19.10 -17.60
+CZ 2011 18.20[b] 25.10[b] 12.10[b] 7.70[b] 2.60[b] 21.50[b] -18.90[b]
+CZ 2013 20.50 29.20 14.00 7.20 2.50 23.40 -20.90
+CZ 2019 24.20 32.60 17.70 6.20 1.00 10.20 -9.20
+CZ 2024 27.50 33.50 19.10 5.70 1.30 10.30 -9.00
+ES 2000 22.70 33.90 9.80 61.40 9.10 13.80 -4.70
+ES 2007 29.30 40.00 15.90 49.40 4.80 9.00 -4.20
+ES 2011 31.90 40.30 18.60 46.00 11.50 26.20 -14.70
+ES 2013 33.70 41.10 20.20 44.50 14.90 32.70 -17.80
+ES 2019 38.60 46.50 26.70 38.70 8.10 18.90 -10.80
+ES 2024 42.00 52.60 31.40 35.10 6.30[d] 15.60[d] -9.30[d]
+DE 2000 23.80 22.40 20.50 18.70 4.30 13.80 -9.50
+DE 2007 24.30 22.60 23.10 15.60 3.80 18.00 -14.20
+DE 2011 27.70 27.60 26.20 13.40 2.40[b] 13.80[b] -11.40[b]
+DE 2013 28.60 29.90 26.60 13.30 2.40 12.30 -9.90
+DE 2019 29.90 33.30 26.90 13.40 1.80 7.70 -5.90
+DE 2024 33.60 39.10 28.50 16.30 2.60 6.50 -3.90
+EU27_2020 2000 NA NA NA NA NA NA NA
+EU27_2020 2007 22.40 28.90 16.50 29.70 3.90 9.60 -5.70
+EU27_2020 2011 25.40 33.10 18.50 27.00 5.30 15.20 -9.90
+EU27_2020 2013 27.10 35.20 19.50 25.30 6.40 18.80 -12.40
+EU27_2020 2019 31.70 39.60 22.60 21.50 4.00 12.40 -8.40
+EU27_2020 2024 35.90 43.90 25.70 19.60 3.50 10.60 -7.10
+
+2. Employment ages 20–64: tertiary attainment and ISCO 1–3 occupation shares (%)
+geo year employed_tertiary_share isco1_3_share_all_employed isco1_3_share_tertiary_employed outside_isco1_3_share_tertiary_employed
+PT 2011 19.91[b] 30.36[b] 87.74[b] 12.26[b]
+PT 2013 22.54 33.93 87.24 12.76
+PT 2019 29.28 37.60 84.45 15.55
+PT 2024 34.59 40.95 83.48 16.52
+PL 2011 28.29 34.35[b] 80.28[b] 19.72[b]
+PL 2013 31.19 36.03 79.55 20.45
+PL 2019 37.04[b] 40.49[b] 79.80[b] 20.20[b]
+PL 2024 43.29 44.56 77.99 22.01
+CZ 2011 19.63[b] 36.66[b] 87.34[b] 12.66[b]
+CZ 2013 22.18 37.74 86.22 13.78
+CZ 2019 24.48 37.63 84.45 15.55
+CZ 2024 27.67 42.18 86.65 13.35
+ES 2011 38.56 32.25[b] 64.44[b] 35.56[b]
+ES 2013 41.43 33.19 64.13 35.87
+ES 2019 44.14 33.81 62.85 37.15
+ES 2024 47.19[d] 36.38[d] 64.61[d] 35.39[d]
+DE 2011 29.29[b] 43.46[b] 86.08[b] 13.92[b]
+DE 2013 30.03 43.71 81.45 18.55
+DE 2019 30.85 46.82 81.36 18.64
+DE 2024 34.27 48.02 79.68 20.32
+EU27_2020 2011 29.18 38.64[b] 79.57[b] 20.43[b]
+EU27_2020 2013 31.13 39.44 78.17 21.83
+EU27_2020 2019 35.15 41.68 77.40 22.60
+EU27_2020 2024 39.28 44.57 77.56 22.44
+
+3. Emigration counts and rates per 1,000 total residents
+geo year emigration_national_count emigration_all_count emigration_national_per_1000_residents emigration_all_per_1000_residents emigration_national_age20_34_count emigration_national_age20_34_per_1000_residents
+PT 2007 NA 7890.00 NA 0.75 NA NA
+PT 2011 41443.00 43998.00 3.93 4.17 NA NA
+PT 2013 50835.00[e] 53786.00 4.86[e] 5.14 NA NA
+PT 2019 27469.00 28219.00 2.67 2.74 NA NA
+PT 2024 90052.00 188871.00 8.42 17.66 NA NA
+PL 2007 35301.00 35480.00 0.93 0.93 16743.00 0.44
+PL 2011 214758.00 265798.00 5.64 6.98 NA NA
+PL 2013 226969.00 276446.00 5.97 7.27 83362.00[p] 2.19[p]
+PL 2019 136647.00[ep] 180594.00[ep] 3.60[ep] 4.76[ep] 41012.00[ep] 1.08[ep]
+PL 2024 125667.00[e] 205869.00[e] 3.44[e] 5.63[e] NA NA
+CZ 2007 2076.00 20500.00 0.20 1.99 854.00 0.08
+CZ 2011 15321.00 55910.00[b] 1.46 5.33[b] NA NA
+CZ 2013 9267.00[b] 25894.00[b] 0.88[b] 2.46[b] NA NA
+CZ 2019 5742.00 77798.00 0.54 7.29 NA NA
+CZ 2024 4213.00 88379.00 0.39 8.10 NA NA
+ES 2007 28091.00 227065.00 0.62 5.02 11295.00 0.25
+ES 2011 55473.00 409034.00 1.19 8.75 18498.00 0.40
+ES 2013 73329.00 532303.00 1.57 11.42 23484.00 0.50
+ES 2019 76092.00 296248.00 1.61 6.29 25484.00 0.54
+ES 2024 137719.00 662294.00 2.82 13.56 38819.00 0.79
+DE 2007 161105.00 636854.00 1.96 7.74 NA NA
+DE 2011 112049.00 249045.00 1.40 3.10 NA NA
+DE 2013 104245.00 259328.00 1.29 3.22 NA NA
+DE 2019 143741.00[e] 496613.00[e] 1.73[e] 5.98[e] 52008.00[e] 0.63[e]
+DE 2024 151286.00[e] 584230.00[e] 1.81[e] 7.00[e] 50164.00[e] 0.60[e]
+EU27_2020 2007 NA NA NA NA NA NA
+EU27_2020 2011 NA NA NA NA NA NA
+EU27_2020 2013 1298833.00[bep] 2444099.00[bep] NA[bep] NA[bep] NA NA
+EU27_2020 2019 1285255.00[ep] 2562378.00[ep] NA[ep] NA[ep] NA NA
+EU27_2020 2024 1348337.00[ep] 3321404.00[ep] NA[ep] NA[ep] NA NA
+
+4. Coverage (non-null / 25 years by geography)
+geo tertiary_25_64 occupation_tertiary national_emigration national_emigration_20_34
+PT 25 14 17 0
+PL 25 14 24 9
+CZ 25 14 24 4
+ES 25 14 21 20
+DE 25 14 23 11
+EU27_2020 23 14 12 0
+
+Education and employment surveys have statistical breaks.
+The occupational complement is not a measure of overqualification.
+Emigration identifies citizenship and age, not education, skills or destination.
+A missing age component invalidates the combined age 20–34 count.
+No age-specific emigration propensity, causal effect, or skilled-worker loss estimated.
+Sources: Eurostat edat_lfse_03, lfsa_egised, lfsa_urgaed, migr_emi1ctz;
+World Bank WDI population.

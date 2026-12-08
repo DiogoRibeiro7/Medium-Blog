@@ -16,6 +16,10 @@ on:
         description: 'Explicitly attempt official downloads (hosted routes returned 403)'
         type: boolean
         default: false
+      stage_publication:
+        description: 'Stage the offline publication package on a new review branch (main only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,6 +62,78 @@ jobs:
             manufactured-housing-credit-pricing/figures/denial-decomposition/*.png
           if-no-files-found: error
           retention-days: 30
+
+      - name: Reproduce illustrative credit-cost frontiers offline
+        run: python credit_cost_frontier.py --check --figures figures/credit-cost-frontier
+      - name: Upload credit-cost scenario evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufactured-housing-credit-cost-frontier
+          path: |
+            manufactured-housing-credit-pricing/credit-cost-frontier/results.json
+            manufactured-housing-credit-pricing/figures/credit-cost-frontier/*.png
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build and verify both publication layouts
+        run: |
+          python publication.py --source-commit "$GITHUB_SHA" --output "$RUNNER_TEMP/hmda-publication"
+          if [ -e publication-assets ]; then
+            python publication.py --verify --output publication-assets
+          fi
+      - name: Upload the complete offline publication package
+        uses: actions/upload-artifact@v4
+        with:
+          name: manufactured-housing-publication
+          path: ${{ runner.temp }}/hmda-publication/
+          if-no-files-found: error
+          retention-days: 30
+
+  stage-publication:
+    # Main-only, after offline verification; no PR job receives write access.
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.stage_publication == true)
+    needs: offline
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      TARGET_BRANCH: publication/manufactured-housing-assets-v1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: manufactured-housing-publication
+          path: ${{ runner.temp }}/hmda-publication
+      - name: Verify the exact package and stage a new review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=manufactured-housing-credit-pricing/publication-assets
+          python manufactured-housing-credit-pricing/publication.py \
+            --verify --source-commit "$GITHUB_SHA" --output "$RUNNER_TEMP/hmda-publication"
+          if [ -e "$target" ]; then
+            echo "Publication assets already committed; no staging required." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if git ls-remote --exit-code --heads origin "refs/heads/$TARGET_BRANCH" >/dev/null; then
+            echo "Review branch already exists: $TARGET_BRANCH; no overwrite." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          else
+            status=$?
+            test "$status" -eq 2
+          fi
+          mkdir "$target"
+          cp -R "$RUNNER_TEMP/hmda-publication/." "$target/"
+          git add -- "$target"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --stat
+          git commit -m "Archive manufactured housing publication figures"
+          git push origin "HEAD:refs/heads/$TARGET_BRANCH"
+          echo "Review branch: $TARGET_BRANCH" >> "$GITHUB_STEP_SUMMARY"
 
   pilot:
     # External access is blocked. Require an explicit attempt, not a

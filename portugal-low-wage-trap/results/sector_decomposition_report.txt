@@ -1,0 +1,217 @@
+HOURLY GVA GROWTH — WITHIN-SECTOR AND REALLOCATION ACCOUNTING
+Eurostat A–T sections; chain-linked volumes (2020); all-worker hours.
+Contributions are percentage points of reported total hourly GVA growth.
+Residual explicitly reconciles non-additive chain-linked sector volumes.
+
+geo start end method total_growth within reallocation residual
+PT 1995 2024 endpoint 29.72 7.91 18.99 2.82
+PT 1995 2024 annual 29.72 7.03 19.87 2.82
+PT 2000 2024 endpoint 21.89 6.97 13.62 1.30
+PT 2000 2024 annual 21.89 5.53 15.06 1.30
+PT 1995 2007 endpoint 16.53 9.17 4.58 2.77
+PT 1995 2007 annual 16.53 8.66 5.09 2.77
+PT 2007 2013 endpoint 10.54 6.78 3.67 0.09
+PT 2007 2013 annual 10.54 6.52 3.93 0.09
+PT 2013 2019 endpoint -0.59 -5.44 4.60 0.24
+PT 2013 2019 annual -0.59 -5.21 4.37 0.24
+PT 2019 2024 endpoint 1.31 -1.73 3.33 -0.29
+PT 2019 2024 annual 1.31 -1.97 3.56 -0.29
+PL 1995 2024 endpoint 159.81 134.74 16.96 8.10
+PL 1995 2024 annual 159.81 131.42 20.28 8.10
+PL 2000 2024 endpoint 100.66 84.94 9.44 6.28
+PL 2000 2024 annual 100.66 84.01 10.37 6.28
+PL 1995 2007 endpoint 63.31 49.62 8.75 4.95
+PL 1995 2007 annual 63.31 48.13 10.24 4.95
+PL 2007 2013 endpoint 18.60 15.52 2.26 0.83
+PL 2007 2013 annual 18.60 16.15 1.62 0.83
+PL 2013 2019 endpoint 21.20 18.16 2.50 0.54
+PL 2013 2019 annual 21.20 18.05 2.61 0.54
+PL 2019 2024 endpoint 10.67 9.75 0.60 0.32
+PL 2019 2024 annual 10.67 9.35 0.99 0.32
+CZ 1995 2024 endpoint 80.54 42.80 15.89 21.85
+CZ 1995 2024 annual 80.54 48.89 9.80 21.85
+CZ 2000 2024 endpoint 65.16 44.31 9.81 11.04
+CZ 2000 2024 annual 65.16 46.17 7.95 11.04
+CZ 1995 2007 endpoint 51.36 26.62 6.83 17.91
+CZ 1995 2007 annual 51.36 27.64 5.82 17.91
+CZ 2007 2013 endpoint 3.15 2.68 -0.75 1.22
+CZ 2007 2013 annual 3.15 2.43 -0.51 1.22
+CZ 2013 2019 endpoint 15.73 13.00 0.93 1.80
+CZ 2013 2019 annual 15.73 13.32 0.61 1.80
+CZ 2019 2024 endpoint -0.07 -1.79 2.11 -0.39
+CZ 2019 2024 annual -0.07 -1.79 2.10 -0.39
+ES 1995 2024 endpoint 17.66 -1.79 17.93 1.52
+ES 1995 2024 annual 17.66 3.67 12.47 1.52
+ES 2000 2024 endpoint 18.52 11.10 7.17 0.25
+ES 2000 2024 annual 18.52 11.15 7.12 0.25
+ES 1995 2007 endpoint 1.73 -10.30 10.71 1.33
+ES 1995 2007 annual 1.73 -7.26 7.66 1.33
+ES 2007 2013 endpoint 11.60 11.93 -0.48 0.15
+ES 2007 2013 annual 11.60 12.11 -0.66 0.15
+ES 2013 2019 endpoint 1.87 -0.91 2.42 0.35
+ES 2013 2019 annual 1.87 -0.89 2.40 0.35
+ES 2019 2024 endpoint 1.73 -0.16 2.21 -0.31
+ES 2019 2024 annual 1.73 -0.33 2.38 -0.31
+DE 1995 2024 endpoint 36.77 27.91 4.09 4.78
+DE 1995 2024 annual 36.77 28.47 3.53 4.78
+DE 2000 2024 endpoint 24.52 20.67 0.89 2.97
+DE 2000 2024 annual 24.52 20.56 0.99 2.97
+DE 1995 2007 endpoint 22.65 15.87 2.91 3.86
+DE 1995 2007 annual 22.65 15.97 2.81 3.86
+DE 2007 2013 endpoint 2.85 3.23 -0.88 0.50
+DE 2007 2013 annual 2.85 3.03 -0.68 0.50
+DE 2013 2019 endpoint 6.57 6.87 -0.59 0.29
+DE 2013 2019 annual 6.57 6.86 -0.58 0.29
+DE 2019 2024 endpoint 1.75 0.13 1.66 -0.05
+DE 2019 2024 annual 1.75 0.09 1.70 -0.05
+EU27_2020 1995 2024 endpoint 41.46 30.04 9.26 2.16
+EU27_2020 1995 2024 annual 41.46 30.23 9.07 2.16
+EU27_2020 2000 2024 endpoint 27.83 20.64 6.19 0.99
+EU27_2020 2000 2024 annual 27.83 20.57 6.27 0.99
+EU27_2020 1995 2007 endpoint 23.22 16.14 5.24 1.84
+EU27_2020 1995 2007 annual 23.22 16.18 5.20 1.84
+EU27_2020 2007 2013 endpoint 5.49 4.55 0.78 0.17
+EU27_2020 2007 2013 annual 5.49 4.45 0.87 0.17
+EU27_2020 2013 2019 endpoint 6.01 4.88 1.01 0.12
+EU27_2020 2013 2019 annual 6.01 4.89 1.00 0.12
+EU27_2020 2019 2024 endpoint 2.65 1.62 1.07 -0.03
+EU27_2020 2019 2024 annual 2.65 1.60 1.09 -0.03
+
+Sector contributions, 2000–2024, annual method
+geo sector within reallocation combined
+PT A 2.70 -2.84 -0.14
+PT B 0.07 -0.24 -0.17
+PT C 6.80 -5.69 1.12
+PT D 1.24 -0.49 0.75
+PT E -0.13 0.37 0.24
+PT F -0.04 -3.51 -3.55
+PT G 3.10 0.02 3.12
+PT H 0.01 2.04 2.06
+PT I -1.55 2.69 1.15
+PT J -1.25 4.57 3.32
+PT K 2.67 -0.18 2.48
+PT L -7.47 9.15 1.69
+PT M 0.24 2.84 3.08
+PT N -0.24 2.47 2.23
+PT O -0.04 -0.88 -0.92
+PT P -0.38 0.91 0.54
+PT Q -0.34 3.02 2.68
+PT R -0.06 0.72 0.67
+PT S 0.23 0.25 0.48
+PT T -0.07 -0.14 -0.21
+PL A 5.27 -4.66 0.61
+PL B -2.19 -1.35 -3.55
+PL C 27.06 -1.23 25.82
+PL D 0.20 -0.71 -0.51
+PL E 1.03 0.13 1.16
+PL F 2.77 1.35 4.11
+PL G 16.50 -3.78 12.72
+PL H 4.62 2.24 6.86
+PL I 0.89 0.36 1.25
+PL J 1.78 6.44 8.22
+PL K 4.32 1.75 6.07
+PL L 7.56 -2.18 5.38
+PL M 1.81 5.80 7.60
+PL N 4.34 0.79 5.13
+PL O 2.19 1.23 3.42
+PL P -0.03 1.64 1.61
+PL Q 5.90 1.38 7.28
+PL R 0.51 0.14 0.66
+PL S -0.46 0.94 0.49
+PL T -0.06 0.08 0.02
+CZ A 2.09 -1.56 0.53
+CZ B -0.01 -1.51 -1.52
+CZ C 29.27 -5.31 23.97
+CZ D -2.57 -0.30 -2.87
+CZ E -0.83 0.18 -0.66
+CZ F 0.78 -1.28 -0.50
+CZ G 10.58 -1.43 9.15
+CZ H 0.57 0.12 0.69
+CZ I -4.04 0.59 -3.45
+CZ J 5.08 4.23 9.31
+CZ K 4.06 -0.11 3.95
+CZ L -3.26 7.26 4.00
+CZ M 3.12 1.96 5.08
+CZ N 1.19 0.57 1.75
+CZ O 3.16 -2.18 0.98
+CZ P -1.72 3.37 1.65
+CZ Q -0.59 2.44 1.86
+CZ R 0.67 0.32 0.99
+CZ S -1.40 0.46 -0.94
+CZ T 0.02 0.16 0.17
+ES A 1.55 -1.65 -0.10
+ES B 0.26 -0.23 0.04
+ES C 5.83 -8.30 -2.46
+ES D -0.20 -0.29 -0.48
+ES E 0.00 0.41 0.41
+ES F 0.01 -4.39 -4.38
+ES G 4.22 -0.23 3.99
+ES H -0.20 0.47 0.27
+ES I -2.83 2.26 -0.58
+ES J 1.22 1.85 3.07
+ES K 1.59 -1.01 0.58
+ES L -0.40 7.67 7.28
+ES M 1.89 1.99 3.87
+ES N -0.82 2.84 2.02
+ES O 0.63 0.55 1.17
+ES P -0.53 1.08 0.55
+ES Q -1.04 3.03 1.99
+ES R -0.16 0.77 0.61
+ES S -0.08 0.62 0.54
+ES T 0.21 -0.33 -0.12
+DE A 0.49 -0.58 -0.09
+DE B 0.09 -0.23 -0.14
+DE C 9.36 -4.10 5.27
+DE D -1.08 -0.03 -1.11
+DE E 0.22 0.12 0.34
+DE F -1.44 -1.46 -2.90
+DE G 5.03 -2.21 2.82
+DE H 1.59 0.52 2.11
+DE I 0.09 -0.06 0.03
+DE J 2.58 1.57 4.15
+DE K -0.34 -1.45 -1.79
+DE L 4.31 0.49 4.80
+DE M -1.01 3.12 2.11
+DE N 0.09 1.59 1.67
+DE O 1.68 -0.53 1.15
+DE P -1.68 1.44 -0.24
+DE Q 0.80 2.99 3.79
+DE R -0.16 0.12 -0.04
+DE S -0.06 -0.31 -0.37
+DE T 0.01 -0.02 -0.01
+EU27_2020 A 1.47 -1.54 -0.06
+EU27_2020 B -0.06 -0.31 -0.38
+EU27_2020 C 9.38 -4.84 4.54
+EU27_2020 D -0.26 -0.39 -0.65
+EU27_2020 E -0.05 0.20 0.15
+EU27_2020 F -0.96 -0.08 -1.04
+EU27_2020 G 4.44 -0.93 3.51
+EU27_2020 H 1.04 0.27 1.32
+EU27_2020 I -0.60 0.90 0.30
+EU27_2020 J 2.71 2.34 5.05
+EU27_2020 K 1.20 -0.45 0.74
+EU27_2020 L 1.69 2.11 3.80
+EU27_2020 M 0.23 3.31 3.54
+EU27_2020 N -0.27 2.25 1.98
+EU27_2020 O 1.20 -0.45 0.75
+EU27_2020 P -0.67 0.81 0.14
+EU27_2020 Q 0.17 2.49 2.67
+EU27_2020 R 0.07 0.40 0.47
+EU27_2020 S -0.17 0.19 0.02
+EU27_2020 T 0.00 -0.02 -0.02
+
+Coverage and closure, 1995–2024
+geo complete_years max_abs_hours_error_pp max_abs_nominal_error_pp min_real_closure_pct max_real_closure_pct
+PT 30 0.0001 0.0004 99.76 103.09
+PL 30 0.0091 0.0002 99.65 107.64
+CZ 30 0.0000 0.0004 100.00 122.70
+ES 30 0.0000 0.0000 100.00 102.09
+DE 30 0.0000 0.0000 100.00 104.92
+EU27_2020 30 0.0000 0.0000 100.00 102.30
+
+Reallocation measures changes in industry shares of hours, not worker transitions.
+The symmetric midpoint is an identity; annual and endpoint allocations can differ.
+Real estate includes imputed rents; the contributions are not pure worker efficiency.
+Relative-price weights and the chain-link reference year influence sector allocations.
+No causal effect of wages or industry mix is identified.
+Source: Eurostat nama_10_a64 and nama_10_a64_e, pinned 2026-11-20 release.

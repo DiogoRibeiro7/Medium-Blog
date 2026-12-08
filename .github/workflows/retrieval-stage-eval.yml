@@ -1,0 +1,235 @@
+name: Reproduce retrieval-stage-eval
+
+# Pull requests and pushes to main run the light checks and rebuild the report and figures from the
+# committed per-query results. The full experiment (about 12 runner-hours, split into about 50 parallel
+# jobs) runs on demand from the Actions tab (workflow_dispatch) and compares its report with the
+# committed one.
+
+on:
+  pull_request:
+    paths:
+      - 'retrieval-stage-eval/**'
+      - 'data_sources/beir-benchmark-subsets.json'
+      - '.github/workflows/retrieval-stage-eval.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'retrieval-stage-eval/**'
+      - 'data_sources/beir-benchmark-subsets.json'
+      - '.github/workflows/retrieval-stage-eval.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retrieval-stage-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TORCH_VERSION: '2.15.0'
+  FULL: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      full: ${{ env.FULL }}
+      encode: ${{ steps.plan.outputs.encode }}
+      rerank: ${{ steps.plan.outputs.rerank }}
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: retrieval-stage-eval/requirements.txt
+      - name: Install the light dependencies
+        run: python -m pip install numpy==2.5.5 scipy==1.18.1 bm25s==0.3.17 PyStemmer==3.1.0 matplotlib==3.11.2 ruff==0.16.9
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Unit and pipeline tests
+        run: python -m unittest discover -s tests -v
+      - name: Plan the parallel jobs
+        id: plan
+        run: python stage.py plan >> "$GITHUB_OUTPUT"
+      - name: Rebuild the report and figures from the committed results
+        if: hashFiles('retrieval-stage-eval/results/fiqa.json') != ''
+        run: |
+          python report.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt"; then
+            echo "::error file=retrieval-stage-eval/output.txt::report.py output differs from the committed output.txt"
+            exit 1
+          fi
+          python figures.py
+          for f in fig1_ndcg_by_dataset fig2_ceiling fig3_paired_differences fig4_miss_overlap; do
+            test -s "publication_figures/$f.png"
+          done
+
+  encode:
+    needs: checks
+    if: needs.checks.outputs.full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJSON(needs.checks.outputs.encode) }}
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      TOKENIZERS_PARALLELISM: 'false'
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - &python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: retrieval-stage-eval/requirements.txt
+      - &zipcache
+        name: Cache the BEIR zip
+        uses: actions/cache@v4
+        with:
+          path: retrieval-stage-eval/data/${{ matrix.dataset }}.zip
+          key: beir-${{ matrix.dataset }}-${{ hashFiles('retrieval-stage-eval/config.json') }}
+      - &install
+        name: Install CPU PyTorch and the pinned dependencies
+        run: |
+          python -m pip install "torch==${TORCH_VERSION}" --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - &fetch
+        name: Fetch and check the dataset
+        run: python fetch.py --dataset ${{ matrix.dataset }}
+      - name: Encode one shard of the corpus
+        run: python stage.py encode --dataset ${{ matrix.dataset }} --encoder ${{ matrix.encoder }} --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emb-${{ matrix.dataset }}-${{ matrix.encoder }}-${{ matrix.shard }}
+          path: retrieval-stage-eval/work/emb-*
+          retention-days: 3
+
+  search:
+    needs: [checks, encode]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [scifact, nfcorpus, arguana, scidocs, fiqa]
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      TOKENIZERS_PARALLELISM: 'false'
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - *python
+      - *zipcache
+      - *install
+      - *fetch
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: emb-${{ matrix.dataset }}-*
+          path: retrieval-stage-eval/work
+          merge-multiple: true
+      - name: BM25, query embeddings, dense search and fusion
+        run: python stage.py search --dataset ${{ matrix.dataset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runs-${{ matrix.dataset }}
+          path: retrieval-stage-eval/work/runs-${{ matrix.dataset }}.json
+          retention-days: 3
+
+  rerank:
+    needs: [checks, search]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.checks.outputs.rerank) }}
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf
+      TOKENIZERS_PARALLELISM: 'false'
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - *python
+      - *zipcache
+      - *install
+      - *fetch
+      - uses: actions/download-artifact@v4
+        with:
+          name: runs-${{ matrix.dataset }}
+          path: retrieval-stage-eval/work
+      - name: Rerank one shard of the queries
+        run: python stage.py rerank --dataset ${{ matrix.dataset }} --shard ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rerank-${{ matrix.dataset }}-${{ matrix.shard }}
+          path: retrieval-stage-eval/work/rerank-*
+          retention-days: 3
+
+  score:
+    needs: [checks, rerank]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [scifact, nfcorpus, arguana, scidocs, fiqa]
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - *python
+      - *zipcache
+      - *install
+      - *fetch
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '{runs,rerank}-${{ matrix.dataset }}*'
+          path: retrieval-stage-eval/work
+          merge-multiple: true
+      - name: Score every query with every retriever
+        run: python stage.py score --dataset ${{ matrix.dataset }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.dataset }}
+          path: retrieval-stage-eval/results/${{ matrix.dataset }}.json
+
+  report:
+    needs: [checks, score]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: retrieval-stage-eval
+    steps:
+      - uses: actions/checkout@v4
+      - *python
+      - name: Install the light dependencies
+        run: python -m pip install numpy==2.5.5 scipy==1.18.1 bm25s==0.3.17 PyStemmer==3.1.0 matplotlib==3.11.2
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          path: retrieval-stage-eval/fresh
+          merge-multiple: true
+      - name: Report from the fresh results and compare with the committed ones
+        run: |
+          mkdir -p results && cp fresh/*.json results/
+          python report.py | tee "$RUNNER_TEMP/output.txt"
+          if [ -f output.txt ]; then diff -u output.txt "$RUNNER_TEMP/output.txt" || echo "::warning::fresh run differs from the committed output.txt"; fi

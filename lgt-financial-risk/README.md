@@ -1,0 +1,68 @@
+# Financial risk scenarios with lifted Gaussian transport
+
+Public research companion for Part 6 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the separate private `research-articles-medium` repository. The transport construction is inspired by Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. The risk benchmark and checkpoint comparison are independent of that paper.
+
+## Research question and scope
+
+Does the covariance term in the lifted Gaussian transport objective improve one-period portfolio tail-risk estimation over a matched means-only kernel flow? Does selecting the checkpoint by a joint VaR/ES score rather than a global energy discrepancy improve the estimates? Compare against historical simulation, a joint Gaussian and Gaussian/Student-t copulas with fitted Student margins. The two processes are fully synthetic iid loss vectors, not actual returns or time-varying volatility models. No investment recommendation or regulatory backtest is made.
+
+## Controlled design and exact risk reference
+
+Four loss coordinates in arbitrary units (positive = loss). The fixed portfolio loss is the dot product with weights (0.4, 0.3, 0.2, 0.1); these weights are an experimental definition, not an investment allocation recommendation. The two data-generating processes (DGPs) are:
+
+- **Student:** centred multivariate t with 4.5 degrees of freedom, standard deviations (1, 1.3, .8, 1.5), and correlation matrix with upper off-diagonal entries .55, .35, .25, .45, .30, .50 in row order. Its scatter is the covariance multiplied by (df-2)/df. This common-scale mixture has asymptotic upper and lower tail dependence.
+- **Stress mixture:** with probability .96, the centred Gaussian with the same covariance as the Student DGP; with probability .04, a multivariate t with df=3.5, mean (3.2, 4, 2.8, 4.8), standard deviations (1.5, 1.9, 1.2, 2.1), and equicorrelation .65. The mixture labels are not available to the fitted models. The stress component introduces asymmetric overall losses and common extremes. The independent sampling is not a persistent volatility regime.
+
+For both DGPs, a linear portfolio projection of each component has a known univariate Gaussian or Student-t law. We compute the population VaR at 95% and 99% by solving the mixture CDF with a scalar root finder (absolute root tolerance 1e-12). ES is the weighted sum of the component truncated first moments above that quantile divided by (1-alpha). For a standard t with degrees of freedom nu>1, the upper partial first moment above z is (nu+z^2)/(nu-1) times its density at z; the Gaussian counterpart is the standard normal density. Numerical integration tests verify both population references independently. This reference avoids treating a finite oracle sample as exact risk.
+
+Five independently seeded replications (11,23,37,51,79) for each process, separate random streams across processes/replications. Per replication: 1,200 independent training records, 1,200 independent validation records, 30,000 independent test records, and 20,000 independent oracle records. Each fitted model generates 20,000 scenarios. Column means and standard deviations are estimated from training only; all fits and energy scores use those standardised coordinates. Portfolio losses and risk metrics are computed after inverse standardisation. The test data do not fit or select models. The replication, rather than individual scenarios, is the unit of comparison.
+
+## Scenario generators
+
+- **Gaussian:** moment-matched joint Gaussian with a 1e-5 covariance ridge in standardised coordinates, also the source of the flows.
+- **Historical:** iid row resampling from the training records. Preserves their observed joint structure but does not extrapolate their support. It is not a private synthetic release.
+- **Gaussian copula / Student copula:** identical per-column Student-t margins fitted by constrained maximum likelihood (df in [2.05,80], bounded location and log scale). Dependence correlation estimated using sin(pi*Kendall tau/2) and stabilised by flooring eigenvalues at 1e-5 and normalising the diagonal. The Gaussian and t copulas use this same estimated matrix and fitted margins. The t copula selects df in {3,4.5,6,10,20,40} by validation copula log density with the fitted margins; independent final samples use a common normal RNG stream across the two copulas. Symmetric margins and elliptical dependence are misspecified for the stress mixture. The Gaussian copula has no asymptotic upper tail dependence for nondegenerate correlations even with heavy-tailed margins; the t copula does.
+- **Mean-only / LGT-energy:** matched RBF/Nyström transport with 48 landmarks refreshed uniformly from training each attempted step, 1e-9 Gram stabiliser and 1e-4 feature covariance ridge. Five bandwidth stages from the median training pairwise distance to 0.20 times that value, six attempted steps per stage; backtracking accepts local finite-feature objective descent within tolerance. The mean-only ablation omits the Bures covariance term. Landmarks change, so the descent check is not monotonicity of a fixed global objective. Each method uses a shared 600-particle fitting cloud, 4,096 independent probe particles and paired final Gaussian source draws. Energy-selected checkpoint minimises validation energy on the first 600 probe and validation records, evaluated at zero steps and the five stage boundaries. A checkpoint counts accepted steps. The fitted fields are stored and applied to fresh 20,000-particle samples.
+- **LGT-tail:** uses the *same* full LGT fitted fields and candidate checkpoints, but selects by the mean of the joint upper-tail VaR/ES scores at 95% and 99%, calculated on all 1,200 validation losses using risk estimates from the full 4,096-member probe. For loss y, quantile q and positive ES e>=q, the upper-tail FZ0 score is (q + max(y-q,0)/(1-alpha))/e + log(e) - 1. Its population expectation is minimised at the true quantile and ES for continuous integrable losses with positive upper-tail ES. This is a risk-specific *selection* rule, not a change to the transport loss, kernel or fields. Comparing energy-selected versus tail-selected LGT isolates the selection criterion, although they use different probe/validation sample sizes appropriate to the respective metrics.
+- **Oracle:** draws fresh scenarios from the true DGP, a finite-sample reference and not a fitted competitor.
+
+The candidate grids are fixed but do not imply individually optimal tuning or matched compute. This is an exploratory benchmark, not a preregistered study. No GARCH comparison is claimed: the DGPs are iid and contain no conditional volatility dynamics. Historical returns, GARCH, filtered historical simulation, multi-period drawdowns, more flexible asymmetric copulas and stronger neural baselines require additional work.
+
+## Evaluation and evidence
+
+All quantities are computed in `experiment.py` and recorded in `results.csv` (80 model/seed/process rows) and `output.txt`.
+
+- Energy: empirical energy V-statistic on the first 600 generated and held-out records, divided by sqrt(4). This measures overall distributional fidelity, not specifically the tails.
+- Portfolio VaR and ES at 95% and 99%: empirical inverse CDF and quantile-integral ES of the generated losses (including fractional tail mass if necessary). Errors are signed relative to the population references; absolute relative errors can be computed per seed, avoiding cancellation when averaging signed errors. Both risk levels use 20,000 generated scenarios, but their uncertainty also depends on the much smaller training sample.
+- Held-out exceedance frequency: fraction of 30,000 test losses strictly above the generated VaR. Compare to 5% or 1%, not to zero. This is an iid coverage diagnostic for a fixed fitted quantile, not a temporal VaR independence test or regulatory validation. Test joint FZ0 scores measure VaR and ES jointly at each level.
+- Joint95: fraction of generated records exceeding the training 95th percentiles in both of the first two loss coordinates; its absolute error compares to the held-out frequency using those same thresholds. This is one finite-threshold joint event, not an estimator of asymptotic tail dependence.
+
+## Main findings
+
+The population 99% VaR/ES are 2.23358/3.02152 (Student) and 4.21198/5.11164 (stress mixture). The Student copula performs strongly on the Student DGP (mean absolute 99% ES relative error 3.50% versus 11.15% for energy-selected LGT and 8.25% for tail-selected LGT). Historical simulation has mean signed ES99 error +0.20% there but mean absolute error 6.98%, demonstrating cancellation across replications.
+
+On the stress mixture, mean energy is 0.0043 for LGT-energy, 0.0046 for mean-only and 0.0063 for historical simulation. Nevertheless, LGT-energy underestimates ES99 in all five replications (mean signed error -12.79%), as does the tail-selected version (-12.31%). Mean-only underestimates by 34.01%; joint Gaussian by 37.45%; Student copula by 28.16%. Historical simulation's mean signed ES99 error is +4.78%, with a mean absolute error of 9.58%. It is closer than LGT on ES99 by this latter measure. Tail-selected LGT reduces mean absolute VaR99 error from 3.22% to 2.51% but only modestly improves mean absolute ES99 error; it does not eliminate the far-tail deficit. Its mean held-out 99% exceedance frequency is 1.10% (LGT-energy 1.15%), illustrating that near-nominal VaR coverage does not guarantee accurate ES. These are descriptive five-seed comparisons, not significant or general rankings.
+
+The lower global energy discrepancy and residual ES bias are the main result. A flow can improve ordinary joint fidelity while still underrepresenting the largest losses, particularly because RBF forces decay at distant locations and the source is Gaussian. This is a plausible explanation, not a proof of the observed bias. The finite target sample, source and regularisation are all possible contributors. Selecting a checkpoint by a tail score is not a guarantee of correct tail extrapolation. Stronger heavy-tailed sources, asymmetric models and separate EVT tail modelling remain research questions.
+
+No real financial data, credentials, data contracts, GARCH dynamics or multi-period path risk are used in this synthetic phase. No performance guarantee, timing comparison, real-market, privacy or investment claim is made. Real historical returns need a separate source registry and analytical catalogue check, appropriately defined loss units, point-in-time adjustment and missing-data policies, and rolling-origin evaluation.
+
+## Reproduction
+
+Python 3.13 (local run 3.13.5); pinned dependencies in `requirements.txt`.
+
+```bash
+python -m pip install -r requirements.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m unittest discover -s tests -v
+cp results.csv expected.csv
+python experiment.py > reproduced.txt
+python verify_results.py expected.csv results.csv
+```
+
+On PowerShell set `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THREADS = '1'`, and `$env:MKL_NUM_THREADS = '1'`. The CI workflow regenerates all three original figures and compares 80 rows with exact identifiers and selection settings and numeric tolerance 5e-6. No external data or credentials are required.
+
+- `experiment.py`: DGPs, analytic risk references, scenario generators, checkpoint selection, risk diagnostics and plots.
+- `tests/test_experiment.py`: eight numerical tests of fractional empirical ES, both population risk references, joint scoring, Student covariance, copula margins/rank correlation, Bures identities and local descent.
+- `verify_results.py`, `results.csv`, `output.txt`: reference evidence and verification.
+- `figures/fidelity-tail-risk.png`, `figures/tail-calibration.png`, `figures/loss-survival.png`: original figures.

@@ -1,0 +1,1079 @@
+{
+  "schema_version": 1,
+  "dataset": "wind-solar-elcc-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": null,
+  "record": [
+    "external/reading-era5-country-energy-1979-2019/metadata.yaml",
+    "external/pnnl-tgw-wind-solar-plant-profiles/metadata.yaml",
+    "external/ercot-public-reports/metadata.yaml",
+    "external/open-meteo-era5-archive/metadata.yaml"
+  ],
+  "folder": "wind-solar-elcc",
+  "target": "wind-solar-elcc/.cache",
+  "retrieved": "2026-12-06",
+  "note": "The Reading and PNNL archives are the files of wind-solar-droughts (Part 1) and the ERCOT native load and the 2015-2025 Open-Meteo files are the files of merit-order-effect (Part 4), with the same URLs, sizes and SHA-256; fetch.py reads them from those folders' caches when the pins agree. The 1980-2014 Open-Meteo files (2 m temperature at three Texas load cells) are new to this study. commit is null until the registry pull request that adds this consumer is merged.",
+  "consumers": [
+    "wind-solar-elcc/fetch.py"
+  ],
+  "files": [
+    {
+      "path": "reading_ERA5_energy_hourly.zip",
+      "url": "https://researchdata.reading.ac.uk/272/1/ERA5_energy_hourly.zip",
+      "bytes": 573085772,
+      "sha256": "dc4732fd79d127f3b7511e0239b6d96adabf42ebb16a7bd6ffa361d3f381dbdf",
+      "source": "Bloomfield, H., Brayshaw, D. and Charlton-Perez, A. (2020). ERA5 derived time series of European country-aggregate electricity demand, wind power generation and solar power generation: hourly data from 1979-2019. University of Reading. doi:10.17864/1947.272"
+    },
+    {
+      "path": "pnnl_tgw-gen-historical_v1.2.0.zip",
+      "url": "https://zenodo.org/api/records/16414713/files/tgw-gen-historical.zip/content",
+      "bytes": 3103649963,
+      "sha256": "14057df192ead2fc8b07a4a62108ce1d79889b9a3716ea8dee7b7abb9a3291cf",
+      "source": "Pacific Northwest National Laboratory. Hourly wind and solar generation profiles for every EIA 2020 plant in the CONUS, version 1.2.0, Zenodo record 16414713, doi:10.5281/zenodo.16414713, CC0 1.0. Described in Campbell, Bracken, Underwood and Voisin (2024), Scientific Data 11, doi:10.1038/s41597-024-03894-w"
+    },
+    {
+      "path": "ercot_native_load_2015.xls",
+      "url": "https://www.ercot.com/files/docs/2016/01/07/native_load_2015.xls",
+      "bytes": 1799680,
+      "sha256": "d1ceb649236e02bc7ca08a3934c1a5f39bfc1df9c007e4d5288038e753d4dcc3",
+      "source": "ERCOT, hourly native load by weather zone, 2015"
+    },
+    {
+      "path": "om_tx_dfw_2015.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278754,
+      "sha256": "6e245e87ce5d5f5c19acbd07fef52370a9c9eb219beb321d4f2a8fbf0ca2a366",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2015 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2015.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278744,
+      "sha256": "9e60aabcc49821046bd0af44351dccab9fb5ab78bc7e5dd656c3109d18061c7a",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2015 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2015.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2015-01-01&end_date=2015-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278571,
+      "sha256": "bef0f3c3f80c6b67b25e6276b455bffa45a64b0f9f7f0cd7227ec212a6525d71",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2015 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2016.zip",
+      "url": "https://www.ercot.com/files/docs/2017/01/10/native_Load_2016.zip",
+      "bytes": 1122112,
+      "sha256": "419bfd7ddb8a496273febab70e8958c0e6c51fbd638cc300e109d4e9c470d5e3",
+      "source": "ERCOT, hourly native load by weather zone, 2016"
+    },
+    {
+      "path": "om_tx_dfw_2016.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280056,
+      "sha256": "7b8e4c1e5b50a36920fa5809e6e5f4b62f018890a9a48228858c708f365486c3",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2016 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2016.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279981,
+      "sha256": "2f1a810713d8ebce2f3c17f35ba67e58f571e252c92ea55cdf756cd4374e6119",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2016 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2016.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2016-01-01&end_date=2016-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279880,
+      "sha256": "cfdadeb7cb9d150f0cf5f51dcefbc9952026031efe7fdcc8a5e5ea941b34cc50",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2016 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2017.zip",
+      "url": "https://www.ercot.com/files/docs/2018/01/09/native_load_2017.zip",
+      "bytes": 1119759,
+      "sha256": "6daf8e47e8145a1bce2ad41aecbfcadf59b2d0441f51e1b23c252e19d1e7bd28",
+      "source": "ERCOT, hourly native load by weather zone, 2017"
+    },
+    {
+      "path": "om_tx_dfw_2017.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279385,
+      "sha256": "77b1202dd6883f79ee577492b28840ddec90a387eecfbf6edb4691d2c563932c",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2017 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2017.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279430,
+      "sha256": "7bd22cd4cf1000fc75e46656bb46d5b59f6327e10bacc75681634738a3528047",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2017 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2017.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2017-01-01&end_date=2017-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279165,
+      "sha256": "3345a32469c7fa6663be0ccbee5a33f6afcceefa4876d4714643709ca3e436b0",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2017 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2018.zip",
+      "url": "https://www.ercot.com/files/docs/2019/01/07/native_load_2018.zip",
+      "bytes": 1093121,
+      "sha256": "c57da4b5927a920eb8e160cf8927ec0e8f6a11f5e02962f4c9850787f13e2474",
+      "source": "ERCOT, hourly native load by weather zone, 2018"
+    },
+    {
+      "path": "om_tx_dfw_2018.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279021,
+      "sha256": "218ff820709de2e5539cc0fb9e9624ad8ea3f974ab779ea0ae4d53b6e7ee9334",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2018 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2018.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278884,
+      "sha256": "32136ea38e30c6dc54ce654df49fef220aa4d6197e0d8677a213104ddc558812",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2018 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2018.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2018-01-01&end_date=2018-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278752,
+      "sha256": "4fd1cb5b29471ab554f7fc4ef30ae2c43430fd1da66051320f5f6b6d314801d0",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2018 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2019.zip",
+      "url": "https://www.ercot.com/files/docs/2020/01/09/Native_Load_2019.zip",
+      "bytes": 1092646,
+      "sha256": "f99a5a9ed299523c23935487761f5e446ec4dddf0be0e1da931487be09681654",
+      "source": "ERCOT, hourly native load by weather zone, 2019"
+    },
+    {
+      "path": "om_tx_dfw_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278717,
+      "sha256": "ac355b7afb93fd5b1dbec59b9e1af3bad16a0bf6572053b535412e575f438919",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278926,
+      "sha256": "c7ac8ed0fe0ecc6cec90ff3224a9be618a4f40697a645af21ee8474b759f362e",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2019.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2019-01-01&end_date=2019-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278757,
+      "sha256": "bcb30ad4f59aecae6169236f9fe85e76bf0a8d90962ae80ed3a9bf29f5419c10",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2019 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2020.zip",
+      "url": "https://www.ercot.com/files/docs/2021/01/12/Native_Load_2020.zip",
+      "bytes": 1099986,
+      "sha256": "a02195b9a8b79540d78362039cca30c95922e485828908dcd25c50c2dae4489a",
+      "source": "ERCOT, hourly native load by weather zone, 2020"
+    },
+    {
+      "path": "om_tx_dfw_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279705,
+      "sha256": "647a0ac285275684c9efcd86cddfe4b226f25356df6c8462746458fe508d6b7c",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279892,
+      "sha256": "f140f805b8e94b66fb7255958a088bbac667bc7de9abb8abe78e37abd0e9ea51",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2020.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2020-01-01&end_date=2020-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279792,
+      "sha256": "43a66976252823c14d6061d1fe15eaaa060ffc290f30960fd25e1381d350e3c7",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2020 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2021.zip",
+      "url": "https://www.ercot.com/files/docs/2021/11/12/Native_Load_2021.zip",
+      "bytes": 1094567,
+      "sha256": "63d77e711fbcf838aff1666df475cd86a1fa939ad8aecd60a1bfe5039c4e5b91",
+      "source": "ERCOT, hourly native load by weather zone, 2021"
+    },
+    {
+      "path": "om_tx_dfw_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279464,
+      "sha256": "58c284cb46cf034d2de6c76787857d79705080461ed2ef8384cca2410dd71c37",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279103,
+      "sha256": "4c98e85f7afe9788a6adb39f893acbff665efc5b58c622f81c1118e8705eb696",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2021.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2021-01-01&end_date=2021-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279189,
+      "sha256": "08d49e294fc8fda4d786fdd467cf57020f0e716a44e9cbcbd680e6c373d861bc",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2021 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2022.zip",
+      "url": "https://www.ercot.com/files/docs/2022/02/08/Native_Load_2022.zip",
+      "bytes": 1093481,
+      "sha256": "a90335ab621a5ad719bc885b27d7fd7ed0c90de0ad3f72736c30c26ada89a2ce",
+      "source": "ERCOT, hourly native load by weather zone, 2022"
+    },
+    {
+      "path": "om_tx_dfw_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279602,
+      "sha256": "d8675e4d722a03c184a864a392c700af93b7bc18097b03f8144017c9ff1656ff",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278933,
+      "sha256": "f6b0611d87bfac604b00f69ef0f8cbe3725a579e8eecb31a3418d50776cd4b2a",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2022.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2022-01-01&end_date=2022-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 278873,
+      "sha256": "a113904bf46c71d39a21c43211eba795b0ae49e7dadda62b493f1eeb83d03dc4",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2022 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2023.zip",
+      "url": "https://www.ercot.com/files/docs/2023/02/09/Native_Load_2023.zip",
+      "bytes": 1091030,
+      "sha256": "34e7067d3273f56be42ce469e23747cff0db736d668519070ad63674c3ddecd4",
+      "source": "ERCOT, hourly native load by weather zone, 2023"
+    },
+    {
+      "path": "om_tx_dfw_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279208,
+      "sha256": "d764904c3638efa31d2b7d8db0242014c58dd2427a7aaa898247ed715092a3f3",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279179,
+      "sha256": "437bef30aa81fff69fb97a38099a09e5921e38bb0aec03d4229062991166e0fd",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2023.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2023-01-01&end_date=2023-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279100,
+      "sha256": "d258cf7e2c7b61bf3f03b13bc2ad5bae6c3a02af1a1e523ebaba3476e14f5bc1",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2023 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2024.zip",
+      "url": "https://www.ercot.com/files/docs/2024/02/06/Native_Load_2024.zip",
+      "bytes": 1088476,
+      "sha256": "fe6dacd721ae66bdef63f9d755c4219ab6bc06361ef2044627fb45424c427198",
+      "source": "ERCOT, hourly native load by weather zone, 2024"
+    },
+    {
+      "path": "om_tx_dfw_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280168,
+      "sha256": "a6212128c3bd0876c278e88d3bf5048a1247f09152a2170aa583dec6d9c54833",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 280163,
+      "sha256": "f34e7b46748f3cb43f8cd8b0c3c0a45e1e3076b6f25bdc081a55c2fde0a43594",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2024.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2024-01-01&end_date=2024-12-31&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 279997,
+      "sha256": "a1c145974b3b4ac7e6de228d92433ab369d5effa44b318cd81d83e9332a1df67",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2024 (CC BY 4.0)"
+    },
+    {
+      "path": "ercot_native_load_2025.zip",
+      "url": "https://www.ercot.com/files/docs/2025/02/11/Native_Load_2025.zip",
+      "bytes": 1085085,
+      "sha256": "20f6699f4d1f577561e9581ce370a39b0b7af339c2c263c99c7b7fd605580854",
+      "source": "ERCOT, hourly native load by weather zone, 2025"
+    },
+    {
+      "path": "om_tx_dfw_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209488,
+      "sha256": "19b3f704b000defcf0a751fcd0724a56a79c850a2200732a9401cc84522ebc2e",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_dfw, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_hou_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209192,
+      "sha256": "7d855ac74fb2adbc50114d7f71d616ffc17bcf41cb4932fd4137935ce525bbd2",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_hou, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_tx_sa_2025.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2025-01-01&end_date=2025-09-30&hourly=wind_speed_100m,shortwave_radiation,temperature_2m&models=era5&wind_speed_unit=ms&timezone=GMT&format=csv",
+      "bytes": 209064,
+      "sha256": "9a43ca5e2a82fda3ae041f2db2e0e86623af088174145e06280e4b88360cf35a",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, cell tx_sa, 2025 (CC BY 4.0)"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1980.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1980-01-01&end_date=1980-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1980 (CC BY 4.0)",
+      "bytes": 191655,
+      "sha256": "da2235770e8d7f076b66c37b00df21e389922dc078c72854ee972af968654a03"
+    },
+    {
+      "path": "om_t2m_tx_hou_1980.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1980-01-01&end_date=1980-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1980 (CC BY 4.0)",
+      "bytes": 192224,
+      "sha256": "ff408c801426096cefb6a71d73daa2c0623fbfed1ce987916749d62dc8dd66d9"
+    },
+    {
+      "path": "om_t2m_tx_sa_1980.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1980-01-01&end_date=1980-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1980 (CC BY 4.0)",
+      "bytes": 192109,
+      "sha256": "9f852930d6fd3ddc59e81c9ba1c2987b19afb1728cf63afc3d97e62ad6c15203"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1981.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1981-01-01&end_date=1981-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1981 (CC BY 4.0)",
+      "bytes": 191281,
+      "sha256": "748785cbca24750526049ba77fbd203dff4f0422f7ae47fbff114602b574c885"
+    },
+    {
+      "path": "om_t2m_tx_hou_1981.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1981-01-01&end_date=1981-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1981 (CC BY 4.0)",
+      "bytes": 191845,
+      "sha256": "8c12b6d640c25dfa9fd01a53a14a09069f11056558233d8937c438f6ac69cd4f"
+    },
+    {
+      "path": "om_t2m_tx_sa_1981.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1981-01-01&end_date=1981-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1981 (CC BY 4.0)",
+      "bytes": 191810,
+      "sha256": "a8d41e9009df1ec056617c1921e4b1050f266d7b00bcd766dabb5257b97d5609"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1982.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1982-01-01&end_date=1982-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1982 (CC BY 4.0)",
+      "bytes": 191368,
+      "sha256": "9bb0cc9fca35455b3d9ea130d4626f675f5a52809010c24298452d1b550de7a6"
+    },
+    {
+      "path": "om_t2m_tx_hou_1982.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1982-01-01&end_date=1982-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1982 (CC BY 4.0)",
+      "bytes": 191843,
+      "sha256": "f3137f566bd20970e176d123323ab37d0e518eec6b38b06ff387e4531c6d0b07"
+    },
+    {
+      "path": "om_t2m_tx_sa_1982.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1982-01-01&end_date=1982-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1982 (CC BY 4.0)",
+      "bytes": 191658,
+      "sha256": "5bd3c54990d4f27dca19f13ac2fe8b968198ba87a9102639c162de4ee34aa667"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1983.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1983-01-01&end_date=1983-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1983 (CC BY 4.0)",
+      "bytes": 191193,
+      "sha256": "fc88c441ed4f33fd8dafc22b90dd7be668815673bde65a57dbbab5b5ed576d6d"
+    },
+    {
+      "path": "om_t2m_tx_hou_1983.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1983-01-01&end_date=1983-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1983 (CC BY 4.0)",
+      "bytes": 191652,
+      "sha256": "5a76aa1266abd25195dec1ddd7586c27f03a2f4767d35c9363667d8c959de8e5"
+    },
+    {
+      "path": "om_t2m_tx_sa_1983.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1983-01-01&end_date=1983-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1983 (CC BY 4.0)",
+      "bytes": 191558,
+      "sha256": "08d070d94aac29022032bd487acbeeffdbd4382bef76a91888ce4759d3982d45"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1984.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1984-01-01&end_date=1984-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1984 (CC BY 4.0)",
+      "bytes": 191906,
+      "sha256": "19fb4bfe8a428cde957d074ecaeecb9a23c854bf1492b76edc3af27f797332bc"
+    },
+    {
+      "path": "om_t2m_tx_hou_1984.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1984-01-01&end_date=1984-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1984 (CC BY 4.0)",
+      "bytes": 192376,
+      "sha256": "f562d33b2c16234f7fe49544f861ab84b5c5f970320411a61e4c28c0627d4f1d"
+    },
+    {
+      "path": "om_t2m_tx_sa_1984.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1984-01-01&end_date=1984-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1984 (CC BY 4.0)",
+      "bytes": 192281,
+      "sha256": "26cc4b4e35f3573a889d1dc4e85f6e8349afe3fa87704f17af43e7c1c3866b12"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1985.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1985-01-01&end_date=1985-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1985 (CC BY 4.0)",
+      "bytes": 191553,
+      "sha256": "82f04d359274f7265b0932fd2a19abda6389f8b9a3c897b6b5e304f460e1a0a1"
+    },
+    {
+      "path": "om_t2m_tx_hou_1985.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1985-01-01&end_date=1985-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1985 (CC BY 4.0)",
+      "bytes": 191807,
+      "sha256": "7b7cb8e0aef859454d5a198de3fe27b6fde63e66ef0bcc9c1aff6a5be6cadfe3"
+    },
+    {
+      "path": "om_t2m_tx_sa_1985.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1985-01-01&end_date=1985-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1985 (CC BY 4.0)",
+      "bytes": 191780,
+      "sha256": "cf53a04be37942b6004fda19cd4ddac29fec18b17e6218b077768ced581f5a2b"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1986.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1986-01-01&end_date=1986-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1986 (CC BY 4.0)",
+      "bytes": 191298,
+      "sha256": "480addc299b5ea4e351a1dc7accd459ea42dd484b21daadf54f9da1d9b0ba605"
+    },
+    {
+      "path": "om_t2m_tx_hou_1986.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1986-01-01&end_date=1986-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1986 (CC BY 4.0)",
+      "bytes": 191905,
+      "sha256": "b4671164bd706135a01674d1337d41f24edcc62ffbb4b47fed88889ebb77a080"
+    },
+    {
+      "path": "om_t2m_tx_sa_1986.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1986-01-01&end_date=1986-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1986 (CC BY 4.0)",
+      "bytes": 191715,
+      "sha256": "acdb05030978bb9b90da4234da2b4b5fcce6d643fbec6443bb5152f512ec9194"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1987.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1987-01-01&end_date=1987-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1987 (CC BY 4.0)",
+      "bytes": 191054,
+      "sha256": "b6ec60dae4a619454395423986307834d72ac8c0b3a504a5f417c8c01ced2484"
+    },
+    {
+      "path": "om_t2m_tx_hou_1987.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1987-01-01&end_date=1987-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1987 (CC BY 4.0)",
+      "bytes": 191839,
+      "sha256": "79a9f4ed4206ee69cd373ca10d4aa5b1ae6c7576c9cf06761fc6dc81d841ba8c"
+    },
+    {
+      "path": "om_t2m_tx_sa_1987.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1987-01-01&end_date=1987-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1987 (CC BY 4.0)",
+      "bytes": 191577,
+      "sha256": "d19b8440a1be06bf702052e65a9473e68460ece8f998cfe963ac44fd30e94040"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1988.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1988-01-01&end_date=1988-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1988 (CC BY 4.0)",
+      "bytes": 191843,
+      "sha256": "b88cef75420e7ee137c6c13e9170241dc1df6e5e456679767299310d782dc967"
+    },
+    {
+      "path": "om_t2m_tx_hou_1988.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1988-01-01&end_date=1988-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1988 (CC BY 4.0)",
+      "bytes": 192235,
+      "sha256": "e9c2c357db15b4d4d8771e3c45546e0b1fe8593b79fa50d87fea7dee68e55326"
+    },
+    {
+      "path": "om_t2m_tx_sa_1988.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1988-01-01&end_date=1988-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1988 (CC BY 4.0)",
+      "bytes": 192188,
+      "sha256": "6c21fcf2bfbe2c80adb4e36aaaae5555b44c02d55adebc58b8b6ef1f3e6da5bb"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1989.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1989-01-01&end_date=1989-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1989 (CC BY 4.0)",
+      "bytes": 191462,
+      "sha256": "7256774bbee864e5157c9c92f51dc50593a7b1040813d476bd325156fea648de"
+    },
+    {
+      "path": "om_t2m_tx_hou_1989.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1989-01-01&end_date=1989-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1989 (CC BY 4.0)",
+      "bytes": 191846,
+      "sha256": "0cbfc1b840237ee747fa4e257a4aac5d2ad65150edd2843295f880f2998bb8fb"
+    },
+    {
+      "path": "om_t2m_tx_sa_1989.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1989-01-01&end_date=1989-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1989 (CC BY 4.0)",
+      "bytes": 191788,
+      "sha256": "c5a92d10837dbb0ffd821a070fdd3ff761998d9b0ea5a26cb0d2f3bc775629f0"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1990.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1990-01-01&end_date=1990-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1990 (CC BY 4.0)",
+      "bytes": 191479,
+      "sha256": "ad5a5c4f3e40674a80e010335cb1103db17481804def3252b11cbddc35dca2ac"
+    },
+    {
+      "path": "om_t2m_tx_hou_1990.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1990-01-01&end_date=1990-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1990 (CC BY 4.0)",
+      "bytes": 192144,
+      "sha256": "47a72647de2fda443fc1ee873bd4576b911992cc3733b9f98ab43fe76897e9d5"
+    },
+    {
+      "path": "om_t2m_tx_sa_1990.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1990-01-01&end_date=1990-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1990 (CC BY 4.0)",
+      "bytes": 191962,
+      "sha256": "55bdcda4d7be462e2c1cda24e27aa6a04921321e12257763b7fc22140b77dc39"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1991.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1991-01-01&end_date=1991-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1991 (CC BY 4.0)",
+      "bytes": 191147,
+      "sha256": "986d7dedeab68101b8590cd2f35e7461c56a8ab9a240dc385c6d846eef117f34"
+    },
+    {
+      "path": "om_t2m_tx_hou_1991.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1991-01-01&end_date=1991-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1991 (CC BY 4.0)",
+      "bytes": 191806,
+      "sha256": "87113256950245abaac77606d1d6e3d30f849dd24861420d83a6f64487f406da"
+    },
+    {
+      "path": "om_t2m_tx_sa_1991.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1991-01-01&end_date=1991-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1991 (CC BY 4.0)",
+      "bytes": 191731,
+      "sha256": "489c627904fd3d5552c4a92d9a90ea714d46be8d40e62c7a891900e8971e5716"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1992.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1992-01-01&end_date=1992-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1992 (CC BY 4.0)",
+      "bytes": 191792,
+      "sha256": "bf8120452568691559b05f6735954039ac2ae33129f1bcb7cc500619b79e4ae7"
+    },
+    {
+      "path": "om_t2m_tx_hou_1992.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1992-01-01&end_date=1992-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1992 (CC BY 4.0)",
+      "bytes": 192472,
+      "sha256": "35ea91bbc6d03d66e4cbf187ba90b2166be8ab9f88a5f4a0732ba3de370bf78e"
+    },
+    {
+      "path": "om_t2m_tx_sa_1992.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1992-01-01&end_date=1992-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1992 (CC BY 4.0)",
+      "bytes": 192367,
+      "sha256": "47d8d209405d4dc1b342131fc9eba7d8d195b232ff83c3833f72b518914a518e"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1993.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1993-01-01&end_date=1993-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1993 (CC BY 4.0)",
+      "bytes": 190915,
+      "sha256": "384fdbbc3e142a164d223bec94208f4c3838101ace87b09f234a2c9e35739c2b"
+    },
+    {
+      "path": "om_t2m_tx_hou_1993.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1993-01-01&end_date=1993-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1993 (CC BY 4.0)",
+      "bytes": 191797,
+      "sha256": "c40c9401d5e4be65f5f8007b1a888eeefad0e1b6ed9662203ad48bf46d40b3bc"
+    },
+    {
+      "path": "om_t2m_tx_sa_1993.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1993-01-01&end_date=1993-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1993 (CC BY 4.0)",
+      "bytes": 191620,
+      "sha256": "fdd78d0511763cc738ce10b83b7ffb9a6173a4acc6512db2e7baa535c9742ae2"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1994.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1994-01-01&end_date=1994-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1994 (CC BY 4.0)",
+      "bytes": 191352,
+      "sha256": "440256d95ca2dd983ae400b050a6d76cb92f7555c92aeba8992709824c50c232"
+    },
+    {
+      "path": "om_t2m_tx_hou_1994.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1994-01-01&end_date=1994-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1994 (CC BY 4.0)",
+      "bytes": 192058,
+      "sha256": "18d34eb65fdf1ddcabe7d11f31f39b7298faf7f8047e84c1c55b212bace9bb96"
+    },
+    {
+      "path": "om_t2m_tx_sa_1994.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1994-01-01&end_date=1994-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1994 (CC BY 4.0)",
+      "bytes": 192017,
+      "sha256": "da6a7119bcf36b6477433647a4499b0836d8e10676a089d80c6d9ad9452f43d0"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1995.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1995-01-01&end_date=1995-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1995 (CC BY 4.0)",
+      "bytes": 191320,
+      "sha256": "36bdb92497ae32b136545c3b97d5b422621af0d5a3a40e7e3a399501394dee3e"
+    },
+    {
+      "path": "om_t2m_tx_hou_1995.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1995-01-01&end_date=1995-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1995 (CC BY 4.0)",
+      "bytes": 191944,
+      "sha256": "5e45a04b37bbc9065d770fe23d9b323fd7e14da809ac397b808daf6a53206f4b"
+    },
+    {
+      "path": "om_t2m_tx_sa_1995.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1995-01-01&end_date=1995-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1995 (CC BY 4.0)",
+      "bytes": 191763,
+      "sha256": "9a7990092f8c5bc28f98ca5e1141b85b94024dd74c778bac34f2b09354aaf67d"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1996.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1996-01-01&end_date=1996-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1996 (CC BY 4.0)",
+      "bytes": 191980,
+      "sha256": "1cd6d362873db3be9373fc864dcf6cfe1fab696912d9cc2354ce5c3cb1c4d139"
+    },
+    {
+      "path": "om_t2m_tx_hou_1996.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1996-01-01&end_date=1996-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1996 (CC BY 4.0)",
+      "bytes": 192319,
+      "sha256": "a1014cd3c08caab1bae029e028ad7d4531320adeb0e548257e899d617dfabac0"
+    },
+    {
+      "path": "om_t2m_tx_sa_1996.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1996-01-01&end_date=1996-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1996 (CC BY 4.0)",
+      "bytes": 192257,
+      "sha256": "34d32f469e39d469211c2ff60b8180a1c9ea5af72bdc19c9ac0999695936c042"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1997.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1997-01-01&end_date=1997-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1997 (CC BY 4.0)",
+      "bytes": 191097,
+      "sha256": "01cc5efdb453685527d813d7a1d706b549b4331e864e181e1f796a787133967b"
+    },
+    {
+      "path": "om_t2m_tx_hou_1997.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1997-01-01&end_date=1997-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1997 (CC BY 4.0)",
+      "bytes": 191739,
+      "sha256": "82ce88e3f925962834c95c295cb48a95a6d86b4e98531721ac5c5dc9961bc837"
+    },
+    {
+      "path": "om_t2m_tx_sa_1997.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1997-01-01&end_date=1997-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1997 (CC BY 4.0)",
+      "bytes": 191539,
+      "sha256": "64f3f3f80b0ac5bede72e6982b92f0bfe0b2efabf94816f21c07cb1d2a280f0a"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1998.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1998-01-01&end_date=1998-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1998 (CC BY 4.0)",
+      "bytes": 191334,
+      "sha256": "e87ef6bf540b3133e57cbfa480917f7382e1f8ffae5d3e274a93545f344244a4"
+    },
+    {
+      "path": "om_t2m_tx_hou_1998.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1998-01-01&end_date=1998-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1998 (CC BY 4.0)",
+      "bytes": 192020,
+      "sha256": "c0df9fb0455e7b80a364541d3e08cd88931663144012629f0a07a277303f130e"
+    },
+    {
+      "path": "om_t2m_tx_sa_1998.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1998-01-01&end_date=1998-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1998 (CC BY 4.0)",
+      "bytes": 191968,
+      "sha256": "d3abff5cc7803124406a52513d645f2d23f7644d3dd78867df83381e759f6496"
+    },
+    {
+      "path": "om_t2m_tx_dfw_1999.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=1999-01-01&end_date=1999-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 1999 (CC BY 4.0)",
+      "bytes": 191681,
+      "sha256": "73587cd1145d9b7a0c327c1bee925baf6486e329632cdc850d7d14c74ac507c3"
+    },
+    {
+      "path": "om_t2m_tx_hou_1999.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=1999-01-01&end_date=1999-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 1999 (CC BY 4.0)",
+      "bytes": 192117,
+      "sha256": "406151e2f0712407d7c7a22c8d1e3f75b757fbbd72b70dd41a3470cf60b5597b"
+    },
+    {
+      "path": "om_t2m_tx_sa_1999.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=1999-01-01&end_date=1999-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 1999 (CC BY 4.0)",
+      "bytes": 192104,
+      "sha256": "734c9a249a22ba72d369575a7c3b038699c1254a1aa5077014fe68a215dab89a"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2000.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2000-01-01&end_date=2000-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2000 (CC BY 4.0)",
+      "bytes": 191838,
+      "sha256": "c7ef536a95ffcf6933bb245b915c31af2961af0b2a0b61e2765073a1cab5c812"
+    },
+    {
+      "path": "om_t2m_tx_hou_2000.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2000-01-01&end_date=2000-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2000 (CC BY 4.0)",
+      "bytes": 192387,
+      "sha256": "581e084796c2a9bd493fab776af6b772fb89d6d501bcce273ef6b3d4c8e21225"
+    },
+    {
+      "path": "om_t2m_tx_sa_2000.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2000-01-01&end_date=2000-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2000 (CC BY 4.0)",
+      "bytes": 192286,
+      "sha256": "646f14d82efa0841efb60ce03bd71ea73bda6963618e5d5a778b679c266ffa83"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2001.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2001-01-01&end_date=2001-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2001 (CC BY 4.0)",
+      "bytes": 191192,
+      "sha256": "b68d04306aded38288e31e17c632b6b3cacd181e4df4897d4c238f85f68e0a67"
+    },
+    {
+      "path": "om_t2m_tx_hou_2001.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2001-01-01&end_date=2001-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2001 (CC BY 4.0)",
+      "bytes": 191898,
+      "sha256": "d69c3ff3de9a88344dd8d45c27dff5a9808443a86bf0709132b134da9eb7644c"
+    },
+    {
+      "path": "om_t2m_tx_sa_2001.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2001-01-01&end_date=2001-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2001 (CC BY 4.0)",
+      "bytes": 191695,
+      "sha256": "9388ddb7b41dff91c8a25b1a535b825890005884d36b8e3ab86efc8bb4bf8352"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2002.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2002-01-01&end_date=2002-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2002 (CC BY 4.0)",
+      "bytes": 191179,
+      "sha256": "b5907802ade4d0088380583efa0f1bc63f4e290dad57bd0298f6f7f36d9b43cd"
+    },
+    {
+      "path": "om_t2m_tx_hou_2002.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2002-01-01&end_date=2002-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2002 (CC BY 4.0)",
+      "bytes": 191823,
+      "sha256": "d64498e0433ab2a7ab0c4ea1f2cc31644b262f1c075190123c8adf48ec86cd2b"
+    },
+    {
+      "path": "om_t2m_tx_sa_2002.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2002-01-01&end_date=2002-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2002 (CC BY 4.0)",
+      "bytes": 191650,
+      "sha256": "fa1ef9ff099f3d427b000dcbcc3eae07f327ef086de56ce77d6a2cf174001beb"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2003.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2003-01-01&end_date=2003-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2003 (CC BY 4.0)",
+      "bytes": 191220,
+      "sha256": "3f5a30e2131bd2a6c5ef2b9a18f374e5d6fa90421c0af1e37466b24e391a8ae7"
+    },
+    {
+      "path": "om_t2m_tx_hou_2003.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2003-01-01&end_date=2003-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2003 (CC BY 4.0)",
+      "bytes": 191766,
+      "sha256": "d77892310774c796f5d65d6de3253fd637e0d9887a4aa1aea2da72b9d5301128"
+    },
+    {
+      "path": "om_t2m_tx_sa_2003.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2003-01-01&end_date=2003-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2003 (CC BY 4.0)",
+      "bytes": 191764,
+      "sha256": "646cce0294ca4b4814631f72658a335c97fe997416e922ea9eabe75b28d7acb3"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2004.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2004-01-01&end_date=2004-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2004 (CC BY 4.0)",
+      "bytes": 192169,
+      "sha256": "b91ccb23db3963dba4f6ed17a558420f34e9cc7f9a36107d5d3554f5a34bbfb1"
+    },
+    {
+      "path": "om_t2m_tx_hou_2004.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2004-01-01&end_date=2004-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2004 (CC BY 4.0)",
+      "bytes": 192520,
+      "sha256": "74f2875befb895fe52dcd1f799bc4ec245d444760b484b1b4fde996f3e991ff4"
+    },
+    {
+      "path": "om_t2m_tx_sa_2004.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2004-01-01&end_date=2004-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2004 (CC BY 4.0)",
+      "bytes": 192432,
+      "sha256": "570b041daab5ecf486f6c7d595cf855631abf277dd05a322c52f64674e85f573"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2005.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2005-01-01&end_date=2005-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2005 (CC BY 4.0)",
+      "bytes": 191433,
+      "sha256": "6c4fb98d153464adf251f2a44a45a1a1dae77718226553dbd8614d3577070881"
+    },
+    {
+      "path": "om_t2m_tx_hou_2005.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2005-01-01&end_date=2005-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2005 (CC BY 4.0)",
+      "bytes": 191856,
+      "sha256": "364edb00060596ec8e8ad1aaf80fffa4f1756a3b275cf6a0df7793be85ca7b7a"
+    },
+    {
+      "path": "om_t2m_tx_sa_2005.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2005-01-01&end_date=2005-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2005 (CC BY 4.0)",
+      "bytes": 191829,
+      "sha256": "4a09fd90d25328078573edea5f03c5f165a43a14a8bf85c914690b952e8ee446"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2006.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2006-01-01&end_date=2006-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2006 (CC BY 4.0)",
+      "bytes": 191665,
+      "sha256": "2e1ebcc00dcadf675235ea3cb3d872db6a048953da16e8ca9d3e361c7a0a0f48"
+    },
+    {
+      "path": "om_t2m_tx_hou_2006.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2006-01-01&end_date=2006-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2006 (CC BY 4.0)",
+      "bytes": 192078,
+      "sha256": "77382d124b82504d14d822ffd41625d520794901873f8cbc0dad533eb43dabf1"
+    },
+    {
+      "path": "om_t2m_tx_sa_2006.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2006-01-01&end_date=2006-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2006 (CC BY 4.0)",
+      "bytes": 192046,
+      "sha256": "e4a1ae1af8d5c216129f1a0b48f0b2b0f3470b4c2e9d95a416c0be5d7656956d"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2007.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2007-01-01&end_date=2007-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2007 (CC BY 4.0)",
+      "bytes": 191301,
+      "sha256": "497eb98999d3339431fba34d1ebf95ea0f5f6521d65bd17767c99534502317bd"
+    },
+    {
+      "path": "om_t2m_tx_hou_2007.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2007-01-01&end_date=2007-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2007 (CC BY 4.0)",
+      "bytes": 191766,
+      "sha256": "e44eef2732c28d0f8c74f13918db7b08ee249845f1838e55567f8bd2b290f772"
+    },
+    {
+      "path": "om_t2m_tx_sa_2007.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2007-01-01&end_date=2007-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2007 (CC BY 4.0)",
+      "bytes": 191628,
+      "sha256": "77d50708ef928cf2c7f3465aebb0c70cfa42603d89763e2a8b33423606b87f1f"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2008.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2008-01-01&end_date=2008-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2008 (CC BY 4.0)",
+      "bytes": 191973,
+      "sha256": "d39492a17610fafbf7b4f0d0883d266d7d9d66e629dcc82f58e9abdc7b09a28f"
+    },
+    {
+      "path": "om_t2m_tx_hou_2008.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2008-01-01&end_date=2008-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2008 (CC BY 4.0)",
+      "bytes": 192349,
+      "sha256": "230c93d09cf7c4b75d64472c246940786b91e0da3fdedff78e2a6b619f9d67fe"
+    },
+    {
+      "path": "om_t2m_tx_sa_2008.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2008-01-01&end_date=2008-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2008 (CC BY 4.0)",
+      "bytes": 192335,
+      "sha256": "2d63056e356134a279259266d1b42b5ea84118c9f8580daa5f65ceb5638f04ef"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2009.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2009-01-01&end_date=2009-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2009 (CC BY 4.0)",
+      "bytes": 191364,
+      "sha256": "6be86a1486ce235ac3beffa644081359b0e65863c76a279a14ea8f945a087d03"
+    },
+    {
+      "path": "om_t2m_tx_hou_2009.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2009-01-01&end_date=2009-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2009 (CC BY 4.0)",
+      "bytes": 191841,
+      "sha256": "eb7a2abb51558192b585aa95e06db0d691658bcb2edff68ba568a23d2d14f251"
+    },
+    {
+      "path": "om_t2m_tx_sa_2009.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2009-01-01&end_date=2009-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2009 (CC BY 4.0)",
+      "bytes": 191692,
+      "sha256": "599ecde25982c5b81cc7b4652fc3082fa5c453e650a6788a749ee88ec8cafc59"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2010.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2010-01-01&end_date=2010-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2010 (CC BY 4.0)",
+      "bytes": 191264,
+      "sha256": "95dc349527d5cdfff4b069a25b0267effaa954b5ffe06a98e1b266555fd038f0"
+    },
+    {
+      "path": "om_t2m_tx_hou_2010.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2010-01-01&end_date=2010-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2010 (CC BY 4.0)",
+      "bytes": 191681,
+      "sha256": "ba10871ea9046f54110d80a04949fbfc5d696ec74f661f5b23e7a1d648380c0d"
+    },
+    {
+      "path": "om_t2m_tx_sa_2010.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2010-01-01&end_date=2010-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2010 (CC BY 4.0)",
+      "bytes": 191636,
+      "sha256": "d1a7cad17df472893b97f89b0682a49149e493c76aef9cc802fbfca028abc940"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2011.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2011-01-01&end_date=2011-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2011 (CC BY 4.0)",
+      "bytes": 191391,
+      "sha256": "5e6a75a34120cb4fb42ef87222ea65a860e53b8f6976aa2a68cc9f831ff7d91b"
+    },
+    {
+      "path": "om_t2m_tx_hou_2011.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2011-01-01&end_date=2011-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2011 (CC BY 4.0)",
+      "bytes": 192024,
+      "sha256": "957f7e1df33dc2a9f1bf6ea0f1256276b6a70442759a8af80a8aa0431d4aa5fe"
+    },
+    {
+      "path": "om_t2m_tx_sa_2011.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2011-01-01&end_date=2011-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2011 (CC BY 4.0)",
+      "bytes": 191825,
+      "sha256": "2c2e5b645ed57022484e7aaf953da554ccf22c80dfbbc392c7b8ba8f3b48dd5d"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2012.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2012-01-01&end_date=2012-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2012 (CC BY 4.0)",
+      "bytes": 192159,
+      "sha256": "1a525ba865f1b1a393b3034a2ca163ce789d84df2baec1097d3c59322cd8b05a"
+    },
+    {
+      "path": "om_t2m_tx_hou_2012.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2012-01-01&end_date=2012-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2012 (CC BY 4.0)",
+      "bytes": 192793,
+      "sha256": "665bea69a38072abe909c162c88c88549dba5e81cbec77f33d0d47db7358c219"
+    },
+    {
+      "path": "om_t2m_tx_sa_2012.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2012-01-01&end_date=2012-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2012 (CC BY 4.0)",
+      "bytes": 192657,
+      "sha256": "49d2ee01b28fdfe496a5656575c65b889cb1a44580268b2a6c24a8f672034a2a"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2013.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2013-01-01&end_date=2013-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2013 (CC BY 4.0)",
+      "bytes": 191120,
+      "sha256": "de2e02ea6c4b365feda1f361beb59641555a43c5cc25ce395a39a139c43d9bed"
+    },
+    {
+      "path": "om_t2m_tx_hou_2013.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2013-01-01&end_date=2013-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2013 (CC BY 4.0)",
+      "bytes": 191690,
+      "sha256": "68ddc9ad00053af2ce9fc1821389b7b02f04503c3bf88b37fbfbb7420e82c874"
+    },
+    {
+      "path": "om_t2m_tx_sa_2013.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2013-01-01&end_date=2013-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2013 (CC BY 4.0)",
+      "bytes": 191652,
+      "sha256": "5bd65f08063589e1de8ff880a19316250ba4de8ec4e01a8f632df32a439b4713"
+    },
+    {
+      "path": "om_t2m_tx_dfw_2014.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.75&longitude=-97.0&start_date=2014-01-01&end_date=2014-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_dfw, 2014 (CC BY 4.0)",
+      "bytes": 191264,
+      "sha256": "a538ecee2cb04f9a7cc80071c1cc646c784791189c01bab08ff8f337ac4bee86"
+    },
+    {
+      "path": "om_t2m_tx_hou_2014.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.75&longitude=-95.25&start_date=2014-01-01&end_date=2014-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_hou, 2014 (CC BY 4.0)",
+      "bytes": 191749,
+      "sha256": "d3fd09066b95f6d1bf78ab84e6e33afa078c29f2a7571f6395a3da6c464fbe90"
+    },
+    {
+      "path": "om_t2m_tx_sa_2014.csv",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.5&longitude=-98.5&start_date=2014-01-01&end_date=2014-12-31&hourly=temperature_2m&models=era5&timezone=GMT&format=csv",
+      "source": "ERA5 (Hersbach et al. 2020, Copernicus Climate Change Service) via Open-Meteo historical weather API, 2 m temperature, cell tx_sa, 2014 (CC BY 4.0)",
+      "bytes": 191685,
+      "sha256": "1ea294160c5d117e7f631b80107d2ced3d7619d2c6f2206a0279817ea93f8fc9"
+    }
+  ]
+}

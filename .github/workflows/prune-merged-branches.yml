@@ -1,0 +1,57 @@
+name: Prune merged branches
+
+# Weekly clean-up of remote branches whose work is already on the default branch, and of
+# Dependabot branches whose pull requests were closed. Open pull requests, protected
+# branches, orphan result branches, KEEP_BRANCHES and branches younger than GRACE_DAYS
+# are kept. Manual runs default to a dry run, and pull requests that change this
+# workflow or its script run it as a dry run.
+
+on:
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: List the branches without deleting them
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - .github/workflows/prune-merged-branches.yml
+      - .github/scripts/prune_merged_branches.py
+      - .github/scripts/test_prune_merged_branches.py
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: prune-merged-branches
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the script with the full commit history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github/scripts
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the selection rule
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py' -v
+
+      - name: Prune merged branches
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)) && 'false' || 'true' }}
+          GRACE_DAYS: "3"
+          KEEP_BRANCHES: "ci-results org-chart-blind-tester-runs"
+        run: python .github/scripts/prune_merged_branches.py

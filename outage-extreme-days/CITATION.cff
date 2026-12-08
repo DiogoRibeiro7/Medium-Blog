@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Major event days under extreme value theory: US outage records and European reliability statistics"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-07
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/outage-extreme-days"
+references:
+  - type: data
+    title: "The Environment for Analysis of Geo-Located Energy Information's Recorded Electricity Outages 2014-2025"
+    authors:
+      - name: Oak Ridge National Laboratory
+    year: 2026
+    doi: "10.6084/m9.figshare.24237376.v4"
+  - type: article
+    title: "A dataset of recorded electricity outages by United States county 2014-2022"
+    authors:
+      - family-names: Brelsford
+        given-names: Christa
+      - name: "et al."
+    journal: "Scientific Data"
+    year: 2024
+    volume: 11
+    start: 271
+    doi: "10.1038/s41597-024-03095-5"
+  - type: data
+    title: "Form EIA-861 annual electric power industry report, detailed data files, 2013-2025"
+    authors:
+      - name: U.S. Energy Information Administration
+    year: 2026
+    url: "https://www.eia.gov/electricity/data/eia861/"
+  - type: report
+    title: "6th CEER Benchmarking Report on the Quality of Electricity and Gas Supply"
+    authors:
+      - name: Council of European Energy Regulators
+    year: 2016
+    notes: "Ref. C16-EQS-72-03, annexes."
+  - type: report
+    title: "7th CEER-ECRB Benchmarking Report on the Quality of Electricity and Gas Supply"
+    authors:
+      - name: Council of European Energy Regulators
+      - name: Energy Community Regulatory Board
+    year: 2022
+    notes: "Ref. C22-EQS-103-03."
+  - type: standard
+    title: "IEEE Guide for Electric Power Distribution Reliability Indices (IEEE Std 1366)"
+    authors:
+      - name: IEEE Power and Energy Society
+    year: 2022
+  - type: book
+    title: "An Introduction to Statistical Modeling of Extreme Values"
+    authors:
+      - family-names: Coles
+        given-names: Stuart
+    publisher:
+      name: Springer
+    year: 2001

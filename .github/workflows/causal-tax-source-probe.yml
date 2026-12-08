@@ -1,10 +1,9 @@
 name: Historic tax-cut source availability
 
+# Live source acquisition is an explicit new-vintage investigation.
+# Routine pull requests use the companion offline verification workflow.
 on:
-  pull_request:
-    paths:
-      - "neoliberalism-evidence-synthesis/causal_tax_cuts/**"
-      - ".github/workflows/causal-tax-source-probe.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -355,6 +354,9 @@ jobs:
               print("Verified byte-level input-hash and substantive result reproduction")
           elif result == "same_original_data_and_scientific_inputs_derived_roundoff_only":
               print("Same WID/WDI panel and scientific results; permitted derived numerical roundoff differences")
+          elif result == "same_scientific_results_changed_derived_manifests":
+              print("Scientific inputs and results agree; derived audit manifests changed, not exact reproduction")
+              print("Changed raw hashes:", sorted(k for k in actual["input_sha256"] if actual["input_sha256"][k] != frozen["input_sha256"][k]))
           else:
               print("Original study source vintage changed; no exact reproduction claimed")
           PY
@@ -475,6 +477,24 @@ jobs:
           name: tax-cut-heldout-prefit
           path: ${{ runner.temp }}/tax-study/heldout-prefit/
           retention-days: 7
+          if-no-files-found: warn
+      - name: Consolidate final tax reform feasibility assessment
+        if: steps.policy_component_candidates.outcome == 'success'
+        run: |
+          python -m unittest causal_tax_cuts.tests.test_final_feasibility -v
+          python -m causal_tax_cuts.final_feasibility \
+            --hull "$RUNNER_TEMP/tax-study/outcome-hull/outcome_hull.json" \
+            --approximation "$RUNNER_TEMP/tax-study/convex-approximation/convex_approximation.json" \
+            --prediction "$RUNNER_TEMP/tax-study/heldout-prefit/heldout_prefit.json" \
+            --components "$RUNNER_TEMP/tax-study/policy-component-candidates/policy_component_audit.json" \
+            --output-dir "$RUNNER_TEMP/tax-study/final-feasibility"
+      - name: Publish consolidated feasibility assessment
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tax-cut-final-feasibility
+          path: ${{ runner.temp }}/tax-study/final-feasibility/
+          retention-days: 30
           if-no-files-found: warn
       - name: Run exploratory treatment-history-only matching
         id: estimate

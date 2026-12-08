@@ -8,7 +8,6 @@ euro-area crisis, and how much of the coming rise in its interest bill is alread
 
 ```bash
 pip install -r requirements.txt
-python fetch.py --out data   # or let the data workflow do it
 python -m pytest -q tests
 python fiscal.py             # levels, pass-through, backtests
 python contagion.py          # co-movement of spreads
@@ -18,7 +17,9 @@ python figures.py            # seven figures in figures/
 
 ## Data
 
-`fetch.py` downloads, and `.github/workflows/france-spread-2026-data.yml` refreshes and commits:
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28b8d5d2640c6e2ac10788cae74cffd7d8812187/.github/workflows/france-spread-2026-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical sources:
 
 - Eurostat: monthly 10-year convergence yields (`irt_lt_mcby_m`); annual interest payable (D.41),
   net lending (B.9), Maastricht debt and GDP (`gov_10a_main`, `gov_10dd_edpt1`, `nama_10_gdp`);
@@ -32,8 +33,7 @@ The analysis is monthly. On 9 November 2026 no open daily source of euro-area 10
 answered a scripted request: Eurostat's daily table is not disseminated through the API, the ECB's
 daily benchmark yields return no series, Stooq answers 404, and the Banque de France's daily
 constant-maturity rate needs a Webstat API key. The fetch log of that day records the attempts. The
-monthly series ended in September 2026 at that date; rerunning the data workflow picks up later
-months as they are published. On 13 November 2026 both monthly series reached October 2026, and the
+monthly series ended in September 2026 at that date. On 13 November 2026 both monthly series reached October 2026, and the
 results and figures were rerun on that snapshot.
 
 ## Method

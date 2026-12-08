@@ -14,6 +14,12 @@ claim that the full original dataset or Forbes residence counts are recovered.
 On GitHub, open **Actions → Capture public billionaire-poverty source
 snapshots → Run workflow** on the branch containing this pipeline.
 
+This capture and the exploratory citizenship reconstruction are manual-only.
+Routine pull requests retain offline source-contract tests and the frozen
+publication-analysis checks; they do not automatically contact the OWID/WDI
+endpoints through these two workflows. Any new source responses are a new
+acquisition, not a replacement for the committed 54-country publication panel.
+
 The manual workflow:
 
 1. Installs the isolated research dependencies and runs offline tests.

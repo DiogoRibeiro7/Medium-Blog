@@ -70,18 +70,6 @@ projection and calls the renderer; there is no separate statistical code path.
 
 ## Permanent image registration
 
-The [canonical pilot workflow](../.github/workflows/electoral-fatigue-pilot.yml)
-reproduces and validates the full analysis and generates the image package
-on relevant pull requests. After the figure implementation is merged, its
-scoped main-branch push run verifies the image manifest and stages actual
-PNG/SVG files on the dedicated review branch
-`publication/electoral-fatigue-assets-2026-12-05`. The branch is never
-overwritten and main is never pushed directly. Only the exact 24 image
-files and figure manifest are staged. Review and merge that asset PR
-before linking the permanent figure paths in the editorial manuscript.
-The manual workflow option can recover a missing review branch, not
-overwrite an existing one.
+All 24 publication images and the [figure manifest](figures/figure-manifest.json) were registered in [merged PR #894](https://github.com/DiogoRibeiro7/Medium-Blog/pull/894). The original one-time staging job prepared a dedicated review branch, verified the package inventory and SHA-256 hashes, and never pushed directly to main. Its [historical workflow definition](https://github.com/DiogoRibeiro7/Medium-Blog/blob/cff9753cc886f74b1b7db1249e998c1629833f7e/.github/workflows/electoral-fatigue-pilot.yml) is preserved at an immutable commit.
 
-The figure code and frozen projection were executed locally against the
-reviewed artifact, producing 24 image files. The new GitHub workflow and
-asset staging still require CI confirmation.
+The staging job and its manual input are now retired. The [canonical pilot workflow](../.github/workflows/electoral-fatigue-pilot.yml) continues to reproduce and validate the analysis, generate both publication layouts, and upload the figure and panel artifacts on relevant runs. For any future publication revision, regenerate into a separate directory and review the changed manifest and assets before committing them in a dedicated pull request. Do not silently overwrite the archived publication evidence.

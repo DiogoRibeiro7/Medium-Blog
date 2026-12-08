@@ -1,0 +1,88 @@
+ELECTORAL FATIGUE — REVIEWED PARLGOV PILOT
+Source-defined retrospective analysis; associations, not causal effects or real-time forecasts.
+Reviewed robustness run: 47552091649
+Registry commit: b05ff640b1cd94121822be4b7b1b8b0322ca3fb0
+Panel SHA-256: 1c9a94065b429d7e1ba82d3b881c0716c6617dd67fe85b75866235e5f71367a8
+Normalized SHA-256: d0a6a42c32047fbc874f62b2522ac1f5679e02d93be914e14f8368c4e96430eb
+
+COVERAGE
+complete_gdp_model: 189
+countries: 34
+first_election: 1952-06-25
+known_retention: 536
+known_tenure: 493
+known_tenure_and_retention: 481
+last_election: 2023-06-25
+seat_change_observed: 438
+total_elections: 571
+vote_change_observed: 438
+
+OBSERVED RETENTION (retained/observed)
+pre1990 prior=0: 49/91
+pre1990 prior=1: 33/46
+pre1990 prior=2: 13/26
+pre1990 prior=3+: 19/24
+post1990 prior=0: 79/158
+post1990 prior=1: 39/74
+post1990 prior=2: 15/33
+post1990 prior=3+: 14/29
+
+HISTORICAL PROBABILITY CONTRASTS (percentage points; country-clustered 95% CI)
+historical_pooled_lpm tenure_pre1990 n=481 G=34: 4.8398 [2.0918, 7.5877]
+historical_pooled_lpm tenure_post1990 n=481 G=34: -0.5118 [-3.3554, 2.3317]
+historical_country_lpm tenure_pre1990 n=481 G=34: 0.0129 [-3.1676, 3.1934]
+historical_country_lpm tenure_post1990 n=481 G=34: -6.7971 [-11.0487, -2.5455]
+historical_both_eras_lpm tenure_pre1990 n=399 G=23: -0.0751 [-3.3703, 3.2201]
+historical_both_eras_lpm tenure_post1990 n=399 G=23: -7.3711 [-12.1973, -2.5448]
+historical_decade_lpm tenure_pre1990 n=481 G=34: -1.1832 [-4.6094, 2.2431]
+historical_decade_lpm tenure_post1990 n=481 G=34: -7.1501 [-11.5688, -2.7315]
+historical_country_logit probability_tenure_plus_one_pre1990 n=481 G=34: 0.1236 [-4.3420, 4.5893]
+historical_country_logit probability_tenure_plus_one_post1990 n=481 G=34: -6.9932 [-11.6104, -2.3760]
+
+ECONOMIC PROBABILITY CONTRASTS (percentage points; matched rows)
+economic_pooled_lpm tenure_increment n=189 G=28: -3.4319 [-9.2546, 2.3908]
+economic_pooled_lpm gdp_increment n=189 G=28: 1.2157 [-0.1837, 2.6150]
+economic_gdp_country_lpm tenure_increment n=189 G=28: -12.0885 [-18.0173, -6.1597]
+economic_gdp_country_lpm gdp_increment n=189 G=28: 2.1144 [0.4287, 3.8001]
+economic_per_capita_country_lpm tenure_increment n=189 G=28: -12.1620 [-18.1055, -6.2185]
+economic_per_capita_country_lpm gdp_pc_increment n=189 G=28: 2.0797 [0.4387, 3.7207]
+economic_decade_lpm tenure_increment n=189 G=28: -11.2715 [-17.5549, -4.9880]
+economic_decade_lpm gdp_increment n=189 G=28: 2.6789 [1.2136, 4.1442]
+
+NONLINEAR TENURE CONTRASTS (percentage points)
+era=0 1_vs_0: 9.4582 [-8.0810, 26.9974]
+era=0 2_vs_0: -14.5323 [-37.8627, 8.7982]
+era=0 3+_vs_0: 2.1931 [-14.3171, 18.7032]
+era=1 1_vs_0: -9.0019 [-23.4657, 5.4619]
+era=1 2_vs_0: -28.5961 [-51.7162, -5.4760]
+era=1 3+_vs_0: -36.9418 [-59.7621, -14.1216]
+
+COUNTRY DELETION RANGES (percentage points, not confidence intervals)
+historical post1990_tenure omissions=34: -8.2375 (JPN) to -6.2493 (NZL)
+economic_common tenure omissions=28: -14.1110 (BGR) to -11.2513 (SWE)
+
+WILD CLUSTER BOOTSTRAP
+historical post1990_tenure: p=0.0010 draws=1999 seed=20261205
+historical era_interaction: p=0.0085 draws=1999 seed=20261205
+economic_common tenure: p=0.0050 draws=1999 seed=20261205
+economic_common gdp: p=0.0265 draws=1999 seed=20261205
+
+FORWARD PREDICTION (held-out, distinct samples)
+economic_common country_gdp n=62: Brier=0.248922 log_loss=0.690346 AUC=0.690270
+economic_common country_only n=62: Brier=0.257065 log_loss=0.707297 AUC=0.638378
+economic_common country_tenure n=62: Brier=0.255162 log_loss=0.703561 AUC=0.615676
+economic_common country_tenure_gdp n=62: Brier=0.249432 log_loss=0.691361 AUC=0.613514
+economic_common gdp_only n=62: Brier=0.261820 log_loss=0.716904 AUC=0.556216
+economic_common historical_rate n=62: Brier=0.267300 log_loss=0.728015 AUC=0.442162
+economic_common tenure_gdp n=62: Brier=0.263022 log_loss=0.719492 AUC=0.504324
+economic_common tenure_only n=62: Brier=0.267234 log_loss=0.728019 AUC=0.448649
+historical country_only n=294: Brier=0.248498 log_loss=0.690168 AUC=0.568143
+historical country_tenure n=294: Brier=0.249934 log_loss=0.696245 AUC=0.570434
+historical historical_rate n=294: Brier=0.256362 log_loss=0.706071 AUC=0.462955
+historical tenure_only n=294: Brier=0.258879 log_loss=0.715444 AUC=0.462446
+
+PAIRED BRIER DIFFERENCES (candidate - reference; country bootstrap)
+historical country_tenure vs country_only n=294: 0.001436 [-0.002171, 0.005083]
+economic_common country_tenure_gdp vs country_gdp n=62: 0.000509 [-0.009910, 0.009862]
+
+No pre-1990 GDP coverage; final REPDEM population and household-economic extension not estimated.

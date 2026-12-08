@@ -2,7 +2,6 @@
 
 Reproducible synthetic companion to the long-form Medium manuscript,
 [A 90% Interval Is Not a Promise: Conformal Prediction Under Distribution Shift](article.md).
-This is article six in the chronology of [ARTICLES.md](../ARTICLES.md).
 
 ## What the experiment actually tests
 

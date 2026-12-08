@@ -13,15 +13,13 @@ Every standard sale since 1995 starts an ownership spell at its address; the nex
 
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --ppd /scratch/ppd                                             # 5.3 GB, not committed
-python build.py --ppd /scratch/ppd/pp-complete.csv --out data --temp /scratch/duck
 python analysis.py        # results/*.csv and results/summary.txt (every number in the article)
 python figures.py
 python validate.py         # the method on synthetic sales with and without a planted lock-in
 python -m pytest -q tests  # synthetic sales with a planted lock-in
 ```
 
-`.github/workflows/uk-sales-under-water-data.yml` runs the download and the build on GitHub's runners and commits the aggregates in `data/`. The analysis runs from those aggregates in under a minute.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/f8c4e9e43aee488bcb11b3d792ed8e1670bdf9f3/.github/workflows/uk-sales-under-water-data.yml) has been retired. Historical fetch and build scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md). The analysis runs from those aggregates in under a minute.
 
 ## Outputs
 

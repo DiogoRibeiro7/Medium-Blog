@@ -1,0 +1,48 @@
+name: Reproduce lgt-tabular
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-tabular/**'
+      - '.github/workflows/lgt-tabular.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'lgt-tabular/**'
+      - '.github/workflows/lgt-tabular.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    defaults:
+      run:
+        working-directory: lgt-tabular
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            lgt-tabular/requirements.txt
+            lgt-tabular/requirements-neural.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-neural.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce benchmark and check per-seed results
+        run: |
+          cp results.csv "$RUNNER_TEMP/expected.csv"
+          rm figures/*.png
+          python experiment.py > "$RUNNER_TEMP/output.txt"
+          cat "$RUNNER_TEMP/output.txt"
+          python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv
+          test -s figures/fidelity-utility.png
+          test -s figures/nonlinear-joint.png
+          test -s figures/constraints-privacy.png

@@ -13,7 +13,6 @@ Each layer gives predictions that the data could have contradicted. Some of them
 
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data    # optional: refresh the snapshot (Eurostat + INE, about 4 minutes)
 python analysis.py            # results/summary.txt and the CSVs behind each figure
 python figures.py             # figures/fig1_*.png ... fig6_*.png
 python -m pytest -q tests
@@ -73,9 +72,9 @@ that exists in the latest year, and the recovered share of the loss
 
 ## Data
 
-`fetch.py` downloads every series. It is run by `.github/workflows/portugal-building-ecosystem-data.yml`,
-which commits the snapshot and `data/fetch_log.txt` (URL, status, filters and SHA-256 of every
-response). Raw responses are in `data/raw/`, unchanged.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/26a702c7091c368f3748f0f8015aaf7188c76d9f/.github/workflows/portugal-building-ecosystem-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+`data/fetch_log.txt` records URLs, status, filters and SHA-256 of every response. Raw responses are in `data/raw/`, unchanged.
 
 Terms: INE data are reused under CC BY 4.0 ("Fonte: Instituto Nacional de Estatística, IP – Portugal");
 Eurostat data under the Commission's reuse decision 2011/833/EU ("Source: Eurostat"). Neither is

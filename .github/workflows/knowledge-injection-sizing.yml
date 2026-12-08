@@ -1,0 +1,62 @@
+name: Reproduce knowledge-injection-sizing
+
+on:
+  pull_request:
+    paths:
+      - 'knowledge-injection-sizing/**'
+      - '.github/workflows/knowledge-injection-sizing.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'knowledge-injection-sizing/**'
+      - '.github/workflows/knowledge-injection-sizing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: knowledge-injection-sizing
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: knowledge-injection-sizing/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint
+        run: ruff check . && ruff format --check .
+
+      - name: Test the arithmetic on cases worked by hand
+        run: python -m unittest discover -s tests -v
+
+      - name: Rerun the sizing and compare with the committed output
+        run: |
+          python sizing.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=knowledge-injection-sizing/output.txt::output of sizing.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        run: |
+          python figures.py
+          for f in fig1_compute_vs_exposures fig2_capacity fig3_break_even; do
+            test -s "publication_figures/$f.png"
+          done

@@ -5,11 +5,15 @@ on:
     paths:
       - "eu-okun-law/**"
       - ".github/workflows/eu-okun-law-ci.yml"
+      - ".github/workflows/eu-okun-law-live.yml"
+      - ".github/workflows/eu-okun-law-estimates.yml"
   push:
     branches: [main]
     paths:
       - "eu-okun-law/**"
       - ".github/workflows/eu-okun-law-ci.yml"
+      - ".github/workflows/eu-okun-law-live.yml"
+      - ".github/workflows/eu-okun-law-estimates.yml"
 permissions:
   contents: read
 

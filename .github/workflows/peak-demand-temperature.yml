@@ -1,0 +1,106 @@
+name: Reproduce peak-demand-temperature
+
+on:
+  pull_request:
+    paths:
+      - 'peak-demand-temperature/**'
+      - 'data_sources/peak-demand-temperature.json'
+      - '.github/workflows/peak-demand-temperature.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'peak-demand-temperature/**'
+      - 'data_sources/peak-demand-temperature.json'
+      - '.github/workflows/peak-demand-temperature.yml'
+  workflow_dispatch:
+    inputs:
+      upstream:
+        description: "Also ask Energy-Charts and Open-Meteo again and list any file they have revised (about two hours)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: peak-demand-temperature-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: peak-demand-temperature/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r peak-demand-temperature/requirements.txt
+
+      - name: Lint
+        working-directory: peak-demand-temperature
+        run: ruff check . && ruff format --check .
+
+      - name: Test the models on simulated data
+        working-directory: peak-demand-temperature
+        run: python -m unittest discover -s tests -v
+
+      # Energy-Charts, Open-Meteo and GeoNames are read from the copies in the data registry, and EIA-930 from EIA,
+      # reduced to one small table. The cache key depends only on the pinned files (path and SHA-256) and on fetch.py,
+      # so editing the contract's notes or registry commit does not empty it.
+      - name: Key the cache on the pinned files
+        id: pins
+        run: |
+          key=$(python -c "import hashlib, json; f = json.load(open('data_sources/peak-demand-temperature.json'))['files']; print(hashlib.sha256(json.dumps(sorted((e['path'], e['sha256']) for e in f)).encode()).hexdigest()[:16])")
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the sources and the reduced EIA-930 table
+        uses: actions/cache@v4
+        with:
+          path: |
+            peak-demand-temperature/.cache
+            peak-demand-temperature/derived
+          key: peak-demand-temperature-${{ steps.pins.outputs.key }}-${{ hashFiles('peak-demand-temperature/fetch.py') }}
+
+      - name: Download, verify and reduce
+        working-directory: peak-demand-temperature
+        run: python fetch.py
+
+      - name: Ask the providers again
+        if: github.event_name == 'workflow_dispatch' && inputs.upstream
+        working-directory: peak-demand-temperature
+        run: python fetch.py --upstream
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: peak-demand-temperature
+        run: |
+          python peak_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=peak-demand-temperature/output.txt::output of peak_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: peak-demand-temperature
+        run: |
+          python figures.py
+          for f in fig1_peak_and_temperature fig2_breakpoints fig3_slopes fig4_quantile_slopes \
+                   fig5_hour_by_hour fig6_change; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

@@ -31,6 +31,12 @@ KNOWN_GENERATED_EXPORTS: frozenset[str] = frozenset(
         "just_fun/temp.csv",
         "just_fun/AlcoholCPI.tiff",
         "just_fun/DisposableIncomes.tiff",
+        "statistical-evidence-and-decisions/paper/main.aux",
+        "statistical-evidence-and-decisions/paper/main.fdb_latexmk",
+        "statistical-evidence-and-decisions/paper/main.fls",
+        "statistical-evidence-and-decisions/paper/main.log",
+        "statistical-evidence-and-decisions/paper/main.out",
+        "statistical-evidence-and-decisions/paper/main.synctex.gz",
     }
 )
 

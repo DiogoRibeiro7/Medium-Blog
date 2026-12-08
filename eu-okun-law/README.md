@@ -107,8 +107,14 @@ The code does not interpolate or substitute zero for unavailable observations.
 Save an immutable copy of the raw files/manifest for any published numerical result;
 Eurostat historical data may be revised.
 
-Live downloads run in CI on every pull request that touches the study (see the
-workflows below). The snapshot used for the classical results review is frozen in
+Routine CI uses the archived data rather than contacting live providers. The
+estimates workflow copies the original snapshot into the working `data/`
+directory, verifies the processed CSV and manifest hashes, and audits the raw
+source hashes before estimation. The live validation workflow is manual-only;
+manual estimates runs may explicitly enable `live_data` to assess a new quarterly
+vintage. New acquisition is not reproduction of published results and must follow
+the [shared research data reuse policy](../docs/shared-research-data.md).
+The snapshot used for the classical results review is frozen in
 [`snapshots/eurostat-2026-10-15/`](snapshots/eurostat-2026-10-15/README.md) so that its
 numbers can be regenerated after Eurostat revises the data.
 
@@ -146,7 +152,7 @@ eu-okun baseline --data-dir data --output results/ols_hac.json
 
 This computes country-level ordinary least squares for unemployment-rate changes on current and 0/1/2/4 lags of GDP quarterly growth, optionally controlling for participation changes. Standard errors use an uncorrected Bartlett-kernel Newey–West HAC covariance with four lags, measured in calendar quarters like every other command; the output includes sample size, dates, conditioning and R-squared. The algorithm explicitly rejects rank-deficient/ill-conditioned designs and does not bridge missing calendar quarters. Models without enough complete observations are omitted, not fabricated. Concurrent GDP and participation terms mean these are descriptive associations and **not** a valid real-time forecasting experiment or causal shock responses. No empirical model is reported without source validation.
 
-A path-scoped [live validation workflow](../.github/workflows/eu-okun-law-live.yml) retrieves actual Eurostat responses, performs the provenance audit and retains an artifact for review. Live workflow success does not by itself resolve methodological comparability or survey breaks.
+The manual-only [live validation workflow](../.github/workflows/eu-okun-law-live.yml) retrieves actual provider responses, performs the provenance audit and retains an artifact for review. Live workflow success does not by itself resolve methodological comparability or survey breaks.
 
 ## Cross-country coefficient sensitivity
 
@@ -224,7 +230,7 @@ workflow artifacts expire after 30 days. its tables and figures are in [docs/rev
 - Outside 2020-2021, unemployment-rate changes are negatively associated with GDP growth in most countries; the published full-sample table is strongly attenuated by the pandemic quarters.
 - Post-2021 coefficients, country-pair differences and the value of GDP for forecasting are inconclusive or sensitivity-dependent.
 
-The report separates verified results, sensitivity-dependent results, methodological limitations and unresolved questions. Every number in it, and every judgement that depends on a number, is computed from the outputs under decision rules stated in the report; the remaining text quotes Eurostat metadata or states data-independent limitations. Regenerate it rather than editing it. In CI, the estimates workflow runs the same review on the freshly downloaded data and archives it with the other results.
+The report separates verified results, sensitivity-dependent results, methodological limitations and unresolved questions. Every number in it, and every judgement that depends on a number, is computed from the outputs under decision rules stated in the report; the remaining text quotes Eurostat metadata or states data-independent limitations. Regenerate it rather than editing it. In routine CI, the estimates workflow runs the same review on a verified working copy of the frozen snapshot and archives it with the other results. A manually requested live-data run reviews a newly acquired vintage separately.
 
 ## Hierarchical Bayesian analysis
 

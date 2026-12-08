@@ -8,7 +8,6 @@ of the EU?
 
 ```bash
 pip install -r requirements.txt
-python fetch.py --out data   # or let the data workflow do it
 python -m pytest -q tests
 python warranted.py          # warranted spreads from 120 models, flags, the OMT episode
 python bill.py               # France's interest bill to 2036 with and without a spread cap
@@ -19,7 +18,9 @@ python figures.py            # nine figures in figures/
 
 ## Data
 
-`fetch.py` downloads, and `.github/workflows/ecb-france-backstop-data.yml` refreshes and commits:
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/640f313540b6fb991e78ca64050ea9a0082b0a09/.github/workflows/ecb-france-backstop-data.yml) has been retired. Historical fetch scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+Historical sources:
 
 - Eurostat: monthly 10-year convergence-criterion yields (`irt_lt_mcby_m`); quarterly government
   debt, net lending and interest (`gov_10q_ggdebt`, `gov_10q_ggnfa`); quarterly GDP and real growth

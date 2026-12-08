@@ -145,6 +145,10 @@ and Vale de Cambra 10.023244% of the eligible 2021 population). These are
 **not** directed flows, net migration, inferred departures from Porto or a
 causal effect. The 17×18 named-origin cross-tab and its unsent request are
 still the blocking empirical input for identifying residential exchange.
+A subsequent intake safeguard now validates a future authorized OD release
+against all 17 pinned destination counts individually, not just Porto/AMP
+aggregates; suppressed residuals cannot be reallocated between destinations
+to manufacture a broader or narrower direction-of-movement claim.
 
 **Annual timing / rolling-prediction checkpoint (31 October 2026).** The
 fixed 2019–2025 sold-price and 2020–2025 new-contract rent medians now
@@ -568,6 +572,10 @@ without additional defensible data and research design.
    route applies. Do not submit without the researcher's approval.
 2. Request 2019 origin municipality × 2021 AMP destination municipality,
    with all non-AMP Portuguese origins safely aggregated into one category.
+   If a named 18-origin table cannot be released, ask about the separately
+   specified 3-origin-group × 17-destination alternative in
+   [OD_GROUPED_FALLBACK.md](OD_GROUPED_FALLBACK.md). This fallback can
+   identify aggregate Porto↔other-AMP exchange, but not individual pairs.
 3. Require official geographic version, universe, count status, privacy
    treatment, reference dates, citation, license, and source bytes/checksum.
 4. Validate complete scope and Porto/AMP totals. If suppressed, keep residual

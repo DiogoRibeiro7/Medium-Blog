@@ -4,7 +4,7 @@ Audit updated: 2026-11-02.
 
 ## Current numerical reproduction status
 
-The 20-part series has **20 primary experiment/result pairs** and **one additional Part 13 nuisance-model validation pair**. Every currently catalogued table has been independently recalculated and matched against its committed CSV output:
+The 20-part series has **20 primary experiment/result pairs** and **one additional Part 13 nuisance-model validation pair**. These 21 tables have been independently recalculated and matched against their committed CSV output. The [full archive inventory](SERIES_ARCHIVE_INVENTORY.md) includes additional supplemental tables not covered by this reproduction audit:
 
 - **21 tables, 221 result rows** in total.
 - Fixed-seed computations were reproduced in the audit environment (Python 3.12, NumPy 2.3.5, SciPy 1.17.0, scikit-learn 1.8.0).
@@ -37,11 +37,11 @@ python causal_inference_statistics/audit_reproducibility.py --all --timeout 600
 
 | Coverage | Reproduced rows | Evidence |
 | --- | ---: | --- |
-| Parts 1–5: foundations | 82 | [Foundations audit](FOUNDATIONS_REPRODUCIBILITY_AUDIT.md) |
-| Parts 6–10: identification | 48 | [Identification audit](IDENTIFICATION_REPRODUCIBILITY_AUDIT.md) |
-| Parts 11 and 15: longitudinal | 8 | [Longitudinal audit](LONGITUDINAL_REPRODUCIBILITY_AUDIT.md) |
-| Parts 12–14: advanced | 37 | [Advanced audit](ADVANCED_REPRODUCIBILITY_AUDIT.md) |
-| Parts 16–20: sensitivity | 40 | [Sensitivity audit](SENSITIVITY_REPRODUCIBILITY_AUDIT.md) |
+| Parts 1–5: foundations | 82 | [Foundations audit](REPRODUCIBILITY_AUDIT_DETAILS.md#foundations-audit) |
+| Parts 6–10: identification | 48 | [Identification audit](REPRODUCIBILITY_AUDIT_DETAILS.md#identification-audit) |
+| Parts 11 and 15: longitudinal | 8 | [Longitudinal audit](REPRODUCIBILITY_AUDIT_DETAILS.md#longitudinal-audit) |
+| Parts 12–14: advanced | 37 | [Advanced audit](REPRODUCIBILITY_AUDIT_DETAILS.md#advanced-audit) |
+| Parts 16–20: sensitivity | 40 | [Sensitivity audit](REPRODUCIBILITY_AUDIT_DETAILS.md#sensitivity-audit) |
 | Part 13: additional nuisance validation | 6 | [Part 13 validation audit](part13/NUISANCE_VALIDATION_AUDIT.md) |
 | **Total** | **221** | **21 numerical tables** |
 
@@ -57,4 +57,4 @@ Computational reproduction and scientific validity are separate questions. The f
 4. **References and provenance:** complete outstanding source-ledger and bibliography metadata checks, without assuming that a reproduced numerical result independently validates its cited source.
 5. **Automation:** consider a CI job for the fast checker and an optional scheduled full recomputation with a measured runtime budget; the present audit was run manually.
 
-Additional manuscript/result and claim-evidence audits elsewhere in this directory remain complementary to this numerical verification record.
+The nine preliminary numerical and manuscript-to-results audits are preserved verbatim in [NUMERICAL_AUDIT_HISTORY.md](NUMERICAL_AUDIT_HISTORY.md), with immutable links to their original files. The [selected claims-to-evidence audit](CLAIM_EVIDENCE_AUDIT.md) covers Parts 1–20 and remains complementary to this numerical verification record.

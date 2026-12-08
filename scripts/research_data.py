@@ -38,6 +38,19 @@ ROOT = Path(__file__).resolve().parents[1]
 AMECO = "ec-ameco-autumn-2026-2026-11-27-canonical.json"
 REGISTRY_BASE = "https://raw.githubusercontent.com/DiogoRibeiro7/data"
 PROJECTS: dict[str, tuple[str, ...]] = {
+    "portugal-low-wage-trap": (
+        "eurostat-debt-adjustment-incidence-2026-12-01.json",
+        "world-bank-wdi-innovation-convergence-2026-12-07.json",
+        "oecd-msti-innovation-convergence-2026-12-07.json",
+        "world-bank-wdi-gdp-resilience-2026-11-26.json",
+        "eurostat-eu-convergence-education.json",
+        "eurostat-services-relative-prices.json",
+        AMECO,
+    ),
+    "food-vat-shares": ("eurostat-food-vat-incidence.json",),
+    "services-relative-prices": ("eurostat-services-relative-prices.json",),
+    "eu-material-use": ("eurostat-material-use.json",),
+    "services-energy-time": ("eurostat-services-energy-time.json",),
     "eu-funds-absorption": (
         "ec-cohesion-absorption-2026-12-01.json",
         "eurostat-rrf-government-flows-2026-12-01.json",
@@ -62,6 +75,10 @@ PROJECTS: dict[str, tuple[str, ...]] = {
     ),
 }
 FLAT_LAYOUT = frozenset({"house-techno-origins", "new-york-dance-clubs"})
+# Keep the full registry-relative path (data/raw/...), without a dataset directory.
+RELATIVE_LAYOUT = frozenset(
+    {"food-vat-shares", "services-relative-prices", "eu-material-use", "services-energy-time"}
+)
 
 
 def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
@@ -81,6 +98,8 @@ def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
             destination = PurePosixPath(project) / "data"
             if project in FLAT_LAYOUT:
                 destination /= relative.name
+            elif project in RELATIVE_LAYOUT:
+                destination /= relative
             else:
                 destination = destination / contract.dataset / relative
             files.append(replace(item, destination=destination))

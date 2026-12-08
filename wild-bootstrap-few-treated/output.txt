@@ -1,0 +1,108 @@
+Penn World Table 10.01, growth years 1970-2019
+21-country sample: AUS AUT BEL CAN CHE DEU DNK ESP FIN FRA GBR GRC IRL ITA JPN NLD NOR NZL PRT SWE USA
+large sample: 84 countries (complete 1969-2019, at least 1 million people in 1969)
+growth of real GDP per person, 21 countries: mean 1.84%, sd 2.45, sd of country means 0.51, median within-country AR(1) of demeaned growth 0.29
+standard deviation of each country's growth, 1970-2019: median 2.10 among the 21 (largest 4.31), median 3.79 among the 84, of which 26 exceed the largest of the 21
+  most volatile: IRN 11.25, RWA 11.11, SYR 9.25, VEN 8.96, ZWE 8.93, TCD 8.09, COG 6.75, MLI 6.38
+
+share of the demeaned regressor's sum of squares in the treated countries (adoption in 1995)
+  G10_k1: 0.900
+  G10_k2: 0.800
+  G10_k3: 0.700
+  G10_k5: 0.500
+  G21_k1: 0.952
+  G21_k2: 0.905
+  G21_k3: 0.857
+  G21_k5: 0.762
+  G84_k1: 0.988
+  G84_k2: 0.976
+  G84_k3: 0.964
+  G84_k5: 0.940
+distinct ways to place the treated countries' rows among 21 countries: {'1': 21, '2': 420, '3': 7980}
+
+placebo reforms, 21 countries: rejection rates at 5% (placebo draws per row in 'reps')
+   G  G1 effect  reps   conv    CR1    WCR    WCU     RI   sd(b)  meanSE_CR1  meanSE_conv  sd/SE_CR1
+  21   1    0.0  2000  0.225  0.616  0.000  0.620  0.055   0.988       0.216        0.596       4.58
+  21   2    0.0  2000  0.234  0.229  0.000  0.141  0.046   0.702       0.472        0.428       1.49
+  21   3    0.0  2000  0.232  0.137  0.024  0.088  0.048   0.574       0.470        0.356       1.22
+  21   4    0.0  2000  0.236  0.096  0.068  0.059  0.054   0.514       0.444        0.313       1.16
+  21   6    0.0  2000  0.210  0.061  0.049  0.050  0.049   0.415       0.399        0.265       1.04
+  21   8    0.0  2000  0.226  0.053  0.051  0.048  0.052   0.383       0.367        0.240       1.04
+  21  10    0.0  2000  0.209  0.047  0.050  0.049  0.046   0.345       0.343        0.225       1.01
+
+placebo reforms, 10 countries drawn from the 21: rejection rates at 5% (placebo draws per row in 'reps')
+   G  G1 effect  reps   conv    CR1    WCR    WCU     RI   sd(b)  meanSE_CR1  meanSE_conv  sd/SE_CR1
+  10   1    0.0  2000  0.222  0.435  0.000  0.445  0.000   0.989       0.320        0.609       3.09
+  10   2    0.0  2000  0.238  0.141  0.006  0.117  0.046   0.731       0.554        0.446       1.32
+  10   3    0.0  2000  0.221  0.075  0.052  0.061  0.047   0.607       0.536        0.379       1.13
+  10   5    0.0  2000  0.203  0.043  0.051  0.050  0.044   0.503       0.490        0.324       1.03
+
+placebo reforms, 84 countries: rejection rates at 5% (placebo draws per row in 'reps')
+   G  G1 effect  reps   conv    CR1    WCR    WCU     RI   sd(b)  meanSE_CR1  meanSE_conv  sd/SE_CR1
+  84   1    0.0  1000  0.301  0.842  0.000  0.840  0.050   2.495       0.264        1.340       9.45
+  84   2    0.0  1000  0.255  0.349  0.000  0.183  0.036   1.663       1.004        0.944       1.66
+  84   3    0.0  1000  0.265  0.206  0.009  0.123  0.058   1.349       1.028        0.776       1.31
+  84   5    0.0  1000  0.278  0.145  0.057  0.076  0.052   1.109       0.940        0.605       1.18
+  84  10    0.0  1000  0.290  0.091  0.059  0.063  0.059   0.808       0.743        0.437       1.09
+  84  25    0.0  1000  0.265  0.049  0.049  0.045  0.047   0.517       0.511        0.296       1.01
+  84  48    0.0  1000  0.272  0.056  0.060  0.055  0.054   0.423       0.409        0.244       1.03
+
+reforms with a true effect on growth (percentage points), 21 countries: rejection rates at 5% (placebo draws per row in 'reps')
+   G  G1 effect  reps   conv    CR1    WCR    WCU     RI   sd(b)  meanSE_CR1  meanSE_conv  sd/SE_CR1
+  21   1    0.5  2000  0.251  0.675  0.000  0.680  0.066   0.973       0.217        0.597       4.49
+  21   2    0.5  2000  0.335  0.341  0.001  0.232  0.107   0.709       0.456        0.428       1.56
+  21   3    0.5  2000  0.384  0.272  0.047  0.184  0.116   0.567       0.465        0.355       1.22
+  21   4    0.5  2000  0.400  0.245  0.171  0.190  0.162   0.513       0.439        0.313       1.17
+  21   6    0.5  2000  0.488  0.230  0.194  0.208  0.197   0.419       0.400        0.266       1.05
+  21   8    0.5  2000  0.515  0.238  0.221  0.231  0.222   0.379       0.367        0.240       1.03
+  21  10    0.5  2000  0.558  0.281  0.275  0.278  0.280   0.344       0.344        0.225       1.00
+  21   1    1.0  2000  0.447  0.798  0.000  0.800  0.119   0.976       0.215        0.597       4.53
+  21   2    1.0  2000  0.597  0.555  0.001  0.365  0.213   0.701       0.471        0.429       1.49
+  21   3    1.0  2000  0.685  0.500  0.111  0.352  0.307   0.557       0.480        0.355       1.16
+  21   4    1.0  2000  0.782  0.558  0.391  0.444  0.438   0.498       0.436        0.313       1.14
+  21   6    1.0  2000  0.877  0.652  0.554  0.590  0.595   0.425       0.398        0.265       1.07
+  21   8    1.0  2000  0.916  0.715  0.668  0.680  0.690   0.391       0.367        0.240       1.06
+  21  10    1.0  2000  0.948  0.768  0.757  0.770  0.768   0.352       0.345        0.224       1.02
+
+euro adoption (1999, Greece 2001) on growth, 1970-2019: treated countries 11
+  b -0.552, CR1 se 0.355, conventional se 0.237, t -1.55
+  p: conventional 0.0203, CR1 0.1358, WCR 0.125, WCU 0.118, RI 0.153 (random 9999 assignments)
+  |t*| quantiles 2.5/50/97.5%: WCR 0.04, 0.70, 2.50; WCU 0.03, 0.71, 2.46
+  share of WCR |t*| within 10% of |t|: 0.081
+
+Germany from 2005 (Hartz IV) on the employment rate, 1991-2019: treated countries 1
+  b 1.508, CR1 se 0.416, conventional se 0.613, t 3.63
+  p: conventional 0.0142, CR1 0.0017, WCR 0.429, WCU 0.003, RI 0.571 (exact over 21 assignments)
+  |t*| quantiles 2.5/50/97.5%: WCR 1.07, 3.45, 6.28; WCU 0.03, 0.66, 2.47
+  share of WCR |t*| within 10% of |t|: 0.227
+
+Germany: employment rate (persons engaged per 100 people), Germany and the mean of the other 20
+  1991: 48.6 and 45.2
+  2000: 48.7 and 46.8
+  2005: 47.7 and 47.7
+  2010: 50.3 and 47.2
+  2019: 53.6 and 49.0
+
+the 2005 step given to each country in turn (employment rate, 1991-2019), sorted by |t|
+   1 PRT b -3.56 t -9.32 CR1 p 0.0000
+   2 USA b -3.35 t -8.68 CR1 p 0.0000
+   3 NZL b +3.00 t +7.63 CR1 p 0.0000
+   4 JPN b -2.43 t -6.01 CR1 p 0.0000
+   5 AUS b +2.06 t +5.04 CR1 p 0.0001
+   6 DNK b -1.99 t -4.84 CR1 p 0.0001
+   7 IRL b +1.88 t +4.56 CR1 p 0.0002
+   8 NLD b +1.82 t +4.42 CR1 p 0.0003
+   9 GRC b -1.74 t -4.21 CR1 p 0.0004
+  10 FIN b +1.66 t +4.02 CR1 p 0.0007
+  11 ESP b +1.63 t +3.93 CR1 p 0.0008
+  12 DEU b +1.51 t +3.63 CR1 p 0.0017
+  13 FRA b -1.36 t -3.27 CR1 p 0.0038
+  14 CAN b +1.36 t +3.26 CR1 p 0.0039
+  15 SWE b -1.26 t -3.01 CR1 p 0.0070
+  16 AUT b +1.12 t +2.66 CR1 p 0.0149
+  17 ITA b -0.52 t -1.22 CR1 p 0.2366
+  18 NOR b +0.39 t +0.93 CR1 p 0.3612
+  19 CHE b -0.20 t -0.47 CR1 p 0.6446
+  20 GBR b -0.19 t -0.44 CR1 p 0.6647
+  21 BEL b +0.14 t +0.33 CR1 p 0.7422
+  countries with CR1 p below 0.05: 16 of 21

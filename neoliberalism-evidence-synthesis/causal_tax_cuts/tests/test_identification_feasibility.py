@@ -368,6 +368,7 @@ class IdentificationFeasibilityTests(unittest.TestCase):
                 "joint_wdi_hull": "1" * 64,
                 "macro_matching_pretrends": "2" * 64,
                 "legal_register": "3" * 64,
+                "dynamic_source_audit": "6" * 64,
             },
             "normalized_input_sha256": {
                 "joint_wdi_hull": "4" * 64,
@@ -383,6 +384,12 @@ class IdentificationFeasibilityTests(unittest.TestCase):
         self.assertEqual(
             verify_frozen_reference(drift, baseline),
             "same_original_data_and_scientific_inputs_derived_roundoff_only",
+        )
+        changed_manifest = deepcopy(drift)
+        changed_manifest["input_sha256"]["dynamic_source_audit"] = "7" * 64
+        self.assertEqual(
+            verify_frozen_reference(changed_manifest, baseline),
+            "same_scientific_results_changed_derived_manifests",
         )
         bad_science = deepcopy(drift)
         bad_science["normalized_input_sha256"]["joint_wdi_hull"] = "9" * 64

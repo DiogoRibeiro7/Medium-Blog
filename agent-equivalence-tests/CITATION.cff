@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Equivalence testing for AI agent comparisons: thirty agent designs and their simplest baselines, reanalysed"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-06
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/agent-equivalence-tests"
+references:
+  - type: software
+    title: "thirty-agents: thirty AI agent architectures, each tested against a simple design"
+    authors:
+      - family-names: Khan
+        given-names: Fareed
+    year: 2026
+    url: "https://github.com/FareedKhan-dev/thirty-agents"
+    commit: "8e681bacb117101d347eee69de1596be0e5c2b76"
+  - type: article
+    title: "Simple improved confidence intervals for comparing matched proportions"
+    authors:
+      - family-names: Agresti
+        given-names: Alan
+      - family-names: Min
+        given-names: Yongyi
+    year: 2005
+    journal: "Statistics in Medicine"
+    doi: "10.1002/sim.1781"
+  - type: article
+    title: "The McNemar test for binary matched-pairs data: mid-p and asymptotic are better than exact conditional"
+    authors:
+      - family-names: Fagerland
+        given-names: Morten W.
+      - family-names: Lydersen
+        given-names: Stian
+      - family-names: Laake
+        given-names: Petter
+    year: 2013
+    journal: "BMC Medical Research Methodology"
+    doi: "10.1186/1471-2288-13-91"
+  - type: article
+    title: "Equivalence tests: a practical primer for t tests, correlations, and meta-analyses"
+    authors:
+      - family-names: Lakens
+        given-names: Daniël
+    year: 2017
+    journal: "Social Psychological and Personality Science"
+    doi: "10.1177/1948550617697177"
+  - type: article
+    title: "Vote-counting methods in research synthesis"
+    authors:
+      - family-names: Hedges
+        given-names: Larry V.
+      - family-names: Olkin
+        given-names: Ingram
+    year: 1980
+    journal: "Psychological Bulletin"
+    doi: "10.1037/0033-2909.88.2.359"

@@ -1,9 +1,6 @@
 # A Machine Does Not Fail at Its Mean
 
-Reproducible companion to **article #8** in the
-[chronological article index](../ARTICLES.md).
-Read the manuscript:
-[A Machine Does Not Fail at Its Mean: Reliability Statistics, Censoring, and Maintenance Decisions](article.md).
+Reproducible research companion to [A Machine Does Not Fail at Its Mean: Reliability Statistics, Censoring, and Maintenance Decisions](article.md).
 
 The study is a deliberately inspectable, fully **synthetic** industrial
 reliability example. Its failure ages, administrative censoring windows,

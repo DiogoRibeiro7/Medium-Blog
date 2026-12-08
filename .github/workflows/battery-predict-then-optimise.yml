@@ -1,0 +1,110 @@
+name: Reproduce battery-predict-then-optimise
+
+on:
+  pull_request:
+    paths:
+      - 'battery-predict-then-optimise/**'
+      - 'data_sources/battery-predict-then-optimise.json'
+      - '.github/workflows/battery-predict-then-optimise.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'battery-predict-then-optimise/**'
+      - 'data_sources/battery-predict-then-optimise.json'
+      - '.github/workflows/battery-predict-then-optimise.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: battery-predict-then-optimise/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r battery-predict-then-optimise/requirements.txt
+
+      - name: Lint
+        working-directory: battery-predict-then-optimise
+        run: ruff check . && ruff format --check .
+
+      - name: Test the battery programme, SPO+ and the evaluation on fixed inputs
+        working-directory: battery-predict-then-optimise
+        run: python -m unittest discover -s tests -v
+
+      - name: Restore the battery-predict-then-optimise sources
+        id: own-cache
+        uses: actions/cache@v4
+        with:
+          path: battery-predict-then-optimise/.cache
+          key: battery-predict-then-optimise-${{ hashFiles('data_sources/battery-predict-then-optimise.json') }}
+          restore-keys: battery-predict-then-optimise-
+
+      # The 98 files are the same vintage as the merit-order-effect sources; reuse that cache where the pins agree,
+      # so the free Open-Meteo API is not asked again.
+      - name: Restore the merit-order-effect sources
+        if: steps.own-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: merit-order-effect/.cache
+          key: merit-order-effect-${{ hashFiles('data_sources/merit-order-effect.json') }}
+          restore-keys: merit-order-effect-
+
+      - name: Copy the files whose pins agree
+        if: steps.own-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p battery-predict-then-optimise/.cache
+          python - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          files = json.loads(Path("data_sources/battery-predict-then-optimise.json").read_text())["files"]
+          src_dir, dst_dir = Path("merit-order-effect/.cache"), Path("battery-predict-then-optimise/.cache")
+          n = 0
+          for f in files:
+              src, dst = src_dir / f["path"], dst_dir / f["path"]
+              if not dst.exists() and src.exists() and hashlib.sha256(src.read_bytes()).hexdigest() == f["sha256"]:
+                  shutil.copy2(src, dst)
+                  n += 1
+          print(f"copied {n} of {len(files)} files from the merit-order-effect cache")
+          PY
+
+      - name: Download, verify and build the tables
+        working-directory: battery-predict-then-optimise
+        run: python fetch.py build
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: battery-predict-then-optimise
+        run: |
+          python battery_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=battery-predict-then-optimise/output.txt::output of battery_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: battery-predict-then-optimise
+        run: |
+          python figures.py
+          for f in fig1_daily_shape fig2_concentration fig3_accuracy_money fig4_error_vs_loss fig5_example_days \
+                   fig6_differences fig7_regimes; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

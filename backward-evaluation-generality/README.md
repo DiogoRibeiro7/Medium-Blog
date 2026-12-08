@@ -23,6 +23,8 @@ Holt–Winters and LightGBM, each with Gaussian and Student-t predictive distrib
 | `78ea08e` | compute workflow fix (its first run computed every shard but failed at the final `git pull`); figures script |
 | `4773e5c` | results and figures, committed by the compute workflow |
 
+The one-time availability probe workflow has been retired; its [original configuration](https://github.com/DiogoRibeiro7/Medium-Blog/blob/71e30771a966a33eebcc233e0348cba19703680b/.github/workflows/backward-evaluation-generality-probe.yml) remains in Git history. The committed probe script and logs are retained as pre-registration evidence and should not be overwritten by a fresh availability check. The reproducibility workflow remains available.
+
 ## Files
 
 - `PREREGISTRATION.md`: the findings F1–F3, the data and inclusion rules, models, settings, verdict
@@ -42,6 +44,8 @@ Holt–Winters and LightGBM, each with Gaussian and Student-t predictive distrib
 - `tests/`: unit tests on synthetic data.
 
 ## Run
+
+Reproduction uses the committed inputs under `data/`, including their original fetch logs. Do not refresh them in place: a new retrieval can change data vintages, availability, or inclusion decisions. The original acquisition workflow is preserved [in Git history](https://github.com/DiogoRibeiro7/Medium-Blog/blob/984e70b6211047ae39c8bfc9bc1971e0a29d3d32/.github/workflows/backward-evaluation-generality-data.yml); it has been retired from the active tree. For a separately reviewed study requiring a new vintage, follow the [shared research data reuse policy](../docs/shared-research-data.md). The historical `fetch.py` is retained for provenance and can write to a separate, new directory using `--out`; it is not part of reproduction of the frozen results.
 
 The full computation (329 series × 4 families × 2 distributions, refits every 91 days) takes about
 three CPU-hours. The workflow `.github/workflows/backward-evaluation-generality.yml` splits it into 17

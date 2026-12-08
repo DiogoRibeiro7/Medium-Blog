@@ -153,6 +153,32 @@ print(
 )
 xs_, apd = core.period_doubling()
 print(f"psi multiplier -1 at x* = {s(xs_, 25)}, a_PD = S(x*) = {s(apd, 25)}")
+d1, beta, gamma, kappa, schw = core.flip_coefficients(lambda t: core.psi(t, apd), xs_)
+print(
+    f"at a = a_PD itself: psi'(x*) = {s(d1, 12)}, beta (second derivative / 2) = {s(beta, 6)},"
+    f" gamma (third derivative / 6) = {s(gamma, 6)}, kappa = beta^2 + gamma = {s(kappa, 6)},"
+    f" Schwarzian derivative of psi at x* = {s(schw, 6)} (= -6 kappa)"
+)
+print(f"  kappa > 0: x* still attracts, two steps give x* + d - 2 kappa d^3, error ~ {s(1 / sqrt(2 * kappa), 4)}/sqrt(n)")
+with mp.workdps(20):
+    errs = core.errors_along_orbit(lambda t: core.psi(t, apd), xs_, mpf(3), (1000, 10000, 100000))
+for n, err in errs.items():
+    print(
+        f"  from x = 3, n = {n:>6}: |x_n - x*| = {s(err, 4)}, predicted 1/sqrt(2 kappa n) = {s(1 / sqrt(2 * kappa * n), 4)},"
+        f" n |x_n - x*|^2 = {s(n * err**2, 5)} (limit 1/(2 kappa) = {s(1 / (2 * kappa), 5)})"
+    )
+random.seed(11)
+apd_f, xs_f = float(apd), float(xs_)
+errs_f = []
+for _ in range(100):
+    x = 1 + 1 / apd_f + random.random() * (30 - 1 / apd_f)
+    for _ in range(10000):
+        x = math.exp((math.log(apd_f) + math.log(x - 1)) / x)
+    errs_f.append(abs(x - xs_f))
+print(
+    f"  100 random starts in (1 + 1/a, 31), after 10,000 steps: |x_n - x*| between {min(errs_f):.3f} and {max(errs_f):.3f}"
+    f" (predicted {float(1 / sqrt(2 * kappa * 10000)):.3f})"
+)
 for a in (mpf(4), mpf(49), mpf(1000)):
     x1, x2, _, _ = core.roots(a)
     m1, m2 = core.multipliers(x1), core.multipliers(x2)
@@ -199,6 +225,25 @@ a0 = findroot(lambda t: core.two_cycle(t)[2], mpf(300))
 p0, q0, _ = core.two_cycle(a0)
 crit = findroot(lambda x: x / (x - 1) - log(a0) - log(x - 1), mpf("1.3"))
 print(f"multiplier 0 (superstable cycle) at a = {s(a0, 8)}: p = {s(p0, 8)}, critical point of psi {s(crit, 8)}")
+# nondegeneracy of the period-doubling: flip coefficient and transversality, then the normal form's predictions
+with mp.workdps(40):
+    psi_ap = lambda t: core.psi(t, apd)  # noqa: E731
+    c_flip = mp.diff(psi_ap, xs_, 2) ** 2 / 4 + mp.diff(psi_ap, xs_, 3) / 6
+    dmu = core.period_doubling_transversality(xs_, apd)
+    dmu_num = mp.diff(lambda t: core.multipliers(core.roots(t)[1])["psi"], apd)
+print(f"flip coefficient psi''(x*)^2/4 + psi'''(x*)/6 = {s(c_flip, 9)} (nonzero and positive: supercritical)")
+print(
+    f"transversality: d mu/d a at a_PD = -F''(x*)/(2 a_PD) = {s(dmu, 9)}, numerical derivative {s(dmu_num, 9)},"
+    f" F''(x*) = {s(core.d2F(xs_), 9)}"
+)
+for a in (mpf(64), mpf("64.5"), mpf(65)):
+    p, q, m = core.two_cycle(a)
+    lam = -dmu * (a - apd)
+    print(
+        f"a = {s(a, 4)}: lambda = |d mu/d a| (a - a_PD) = {s(lam, 5)}, cycle half-width (v - u)/2 = {s((q - p) / 2, 6)},"
+        f" normal form sqrt(lambda/c) = {s(sqrt(lam / c_flip), 6)}, cycle multiplier {s(m, 7)},"
+        f" normal form 1 - 4 lambda = {s(1 - 4 * lam, 7)}"
+    )
 lo_ = apd * exp(mpf("0.02"))
 grid = [lo_ * (mpf(10) ** 15 / lo_) ** (mpf(k) / 119) for k in range(120)]
 ms = [core.two_cycle(t)[2] for t in grid]
@@ -247,12 +292,37 @@ for eps in (mpf(10) ** -8, mpf(10) ** -12):
         La = log(mpf(af))
         exact = core.newton(lambda t, La=La: core.F(t) - La, core.dF, x0 + mpf("0.1"))[0][-1]
         print(f"   large root in double precision for the double nearest to a: relative error {s(abs(mpf(xf) - exact) / exact, 2)}")
+    # the same double a, with the equation rewritten around the fold: x = x0 + t, the residual as a Taylor sum
+    # sum_k c_k t^k - ln(a/a0), constants x0, a0 stored as two doubles each, ln(a/a0) by log1p; all in double
+    xs_fold = core.fold_shift_double(af, x0, astar)
+    print(
+        f"   same double a, equation rewritten around the fold, still in double precision: relative error"
+        f" {s(abs(mpf(xs_fold) - exact) / exact, 2)}"
+    )
 
 # ------------------------------------------------------------------ 9. the series
 section("9. A convergent series for the small root")
 exact = core.lagrange_coefficients(12, exact=True)
 print("c_1 ... c_12 =", ", ".join(str(c) for c in exact))
 mp.dps = 40
+# the radius by Rouche: on |z| = tau = x0 - 1 the modulus of Phi(z) = (1 + z)^(1 + z) is largest at z = tau only
+with mp.workdps(40):
+    tau = x0 - 1
+    print(
+        f"Rouche: tau = x0 - 1 = {s(tau, 12)}, tau/Phi(tau) - 1/a* = {s(tau / core.lagrange_phi(tau) - 1 / astar, 3)},"
+        f" tau (1 + ln(1 + tau)) - 1 = {s(tau * (1 + log(1 + tau)) - 1, 3)}"
+    )
+    ratios = core.phi_circle_ratios(tau, 3600)
+    print(
+        f"  |Phi(z)|/Phi(tau) on |z| = tau at 3600 angles: 1 at angle 0 ({s(ratios[0], 12)}), at most {s(max(ratios[1:]), 12)}"
+        f" elsewhere (next to angle 0), smallest {s(min(ratios), 6)}"
+    )
+    for r in (mpf("0.9"), mpf("0.99")):
+        counts = [core.rouche_zero_count(r / astar * exp(1j * psi), tau) for psi in (0, pi / 2, pi, 3 * pi / 2)]
+        print(
+            f"  zeros of z - w Phi(z) in |z| < tau, trapezoidal estimate, |w| = {s(r, 2)}/a* at angles 0, pi/2, pi, 3pi/2:"
+            f" {', '.join(s(n, 8) for n in counts)}"
+        )
 c = core.lagrange_coefficients(200)
 print(f"all of c_1..c_200 positive: {all(t > 0 for t in c)}")
 print(f"c_200/c_199 = {s(c[-1] / c[-2], 8)}, a*(1 - 3/(2*199)) = {s(astar * (1 - mpf(3) / 398), 8)}, a* = {s(astar, 8)}")
@@ -315,6 +385,15 @@ for k, X in encl.items():
     print(f"{k:7s} {d[:52]}   ({len(d.replace('.', '')) - 1} digits shared by both ends)")
 for k, w in widths.items():
     print(f"widths {k:7s}", ", ".join(mp.nstr(t, 2) for t in w))
+flip = core.flip_coefficient_enclosure()
+for k in ("psi'", "flip", "dmu/da"):
+    X = flip[k]
+    print(
+        f"{k:7s} at (x*, a_PD): [{mp.nstr(core.to_mpf(X.a), 15)}, {mp.nstr(core.to_mpf(X.b), 15)}],"
+        f" width {mp.nstr(core.to_mpf(X.delta.b), 2)}"
+    )
+p1, c_iv, dmu_iv = flip["psi'"], flip["flip"], flip["dmu/da"]
+print(f"psi' encloses -1: {p1.a <= -1 <= p1.b}; flip coefficient positive: {c_iv.a > 0}; d mu/d a negative: {dmu_iv.b < 0}")
 
 # ------------------------------------------------------------------ 12. complex solutions
 section("12. Complex solutions of z^z = a(z - 1), a = 49")
@@ -340,7 +419,7 @@ for box in (
 ):
     n = core.zero_count(a, *[mpf(t) for t in box])
     listed = sum(1 for z in sols + [x1] if box[0] < z.real < box[1] and box[2] < z.imag < box[3])
-    print(f"rectangle [{box[0]}, {box[1]}] x [{box[2]}, {box[3]}]: argument principle {abs(float(n)):.6f}, listed {listed}")
+    print(f"rectangle [{box[0]}, {box[1]}] x [{box[2]}, {box[3]}]: quadrature estimate {abs(float(n)):.6f}, listed {listed}")
 
 # ------------------------------------------------------------------ 13. corrections to the first article
 section("13. Checks behind the corrections to the first article")
@@ -351,7 +430,7 @@ for k in (mpf("1.2"), mpf("1.4")):
     for box in ((0.3, 12.3, -18.2, 18.2), (-12.3, -0.3, 0.3, 18.2), (-12.3, -0.3, -18.2, -0.3)):
         n = core.zero_count(k, *[mpf(t) for t in box], pieces=8, shift=False)
         listed = sum(1 for z in zs if box[0] < z.real < box[1] and box[2] < z.imag < box[3])
-        print(f"z^z = {s(k, 3)} (between 1 and e^(1/e)), rectangle {box}: argument principle {abs(float(n)):.3f}, W0 list {listed}")
+        print(f"z^z = {s(k, 3)} (between 1 and e^(1/e)), rectangle {box}: quadrature estimate {abs(float(n)):.3f}, W0 list {listed}")
 x_small = exp(lambertw(log(mpf("0.8")), -1).real)
 print(f"z^z = 0.8 has the second real root exp(W-1(ln 0.8)) = {s(x_small, 6)}, outside the W0 list")
 with mp.workdps(30):
@@ -363,3 +442,45 @@ with mp.workdps(30):
         f"first article, k = k_min(1 + 1e-12): p = {s(p_, 5)}, factor for a relative error in ln k 1/p = {s(1 / p_, 3)}"
         f" (condition number in k: e/p = {s(e_ / p_, 3)})"
     )
+
+# the boundary k = e^e of the first article's iterations B (x <- k^(1/x)) and A (x <- ln k / ln x)
+with mp.workdps(40):
+    e_ = mp.e
+    k_ee = exp(e_)
+    for name, f in (("B: x <- k^(1/x)    ", core.tower_map), ("A: x <- ln k / ln x", core.tower_inverse)):
+        d1, beta, gamma, kappa, _ = core.flip_coefficients(lambda t, f=f: f(t, k_ee), e_)
+        print(
+            f"first article, k = e^e, {name}: multiplier {s(d1, 12)}, beta = {s(beta, 10)}, gamma = {s(gamma, 10)}, kappa = {s(kappa, 10)}"
+        )
+    print(
+        f"  exact for B: beta = 3/(2e) = {s(3 / (2 * e_), 10)}, gamma = -13/(6e^2) = {s(-13 / (6 * e_**2), 10)},"
+        f" kappa = 9/(4e^2) - 13/(6e^2) = 1/(12e^2) = {s(1 / (12 * e_**2), 10)}; A has kappa = -1/(12e^2)"
+    )
+with mp.workdps(20):
+    errs = core.errors_along_orbit(lambda t: core.tower_map(t, k_ee), e_, mpf(3), (1000, 10000, 100000))
+    for n, err in errs.items():
+        print(
+            f"  B from x = 3, n = {n:>6}: |x_n - e| = {s(err, 4)}, predicted e sqrt(6/n) = {s(e_ * sqrt(6 / mpf(n)), 4)},"
+            f" n |x_n - e|^2 = {s(n * err**2, 5)} (limit 6e^2 = {s(6 * e_**2, 5)})"
+        )
+    errs = core.errors_along_orbit(lambda t: core.tower_inverse(t, k_ee), e_, e_ + mpf("0.01"), (10000, 100000))
+    print("  A from x = e + 0.01: |x_n - e| = " + ", ".join(f"{s(err, 5)} after {n} steps" for n, err in errs.items()) + " (moving away)")
+with mp.workdps(30):
+    print("two-cycles a^b = b^a = k of x <- k^(1/x), a = (1 + 1/s)^s, b = (1 + 1/s)^(s + 1), u = ln(1 + 1/s):")
+    for s_ in (mpf(1), mpf(10), mpf(100), mpf(1000)):
+        u = log(1 + 1 / s_)
+        a_, b_ = (1 + 1 / s_) ** s_, (1 + 1 / s_) ** (s_ + 1)
+        lnk = b_ * log(a_)
+        print(
+            f"  s = {s(s_, 4):>5}: a = {s(a_, 8)}, b = {s(b_, 8)}, k = {s(exp(lnk), 10)},"
+            f" ln ln k - 1 = {s(log(lnk) - 1, 5)}, formula {s(core.cycle_family_lnlnk(u) - 1, 5)}"
+        )
+    us = [mpf(10) ** (-6 + 8 * mpf(i) / 399) for i in range(400)]
+    vals = [core.cycle_family_lnlnk(u) for u in us]
+    slope_err = max(abs(core.cycle_family_slope(u) - mp.diff(core.cycle_family_lnlnk, u)) / core.cycle_family_slope(u) for u in us[::40])
+    print(
+        f"  on 400 values of u from 1e-6 to 100: ln ln k - 1 between {s(min(vals) - 1, 4)} and {s(max(vals) - 1, 4)},"
+        f" strictly increasing: {all(y > x for x, y in zip(vals, vals[1:], strict=False))};"
+        f" slope formula against numerical derivative, max relative difference {s(slope_err, 3)}"
+    )
+    print(f"  so k > e^e = {s(exp(mp.e), 12)} on every two-cycle: none at k = e^e, and exactly one for each k > e^e")

@@ -33,6 +33,10 @@ sections:
     title: "Historical archive"
 
 groups:
+  - id: generative-modelling-beyond-neural-networks
+    section: series-methods
+    title: "Generative Modelling Beyond Neural Networks"
+    about: "Lifted Gaussian transport, kernel methods and independent generative modelling experiments."
   - id: causal-inference-in-statistics
     section: series-methods
     title: "Causal Inference in Statistics"
@@ -176,6 +180,7 @@ folders:
   a-label-is-not-ground-truth: statistics-for-data-scientists
   ab_testing: archive
   actuarial-tariff-calibration: {group: actuarial-tariff-calibration, part: 1}
+  agent-equivalence-tests: ml-and-statistical-methods
   agent-eval-runs: ml-and-statistical-methods
   agent-size-evaluation: ml-and-statistical-methods
   agreement-regimes: ml-and-statistical-methods
@@ -191,6 +196,7 @@ folders:
   backward-evaluation-model-choice: {group: backward-evaluation, part: 5}
   backward-evaluation-pooling: {group: backward-evaluation, part: 2}
   Barabasi-Albert_Network: archive
+  battery-predict-then-optimise: {group: energy-chain, part: 6}
   battle-numbers: history-measured
   bayes-problem-first: science-and-mathematics
   Bayestheorem: archive
@@ -242,6 +248,7 @@ folders:
   edge-of-stability: ml-and-statistical-methods
   electoral-fatigue-analysis: economics-and-society
   elliptic-curves: archive
+  engel-curves-basic-needs: economics-and-society
   estado-novo-legacy: history-measured
   eu-capital-exports: {group: europe-low-wage-path, part: 4}
   eu-integration-correlated-shocks: {group: capacity-and-recovery, part: 2}
@@ -301,9 +308,22 @@ folders:
   inverse-problems-for-data-scientists: statistics-for-data-scientists
   island-cable-resilience: operations-and-decisions
   just_fun: archive
+  knowledge-injection-sizing: ml-and-statistical-methods
   large-data-short-history: ml-and-statistical-methods
   learned-branching-variability: operations-and-decisions
   "Levenshtein Distance": archive
+  lgt-anomaly-detection: {group: generative-modelling-beyond-neural-networks, part: 9}
+  lgt-bayesian-posterior: {group: generative-modelling-beyond-neural-networks, part: 7}
+  lgt-change-point: {group: generative-modelling-beyond-neural-networks, part: 3}
+  lgt-conditional-forecasting: {group: generative-modelling-beyond-neural-networks, part: 5}
+  lgt-financial-risk: {group: generative-modelling-beyond-neural-networks, part: 6}
+  lgt-foundations: {group: generative-modelling-beyond-neural-networks, part: 1}
+  lgt-pde-solutions: {group: generative-modelling-beyond-neural-networks, part: 8}
+  lgt-regularisation: {group: generative-modelling-beyond-neural-networks, part: 10}
+  lgt-representation-geometry: {group: generative-modelling-beyond-neural-networks, part: 11}
+  lgt-comparative-assessment: {group: generative-modelling-beyond-neural-networks, part: 12}
+  lgt-tabular: {group: generative-modelling-beyond-neural-networks, part: 4}
+  lgt-time-series: {group: generative-modelling-beyond-neural-networks, part: 2}
   lisbon-metro-ridership: economics-and-society
   llm-spending-centre: ml-and-statistical-methods
   long-horizon-stock-risk: economics-and-society
@@ -316,6 +336,7 @@ folders:
   measurement-error: {group: overcoming-data-challenges, part: 4}
   mechanistic-vs-data-driven-generators: {group: contact-centre-synthetic-data, part: 1}
   medium-equations: tooling
+  merit-order-effect: {group: energy-chain, part: 4}
   midterm-forecast-fit-vs-prediction: {group: midterm-2026-forecast, part: 1}
   minimum-wage-in-work-poverty: {group: europe-low-wage-path, part: 3}
   missing-data-is-not-zero: statistics-for-data-scientists
@@ -334,6 +355,9 @@ folders:
   operational-research-2026: operations-and-decisions
   org-chart-agents: ml-and-statistical-methods
   org-chart-task-fit: ml-and-statistical-methods
+  outage-extreme-days: {group: energy-chain, part: 9}
+  peak-demand-temperature: {group: energy-chain, part: 10}
+  dynamic-pricing-london: {group: energy-chain, part: 11}
   outlier-is-not-an-error: statistics-for-data-scientists
   pandemic-inflation-unequal-recovery: {group: us-political-economy, part: 8}
   pca-vs-latent-factors-for-data-scientists: statistics-for-data-scientists
@@ -354,6 +378,7 @@ folders:
   portugal-iva-zero: economics-and-society
   portugal-labour-share: economics-and-society
   portugal-labour-share-industries: economics-and-society
+  portugal-low-wage-trap: economics-and-society
   portugal-quality-of-life: economics-and-society
   portugal-rave-decade: history-measured
   portugal-realtime-output-gap: economics-and-society
@@ -369,6 +394,7 @@ folders:
   pseudo_labeling_a_simple_semi_supervised_learning_method: archive
   python-missing-data: archive
   python-telegram-tutorial: archive
+  queue-competing-risks: {group: energy-chain, part: 8}
   queueing-theory-for-data-scientists: statistics-for-data-scientists
   R_code: archive
   ranking-extremes: science-and-mathematics
@@ -380,6 +406,7 @@ folders:
   regression-to-the-mean: {group: regression-to-the-mean, part: 1}
   reliability-statistics-for-data-scientists: statistics-for-data-scientists
   restaurant-portion-economics: operations-and-decisions
+  retrieval-stage-eval: ml-and-statistical-methods
   robust-regression: {group: overcoming-data-challenges, part: 3}
   routing-on-real-roads: operations-and-decisions
   sample-selection: {group: overcoming-data-challenges, part: 6}
@@ -423,8 +450,11 @@ folders:
   wealth-origin-sectors: {group: wealth-concentration, part: 3}
   wealth-origin-successions: {group: wealth-concentration, part: 5}
   wealth-origin-synthesis: {group: wealth-concentration, part: 6, title: "What five studies established about inherited billionaire wealth and growth"}
+  wild-bootstrap-few-treated: ml-and-statistical-methods
+  wind-auctions-winners-curse: {group: energy-chain, part: 5}
   wind-farm-ageing: {group: energy-chain, part: 2}
   wind-solar-droughts: {group: energy-chain, part: 1}
+  wind-solar-elcc: {group: energy-chain, part: 7}
   "Web Scrapper": archive
   "work force model": archive
   xx-equals-49: science-and-mathematics

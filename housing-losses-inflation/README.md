@@ -12,7 +12,6 @@ A **hidden loss** is a real loss while the nominal index did not fall. The thesi
 
 ```bash
 python -m pip install -r requirements.txt
-python fetch.py --out data   # also run by the data workflow; see below
 python analysis.py           # results/*.csv and results/summary.txt (a few seconds)
 python figures.py            # figures/fig1_*.png ... fig5_*.png
 python -m pytest -q tests
@@ -25,7 +24,9 @@ python -m pytest -q tests
 - **Jordà–Schularick–Taylor Macrohistory Database, release 6** (annual, 1870–2020, 18 countries). The script keeps only the columns used here: CPI, the Knoll–Schularick–Steger nominal house price index (`hpnom`), and the housing-returns series (`housing_capgain`, `housing_rent_rtn`, `housing_rent_yd`, `housing_tr`).
 - **OECD analytical house price indicators** (quarterly, seasonally adjusted, 2015 = 100, 1970-Q1 to 2026-Q3). The series used are the nominal index (HPI), the real index (RHP, deflated by the private consumption deflator), the rent index (RPI) and the price-to-rent ratio. The analysis keeps the 37 OECD members that report the index.
 
-`.github/workflows/housing-losses-inflation-data.yml` runs `fetch.py` on GitHub's runners. It downloads JST R6 from macrohistory.net and a fresh OECD extract, then reruns the analysis and the figures. It commits only if the data or the results changed. `data/fetch_log.txt` records each source with its size and SHA-256. The JST download is best effort; if it fails, the committed extract is kept. The OECD request is required.
+Reproduce from the committed input snapshots in `data/`; do not refresh them in place. The original [data acquisition workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/f8c4e9e43aee488bcb11b3d792ed8e1670bdf9f3/.github/workflows/housing-losses-inflation-data.yml) has been retired. Historical fetch and build scripts, inputs and request logs remain archived. New data vintages require a separate reviewed acquisition following the [shared research data reuse policy](../docs/shared-research-data.md).
+
+The historical workflow downloaded JST R6 from macrohistory.net and an OECD extract. `data/fetch_log.txt` records each source with its size and SHA-256. The JST download was best effort; the OECD request was required.
 
 The committed JST extract comes from macrohistory.net. Its download link is named `JSTdatasetR6.xlsx` but serves a Stata file, and `fetch.py` reads either format. That file stores the series in single precision (about seven significant digits).
 

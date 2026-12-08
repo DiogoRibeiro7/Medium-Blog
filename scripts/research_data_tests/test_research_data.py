@@ -16,6 +16,7 @@ from data_platform_lab.research.raw import RawDataError
 from scripts.research_data import (
     FLAT_LAYOUT,
     PROJECTS,
+    RELATIVE_LAYOUT,
     ROOT,
     PublicRegistryMirror,
     project_contracts,
@@ -36,11 +37,34 @@ class ResearchDataTests(unittest.TestCase):
                     expected = Path(project) / "data"
                     if project in FLAT_LAYOUT:
                         expected /= Path(source["path"]).name
+                    elif project in RELATIVE_LAYOUT:
+                        expected /= source["path"]
                     else:
                         expected /= Path(contract.dataset) / source["path"]
                     self.assertEqual(item.destination.as_posix(), expected.as_posix())
                     self.assertEqual(item.pin.sha256, source["sha256"])
                     self.assertEqual(item.pin.size_bytes, source["bytes"])
+
+    def test_registry_relative_layout_preserves_original_fetch_destinations(self) -> None:
+        expected_counts = {
+            "food-vat-shares": 7,
+            "services-relative-prices": 5,
+            "eu-material-use": 10,
+            "services-energy-time": 7,
+        }
+        for project, count in expected_counts.items():
+            with self.subTest(project=project):
+                self.assertIn(project, RELATIVE_LAYOUT)
+                (name,) = PROJECTS[project]
+                document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                (contract,) = project_contracts(ROOT, project)
+                # The old fetch.py always used HERE / "data" / f["path"].
+                expected = {
+                    (Path(project) / "data" / source["path"]).as_posix()
+                    for source in document["files"]
+                }
+                self.assertEqual(len(expected), count)
+                self.assertEqual({item.destination.as_posix() for item in contract.files}, expected)
 
     def test_shared_cache_and_explicit_public_transport(self) -> None:
         project = "house-techno-origins"

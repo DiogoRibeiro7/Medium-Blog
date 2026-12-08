@@ -12,6 +12,11 @@ on:
       - 'fixed-or-variable/**'
       - '.github/workflows/fixed-or-variable.yml'
   workflow_dispatch:
+    inputs:
+      compare_live:
+        description: 'Compare the frozen snapshot with current Eurostat responses'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,8 +51,8 @@ jobs:
       - name: Test the methods on cases with a known answer
         run: python -m unittest discover -s tests -v
 
-      - name: Download Euribor, check it against the pinned digest, and compare the snapshot with Eurostat
-        run: python fetch_data.py
+      - name: Retrieve and verify required Euribor input
+        run: python -c "from fetch_data import euribor_csv; print(euribor_csv())"
 
       - name: Rerun the analysis and compare with the committed output
         run: |
@@ -64,3 +69,7 @@ jobs:
           for f in fig1_rates fig2_cost fig3_forecast fig4_paths fig5_premium_payout fig6_new_loan; do
             test -s "figures/$f.png"
           done
+
+      - name: Compare the committed snapshot with Eurostat (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.compare_live }}
+        run: python fetch_data.py

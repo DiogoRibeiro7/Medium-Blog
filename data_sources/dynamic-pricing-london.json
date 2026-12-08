@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "dataset": "low-carbon-london-smart-meters",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "54ba0476b07f6be2e60ceffc7a776ea5224e16f7",
+  "record": [
+    "external/low-carbon-london-smart-meters/metadata.yaml",
+    "datasets/low-carbon-london-dtou-price-schedule-2013-2026-12-07/metadata.yaml"
+  ],
+  "folder": "dynamic-pricing-london",
+  "target": "dynamic-pricing-london/.cache",
+  "retrieved": "2026-12-07",
+  "note": "Low Carbon London smart-meter readings and the 2013 dynamic time-of-use price schedule (UK Power Networks, London Datastore, CC BY 4.0), pinned by URL, size and SHA-256 as downloaded on a GitHub runner on 7 December 2026. Both files carry an HTTP Last-Modified of 21 October 2025: the provider replaced them then, and the readings file now has four columns (no ACORN group). The readings archive (801.7 MB, Deflate64, read through Info-ZIP's unzip) is downloaded from the London Datastore on each run; the registry keeps a private R2 copy. The price schedule is read from the copy the registry stores (dataset low-carbon-london-dtou-price-schedule-2013-2026-12-07, at the registry commit that stored it), and source_url keeps the provider's address. commit is the registry main commit that merged these records.",
+  "consumers": [
+    "dynamic-pricing-london/fetch.py"
+  ],
+  "files": [
+    {
+      "path": "lcl/LCL-FullData.zip",
+      "url": "https://data.london.gov.uk/download/vqm0d/3527bf39-d93e-4071-8451-df2ade1ea4f2/LCL-FullData.zip",
+      "bytes": 801674949,
+      "sha256": "68a35598cc8e70898a7651c482216fb096a0a6910c2d180c616632dfc7a9b014",
+      "source": "UK Power Networks, Low Carbon London: half-hourly smart-meter readings of 5,566 London households, November 2011 to February 2014, London Datastore (CC BY 4.0)"
+    },
+    {
+      "path": "tariffs/Tariffs.xlsx",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/d38aac7502c1c649433ef2c71312a2a8b054ff50/datasets/low-carbon-london-dtou-price-schedule-2013-2026-12-07/raw/tariffs/Tariffs.xlsx",
+      "source_url": "https://data.london.gov.uk/download/vqm0d/14855047-44c2-4856-8a48-e5649200e6ce/Tariffs.xlsx",
+      "bytes": 245384,
+      "sha256": "8a2eff6dcb737aee96cfa6c357d2947604d7f812896405c2ab5f98433d2cb150",
+      "source": "UK Power Networks, Low Carbon London: dynamic time-of-use price signal of every half hour of 2013, London Datastore (CC BY 4.0)"
+    }
+  ]
+}

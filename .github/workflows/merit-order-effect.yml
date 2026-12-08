@@ -1,0 +1,81 @@
+name: Reproduce merit-order-effect
+
+on:
+  pull_request:
+    paths:
+      - 'merit-order-effect/**'
+      - 'data_sources/merit-order-effect.json'
+      - '.github/workflows/merit-order-effect.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'merit-order-effect/**'
+      - 'data_sources/merit-order-effect.json'
+      - '.github/workflows/merit-order-effect.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      # One BLAS thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: merit-order-effect/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r merit-order-effect/requirements.txt
+
+      - name: Lint
+        working-directory: merit-order-effect
+        run: ruff check . && ruff format --check .
+
+      - name: Test the estimators against linearmodels and simulated data
+        working-directory: merit-order-effect
+        run: python -m unittest discover -s tests -v
+
+      # About 290 files; the 198 ERA5 requests take over an hour at the pace the free Open-Meteo API allows.
+      - name: Restore the merit-order-effect sources
+        uses: actions/cache@v4
+        with:
+          path: merit-order-effect/.cache
+          key: merit-order-effect-${{ hashFiles('data_sources/merit-order-effect.json') }}
+          restore-keys: merit-order-effect-
+
+      - name: Download, verify and build the tables
+        working-directory: merit-order-effect
+        run: python fetch.py build
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: merit-order-effect
+        run: |
+          python merit_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=merit-order-effect/output.txt::output of merit_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: merit-order-effect
+        run: |
+          python figures.py
+          for f in fig1_first_stage fig2_shortfall fig3_ols_iv fig4_scale fig5_load fig6_checks; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done
