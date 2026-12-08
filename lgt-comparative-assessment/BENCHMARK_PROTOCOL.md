@@ -1,6 +1,6 @@
 # Phase B — prospective comparative benchmark protocol
 
-Status: proposed, not implemented or executed. Phase A is a retrospective synthesis and must not be used as if it were an independently preregistered hypothesis test.
+Status: initial unconditional stratum frozen and implemented in [benchmark/](benchmark/README.md); execution and verified evidence pending. Phase A is a retrospective synthesis and must not be used as if it were an independently preregistered hypothesis test.
 
 ## Scope and estimands
 
@@ -33,10 +33,10 @@ Calculate paired within-cell differences using independent replication units, wi
 
 ## Acceptance gates before a Part 12 manuscript
 
-- [ ] Freeze a machine-readable experimental design and distinct seed list.
-- [ ] Implement the fresh benchmark, neural and classical controls, independent validation/test separation, budget logging and failure handling.
+- [x] Freeze a machine-readable experimental design and distinct seed list.
+- [x] Implement the initial unconditional benchmark, neural and classical controls, independent validation/test separation, budget logging and failure handling (validation pending).
 - [ ] Run deterministic correctness tests and reproduce numerical evidence locally and on hosted CI; keep machine-dependent timings separate.
 - [ ] Commit complete results, selection records, resource measurements, failure inventory and original figures with immutable source provenance.
 - [ ] Review the observed evidence against the protocol, document any deviations, and pin the manuscript to the merged companion release.
 
-Any deviation requires a documented reason. The actual implementations, grids and timings remain open until Phase B is designed in detail and executed.
+Any deviation requires a documented reason. The initial unconditional design is frozen; trajectory/conditional extensions and verified timing evidence remain open.

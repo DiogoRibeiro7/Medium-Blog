@@ -1,0 +1,102 @@
+name: Run LGT comparative benchmark
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-comparative-assessment/benchmark/**'
+      - '.github/workflows/lgt-comparative-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lgt-comparative-benchmark-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  NUMEXPR_NUM_THREADS: '1'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lgt-comparative-assessment/benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            lgt-comparative-assessment/benchmark/requirements.txt
+            lgt-comparative-assessment/benchmark/requirements-neural.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-neural.txt
+      - name: Verify pinned transport source
+        run: test "$(git hash-object flow.py)" = '4443acf68737e239376dc5d0adc18ac326afd9f3'
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce an isolated eight-family smoke cell twice
+        run: |
+          python run.py --law 'Curved mixture' --n 128 --d 2 --smoke --output "$RUNNER_TEMP/first"
+          python run.py --law 'Curved mixture' --n 128 --d 2 --smoke --output "$RUNNER_TEMP/second"
+          python check_replay.py "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+  cells:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        law: [Gaussian, 'Curved mixture', Student]
+        n: [128, 512]
+        d: [2, 8]
+    defaults:
+      run:
+        working-directory: lgt-comparative-assessment/benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            lgt-comparative-assessment/benchmark/requirements.txt
+            lgt-comparative-assessment/benchmark/requirements-neural.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-neural.txt
+      - name: Run frozen cell
+        env:
+          LAW: ${{ matrix.law }}
+          N: ${{ matrix.n }}
+          D: ${{ matrix.d }}
+        run: python run.py --law "$LAW" --n "$N" --d "$D" --output "$RUNNER_TEMP/cell"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-${{ matrix.law }}-${{ matrix.n }}-${{ matrix.d }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+  aggregate:
+    needs: cells
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r lgt-comparative-assessment/benchmark/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cell-*
+          path: ${{ runner.temp }}/cells
+      - run: python lgt-comparative-assessment/benchmark/aggregate.py "$RUNNER_TEMP/cells" "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lgt-comparative-benchmark-evidence
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error

@@ -1,6 +1,6 @@
 # Lifted Gaussian transport: comparative empirical assessment
 
-Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). It is **not yet executed**. No new claim of compute-matched superiority, neural superiority or real-data performance is made.
+Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark is implemented in [benchmark/](benchmark/README.md); numerical evidence is not yet verified or committed. No new claim of compute-matched superiority, neural superiority or real-data performance is made.
 
 ## Research question
 
@@ -55,4 +55,4 @@ Development validation: all 13 checks and all source row counts/pairings passed 
 
 ## Next phase
 
-The original series plan calls for a fresh comparative benchmark with controlled compute and tuning budgets, including appropriate neural alternatives. [The protocol](BENCHMARK_PROTOCOL.md) defines the prospective design and acceptance criteria. No fresh benchmark result or final manuscript should be reported until those runs are available and verified.
+The original series plan calls for a fresh comparative benchmark with controlled compute and tuning budgets, including appropriate neural alternatives. [The protocol](BENCHMARK_PROTOCOL.md) defines the prospective design and acceptance criteria. The frozen design and implementation are in [benchmark/](benchmark/README.md). No fresh benchmark result or final manuscript should be reported until those runs are available and verified.
