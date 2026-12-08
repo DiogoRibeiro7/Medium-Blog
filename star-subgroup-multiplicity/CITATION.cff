@@ -1,0 +1,98 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Subgroup analysis in the Tennessee STAR class-size experiment: Holm, Benjamini-Hochberg, empirical Bayes shrinkage and a relabelling null"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-05
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/star-subgroup-multiplicity"
+references:
+  - type: data
+    title: "Tennessee's Student Teacher Achievement Ratio (STAR) project"
+    authors:
+      - family-names: Achilles
+        given-names: C. M.
+      - family-names: Bain
+        given-names: H. P.
+      - family-names: Bellott
+        given-names: F.
+      - family-names: Boyd-Zaharias
+        given-names: J.
+      - family-names: Finn
+        given-names: J.
+      - family-names: Folger
+        given-names: J.
+      - family-names: Johnston
+        given-names: J.
+      - family-names: Word
+        given-names: E.
+    year: 2008
+    publisher:
+      name: "Harvard Dataverse"
+    doi: "10.7910/DVN/SIWH9F"
+  - type: book
+    title: "Applied Econometrics with R"
+    authors:
+      - family-names: Kleiber
+        given-names: Christian
+      - family-names: Zeileis
+        given-names: Achim
+    year: 2008
+    publisher:
+      name: "Springer"
+    doi: "10.1007/978-0-387-77318-6"
+  - type: article
+    title: "Experimental estimates of education production functions"
+    authors:
+      - family-names: Krueger
+        given-names: Alan B.
+    year: 1999
+    journal: "The Quarterly Journal of Economics"
+    volume: 114
+    issue: 2
+    start: 497
+    end: 532
+    doi: "10.1162/003355399556052"
+  - type: article
+    title: "A simple sequentially rejective multiple test procedure"
+    authors:
+      - family-names: Holm
+        given-names: Sture
+    year: 1979
+    journal: "Scandinavian Journal of Statistics"
+    volume: 6
+    issue: 2
+    start: 65
+    end: 70
+  - type: article
+    title: "Controlling the false discovery rate: a practical and powerful approach to multiple testing"
+    authors:
+      - family-names: Benjamini
+        given-names: Yoav
+      - family-names: Hochberg
+        given-names: Yosef
+    year: 1995
+    journal: "Journal of the Royal Statistical Society Series B"
+    volume: 57
+    issue: 1
+    start: 289
+    end: 300
+    doi: "10.1111/j.2517-6161.1995.tb02031.x"
+  - type: article
+    title: "Meta-analysis in clinical trials"
+    authors:
+      - family-names: DerSimonian
+        given-names: Rebecca
+      - family-names: Laird
+        given-names: Nan
+    year: 1986
+    journal: "Controlled Clinical Trials"
+    volume: 7
+    issue: 3
+    start: 177
+    end: 188
+    doi: "10.1016/0197-2456(86)90046-2"

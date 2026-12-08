@@ -74,7 +74,7 @@ python figures.py
 
 `analysis.py --check` verifies the **SHA-256 of every frozen input** from `data/manifest.json` and compares its derived CSV and JSON with the committed results byte for byte. The figures are generated offline and validated as PNGs in unit tests; rendered pixels are not compared across operating systems and font-library versions.
 
-The [source manifest](data/manifest.json) pins the source-repository revision and records the single substantive extraction: a balanced subset of the existing Eurostat FTE salary snapshot (five geographies, 2015–2025). All other CSV files are unmodified copies of public, already documented research outputs. No invented data or external API calls are involved in this offline descriptive companion. The separate tax-cut source workflow retrieves official inputs.
+The [source manifest](data/manifest.json) pins the source-repository revision and records the single substantive extraction: a balanced subset of the existing Eurostat FTE salary snapshot (five geographies, 2015–2025). All other CSV files are unmodified copies of public, already documented research outputs. No invented data or external API calls are involved in this offline descriptive companion. The separate [tax-cut source workflow](../.github/workflows/causal-tax-source-probe.yml) retrieves official inputs only on explicit manual dispatch. Routine pull requests retain offline tests and frozen-output verification; a live probe is a separate investigation, not a requirement for reproduction.
 
 ## Identification and what **cannot** be concluded
 

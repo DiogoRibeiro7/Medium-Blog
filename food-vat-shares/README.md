@@ -33,14 +33,16 @@ All numbers are from `output.txt`. A fall of 1% in food prices, fully passed on,
 
 The data are a canonical snapshot in the data registry, [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), `datasets/eurostat-food-vat-incidence`. It holds seven Eurostat JSON-stat responses retrieved on 24 November 2026: `hbs_str_t223`, `hbs_exp_t133`, `hbs_exp_t111`, `icw_aff_01`, `icw_sr_10`, `ilc_di01` and `prc_hicp_aind`. Eurostat's API serves only the current vintage, so the registry keeps the bytes.
 
-The registry commit, URLs, sizes and SHA-256 are in [`../data_sources/eurostat-food-vat-incidence.json`](../data_sources/eurostat-food-vat-incidence.json). `fetch.py` downloads the files into `data/` and stops if any byte differs. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
+The registry commit, URLs, sizes and SHA-256 are in [`../data_sources/eurostat-food-vat-incidence.json`](../data_sources/eurostat-food-vat-incidence.json). `fetch.py` resolves the same pinned files into `data/raw/` through the shared Data Platform Lab cache and stops if any byte differs. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
 
 ## Reproduce
+
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live Eurostat requests.
 
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v    # the functions against answers known by construction
-python fetch.py                            # the seven files, from the pinned registry commit
+python fetch.py --backend registry        # verified pinned snapshot (public reproduction)
 python vat_numbers.py > output.txt         # every number in the article; also writes results/
 python figures.py                          # figures/
 ```
@@ -59,7 +61,7 @@ The workflow `.github/workflows/food-vat-shares.yml` runs all of this from a cle
 
 ## Files
 
-- **`fetch.py`**: download and verify the registry snapshot.
+- **`fetch.py`**: resolve and verify the pinned snapshot through the shared cache.
 - **`jsonstat.py`**: read a JSON-stat 2.0 response into a table.
 - **`vat_core.py`**: budget tables, profiles by fifth, concentration and Kakwani indices, the inequality identity, income positions.
 - **`vat_numbers.py`**: all numbers, printed in order, and the tables in `results/`.

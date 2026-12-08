@@ -1,0 +1,1323 @@
+[
+  {
+    "source": "foundations",
+    "stage": "printed",
+    "group": [],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT",
+        "Gaussian",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "Mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "energy"
+      },
+      {
+        "field": "close",
+        "direction": "context",
+        "transform": "identity",
+        "name": "close"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 3
+  },
+  {
+    "source": "time-series",
+    "stage": "selected",
+    "group": [
+      "process"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT-temporal",
+        "Gaussian",
+        "baseline"
+      ],
+      [
+        "LGT-temporal",
+        "VAR-residual",
+        "baseline"
+      ],
+      [
+        "LGT-temporal",
+        "Block bootstrap",
+        "baseline"
+      ],
+      [
+        "LGT-temporal",
+        "LGT-level",
+        "representation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "energy"
+      },
+      {
+        "field": "acf",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "acf"
+      },
+      {
+        "field": "cross",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "cross"
+      },
+      {
+        "field": "spectrum",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "spectrum"
+      },
+      {
+        "field": "coherence",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "coherence"
+      },
+      {
+        "field": "occupancy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "occupancy"
+      },
+      {
+        "field": "dwell",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "dwell"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "change-point",
+    "stage": "null",
+    "group": [
+      "rho"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Full MMD",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Energy",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian GLR",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "CUSUM",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "rate",
+        "direction": "context",
+        "transform": "identity",
+        "name": "null_false_alarm"
+      },
+      {
+        "field": "restricted",
+        "direction": "context",
+        "transform": "identity",
+        "name": "null_restricted_run_length"
+      }
+    ],
+    "unit": null,
+    "expected_units": 1,
+    "filter": {
+      "scenario": "null"
+    }
+  },
+  {
+    "source": "change-point",
+    "stage": "alternative",
+    "group": [
+      "rho",
+      "scenario"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Full MMD",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Energy",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian GLR",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "CUSUM",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "rate",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "conditional_detection"
+      },
+      {
+        "field": "restricted",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "restricted_delay"
+      },
+      {
+        "field": "early",
+        "direction": "context",
+        "transform": "identity",
+        "name": "early_alarm_count"
+      }
+    ],
+    "unit": null,
+    "expected_units": 1,
+    "filter": {
+      "scenario": "mean"
+    }
+  },
+  {
+    "source": "change-point",
+    "stage": "alternative",
+    "group": [
+      "rho",
+      "scenario"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Full MMD",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Energy",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian GLR",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "CUSUM",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "rate",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "conditional_detection"
+      },
+      {
+        "field": "restricted",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "restricted_delay"
+      },
+      {
+        "field": "early",
+        "direction": "context",
+        "transform": "identity",
+        "name": "early_alarm_count"
+      }
+    ],
+    "unit": null,
+    "expected_units": 1,
+    "filter": {
+      "scenario": "variance"
+    }
+  },
+  {
+    "source": "change-point",
+    "stage": "alternative",
+    "group": [
+      "rho",
+      "scenario"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Full MMD",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Energy",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian GLR",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "CUSUM",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "rate",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "conditional_detection"
+      },
+      {
+        "field": "restricted",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "restricted_delay"
+      },
+      {
+        "field": "early",
+        "direction": "context",
+        "transform": "identity",
+        "name": "early_alarm_count"
+      }
+    ],
+    "unit": null,
+    "expected_units": 1,
+    "filter": {
+      "scenario": "correlation"
+    }
+  },
+  {
+    "source": "change-point",
+    "stage": "alternative",
+    "group": [
+      "rho",
+      "scenario"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Full MMD",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Energy",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian GLR",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "CUSUM",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "rate",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "conditional_detection"
+      },
+      {
+        "field": "restricted",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "restricted_delay"
+      },
+      {
+        "field": "early",
+        "direction": "context",
+        "transform": "identity",
+        "name": "early_alarm_count"
+      }
+    ],
+    "unit": null,
+    "expected_units": 1,
+    "filter": {
+      "scenario": "copula"
+    }
+  },
+  {
+    "source": "change-point",
+    "stage": "alternative",
+    "group": [
+      "rho",
+      "scenario"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Full MMD",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Energy",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian GLR",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "CUSUM",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "rate",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "conditional_detection"
+      },
+      {
+        "field": "restricted",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "restricted_delay"
+      },
+      {
+        "field": "early",
+        "direction": "context",
+        "transform": "identity",
+        "name": "early_alarm_count"
+      }
+    ],
+    "unit": null,
+    "expected_units": 1,
+    "filter": {
+      "scenario": "serial"
+    }
+  },
+  {
+    "source": "tabular",
+    "stage": "selected",
+    "group": [
+      "process"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT",
+        "Gaussian",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "Copula",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "GMM",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "KDE",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "VAE",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "Bootstrap",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "Mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "energy"
+      },
+      {
+        "field": "marginal_w1",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "marginal_w1"
+      },
+      {
+        "field": "corr_rmse",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "corr_rmse"
+      },
+      {
+        "field": "joint_tail_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "joint_tail_error"
+      },
+      {
+        "field": "invalid",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "invalid"
+      },
+      {
+        "field": "tstr_rmse",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "tstr_rmse"
+      },
+      {
+        "field": "close",
+        "direction": "context",
+        "transform": "identity",
+        "name": "close"
+      },
+      {
+        "field": "exact",
+        "direction": "context",
+        "transform": "identity",
+        "name": "exact"
+      },
+      {
+        "field": "mia_auc",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mia_auc"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "forecast",
+    "stage": "selected",
+    "group": [
+      "process"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "Conditional LGT",
+        "Unconditional Gaussian",
+        "baseline"
+      ],
+      [
+        "Conditional LGT",
+        "VAR-residual",
+        "baseline"
+      ],
+      [
+        "Conditional LGT",
+        "Conditional GMM",
+        "baseline"
+      ],
+      [
+        "Conditional LGT",
+        "Local resampling",
+        "baseline"
+      ],
+      [
+        "Conditional LGT",
+        "Local Gaussian",
+        "baseline"
+      ],
+      [
+        "Conditional LGT",
+        "Mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "energy"
+      },
+      {
+        "field": "crps",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "crps"
+      },
+      {
+        "field": "variogram",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "variogram"
+      },
+      {
+        "field": "rmse",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "rmse"
+      },
+      {
+        "field": "joint_brier",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "joint_brier"
+      },
+      {
+        "field": "coverage80",
+        "direction": "lower",
+        "transform": "coverage80-error",
+        "name": "absolute_coverage80_error"
+      },
+      {
+        "field": "width80",
+        "direction": "context",
+        "transform": "identity",
+        "name": "width80"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "risk",
+    "stage": "selected",
+    "group": [
+      "process"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT-energy",
+        "Gaussian",
+        "baseline"
+      ],
+      [
+        "LGT-energy",
+        "Historical",
+        "baseline"
+      ],
+      [
+        "LGT-energy",
+        "Gaussian copula",
+        "baseline"
+      ],
+      [
+        "LGT-energy",
+        "Student copula",
+        "baseline"
+      ],
+      [
+        "LGT-energy",
+        "Mean-only",
+        "covariance-ablation"
+      ],
+      [
+        "LGT-tail",
+        "LGT-energy",
+        "selection-objective"
+      ],
+      [
+        "LGT-tail",
+        "Historical",
+        "baseline"
+      ],
+      [
+        "LGT-tail",
+        "Student copula",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "energy"
+      },
+      {
+        "field": "es99_rel",
+        "direction": "lower",
+        "transform": "abs",
+        "name": "absolute_es99_relative_error"
+      },
+      {
+        "field": "es99_rel",
+        "direction": "context",
+        "transform": "identity",
+        "name": "signed_es99_relative_error"
+      },
+      {
+        "field": "var99_rel",
+        "direction": "lower",
+        "transform": "abs",
+        "name": "absolute_var99_relative_error"
+      },
+      {
+        "field": "fz99",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "fz99"
+      },
+      {
+        "field": "joint95_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "joint95_error"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "posterior",
+    "stage": "selected",
+    "group": [
+      "case"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT",
+        "Gaussian",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "GMM",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "KDE",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "Resample",
+        "baseline"
+      ],
+      [
+        "LGT",
+        "Mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "energy"
+      },
+      {
+        "field": "mean_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "mean_error"
+      },
+      {
+        "field": "corr_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "corr_error"
+      },
+      {
+        "field": "interval_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "interval_error"
+      },
+      {
+        "field": "mass_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "mass_error"
+      },
+      {
+        "field": "mode_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "mode_error"
+      },
+      {
+        "field": "predictive_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "predictive_energy"
+      },
+      {
+        "field": "predictive_event_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "predictive_event_error"
+      },
+      {
+        "field": "close",
+        "direction": "context",
+        "transform": "identity",
+        "name": "close"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "pde",
+    "stage": "pod",
+    "group": [
+      "process"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT-POD",
+        "Gaussian-POD",
+        "baseline"
+      ],
+      [
+        "LGT-POD",
+        "GMM-POD",
+        "baseline"
+      ],
+      [
+        "LGT-POD",
+        "Mean-only-POD",
+        "covariance-ablation"
+      ],
+      [
+        "LGT-Galerkin",
+        "LGT-POD",
+        "physical-reconstruction"
+      ],
+      [
+        "LGT-Galerkin",
+        "GMM-GP",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "joint_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "joint_energy"
+      },
+      {
+        "field": "field_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "field_energy"
+      },
+      {
+        "field": "qoi_w1",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "qoi_w1"
+      },
+      {
+        "field": "relative_l2",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "relative_l2"
+      },
+      {
+        "field": "residual",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "residual"
+      },
+      {
+        "field": "flux_balance",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "flux_balance"
+      },
+      {
+        "field": "work_balance",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "work_balance"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "pde",
+    "stage": "exact-solver",
+    "group": [
+      "process"
+    ],
+    "model": [
+      "model"
+    ],
+    "pairs": [
+      [
+        "LGT-solve",
+        "GMM-solve",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "joint_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "joint_energy"
+      },
+      {
+        "field": "field_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "field_energy"
+      },
+      {
+        "field": "qoi_w1",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "qoi_w1"
+      },
+      {
+        "field": "relative_l2",
+        "direction": "context",
+        "transform": "identity",
+        "name": "relative_l2"
+      },
+      {
+        "field": "residual",
+        "direction": "context",
+        "transform": "identity",
+        "name": "residual"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "anomaly",
+    "stage": "calibrated",
+    "group": [
+      "process",
+      "scenario"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Lifted BW",
+        "Nystrom MMD",
+        "matched-representation"
+      ],
+      [
+        "Lifted BW",
+        "Gaussian contrast",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Robust MD max",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Robust MD mean",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Isolation forest max",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "Isolation forest mean",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "LOF max",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "LOF mean",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "One-class SVM max",
+        "baseline"
+      ],
+      [
+        "Lifted BW",
+        "One-class SVM mean",
+        "baseline"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "tpr",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "tpr"
+      },
+      {
+        "field": "ap05",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "ap05"
+      },
+      {
+        "field": "roc_auc",
+        "direction": "higher",
+        "transform": "identity",
+        "name": "roc_auc"
+      },
+      {
+        "field": "cost05",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "cost05"
+      },
+      {
+        "field": "fpr",
+        "direction": "context",
+        "transform": "identity",
+        "name": "fpr"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "regularisation",
+    "stage": "selected",
+    "group": [
+      "process",
+      "dimension",
+      "n_train"
+    ],
+    "model": [
+      "policy",
+      "requested_family"
+    ],
+    "pairs": [
+      [
+        "early/LGT",
+        "terminal/LGT",
+        "checkpoint-policy"
+      ],
+      [
+        "early/LGT",
+        "early/Mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "test_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "test_energy"
+      },
+      {
+        "field": "matched_test_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "matched_test_energy"
+      },
+      {
+        "field": "mode_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "mode_error"
+      },
+      {
+        "field": "gap",
+        "direction": "context",
+        "transform": "identity",
+        "name": "gap"
+      },
+      {
+        "field": "close",
+        "direction": "context",
+        "transform": "identity",
+        "name": "close"
+      },
+      {
+        "field": "mia_auc",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mia_auc"
+      },
+      {
+        "field": "attempts",
+        "direction": "context",
+        "transform": "identity",
+        "name": "attempts"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "geometry-selected",
+    "stage": "selected",
+    "group": [
+      "process",
+      "dimension"
+    ],
+    "model": [
+      "requested"
+    ],
+    "pairs": [
+      [
+        "Ratio",
+        "Guarded ratio",
+        "representation-policy"
+      ],
+      [
+        "Ratio",
+        "Projected power",
+        "representation-policy"
+      ],
+      [
+        "Ratio",
+        "Fixed best",
+        "representation-policy"
+      ],
+      [
+        "Ratio",
+        "Annealed LGT",
+        "representation-policy"
+      ],
+      [
+        "Annealed LGT",
+        "Annealed mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "test_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "test_energy"
+      },
+      {
+        "field": "structured_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "structured_energy"
+      },
+      {
+        "field": "mode_error",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "mode_error"
+      },
+      {
+        "field": "close",
+        "direction": "context",
+        "transform": "identity",
+        "name": "close"
+      },
+      {
+        "field": "attempts",
+        "direction": "context",
+        "transform": "identity",
+        "name": "attempts"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5
+  },
+  {
+    "source": "geometry-terminal",
+    "stage": "terminal",
+    "group": [
+      "process",
+      "dimension"
+    ],
+    "model": [
+      "method"
+    ],
+    "pairs": [
+      [
+        "Ratio",
+        "Guarded ratio",
+        "representation-policy"
+      ],
+      [
+        "Ratio",
+        "Projected power",
+        "representation-policy"
+      ],
+      [
+        "Ratio",
+        "Annealed LGT",
+        "representation-policy"
+      ],
+      [
+        "Annealed LGT",
+        "Annealed mean-only",
+        "covariance-ablation"
+      ]
+    ],
+    "metrics": [
+      {
+        "field": "test_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "test_energy"
+      },
+      {
+        "field": "structured_energy",
+        "direction": "lower",
+        "transform": "identity",
+        "name": "structured_energy"
+      },
+      {
+        "field": "mean_ratio",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mean_ratio"
+      },
+      {
+        "field": "mean_desired",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mean_desired"
+      },
+      {
+        "field": "mean_projected",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mean_projected"
+      },
+      {
+        "field": "mean_disc_auc",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mean_disc_auc"
+      },
+      {
+        "field": "mean_width",
+        "direction": "context",
+        "transform": "identity",
+        "name": "mean_width"
+      }
+    ],
+    "unit": "seed",
+    "expected_units": 5,
+    "filter": {
+      "attempts": "12"
+    }
+  }
+]

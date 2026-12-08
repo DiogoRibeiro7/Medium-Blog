@@ -163,7 +163,7 @@ The committed `sector_decomposition_output.txt` was independently calculated fro
 
 ## Reviewed publication snapshot
 
-[PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md) records the verified claims and limitations. The durable snapshot consists of 18 derived evidence files under `results/`, 12 PNGs under `publication_figures/`, and 12 independently typeset PDFs under `print_figures/`. The `publication_evidence.sha256` manifest maps the exact artifact members to their permanent destinations through `publication_snapshot.py`. The promotion workflow copies only these reviewed bytes from the verified artifact; it does not refresh inputs, regenerate a figure, or change results.
+[PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md) records the verified claims and limitations. The durable snapshot consists of 18 derived evidence files under `results/`, 12 PNGs under `publication_figures/`, and 12 independently typeset PDFs under `print_figures/`. The `publication_evidence.sha256` manifest maps the exact artifact members to their permanent destinations through `publication_snapshot.py`. The [historical one-time promotion workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/086644838b04183629c489c3f0a5e6bbc84c9438/.github/workflows/freeze-low-wage-publication.yml) copied only these reviewed bytes from the verified artifact; it did not refresh inputs, regenerate a figure, or change results. The snapshot was committed in [merged PR #931](https://github.com/DiogoRibeiro7/Medium-Blog/pull/931), so the transfer workflow has been retired. The regular CI continues to verify the committed snapshot and reproduce the research independently.
 
 Verify the permanent files from a clean checkout:
 

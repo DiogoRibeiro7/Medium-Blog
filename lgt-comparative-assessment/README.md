@@ -1,0 +1,58 @@
+# Lifted Gaussian transport: comparative empirical assessment
+
+Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark completed on hosted CI. [Evidence review](EVIDENCE_REVIEW.md) documents the independently audited first-run artifact and immutable lock. All original files are committed under [evidence/](evidence/). No new claim of compute-matched superiority, neural superiority or real-data performance is made.
+
+## Research question
+
+Which findings are consistent with a useful covariance correction or representation policy, and where do simpler or domain-specific alternatives remain stronger? Compare within each original task, data-generating process, evaluation metric and stated selection policy. Do not rank all applications by a pooled percentage of wins: the metrics, data, tuning freedom, independent units and computational costs differ.
+
+## Immutable evidence
+
+[sources.json](sources.json) pins all eleven v1 companion releases by both commit and exact Git blob for 12 historical files (2,096 parsed source rows, including reused selected checkpoints). Files remain in the original repository history; no copied datasets, new acquisition, registry or data-platform dependency. Part 1 has only the printed per-seed evidence at rounded precision. All other inputs are the original committed CSVs. Part 11 includes separate selected and terminal evidence, and Part 10 uses the selected policy records.
+
+[comparison-plan.json](comparison-plan.json) is an explicit retrospective inventory, not a prospectively registered hypothesis test. It specifies focal policies, comparators, groups, stages, metric transformations, directions and independent-unit counts. The comparison plan was authored after the original results were known. It does not choose a best comparator from held-out test results.
+
+[contrasts.csv](contrasts.csv) contains 1,475 descriptive comparisons across eleven parts. Source-specific comparison counts: Part 1: 4; Part 2: 56; Part 3: 170; Part 4: 126; Part 5: 84; Part 6: 96; Part 7: 135; Part 8: 80; Part 9: 400; Part 10: 112; Part 11: 212. Repeated comparisons are not independent replications.
+
+- Each seeded contrast pairs the exact same seed within the original experimental cell and averages the metric and raw focal-minus-baseline difference over those units. Three seeds for Part 1, five for each other seeded cell. No cross-study pairing of numerically identical seed labels.
+- A win means a strictly better recorded metric according to its declared direction; ties use tolerance 1e-12 times max(1, absolute values). Counts are descriptive, not p-values or confidence intervals. The aggregate Part 3 comparison has one record per method/cell and intentionally no paired counts. Conditional detection uses the original eligible denominators; false alarms are available in separate null context rows.
+- Part 9 reports nominally calibrated recall, AP, AUC and original prevalence-adjusted cost, with realised FPR as context. Equal nominal calibration does not imply identical realised FPR. Repeated FPR records across scenarios are not separate null experiments.
+- Context metrics (including proximity, attack AUC, signed bias, actual FPR, interval width, attempts and geometry) are never counted as wins/losses. The Part 6 absolute relative tail errors and Part 5 absolute coverage errors are transformed per seed *before* aggregation; the signed bias remains a separate context metric. Gaussian tabular support-invalid values are explicitly not applicable (n=0). Exact-solver near-zero residual differences are context, not a meaningful ranking.
+- Method comparisons use the original selection protocol, not an equal compute or tuning budget. LGT-POD and LGT-Galerkin differ in reconstruction; temporal versus level LGT differs in representation; early and terminal policies differ in search space. No common performance unit or statistical independence across contrasts is assumed.
+
+## Selected findings
+
+- Part 1, all, energy: LGT **0.010667**, Mean-only **0.014500** (3/0/0 paired wins/ties/losses for the focal policy).
+- Part 2, process=VAR, energy: LGT-temporal **0.016305**, VAR-residual **0.011087** (0/0/5 paired wins/ties/losses for the focal policy).
+- Part 3, rho=0.00000000;scenario=variance, conditional_detection: Lifted BW **0.64189**, Nystrom MMD **0.45085** (aggregate; no seed-level paired counts).
+- Part 3, rho=0.00000000;scenario=correlation, conditional_detection: Lifted BW **0.18305**, Gaussian GLR **0.84797** (aggregate; no seed-level paired counts).
+- Part 4, process=Nonlinear, energy: LGT **0.0062262**, VAE **0.023252** (5/0/0 paired wins/ties/losses for the focal policy).
+- Part 4, process=Nonlinear, energy: LGT **0.0062262**, GMM **0.0035805** (0/0/5 paired wins/ties/losses for the focal policy).
+- Part 5, process=Nonlinear, energy: Conditional LGT **0.49772**, Local resampling **0.49287** (1/0/4 paired wins/ties/losses for the focal policy).
+- Part 6, process=Stress mixture, absolute_es99_relative_error: LGT-tail **0.12311**, Historical **0.095822** (2/0/3 paired wins/ties/losses for the focal policy).
+- Part 7, case=Nonlinear-iid, predictive_energy: LGT **0.043057**, GMM **0.0043642** (0/0/5 paired wins/ties/losses for the focal policy).
+- Part 8, process=Mixture material, joint_energy: LGT-Galerkin **0.024221**, LGT-POD **0.021447** (2/0/3 paired wins/ties/losses for the focal policy).
+- Part 8, process=Mixture material, relative_l2: LGT-Galerkin **0.0093203**, LGT-POD **0.18233** (5/0/0 paired wins/ties/losses for the focal policy).
+- Part 9, process=Nonlinear;scenario=context, tpr: Lifted BW **1.0000**, Nystrom MMD **0.13733** (5/0/0 paired wins/ties/losses for the focal policy).
+- Part 9, process=Linear;scenario=cross, tpr: Lifted BW **0.054000**, Gaussian contrast **0.79533** (0/0/5 paired wins/ties/losses for the focal policy).
+- Part 10, process=Mixture;dimension=8;n_train=128, test_energy: early/LGT **0.015649**, terminal/LGT **0.015971** (2/3/0 paired wins/ties/losses for the focal policy).
+- Part 11, process=Mixture;dimension=8, structured_energy: Ratio **0.051233**, Guarded ratio **0.039714** (0/0/5 paired wins/ties/losses for the focal policy).
+- Part 11, process=Mixture;dimension=2, structured_energy: Ratio **0.020554**, Guarded ratio **0.024203** (5/0/0 paired wins/ties/losses for the focal policy).
+
+These are examples from the complete inventory, not a post-hoc scoring rule or a universal ranking. In particular, the covariance correction may improve a matched ablation while a strong classical comparator remains better. Generative fidelity, physical consistency, conditional forecasting, tail accuracy, anomaly detection and privacy are different objectives.
+
+## Reproduce
+
+Node.js 22+ and Git with full history are sufficient. From this folder:
+
+```bash
+node reproduce.mjs --check
+```
+
+The check resolves every pinned historical commit/path to its exact blob, verifies the Git object hash, parses strict row shapes, validates all unit pairings and reruns the 13 numerical/protocol checks. It compares the regenerated CSV byte for byte with the committed evidence. Run without `--check` to intentionally regenerate the CSV. No third-party packages, network calls, credentials or mutable source vintages are needed after checkout with full history.
+
+Development validation: all 13 checks and all source row counts/pairings passed in the connector execution environment using the same pure aggregation functions used by the Node script. The evidence was generated directly from the pinned source files read from GitHub, checking returned blob identifiers. Hosted Git checkout reproduction passed alongside the fresh benchmark on [run 48048334297](https://github.com/DiogoRibeiro7/Medium-Blog/actions/runs/48048334297).
+
+## Phase B evidence and next step
+
+The frozen unconditional design and implementation remain in [benchmark/](benchmark/README.md). [Evidence review](EVIDENCE_REVIEW.md) documents the completed run and independent audit, [the immutable lock](evidence-lock.json) pins the original artifact, and `verify_evidence.py` checks the frozen files and recomputes all summaries offline. The historical benchmark README describes the implementation-time status; this review is the later status record. The actual artifact files are preserved under [evidence/](evidence/), including the original figures. The smoke replay is not a second full-grid reproduction. The next step is editorial synthesis, with the remaining reproducibility limitation stated explicitly.

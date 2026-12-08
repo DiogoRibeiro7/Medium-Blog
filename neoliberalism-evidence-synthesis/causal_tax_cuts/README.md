@@ -80,7 +80,13 @@ country-year coverage and missing years. **It neither extrapolates missing
 years nor claims to reproduce the WID vintage used in the 2022 paper.**
 
 The separate [source-probe GitHub Action](../../.github/workflows/causal-tax-source-probe.yml)
-tests public access and processes the full 18-country WID sample. The live
+is manual-only (`workflow_dispatch`), preserving the ability to investigate a new
+source vintage without making routine pull requests depend on live endpoints.
+The [offline verification workflow](../../.github/workflows/neoliberalism-evidence-synthesis.yml)
+continues to test the causal modules and frozen outputs, including changes to the
+source-probe workflow. Treat any new acquisition as a distinct reviewed vintage
+under the [shared research data reuse policy](../../docs/shared-research-data.md).
+The manual probe tests public access and processes the full 18-country WID sample. The live
 author file was verified to have **969 rows** (19 countries × 51 years) and
 the actual fields `iso3`, `year`, `taxcut_2SD` and `taxcut_1SD`, plus an
 unnamed original row-index column. The runner configures the **2-SD** series

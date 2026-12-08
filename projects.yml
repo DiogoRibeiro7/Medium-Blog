@@ -319,6 +319,9 @@ folders:
   lgt-financial-risk: {group: generative-modelling-beyond-neural-networks, part: 6}
   lgt-foundations: {group: generative-modelling-beyond-neural-networks, part: 1}
   lgt-pde-solutions: {group: generative-modelling-beyond-neural-networks, part: 8}
+  lgt-regularisation: {group: generative-modelling-beyond-neural-networks, part: 10}
+  lgt-representation-geometry: {group: generative-modelling-beyond-neural-networks, part: 11}
+  lgt-comparative-assessment: {group: generative-modelling-beyond-neural-networks, part: 12}
   lgt-tabular: {group: generative-modelling-beyond-neural-networks, part: 4}
   lgt-time-series: {group: generative-modelling-beyond-neural-networks, part: 2}
   lisbon-metro-ridership: economics-and-society
@@ -354,6 +357,7 @@ folders:
   org-chart-task-fit: ml-and-statistical-methods
   outage-extreme-days: {group: energy-chain, part: 9}
   peak-demand-temperature: {group: energy-chain, part: 10}
+  dynamic-pricing-london: {group: energy-chain, part: 11}
   outlier-is-not-an-error: statistics-for-data-scientists
   pandemic-inflation-unequal-recovery: {group: us-political-economy, part: 8}
   pca-vs-latent-factors-for-data-scientists: statistics-for-data-scientists

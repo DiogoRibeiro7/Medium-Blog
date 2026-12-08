@@ -5,11 +5,13 @@ on:
     paths:
       - "neoliberalism-evidence-synthesis/**"
       - ".github/workflows/neoliberalism-evidence-synthesis.yml"
+      - ".github/workflows/causal-tax-source-probe.yml"
   push:
     branches: [main]
     paths:
       - "neoliberalism-evidence-synthesis/**"
       - ".github/workflows/neoliberalism-evidence-synthesis.yml"
+      - ".github/workflows/causal-tax-source-probe.yml"
 
 jobs:
   verify:

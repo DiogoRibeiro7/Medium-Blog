@@ -109,8 +109,9 @@ historical and economic estimates, nonlinear and country-deletion
 sensitivity, held-out losses and paired predictive-loss intervals.
 Both the Medium and print layouts have been rendered locally using the
 reviewed workflow artifact. The canonical pilot CI verifies the projected
-numbers before rendering; a separate main-branch job prepares the
-permanent figure assets on a dedicated review branch.
+numbers before rendering and uploads the reproduced figure package for
+review. The one-time publication staging job has been retired because the
+permanent assets are already committed; see [figure registration history](FIGURES.md#permanent-image-registration).
 
 ## Versioned publication evidence
 

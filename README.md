@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-323 top-level folders: 96 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 40 not yet sorted.
+328 top-level folders: 100 belong to 26 series, 130 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 41 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -76,6 +76,9 @@ Lifted Gaussian transport, kernel methods and independent generative modelling e
 - [`lgt-bayesian-posterior/`](lgt-bayesian-posterior/) — Reusable Bayesian posterior samplers with lifted Gaussian transport
 - [`lgt-pde-solutions/`](lgt-pde-solutions/) — Generative modelling of PDE solutions: can statistical transport respect physics?
 - [`lgt-anomaly-detection/`](lgt-anomaly-detection/) — Anomaly detection through lifted Gaussian geometry
+- [`lgt-regularisation/`](lgt-regularisation/) — Generalisation or memorisation? Regularisation in lifted Gaussian transport
+- [`lgt-representation-geometry/`](lgt-representation-geometry/) — Beyond fixed kernels: adaptive representation geometry and lifting-ratio optimisation
+- [`lgt-comparative-assessment/`](lgt-comparative-assessment/) — Lifted Gaussian transport: comparative empirical assessment
 
 #### Causal Inference in Statistics
 
@@ -187,6 +190,7 @@ One method per problem, from the resource to the grid and the household, in Euro
 - [`queue-competing-risks/`](queue-competing-risks/) — Competing risks from application to operation: US interconnection queues and the British planning pipeline
 - [`outage-extreme-days/`](outage-extreme-days/) — Major event days under extreme value theory: US outage records and European reliability statistics
 - [`peak-demand-temperature/`](peak-demand-temperature/) — Segmented and quantile regression of daily peak electricity demand on temperature
+- [`dynamic-pricing-london/`](dynamic-pricing-london/) — Difference in differences on a dynamic-pricing trial: Low Carbon London, 2013
 
 ### Series: economics and economic history
 
@@ -513,6 +517,7 @@ Add these folders to `projects.yml`.
 - [`simulated-annealing-feature-selection/`](simulated-annealing-feature-selection/) — Simulated annealing for feature selection, tested against stepwise selection and the lasso on rows it never saw
 - [`social-security-surplus/`](social-security-surplus/) — The Social Security surplus behind Portugal's headline surplus
 - [`spending-line-multipliers/`](spending-line-multipliers/) — Spending-line multipliers: wages, pensions and the other lines
+- [`star-subgroup-multiplicity/`](star-subgroup-multiplicity/) — Subgroup analysis in the Tennessee STAR experiment: Holm, Benjamini–Hochberg, empirical Bayes and a relabelling null
 - [`stock-buybacks-ceo-wealth/`](stock-buybacks-ceo-wealth/) — Stock buybacks and CEO wealth: a timing check on aggregate data
 - [`stock-buybacks-insider-sales/`](stock-buybacks-insider-sales/) — Insider selling around buyback announcements, from EDGAR
 - [`suffrage-public-health/`](suffrage-public-health/) — Suffrage laws and child mortality: a staggered difference-in-differences reanalysis

@@ -1,0 +1,39 @@
+name: Verify frozen LGT comparative evidence
+
+on:
+  push:
+    branches:
+      - main
+      - research/lgt-comparative-evidence
+    paths:
+      - 'lgt-comparative-assessment/evidence/**'
+      - 'lgt-comparative-assessment/evidence-lock.json'
+      - 'lgt-comparative-assessment/verify_evidence.py'
+      - '.github/workflows/lgt-comparative-evidence.yml'
+  pull_request:
+    paths:
+      - 'lgt-comparative-assessment/evidence/**'
+      - 'lgt-comparative-assessment/evidence-lock.json'
+      - 'lgt-comparative-assessment/verify_evidence.py'
+      - '.github/workflows/lgt-comparative-evidence.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lgt-comparative-evidence-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python lgt-comparative-assessment/verify_evidence.py

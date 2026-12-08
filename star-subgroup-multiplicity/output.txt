@@ -1,0 +1,153 @@
+Subgroup analysis and multiple comparisons in the Tennessee STAR class-size experiment
+seed 20261205; 1000 classroom relabellings, 200 child relabellings, 500 splits, 100 planted-effect runs per size
+
+== Data: 6325 kindergarten entrants in 79 schools, 1900 in small classes; 323 classrooms reconstructed, 126 of them small
+   effect of a small class (school fixed effects, SE clustered by school), in control-group SDs:
+   reading, kindergarten  n  5789  +0.193 (SE 0.047)  [control mean 435.1, SD 31.2]
+   math, kindergarten     n  5871  +0.188 (SE 0.049)  [control mean 483.0, SD 46.7]
+   reading, grade 1       n  4311  +0.194 (SE 0.045)  [control mean 523.5, SD 55.5]
+   math, grade 1          n  4424  +0.220 (SE 0.048)  [control mean 531.5, SD 42.9]
+   reading, grade 2       n  3474  +0.123 (SE 0.048)  [control mean 590.9, SD 45.4]
+   math, grade 2          n  3467  +0.133 (SE 0.053)  [control mean 586.4, SD 44.2]
+   reading, grade 3       n  3022  +0.154 (SE 0.046)  [control mean 622.2, SD 37.0]
+   math, grade 3          n  3059  +0.112 (SE 0.047)  [control mean 624.8, SD 39.8]
+
+== The search: 22 one-way and 173 two-way subgroups (at least 150 students, 40 per arm, 10 schools with both arms)
+   1496 subgroup-outcome effects, 1448 interaction tests
+   subgroup effects significantly positive 556, not significant 940, significantly negative 0
+   subgroup effects: smallest -0.385, largest +0.815; subgroup size median 1035 students, 35 schools
+   two-level families: in 20 of 48 family-outcome pairs one level is significant and the other is not, while the difference between them is not
+
+== Interaction tests on the real assignment (1448), effect in the subgroup minus the rest:
+   p < 0.05: 67 (4.6%), p < 0.01: 18, Bonferroni threshold 3.5e-05
+   Holm < 0.05: 0, BH q < 0.05: 0, BH q < 0.10: 0, BH q < 0.05 within each outcome: 0
+   ten smallest p-values:
+   Black & suburban                                     reading, grade 1       d +0.408 (SE 0.095) p 0.0020 Holm 1.000 BH 0.660
+   born 1980 Q3 or later & teacher 0-5 years            reading, kindergarten  d +0.377 (SE 0.109) p 0.0022 Holm 1.000 BH 0.660
+   Black & born 1980 Q3 or later                        math, grade 1          d +0.303 (SE 0.097) p 0.0042 Holm 1.000 BH 0.660
+   boys & suburban                                      math, grade 2          d +0.390 (SE 0.116) p 0.0043 Holm 1.000 BH 0.660
+   born 1980 Q2 & teacher on level 1                    math, grade 3          d -0.296 (SE 0.099) p 0.0044 Holm 1.000 BH 0.660
+   boys & Black teacher                                 math, grade 1          d +0.418 (SE 0.114) p 0.0052 Holm 1.000 BH 0.660
+   born 1980 Q3 or later & Black teacher                math, grade 1          d +0.440 (SE 0.121) p 0.0053 Holm 1.000 BH 0.660
+   no free lunch & born 1980 Q2                         math, grade 3          d -0.257 (SE 0.089) p 0.0053 Holm 1.000 BH 0.660
+   free lunch & born 1980 Q1                            reading, grade 2       d +0.296 (SE 0.102) p 0.0060 Holm 1.000 BH 0.660
+   girls & teacher 6-12 years                           math, grade 1          d -0.218 (SE 0.075) p 0.0064 Holm 1.000 BH 0.660
+   the three smallest, on every outcome:
+   Black & suburban (442 students, 11 schools):
+       reading, kindergarten  d +0.290 (SE 0.185) p 0.1476
+       math, kindergarten     d -0.085 (SE 0.142) p 0.5615
+       reading, grade 1       d +0.408 (SE 0.095) p 0.0020
+       math, grade 1          d +0.197 (SE 0.080) p 0.0350
+       reading, grade 2       too few students or schools
+       math, grade 2          too few students or schools
+       reading, grade 3       too few students or schools
+       math, grade 3          too few students or schools
+   born 1980 Q3 or later & teacher 0-5 years (524 students, 23 schools):
+       reading, kindergarten  d +0.377 (SE 0.109) p 0.0022
+       math, kindergarten     d +0.179 (SE 0.124) p 0.1644
+       reading, grade 1       d +0.275 (SE 0.122) p 0.0384
+       math, grade 1          d +0.339 (SE 0.109) p 0.0068
+       reading, grade 2       d +0.221 (SE 0.146) p 0.1503
+       math, grade 2          d +0.251 (SE 0.134) p 0.0786
+       reading, grade 3       d +0.216 (SE 0.147) p 0.1664
+       math, grade 3          d +0.408 (SE 0.140) p 0.0118
+   Black & born 1980 Q3 or later (623 students, 32 schools):
+       reading, kindergarten  d +0.100 (SE 0.103) p 0.3386
+       math, kindergarten     d +0.107 (SE 0.117) p 0.3644
+       reading, grade 1       d +0.144 (SE 0.109) p 0.1968
+       math, grade 1          d +0.303 (SE 0.097) p 0.0042
+       reading, grade 2       d +0.033 (SE 0.135) p 0.8075
+       math, grade 2          d +0.101 (SE 0.130) p 0.4451
+       reading, grade 3       d +0.059 (SE 0.188) p 0.7564
+       math, grade 3          d +0.255 (SE 0.146) p 0.0961
+   most outcomes at p < 0.05 in one direction for a single subgroup: 4 (Black teacher); subgroups with at least 3: 4
+
+== Constant-effect world: 1000 relabellings of the small classrooms within each school
+   interaction p < 0.05: mean 69.1, median 65, 5th to 95th percentile 32 to 122, maximum 195
+   observed 67, share of draws with at least as many 0.481
+   draws with at least one Holm discovery 0.022, with at least one BH discovery 0.024; mean BH discoveries 0.05
+   largest |t| in the search: null median 3.77, 95th percentile 5.05; observed 4.30, share of draws at least as large 0.191
+   interactions beyond the null 95th percentile of the largest |t|: 0
+   p-values below 0.05: observed 67, null 5th-95th 32-122; above 0.95: observed 76, null 5th-95th 52-88
+   most outcomes at p < 0.05 in one direction for a single subgroup: null median 4, share of draws with at least 4: 0.711
+   significantly positive subgroup effects: null mean 629, 5th-95th 410-835
+
+== Children relabelled one by one within each school instead of classrooms (200 draws)
+   Black: SD of the difference, mean over the eight scores: children 0.068, classrooms 0.088, reported SE 0.111
+       average over the eight scores +0.117: permutation p children 0.015, classrooms 0.061
+   free lunch: SD of the difference, mean over the eight scores: children 0.064, classrooms 0.069, reported SE 0.086
+       average over the eight scores +0.043: permutation p children 0.340, classrooms 0.403
+   interaction tests at p < 0.05 per search: children median 74, 5th-95th 37-129; largest |t| 95th percentile 4.77
+
+== Empirical Bayes (DerSimonian-Laird) across all subgroups, by outcome:
+   reading, kindergarten  194 subgroups, mean +0.190, tau 0.000; raw -0.385 to +0.815, shrunk +0.190 to +0.190
+       null tau: zero in 0.726 of draws, 95th percentile 0.054, at least the observed 1.000
+   math, kindergarten     194 subgroups, mean +0.187, tau 0.000; raw -0.201 to +0.619, shrunk +0.187 to +0.187
+       null tau: zero in 0.730 of draws, 95th percentile 0.056, at least the observed 1.000
+   reading, grade 1       191 subgroups, mean +0.203, tau 0.000; raw +0.011 to +0.597, shrunk +0.203 to +0.203
+       null tau: zero in 0.677 of draws, 95th percentile 0.046, at least the observed 1.000
+   math, grade 1          191 subgroups, mean +0.228, tau 0.038; raw -0.147 to +0.739, shrunk +0.189 to +0.282
+       null tau: zero in 0.674 of draws, 95th percentile 0.048, at least the observed 0.099
+   reading, grade 2       183 subgroups, mean +0.141, tau 0.000; raw -0.285 to +0.605, shrunk +0.141 to +0.141
+       null tau: zero in 0.686 of draws, 95th percentile 0.053, at least the observed 1.000
+   math, grade 2          183 subgroups, mean +0.140, tau 0.000; raw -0.102 to +0.570, shrunk +0.140 to +0.140
+       null tau: zero in 0.673 of draws, 95th percentile 0.054, at least the observed 1.000
+   reading, grade 3       180 subgroups, mean +0.161, tau 0.000; raw -0.239 to +0.528, shrunk +0.161 to +0.161
+       null tau: zero in 0.668 of draws, 95th percentile 0.056, at least the observed 1.000
+   math, grade 3          180 subgroups, mean +0.111, tau 0.000; raw -0.168 to +0.561, shrunk +0.111 to +0.111
+       null tau: zero in 0.655 of draws, 95th percentile 0.052, at least the observed 1.000
+
+== Split-sample replication: 500 random halves of the schools; in half A the 5 subgroups with the largest effect on each outcome
+   picked: effect in half A +0.575, shrunk prediction +0.185, effect in half B +0.212; all students: half A +0.165, half B +0.165
+   excess over all students: half A +0.411, half B +0.047, retained 0.12; below the all-student effect in half B 0.459
+   all subgroups, slope of the half-B excess on the half-A excess: mean -0.04, 5th-95th -0.18 to 0.09
+   mean squared error predicting half-B subgroup effects: half-A estimate 0.0562, shrunk 0.0322, half-A effect for all students 0.0313
+   interactions in half A: p < 0.05 mean 65.9; BH q < 0.10 in 0.024 of splits, 23 discoveries in all, 0 replicate in half B (same sign, p < 0.05)
+
+== Krueger's two subgroups as pre-specified tests (effect in the subgroup minus the rest)
+   Black (2058 students, 50 schools):
+       reading, kindergarten  d +0.096 (SE 0.107) p 0.3762, Holm over 16 1.000, BH over the search 0.974, permutation p 0.328
+       math, kindergarten     d +0.062 (SE 0.107) p 0.5650, Holm over 16 1.000, BH over the search 0.976, permutation p 0.549
+       reading, grade 1       d +0.186 (SE 0.100) p 0.0716, Holm over 16 1.000, BH over the search 0.957, permutation p 0.013
+       math, grade 1          d +0.151 (SE 0.103) p 0.1477, Holm over 16 1.000, BH over the search 0.974, permutation p 0.053
+       reading, grade 2       d +0.105 (SE 0.104) p 0.3199, Holm over 16 1.000, BH over the search 0.974, permutation p 0.183
+       math, grade 2          d +0.110 (SE 0.121) p 0.3669, Holm over 16 1.000, BH over the search 0.974, permutation p 0.214
+       reading, grade 3       d +0.092 (SE 0.129) p 0.4808, Holm over 16 1.000, BH over the search 0.976, permutation p 0.312
+       math, grade 3          d +0.134 (SE 0.114) p 0.2464, Holm over 16 1.000, BH over the search 0.974, permutation p 0.144
+       average over the eight outcomes +0.117, positive in 8 of 8, permutation p 0.061 (null 95th percentile 0.121)
+   free lunch (3052 students, 77 schools):
+       reading, kindergarten  d +0.045 (SE 0.081) p 0.5800, Holm over 16 1.000, BH over the search 0.976, permutation p 0.503
+       math, kindergarten     d +0.018 (SE 0.077) p 0.8138, Holm over 16 1.000, BH over the search 0.990, permutation p 0.776
+       reading, grade 1       d -0.015 (SE 0.080) p 0.8528, Holm over 16 1.000, BH over the search 0.990, permutation p 0.818
+       math, grade 1          d +0.097 (SE 0.086) p 0.2634, Holm over 16 1.000, BH over the search 0.974, permutation p 0.134
+       reading, grade 2       d +0.096 (SE 0.082) p 0.2481, Holm over 16 1.000, BH over the search 0.974, permutation p 0.192
+       math, grade 2          d +0.020 (SE 0.096) p 0.8331, Holm over 16 1.000, BH over the search 0.990, permutation p 0.785
+       reading, grade 3       d +0.067 (SE 0.098) p 0.4980, Holm over 16 1.000, BH over the search 0.976, permutation p 0.394
+       math, grade 3          d +0.019 (SE 0.088) p 0.8321, Holm over 16 1.000, BH over the search 0.990, permutation p 0.823
+       average over the eight outcomes +0.043, positive in 7 of 8, permutation p 0.403 (null 95th percentile 0.098)
+
+== Planted extra effect for students on free lunch (constant-effect world otherwise; delta 0 is the null)
+   delta 0.00 SD, 1000 runs; mean estimated interaction -0.009
+       per outcome found: p < 0.05 0.048, Holm over the 16 pre-specified 0.002, BH over the search 0.000, Holm over the search 0.000
+       runs with at least one outcome found: p < 0.05 0.256, Holm over the 16 0.015, BH over the search 0.000
+       pre-specified average over the eight outcomes beyond 0.098 in 0.050 of runs
+       rank of its best outcome in the search: median 150; top hit of the search involves the lunch family in 0.232 of runs
+       BH discoveries per run: cells involving the lunch family 0.01, other cells 0.04
+   delta 0.10 SD, 100 runs; mean estimated interaction +0.090
+       per outcome found: p < 0.05 0.237, Holm over the 16 pre-specified 0.051, BH over the search 0.006, Holm over the search 0.003
+       runs with at least one outcome found: p < 0.05 0.650, Holm over the 16 0.210, BH over the search 0.040
+       pre-specified average over the eight outcomes beyond 0.098 in 0.430 of runs
+       rank of its best outcome in the search: median 34; top hit of the search involves the lunch family in 0.530 of runs
+       BH discoveries per run: cells involving the lunch family 0.37, other cells 0.22
+   delta 0.20 SD, 100 runs; mean estimated interaction +0.189
+       per outcome found: p < 0.05 0.759, Holm over the 16 pre-specified 0.394, BH over the search 0.199, Holm over the search 0.059
+       runs with at least one outcome found: p < 0.05 1.000, Holm over the 16 0.850, BH over the search 0.470
+       pre-specified average over the eight outcomes beyond 0.098 in 0.950 of runs
+       rank of its best outcome in the search: median 4; top hit of the search involves the lunch family in 0.890 of runs
+       BH discoveries per run: cells involving the lunch family 12.65, other cells 1.59
+   share of runs that flag students on free lunch, by planted size 0.00, 0.10, 0.20:
+       any of 8 outcomes at p < 0.05, no correction         0.256  0.650  1.000
+       BH over the whole search                             0.000  0.040  0.470
+       Holm over the whole search                           0.000  0.020  0.230
+       Holm over 16 pre-specified tests                     0.015  0.210  0.850
+       one pre-specified test: average over the 8 outcomes  0.050  0.430  0.950

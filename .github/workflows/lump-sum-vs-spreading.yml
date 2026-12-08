@@ -12,6 +12,11 @@ on:
       - 'lump-sum-vs-spreading/**'
       - '.github/workflows/lump-sum-vs-spreading.yml'
   workflow_dispatch:
+    inputs:
+      compare_live:
+        description: 'Compare the frozen snapshot with current OECD responses'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,8 +51,8 @@ jobs:
       - name: Test the methods on cases with a known answer
         run: python -m unittest discover -s tests -v
 
-      - name: Download Shiller's data, check its digest, and compare the snapshot with the OECD
-        run: python fetch_data.py
+      - name: Retrieve and verify required Shiller input
+        run: python -c "from fetch_data import shiller; shiller()"
 
       - name: Rerun the analysis and compare with the committed output
         run: |
@@ -64,3 +69,7 @@ jobs:
           for f in fig1_countries fig2_advantage fig3_outcomes fig4_lengths fig5_conditions fig6_us; do
             test -s "figures/$f.png"
           done
+
+      - name: Compare the committed snapshot with OECD (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.compare_live }}
+        run: python fetch_data.py

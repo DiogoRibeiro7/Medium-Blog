@@ -58,5 +58,4 @@ save calls into vector PDF output. No book build is claimed here.
 
 The original reviewed artifact can be restored explicitly with
 `python snapshot.py --capture path/to/reviewed.zip`; its SHA-256 must match
-the recorded digest. The public workflow checks reproduction on pull requests
-and main. See [FIGURE_QA.md](FIGURE_QA.md).
+the recorded digest. The original [one-time capture workflow](https://github.com/DiogoRibeiro7/Medium-Blog/blob/086644838b04183629c489c3f0a5e6bbc84c9438/.github/workflows/verifier-is-not-intelligence-capture.yml) was retired after [merged PR #848](https://github.com/DiogoRibeiro7/Medium-Blog/pull/848) preserved the reviewed files. The public verification workflow continues to check reproduction on pull requests and main. See [FIGURE_QA.md](FIGURE_QA.md).

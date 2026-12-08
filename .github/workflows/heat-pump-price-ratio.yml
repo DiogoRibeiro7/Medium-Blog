@@ -12,6 +12,11 @@ on:
       - 'heat-pump-price-ratio/**'
       - '.github/workflows/heat-pump-price-ratio.yml'
   workflow_dispatch:
+    inputs:
+      compare_live:
+        description: 'Compare the frozen snapshot with current Eurostat responses'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -46,8 +51,6 @@ jobs:
       - name: Test the methods on cases with a known answer
         run: python -m unittest discover -s tests -v
 
-      - name: Download from Eurostat and compare with the snapshot
-        run: python fetch_data.py
 
       - name: Rerun the analysis and compare with the committed output
         run: |
@@ -64,3 +67,7 @@ jobs:
           for f in fig1_ratio fig2_heatmap fig3_share fig4_taxes fig5_savings; do
             test -s "figures/$f.png"
           done
+
+      - name: Compare the committed snapshot with Eurostat (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.compare_live }}
+        run: python fetch_data.py
