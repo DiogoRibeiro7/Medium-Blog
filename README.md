@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-333 top-level folders: 102 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 42 not yet sorted.
+334 top-level folders: 102 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 43 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -490,6 +490,7 @@ Add these folders to `projects.yml`.
 - [`auction-entry-boem/`](auction-entry-boem/) — One more bidder or a higher minimum bid: BOEM's Gulf lease sales, 2013–2026
 - [`bid-rigging-screens/`](bid-rigging-screens/) — Screens for bid rigging on firms and countries a model has not seen
 - [`changepoint-penalty-tcpd/`](changepoint-penalty-tcpd/) — Penalty selection for change-point detection: PELT and binary segmentation on the Turing Change Point Dataset
+- [`churn-expected-maximum-profit/`](churn-expected-maximum-profit/) — Expected maximum profit (EMPC) for churn models: seven classifiers and five campaign rules on the IBM Telco sample
 - [`debt-limit-who-pays/`](debt-limit-who-pays/) — Who pays when debt reaches its limit
 - [`decoding-loops/`](decoding-loops/) — Repetition loops in eight open language models: model size against the decoding rule
 - [`eu-funds-absorption/`](eu-funds-absorption/) — EU funds: the fiscal rules or the capacity to spend
