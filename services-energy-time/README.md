@@ -31,14 +31,16 @@ All numbers are from `output.txt`.
 
 A canonical snapshot in the data registry, [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), `datasets/eurostat-services-energy-time`. It holds seven Eurostat JSON-stat responses retrieved on 22 November 2026: `nama_10_a10`, `nama_10_a10_e`, `nrg_bal_c`, `tus_00age`, `nama_10_pc`, `nama_10_pe` and `prc_hicp_aind`. Eurostat's API serves only the current vintage, so the registry keeps the bytes.
 
-The registry commit, URLs, sizes and SHA-256 are in [`../data_sources/eurostat-services-energy-time.json`](../data_sources/eurostat-services-energy-time.json). `fetch.py` downloads the files into `data/` and stops if any byte differs. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
+The registry commit, URLs, sizes and SHA-256 are in [`../data_sources/eurostat-services-energy-time.json`](../data_sources/eurostat-services-energy-time.json). `fetch.py` resolves the same pinned files into `data/raw/` through the shared Data Platform Lab cache and stops if any byte differs. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
 
 ## Reproduce
+
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live Eurostat requests.
 
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v    # the functions against answers known by construction
-python fetch.py                            # the seven files, from the pinned registry commit
+python fetch.py --backend registry        # verified pinned snapshot (public reproduction)
 python services_numbers.py > output.txt    # every number in the article; also writes results/
 python figures.py                          # figures/
 ```
@@ -53,7 +55,7 @@ The workflow `.github/workflows/services-energy-time.yml` runs all of this from 
 
 ## Files
 
-- **`fetch.py`**: download and verify the registry snapshot.
+- **`fetch.py`**: resolve and verify the pinned snapshot through the shared cache.
 - **`jsonstat.py`**: read a JSON-stat 2.0 response into a table.
 - **`services_core.py`**: Törnqvist aggregation, growth decomposition, decoupling classes, OLS with HC1 errors.
 - **`services_numbers.py`**: all numbers, printed in order, and the tables in `results/`.

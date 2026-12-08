@@ -34,14 +34,16 @@ All numbers are from `output.txt`.
 
 A canonical snapshot in the data registry, [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data), `datasets/eurostat-material-use`. It holds ten Eurostat JSON-stat responses retrieved on 22 November 2026: `env_ac_mfa`, `env_ac_rme`, `env_ac_rmefd`, `env_ac_cur`, `env_ac_curm`, `env_ac_sd`, `env_wastrt`, `nama_10_gdp`, `nama_10_a10` and `nama_10_pe`. Eurostat's API serves only the current vintage, so the registry keeps the bytes.
 
-The registry commit, URLs, sizes and SHA-256 are in [`../data_sources/eurostat-material-use.json`](../data_sources/eurostat-material-use.json). `fetch.py` downloads the files into `data/` and stops if any byte differs. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
+The registry commit, URLs, sizes and SHA-256 are in [`../data_sources/eurostat-material-use.json`](../data_sources/eurostat-material-use.json). `fetch.py` resolves the same pinned files into `data/raw/` through the shared Data Platform Lab cache and stops if any byte differs. No data are committed here: `data/` and `results/` are rebuilt on every run and ignored by git.
 
 ## Reproduce
+
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction explicitly selects the immutable registry backend, without cloud credentials or live Eurostat requests.
 
 ```
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v    # the functions against answers known by construction
-python fetch.py                            # the ten files, from the pinned registry commit
+python fetch.py --backend registry        # verified pinned snapshot (public reproduction)
 python materials_numbers.py > output.txt   # every number in the article; also writes results/
 python figures.py                          # figures/
 ```
@@ -64,7 +66,7 @@ The workflow `.github/workflows/eu-material-use.yml` runs all of this from a cle
 
 ## Files
 
-- **`fetch.py`**: download and verify the registry snapshot.
+- **`fetch.py`**: resolve and verify the pinned snapshot through the shared cache.
 - **`jsonstat.py`**: read a JSON-stat 2.0 response into a table.
 - **`materials_core.py`**: log changes, intensity split, contributions, OLS and within-country regressions, circularity arithmetic.
 - **`materials_numbers.py`**: all numbers, printed in order, and the tables in `results/`.
