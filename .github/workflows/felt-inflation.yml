@@ -12,6 +12,11 @@ on:
       - 'felt-inflation/**'
       - '.github/workflows/felt-inflation.yml'
   workflow_dispatch:
+    inputs:
+      compare_live:
+        description: 'Compare the frozen snapshot with current Eurostat responses'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,6 +67,7 @@ jobs:
             test -s "figures/$f.png"
           done
 
-      - name: Report how far Eurostat's current data are from the snapshot (information only)
+      - name: Compare the committed snapshot with Eurostat (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.compare_live }}
         continue-on-error: true
         run: python fetch_data.py
