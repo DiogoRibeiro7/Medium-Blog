@@ -76,6 +76,16 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "world-bank-portugal-gdp-history-2026-12-05.json",
         "portugal-gdp-population-revision-anchors-2026-12-05.json",
     ),
+    "long-horizon-stock-risk": ("oecd-share-prices-bond-yields-cpi.json",),
+    "rent-or-buy-us": (
+        "bls-cpi-rent-us-metros.json",
+        "census-acs-housing-costs-msa.json",
+    ),
+    "us-germany-gdp-gap": (
+        AMECO,
+        "oecd-share-prices-bond-yields-cpi.json",
+        "oecd-household-balance-sheets-usa-deu-2026-12-04.json",
+    ),
     "food-vat-shares": ("eurostat-food-vat-incidence.json",),
     "services-relative-prices": ("eurostat-services-relative-prices.json",),
     "eu-material-use": ("eurostat-material-use.json",),
@@ -151,6 +161,11 @@ RAW_STRIPPED_LAYOUT = frozenset({"auction-entry-boem"})
 
 # Named, reviewed consumer subdirectories; never derive aliases from untrusted input.
 NAMED_FLAT_LAYOUT: dict[str, dict[str, str]] = {
+    "us-germany-gdp-gap": {
+        AMECO: "ameco",
+        "oecd-share-prices-bond-yields-cpi.json": "oecd-share-prices",
+        "oecd-household-balance-sheets-usa-deu-2026-12-04.json": "oecd-household",
+    },
     "engel-curves-basic-needs": {
         "eurostat-engel-basic-needs-2026-12-06.json": "eurostat",
         AMECO: "ameco",

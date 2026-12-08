@@ -48,15 +48,17 @@ Two contracts in [`../data_sources/`](../data_sources/) pin every input to a com
   - share price indices (`DF_FINMARK`, `SHARE`), monthly averages, **without dividends**;
   - ten-year government bond yields (`DF_FINMARK`, `IRLT`);
   - consumer prices (`DF_PRICES_ALL`, all items).
-- **`shiller-sp-composite-monthly`** (external). Robert Shiller's monthly S&P composite price, dividend, CPI and long rate, from commit `87a2284` of the Datahub mirror `datasets/s-and-p-500`. Downloaded at each run, not stored.
+- **`shiller-sp-composite-monthly`** (external). Robert Shiller's monthly S&P composite price, dividend, CPI and long rate, from commit `87a2284` of the Datahub mirror `datasets/s-and-p-500`. Reused locally if verified, or retrieved explicitly; not redistributed.
 
-`fetch.py` downloads them and stops if any byte differs.
+`fetch.py` resolves canonical data and verifies the external reference, stopping if any byte differs.
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror) for canonical inputs. External references must already exist locally with their original checksums unless you explicitly add `--fetch-external`. External files are not copied into the shared cache or R2. Public reproduction explicitly selects registry transport and the original external references.
+
 ```
 pip install -r requirements.txt
-python fetch.py
+python fetch.py --backend registry --fetch-external  # verifies all original pins
 python -m unittest discover -s tests -v
 python horizon_numbers.py > output.txt   # every number in the article; about ten seconds
 python figures.py                         # figures/fig1-fig5

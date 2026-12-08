@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'rent-or-buy-us/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_mixed_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/bls-cpi-rent-us-metros.json'
       - 'data_sources/census-acs-housing-costs-msa.json'
       - 'data_sources/sp-corelogic-case-shiller-datahub.json'
@@ -15,6 +18,9 @@ on:
       - main
     paths:
       - 'rent-or-buy-us/**'
+      - 'scripts/research_data.py'
+      - 'scripts/research_mixed_data.py'
+      - 'scripts/research_data_tests/**'
       - 'data_sources/bls-cpi-rent-us-metros.json'
       - 'data_sources/census-acs-housing-costs-msa.json'
       - 'data_sources/sp-corelogic-case-shiller-datahub.json'
@@ -22,6 +28,12 @@ on:
       - 'data_sources/damodaran-historical-returns.json'
       - '.github/workflows/rent-or-buy-us.yml'
   workflow_dispatch:
+    inputs:
+      reproduce_external:
+        description: 'Retrieve pinned external files and perform full numerical reproduction'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -39,6 +51,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Check out pinned platform resolver
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lab
+          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
+          path: .dpl-runtime
+          sparse-checkout: python/src/data_platform_lab
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -55,10 +76,32 @@ jobs:
       - name: Test the readers and the replay on cases with a known answer
         run: python -m unittest discover -s tests -v
 
-      - name: Fetch every input and check it against the registry contracts
-        run: python fetch.py
+      - name: Shared consumer integration tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/.dpl-runtime/python/src
+        run: python -m unittest discover -s ../scripts/research_data_tests -v
 
-      - name: Rerun the analysis and compare with the committed output
+      - name: Verify all canonical registry inputs
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python ../scripts/research_data.py rent-or-buy-us --backend registry
+
+      - name: Report routine validation scope
+        if: ${{ github.event_name != 'workflow_dispatch' || !inputs.reproduce_external }}
+        run: |
+          echo '### Routine validation: canonical inputs and methods' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Lint, unit tests, shared resolver tests and all 30 canonical files verified.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Full numerical reproduction and figure generation require manual dispatch with reproduce_external enabled.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify and retrieve pinned external inputs (opt-in)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduce_external }}
+        timeout-minutes: 20
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+        run: python fetch.py --backend registry --fetch-external
+
+      - name: Rerun the analysis and compare with the committed output (full reproduction)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduce_external }}
         run: |
           python rentbuy_numbers.py > "$RUNNER_TEMP/output.txt"
           if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
@@ -67,7 +110,8 @@ jobs:
             exit 1
           fi
 
-      - name: Check every figure is drawn
+      - name: Check every figure is drawn (full reproduction)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reproduce_external }}
         run: |
           python figures.py
           for f in fig1_us_by_purchase_year fig2_metros_by_purchase_year fig3_when_saving_decides; do

@@ -12,19 +12,21 @@ Five contracts in [`../data_sources/`](../data_sources/) pin every input to a co
 - `freddie-mac-pmms-fred` (external): weekly 30-year fixed rate, FRED query with fixed dates.
 - `damodaran-historical-returns` (external): annual returns on stocks, bonds and bills, an Internet Archive capture of the January 2026 workbook.
 
-`fetch.py` downloads them all and stops if any byte differs. External files are downloaded from their upstream URLs because their bytes may not be stored.
+`fetch.py` resolves canonical data and verifies external files, stopping if any byte differs. External files may be retrieved explicitly from their original URLs and are never added to shared storage.
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror) for canonical inputs. External references must already exist locally with their original checksums unless you explicitly add `--fetch-external`. External files are not copied into the shared cache or R2. Public reproduction explicitly selects registry transport and the original external references.
+
 ```
 pip install -r requirements.txt
-python fetch.py
+python fetch.py --backend registry --fetch-external  # verifies all original pins
 python -m unittest discover -s tests
 python rentbuy_numbers.py > output.txt   # every number in the article; about a minute
 python figures.py                        # figures/fig1-fig3
 ```
 
-CI reruns everything and fails if `output.txt` changes.
+Routine CI verifies all 30 canonical registry inputs, runs lint, the nine method tests and the shared resolver tests without contacting the external financial providers. Full numerical reproduction is a separate, explicit mode of the same workflow: select **Run workflow**, enable `reproduce_external`, and run it. That mode still verifies all four external input pins, compares the complete output with `output.txt` and checks every figure. It fails on missing, unavailable or changed inputs; no result is reported as fully reproduced when that mode is not run. External retrieval in hosted CI is bounded to 20 minutes. To run the full reproduction locally, use the commands above, or omit `--fetch-external` when the exact external files are already available locally.
 
 ## Model (`rentbuy_core.py`)
 

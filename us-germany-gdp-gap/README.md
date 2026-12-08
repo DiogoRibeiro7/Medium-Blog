@@ -6,9 +6,11 @@ A viral chart plots US and German nominal GDP in US dollars from 1991 and asks w
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror) for canonical inputs. External references must already exist locally with their original checksums unless you explicitly add `--fetch-external`. External files are not copied into the shared cache or R2. Public reproduction explicitly selects registry transport and the original external references.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the four pinned inputs into data/
+python fetch.py --backend registry --fetch-external  # verifies all original pins
 python -m unittest discover -s tests -v
 OPENBLAS_NUM_THREADS=1 python analysis.py > output.txt     # a few seconds
 python figures.py                # publication_figures/fig1 ... fig7
