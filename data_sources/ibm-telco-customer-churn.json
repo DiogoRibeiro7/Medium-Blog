@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset": "ibm-telco-customer-churn",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "1fff03b9934f8f46a004d5e10239ea4223b5a511",
+  "record": "external/ibm-telco-customer-churn/metadata.yaml",
+  "folder": "churn-expected-maximum-profit",
+  "target": "churn-expected-maximum-profit/.cache",
+  "retrieved": "2026-12-08",
+  "note": "IBM's Telco Customer Churn sample (7,043 customers, 21 columns), read from commit d5371f5 of IBM/telco-customer-churn-on-icp4d. No dataset-specific licence was found, so the file is not mirrored and is downloaded from IBM's repository at the pinned commit.",
+  "files": [
+    {
+      "path": "data/Telco-Customer-Churn.csv",
+      "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/d5371f5d83a446ad5673cbcca3b814b926491f8a/data/Telco-Customer-Churn.csv",
+      "bytes": 970457,
+      "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+    }
+  ]
+}

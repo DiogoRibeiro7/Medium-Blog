@@ -1,0 +1,240 @@
+IBM Telco Customer Churn sample
+  customers 7043, churned 1869 (0.2654)
+  blank TotalCharges set to 0: 11 (all tenure 0)
+  cross-validation: 10 repetitions of stratified 5-fold, inner 5-fold
+
+Campaign economics (Verbraken, Verbeke and Baesens 2013)
+  CLV 200, incentive 10, contact cost 1, gamma ~ Beta(6, 14)
+  mean gamma 0.30, gain per contacted churner 56.00, cost per contacted stayer 11.00
+  break-even churn probability 0.1642
+  profit of contacting everybody 6.780, perfect targeting 14.861
+  perfect-targeting EMPC 14.861
+  logistic: EMPC above contacting everybody 3.513, share of the perfect gap 0.435
+  boosting: EMPC above contacting everybody 3.359, share of the perfect gap 0.416
+  boosting-default: EMPC above contacting everybody 3.293, share of the perfect gap 0.408
+  forest: EMPC above contacting everybody 3.067, share of the perfect gap 0.380
+  tree: EMPC above contacting everybody 3.219, share of the perfect gap 0.398
+  knn: EMPC above contacting everybody 3.240, share of the perfect gap 0.401
+  naive-bayes: EMPC above contacting everybody 3.035, share of the perfect gap 0.376
+
+Models: mean (range over repetitions)
+  Logistic regression
+    AUC 0.845 (0.844 to 0.846)
+    Brier 0.136 (0.135 to 0.136), after isotonic calibration 0.136 (0.135 to 0.136)
+    mean predicted probability 0.265, top-decile lift 2.857 (2.821 to 2.896)
+    EMPC 10.293 (10.272 to 10.314), expected share contacted 0.518 (0.516 to 0.523)
+    MPC at gamma 0.3 10.214 (10.171 to 10.250), share 0.548 (0.534 to 0.565)
+    rule half           profit 7.320 (7.289 to 7.360), share 0.223 (0.222 to 0.223)
+    rule top10          profit 3.978 (3.931 to 4.026), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 10.176 (10.129 to 10.214), share 0.537 (0.536 to 0.539)
+    rule breakeven-cal  profit 10.162 (10.032 to 10.246), share 0.547 (0.541 to 0.553)
+    rule inner-share    profit 10.168 (10.068 to 10.208), share 0.547 (0.541 to 0.553)
+  Gradient boosting, tuned
+    AUC 0.840 (0.838 to 0.845)
+    Brier 0.137 (0.135 to 0.139), after isotonic calibration 0.137 (0.136 to 0.138)
+    mean predicted probability 0.263, top-decile lift 2.869 (2.810 to 2.928)
+    EMPC 10.139 (10.114 to 10.219), expected share contacted 0.513 (0.495 to 0.523)
+    MPC at gamma 0.3 10.028 (9.992 to 10.111), share 0.508 (0.473 to 0.543)
+    rule half           profit 6.976 (6.876 to 7.126), share 0.214 (0.211 to 0.216)
+    rule top10          profit 4.024 (3.893 to 4.122), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 9.970 (9.918 to 10.050), share 0.503 (0.499 to 0.505)
+    rule breakeven-cal  profit 9.926 (9.868 to 9.980), share 0.546 (0.513 to 0.568)
+    rule inner-share    profit 9.940 (9.865 to 10.000), share 0.539 (0.509 to 0.557)
+  Gradient boosting, defaults
+    AUC 0.836 (0.834 to 0.840)
+    Brier 0.139 (0.138 to 0.141), after isotonic calibration 0.139 (0.138 to 0.139)
+    mean predicted probability 0.261, top-decile lift 2.862 (2.810 to 2.890)
+    EMPC 10.073 (9.993 to 10.121), expected share contacted 0.526 (0.514 to 0.534)
+    MPC at gamma 0.3 9.953 (9.830 to 10.022), share 0.525 (0.467 to 0.561)
+    rule half           profit 6.940 (6.828 to 7.030), share 0.216 (0.213 to 0.219)
+    rule top10          profit 3.998 (3.941 to 4.055), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 9.865 (9.764 to 9.950), share 0.493 (0.488 to 0.499)
+    rule breakeven-cal  profit 9.875 (9.768 to 9.943), share 0.549 (0.518 to 0.572)
+    rule inner-share    profit 9.901 (9.769 to 10.019), share 0.538 (0.511 to 0.556)
+  Random forest
+    AUC 0.823 (0.818 to 0.826)
+    Brier 0.145 (0.143 to 0.147), after isotonic calibration 0.144 (0.143 to 0.146)
+    mean predicted probability 0.272, top-decile lift 2.737 (2.692 to 2.794)
+    EMPC 9.847 (9.745 to 9.908), expected share contacted 0.534 (0.522 to 0.549)
+    MPC at gamma 0.3 9.734 (9.605 to 9.808), share 0.554 (0.538 to 0.583)
+    rule half           profit 6.385 (6.189 to 6.593), share 0.204 (0.201 to 0.211)
+    rule top10          profit 3.782 (3.693 to 3.855), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 9.687 (9.572 to 9.805), share 0.533 (0.529 to 0.536)
+    rule breakeven-cal  profit 9.662 (9.551 to 9.746), share 0.552 (0.525 to 0.564)
+    rule inner-share    profit 9.667 (9.529 to 9.784), share 0.554 (0.526 to 0.569)
+  Decision tree
+    AUC 0.829 (0.823 to 0.833)
+    Brier 0.141 (0.140 to 0.143), after isotonic calibration 0.141 (0.140 to 0.143)
+    mean predicted probability 0.266, top-decile lift 2.764 (2.682 to 2.821)
+    EMPC 9.999 (9.885 to 10.124), expected share contacted 0.522 (0.510 to 0.532)
+    MPC at gamma 0.3 9.877 (9.771 to 10.036), share 0.528 (0.483 to 0.590)
+    rule half           profit 6.851 (6.422 to 7.174), share 0.221 (0.204 to 0.233)
+    rule top10          profit 3.797 (3.636 to 3.922), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 9.831 (9.695 to 10.012), share 0.508 (0.501 to 0.521)
+    rule breakeven-cal  profit 9.798 (9.656 to 9.954), share 0.541 (0.512 to 0.579)
+    rule inner-share    profit 9.811 (9.693 to 10.001), share 0.541 (0.520 to 0.568)
+  k nearest neighbours
+    AUC 0.833 (0.831 to 0.834)
+    Brier 0.142 (0.142 to 0.143), after isotonic calibration 0.141 (0.140 to 0.141)
+    mean predicted probability 0.298, top-decile lift 2.720 (2.687 to 2.767)
+    EMPC 10.020 (9.984 to 10.047), expected share contacted 0.541 (0.538 to 0.546)
+    MPC at gamma 0.3 9.874 (9.813 to 9.915), share 0.573 (0.524 to 0.602)
+    rule half           profit 7.484 (7.353 to 7.596), share 0.245 (0.242 to 0.248)
+    rule top10          profit 3.744 (3.693 to 3.846), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 9.838 (9.777 to 9.915), share 0.602 (0.600 to 0.607)
+    rule breakeven-cal  profit 9.807 (9.719 to 9.887), share 0.544 (0.524 to 0.556)
+    rule inner-share    profit 9.806 (9.710 to 9.894), share 0.545 (0.530 to 0.555)
+  Naive Bayes
+    AUC 0.817 (0.817 to 0.818)
+    Brier 0.290 (0.290 to 0.291), after isotonic calibration 0.144 (0.144 to 0.145)
+    mean predicted probability 0.486, top-decile lift 2.682 (2.666 to 2.703)
+    EMPC 9.815 (9.792 to 9.834), expected share contacted 0.501 (0.499 to 0.503)
+    MPC at gamma 0.3 9.695 (9.674 to 9.716), share 0.521 (0.484 to 0.534)
+    rule half           profit 9.643 (9.614 to 9.664), share 0.488 (0.486 to 0.489)
+    rule top10          profit 3.666 (3.617 to 3.712), share 0.100 (0.100 to 0.100)
+    rule breakeven      profit 9.645 (9.625 to 9.664), share 0.509 (0.509 to 0.510)
+    rule breakeven-cal  profit 9.611 (9.525 to 9.658), share 0.519 (0.499 to 0.529)
+    rule inner-share    profit 9.620 (9.531 to 9.671), share 0.519 (0.500 to 0.529)
+
+Ranks of the models (1 = best) by AUC, EMPC and the profit of each rule: auc, empc, profit_half, profit_top10, profit_breakeven, profit_breakeven-cal, profit_inner-share
+  logistic         1 1 3 3 1 1 1
+  boosting         2 2 4 1 2 2 2
+  boosting-default 3 3 5 2 3 3 3
+  forest           6 6 7 5 6 6 6
+  tree             5 5 6 4 5 5 4
+  knn              4 4 2 6 4 4 5
+  naive-bayes      7 7 1 7 7 7 7
+  Kendall tau between mean AUC and mean EMPC over the seven models 1.000
+  logistic         best by AUC in 10 and by EMPC in 10 of 10 repetitions
+  boosting         best by AUC in 0 and by EMPC in 0 of 10 repetitions
+  boosting-default best by AUC in 0 and by EMPC in 0 of 10 repetitions
+  forest           best by AUC in 0 and by EMPC in 0 of 10 repetitions
+  tree             best by AUC in 0 and by EMPC in 0 of 10 repetitions
+  knn              best by AUC in 0 and by EMPC in 0 of 10 repetitions
+  naive-bayes      best by AUC in 0 and by EMPC in 0 of 10 repetitions
+  repetitions where the same model wins both: 10 of 10
+  EMPC spread between best and worst model 0.478
+  logistic: spread between campaign rules (incl. MPC) 6.236
+  boosting: spread between campaign rules (incl. MPC) 6.004
+  boosting-default: spread between campaign rules (incl. MPC) 5.955
+  forest: spread between campaign rules (incl. MPC) 5.952
+  tree: spread between campaign rules (incl. MPC) 6.080
+  knn: spread between campaign rules (incl. MPC) 6.130
+  naive-bayes: spread between campaign rules (incl. MPC) 6.029
+  spread between models for each rule: half 3.258, top10 0.358, breakeven 0.531, breakeven-cal 0.551, inner-share 0.548
+
+Paired bootstrap differences, mean [95% interval], 2,000 resamples pooled over repetitions
+  boosting minus logistic: AUC -0.005 [-0.010, +0.001], EMPC -0.146 [-0.284, -0.008], calibrated break-even profit -0.236 [-0.462, +0.003]
+  boosting-default minus logistic: AUC -0.009 [-0.014, -0.003], EMPC -0.213 [-0.361, -0.056], calibrated break-even profit -0.286 [-0.505, -0.091]
+  forest minus logistic: AUC -0.023 [-0.030, -0.015], EMPC -0.445 [-0.629, -0.279], calibrated break-even profit -0.504 [-0.776, -0.271]
+  tree minus logistic: AUC -0.016 [-0.025, -0.008], EMPC -0.290 [-0.491, -0.072], calibrated break-even profit -0.365 [-0.650, -0.101]
+  knn minus logistic: AUC -0.012 [-0.016, -0.008], EMPC -0.276 [-0.384, -0.161], calibrated break-even profit -0.356 [-0.547, -0.147]
+  naive-bayes minus logistic: AUC -0.028 [-0.034, -0.022], EMPC -0.473 [-0.648, -0.310], calibrated break-even profit -0.553 [-0.821, -0.299]
+
+Sensitivity: EMPC of each model, CLV 200, contact 1, gamma ~ Beta(20g, 20(1-g))
+  models in order: logistic, boosting, boosting-default, forest, tree, knn, naive-bayes
+  incentive  2, mean gamma 0.1: EMPC 3.755 3.721 3.706 3.638 3.682 3.693 3.613; best share 0.507; logistic rank 1, gap 0.000
+  incentive  2, mean gamma 0.2: EMPC 8.663 8.632 8.622 8.516 8.575 8.601 8.464; best share 0.661; logistic rank 1, gap 0.000
+  incentive  2, mean gamma 0.3: EMPC 13.754 13.739 13.731 13.618 13.664 13.704 13.596; best share 0.728; logistic rank 1, gap 0.000
+  incentive  2, mean gamma 0.4: EMPC 18.903 18.899 18.893 18.794 18.804 18.871 18.807; best share 0.764; logistic rank 1, gap 0.000
+  incentive  2, mean gamma 0.5: EMPC 24.075 24.082 24.079 23.999 23.970 24.066 24.034; best share 0.806; logistic rank 3, gap 0.006
+  incentive  5, mean gamma 0.1: EMPC 2.999 2.953 2.922 2.833 2.896 2.897 2.847; best share 0.379; logistic rank 1, gap 0.000
+  incentive  5, mean gamma 0.2: EMPC 7.460 7.374 7.344 7.202 7.294 7.322 7.141; best share 0.543; logistic rank 1, gap 0.000
+  incentive  5, mean gamma 0.3: EMPC 12.270 12.186 12.165 11.972 12.091 12.141 11.832; best share 0.623; logistic rank 1, gap 0.000
+  incentive  5, mean gamma 0.4: EMPC 17.211 17.154 17.134 16.901 17.041 17.085 16.756; best share 0.675; logistic rank 1, gap 0.000
+  incentive  5, mean gamma 0.5: EMPC 22.221 22.184 22.165 21.917 22.051 22.098 21.825; best share 0.712; logistic rank 1, gap 0.000
+  incentive 10, mean gamma 0.1: EMPC 2.179 2.135 2.092 1.983 2.058 2.057 2.027; best share 0.261; logistic rank 1, gap 0.000
+  incentive 10, mean gamma 0.2: EMPC 5.943 5.856 5.782 5.600 5.738 5.725 5.653; best share 0.428; logistic rank 1, gap 0.000
+  incentive 10, mean gamma 0.3: EMPC 10.293 10.139 10.073 9.847 9.999 10.020 9.815; best share 0.518; logistic rank 1, gap 0.000
+  incentive 10, mean gamma 0.4: EMPC 14.874 14.676 14.631 14.365 14.526 14.613 14.215; best share 0.567; logistic rank 1, gap 0.000
+  incentive 10, mean gamma 0.5: EMPC 19.564 19.379 19.345 19.020 19.217 19.337 18.750; best share 0.608; logistic rank 1, gap 0.000
+  incentive 20, mean gamma 0.1: EMPC 1.275 1.238 1.204 1.076 1.136 1.135 1.085; best share 0.150; logistic rank 1, gap 0.000
+  incentive 20, mean gamma 0.2: EMPC 3.946 3.848 3.758 3.543 3.695 3.711 3.659; best share 0.282; logistic rank 1, gap 0.000
+  incentive 20, mean gamma 0.3: EMPC 7.357 7.246 7.105 6.807 7.050 7.024 6.985; best share 0.376; logistic rank 1, gap 0.000
+  incentive 20, mean gamma 0.4: EMPC 11.187 11.058 10.893 10.519 10.819 10.746 10.667; best share 0.447; logistic rank 1, gap 0.000
+  incentive 20, mean gamma 0.5: EMPC 15.284 15.077 14.917 14.504 14.811 14.746 14.560; best share 0.503; logistic rank 1, gap 0.000
+  incentive 40, mean gamma 0.1: EMPC 0.488 0.504 0.487 0.366 0.407 0.360 0.314; best share 0.061; logistic rank 2, gap 0.016
+  incentive 40, mean gamma 0.2: EMPC 1.885 1.820 1.768 1.501 1.596 1.589 1.469; best share 0.150; logistic rank 1, gap 0.000
+  incentive 40, mean gamma 0.3: EMPC 3.946 3.781 3.677 3.329 3.504 3.570 3.421; best share 0.216; logistic rank 1, gap 0.000
+  incentive 40, mean gamma 0.4: EMPC 6.426 6.212 6.051 5.670 5.944 6.020 5.894; best share 0.271; logistic rank 1, gap 0.000
+  incentive 40, mean gamma 0.5: EMPC 9.247 9.018 8.800 8.366 8.729 8.773 8.705; best share 0.328; logistic rank 1, gap 0.000
+  cells where logistic regression is also EMPC-best: 23 of 25
+
+Campaign rules across the economics grid (logistic regression; profit per customer)
+  incentive  2, mean gamma 0.1: threshold 0.138, MPC  3.643, break-even  3.628 (share 0.558), top 10%  1.352, p>0.5  2.511, everyone   2.785
+  incentive  2, mean gamma 0.2: threshold 0.072, MPC  8.615, break-even  8.584 (share 0.693), top 10%  2.853, p>0.5  5.397, everyone   8.039
+  incentive  2, mean gamma 0.3: threshold 0.049, MPC 13.732, break-even 13.695 (share 0.746), top 10%  4.354, p>0.5  8.284, everyone  13.294
+  incentive  2, mean gamma 0.4: threshold 0.037, MPC 18.894, break-even 18.860 (share 0.772), top 10%  5.855, p>0.5 11.171, everyone  18.548
+  incentive  2, mean gamma 0.5: threshold 0.030, MPC 24.065, break-even 24.014 (share 0.796), top 10%  7.356, p>0.5 14.057, everyone  23.802
+  incentive  5, mean gamma 0.1: threshold 0.245, MPC  2.767, break-even  2.740 (share 0.421), top 10%  1.257, p>0.5  2.237, everyone   0.502
+  incentive  5, mean gamma 0.2: threshold 0.136, MPC  7.382, break-even  7.350 (share 0.559), top 10%  2.735, p>0.5  5.080, everyone   5.676
+  incentive  5, mean gamma 0.3: threshold 0.094, MPC 12.204, break-even 12.123 (share 0.635), top 10%  4.213, p>0.5  7.923, everyone  10.851
+  incentive  5, mean gamma 0.4: threshold 0.072, MPC 17.178, break-even 17.117 (share 0.693), top 10%  5.691, p>0.5 10.766, everyone  16.026
+  incentive  5, mean gamma 0.5: threshold 0.059, MPC 22.199, break-even 22.123 (share 0.717), top 10%  7.169, p>0.5 13.608, everyone  21.200
+  incentive 10, mean gamma 0.1: threshold 0.379, MPC  1.848, break-even  1.804 (share 0.283), top 10%  1.097, p>0.5  1.780, everyone  -3.304
+  incentive 10, mean gamma 0.2: threshold 0.229, MPC  5.740, break-even  5.671 (share 0.437), top 10%  2.538, p>0.5  4.550, everyone   1.738
+  incentive 10, mean gamma 0.3: threshold 0.164, MPC 10.214, break-even 10.162 (share 0.547), top 10%  3.978, p>0.5  7.320, everyone   6.780
+  incentive 10, mean gamma 0.4: threshold 0.128, MPC 14.834, break-even 14.772 (share 0.563), top 10%  5.418, p>0.5 10.090, everyone  11.822
+  incentive 10, mean gamma 0.5: threshold 0.105, MPC 19.498, break-even 19.358 (share 0.603), top 10%  6.859, p>0.5 12.860, everyone  16.864
+  incentive 20, mean gamma 0.1: threshold 0.553, MPC  0.966, break-even  0.929 (share 0.183), top 10%  0.779, p>0.5  0.867, everyone -10.916
+  incentive 20, mean gamma 0.2: threshold 0.375, MPC  3.637, break-even  3.541 (share 0.287), top 10%  2.143, p>0.5  3.492, everyone  -6.139
+  incentive 20, mean gamma 0.3: threshold 0.284, MPC  7.182, break-even  7.097 (share 0.393), top 10%  3.508, p>0.5  6.116, everyone  -1.363
+  incentive 20, mean gamma 0.4: threshold 0.228, MPC 11.036, break-even 10.906 (share 0.438), top 10%  4.872, p>0.5  8.740, everyone   3.414
+  incentive 20, mean gamma 0.5: threshold 0.191, MPC 15.172, break-even 15.078 (share 0.532), top 10%  6.237, p>0.5 11.364, everyone   8.191
+  incentive 40, mean gamma 0.1: threshold 0.732, MPC  0.234, break-even  0.192 (share 0.053), top 10%  0.141, p>0.5 -0.958, everyone -26.139
+  incentive 40, mean gamma 0.2: threshold 0.569, MPC  1.615, break-even  1.507 (share 0.172), top 10%  1.354, p>0.5  1.374, everyone -21.893
+  incentive 40, mean gamma 0.3: threshold 0.466, MPC  3.775, break-even  3.663 (share 0.218), top 10%  2.567, p>0.5  3.707, everyone -17.647
+  incentive 40, mean gamma 0.4: threshold 0.394, MPC  6.215, break-even  6.100 (share 0.264), top 10%  3.780, p>0.5  6.039, everyone -13.402
+  incentive 40, mean gamma 0.5: threshold 0.342, MPC  9.028, break-even  8.840 (share 0.339), top 10%  4.993, p>0.5  8.372, everyone  -9.156
+
+Acceptance rate planned against true (logistic, calibrated, incentive 10): profit, regret, share
+  planned 0.1, true 0.1: profit  1.804, regret  0.000, share 0.283
+  planned 0.1, true 0.2: profit  5.028, regret  0.643, share 0.283
+  planned 0.1, true 0.3: profit  8.252, regret  1.910, share 0.283
+  planned 0.1, true 0.4: profit 11.476, regret  3.296, share 0.283
+  planned 0.1, true 0.5: profit 14.700, regret  4.658, share 0.283
+  planned 0.2, true 0.1: profit  1.523, regret  0.281, share 0.437
+  planned 0.2, true 0.2: profit  5.671, regret  0.000, share 0.437
+  planned 0.2, true 0.3: profit  9.819, regret  0.343, share 0.437
+  planned 0.2, true 0.4: profit 13.966, regret  0.806, share 0.437
+  planned 0.2, true 0.5: profit 18.114, regret  1.243, share 0.437
+  planned 0.3, true 0.1: profit  0.984, regret  0.820, share 0.547
+  planned 0.3, true 0.2: profit  5.573, regret  0.098, share 0.547
+  planned 0.3, true 0.3: profit 10.162, regret  0.000, share 0.547
+  planned 0.3, true 0.4: profit 14.750, regret  0.022, share 0.547
+  planned 0.3, true 0.5: profit 19.339, regret  0.018, share 0.547
+  planned 0.4, true 0.1: profit  0.879, regret  0.924, share 0.563
+  planned 0.4, true 0.2: profit  5.510, regret  0.161, share 0.563
+  planned 0.4, true 0.3: profit 10.141, regret  0.020, share 0.563
+  planned 0.4, true 0.4: profit 14.772, regret  0.000, share 0.563
+  planned 0.4, true 0.5: profit 19.403, regret -0.045, share 0.563
+  planned 0.5, true 0.1: profit  0.548, regret  1.256, share 0.603
+  planned 0.5, true 0.2: profit  5.250, regret  0.421, share 0.603
+  planned 0.5, true 0.3: profit  9.953, regret  0.209, share 0.603
+  planned 0.5, true 0.4: profit 14.655, regret  0.117, share 0.603
+  planned 0.5, true 0.5: profit 19.358, regret  0.000, share 0.603
+
+Value proportional to the monthly bill (logistic, calibrated probabilities, mean gamma 0.3)
+  monthly bill quartiles 35.50, 70.35, 89.85
+  mean bill churners 74.44, stayers 61.27
+  point-biserial correlation of churn and bill 0.193
+  share of churners' value held by the top quarter of churners 0.340
+  uniform   profit 12.477 (12.324 to 12.576), share 0.547 (0.541 to 0.553)
+  own       profit 12.776 (12.702 to 12.829), share 0.503 (0.496 to 0.509)
+  oracle_p  profit 12.525 (12.488 to 12.562), share 0.543 (0.530 to 0.565)
+  oracle_ev profit 12.826 (12.774 to 12.885), share 0.510 (0.471 to 0.534)
+  overlap (Jaccard) of the uniform and own-value contact lists 0.857 (0.848 to 0.867)
+
+Tuning on AUC or on EMPC, nested cross-validation, 3 repetitions
+  logistic
+    AUC: chosen by AUC 0.845 (0.845 to 0.845), by EMPC 0.845 (0.845 to 0.845)
+    EMPC: chosen by AUC 10.281 (10.277 to 10.286), by EMPC 10.284 (10.276 to 10.295)
+    same configuration chosen in 0.13 of outer folds
+    configurations chosen by auc: C=0.001 0, C=0.00316228 0, C=0.01 0, C=0.0316228 0, C=0.1 0, C=0.316228 0, C=1 2, C=3.16228 7, C=10 2, C=31.6228 2, C=100 2
+    configurations chosen by empc: C=0.001 0, C=0.00316228 0, C=0.01 0, C=0.0316228 0, C=0.1 0, C=0.316228 2, C=1 5, C=3.16228 3, C=10 2, C=31.6228 0, C=100 3
+  boosting
+    AUC: chosen by AUC 0.848 (0.848 to 0.849), by EMPC 0.848 (0.847 to 0.849)
+    EMPC: chosen by AUC 10.282 (10.270 to 10.293), by EMPC 10.270 (10.259 to 10.280)
+    same configuration chosen in 0.60 of outer folds
+    configurations chosen by auc: rate=0.03,leaves=4 10, rate=0.03,leaves=8 5, rate=0.03,leaves=16 0, rate=0.03,leaves=31 0, rate=0.1,leaves=4 0, rate=0.1,leaves=8 0, rate=0.1,leaves=16 0, rate=0.1,leaves=31 0, rate=0.3,leaves=4 0, rate=0.3,leaves=8 0, rate=0.3,leaves=16 0, rate=0.3,leaves=31 0
+    configurations chosen by empc: rate=0.03,leaves=4 4, rate=0.03,leaves=8 11, rate=0.03,leaves=16 0, rate=0.03,leaves=31 0, rate=0.1,leaves=4 0, rate=0.1,leaves=8 0, rate=0.1,leaves=16 0, rate=0.1,leaves=31 0, rate=0.3,leaves=4 0, rate=0.3,leaves=8 0, rate=0.3,leaves=16 0, rate=0.3,leaves=31 0
