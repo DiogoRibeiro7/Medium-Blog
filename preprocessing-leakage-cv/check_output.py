@@ -20,6 +20,7 @@ NUMBER = re.compile(r"[-+]?(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?")
 DECIMAL_TOL = 0.02
 INTEGER_TOL = 2
 RELATIVE_TOL = 0.02
+EPSILON = 1e-9  # so that a printed difference of exactly the tolerance, such as 0.63 against 0.61, passes
 
 
 def close(a: str, b: str) -> bool:
@@ -27,8 +28,8 @@ def close(a: str, b: str) -> bool:
     x, y = float(a), float(b)
     scale = RELATIVE_TOL * max(abs(x), abs(y))
     if "." in a or "." in b or "e" in a.lower() or "e" in b.lower():
-        return abs(x - y) <= max(DECIMAL_TOL, scale)
-    return abs(x - y) <= max(INTEGER_TOL, scale)
+        return abs(x - y) <= max(DECIMAL_TOL, scale) + EPSILON
+    return abs(x - y) <= max(INTEGER_TOL, scale) + EPSILON
 
 
 def compare(expected: list[str], actual: list[str]) -> list[str]:

@@ -414,7 +414,12 @@ def numeric_cases(name: str) -> list[dict]:
     base = pipeline_steps(name)
     cases.append({"step": "standardisation", "chain": base, "leak_upto": len(base) - 1})
     cases.append(
-        {"step": f"PCA ({n_pc} components)", "chain": [*base, ("pca", PCA(n_components=n_pc))], "leak_upto": len(base)}
+        {
+            "step": f"PCA ({n_pc} components)",
+            # an exact SVD: the default solver switches to an unseeded randomised SVD on the larger tables
+            "chain": [*base, ("pca", PCA(n_components=n_pc, svd_solver="full"))],
+            "leak_upto": len(base),
+        }
     )
     cases.append(
         {
