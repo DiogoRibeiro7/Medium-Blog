@@ -151,6 +151,9 @@ def main() -> None:
     rivals = ft[ft["rival_parity_observed"]]
     ow = P.drop_duplicates("model").set_index("model")["open_weight"]
     n_open = int(rivals["rival_parity_model"].map(ow).sum())
+    halved = ft[ft["half_price_observed"]]
+    own = int((halved["half_price_model"].map(panel.organization) == halved["organization"]).sum())
+    print(f"First model at half the record price came from the pioneer's own organization in {own} of {len(halved)} halved records")
     print(
         f"First rival to match a record: open-weight model in {n_open} of {len(rivals)} cases; by organization: "
         + ", ".join(f"{k} {v}" for k, v in rivals["rival_parity_model"].map(panel.organization).value_counts().items())

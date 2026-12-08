@@ -73,6 +73,7 @@ By benchmark:
    tenth_price            events  4 of  6, median  8.4 months, still waiting at 6 months 60%, at 12 months 0%
    half_price_same_org    events  5 of  6, median  4.6 months, still waiting at 6 months 20%, at 12 months 0%
    half_price_other_org   events  4 of  6, median  4.4 months, still waiting at 6 months 50%, at 12 months 0%
+First model at half the record price came from the pioneer's own organization in 15 of 22 halved records
 First rival to match a record: open-weight model in 7 of 21 cases; by organization: Google 5, Anthropic 5, DeepSeek 4, Meta 3, OpenAI 2, Mistral AI 2
 Record by record (months; * = still waiting when the panel ends):
   MMLU          GPT-3 175B (davinci)       rival_parity 19.9 (Llama-2-Chat-13B); half_price  9.4 (GPT-3 175B (davinci)); tenth_price 15.5 (GPT-3.5 Turbo)
