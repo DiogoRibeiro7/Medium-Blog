@@ -1,10 +1,9 @@
 name: Historic tax-cut source availability
 
+# Live source acquisition is an explicit new-vintage investigation.
+# Routine pull requests use the companion offline verification workflow.
 on:
-  pull_request:
-    paths:
-      - "neoliberalism-evidence-synthesis/causal_tax_cuts/**"
-      - ".github/workflows/causal-tax-source-probe.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
