@@ -1,0 +1,122 @@
+[
+  {
+    "id": "foundations",
+    "part": 1,
+    "tag": "lgt-foundations-v1",
+    "path": "lgt-foundations/output.txt",
+    "commit": "6adb947398f762293de164b800ea81412e07971b",
+    "blob": "e2d5c14bdabf2225a4062d8d2f81212d6265f534",
+    "rows": 9,
+    "format": "rounded-foundations"
+  },
+  {
+    "id": "time-series",
+    "part": 2,
+    "tag": "lgt-time-series-v1",
+    "path": "lgt-time-series/results.csv",
+    "commit": "8dc36828b2a28e343abfe9e05a00413f942c0f4a",
+    "blob": "6d5de30a0c1d341b5feb872c96eee13048e05070",
+    "rows": 60,
+    "format": "csv"
+  },
+  {
+    "id": "change-point",
+    "part": 3,
+    "tag": "lgt-change-point-v1",
+    "path": "lgt-change-point/results.csv",
+    "commit": "cc68ed87b90fd9f271f0e77f4938f03c19f255fe",
+    "blob": "98c4369918f56d59bef36fa429a1b5566b67afd1",
+    "rows": 72,
+    "format": "csv"
+  },
+  {
+    "id": "tabular",
+    "part": 4,
+    "tag": "lgt-tabular-v1",
+    "path": "lgt-tabular/results.csv",
+    "commit": "ef4218baad8519643e7d039689fd8f4a154db526",
+    "blob": "0e4237c3df30fa711f58fd55e7b9d2d0db03b948",
+    "rows": 90,
+    "format": "csv"
+  },
+  {
+    "id": "forecast",
+    "part": 5,
+    "tag": "lgt-conditional-forecasting-v1",
+    "path": "lgt-conditional-forecasting/results.csv",
+    "commit": "f9c5e12853589c20ec1f79711ea81cb191c95eab",
+    "blob": "ca0f85e05e5daf32897156adc4b6e76dfc645030",
+    "rows": 80,
+    "format": "csv"
+  },
+  {
+    "id": "risk",
+    "part": 6,
+    "tag": "lgt-financial-risk-v1",
+    "path": "lgt-financial-risk/results.csv",
+    "commit": "11d8b42d23ef858e7923ee305100d2be4a92fa03",
+    "blob": "4759b7c8cf170e9c01a3017407a4ef399223ac98",
+    "rows": 80,
+    "format": "csv"
+  },
+  {
+    "id": "posterior",
+    "part": 7,
+    "tag": "lgt-bayesian-posterior-v1",
+    "path": "lgt-bayesian-posterior/results.csv",
+    "commit": "eb9e2acbbdc1a357c30f8ef4145b00e7d0b3ffe5",
+    "blob": "01e68a993916cecb9a8ad6d47b519c77bbe43b32",
+    "rows": 105,
+    "format": "csv"
+  },
+  {
+    "id": "pde",
+    "part": 8,
+    "tag": "lgt-pde-solutions-v1",
+    "path": "lgt-pde-solutions/results.csv",
+    "commit": "df220a662cc7e1caa832c54eb738a3d5b877892b",
+    "blob": "b4a0041e71c6c5b22a2d4bb4125ac77d94875db4",
+    "rows": 100,
+    "format": "csv"
+  },
+  {
+    "id": "anomaly",
+    "part": 9,
+    "tag": "lgt-anomaly-detection-v1",
+    "path": "lgt-anomaly-detection/results.csv",
+    "commit": "4a00235adfed2cf1a7e2a211ded71987aa4489cc",
+    "blob": "52dd8166d2fe9675f8491b3d985607443b188534",
+    "rows": 440,
+    "format": "csv"
+  },
+  {
+    "id": "regularisation",
+    "part": 10,
+    "tag": "lgt-regularisation-v1",
+    "path": "lgt-regularisation/selected.csv",
+    "commit": "21815d385d2d238ab4012d870eb8b7c77b762e96",
+    "blob": "5223dde98d8b3a1c4368278bd4a2831c94873b76",
+    "rows": 160,
+    "format": "csv"
+  },
+  {
+    "id": "geometry-selected",
+    "part": 11,
+    "tag": "lgt-representation-geometry-v1",
+    "path": "lgt-representation-geometry/selected.csv",
+    "commit": "81b5648cfc6b71d67c6d81f0eff6a75957128405",
+    "blob": "f6f80f50df68d859b24ba93a5dc191e0ecad77d7",
+    "rows": 220,
+    "format": "csv"
+  },
+  {
+    "id": "geometry-terminal",
+    "part": 11,
+    "tag": "lgt-representation-geometry-v1",
+    "path": "lgt-representation-geometry/results.csv",
+    "commit": "81b5648cfc6b71d67c6d81f0eff6a75957128405",
+    "blob": "f519f2384b8d925f4023dfa9d929bffa0f25152c",
+    "rows": 680,
+    "format": "csv"
+  }
+]
