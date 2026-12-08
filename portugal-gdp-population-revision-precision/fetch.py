@@ -17,10 +17,7 @@ STUDY_COMMIT = "aa85afce3b60145b1c2aecd2ad3743bb3a9236a5"
 STUDY_SHA256 = "46636d6548b5a1d09242bae1e778d7d4050dfc1a5cac6f11365dcdfc69eaf5cb"
 STUDY_SIZE = 92779
 STUDY_PATH = HERE / "data" / "portugal-gdp-bayesian-revision" / "forecast_2027-03.json"
-STUDY_URL = (
-    "https://raw.githubusercontent.com/DiogoRibeiro7/portugal-gdp-bayesian-revision/"
-    f"{STUDY_COMMIT}/preregistration/forecast_2027-03.json"
-)
+STUDY_URL = f"https://raw.githubusercontent.com/DiogoRibeiro7/portugal-gdp-bayesian-revision/{STUDY_COMMIT}/preregistration/forecast_2027-03.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) research-download (dfr@esmad.ipp.pt)"
 
 
