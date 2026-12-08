@@ -6,9 +6,11 @@ The article tests a conjecture about European pay: when unemployment rises, pay 
 
 ## Run
 
+Set up the pinned resolver using the [shared research data instructions](../docs/shared-research-data.md). Internal research uses `python fetch.py` (offline/cache-only) or `python fetch.py --backend r2` (private mirror). Public reproduction uses the immutable registry backend. The old `--accept-revision` flag is retired: immutable source mismatches are errors, and a new vintage requires a reviewed contract rather than accepting different bytes.
+
 ```
 pip install -r requirements.txt
-python fetch.py                  # downloads and checks the two pinned input files into data/
+python fetch.py --backend registry  # verifies the two pinned inputs
 python -m unittest discover -s tests -v
 OPENBLAS_NUM_THREADS=1 python analysis.py > output.txt     # about 90 seconds
 python figures.py                # publication_figures/fig1 ... fig5

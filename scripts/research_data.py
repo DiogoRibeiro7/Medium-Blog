@@ -66,6 +66,16 @@ PROJECTS: dict[str, tuple[str, ...]] = {
         "eurostat-government-ppp-off-balance-2026-12-01.json",
     ),
     "bid-rigging-screens": ("imhof-wallimann-bid-rigging-tenders.json",),
+    "europe-pay-ratchet": (
+        "ec-ameco-autumn-2026-2026-11-27.json",
+        "oecd-trade-union-density-eu12.json",
+    ),
+    "portugal-gdp-population-revision-precision": (
+        "eurostat-portugal-population-revision-2026-12-05.json",
+        "oecd-migration-employment-portugal-2026-12-05.json",
+        "world-bank-portugal-gdp-history-2026-12-05.json",
+        "portugal-gdp-population-revision-anchors-2026-12-05.json",
+    ),
     "food-vat-shares": ("eurostat-food-vat-incidence.json",),
     "services-relative-prices": ("eurostat-services-relative-prices.json",),
     "eu-material-use": ("eurostat-material-use.json",),
@@ -149,21 +159,48 @@ NAMED_FLAT_LAYOUT: dict[str, dict[str, str]] = {
 }
 
 
+# Exact reviewed aliases for legacy consumers whose paths differ from the registry.
+EXPLICIT_FILE_LAYOUT: dict[str, dict[str, dict[str, str]]] = {
+    "europe-pay-ratchet": {
+        "ec-ameco-autumn-2026-2026-11-27.json": {
+            "raw/ameco0.zip": "external/ameco0.zip",
+        },
+        "oecd-trade-union-density-eu12.json": {
+            "raw/external/tud_europe12.csv": "external/tud_europe12.csv",
+        },
+    },
+}
+
+
 def project_contracts(root: Path, project: str) -> tuple[RawContract, ...]:
     """Retain original contract identities while rebasing local destinations."""
     if project not in PROJECTS:
         raise RawDataError("Unknown migrated research project.")
     contracts: list[RawContract] = []
     named_folders = NAMED_FLAT_LAYOUT.get(project)
+    explicit_files = EXPLICIT_FILE_LAYOUT.get(project)
+    if explicit_files is not None and set(explicit_files) != set(PROJECTS[project]):
+        raise RawDataError("An explicit layout must map every selected contract exactly.")
     if named_folders is not None and set(named_folders) != set(PROJECTS[project]):
         raise RawDataError("A named layout must map every selected contract exactly.")
     for name in PROJECTS[project]:
         contract = read_raw_contract(root / "data_sources" / name)
         files = []
         prefix = PurePosixPath("datasets") / contract.dataset
+        aliases = explicit_files[name] if explicit_files is not None else None
+        if aliases is not None:
+            sources = {item.source_path.relative_to(prefix).as_posix() for item in contract.files}
+            if sources != set(aliases) or len(contract.files) != len(aliases):
+                raise RawDataError("An explicit layout must map every selected file exactly.")
         for item in contract.files:
             relative = item.source_path.relative_to(prefix)
             destination = PurePosixPath(project) / "data"
+            if aliases is not None:
+                destination /= aliases[relative.as_posix()]
+                if item.destination != destination:
+                    raise RawDataError("Unexpected destination for an explicit layout.")
+                files.append(replace(item, destination=destination))
+                continue
             if project in RAW_STRIPPED_LAYOUT:
                 # Preserve the reviewed nested layout, without accepting arbitrary aliases.
                 if len(relative.parts) < 2 or relative.parts[0] != "raw":

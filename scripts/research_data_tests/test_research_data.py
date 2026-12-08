@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 from data_platform_lab.research.raw import RawDataError
 from scripts.research_data import (
+    EXPLICIT_FILE_LAYOUT,
     FLAT_LAYOUT,
     NAMED_FLAT_LAYOUT,
     PROJECTS,
@@ -47,6 +48,49 @@ class ResearchDataTests(unittest.TestCase):
                 self.assertEqual(len(set(expected)), count)
                 self.assertEqual(actual, expected)
 
+    def test_pay_ratchet_preserves_both_legacy_destinations(self) -> None:
+        project = "europe-pay-ratchet"
+        contracts = project_contracts(ROOT, project)
+        self.assertEqual(
+            [item.destination.as_posix() for contract in contracts for item in contract.files],
+            [
+                "europe-pay-ratchet/data/external/ameco0.zip",
+                "europe-pay-ratchet/data/external/tud_europe12.csv",
+            ],
+        )
+
+    def test_pay_ratchet_rejects_unreviewed_alias(self) -> None:
+        project = "europe-pay-ratchet"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            sources = root / "data_sources"
+            sources.mkdir()
+            for name in PROJECTS[project]:
+                document = json.loads((ROOT / "data_sources" / name).read_bytes())
+                if name == PROJECTS[project][0]:
+                    document["files"][0]["path"] = "external/other.zip"
+                (sources / name).write_text(json.dumps(document), encoding="utf-8")
+            with self.assertRaises(RawDataError):
+                project_contracts(root, project)
+
+    def test_gdp_revision_preserves_twenty_registry_destinations(self) -> None:
+        project = "portugal-gdp-population-revision-precision"
+        expected = []
+        for name in PROJECTS[project]:
+            document = json.loads((ROOT / "data_sources" / name).read_bytes())
+            expected.extend(
+                (Path(project) / "data" / Path(name).stem / source["path"]).as_posix()
+                for source in document["files"]
+            )
+        actual = [
+            item.destination.as_posix()
+            for contract in project_contracts(ROOT, project)
+            for item in contract.files
+        ]
+        self.assertEqual(len(expected), 20)
+        self.assertEqual(len(set(expected)), 20)
+        self.assertEqual(actual, expected)
+
     def test_existing_contracts_preserve_exact_consumer_paths_and_pins(self) -> None:
         for project, names in PROJECTS.items():
             contracts = project_contracts(ROOT, project)
@@ -61,7 +105,11 @@ class ResearchDataTests(unittest.TestCase):
                         expected = expected / NAMED_FLAT_LAYOUT[project][name] / Path(source["path"]).name
                     elif project in FLAT_LAYOUT:
                         expected /= Path(source["path"]).name
-                    elif project in RELATIVE_LAYOUT or project in RAW_STRIPPED_LAYOUT:
+                    elif (
+                        project in RELATIVE_LAYOUT
+                        or project in RAW_STRIPPED_LAYOUT
+                        or project in EXPLICIT_FILE_LAYOUT
+                    ):
                         expected /= source["path"]
                     else:
                         expected /= Path(contract.dataset) / source["path"]
