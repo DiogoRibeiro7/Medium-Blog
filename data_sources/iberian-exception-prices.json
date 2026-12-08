@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "dataset": "iberian-exception-prices-sources",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "c72a28eb9d3b2dde461c682cc4eff14e3eaa4e78",
+  "record": [
+    "external/ember-european-wholesale-electricity-prices/metadata.yaml",
+    "external/ember-monthly-electricity-data/metadata.yaml",
+    "external/cnmc-precio-final-energia/metadata.yaml",
+    "datasets/ember-european-wholesale-prices-2026-12-08/metadata.yaml",
+    "datasets/ember-monthly-electricity-data-2026-12-08/metadata.yaml"
+  ],
+  "folder": "iberian-exception-prices",
+  "target": "iberian-exception-prices/.cache",
+  "retrieved": "2026-12-08",
+  "note": "Pinned by URL, size and SHA-256. The three Ember files are read from the copies the data registry stores (at the registry commit that stored them, eae65cd), because Ember replaces them in place every month; source_url keeps Ember's address, and fetch.py --upstream downloads it again to show any revision. The four CNMC zips are downloaded from the CNMC at each run, because the CNMC states no reuse licence for them; they were uploaded between February 2023 and July 2025 and are not expected to change. commit is the registry main commit that merged these records (pull request 388).",
+  "consumers": [
+    "iberian-exception-prices/fetch.py"
+  ],
+  "files": [
+    {
+      "path": "ember/european_wholesale_electricity_price_data_daily.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/eae65cd68abea5956f2135ff2406f73e5c49a01e/datasets/ember-european-wholesale-prices-2026-12-08/raw/european_wholesale_electricity_price_data_daily.csv",
+      "source_url": "https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_daily.csv",
+      "bytes": 3707566,
+      "sha256": "54db626d1a695e20a8f06f241d4bf0e30f65e9ef615649f5f73673adae43f772",
+      "source": "Ember, European wholesale electricity price data, daily day-ahead prices by country, release of 7 December 2026 (CC BY 4.0, from ENTSO-E)"
+    },
+    {
+      "path": "ember/european_wholesale_electricity_price_data_monthly.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/eae65cd68abea5956f2135ff2406f73e5c49a01e/datasets/ember-european-wholesale-prices-2026-12-08/raw/european_wholesale_electricity_price_data_monthly.csv",
+      "source_url": "https://files.ember-energy.org/public-downloads/price/outputs/european_wholesale_electricity_price_data_monthly.csv",
+      "bytes": 122795,
+      "sha256": "aa797a5453a04eeeb72ea537fede1b15dc5b07753e0c7a700fc6e2bd10a8d420",
+      "source": "Ember, European wholesale electricity price data, monthly day-ahead prices by country, release of 7 December 2026 (CC BY 4.0, from ENTSO-E)"
+    },
+    {
+      "path": "ember/release_generation_monthly_global.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/eae65cd68abea5956f2135ff2406f73e5c49a01e/datasets/ember-monthly-electricity-data-2026-12-08/raw/release_generation_monthly_global.csv",
+      "source_url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv",
+      "bytes": 30148288,
+      "sha256": "bd3648ef53097f5eb0c0a1e69856826de994c9717ae35d233e24b37ab3115685",
+      "source": "Ember, monthly electricity data, global release of 7 December 2026 (CC BY 4.0)"
+    },
+    {
+      "path": "cnmc/coste_ajuste_no_exenta_2022.zip",
+      "url": "https://www.cnmc.es/sites/default/files/2023-02/coste%20unitario%20del%20mecanismo%20de%20ajuste%20soportado%20por%20la%20energ%C3%ADa%20no%20exenta%20C2.zip",
+      "source_url": "https://www.cnmc.es/sites/default/files/2023-02/coste%20unitario%20del%20mecanismo%20de%20ajuste%20soportado%20por%20la%20energ%C3%ADa%20no%20exenta%20C2.zip",
+      "bytes": 22817,
+      "sha256": "da1079ad4f36234225c303a6efadcde4f8e7848f722a1e75e4144f9d08fc67cd",
+      "source": "CNMC, hourly unit cost of the RDL 10/2022 adjustment mechanism borne by non-exempt demand, 15 June to 31 December 2022"
+    },
+    {
+      "path": "cnmc/coste_ajuste_no_exenta_2023.zip",
+      "url": "https://www.cnmc.es/sites/default/files/2023-02/coste%20unitario%20del%20mecanismo%20de%20ajuste%20soportado%20por%20la%20energ%C3%ADa%20no%20exenta%20C2_0.zip",
+      "source_url": "https://www.cnmc.es/sites/default/files/2023-02/coste%20unitario%20del%20mecanismo%20de%20ajuste%20soportado%20por%20la%20energ%C3%ADa%20no%20exenta%20C2_0.zip",
+      "bytes": 3752,
+      "sha256": "6b919cde699a20000cda055a47c8b6494ca34a5bd6283dccfc1b9277c99c3a17",
+      "source": "CNMC, hourly unit cost of the RDL 10/2022 adjustment mechanism borne by non-exempt demand, January 2023"
+    },
+    {
+      "path": "cnmc/Definitivos_2022.zip",
+      "url": "https://www.cnmc.es/sites/default/files/2024-05/Definitivos_2022.zip",
+      "source_url": "https://www.cnmc.es/sites/default/files/2024-05/Definitivos_2022.zip",
+      "bytes": 5451957,
+      "sha256": "5b9e6e2a8533d78456a1b8f7ced16f03817a674f7f2f0a6b0dfa18920c94f6d3",
+      "source": "CNMC, definitive final price of energy by component, 2022 (monthly, daily and hourly files)"
+    },
+    {
+      "path": "cnmc/Definitivos_2023.zip",
+      "url": "https://www.cnmc.es/sites/default/files/2025-07/Definitivos_2023.zip",
+      "source_url": "https://www.cnmc.es/sites/default/files/2025-07/Definitivos_2023.zip",
+      "bytes": 4298254,
+      "sha256": "a7ba7f135a573a53e25118d1c253f6445e41c83a10823a07fa5922d6fe47605f",
+      "source": "CNMC, definitive final price of energy by component, 2023 (monthly, daily and hourly files)"
+    }
+  ]
+}

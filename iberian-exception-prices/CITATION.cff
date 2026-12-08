@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Synthetic control on the Iberian exception: Spain's wholesale price under the 2022-2023 gas price cap"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-08
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/iberian-exception-prices"
+references:
+  - type: data
+    title: "European wholesale electricity price data, release of 7 December 2026"
+    authors:
+      - name: "Ember"
+    year: 2026
+    url: "https://ember-energy.org/data/european-wholesale-electricity-price-data"
+  - type: data
+    title: "Monthly electricity data, global release of 7 December 2026"
+    authors:
+      - name: "Ember"
+    year: 2026
+    url: "https://ember-energy.org/data/monthly-electricity-data/"
+  - type: data
+    title: "Precio final de la energía: definitive components 2022 and 2023, and the unit cost of the adjustment mechanism borne by non-exempt energy"
+    authors:
+      - name: "Comisión Nacional de los Mercados y la Competencia"
+    year: 2025
+    url: "https://cnmc.es/estadistica/precios-mercado-2022"
+  - type: article
+    title: "Synthetic control methods for comparative case studies: estimating the effect of California's tobacco control program"
+    authors:
+      - family-names: Abadie
+        given-names: Alberto
+      - family-names: Diamond
+        given-names: Alexis
+      - family-names: Hainmueller
+        given-names: Jens
+    year: 2010
+    journal: "Journal of the American Statistical Association"
+    volume: 105
+    issue: 490
+    start: 493
+    end: 505
+  - type: article
+    title: "Synthetic difference-in-differences"
+    authors:
+      - family-names: Arkhangelsky
+        given-names: Dmitry
+      - family-names: Athey
+        given-names: Susan
+      - family-names: Hirshberg
+        given-names: David A.
+      - family-names: Imbens
+        given-names: Guido W.
+      - family-names: Wager
+        given-names: Stefan
+    year: 2021
+    journal: "American Economic Review"
+    volume: 111
+    issue: 12
+    start: 4088
+    end: 4118

@@ -1,0 +1,97 @@
+name: Reproduce iberian-exception-prices
+
+on:
+  pull_request:
+    paths:
+      - 'iberian-exception-prices/**'
+      - 'data_sources/iberian-exception-prices.json'
+      - '.github/workflows/iberian-exception-prices.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'iberian-exception-prices/**'
+      - 'data_sources/iberian-exception-prices.json'
+      - '.github/workflows/iberian-exception-prices.yml'
+  workflow_dispatch:
+    inputs:
+      upstream:
+        description: 'Also compare each pinned file with its provider (Ember, CNMC)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: iberian-exception-prices-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # One BLAS and OpenMP thread, so floating-point reductions run in a fixed order.
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: iberian-exception-prices/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r iberian-exception-prices/requirements.txt
+
+      - name: Lint
+        working-directory: iberian-exception-prices
+        run: ruff check . && ruff format --check .
+
+      - name: Test the estimators, the readers and the design on synthetic data
+        working-directory: iberian-exception-prices
+        run: python -m unittest discover -s tests -v
+
+      # The three Ember files (34 MB) come from the data registry, the four CNMC zips (10 MB) from the CNMC. The key
+      # depends only on the pinned files, so editing the contract's notes or registry commit does not empty the cache.
+      - name: Key the cache on the pinned files
+        id: pins
+        run: |
+          key=$(python -c "import hashlib, json; f = json.load(open('data_sources/iberian-exception-prices.json'))['files']; print(hashlib.sha256(json.dumps(sorted((e['path'], e['sha256']) for e in f)).encode()).hexdigest()[:16])")
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the downloaded files
+        uses: actions/cache@v4
+        with:
+          path: iberian-exception-prices/.cache
+          key: iberian-exception-prices-${{ steps.pins.outputs.key }}
+
+      - name: Download and verify
+        working-directory: iberian-exception-prices
+        run: python fetch.py ${{ inputs.upstream && '--upstream' || '' }}
+
+      - name: Rerun the analysis and compare with the committed output
+        working-directory: iberian-exception-prices
+        run: |
+          python iberian_numbers.py > "$RUNNER_TEMP/output.txt"
+          if ! diff -u output.txt "$RUNNER_TEMP/output.txt" > "$RUNNER_TEMP/diff.txt"; then
+            cat "$RUNNER_TEMP/diff.txt"
+            echo "::error file=iberian-exception-prices/output.txt::output of iberian_numbers.py differs from the committed output.txt"
+            exit 1
+          fi
+
+      - name: Check every figure is drawn
+        working-directory: iberian-exception-prices
+        run: |
+          python figures.py
+          for f in fig1_spain_and_synthetic_spain fig2_placebo_gaps fig3_estimates_by_design; do
+            test -s "publication_figures/$f.png"
+            test -s "figures/print/$f.pdf"
+          done

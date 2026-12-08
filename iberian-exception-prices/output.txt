@@ -1,0 +1,91 @@
+
+== Data
+Ember monthly day-ahead prices: 2015-01 to 2026-12, 34 countries
+Ember daily day-ahead prices: 2015-01-01 to 2026-12-07
+Ember monthly generation: 1998-12 to 2026-11, 88 countries
+Donors: 22 (Austria, Belgium, Bulgaria, Croatia, Czechia, Denmark, Estonia, Finland, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Netherlands, Poland, Romania, Slovakia, Slovenia, Sweden, Norway)
+Left out of the pool: Portugal (treated as well), France (export market), Luxembourg (same bidding zone as Germany)
+Largest monthly difference between the Luxembourg and Germany prices, 2019-2023: 0 EUR/MWh
+Spain minus Portugal, monthly, 2019-2023: mean -0.368 EUR/MWh, largest absolute 3.33 EUR/MWh
+Donors with complete prices from 2015: 19; missing before 2019: Bulgaria, Croatia, Ireland
+Pre-period 2019-01 to 2022-05 (41 months), transition 2022-06, post-period 2022-07 to 2023-12
+Binding period 2022-07 to 2023-01 (7 months), slack period 2023-02 to 2023-12 (11 months)
+
+== Prices
+Spain, EUR/MWh: 2019-01 62, 2021-01 60.1, 2021-12 239; mean 2019-01 to 2022-05 82.5
+Spain, mean of 2019: 47.7, of 2022-01 to 2022-05: 213
+Spain, mean EUR/MWh: binding period 121, slack period 89.1, peak month 2022-03 283
+France, mean EUR/MWh: binding period 294, slack period 94.1, peak month 2022-08 493
+Germany, mean EUR/MWh: binding period 260, slack period 93.4, peak month 2022-08 466
+Italy, mean EUR/MWh: binding period 331, slack period 123, peak month 2022-08 544
+Donors' unweighted mean, EUR/MWh: binding 257, slack 94.3
+Spain's rank among 25 countries by mean price in the binding period (1 = cheapest): 1
+
+== CNMC: the mechanism's cost and the components of the final price in Spain (all consumers)
+Months read: 2022-01 to 2023-12 (24)
+Adjustment cost, EUR/MWh: 2022-06 24.4, 2022-07 58.8, 2022-08 76.6, 2022-09 54.8, 2022-10 19.1, 2022-11 6.1, 2022-12 27.5, 2023-01 2.53, 2023-02 -0.63, 2023-03 0, 2023-04 0, 2023-05 0, 2023-06 0, 2023-07 0, 2023-08 0, 2023-09 0, 2023-10 0, 2023-11 0, 2023-12 0
+Months after June 2022 with an adjustment cost above 1 EUR/MWh: 2022-07 to 2023-01 (7 months)
+Binding period, energy-weighted, EUR/MWh: day-ahead component 122, adjustment 35.9, total final price 165
+Adjustment as a share of day-ahead plus adjustment, binding period: 22.7%
+Peak adjustment month: 2022-08 76.6 EUR/MWh
+Ember monthly price minus the CNMC day-ahead component, 2022-2023: mean 0.143, largest absolute 2.96 EUR/MWh; correlation 0.9997
+Non-exempt energy, simple mean of the hourly cost, EUR/MWh (hours, days): 2022-06 93.9 (384, 16), 2022-07 117 (744, 31), 2022-08 159 (744, 31), 2022-09 105 (720, 30), 2022-10 51.3 (527, 22), 2022-11 10.1 (720, 30), 2022-12 42.8 (744, 31), 2023-01 3.11 (744, 31)
+Hourly file coverage: 2022-06-15 to 2023-01-31, 222 days, 5327 hours
+Days without hourly values: 9 (2022-10-20, 2022-10-21, 2022-10-22, 2022-10-23, 2022-10-24, 2022-10-25, 2022-10-26, 2022-10-27, 2022-10-30)
+Non-exempt cost over all-consumer cost, binding months: 2, 2.1, 1.9, 2.7, 1.7, 1.6, 1.2
+
+== Spain against the donors: three weightings, log monthly day-ahead price
+DiD: pre-period RMSPE 0.16; effect post -30.6%, binding -53.3%, slack -10.7%; weights: Austria 0.045, Belgium 0.045, Bulgaria 0.045, Croatia 0.045, Czechia 0.045, Denmark 0.045; donors with weight above 0.01: 22
+SC: pre-period RMSPE 0.119; effect post -33.7%, binding -54.4%, slack -15.8%; weights: Italy 0.63, Greece 0.2, Belgium 0.11, Ireland 0.067; donors with weight above 0.01: 4
+SDID: pre-period RMSPE 0.139; effect post -37.1%, binding -54.9%, slack -20.1%; weights: Greece 0.073, Italy 0.072, Belgium 0.064, Netherlands 0.063, Ireland 0.061, Slovenia 0.061; donors with weight above 0.01: 20
+SDID time weights above 0.05: 2019-06 0.16, 2021-06 0.37, 2022-01 0.14, 2022-03 0.19, 2022-05 0.089
+SC gap by month, %: 2022-06 -24.6, 2022-07 -59.1, 2022-08 -65.1, 2022-09 -61.1, 2022-10 -29.4, 2022-11 -39.1, 2022-12 -62.2, 2023-01 -54.4, 2023-02 -5.05, 2023-03 -23.3, 2023-04 -35.2, 2023-05 -18.8, 2023-06 2.56, 2023-07 -7.06, 2023-08 -0.965, 2023-09 5.35, 2023-10 -17.8, 2023-11 -37.9, 2023-12 -22.9
+SC gap in the pre-period, %: smallest -41.1 (2021-02), largest 19.8 (2020-06), months beyond +-20%: 2
+SC binding period, EUR/MWh: Spain 121, synthetic Spain 276, difference -155
+SC slack period, EUR/MWh: Spain 89.1, synthetic Spain 105, difference -15.6
+SC June 2022 (transition): Spain 169, synthetic 225, gap -24.6%
+
+== In-space placebos: each donor in turn treated, the others as its pool (SC)
+Binding months in which Spain's gap is the most negative of the 23 units: 6 of 7; other months: 2022-10 (Poland)
+Pre-period RMSPE: Spain 0.119, donors from 0.0121 to 0.613 (Norway); donors above five times Spain's: Norway
+post (2022-07 to 2023-12), 23 units: Spain effect -33.7%, rank by RMSPE ratio 1, p (ratio) 0.0435, p (|effect|) 0.0435; donors' placebo effects from -12.6% (Sweden) to 37.6% (Norway)
+binding (2022-07 to 2023-01), 23 units: Spain effect -54.4%, rank by RMSPE ratio 1, p (ratio) 0.0435, p (|effect|) 0.0435; donors' placebo effects from -28.6% (Poland) to 51.8% (Norway)
+slack (2023-02 to 2023-12), 23 units: Spain effect -15.8%, rank by RMSPE ratio 5, p (ratio) 0.217, p (|effect|) 0.13; donors' placebo effects from -22.3% (Finland) to 29.2% (Norway)
+
+== Robustness
+France in the pool: binding DiD -53.6%, SC -54.3%, SDID -54.9%; slack DiD -10.8%, SC -15.3%, SDID -19.5%
+Pre-period from 2015-01 (89 months, 19 donors): binding DiD -57.2%, SC -57.6%, SDID -55.2%; slack DiD -16.8%, SC -20.3%, SDID -24%
+Pre-period from 2021-01 (17 months, 22 donors): binding DiD -55%, SC -52.9%, SDID -54.9%; slack DiD -13.9%, SC -11.1%, SDID -19.6%
+Portugal as the treated unit: binding DiD -53.3%, SC -54.2%, SDID -54.8%; slack DiD -9.53%, SC -14.7%, SDID -18.9%
+SC binding effect without each weighted donor: Belgium -54.5%, Greece -55.7%, Ireland -55.4%, Italy -52.1%
+SC slack effect without each weighted donor: Belgium -16.7%, Greece -18.3%, Ireland -15.9%, Italy -10.7%
+In-time placebo, a fake start in June 2021 (pre 2019-01 to 2021-05, post 2021-07 to 2022-05): DiD 17.1%, SC 8.75%, SDID 3.9%
+
+== Day-ahead price plus the mechanism's cost (Spain's outcome only; donors unchanged)
+All consumers (CNMC components): post DiD -24.4%, SC -27.7%, SDID -31.5%; binding DiD -41.8%, SC -43%, SDID -43.6%; slack DiD -10.8%, SC -15.9%, SDID -20.1%
+  SC gap by binding month, %: 2022-07 -42.2, 2022-08 -47.8, 2022-09 -46, 2022-10 -18.8, 2022-11 -35.9, 2022-12 -51.5, 2023-01 -52.8
+  SC binding period, EUR/MWh: Spain with the cost 156, synthetic Spain 276, difference -120
+Non-exempt energy (hourly cost, binding period only): binding DiD -31.4%, SC -32.9%, SDID -33.6%
+  SC gap by binding month, %: 2022-07 -25.5, 2022-08 -29.3, 2022-09 -32, 2022-10 -0.953, 2022-11 -33.8, 2022-12 -45.5, 2023-01 -52.4
+
+== Daily check: the gap 14 days before and 16 days after 15 June 2022
+Change in the daily log gap at 15 June 2022: -0.689 log points (-49.8%)
+Same change at every day of the pre-period: 1218 days, 18 as large in absolute value (share 0.0148); months of those days: 2021-01, 2021-02
+Percentiles of the placebo changes: 1% -0.806, 5% -0.239, 95% 0.321, 99% 0.599
+
+== Generation, trade and demand, binding and slack periods against the same months a year earlier, TWh
+binding period 2022-07 to 2023-01 against 2021-07 to 2022-01:
+  Spain: Gas 43.8 -> 45.9, Hydro 13.9 -> 13.8, Wind 33.2 -> 36.7, Solar 15.2 -> 17.5, Nuclear 32.5 -> 33.6, Net imports -1.98 -> -12.3, Demand 146 -> 144
+  Portugal: Gas 9.44 -> 9.02, Hydro 3.47 -> 5.21, Wind 7.73 -> 7.9, Solar 1.38 -> 1.86, Net imports 4.77 -> 3.69, Demand 29.2 -> 29.7
+  France: Gas 20.1 -> 25.1, Hydro 27.8 -> 23.3, Wind 18.9 -> 24.4, Solar 7.52 -> 9.94, Nuclear 214 -> 155, Net imports -20.3 -> 12.7, Demand 275 -> 255
+  Donors' total: Gas 241 -> 214, Hydro 208 -> 189, Wind 179 -> 184, Solar 58.5 -> 73.8, Net imports 4.34 -> -3.1, Demand 1220 -> 1160
+slack period 2023-02 to 2023-12 against 2022-02 to 2022-12:
+  Spain: Gas 70 -> 51.1, Hydro 19.5 -> 20.5, Wind 53.5 -> 53.7, Solar 30.4 -> 42.3, Nuclear 51.1 -> 49.3, Net imports -16.9 -> -11.1, Demand 223 -> 215
+  Portugal: Gas 15 -> 9.3, Hydro 4.82 -> 7.72, Wind 11.7 -> 11.5, Solar 2.99 -> 4.89, Net imports 8.48 -> 10.4, Demand 46.1 -> 46.6
+  France: Gas 37.2 -> 24, Hydro 37.9 -> 45.2, Wind 33.9 -> 42.9, Solar 17.3 -> 20.8, Nuclear 243 -> 288, Net imports 15.5 -> -48.1, Demand 393 -> 379
+  Donors' total: Gas 334 -> 297, Hydro 300 -> 335, Wind 275 -> 315, Solar 144 -> 170, Net imports -3.7 -> 34.5, Demand 1820 -> 1760
+Spain gas generation, binding period against a year earlier: 4.58%
+Portugal gas generation, binding period against a year earlier: -4.41%
+France gas generation, binding period against a year earlier: 24.4%
+Donors' gas generation, same comparison: -11%
+Spain's net imports by month, TWh: 2022-01 -1.19, 2022-02 -0.392, 2022-03 -0.864, 2022-04 -1.55, 2022-05 -1.27, 2022-06 -1.23, 2022-07 -2.25, 2022-08 -2.49, 2022-09 -2.62, 2022-10 -1.8, 2022-11 -1.5, 2022-12 -0.933, 2023-01 -0.743, 2023-02 -0.713, 2023-03 -2.45, 2023-04 -2.24, 2023-05 -1.55, 2023-06 -1.03, 2023-07 -0.319, 2023-08 -0.847, 2023-09 -0.458, 2023-10 -0.214, 2023-11 -0.661, 2023-12 -0.633
