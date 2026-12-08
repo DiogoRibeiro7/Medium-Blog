@@ -2,15 +2,17 @@
 
     python prep.py   # derived/tables/*.parquet and derived/tables/prep_log.json
 
-The analysis window runs from 1 July 2012 (when most meters were reading) to 28 February 2014. Readings are held in
-one household-by-half-hour matrix, from which this module builds:
+The analysis window runs from 1 July 2012 (when most meters were reading) to 28 February 2014, in London clock time.
+Readings are held in one household-by-half-hour matrix aligned with the price schedule (see ``reading_columns``), from
+which this module builds:
 
 - ``grid``: every half hour of the window with its date, clock position, day type and price signal, and the event it
   belongs to;
 - ``events``: the price events of 2013, split into supply-following events (isolated blocks, whose timing the trial
   randomised) and constraint-management events (a High block placed on a network peak with Low blocks either side);
 - ``coverage``: the share of half hours with a reading, per household and period;
-- ``group_means``: the mean kWh of each tariff group in every half hour, over the households of the 2013 panel;
+- ``group_means``: the mean kWh of each tariff group in every half hour, over the households of the 2013 panel (and
+  ``group_means_as_labelled``, the same with the readings at their own time stamps, for the check of the alignment);
 - ``hh_event``: per household and event, the mean kWh during the event and in the three hours before and after it,
   and the same clock positions on reference days without any event (same day type, within four weeks);
 - ``hh_month``: per household and month, the mean kWh over all hours and over 16:00 to 20:00.
@@ -39,6 +41,7 @@ WINDOW = 6  # half hours before and after an event (three hours)
 REF_DAYS = 28  # reference days are within four weeks of the event
 PEAK = (32, 40)  # half hours 16:00 to 19:30 (clock positions 32 to 39)
 HOLIDAY_SPAN = ("12-24", "01-01")  # Christmas to New Year counts as a holiday period
+TZ = "Europe/London"
 
 
 def half_hour(ts: pd.Timestamp | pd.Series) -> np.ndarray | int:
@@ -105,16 +108,40 @@ def build_grid(events: pd.DataFrame) -> pd.DataFrame:
     return g
 
 
-def load_matrix(households: pd.DataFrame, readings: Path) -> tuple[np.ndarray, int]:
-    """kWh of every household (rows, by code) in every half hour of the window (columns), NaN where missing."""
-    t_start, t_end = half_hour(START), half_hour(END)
-    x = np.full((len(households), t_end - t_start), np.nan, dtype=np.float32)
+def reading_columns(ts: pd.DatetimeIndex) -> np.ndarray:
+    """Index of the reading that covers each local half hour starting at ``ts``, or -1 where the clock skips it.
+
+    The price schedule is in London clock time, labelled at the start of each half hour. The readings are labelled in
+    GMT at the end of the half hour they measure: the response to a price event shows one reading after its start in
+    winter and one reading before it in summer (British Summer Time). Each local half hour is therefore matched to the
+    reading labelled 30 minutes after its start, converted to GMT. The hour the clocks skip in March has no reading, and
+    in October the first of the two repeated hours is kept.
+    """
+    utc = ts.tz_localize(TZ, nonexistent="NaT", ambiguous=np.ones(len(ts), dtype=bool))
+    label = utc.tz_convert("UTC").tz_localize(None) + pd.Timedelta(minutes=30)
+    idx = (label - pd.Timestamp(ORIGIN)) // pd.Timedelta(minutes=30)
+    return np.where(pd.isna(utc), -1, np.asarray(idx.fillna(-1), dtype=np.int64))
+
+
+def load_matrix(households: pd.DataFrame, readings: Path, ts: pd.DatetimeIndex) -> tuple[np.ndarray, np.ndarray, int]:
+    """kWh of every household (rows, by code) in every local half hour of the window (columns), NaN where missing.
+
+    Also returns the readings as labelled (GMT, end of the half hour) and the label of their first column.
+    """
+    cols = reading_columns(ts)
+    lo, hi = int(cols[cols >= 0].min()), int(cols.max()) + 1
+    first_month = (pd.Timestamp(ORIGIN) + pd.Timedelta(minutes=30) * lo).strftime("%Y-%m")
+    last_month = (pd.Timestamp(ORIGIN) + pd.Timedelta(minutes=30) * (hi - 1)).strftime("%Y-%m")
+    gmt = np.full((len(households), hi - lo), np.nan, dtype=np.float32)
     for f in sorted(readings.glob("*.parquet")):
-        if not (START.strftime("%Y-%m") <= f.stem < END.strftime("%Y-%m")):
+        if not (first_month <= f.stem <= last_month):
             continue
         m = pd.read_parquet(f)
-        x[m.hh.to_numpy(), m.t.to_numpy() - t_start] = m.kwh.to_numpy()
-    return x, t_start
+        m = m[(m.t >= lo) & (m.t < hi)]
+        gmt[m.hh.to_numpy(), m.t.to_numpy() - lo] = m.kwh.to_numpy()
+    x = gmt[:, np.clip(cols - lo, 0, None)]
+    x[:, cols < 0] = np.nan
+    return x, gmt, lo
 
 
 def reference_days(grid: pd.DataFrame, e, offsets: np.ndarray, t_start: int) -> np.ndarray:
@@ -197,7 +224,8 @@ def build() -> dict:
     tariffs = read_tariffs(paths["tariffs"])
     events = find_events(tariffs)
     grid = build_grid(events)
-    x, t_start = load_matrix(households, paths["readings"])
+    x, gmt, lo = load_matrix(households, paths["readings"], pd.DatetimeIndex(grid.ts))
+    t_start = int(grid.t.iloc[0])
     log: dict = {"window": [str(START.date()), str(END.date())], "households": len(households)}
 
     cov = pd.DataFrame({"hh": households.hh, "group": households.group})
@@ -206,13 +234,6 @@ def build() -> dict:
         cols = np.flatnonzero(((ts >= a) & (ts < b)).to_numpy())
         cov[name] = np.isfinite(x[:, cols]).mean(axis=1)
     cov.to_parquet(TABLES / "coverage.parquet", index=False)
-
-    # daylight-saving diagnostic: share of households reading at each half hour of the two change-over days
-    dst = {}
-    for day in ("2013-03-31", "2013-10-27"):
-        cols = np.flatnonzero((grid.date == pd.Timestamp(day)).to_numpy())
-        dst[day] = [round(float(v), 3) for v in np.isfinite(x[:, cols]).mean(axis=0)]
-    log["dst_share_reading"] = dst
 
     panel = cov.trial >= 0.9
     rows = cov.hh[panel].to_numpy()
@@ -228,6 +249,16 @@ def build() -> dict:
                 )
             )
     pd.concat(gm, ignore_index=True).to_parquet(TABLES / "group_means.parquet", index=False)
+    # the same means with the readings taken at their own labels, as if both files used one clock (for the check of
+    # the alignment in the analysis)
+    naive = []
+    for grp in ("Std", "ToU"):
+        r = cov.hh[panel & (cov.group == grp)].to_numpy()
+        sub = gmt[r][:, grid.t.to_numpy() - lo]
+        with np.errstate(invalid="ignore"):
+            naive.append(pd.DataFrame({"t": grid.t, "group": grp, "kwh": np.nanmean(sub, axis=0)}))
+    del gmt
+    pd.concat(naive, ignore_index=True).to_parquet(TABLES / "group_means_as_labelled.parquet", index=False)
 
     event_table(x, t_start, grid, events, rows).to_parquet(TABLES / "hh_event.parquet", index=False)
     month_table(x, grid, cov.hh.to_numpy()).to_parquet(TABLES / "hh_month.parquet", index=False)
@@ -242,7 +273,7 @@ def build() -> dict:
 
 def main() -> int:
     log = build()
-    print(json.dumps({k: v for k, v in log.items() if k != "dst_share_reading"}, indent=2))
+    print(json.dumps(log, indent=2))
     return 0
 
 
