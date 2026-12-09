@@ -21,7 +21,7 @@ Sources are pinned by URL, size and SHA-256 in [`../data_sources/wind-auctions-w
 - **United States.** Bureau of Ocean Energy Management: the table of every competitive offshore wind lease sale, the lease and grant table (status of each lease) and the round-by-round results of ATLW-4A, ATLW-8, ATLW-9, PACW-1, GOMW-1 and ATLW-10. `boem_rounds.py` reads the four layouts of those PDFs; `fetch.py` checks that every winning bid in BOEM's sale table appears among the bids read.
 - **New York.** NYSERDA, Large-scale Renewable Projects Reported by NYSERDA, Beginning 2004 (data.ny.gov, dataset dprp-55ye): the contracts from the RESRFP and ORECRFP solicitations, with strike or REC price and status.
 
-The workbook, the results page, BOEM's two tables and NYSERDA's table are revised in place by their providers. When one changes, the build stops at the check and the contract needs a review.
+The workbook, the results page, BOEM's two tables and NYSERDA's table are revised in place by their providers. The Bundesnetzagentur replaced the workbook two days after it was pinned, so the build reads the Bundesnetzagentur and BOEM files from the copies of 6 December 2026 stored in [DiogoRibeiro7/data](https://github.com/DiogoRibeiro7/data) (datasets `bnetza-onshore-wind-tenders-2026-12-06` and `boem-offshore-wind-lease-sales-2026-12-06`), and the contract keeps each original link as `source_url`. NYSERDA's table is still downloaded from the portal. When NYSERDA refreshes it, the build stops at the check and the contract needs a review.
 
 ## Model
 
