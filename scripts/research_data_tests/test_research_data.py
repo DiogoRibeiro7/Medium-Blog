@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
-from data_platform_lab.research.raw import RawDataError
+from data_platform_lakehouse.raw.mirror import RawDataError
 from scripts.research_data import (
     EXPLICIT_FILE_LAYOUT,
     FLAT_LAYOUT,

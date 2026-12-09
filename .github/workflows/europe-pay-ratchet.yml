@@ -38,13 +38,22 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Check out pinned platform resolver
+      - name: Check out pinned platform resolver (data-platform-access v0.3.0)
         uses: actions/checkout@v4
         with:
-          repository: DiogoRibeiro7/data-platform-lab
-          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
-          path: .dpl-runtime
-          sparse-checkout: python/src/data_platform_lab
+          repository: DiogoRibeiro7/data-platform-access
+          ref: 8e4cd99eb463f722e52be3a1a42aa999a38bc033
+          path: .dpl-runtime/access
+          sparse-checkout: src/data_platform_access/contracts
+          persist-credentials: false
+
+      - name: Check out pinned platform resolver (data-platform-lakehouse v0.3.0)
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lakehouse
+          ref: 268caddba8e01b06124a5506d66053c356ec2871
+          path: .dpl-runtime/lakehouse
+          sparse-checkout: src/data_platform_lakehouse/raw
           persist-credentials: false
 
       - name: Set up Python
@@ -65,12 +74,12 @@ jobs:
 
       - name: Shared consumer integration tests
         env:
-          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/.dpl-runtime/python/src
+          PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/.dpl-runtime/access/src:${{ github.workspace }}/.dpl-runtime/lakehouse/src
         run: python -m unittest discover -s ../scripts/research_data_tests -v
 
       - name: Resolve pinned data through the shared public-registry transport
         env:
-          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/access/src:${{ github.workspace }}/.dpl-runtime/lakehouse/src
         run: python fetch.py --backend registry
 
       - name: Rerun the analysis and compare with the committed output
