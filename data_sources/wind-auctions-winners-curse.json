@@ -3,7 +3,7 @@
  "dataset": "wind-auctions-winners-curse-sources",
  "layer": "external",
  "repository": "DiogoRibeiro7/data",
- "commit": null,
+ "commit": "0cb5f78ddd554b7baa3a98c05ba40185016f10a9",
  "record": [
   "external/bnetza-onshore-wind-tenders/metadata.yaml",
   "external/boem-offshore-wind-lease-sales/metadata.yaml",
@@ -12,83 +12,93 @@
  "folder": "wind-auctions-winners-curse",
  "target": "wind-auctions-winners-curse/.cache",
  "retrieved": "2026-12-06",
- "note": "Pinned by URL, size and SHA-256 and downloaded at each run. The Bundesnetzagentur workbook and results page, BOEM's sale table and lease table, and NYSERDA's contract table are updated in place by their providers (after each tender round, sale or quarterly refresh), so a revision upstream will stop them matching; the round-by-round PDFs of the six sales do not change. source_updated is the date the provider prints on the file: the workbook's 'Stand', the sale table's 'Updated', the lease page's last update, and NYSERDA's 'Data Through Date'. The three registry records are proposed on the DiogoRibeiro7/data branch wind-auctions-winners-curse; commit is null until they are on main. A snapshot of these exact files in the registry would keep this run reproducible after the providers update them.",
+ "note": "Pinned by URL, size and SHA-256. The Bundesnetzagentur workbook and results page, BOEM's sale table and lease table, and NYSERDA's contract table are updated in place by their providers (after each tender round, sale or quarterly refresh). The Bundesnetzagentur and BOEM files are therefore read from the copies of 6 December 2026 stored in DiogoRibeiro7/data (datasets bnetza-onshore-wind-tenders-2026-12-06 and boem-offshore-wind-lease-sales-2026-12-06, data PR #394), and source_url gives the original link. NYSERDA's table is downloaded from data.ny.gov at each run, so its next refresh will stop it matching. Its terms of use have not been checked, so the registry keeps only a private copy. source_updated is the date the provider prints on the file: the workbook's 'Stand', the sale table's 'Updated', the lease page's last update, and NYSERDA's 'Data Through Date'.",
  "consumers": [
   "wind-auctions-winners-curse/fetch.py"
  ],
  "files": [
   {
    "path": "bnetza_statistik_onshore.xlsx",
-   "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Statistik_Onshore.xlsx?__blob=publicationFile&v=18",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/bnetza-onshore-wind-tenders-2026-12-06/raw/bnetza_statistik_onshore.xlsx",
    "bytes": 1145494,
    "sha256": "3ab578704e6a5676eb5a693ad4d82a5a709755897893373c2248fbed108085e3",
    "source": "Bundesnetzagentur: Statistik zu den Ausschreibungen für Windenergieanlagen an Land (statistics of the onshore wind tenders under the EEG), bidding dates May 2017 to August 2026",
-   "source_updated": "2026-09-14"
+   "source_updated": "2026-09-14",
+   "source_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/_DL/Statistiken/Statistik_Onshore.xlsx?__blob=publicationFile&v=18"
   },
   {
    "path": "bnetza_results.html",
-   "url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/BeendeteAusschreibungen/start.html",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/bnetza-onshore-wind-tenders-2026-12-06/raw/bnetza_results.html",
    "bytes": 128235,
    "sha256": "f9d6266a94a2c2d540161fae89b784578af814ca2328ad52fa39a042d2a78e8a",
-   "source": "Bundesnetzagentur: Beendete Ausschreibungen, Windenergieanlagen an Land (results of completed onshore wind tenders, with realisation rates of the 2017 to 2021 rounds and the November 2026 round)"
+   "source": "Bundesnetzagentur: Beendete Ausschreibungen, Windenergieanlagen an Land (results of completed onshore wind tenders, with realisation rates of the 2017 to 2021 rounds and the November 2026 round)",
+   "source_url": "https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Ausschreibungen/Wind_Onshore/BeendeteAusschreibungen/start.html"
   },
   {
    "path": "boem_swiler.pdf",
-   "url": "https://www.boem.gov/sites/default/files/documents/oil-gas-energy/leasing/Swiler%20Table%20-%20Offshore%20Wind%20Competitive%20Lease%20Sales_0.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_swiler.pdf",
    "bytes": 422093,
    "sha256": "0b6f98417b5da5e7ecf05e5c8c89429d746911f6e261cd9c17396f439ab9b8c0",
    "source": "Bureau of Ocean Energy Management: Offshore Wind Competitive Lease Sales (every competitive sale since 2013, with acres, minimum and winning bids)",
-   "source_updated": "2025-04-03"
+   "source_updated": "2025-04-03",
+   "source_url": "https://www.boem.gov/sites/default/files/documents/oil-gas-energy/leasing/Swiler%20Table%20-%20Offshore%20Wind%20Competitive%20Lease%20Sales_0.pdf"
   },
   {
    "path": "boem_leases.html",
-   "url": "https://www.boem.gov/renewable-energy/lease-and-grant-information",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_leases.html",
    "bytes": 81650,
    "sha256": "d2a6dca4cb00ee47d33b2f994780d49821ff5986b317eda2101e5338846e3172",
    "source": "Bureau of Ocean Energy Management: Lease and Grant Information (lessee and status of every renewable energy lease)",
-   "source_updated": "2026-09-30"
+   "source_updated": "2026-09-30",
+   "source_url": "https://www.boem.gov/renewable-energy/lease-and-grant-information"
   },
   {
    "path": "boem_atlw4a.pdf",
-   "url": "https://www.boem.gov/sites/default/files/renewable-energy-program/State-Activities/MA/Bids-Received-Lease-Sale-ATLW-4-A.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_atlw4a.pdf",
    "bytes": 199677,
    "sha256": "fe22826341def2dc15944adb1817e330f63e02c93ddd5c74b18cb6c53a0e0248",
-   "source": "Bureau of Ocean Energy Management: bids received, lease sale ATLW-4A (Massachusetts, 13 December 2018), round by round"
+   "source": "Bureau of Ocean Energy Management: bids received, lease sale ATLW-4A (Massachusetts, 13 December 2018), round by round",
+   "source_url": "https://www.boem.gov/sites/default/files/renewable-energy-program/State-Activities/MA/Bids-Received-Lease-Sale-ATLW-4-A.pdf"
   },
   {
    "path": "boem_atlw8.pdf",
-   "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Results%20Round%20by%20Round%20v2.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_atlw8.pdf",
    "bytes": 556878,
    "sha256": "5e78b5f477ea701b14909f4673c2d03687701e13408dde104d8ce70ebcf2cfd2",
-   "source": "Bureau of Ocean Energy Management: results round by round, lease sale ATLW-8 (New York Bight, 23 to 25 February 2022), version 2"
+   "source": "Bureau of Ocean Energy Management: results round by round, lease sale ATLW-8 (New York Bight, 23 to 25 February 2022), version 2",
+   "source_url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Results%20Round%20by%20Round%20v2.pdf"
   },
   {
    "path": "boem_atlw9.pdf",
-   "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Round%20by%20Round%20ATLW-9%20Carolina%20Long%20Bay%20.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_atlw9.pdf",
    "bytes": 238501,
    "sha256": "04b87fcb4631a899c6d07189a557e41e4eb4cc1ac7b3bc8b230711eef1890aec",
-   "source": "Bureau of Ocean Energy Management: round by round, lease sale ATLW-9 (Carolina Long Bay, 11 May 2022)"
+   "source": "Bureau of Ocean Energy Management: round by round, lease sale ATLW-9 (Carolina Long Bay, 11 May 2022)",
+   "source_url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Round%20by%20Round%20ATLW-9%20Carolina%20Long%20Bay%20.pdf"
   },
   {
    "path": "boem_pacw1.pdf",
-   "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/PACW-1-Round-by-Round-Results.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_pacw1.pdf",
    "bytes": 303292,
    "sha256": "e3c6e37dfdf7b851178ee6884185fd3114e246e53f94208bf7f7b39b3504dc94",
-   "source": "Bureau of Ocean Energy Management: round-by-round results, lease sale PACW-1 (California, 6 to 7 December 2022)"
+   "source": "Bureau of Ocean Energy Management: round-by-round results, lease sale PACW-1 (California, 6 to 7 December 2022)",
+   "source_url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/PACW-1-Round-by-Round-Results.pdf"
   },
   {
    "path": "boem_gomw1.pdf",
-   "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/GOMW-1-Round-by-Round-Results_0.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_gomw1.pdf",
    "bytes": 124537,
    "sha256": "86e43934bab7703999c8cf3e0b2e6513b1f364ef633856acaf2a4a0452d69310",
-   "source": "Bureau of Ocean Energy Management: round-by-round results, lease sale GOMW-1 (Gulf, 29 August 2023)"
+   "source": "Bureau of Ocean Energy Management: round-by-round results, lease sale GOMW-1 (Gulf, 29 August 2023)",
+   "source_url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/GOMW-1-Round-by-Round-Results_0.pdf"
   },
   {
    "path": "boem_atlw10.pdf",
-   "url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Round%20by%20Round%20Results%20ATLW-10%202.pdf",
+   "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/1aacb2ba35702cee263e156d67d2dc544deb169d/datasets/boem-offshore-wind-lease-sales-2026-12-06/raw/boem_atlw10.pdf",
    "bytes": 90191,
    "sha256": "54ef470690cf4eef90af9361667bb68441a86ab5939d218a33062e669242c300",
-   "source": "Bureau of Ocean Energy Management: round by round results, lease sale ATLW-10 (Central Atlantic, 14 August 2024)"
+   "source": "Bureau of Ocean Energy Management: round by round results, lease sale ATLW-10 (Central Atlantic, 14 August 2024)",
+   "source_url": "https://www.boem.gov/sites/default/files/documents/renewable-energy/state-activities/Round%20by%20Round%20Results%20ATLW-10%202.pdf"
   },
   {
    "path": "nyserda_large_scale_renewables.csv",
