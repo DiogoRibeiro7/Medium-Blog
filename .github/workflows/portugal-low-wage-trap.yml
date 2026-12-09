@@ -23,12 +23,22 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - name: Check out pinned platform resolver (data-platform-access v0.3.0)
+        uses: actions/checkout@v4
         with:
-          repository: DiogoRibeiro7/data-platform-lab
-          ref: 1312d5f39bb38afa570fdd708a5a69140188de5c
-          path: .dpl-runtime
-          sparse-checkout: python/src/data_platform_lab
+          repository: DiogoRibeiro7/data-platform-access
+          ref: 8e4cd99eb463f722e52be3a1a42aa999a38bc033
+          path: .dpl-runtime/access
+          sparse-checkout: src/data_platform_access/contracts
+          persist-credentials: false
+
+      - name: Check out pinned platform resolver (data-platform-lakehouse v0.3.0)
+        uses: actions/checkout@v4
+        with:
+          repository: DiogoRibeiro7/data-platform-lakehouse
+          ref: 268caddba8e01b06124a5506d66053c356ec2871
+          path: .dpl-runtime/lakehouse
+          sparse-checkout: src/data_platform_lakehouse/raw
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -41,7 +51,7 @@ jobs:
         run: python -m unittest discover -s portugal-low-wage-trap/tests -v
       - name: Resolve canonical data with explicit public registry transport
         env:
-          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/python/src
+          PYTHONPATH: ${{ github.workspace }}/.dpl-runtime/access/src:${{ github.workspace }}/.dpl-runtime/lakehouse/src
         run: |
           mkdir -p portugal-low-wage-trap/pilot_results
           python scripts/research_data.py portugal-low-wage-trap --backend registry > portugal-low-wage-trap/pilot_results/provenance.json

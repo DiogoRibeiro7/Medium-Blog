@@ -21,17 +21,17 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from data_platform_lab.research.raw import (
+from data_platform_access.contracts.raw import (
+    RawContract,
+    read_raw_contract,
+    resolve_raw_contracts,
+)
+from data_platform_lakehouse.raw.mirror import (
     RawDataError,
     RawMirror,
     RawPin,
     RawResolver,
     ResolvedRaw,
-)
-from data_platform_lab.research.raw_contracts import (
-    RawContract,
-    read_raw_contract,
-    resolve_raw_contracts,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -345,7 +345,7 @@ def resolve_project(
         @cache
         def open_mirror() -> RawMirror:
             # Offline and public modes do not import optional cloud clients.
-            from data_platform_lab.research.raw_cli import open_registry_mirror
+            from data_platform_lakehouse.raw.cli import open_registry_mirror
 
             return open_registry_mirror(None, None, os.environ)
 

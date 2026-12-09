@@ -2,27 +2,38 @@
 
 Migrated studies use the original canonical contracts in `data_sources/`.
 Analytical scripts, local data paths and source vintages are unchanged.
-The [Data Platform Lab](https://github.com/DiogoRibeiro7/data-platform-lab)
-resolver checks every byte and materializes independent local copies,
-reusing a content-addressed cache across projects.
+The data platform's resolver checks every byte and materializes independent
+local copies, reusing a content-addressed cache across projects. It comes
+from two platform packages, pinned at their v0.3.0 commits:
+[data-platform-access](https://github.com/DiogoRibeiro7/data-platform-access)
+(`data_platform_access.contracts.raw`, the raw contracts) and
+[data-platform-lakehouse](https://github.com/DiogoRibeiro7/data-platform-lakehouse)
+(`data_platform_lakehouse.raw.mirror`, the verified cache). Until December
+2026 the same code ran from the Data Platform Lab at `1312d5f`; it moved to
+the packages unchanged.
 
 ## Internal research
 
-Use the installed platform Python environment independently of the pinned
-analysis dependencies. Set the path to its interpreter:
+Use a platform Python environment independently of the pinned analysis
+dependencies. Install the access package there (it brings the lakehouse
+and the R2 client), and set the path to its interpreter:
 
 ```bash
-export DPL_PLATFORM_PYTHON=/path/to/data-platform-lab/python/.venv/bin/python
+python -m venv /path/to/dpl-venv
+/path/to/dpl-venv/bin/python -m pip install \
+  "data-platform-access @ git+https://github.com/DiogoRibeiro7/data-platform-access.git@v0.3.0"
+export DPL_PLATFORM_PYTHON=/path/to/dpl-venv/bin/python
 cd eu-funds-absorption
 python fetch.py              # offline/cache-only by default
 python fetch.py --backend r2 # populate missing objects from the private mirror
 python fetch.py              # reuse verified objects
 ```
 
-Set `DPL_MIRROR_BUCKET`, `DPL_MIRROR_ENDPOINT`, `AWS_ACCESS_KEY_ID`
-and `AWS_SECRET_ACCESS_KEY` privately in the process environment.
+Set `DPL_MIRROR_BUCKET`, `DPL_MIRROR_ENDPOINT`, `DPL_MIRROR_ACCESS_KEY_ID`
+and `DPL_MIRROR_SECRET_ACCESS_KEY` privately in the process environment
+(`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are still accepted there).
 Use the registry mirror's bucket-scoped read-only token, not the curated
-archive token. See the [platform runbook](https://github.com/DiogoRibeiro7/data-platform-lab/blob/1312d5f39bb38afa570fdd708a5a69140188de5c/docs/raw-registry-mirror.md).
+archive token. See the [mirror runbook](https://github.com/DiogoRibeiro7/data-platform-lakehouse/blob/268caddba8e01b06124a5506d66053c356ec2871/docs/raw-registry-mirror.md).
 
 The default shared cache is `~/.cache/dpl/raw`; override with
 `--cache-root PATH`. Matching workspace files are reused, and cache misses
@@ -36,12 +47,16 @@ hashes, source and destination paths, object pins and actual transports.
 Public CI explicitly uses `--backend registry` to resolve the same
 immutable canonical snapshots without private credentials. This uses
 the platform's standard-library resolver, not the original providers.
-For local reproduction, obtain the pinned platform checkout once:
+CI checks out only the two resolver packages at pinned commits and puts
+their sources on `PYTHONPATH`; nothing is installed. For local
+reproduction, obtain the pinned sources once:
 
 ```bash
-git clone https://github.com/DiogoRibeiro7/data-platform-lab.git /path/to/data-platform-lab
-git -C /path/to/data-platform-lab checkout 1312d5f39bb38afa570fdd708a5a69140188de5c
-export PYTHONPATH="/path/to/data-platform-lab/python/src"
+git clone https://github.com/DiogoRibeiro7/data-platform-access.git /path/to/dpl-access
+git -C /path/to/dpl-access checkout 8e4cd99eb463f722e52be3a1a42aa999a38bc033  # v0.3.0
+git clone https://github.com/DiogoRibeiro7/data-platform-lakehouse.git /path/to/dpl-lakehouse
+git -C /path/to/dpl-lakehouse checkout 268caddba8e01b06124a5506d66053c356ec2871  # v0.3.0
+export PYTHONPATH="/path/to/dpl-access/src:/path/to/dpl-lakehouse/src"
 unset DPL_PLATFORM_PYTHON
 cd eu-funds-absorption
 python -m pip install -r requirements.txt
