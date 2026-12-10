@@ -1,0 +1,8 @@
+Population variance of 4, 7, 13, 16 shifted by an offset (true value 22.5)
+one-pass = E[X^2] - E[X]^2 (Mathlib: variance_eq_sub), two-pass = mean squared deviation
+  offset   one-pass, Python   one-pass, NumPy   two-pass   exact
+   0e+00               22.5              22.5       22.5    22.5
+   1e+06               22.5              22.5       22.5    22.5
+   1e+08               22.0              22.0       22.5    22.5
+   1e+09                0.0            -128.0       22.5    22.5
+   1e+10            16384.0           16384.0       22.5    22.5

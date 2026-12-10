@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "dataset": "leanprover-mathlib4-git-history",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "340e05473fd03584dda6c47a60872492481afea4",
+  "record": "external/leanprover-mathlib4-git-history/metadata.yaml",
+  "folder": "lean-mathlib-software",
+  "target": "$RUNNER_TEMP (a partial clone made at run time)",
+  "supply": "git clone --filter=blob:none at each run; history is read up to the pinned upstream commit only; nothing is stored in the registry or here",
+  "retrieved": "2026-12-10",
+  "upstream": {
+    "repository": "https://github.com/leanprover-community/mathlib4",
+    "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "tag": "v4.36.0",
+    "commit_date": "2026-11-16T18:06:17+00:00",
+    "license": "Apache-2.0"
+  },
+  "consumers": [
+    "lean-mathlib-software/analysis/history.py",
+    "lean-mathlib-software/lean/lake-manifest.json"
+  ]
+}

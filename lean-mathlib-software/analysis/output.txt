@@ -1,0 +1,86 @@
+Pinned: mathlib (Lean 3) 65a1391a0106c9204fe45bc73a039f056558cb83 ; Mathlib (Lean 4) fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (v4.36.0)
+
+History (first-parent commits, one per merged pull request)
+  mathlib (Lean 3): 18245 commits, 2017-07-21 to 2023-10-30
+  Mathlib (Lean 4): 36244 commits, 2021-05-09 to 2026-11-16
+  bot commits, Lean 4: 717 ; Lean 3: 683
+  commits crediting an AI system (author or co-author): 35
+  first commit: 2017-07-21|Leonardo de Moura|Initial commit
+  first CI configuration (.travis.yml): 2017-07-27|b37966e074|chore(.travis.yml): add Travis CI support
+  next .travis.yml change: 2017-12-11|0f50ba7abd|feat(.travis.yml): export and run leanchecker
+  first GitHub Actions workflow: 2020-01-24|2db02b8049|feat(.github): switch to github actions for ci (#1893)
+  commits with Co-authored-by trailers, Lean 4: 10254
+  distinct human author names, both libraries: 1048
+  same with co-authors added (upper bound, handles and names mixed): 1501
+
+Written source at the final snapshot (theorem/lemma statements as written; to_additive copies not counted)
+  Lean 3 2023-10-30: 3220 files, 1089112 lines, 97600 theorems, 35864 definitions
+  Lean 4 2026-11-16: 8712 files, 2368060 lines, 192772 theorems, 70121 definitions
+  Lean 4 deprecated attributes alive: 5592 ; to_additive mentions: 17358
+  first Lean 4 snapshot with ported theorems: 2022-10-01 (853 theorems)
+
+Growth by snapshot (date, files, theorems, definitions, deprecated)
+  mathlib (Lean 3)  2017-10-01    101    3745   1395     0
+  mathlib (Lean 3)  2018-01-01    119    5983   2109     0
+  mathlib (Lean 3)  2018-04-01    138    7057   2354     0
+  mathlib (Lean 3)  2018-07-01    176    8693   3093     0
+  mathlib (Lean 3)  2018-10-01    273   11978   4816     0
+  mathlib (Lean 3)  2019-01-01    328   13810   5929     0
+  mathlib (Lean 3)  2019-04-01    378   15054   6441     0
+  mathlib (Lean 3)  2019-07-01    477   16696   7502     0
+  mathlib (Lean 3)  2019-10-01    556   18533   8314     0
+  mathlib (Lean 3)  2020-01-01    589   20413   8829     0
+  mathlib (Lean 3)  2020-04-01    661   22808   9806     0
+  mathlib (Lean 3)  2020-07-01    812   27965  11602     0
+  mathlib (Lean 3)  2020-10-01   1121   34718  14521     0
+  mathlib (Lean 3)  2021-01-01   1273   39650  16361     0
+  mathlib (Lean 3)  2021-04-01   1430   45856  18367     0
+  mathlib (Lean 3)  2021-07-01   1577   50719  20570     0
+  mathlib (Lean 3)  2021-10-01   1779   56286  22241     0
+  mathlib (Lean 3)  2022-01-01   2041   63689  24632     0
+  mathlib (Lean 3)  2022-04-01   2331   72260  28169     0
+  mathlib (Lean 3)  2022-07-01   2511   79235  30439     2
+  mathlib (Lean 3)  2022-10-01   2705   86029  32931     2
+  mathlib (Lean 3)  2023-01-01   3021   91877  34620     2
+  mathlib (Lean 3)  2023-04-01   3087   94876  35269     2
+  mathlib (Lean 3)  2023-07-01   3209   96976  35735     2
+  mathlib (Lean 3)  2023-10-01   3219   97475  35852     2
+  mathlib (Lean 3)  2023-10-30   3220   97600  35864     2
+  Mathlib (Lean 4)  2022-10-01    128     853    789     0
+  Mathlib (Lean 4)  2023-01-01    569   14544   5789    80
+  Mathlib (Lean 4)  2023-04-01   1713   56997  20026   226
+  Mathlib (Lean 4)  2023-07-01   3265   96513  34216   250
+  Mathlib (Lean 4)  2023-10-01   3546  102365  37090   257
+  Mathlib (Lean 4)  2024-01-01   3780  108599  39155   365
+  Mathlib (Lean 4)  2024-04-01   4090  114741  41257   857
+  Mathlib (Lean 4)  2024-07-01   4435  120791  44060  1783
+  Mathlib (Lean 4)  2024-10-01   4845  127324  47032  2889
+  Mathlib (Lean 4)  2025-01-01   5500  137122  50073  5389
+  Mathlib (Lean 4)  2025-04-01   6136  145948  52879  4832
+  Mathlib (Lean 4)  2025-07-01   6557  152912  54982  5583
+  Mathlib (Lean 4)  2025-10-01   6925  159392  57474  4185
+  Mathlib (Lean 4)  2026-01-01   7430  168623  61041  3578
+  Mathlib (Lean 4)  2026-04-01   7876  177664  63795  3461
+  Mathlib (Lean 4)  2026-07-01   8222  185103  67151  4743
+  Mathlib (Lean 4)  2026-10-01   8556  190230  69171  4901
+  Mathlib (Lean 4)  2026-11-16   8712  192772  70121  5592
+
+People and automation by year (human commits, bot commits, AI-credited, authors, with co-authors)
+  2017: human L3=  230 L4=    0 bots L3=   0 L4=   0 AI=  0 authors=  11 with co-authors=  11
+  2018: human L3=  859 L4=    0 bots L3=   0 L4=   0 AI=  0 authors=  29 with co-authors=  29
+  2019: human L3= 1282 L4=    0 bots L3=   0 L4=   0 AI=  0 authors=  51 with co-authors=  56
+  2020: human L3= 3064 L4=    0 bots L3= 290 L4=   0 AI=  0 authors= 110 with co-authors= 135
+  2021: human L3= 5020 L4=  203 bots L3= 189 L4=   0 AI=  0 authors= 151 with co-authors= 180
+  2022: human L3= 6056 L4=  937 bots L3=  84 L4=   0 AI=  0 authors= 190 with co-authors= 250
+  2023: human L3= 1051 L4= 6998 bots L3= 120 L4=   0 AI=  0 authors= 208 with co-authors= 278
+  2024: human L3=    0 L4= 8620 bots L3=   0 L4= 160 AI=  0 authors= 302 with co-authors= 415
+  2025: human L3=    0 L4=10065 bots L3=   0 L4= 186 AI=  8 authors= 391 with co-authors= 540
+  2026: human L3=    0 L4= 8704 bots L3=   0 L4= 371 AI= 27 authors= 478 with co-authors= 751
+
+Worked example (lean/MeanSquares/Basic.lean) at the pinned Lean 4 commit
+  direct Mathlib imports: 8
+  Mathlib modules in the import closure: 1365 of 8712
+  lines in those files: 410421 ; theorem/lemma statements written in them: 44414
+  names in their Authors headers: 166
+  distinct human authors of merged changes to them in Lean 4: 502
+  Variance.lean (Mathlib.Probability.Moments.Variance) closure: 2749 modules
