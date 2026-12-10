@@ -1,0 +1,105 @@
+name: Reproduce lean-mathlib-software
+
+on:
+  pull_request:
+    paths:
+      - 'lean-mathlib-software/**'
+      - '.github/workflows/lean-mathlib-software.yml'
+  push:
+    paths:
+      - 'lean-mathlib-software/**'
+      - '.github/workflows/lean-mathlib-software.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-mathlib-software-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proofs:
+    name: Lean checks every proof against Mathlib v4.36.0
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: lean-mathlib-software/lean
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install elan, the Lean toolchain manager
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download Mathlib's compiled files instead of rebuilding them
+        run: lake exe cache get
+
+      - name: Build the project (the kernel checks every proof)
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Print the axioms behind the main results and refuse any sorry
+        run: |
+          set -o pipefail
+          lake env lean MeanSquares/Basic.lean 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          grep -q "depends on axioms" "$RUNNER_TEMP/axioms.log"
+          if grep -q "sorryAx\|declaration uses 'sorry'" "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/axioms.log"; then
+            echo "::error::a proof uses sorry"
+            exit 1
+          fi
+          lake env lean MeanSquares/Variance.lean
+
+      - name: Report Lean errors as annotations
+        if: failure()
+        run: |
+          for f in "$RUNNER_TEMP"/build.log "$RUNNER_TEMP"/axioms.log; do
+            [ -f "$f" ] || continue
+            grep -n -A4 "error" "$f" | head -60 | while IFS= read -r line; do echo "::error::$line"; done
+          done
+
+  history:
+    name: Mathlib's git history, the numbers and the figure
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MPLBACKEND: Agg
+    defaults:
+      run:
+        working-directory: lean-mathlib-software
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: lean-mathlib-software/requirements.txt
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint the analysis code
+        run: ruff check analysis && ruff format --check analysis
+
+      - name: Clone both Mathlib repositories (commits and trees, file contents on demand)
+        run: |
+          git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib.git "$RUNNER_TEMP/mathlib3"
+          git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+
+      - name: Recompute every number and compare with the committed output
+        run: |
+          python analysis/history.py --mathlib3 "$RUNNER_TEMP/mathlib3" --mathlib4 "$RUNNER_TEMP/mathlib4" > /dev/null
+          git diff --exit-code -- analysis/output.txt analysis/tables
+
+      - name: Draw the figure from the committed tables
+        run: |
+          python analysis/figures.py
+          test -s publication_figures/fig1_mathlib_as_software.png
