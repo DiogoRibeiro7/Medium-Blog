@@ -73,6 +73,13 @@ By benchmark:
    tenth_price            events  4 of  6, median  8.4 months, still waiting at 6 months 60%, at 12 months 0%
    half_price_same_org    events  5 of  6, median  4.6 months, still waiting at 6 months 20%, at 12 months 0%
    half_price_other_org   events  4 of  6, median  4.4 months, still waiting at 6 months 50%, at 12 months 0%
+Numbers at risk (records still followed, event or censoring not yet reached), months   0   3   6   9  12  15  18  21  24
+  rival_parity  25  16  10   5   3   1   1   0   0
+               censored at 0.2, 1.6, 1.6, 1.6 months; last event at 19.9 months with 1 at risk
+  half_price    25  18  10   1   0   0   0   0   0
+               censored at 0.2, 1.6, 6.0 months; last event at 9.4 months with 1 at risk
+  tenth_price   25  18  14   8   5   2   0   0   0
+               censored at 0.2, 1.6, 4.8, 4.8, 6.0 months; last event at 15.5 months with 1 at risk
 First model at half the record price came from the pioneer's own organization in 15 of 22 halved records
 First rival to match a record: open-weight model in 7 of 21 cases; by organization: Google 5, Anthropic 5, DeepSeek 4, Meta 3, OpenAI 2, Mistral AI 2
 Record by record (months; * = still waiting when the panel ends):
@@ -182,6 +189,7 @@ Thresholds fitted: 11; median factor 101x per year; range 16x to 679x
   rival_parity median  4.4 months, 90% bootstrap interval  2.6 to  8.5 (500 of 500 replicates reach a median)
   half_price   median  4.8 months, 90% bootstrap interval  3.9 to  7.4 (500 of 500 replicates reach a median)
   tenth_price  median  8.4 months, 90% bootstrap interval  6.5 to 12.4 (500 of 500 replicates reach a median)
+  Distinct models per replicate: mean 41.9 of 66 (expected 41.9); a second copy of a model changes no record, follower or minimum price, so each range is a model-selection sensitivity range, not an interval with known coverage
 
 9. GOOGLE'S OWN FOLLOWERS, 2025-2026 (Artificial Analysis, from the registry anchors)
   Gemini 3 Pro -> 3 Flash       29 days later, index -2 points, cost ratio 0.50 (Artificial Analysis: '2x cheaper' to run its index)
@@ -205,3 +213,38 @@ Thresholds fitted: 11; median factor 101x per year; range 16x to 679x
   Alphabet capex: 2025 $91.45bn; 2026 guidance $175-185bn in February, $195-205bn in July (midpoint $200bn, 2.19x 2025)
   Q3 2026 capex $51.4bn; trailing twelve months to Q3 2026 $159.8bn
   DeepSeek-V3 final training run $5.576M (2.788M H800 hours at $2): the 2026 capex midpoint is 35,868 such runs; one quarter of Alphabet capex (Q3 2026) is 9,210
+  These ratios compare scale only: Alphabet does not report how capital spending divides between training and serving, and a rental price for GPU hours is not a capital cost
+  Same-capability compute after one year: 0.333 of the original run (3x less); the 15x gap compares the old frontier with the next one
+
+11. CENSORING AND CALENDAR TIME
+  Potential follow-up (record date to 2025-02-05): records set before 2024 (11) 15.0 to 38.5 months; records of 2024-2025 (14) 0.2 to 8.8 months
+ Fixed follow-up: only records with at least H months of potential follow-up, each observed for all H months (no censoring before H)
+  H =  6 rival_parity followed within H:  8 of 18 (still waiting 56%; pooled Kaplan-Meier 49%); records before 2024 1 of 11, records of 2024-2025 7 of 7
+  H =  6 half_price   followed within H:  8 of 18 (still waiting 56%; pooled Kaplan-Meier 44%); records before 2024 3 of 11, records of 2024-2025 5 of 7
+  H =  6 tenth_price  followed within H:  4 of 18 (still waiting 78%; pooled Kaplan-Meier 70%); records before 2024 1 of 11, records of 2024-2025 3 of 7
+  H = 12 rival_parity followed within H:  8 of 11 (still waiting 27%; pooled Kaplan-Meier 15%); records before 2024 8 of 11, no record of 2024-2025 has that much follow-up
+  H = 12 half_price   followed within H: 11 of 11 (still waiting 0%; pooled Kaplan-Meier 0%); records before 2024 11 of 11, no record of 2024-2025 has that much follow-up
+  H = 12 tenth_price  followed within H:  6 of 11 (still waiting 45%; pooled Kaplan-Meier 27%); records before 2024 6 of 11, no record of 2024-2025 has that much follow-up
+ By era (Kaplan-Meier within each era; every record set before 2024 has at least 15 months of follow-up)
+  before 2024:
+   rival_parity           events 11 of 11, median  8.9 months, still waiting at 6 months 91%, at 12 months 27%
+   half_price             events 11 of 11, median  6.2 months, still waiting at 6 months 73%, at 12 months 0%
+   tenth_price            events 11 of 11, median 11.7 months, still waiting at 6 months 91%, at 12 months 45%
+  2024-2025:
+   rival_parity           events 10 of 14, median  4.3 months, still waiting at 6 months 0%, at 12 months 0%
+   half_price             events 11 of 14, median  4.3 months, still waiting at 6 months 17%, at 12 months 0%
+   tenth_price            events  9 of 14, median  6.2 months, still waiting at 6 months 51%, at 12 months 0%
+
+12. RECORDS DATED NO EARLIER THAN THE BENCHMARK'S PUBLIC RELEASE
+  MMLU          released 2020-09-07; records set before its release: 0
+  GPQA Diamond  released 2023-11-20; records set before its release: 2
+  MATH-500      released 2023-05-31; records set before its release: 0
+  MATH 5        released 2021-03-05; records set before its release: 0
+  GPQA Diamond record as observable: 2023-11-20 GPT-4 Turbo score 50.0 at $15.00
+  GPQA Diamond record as observable: 2024-05-13 GPT-4o-2024-05 score 53.0 at $7.50
+  24 records:
+   rival_parity           events 20 of 24, median  4.4 months, still waiting at 6 months 46%, at 12 months 15%
+   half_price             events 21 of 24, median  4.8 months, still waiting at 6 months 37%, at 12 months 0%
+   tenth_price            events 19 of 24, median  8.4 months, still waiting at 6 months 69%, at 12 months 29%
+   half_price_same_org    events 19 of 24, median  5.8 months, still waiting at 6 months 46%, at 12 months 0%
+   half_price_other_org   events 19 of 24, median  7.0 months, still waiting at 6 months 60%, at 12 months 16%

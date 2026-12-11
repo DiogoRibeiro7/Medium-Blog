@@ -52,10 +52,10 @@ OPEN_WEIGHT_EXCEPTIONS = ("Mistral-Large-2024-02", "Mistral-Small-2024-02")
 
 
 # Rows of the second Epoch file whose date is when a price was recorded, later than the model's public
-# release (Epoch's notebook treats every date as a date of availability). As dates of availability they
-# are upper bounds, so a follower measured with them can only look late, never early. The robustness
-# check in analysis.py drops them, which can only make followers look later still: the two runs
-# bracket the effect.
+# release (Epoch's notebook treats every date as a date of availability). With the true, earlier date a
+# follower could have arrived sooner, and a model could even have changed which record stood, so the
+# direction of the error is not fixed. The check in analysis.py drops the rows: an exclusion sensitivity
+# analysis, not a bound on the dating error, because the panel can also miss earlier qualifying offers.
 LATE_DATED_ROWS: frozenset[tuple[str, str]] = frozenset(
     {
         ("GPT-3 175B (davinci)", "2022-08-31"),  # GPT-3 was in the API from 2020
@@ -80,6 +80,17 @@ LATE_DATED_ROWS: frozenset[tuple[str, str]] = frozenset(
         ("Mistral 7B", "2024-09-14"),  # September 2023
     }
 )
+
+
+# Public release of each benchmark (first arXiv version). Scores in the panel were measured after the
+# fact, so a record dated before its benchmark existed could not have been observed when it was set:
+# GPQA (Diamond is one of its subsets) appeared after the March and November 2023 GPT-4 records.
+BENCHMARK_RELEASED: dict[str, pd.Timestamp] = {
+    "MMLU": pd.Timestamp("2020-09-07"),  # Hendrycks et al., arXiv:2009.03300
+    "GPQA Diamond": pd.Timestamp("2023-11-20"),  # Rein et al., arXiv:2311.12022
+    "MATH-500": pd.Timestamp("2023-05-31"),  # Lightman et al., Let's Verify Step by Step, arXiv:2305.20050
+    "MATH 5": pd.Timestamp("2021-03-05"),  # Hendrycks et al., the MATH dataset, arXiv:2103.03874
+}
 
 
 def organization(model: str) -> str:

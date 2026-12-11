@@ -10,9 +10,11 @@ Sections:
  5. The follower discount curve: cheapest price of each record level, months after the record.
  6. Price of a fixed capability: annual decline at fixed thresholds, with model-bootstrap intervals.
  7. Robustness: tolerance of three points, and the panel without its late-dated rows.
- 8. Bootstrap intervals for the Kaplan-Meier medians.
+ 8. Model-resampling ranges for the Kaplan-Meier medians (model-selection sensitivity, not coverage).
  9. Google's own followers, 2025-2026: Gemini 3 Pro to 3 Flash, 3 Flash to 3.5 Flash, Carbon to Neon.
 10. The training side: compute of a follower against the pioneer's next run, and the scale of capital spending.
+11. Censoring and calendar time: fixed follow-up horizons, and records before 2024 against 2024-2025.
+12. Records dated no earlier than their benchmark's public release.
 """
 
 from __future__ import annotations
@@ -31,6 +33,9 @@ RESULTS = HERE / "results"
 SEED = 20261208
 BOOT = 500
 LAGS = (0, 3, 6, 9, 12, 18, 24)
+RISK_TIMES = (0, 3, 6, 9, 12, 15, 18, 21, 24)
+HORIZONS = (6, 12)
+ERA_SPLIT = pd.Timestamp("2024-01-01")
 THRESHOLDS = {"MMLU": (60, 70, 80, 85), "GPQA Diamond": (30, 40, 50), "MATH-500": (50, 70, 80), "MATH 5": (20, 40)}
 MIN_POINTS = 5
 EVENT_ORDER = ("rival_parity", "half_price", "tenth_price", "half_price_same_org", "half_price_other_org")
@@ -143,11 +148,21 @@ def main() -> None:
     for b in panel.BENCHMARKS:
         print(f" {b}")
         print_km(km_summary(ft[ft["benchmark"] == b]), indent="   ")
-    curves = {}
+    curves, km_data = {}, {}
+    print("Numbers at risk (records still followed, event or censoring not yet reached), months " + " ".join(f"{t:>3d}" for t in RISK_TIMES))
     for ev in ("rival_parity", "half_price", "tenth_price"):
-        km = M.kaplan_meier(ft[f"{ev}_months"].to_numpy(), ft[f"{ev}_observed"].to_numpy())
+        t, e = ft[f"{ev}_months"].to_numpy(), ft[f"{ev}_observed"].to_numpy()
+        km = M.kaplan_meier(t, e)
         curves[ev] = km.to_dict(orient="list")
+        km_data[ev] = {"months": t.tolist(), "observed": e.tolist(), "at_risk": [M.at_risk(t, u) for u in RISK_TIMES]}
+        print(f"  {ev:12s} " + " ".join(f"{n:>3d}" for n in km_data[ev]["at_risk"]))
+        cens = sorted(t[~e])
+        print(
+            f"  {'':12s} censored at {', '.join(f'{c:.1f}' for c in cens)} months; last event at {km['months'].iloc[-1]:.1f} months with {int(km['at_risk'].iloc[-1])} at risk"
+        )
     res["km_curves"] = curves
+    res["km_data"] = km_data
+    res["risk_times"] = list(RISK_TIMES)
     rivals = ft[ft["rival_parity_observed"]]
     ow = P.drop_duplicates("model").set_index("model")["open_weight"]
     n_open = int(rivals["rival_parity_model"].map(ow).sum())
@@ -256,8 +271,10 @@ def main() -> None:
     print("\n8. MODEL BOOTSTRAP OF THE KAPLAN-MEIER MEDIANS (models drawn with replacement, all their rows kept)")
     rng = np.random.default_rng(SEED + 1)
     meds = {ev: [] for ev in ("rival_parity", "half_price", "tenth_price")}
+    distinct = []
     for _ in range(BOOT):
         Q = M.resample_models(P, rng)
+        distinct.append(Q["model"].nunique())
         s = km_summary(follower_tables(Q, end))
         for ev in meds:
             meds[ev].append(s[ev]["median_months"])
@@ -270,7 +287,13 @@ def main() -> None:
         print(
             f"  {ev:12s} median {km0[ev]['median_months']:4.1f} months, 90% bootstrap interval {lo:4.1f} to {hi:4.1f} ({ok.size} of {BOOT} replicates reach a median)"
         )
+    n_models = P["model"].nunique()
+    print(
+        f"  Distinct models per replicate: mean {np.mean(distinct):.1f} of {n_models} (expected {n_models * (1 - (1 - 1 / n_models) ** n_models):.1f}); "
+        "a second copy of a model changes no record, follower or minimum price, so each range is a model-selection sensitivity range, not an interval with known coverage"
+    )
     res["boot_ci"] = boot_ci
+    res["boot_distinct_models"] = float(np.mean(distinct))
 
     print("\n9. GOOGLE'S OWN FOLLOWERS, 2025-2026 (Artificial Analysis, from the registry anchors)")
     mo = panel.model_observations()
@@ -363,6 +386,69 @@ def main() -> None:
         f"  DeepSeek-V3 final training run ${ds:.3f}M ({a['deepseek_v3_gpu_hours']:.3f}M H800 hours at $2): the 2026 capex midpoint is {g26 * 1e3 / ds:,.0f} such runs; one quarter of Alphabet capex (Q3 2026) is {a['alphabet_capex_q3_2026'] * 1e3 / ds:,.0f}"
     )
     res["capex"] = {"2025": capex25, "2026_mid": g26, "deepseek_run_musd": ds}
+    print(
+        "  These ratios compare scale only: Alphabet does not report how capital spending divides between training and serving, and a rental price for GPU hours is not a capital cost"
+    )
+    print(
+        f"  Same-capability compute after one year: {M.compute_gap(1.0, grow, eff)['follower']:.3f} of the original run ({eff:.0f}x less); the {M.compute_gap(1.0, grow, eff)['ratio']:.0f}x gap compares the old frontier with the next one"
+    )
+
+    print("\n11. CENSORING AND CALENDAR TIME")
+    early, late = ft[ft["date"] < ERA_SPLIT], ft[ft["date"] >= ERA_SPLIT]
+    print(
+        f"  Potential follow-up (record date to {end.date()}): records set before 2024 ({len(early)}) {early['followup_months'].min():.1f} to {early['followup_months'].max():.1f} months; "
+        f"records of 2024-2025 ({len(late)}) {late['followup_months'].min():.1f} to {late['followup_months'].max():.1f} months"
+    )
+    print(" Fixed follow-up: only records with at least H months of potential follow-up, each observed for all H months (no censoring before H)")
+    fixed = {}
+    for h in HORIZONS:
+        for ev in ("rival_parity", "half_price", "tenth_price"):
+            n, k = M.followed_within(ft, ev, h)
+            ne, ke = M.followed_within(early, ev, h)
+            nl, kl = M.followed_within(late, ev, h)
+            km = M.kaplan_meier(ft[f"{ev}_months"].to_numpy(), ft[f"{ev}_observed"].to_numpy())
+            fixed[f"{ev}_{h}"] = {
+                "n": n,
+                "followed": k,
+                "n_early": ne,
+                "followed_early": ke,
+                "n_late": nl,
+                "followed_late": kl,
+                "km_waiting": M.km_survival_at(km, h),
+            }
+            late_txt = f"records of 2024-2025 {kl} of {nl}" if nl else "no record of 2024-2025 has that much follow-up"
+            print(
+                f"  H = {h:2d} {ev:12s} followed within H: {k:2d} of {n:2d} (still waiting {pct(1 - k / n)}; pooled Kaplan-Meier {pct(M.km_survival_at(km, h))}); "
+                f"records before 2024 {ke} of {ne}, {late_txt}"
+            )
+    print(
+        f" By era (Kaplan-Meier within each era; every record set before 2024 has at least {early['followup_months'].min():.0f} months of follow-up)"
+    )
+    eras = {}
+    for name, g in (("before 2024", early), ("2024-2025", late)):
+        eras[name] = km_summary(g)
+        print(f"  {name}:")
+        print_km({ev: eras[name][ev] for ev in ("rival_parity", "half_price", "tenth_price")}, indent="   ")
+    res["calendar"] = {
+        "fixed": fixed,
+        "eras": eras,
+        "points": ft[["benchmark", "model", "date", "followup_months", "rival_parity_months", "rival_parity_observed"]]
+        .assign(date=ft["date"].dt.strftime("%Y-%m-%d"))
+        .to_dict(orient="records"),
+    }
+
+    print("\n12. RECORDS DATED NO EARLIER THAN THE BENCHMARK'S PUBLIC RELEASE")
+    for b, d in panel.BENCHMARK_RELEASED.items():
+        n_before = int((M.records(P, b)["date"] < d).sum())
+        print(f"  {b:13s} released {d.date()}; records set before its release: {n_before}")
+    fr = pd.concat([M.follower_table(M.from_benchmark_release(P, b, d), b, end) for b, d in panel.BENCHMARK_RELEASED.items()], ignore_index=True)
+    changed = fr[fr["benchmark"] == "GPQA Diamond"].head(2)
+    for _, r in changed.iterrows():
+        print(f"  GPQA Diamond record as observable: {r['date'].date()} {r['model']} score {r['score']:.1f} at ${r['price']:.2f}")
+    kmr = km_summary(fr)
+    print(f"  {len(fr)} records:")
+    print_km(kmr, indent="   ")
+    res["benchmark_dated"] = kmr
 
     (RESULTS / "results.json").write_text(json.dumps(res, indent=1, default=float))
 
