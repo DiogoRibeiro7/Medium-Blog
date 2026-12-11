@@ -80,9 +80,7 @@ def fig1_records(P: pd.DataFrame, res: dict) -> None:
     released = panel.BENCHMARK_RELEASED[bench]
     seen = recs[recs["date"] >= released]
     unseen = recs[recs["date"] < released]
-    ax.scatter(
-        seen["date"], seen["price"], s=70, color=BLUE, edgecolor="white", linewidth=1.5, zorder=4, label="Record: best GPQA score so far"
-    )
+    ax.scatter(seen["date"], seen["price"], s=70, color=BLUE, edgecolor="white", linewidth=1.5, zorder=4, label="Record: best GPQA score so far")
     ax.scatter(
         unseen["date"],
         unseen["price"],
