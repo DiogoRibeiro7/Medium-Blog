@@ -55,6 +55,40 @@ class TestRecords(unittest.TestCase):
         self.assertEqual(ft.loc["A1", "rival_parity_model"], "B1")  # 55 >= 60 - 6
 
 
+class TestCalendarTime(unittest.TestCase):
+    def test_followup_and_fixed_horizon(self):
+        end = pd.Timestamp("2024-07-01")
+        ft = M.follower_table(toy_panel(), "BENCH", end).set_index("model")
+        self.assertAlmostEqual(ft.loc["A1", "followup_months"], M.months_between(pd.Timestamp("2023-01-01"), end))
+        # Twelve months of potential follow-up: A1 (18 months) and A2 (12 months) qualify, A3 (182 days) does not.
+        # A1 is matched by a rival after 9 months; A2 never is.
+        self.assertEqual(M.followed_within(ft.reset_index(), "rival_parity", 12), (2, 1))
+        # Five months: all three qualify; A1's rival arrives after nine months, so none is matched within five.
+        self.assertEqual(M.followed_within(ft.reset_index(), "rival_parity", 5), (3, 0))
+
+    def test_at_risk_counts_events_and_censorings(self):
+        t = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+        self.assertEqual(M.at_risk(t, 0), 5)
+        self.assertEqual(M.at_risk(t, 3), 3)
+        self.assertEqual(M.at_risk(t, 5.5), 0)
+
+    def test_records_start_at_the_benchmark_release(self):
+        p = toy_panel()
+        q = M.from_benchmark_release(p, "BENCH", pd.Timestamp("2023-08-01"))
+        # A1, B1 and A2 move to the release date; the best of them (A2, 75) is the first observable record.
+        r = M.records(q, "BENCH")
+        self.assertEqual(list(r["model"]), ["A2", "A3"])
+        self.assertEqual(r["date"].iloc[0], pd.Timestamp("2023-08-01"))
+        self.assertEqual(len(q), len(p))
+
+    def test_release_keeps_the_price_in_effect(self):
+        p = pd.concat([toy_panel(), toy_panel().iloc[[0]].assign(price=30.0, date=pd.Timestamp("2023-02-01"))], ignore_index=True)
+        q = M.from_benchmark_release(p, "BENCH", pd.Timestamp("2023-03-01"))
+        a1 = q[q["model"] == "A1"]
+        self.assertEqual(len(a1), 1)
+        self.assertEqual(a1["price"].iloc[0], 30.0)
+
+
 class TestKaplanMeier(unittest.TestCase):
     def test_no_censoring_is_the_empirical_survival(self):
         t = np.array([1.0, 2.0, 3.0, 4.0])

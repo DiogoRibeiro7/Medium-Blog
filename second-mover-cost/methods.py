@@ -11,6 +11,11 @@ Vocabulary used throughout:
   half or a tenth of ``p0``, or such a model from the pioneer's own organization or from another one.
 * Follow-up ends at the last date in the panel, so a record whose follower has not arrived is
   right-censored at that date, and the Kaplan-Meier estimator uses it as such.
+* Records are retrospective. Scores were measured after the fact, sometimes on benchmarks published
+  after the model, so a record marks when a level first existed among the sampled models, not when
+  anyone could have observed it. ``from_benchmark_release`` gives the observable version.
+* Censoring is administrative but not independent of the record date: a recent record has a short
+  potential follow-up. ``followed_within`` compares records over the same fixed horizon instead.
 """
 
 from __future__ import annotations
@@ -109,6 +114,7 @@ def follower_table(panel: pd.DataFrame, bench: str, end: pd.Timestamp, delta: fl
             "half_price_other_org": (lambda c, p0=p0, org=org: (c["price"] <= p0 / 2) & (c["organization"] != org), False),
         }
         row = rec.to_dict()
+        row["followup_months"] = months_between(rec["date"], end)
         for name, (cond, same_day) in conds.items():
             f = first_follower(panel, bench, rec, end, cond, delta=delta, same_day=same_day)
             row[f"{name}_months"] = f.months
@@ -159,6 +165,36 @@ def km_median(km: pd.DataFrame) -> float:
     return float(hit["months"].iloc[0]) if not hit.empty else float("nan")
 
 
+def at_risk(months: np.ndarray, at: float) -> int:
+    """Number of records still at risk at ``at``: follow-up time (event or censoring) of at least ``at``."""
+    return int(np.sum(np.asarray(months, dtype=float) >= at))
+
+
+def followed_within(ft: pd.DataFrame, event: str, horizon: float) -> tuple[int, int]:
+    """Records with at least ``horizon`` months of potential follow-up, and how many had ``event`` by then.
+
+    Every eligible record is observed for the whole horizon, so the share is a plain proportion with no
+    censoring, and recent records cannot enter with a shorter follow-up than older ones.
+    """
+    eligible = ft[ft["followup_months"] >= horizon]
+    hit = eligible[eligible[f"{event}_observed"] & (eligible[f"{event}_months"] <= horizon)]
+    return int(len(eligible)), int(len(hit))
+
+
+def from_benchmark_release(panel: pd.DataFrame, bench: str, released: pd.Timestamp) -> pd.DataFrame:
+    """The panel as an observer of ``bench`` could have seen it: nothing on it exists before its release.
+
+    Rows dated before the benchmark's public release are replaced by each model's latest such row (the
+    price in effect when the benchmark appeared), moved to the release date. Later rows are unchanged.
+    Records and followers computed on the result start no earlier than the benchmark itself.
+    """
+    p = panel.dropna(subset=[bench])
+    early = p[p["date"] < released].sort_values(["date", "price"], ascending=[True, False])
+    before = early.groupby("model", sort=False).tail(1).assign(date=released)
+    after = p[p["date"] >= released]
+    return pd.concat([before, after], ignore_index=True).sort_values(["date", "price", "model"]).reset_index(drop=True)
+
+
 def price_ratio_after(panel: pd.DataFrame, bench: str, rec: pd.Series, months: float, end: pd.Timestamp) -> float:
     """Cheapest price of the record score available ``months`` after the record, over the record price.
 
@@ -196,7 +232,13 @@ def annual_decline(points: pd.DataFrame) -> float:
 
 
 def resample_models(panel: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
-    """Bootstrap sample: draw models with replacement and keep every row (price) of each draw."""
+    """Bootstrap sample: draw models with replacement and keep every row (price) of each draw.
+
+    Records and first followers are extrema (the highest score, the earliest date, the lowest price),
+    so a second copy of a model changes none of them. A replicate is in effect the subset of distinct
+    models drawn, about 63% of them, and its spread measures how much a result depends on which models
+    the panel contains (model-selection sensitivity), not sampling error with a known coverage.
+    """
     models = panel["model"].unique()
     draw = rng.choice(models, size=models.size, replace=True)
     parts = [panel[panel["model"] == m] for m in draw]
