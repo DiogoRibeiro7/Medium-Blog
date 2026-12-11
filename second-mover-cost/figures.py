@@ -120,7 +120,7 @@ def fig1_records(P: pd.DataFrame, res: dict) -> None:
     ax.legend(loc="lower left", frameon=False, fontsize=9)
     title(
         fig,
-        "The first model at a level is the expensive one",
+        "On GPQA Diamond, the first model at each level was the expensive one",
         "GPQA Diamond score (in brackets, measured after release) and price of every model in the panel, March 2023 to February 2025",
     )
     source(fig, EPOCH)
@@ -176,7 +176,7 @@ def fig2_km(res: dict) -> None:
             fig.text(xf, y, f"{n}", fontsize=9, color=TEXT, ha="center", transform=fig.transFigure)
     title(
         fig,
-        "Most frontier records are matched, and halved in price, within five months",
+        "Pooled over 2021-2025, half the records were matched and halved in price within five months",
         "25 records on MMLU, GPQA Diamond, MATH-500 and MATH level 5, 2021-2025, pooled (exploratory). Shaded: 95% Greenwood intervals",
     )
     fig.text(
@@ -288,7 +288,7 @@ def fig4_discount(res: dict) -> None:
     ax.set_ylabel("Cheapest price at the record score / record price")
     title(
         fig,
-        "A year after a record, the same score costs a twenty-fifth as much",
+        "A year after a record set before 2024, the same score cost a twenty-fifth as much",
         "Each grey line is one record; the black line is the median across records still in the panel (from 9 months on, records set before 2024)",
     )
     source(fig, EPOCH + "; reference rates from Epoch AI, The plunging price of thought (2026)")

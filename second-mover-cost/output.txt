@@ -121,7 +121,10 @@ Record by record (months; * = still waiting when the panel ends):
   Reka AI     reached  4 records, median 19.9 months later, median price 0.715 of the record price (1/1)
   OpenAI      reached  2 records, median  2.2 months later, median price 0.802 of the record price (1/1)
 Cheapest first follower of each record, by organization: Microsoft 13, DeepSeek 4, Google 3, Anthropic 1
+Cheapest first follower is an open-weight model in 17 of 21 records reached by another organization
+  (lags and price ratios in this section are over the records each organization reached within the panel, so they are conditional on following and not comparable with the Kaplan-Meier medians)
 Google matched 17 records: 12 with a Flash model, 5 with a Pro model; median price ratio of the Flash matches 0.014
+Google matches within 12 months of the record: 11 of 17
 Google's first matches:
   MATH-500      GPT-4o-2024-08             matched by Gemini-1.5-Flash-2024-09    1.6 months later at 0.030 of the price
   GPQA Diamond  Claude-3.5-Sonnet-2024-06  matched by Gemini-1.5-Pro-2024-09      3.2 months later at 0.365 of the price
@@ -225,6 +228,8 @@ Thresholds fitted: 11; median factor 101x per year; range 16x to 679x
   H = 12 rival_parity followed within H:  8 of 11 (still waiting 27%; pooled Kaplan-Meier 15%); records before 2024 8 of 11, no record of 2024-2025 has that much follow-up
   H = 12 half_price   followed within H: 11 of 11 (still waiting 0%; pooled Kaplan-Meier 0%); records before 2024 11 of 11, no record of 2024-2025 has that much follow-up
   H = 12 tenth_price  followed within H:  6 of 11 (still waiting 45%; pooled Kaplan-Meier 27%); records before 2024 6 of 11, no record of 2024-2025 has that much follow-up
+  Dependence, before 2024, 6-month horizon: 11 records from 7 pioneer models; 1 matched within 6 months by 1 distinct rival models
+  Dependence, 2024-2025, 6-month horizon: 7 records from 3 pioneer models; 7 matched within 6 months by 5 distinct rival models
  By era (Kaplan-Meier within each era; every record set before 2024 has at least 15 months of follow-up)
   before 2024:
    rival_parity           events 11 of 11, median  8.9 months, still waiting at 6 months 91%, at 12 months 27%
