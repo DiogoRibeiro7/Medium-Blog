@@ -198,11 +198,17 @@ def main() -> None:
         "Cheapest first follower of each record, by organization: "
         + ", ".join(f"{k} {v}" for k, v in cheapest["organization"].value_counts().items())
     )
+    n_open_cheapest = int(cheapest["open_weight"].sum())
+    print(f"Cheapest first follower is an open-weight model in {n_open_cheapest} of {len(cheapest)} records reached by another organization")
+    print(
+        "  (lags and price ratios in this section are over the records each organization reached within the panel, so they are conditional on following and not comparable with the Kaplan-Meier medians)"
+    )
     goog = fb[fb["organization"] == "Google"].sort_values("months")
     n_flash = int(goog["model"].str.contains("Flash").sum())
     print(
         f"Google matched {len(goog)} records: {n_flash} with a Flash model, {len(goog) - n_flash} with a Pro model; median price ratio of the Flash matches {goog[goog['model'].str.contains('Flash')]['price_ratio'].median():.3f}"
     )
+    print(f"Google matches within 12 months of the record: {int((goog['months'] <= 12).sum())} of {len(goog)}")
     print("Google's first matches:")
     for _, r in goog.iterrows():
         print(
@@ -421,6 +427,13 @@ def main() -> None:
                 f"  H = {h:2d} {ev:12s} followed within H: {k:2d} of {n:2d} (still waiting {pct(1 - k / n)}; pooled Kaplan-Meier {pct(M.km_survival_at(km, h))}); "
                 f"records before 2024 {ke} of {ne}, {late_txt}"
             )
+    for name, g in (("before 2024", early), ("2024-2025", late)):
+        el = g[g["followup_months"] >= HORIZONS[0]]
+        hit = el[el["rival_parity_observed"] & (el["rival_parity_months"] <= HORIZONS[0])]
+        print(
+            f"  Dependence, {name}, {HORIZONS[0]}-month horizon: {len(el)} records from {el['model'].nunique()} pioneer models; "
+            f"{len(hit)} matched within {HORIZONS[0]} months by {hit['rival_parity_model'].nunique()} distinct rival models"
+        )
     print(
         f" By era (Kaplan-Meier within each era; every record set before 2024 has at least {early['followup_months'].min():.0f} months of follow-up)"
     )
