@@ -2,6 +2,8 @@
 
 Public research companion for Part 4 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the private research-articles-medium repository. The transport construction is inspired by Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. The experiments here are independent and do not reproduce the original paper's benchmarks.
 
+A real-data validation on the Wine Quality tables, with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research question and scope
 
 Does the Bures covariance correction improve synthetic tabular data generation over a matched means-only kernel flow, and is it competitive with classical distribution estimators and a small neural generator? We measure joint and marginal fidelity, downstream regression, structural validity, nearest-training proximity and a distance-based membership attack. This is a fixed exploratory synthetic benchmark, not a preregistered study or an assessment of all tabular generators. No external, real personal or hosted data are used. Mixed-type and real-data validation remain follow-up work.
@@ -61,3 +63,20 @@ The benchmark uses deterministic CPU algorithms and single-threaded linear algeb
 - `tests/test_experiment.py`: seven unit tests of simulator validity, matrix roots and Bures map, identical lifts, descent, energy and distance attack controls, copula marginal support, regression and VAE likelihood sampling.
 - `verify_results.py`, `results.csv`, `output.txt`: reference evidence and verification.
 - `figures/fidelity-utility.png`, `figures/nonlinear-joint.png`, `figures/constraints-privacy.png`: original figures.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-tabular/REAL_DATA_DESIGN.md), before any generator was fitted to the data.
+
+**Data.** Wine Quality (Cortez et al. 2009, doi:[10.1016/j.dss.2009.05.016](https://doi.org/10.1016/j.dss.2009.05.016)), red and white, in the PMLB copies at commit `7c1f4bd`, pinned in [data_sources/pmlb-wine-quality-lgt-tabular.json](../data_sources/pmlb-wine-quality-lgt-tabular.json). CC BY 4.0. Twelve columns: eleven physicochemical measurements and the quality score as the response. Exact duplicates removed first (240 red, 937 white rows). Training/validation/test/reference rows: 400/320/320/319 (red) and 600 each (white), five random splits per table.
+
+**Results** (`real-output.txt`, `real-results.tsv`; means over five splits):
+
+- The Bures term helps its matched ablation, as in the synthetic benchmark: LGT has lower energy than the means-only flow in 5 of 5 red splits (0.0125 against 0.0157) and 3 of 5 white splits (one tie), and breaks fewer constraints (15.2% against 27.3% red, 9.4% against 14.2% white).
+- It is not the best generator. On energy the Gaussian copula (0.0103 red, 0.0072 white), KDE and GMM (0.0069 white) are better; LGT beats the copula in 1 of 5 splits per table. The copula breaks almost no constraint (1.3% red, 0.07% white), because it reuses the observed marginal quantiles, against LGT's 15.2% and 9.4%. In red wine, 12.6% of LGT's rows have a measurement at or below zero and 5.9% have more free than total SO2; in white wine 9.3% and 0.1%. The copula's only violations are free SO2 above total SO2 (1.3% red).
+- On the downstream regression of quality the picture differs by table: with white wine LGT has the lowest train-on-synthetic RMSE of all generators (0.961, against 1.002 when training on the real training rows), with red wine one of the highest (1.194, against 0.950).
+- Unlike the synthetic benchmark, LGT moves towards the training rows: close-copy rate 9.7% red and 4.1% white (a fresh sample gives about 6%), and distance-attack AUC 0.600 red and 0.550 white, against about 0.50 for the Gaussian, copula and VAE and 0.77 to 0.82 for KDE and the exact-copy bootstrap. Validation selects 30 or more transport steps in 6 of the 10 splits.
+
+Five repeated splits of one table are not independent replications; the quality score is an integer that every continuous generator treats as continuous. Deviation from the design: none. One diagnostic was added after the first run, the split of invalid rows by the constraint they break (`invalid_nonpositive`, `invalid_free_total`), to explain the invalid rate; it plays no part in any comparison.
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (under a minute after the download), then `python verify_real.py expected.tsv real-results.tsv`. `tests/test_real_data.py` checks duplicate removal, the splits, each physical constraint and the 12-column VAE offline. Figures: `figures/real-fidelity-utility.png`, `figures/real-validity-privacy.png` and `figures/real-sulphur-constraint.png`, with print versions in `figures/print/`.

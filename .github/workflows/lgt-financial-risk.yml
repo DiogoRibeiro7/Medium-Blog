@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-financial-risk/**'
       - '.github/workflows/lgt-financial-risk.yml'
+      - 'data_sources/oecd-share-prices-lgt-financial-risk.json'
   push:
     branches: [main]
     paths:
       - 'lgt-financial-risk/**'
       - '.github/workflows/lgt-financial-risk.yml'
+      - 'data_sources/oecd-share-prices-lgt-financial-risk.json'
 
 permissions:
   contents: read
@@ -43,3 +45,26 @@ jobs:
           test -s figures/fidelity-tail-risk.png
           test -s figures/tail-calibration.png
           test -s figures/loss-survival.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          cp real-forecasts.tsv "$RUNNER_TEMP/expected-real-forecasts.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv "$RUNNER_TEMP/expected-real-forecasts.tsv" real-forecasts.tsv
+          test -s figures/real-backtest.png
+          test -s figures/print/real-backtest.pdf
+          test -s figures/real-var-path.png
+          test -s figures/print/real-var-path.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-financial-risk-real-data
+          path: |
+            lgt-financial-risk/real-*.tsv
+            lgt-financial-risk/figures/real-*.png
+            lgt-financial-risk/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn

@@ -1,0 +1,55 @@
+SKAB v0.9, channels Accelerometer1RMS, Accelerometer2RMS; streams of 96 reference and 120 monitoring readings
+Design bandwidth 2.7578; 293 overlapping calibration windows from the anomaly-free run
+38 held-out null windows; 33 change streams; excluded: other/2
+
+Held-out false-alarm probability [95% Wilson], by recording day
+all         Lifted BW      3/ 38 = 0.079 [0.027,0.208] threshold=0.77801
+all         Nystrom MMD    3/ 38 = 0.079 [0.027,0.208] threshold=0.62183
+all         Full MMD       2/ 38 = 0.053 [0.015,0.173] threshold=1.0437
+all         Energy         1/ 38 = 0.026 [0.005,0.135] threshold=8.0118
+all         Gaussian GLR   2/ 38 = 0.053 [0.015,0.173] threshold=256.69
+all         CUSUM          0/ 38 = 0.000 [0.000,0.092] threshold=230.1
+2020-02-08  Lifted BW      2/ 10 = 0.200 [0.057,0.510] threshold=0.77801
+2020-02-08  Nystrom MMD    2/ 10 = 0.200 [0.057,0.510] threshold=0.62183
+2020-02-08  Full MMD       1/ 10 = 0.100 [0.018,0.404] threshold=1.0437
+2020-02-08  Energy         1/ 10 = 0.100 [0.018,0.404] threshold=8.0118
+2020-02-08  Gaussian GLR   1/ 10 = 0.100 [0.018,0.404] threshold=256.69
+2020-02-08  CUSUM          0/ 10 = 0.000 [0.000,0.278] threshold=230.1
+2020-03-01  Lifted BW      1/  5 = 0.200 [0.036,0.624] threshold=0.77801
+2020-03-01  Nystrom MMD    1/  5 = 0.200 [0.036,0.624] threshold=0.62183
+2020-03-01  Full MMD       1/  5 = 0.200 [0.036,0.624] threshold=1.0437
+2020-03-01  Energy         0/  5 = 0.000 [0.000,0.434] threshold=8.0118
+2020-03-01  Gaussian GLR   1/  5 = 0.200 [0.036,0.624] threshold=256.69
+2020-03-01  CUSUM          0/  5 = 0.000 [0.000,0.434] threshold=230.1
+2020-03-09  Lifted BW      0/ 23 = 0.000 [0.000,0.143] threshold=0.77801
+2020-03-09  Nystrom MMD    0/ 23 = 0.000 [0.000,0.143] threshold=0.62183
+2020-03-09  Full MMD       0/ 23 = 0.000 [0.000,0.143] threshold=1.0437
+2020-03-09  Energy         0/ 23 = 0.000 [0.000,0.143] threshold=8.0118
+2020-03-09  Gaussian GLR   0/ 23 = 0.000 [0.000,0.143] threshold=256.69
+2020-03-09  CUSUM          0/ 23 = 0.000 [0.000,0.143] threshold=230.1
+
+Change streams: detection | no early alarm, early alarms, restricted delay, conditional median delay
+all     Lifted BW    detected  5/33 = 0.152 [0.067,0.309]  early  0/33  delay  66.4  median  28.0
+all     Nystrom MMD  detected  4/33 = 0.121 [0.048,0.273]  early  0/33  delay  66.4  median  26.0
+all     Full MMD     detected  4/33 = 0.121 [0.048,0.273]  early  0/33  delay  69.7  median  58.0
+all     Energy       detected  6/33 = 0.182 [0.086,0.344]  early  0/33  delay  62.5  median  12.0
+all     Gaussian GLR detected  8/33 = 0.242 [0.128,0.410]  early  0/33  delay  59.6  median  10.0
+all     CUSUM        detected  6/33 = 0.182 [0.086,0.344]  early  0/33  delay  64.2  median  12.0
+valve1  Lifted BW    detected  0/16 = 0.000 [0.000,0.194]  early  0/16  delay  72.0  median   nan
+valve1  Nystrom MMD  detected  0/16 = 0.000 [0.000,0.194]  early  0/16  delay  72.0  median   nan
+valve1  Full MMD     detected  0/16 = 0.000 [0.000,0.194]  early  0/16  delay  72.0  median   nan
+valve1  Energy       detected  0/16 = 0.000 [0.000,0.194]  early  0/16  delay  72.0  median   nan
+valve1  Gaussian GLR detected  0/16 = 0.000 [0.000,0.194]  early  0/16  delay  72.0  median   nan
+valve1  CUSUM        detected  1/16 = 0.062 [0.011,0.283]  early  0/16  delay  71.8  median  68.0
+valve2  Lifted BW    detected  0/ 4 = 0.000 [0.000,0.490]  early  0/ 4  delay  72.0  median   nan
+valve2  Nystrom MMD  detected  0/ 4 = 0.000 [0.000,0.490]  early  0/ 4  delay  72.0  median   nan
+valve2  Full MMD     detected  0/ 4 = 0.000 [0.000,0.490]  early  0/ 4  delay  72.0  median   nan
+valve2  Energy       detected  0/ 4 = 0.000 [0.000,0.490]  early  0/ 4  delay  72.0  median   nan
+valve2  Gaussian GLR detected  0/ 4 = 0.000 [0.000,0.490]  early  0/ 4  delay  72.0  median   nan
+valve2  CUSUM        detected  0/ 4 = 0.000 [0.000,0.490]  early  0/ 4  delay  72.0  median   nan
+other   Lifted BW    detected  5/13 = 0.385 [0.177,0.645]  early  0/13  delay  57.8  median  28.0
+other   Nystrom MMD  detected  4/13 = 0.308 [0.127,0.576]  early  0/13  delay  57.8  median  26.0
+other   Full MMD     detected  4/13 = 0.308 [0.127,0.576]  early  0/13  delay  66.2  median  58.0
+other   Energy       detected  6/13 = 0.462 [0.232,0.709]  early  0/13  delay  48.0  median  12.0
+other   Gaussian GLR detected  8/13 = 0.615 [0.355,0.823]  early  0/13  delay  40.6  median  10.0
+other   CUSUM        detected  5/13 = 0.385 [0.177,0.645]  early  0/13  delay  52.6  median   8.0

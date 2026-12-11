@@ -1,0 +1,28 @@
+seed 11: fit blocks [321, 298, 391], calibration blocks [298, 391, 321]
+seed 23: fit blocks [387, 273, 350], calibration blocks [273, 350, 387]
+seed 37: fit blocks [345, 310, 355], calibration blocks [310, 355, 345]
+seed 51: fit blocks [398, 275, 337], calibration blocks [275, 337, 398]
+seed 79: fit blocks [363, 341, 306], calibration blocks [341, 306, 363]
+
+SKAB v0.9; context Volume Flow RateRMS, responses Accelerometer1RMS, Accelerometer2RMS; blocks of 16 from reading 400
+41 runs (incl. 8 anomaly-free pseudo-runs); excluded: other/2; 1010 normal blocks; anomalous blocks {'valve1': 381, 'valve2': 90, 'other': 292}
+
+Means over five reshuffles: FPR, then recall / AP at 5% prevalence / ROC AUC per fault family
+method                     FPR               valve1               valve2                other
+Lifted BW                0.084    0.328/0.275/0.758    0.220/0.267/0.733    0.245/0.329/0.866
+Nystrom MMD              0.081    0.314/0.262/0.757    0.220/0.257/0.731    0.231/0.307/0.859
+Gaussian contrast        0.085    0.473/0.379/0.752    0.287/0.228/0.652    0.657/0.613/0.912
+Robust MD max            0.070    0.450/0.362/0.783    0.329/0.255/0.800    0.631/0.587/0.873
+Robust MD mean           0.073    0.494/0.425/0.800    0.364/0.308/0.806    0.653/0.616/0.881
+Isolation forest max     0.071    0.302/0.243/0.762    0.093/0.172/0.768    0.510/0.492/0.860
+Isolation forest mean    0.081    0.393/0.289/0.779    0.167/0.202/0.775    0.557/0.543/0.877
+LOF max                  0.082    0.195/0.168/0.604    0.040/0.108/0.647    0.576/0.532/0.791
+LOF mean                 0.081    0.229/0.209/0.625    0.004/0.113/0.636    0.581/0.543/0.800
+One-class SVM max        0.087    0.293/0.247/0.746    0.100/0.158/0.775    0.592/0.540/0.855
+One-class SVM mean       0.081    0.321/0.300/0.769    0.100/0.175/0.784    0.591/0.581/0.868
+  valve1: Lifted BW vs Nystrom MMD on tpr: higher/tied/lower in 4/0/1 reshuffles
+  valve1: Lifted BW vs Nystrom MMD on ap05: higher/tied/lower in 5/0/0 reshuffles
+  valve2: Lifted BW vs Nystrom MMD on tpr: higher/tied/lower in 0/5/0 reshuffles
+  valve2: Lifted BW vs Nystrom MMD on ap05: higher/tied/lower in 4/0/1 reshuffles
+  other: Lifted BW vs Nystrom MMD on tpr: higher/tied/lower in 2/1/2 reshuffles
+  other: Lifted BW vs Nystrom MMD on ap05: higher/tied/lower in 5/0/0 reshuffles

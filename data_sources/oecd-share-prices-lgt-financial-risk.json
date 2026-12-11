@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset": "oecd-share-prices-bond-yields-cpi",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4a7bae8f116aea0831bd8f58e5fe993d74b667ce",
+  "record": "datasets/oecd-share-prices-bond-yields-cpi/metadata.yaml",
+  "folder": "lgt-financial-risk",
+  "target": "lgt-financial-risk/.cache/oecd-share-prices",
+  "retrieved": "2026-12-11",
+  "note": "OECD monthly share price indices (monthly averages, 2015 = 100, without dividends); the real-data validation uses the United States, United Kingdom, Germany and Japan, 1960-01 to 2025-12. CC BY 4.0.",
+  "files": [
+    {
+      "path": "raw/finmark_share.csv",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4a7bae8f116aea0831bd8f58e5fe993d74b667ce/datasets/oecd-share-prices-bond-yields-cpi/raw/finmark_share.csv",
+      "bytes": 1553774,
+      "sha256": "fe8d95a1b4e513a2ece424e5089a605f0c7d2df03f4efecfe3b107c3f2642efa"
+    }
+  ]
+}

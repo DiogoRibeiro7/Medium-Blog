@@ -2,6 +2,8 @@
 
 Public research companion for Part 3 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the private research-articles-medium repository. This is an independent application of the Gaussian lift distance in Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. No generative transport fields are fitted in this benchmark.
 
+A real-data validation on the SKAB pump recordings, with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research question and design
 
 Does the covariance term of the regularised Bures–Wasserstein distance between kernel Gaussian lifts add sequential change-detection power beyond the squared distance between the same feature means? We also compare exact RBF MMD, energy, a classical Gaussian contrast, and a mean CUSUM, using the same nominal 5% finite-horizon false-alarm budget. This is a fixed synthetic benchmark, not a preregistered or exhaustive assessment. There is no external dataset or hosted data dependency.
@@ -53,3 +55,20 @@ On Windows PowerShell, use `$env:OPENBLAS_NUM_THREADS = '1'` and `$env:OMP_NUM_T
 - `verify_results.py`: deterministic reproduction check.
 - `results.csv`, `output.txt`: committed reference numerical evidence.
 - `figures/false-alarms.png`, `detection-power.png`, `restricted-delay.png`: original figures.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-change-point/REAL_DATA_DESIGN.md), before any detector was applied to the data.
+
+**Data.** Skoltech Anomaly Benchmark (SKAB) v0.9 (Katser and Kozitsin 2020, doi:[10.34740/KAGGLE/DSV/1693952](https://doi.org/10.34740/KAGGLE/DSV/1693952)), the two vibration channels, read from `waico/SKAB` at commit `b2c0d46` and pinned in [data_sources/skab-lgt-change-point.json](../data_sources/skab-lgt-change-point.json). GPL-3.0. Each stream is 96 reference and 120 monitoring readings, standardised by its own reference. Design and calibration use only the anomaly-free run (293 overlapping calibration windows); the thresholds are then applied unchanged to 38 held-out null windows and 33 change streams from the other runs (`other/2` excluded, its change point is at reading 104).
+
+**Results** (`real-output.txt`, `real-results.tsv`):
+
+- Calibration on one clean recording held overall: held-out false-alarm probabilities 0% to 7.9% (3/38 for lifted BW and Nyström MMD), and every 95% Wilson interval covers 5%. By day it did not transfer evenly: 20% (2/10) for lifted BW on 8 February, the day of the anomaly-free run, and 0/23 on 9 March. With so few null windows these rates are imprecise.
+- Detection on the vibration channels is weak: Gaussian GLR detected 8/33 changes, energy and CUSUM 6/33, lifted BW 5/33, Nyström MMD and full MMD 4/33. No detector raised an early alarm.
+- The valve faults (`valve1`, `valve2`, 20 streams) are almost invisible in vibration: one CUSUM detection in 20. On the `other` faults, GLR detected 8/13, energy 6/13, lifted BW 5/13 and Nyström MMD 4/13.
+- As in the synthetic benchmark, the covariance term adds a little over the matched mean-only statistic (5 against 4 detections) and the Gaussian GLR is stronger.
+
+The channel pair was fixed in the design before any result; the weak valve detection is a result about these two sensors, not about the faults. Deviation from the design: none in the analysis. The contract file is named per folder.
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (a few seconds after the download), then `python verify_real.py expected.tsv real-results.tsv`. `tests/test_real_data.py` checks the reference standardisation, the change-point reader, the data-driven design and the group relabelling offline. Figures: `figures/real-rates.png` and `figures/real-windows.png`, with print versions in `figures/print/`.

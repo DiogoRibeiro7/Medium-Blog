@@ -2,6 +2,8 @@
 
 Public research companion for Part 5 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the private research-articles-medium repository. This is an independently specified conditional extension inspired by Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. The source paper does not establish this conditional method or its forecasting performance.
 
+A real-data validation on hourly electricity load of two country pairs, with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research question and scope
 
 Does a context-weighted Bures covariance correction improve four-step bivariate probabilistic forecasts over a matched means-only flow or its local Gaussian source? Compare with a recursive fitted VAR, analytic conditional Gaussian mixture and weighted empirical resampling. This is a fixed exploratory synthetic benchmark, not a preregistered study or a complete forecasting comparison. No external data or credentials are required.
@@ -60,3 +62,20 @@ On Windows PowerShell, use `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THRE
 - `tests/test_experiment.py`: eight numerical/protocol tests.
 - `verify_results.py`, `results.csv`, `output.txt`: reference evidence and verification.
 - `figures/proper-scores.png`, `figures/calibration-sharpness.png`, `figures/forecast-example.png`: original figures.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-conditional-forecasting/REAL_DATA_DESIGN.md), before any forecaster was fitted to the data.
+
+**Data.** Energy-Charts (Fraunhofer ISE) hourly load (UTC), France with Germany and Spain with Italy, from the registry snapshot `energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07`, pinned in [data_sources/energy-charts-lgt-conditional-forecasting.json](../data_sources/energy-charts-lgt-conditional-forecasting.json). CC BY 4.0. Training 2016 to 2018, validation January to March 2019, test April to December 2019; context the current hour, target the next four hours of both countries. About 6,560 training, 539 validation and 1,650 test origins per pair.
+
+**Results** (`real-output.txt`, `real-results.tsv`; means over the nine test months, lower is better for the scores):
+
+- France–Germany: validation chose zero transport steps for both flows, so conditional LGT and the means-only flow are the local Gaussian (energy 0.2552). Local resampling is slightly better (0.2548, lower in 6 of 9 months); LGT beats the conditional GMM (0.2816) in 6 of 9 months and the VAR (0.2954) in 9 of 9.
+- Spain–Italy: validation chose 8 steps for LGT and 12 for the means-only flow. LGT improves on its local Gaussian source (0.2955 against 0.3077, lower in 7 of 9 months), ties local resampling and the means-only flow on average (0.2956 both) and beats the VAR in 8 of 9 months.
+- Coverage of the 80% intervals is 77.7% (France–Germany) and 78.5% (Spain–Italy) for LGT, close to the nominal level; the VAR's intervals are too narrow (68.1% and 63.2%).
+- The clock alone is worse than the current load: hour-matched resampling scores 0.602 and 0.412, against about 0.255 and 0.296 for the local methods.
+
+The real data reproduce the synthetic pattern: the Bures correction can improve the local source, but plain local resampling of training futures is as good. The nine test months are dependent units of one test period, not independent replications. Deviation from the design: the contract file is named per folder (see Part 2).
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (about eight minutes after the download, mostly the local flow refitted at each origin), then `python verify_real.py expected.tsv real-results.tsv`. `tests/test_real_data.py` checks that runs break at missing hours, that origins never cross a gap and the VAR fit on runs offline. Figures: `figures/real-scores.png` and `figures/real-first-origin.png`, with print versions in `figures/print/`.

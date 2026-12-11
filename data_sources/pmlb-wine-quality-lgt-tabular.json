@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "dataset": "uci-wine-quality-pmlb",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "6979a8ef132eed7cad15af0cf3d1d622dc341d31",
+  "record": "external/uci-wine-quality-pmlb/metadata.yaml",
+  "folder": "lgt-tabular",
+  "target": "lgt-tabular/.cache/pmlb",
+  "retrieved": "2026-12-11",
+  "note": "Wine Quality (Cortez et al. 2009), red and white, in the PMLB copies at commit 7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68, read through GitHub's Git LFS media endpoint; the SHA-256 equals the LFS object id. CC BY 4.0. The registry record was added on branch source/uci-wine-quality-pmlb at this commit.",
+  "files": [
+    {
+      "path": "datasets/wine_quality_red/wine_quality_red.tsv.gz",
+      "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/wine_quality_red/wine_quality_red.tsv.gz",
+      "bytes": 23999,
+      "sha256": "6402396156d04f7269074f4e58fa40ad1147f9298179bf388962d6ef9f916824"
+    },
+    {
+      "path": "datasets/wine_quality_white/wine_quality_white.tsv.gz",
+      "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/wine_quality_white/wine_quality_white.tsv.gz",
+      "bytes": 70816,
+      "sha256": "0d39f17afc3a1712bd6c460aa941aed7835b3feb142538adfdd31ddc2451d60d"
+    }
+  ]
+}

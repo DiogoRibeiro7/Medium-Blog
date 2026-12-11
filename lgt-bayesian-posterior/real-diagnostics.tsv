@@ -1,0 +1,13 @@
+case	run	seed	acceptance	max_rhat	min_ess	mode_0	mode_1	mode_2	mode_3	mode_4
+cbpp	reference	-1	0.29546250	1.00049825	6979.16901059	-1.40966791	-0.97884833	-1.11467772	-1.55903500	-0.36354238
+cbpp	training	11	0.29866667	1.04072978	165.08855745	nan	nan	nan	nan	nan
+cbpp	training	23	0.28366667	1.03391395	193.43711213	nan	nan	nan	nan	nan
+cbpp	training	37	0.30800000	1.01900943	215.87402520	nan	nan	nan	nan	nan
+cbpp	training	51	0.31000000	1.03729488	195.53734513	nan	nan	nan	nan	nan
+cbpp	training	79	0.30366667	1.04789890	203.79367598	nan	nan	nan	nan	nan
+toenail	reference	-1	0.29046250	1.00117010	7975.08989179	-1.58482317	-0.16438949	-0.38906987	-0.13578724	1.37234196
+toenail	training	11	0.27266667	1.03619049	173.27596967	nan	nan	nan	nan	nan
+toenail	training	23	0.29133333	1.02997000	137.66045583	nan	nan	nan	nan	nan
+toenail	training	37	0.29400000	1.01684195	180.13386103	nan	nan	nan	nan	nan
+toenail	training	51	0.29833333	1.02571144	240.91099206	nan	nan	nan	nan	nan
+toenail	training	79	0.27966667	1.02358550	218.39937692	nan	nan	nan	nan	nan

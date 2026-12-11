@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-conditional-forecasting/**'
       - '.github/workflows/lgt-conditional-forecasting.yml'
+      - 'data_sources/energy-charts-lgt-conditional-forecasting.json'
   push:
     branches: [main]
     paths:
       - 'lgt-conditional-forecasting/**'
       - '.github/workflows/lgt-conditional-forecasting.yml'
+      - 'data_sources/energy-charts-lgt-conditional-forecasting.json'
 
 permissions:
   contents: read
@@ -43,3 +45,25 @@ jobs:
           test -s figures/proper-scores.png
           test -s figures/calibration-sharpness.png
           test -s figures/forecast-example.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv
+          test -s figures/real-scores.png
+          test -s figures/print/real-scores.pdf
+          test -s figures/real-first-origin.png
+          test -s figures/print/real-first-origin.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-conditional-forecasting-real-data
+          path: |
+            lgt-conditional-forecasting/real-*.tsv
+            lgt-conditional-forecasting/figures/real-*.png
+            lgt-conditional-forecasting/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "dataset": "energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "b384a21fb006bf0233bb7923277679c6c095225f",
+  "record": "datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/metadata.yaml",
+  "folder": "lgt-conditional-forecasting",
+  "target": "lgt-conditional-forecasting/.cache/energy-charts",
+  "retrieved": "2026-12-11",
+  "note": "Energy-Charts (Fraunhofer ISE) public_power responses, read from the copies the data registry stores at the commit that stored them. The Load series is used, as hourly means of each UTC hour. CC BY 4.0.",
+  "files": [
+    {
+      "path": "raw/ec/ec_power_fr_2016.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2016.json",
+      "bytes": 1055770,
+      "sha256": "3bcc85ec8bc897c5bf23d135e7645a0534a0bb146e72d06cd5354cf09b52dc9a",
+      "source_url": "https://api.energy-charts.info/public_power?country=fr&start=2016-01-01&end=2016-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_de_2016.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2016.json",
+      "bytes": 5504867,
+      "sha256": "f104acb6e9f3f2d3141ebaf393e6928ba661ea03811d1008a196e34a00c9d52e",
+      "source_url": "https://api.energy-charts.info/public_power?country=de&start=2016-01-01&end=2016-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_es_2016.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2016.json",
+      "bytes": 1150620,
+      "sha256": "5722e217037f6dcc6a82cfa9c65233832b478581be93bb5eaedae7e9f4acc932",
+      "source_url": "https://api.energy-charts.info/public_power?country=es&start=2016-01-01&end=2016-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_it_2016.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2016.json",
+      "bytes": 1144077,
+      "sha256": "cc5ff6f8bb9303f435db1d5af9804ea348b2611ba4406c70436692c7d465dbae",
+      "source_url": "https://api.energy-charts.info/public_power?country=it&start=2016-01-01&end=2016-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_fr_2017.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2017.json",
+      "bytes": 1057805,
+      "sha256": "cd1fb03b2a06f397f85b301beebb6b9662f2c2994c6698c5836bc554586cc023",
+      "source_url": "https://api.energy-charts.info/public_power?country=fr&start=2017-01-01&end=2017-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_de_2017.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2017.json",
+      "bytes": 5486006,
+      "sha256": "cf960f44f37519016ad9a1188f166229aa8cec0bdd380e4b4a5c2fb52c27b00b",
+      "source_url": "https://api.energy-charts.info/public_power?country=de&start=2017-01-01&end=2017-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_es_2017.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2017.json",
+      "bytes": 1151036,
+      "sha256": "5a9f6cb198c170c8da137af627791f5d610bce59576d8d8a01bc13c28461b4cd",
+      "source_url": "https://api.energy-charts.info/public_power?country=es&start=2017-01-01&end=2017-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_it_2017.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2017.json",
+      "bytes": 1137098,
+      "sha256": "c77af351451fd074b5e9f95763d20fde0fec107e41daa119c80a549f0621e0cb",
+      "source_url": "https://api.energy-charts.info/public_power?country=it&start=2017-01-01&end=2017-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_fr_2018.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2018.json",
+      "bytes": 1059812,
+      "sha256": "fee71a36da37a9924179e2f6eea89af8eb1ef6f9f4a9f42dc7f8677196e61ba8",
+      "source_url": "https://api.energy-charts.info/public_power?country=fr&start=2018-01-01&end=2018-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_de_2018.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2018.json",
+      "bytes": 5467543,
+      "sha256": "76afe0c3372072d1f3cc59ca6de4b3b20283ad348a6a3d55bf8b02c771e3f06b",
+      "source_url": "https://api.energy-charts.info/public_power?country=de&start=2018-01-01&end=2018-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_es_2018.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2018.json",
+      "bytes": 1152196,
+      "sha256": "8c4dada6eff4e4a1f7458b1c2e3bbfe553e16f95369dddc6596085f5d22c13a1",
+      "source_url": "https://api.energy-charts.info/public_power?country=es&start=2018-01-01&end=2018-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_it_2018.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2018.json",
+      "bytes": 1140772,
+      "sha256": "e0f25caf9a8e97ce1453c11344e3d406bd32ea93f05c9cc42c99c6d8f68cb947",
+      "source_url": "https://api.energy-charts.info/public_power?country=it&start=2018-01-01&end=2018-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_fr_2019.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_fr_2019.json",
+      "bytes": 1051534,
+      "sha256": "a8add4addfa44424bf72418a579ff7265594a527747eb5a4358df8546947ba45",
+      "source_url": "https://api.energy-charts.info/public_power?country=fr&start=2019-01-01&end=2019-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_de_2019.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_de_2019.json",
+      "bytes": 5449874,
+      "sha256": "8ded22989e75c25c2640adce2353cbbf8711a17af0a7d7a8ebf60c5e206d3efd",
+      "source_url": "https://api.energy-charts.info/public_power?country=de&start=2019-01-01&end=2019-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_es_2019.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_es_2019.json",
+      "bytes": 1142598,
+      "sha256": "eaf7b935c55061a7c1b806d74a82aa6f124711ecfc748b03bf2b1b0191a0ac72",
+      "source_url": "https://api.energy-charts.info/public_power?country=es&start=2019-01-01&end=2019-12-31"
+    },
+    {
+      "path": "raw/ec/ec_power_it_2019.json",
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/b384a21fb006bf0233bb7923277679c6c095225f/datasets/energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07/raw/ec/ec_power_it_2019.json",
+      "bytes": 1143853,
+      "sha256": "97abd68a134180b6b8950d5805a12f50862401f63417dd7cb5f7fbb463f9e64f",
+      "source_url": "https://api.energy-charts.info/public_power?country=it&start=2019-01-01&end=2019-12-31"
+    }
+  ]
+}

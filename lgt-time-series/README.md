@@ -2,6 +2,8 @@
 
 Public research companion for Part 2 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the separate private editorial repository. This experiment extends the method in Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. It is not a result of the original paper.
 
+A real-data validation on daily French and German electricity load, with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research question and scope
 
 Does a temporal/spectral kernel improve the fidelity of unconditional joint trajectory generation relative to a level-only kernel, and do either outperform simple statistical generators? The first benchmark uses two fully specified synthetic data-generating processes (DGPs). There is no external dataset or hosted data dependency. The planned real-data validation remains a separate follow-up: select its population, observation period, units, variables and frequency, then inspect the canonical registry and verified data-platform catalogue before acquisition. This experiment does not address conditional forecasting, which is Part 5.
@@ -45,3 +47,20 @@ On Windows PowerShell, set `$env:OPENBLAS_NUM_THREADS = '1'` and `$env:OMP_NUM_T
 - `figures/example-paths.png`: uncurated first paths (not matched pairs).
 - `figures/benchmark.png`: five independent seeds and their means for energy, ACF and spectral discrepancies.
 - `figures/temporal-diagnostics.png`: first-seed ACF, cross-correlation and coherence diagnostics.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-time-series/REAL_DATA_DESIGN.md), before any generator was fitted to the data.
+
+**Data.** Energy-Charts (Fraunhofer ISE) hourly load of France and Germany, UTC days of 2016 to 2019, read from the data registry's snapshot `energy-charts-public-power-fr-es-it-de-2016-2025-2026-12-07` and pinned in [data_sources/energy-charts-lgt-time-series.json](../data_sources/energy-charts-lgt-time-series.json). CC BY 4.0. 1,439 complete days; each path is one UTC day of 24 hours for the two countries. Whole ISO weeks go to training, validation, test and held-out reference (.4/.2/.2/.2), five times with different split seeds.
+
+**Results** (`real-output.txt`, `real-results.tsv`; means over five splits, lower is better):
+
+- Unlike the synthetic benchmark, the VAR and the block bootstrap are the worst generators here: test energy 0.396 for both, against 0.063 for the Gaussian, 0.043 for both LGT variants and 0.035 for the held-out reference days. Both assume stationary paths and lose the daily cycle; the block bootstrap also joins blocks taken from different hours.
+- Both LGT variants beat the moment-matched Gaussian on energy in all five splits, and on dwell and weekend share in four of five, but not on the autocorrelation (1 of 5) or the spectrum (2 of 5): the Gaussian already reproduces the mean daily shape and the covariance across hours.
+- The temporal/spectral kernel beats the level kernel on energy in 5 of 5 splits and on the spectrum in 4 of 5, by small margins (0.0429 against 0.0432; 0.0175 against 0.0182), and not on autocorrelation (1 of 5). Both flows select the same checkpoints (25, 23, 9, 24, 25 accepted steps).
+- No generator copies training days: close-copy rates are below 0.4%, against 7.6% for the held-out reference days.
+
+These are five repeated partitions of one four-year dataset, not independent replications, and the result is specific to daily paths of a strongly seasonal process. Deviation from the design: the design named one shared contract file for Parts 2 and 5; contracts in this repository name a single folder, so each part has its own file with the same pins.
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (about 15 s after the download; the eight files are fetched to `.cache/` and checked against the contract), then `python verify_real.py expected.tsv real-results.tsv`. `tests/test_real_data.py` checks the hourly aggregation and error floor, the whole-week split and the weekend-share diagnostic offline. Figures: `figures/real-benchmark.png` and `figures/real-daily-paths.png` for Medium, the same in `figures/print/*.pdf` for print.

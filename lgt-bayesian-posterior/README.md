@@ -2,6 +2,8 @@
 
 Public research companion for Part 7 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the separate private `research-articles-medium` repository. The transport construction is inspired by Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. The Bayesian benchmark is independent of the paper. These learned generators approximate an **already sampled, fixed posterior**; they do not solve inference directly from an unnormalised density, and do not amortise across different datasets.
 
+A real-data validation on two real GLMM posteriors (cbpp and toenail), with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research design
 
 Two parameters, independent N(0, 1.5²) priors. Both problems condition on the observation 0.6 from theta1 + theta2 + N(0, 0.5²). The Gaussian case has an analytic correlated normal posterior. The nonlinear case also conditions on the independent observation 2.25 from theta1² + N(0, 0.35²), yielding two modes with unequal sign probabilities. No real data or external services are used.
@@ -76,3 +78,22 @@ On PowerShell set `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THREADS = '1'
 - `verify_results.py`, `results.csv`, `mcmc-diagnostics.csv`, `output.txt`: reference evidence and verification.
 - `timings-local.csv`: machine-dependent first-run timing snapshot.
 - `figures/posterior-fidelity.png`, `figures/predictive-credible.png`, `figures/posterior-geometry.png`: original figures.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-bayesian-posterior/REAL_DATA_DESIGN.md), before any sampler or generator was run on the data.
+
+**Data and models.** The lme4 datasets cbpp (Lesnoff et al. 2004; 56 herd-period counts, 15 herds) and toenail (De Backer et al. 1998, as analysed by Lesaffre and Spiessens 2001; 1,908 visits, 294 patients), as converted by Rdatasets at commit `1dcc2bf` and pinned in [data_sources/lme4-lgt-bayesian-posterior.json](../data_sources/lme4-lgt-bayesian-posterior.json). A binomial GLMM with one random intercept for each, five parameters (four fixed effects and log σ), priors N(0, 5²) on the fixed effects and a half-normal with scale 2.5 on σ. The random effects are integrated out by 25-node adaptive Gauss–Hermite quadrature, checked against direct numerical integration. Posterior modes: cbpp intercept −1.41 and σ = 0.69, toenail intercept −1.58 and σ = 3.94.
+
+**Reference and training draws.** Eight long Metropolis chains per model give the reference: split R-hat at most 1.0005 (cbpp) and 1.0012 (toenail), smallest batch-means effective sample size 6,979 and 7,975 of 16,000 draws (`real-diagnostics.tsv`). Each of five training runs is four short chains, 600 draws, split R-hat 1.02 to 1.05.
+
+**Results** (`real-output.txt`, `real-results.tsv`; means over five training runs):
+
+- Both posteriors are close to Gaussian in this parametrisation. Validation selected zero transport steps for LGT in 3 of 5 runs for each model, so LGT is identical to the moment-matched Gaussian there, and at most two steps otherwise.
+- The generators barely differ, because the 600 short-run draws limit them all. For cbpp the test energy is 0.0080 (KDE) to 0.0109 (Gaussian), LGT 0.0104; for toenail 0.0132 (means-only flow) to 0.0180 (resampling), LGT 0.0134. The held-out reference chains, which carry no training error, score 0.0070 and 0.0089.
+- LGT's marginal 90% intervals are closer to the reference than resampling's in 5 of 5 runs for both models (endpoint error 0.0269 against 0.0335 for cbpp, 0.0276 against 0.0310 for toenail), probably because a smooth generator does not reproduce the gaps between 600 correlated draws.
+- KDE gives the best cbpp energy but releases close copies of training draws (50% of its draws are closer to a training draw than 95% of fresh draws are); LGT's rate is 5.0%.
+
+The reference is itself a Monte Carlo estimate. In this setting, real hierarchical posteriors in five dimensions, LGT matches the Gaussian and adds nothing a Gaussian approximation lacks. Deviations from the design, both found before any result: the design's eight plain Newton steps for the random-effect modes overshoot on toenail clusters when σ is large, so a safeguarded Newton (rtsafe, Newton steps kept inside a bracket of the root) replaces them; and the mode search uses bounded L-BFGS-B from two starting points.
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (about ten minutes; the toenail reference chains take most of it), then `python verify_real.py expected.tsv real-results.tsv expected-diagnostics.tsv real-diagnostics.tsv`. `tests/test_real_data.py` checks the quadrature against a dense trapezoid rule, the random-effect modes, split R-hat and the predictive quantities offline. Figures: `figures/real-posterior-fidelity.png` and `figures/real-posterior-geometry.png`, with print versions in `figures/print/`.

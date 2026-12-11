@@ -2,6 +2,8 @@
 
 Public research companion for Part 9 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the separate private `research-articles-medium` repository. The Gaussian lift distance is inspired by Raffo, Santoro and Panaretos, [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1 (2026). This independent benchmark uses a regularised lifted discrepancy as an anomaly score; it does not fit a generative flow or measure a lifting ratio. No external data or credentials are required.
 
+A real-data validation on labelled faults in the SKAB pump recordings, with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research question and scope
 
 Does the Bures covariance term improve anomaly detection beyond the squared distance between the same finite kernel means? Compare against robust Mahalanobis distance, Isolation Forest, novelty-mode LOF, one-class SVM and a regularised Gaussian block contrast. The observation unit is an independent block, not a single point or a continuously monitored stream. The covariance of a singleton empirical lift would be zero before regularisation; adding a fixed ridge would make its covariance term against a fixed reference constant across queries. We use 16-observation blocks so that covariance differences can carry information. Pointwise scores are aggregated within the same blocks. All calibration is on complete blocks; no claim about indefinite sequential monitoring is made.
@@ -67,3 +69,20 @@ On Windows PowerShell set `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THREA
 - `experiment.py`: independent block simulation, normal-only detector fitting, calibration, evaluation and plots.
 - `tests/test_experiment.py`, `verify_results.py`, `results.csv`, `output.txt`: tests and deterministic evidence.
 - `figures/calibrated-recall.png`, `figures/precision-recall.png`, `figures/false-positives.png`: original figures. The 5% dashed line in the recall panels is the nominal normal-block alarm rate, not a fitted recall threshold; the AP panels use the stipulated prevalence as their reference.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-anomaly-detection/REAL_DATA_DESIGN.md), before any detector was fitted to the data.
+
+**Data.** SKAB v0.9 (Katser and Kozitsin 2020, doi:[10.34740/KAGGLE/DSV/1693952](https://doi.org/10.34740/KAGGLE/DSV/1693952)), pinned in [data_sources/skab-lgt-anomaly-detection.json](../data_sources/skab-lgt-anomaly-detection.json). GPL-3.0. Context `Volume Flow RateRMS`, responses the two vibration channels, in the lag-vector layout of the synthetic benchmark. Each run is standardised on its first 400 readings; blocks of 16 readings follow. 41 runs (33 labelled runs and 8 anomaly-free pseudo-runs; `other/2` excluded), 1,010 normal and 763 anomalous blocks (381 `valve1`, 90 `valve2`, 292 `other`). Three-fold cross-fitting over runs, reshuffled five times.
+
+**Results** (`real-output.txt`, `real-results.tsv`; means over five reshuffles):
+
+- Calibration on normal blocks of other runs gives 7.0% to 8.7% held-out false-positive rates against the 5% target: the thresholds do not fully transfer between runs.
+- Lifted BW and its matched Nyström MMD are close: recall 0.328 against 0.314 (`valve1`), 0.220 against 0.220 (`valve2`), 0.245 against 0.231 (`other`). The covariance term raises average precision in all five reshuffles for `valve1` and `other`, by about 0.01 to 0.02.
+- Both are among the weaker detectors. The robust Mahalanobis mean reaches recall 0.494, 0.364 and 0.653 by family, the Gaussian contrast 0.473, 0.287 and 0.657.
+- ROC AUC for lifted BW is 0.758, 0.733 and 0.866; for the robust Mahalanobis mean 0.800, 0.806 and 0.881.
+
+The five reshuffles reuse the same runs and are not independent replications. Deviation from the design: none in the analysis. The contract file is named per folder.
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (about 30 s after the download), then `python verify_real.py expected.tsv real-results.tsv`. `tests/test_real_data.py` checks the per-run standardisation, the block labelling and the detectors on standardised blocks offline. Figures: `figures/real-recall-precision.png` and `figures/real-false-positives.png`, with print versions in `figures/print/`.

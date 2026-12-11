@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-anomaly-detection/**'
       - '.github/workflows/lgt-anomaly-detection.yml'
+      - 'data_sources/skab-lgt-anomaly-detection.json'
   push:
     branches: [main]
     paths:
       - 'lgt-anomaly-detection/**'
       - '.github/workflows/lgt-anomaly-detection.yml'
+      - 'data_sources/skab-lgt-anomaly-detection.json'
 
 permissions:
   contents: read
@@ -43,3 +45,25 @@ jobs:
           test -s figures/calibrated-recall.png
           test -s figures/precision-recall.png
           test -s figures/false-positives.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv
+          test -s figures/real-recall-precision.png
+          test -s figures/print/real-recall-precision.pdf
+          test -s figures/real-false-positives.png
+          test -s figures/print/real-false-positives.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-anomaly-detection-real-data
+          path: |
+            lgt-anomaly-detection/real-*.tsv
+            lgt-anomaly-detection/figures/real-*.png
+            lgt-anomaly-detection/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn

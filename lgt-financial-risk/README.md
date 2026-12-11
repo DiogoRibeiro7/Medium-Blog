@@ -2,6 +2,8 @@
 
 Public research companion for Part 6 of *Generative Modelling Beyond Neural Networks*. The editorial manuscript belongs in the separate private `research-articles-medium` repository. The transport construction is inspired by Raffo, Santoro and Panaretos (2026), [Generative Flows via Lifted Gaussian Transport](https://arxiv.org/abs/2612.06580), arXiv:2612.06580v1. The risk benchmark and checkpoint comparison are independent of that paper.
 
+A real-data validation, a rolling 1980–2025 backtest on four equity markets with its design frozen before any model was fitted, was added in December 2026; see [Real-data validation](#real-data-validation). The synthetic benchmark and its evidence are unchanged.
+
 ## Research question and scope
 
 Does the covariance term in the lifted Gaussian transport objective improve one-period portfolio tail-risk estimation over a matched means-only kernel flow? Does selecting the checkpoint by a joint VaR/ES score rather than a global energy discrepancy improve the estimates? Compare against historical simulation, a joint Gaussian and Gaussian/Student-t copulas with fitted Student margins. The two processes are fully synthetic iid loss vectors, not actual returns or time-varying volatility models. No investment recommendation or regulatory backtest is made.
@@ -66,3 +68,21 @@ On PowerShell set `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THREADS = '1'
 - `tests/test_experiment.py`: eight numerical tests of fractional empirical ES, both population risk references, joint scoring, Student covariance, copula margins/rank correlation, Bures identities and local descent.
 - `verify_results.py`, `results.csv`, `output.txt`: reference evidence and verification.
 - `figures/fidelity-tail-risk.png`, `figures/tail-calibration.png`, `figures/loss-survival.png`: original figures.
+
+## Real-data validation
+
+Added in December 2026, after the synthetic benchmark above, which is unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [28d81d0](https://github.com/DiogoRibeiro7/Medium-Blog/blob/28d81d0f65e91cf50d691e0b8d4429c55dc227f9/lgt-financial-risk/REAL_DATA_DESIGN.md), before any generator was fitted to the data.
+
+**Data.** OECD monthly share price indices (monthly averages, 2015 = 100, no dividends) for the United States, United Kingdom, Germany and Japan, 1960 to 2025, from the registry's canonical snapshot `oecd-share-prices-bond-yields-cpi`, pinned in [data_sources/oecd-share-prices-lgt-financial-risk.json](../data_sources/oecd-share-prices-lgt-financial-risk.json). CC BY 4.0. Monthly losses −100 log(P_t/P_t−1), portfolio weights .4/.3/.2/.1. Each January from 1980 to 2025 every model is selected on a 180/60-month split of the previous 240 months, refitted on all 240 and used for the twelve months of the year: 552 one-month VaR and ES forecasts per model. Two volatility-filtered models are added: filtered historical simulation (FHS, EWMA λ = 0.94) and LGT on the same filtered residuals.
+
+**Results** (`real-output.txt`, `real-results.tsv`, every monthly forecast in `real-forecasts.tsv`):
+
+- At 99%, historical simulation and FHS are breached in 7 of 552 months (1.27%, Kupiec p = 0.54). LGT-energy and the Student copula are breached 13 times (2.36%, p = 0.006), the Gaussian 17 times: the unfiltered parametric and transport models understate the monthly tail.
+- Filtering volatility first helps LGT: LGT-filtered is breached 10 times (1.81%, p = 0.085), with mean FZ0 score 3.253 against 3.417 for LGT-energy. FHS has the best FZ0 score of all (2.959), then historical simulation (3.042).
+- The tail-selected checkpoint (LGT-tail) does not help: 13 breaches and FZ0 3.564. LGT-energy kept zero or six of its 30 accepted steps in 37 of the 46 years; the tail score chose more varied checkpoints.
+- At 95% every model is within reach of 5% (5.3% to 7.3%), but only FHS (p = 0.14) passes the Christoffersen independence test at the 5% level; breaches of unfiltered models cluster in time.
+- In the three years with the largest portfolio loss (2008, 2002 and 2001), FHS is breached 2 times at 99% in 36 months, LGT-filtered 4, historical simulation 3, LGT-energy 6 and the Gaussian 9.
+
+Monthly averages smooth the indices; prices exclude dividends and are in local currency. With 552 months the 99% tests have little power. No investment recommendation. Deviation from the design: the first window has 239 losses, because the first loss is February 1960; all later windows have 240.
+
+**Reproduce.** Copy the committed tables first (`cp real-results.tsv expected.tsv`, and likewise any other `real-*.tsv`), run `python real_data.py > real-output.txt` (about 90 s after the download), then `python verify_real.py expected.tsv real-results.tsv expected-forecasts.tsv real-forecasts.tsv`. `tests/test_real_data.py` checks that the EWMA volatility uses only past losses, the Kupiec and Christoffersen tests and the VaR/ES ordering offline. Figures: `figures/real-backtest.png` and `figures/real-var-path.png`, with print versions in `figures/print/`.

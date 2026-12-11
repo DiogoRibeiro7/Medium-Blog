@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-change-point/**'
       - '.github/workflows/lgt-change-point.yml'
+      - 'data_sources/skab-lgt-change-point.json'
   push:
     branches: [main]
     paths:
       - 'lgt-change-point/**'
       - '.github/workflows/lgt-change-point.yml'
+      - 'data_sources/skab-lgt-change-point.json'
 
 permissions:
   contents: read
@@ -43,3 +45,25 @@ jobs:
           test -s figures/false-alarms.png
           test -s figures/detection-power.png
           test -s figures/restricted-delay.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv
+          test -s figures/real-rates.png
+          test -s figures/print/real-rates.pdf
+          test -s figures/real-windows.png
+          test -s figures/print/real-windows.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-change-point-real-data
+          path: |
+            lgt-change-point/real-*.tsv
+            lgt-change-point/figures/real-*.png
+            lgt-change-point/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn
