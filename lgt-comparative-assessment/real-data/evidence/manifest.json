@@ -1,0 +1,86 @@
+{
+  "design_sha256": "cf881164ee2b3ebcde1101340fe5858173812f9f79a0d0d6396ba7afa6f52c67",
+  "population_tables": {
+    "California housing n=128 d=2": {
+      "sha256": "1332f96e2cd57f095c29fc93e7e7ed03b93aaa8f26d23b7917236e83605b335c",
+      "rows": 20433,
+      "cpu": "Intel(R) Xeon(R) 6975P-C"
+    },
+    "California housing n=128 d=8": {
+      "sha256": "1332f96e2cd57f095c29fc93e7e7ed03b93aaa8f26d23b7917236e83605b335c",
+      "rows": 20433,
+      "cpu": "Intel(R) Xeon(R) 6975P-C"
+    },
+    "California housing n=512 d=2": {
+      "sha256": "1332f96e2cd57f095c29fc93e7e7ed03b93aaa8f26d23b7917236e83605b335c",
+      "rows": 20433,
+      "cpu": "AMD EPYC 9V45 96-Core Processor"
+    },
+    "California housing n=512 d=8": {
+      "sha256": "7012eb3f787915662b9a60d1e32732f55c9cfc701e14bd2229be96724b2767f3",
+      "rows": 20433,
+      "cpu": "AMD EPYC 7763 64-Core Processor"
+    },
+    "Well logs n=128 d=2": {
+      "sha256": "d8d066471d595b4f23765fcebff520f255795650bd5020fdcb16eb48c5f944c2",
+      "rows": 185417,
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "Well logs n=128 d=8": {
+      "sha256": "c5586d7057105dbe945852caf5d60d1582be264ac0e944de1dd60c5961b7b77f",
+      "rows": 185417,
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "Well logs n=512 d=2": {
+      "sha256": "d8d066471d595b4f23765fcebff520f255795650bd5020fdcb16eb48c5f944c2",
+      "rows": 185417,
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "Well logs n=512 d=8": {
+      "sha256": "d8d066471d595b4f23765fcebff520f255795650bd5020fdcb16eb48c5f944c2",
+      "rows": 185417,
+      "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+    },
+    "White wine n=128 d=2": {
+      "sha256": "f4900d518035cee9b039dd294ffa48a6d345386a3eb3f531014d5a701a6fbb41",
+      "rows": 3961,
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "White wine n=128 d=8": {
+      "sha256": "f4900d518035cee9b039dd294ffa48a6d345386a3eb3f531014d5a701a6fbb41",
+      "rows": 3961,
+      "cpu": "AMD EPYC 7763 64-Core Processor"
+    },
+    "White wine n=512 d=2": {
+      "sha256": "f4900d518035cee9b039dd294ffa48a6d345386a3eb3f531014d5a701a6fbb41",
+      "rows": 3961,
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    },
+    "White wine n=512 d=8": {
+      "sha256": "f4900d518035cee9b039dd294ffa48a6d345386a3eb3f531014d5a701a6fbb41",
+      "rows": 3961,
+      "cpu": "AMD EPYC 9V74 80-Core Processor"
+    }
+  },
+  "git_commits": [
+    "3ad48e693687ba79f83c9f183b51fd73a9ef3db5"
+  ],
+  "run_ids": [
+    "49333211145"
+  ],
+  "files": {
+    "candidates.tsv": "71a633890116f56d86848b8c77d28514beddf0cb5462728368438788b6a86c89",
+    "environment.json": "f299b5ceff9b7bd3aee5b0dc17ed50f99d971345b83f8212a9bf22a5d0019a08",
+    "failures.json": "f502f50efd9ac6041cf265ecee0fa4dbaec4b3f5b265b9e55ccdd763fbfe8e30",
+    "figures/energy-by-family.png": "172756941341dae56dd839c6bc516ad7b1f7477e5d02f25a7369aacdd23718f6",
+    "figures/print/energy-by-family.pdf": "e00c89bc49f88738528e88aee918d9baa92b42bdf071b954f25a617c47c9a9e5",
+    "figures/print/resource-frontier.pdf": "6f34f2569531990f33199e22bc8ac97f68cadea57996c890d1bede472085b432",
+    "figures/print/structured_energy-by-family.pdf": "669ce756ebef079d257f870672d708a5397687938642e19a29c6f63bb893e008",
+    "figures/resource-frontier.png": "d9a334b5bc76f4c3650d370c97edd4ce749a228fa9075eff77048d4fc9bec94a",
+    "figures/structured_energy-by-family.png": "56838da57d2a9e3386c40868bfd14aeea24553898e0c73f8e8adbdf20e7050fd",
+    "paired.tsv": "f1df3df38661a34fcea34113d564c4c56764020672a51be916375f6422fd6c12",
+    "resources.tsv": "bc2f1d2c47a222563a6bc2e3fe26d3c3bcb156fed98f42407d934813e4a095a3",
+    "results.tsv": "52d8aab7162f8c9160bf95a52bec1be79909a93a6ab316ef7c89dd26c945bf43",
+    "summary.tsv": "d0eeddd15c8481e55341d8b5b75ea1f9889b6f8ba31fa0a19a2701e4e5ed75ef"
+  }
+}
