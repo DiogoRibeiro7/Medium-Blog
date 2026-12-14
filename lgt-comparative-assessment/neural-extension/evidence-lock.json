@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "repository": "DiogoRibeiro7/Medium-Blog",
+  "workflow": ".github/workflows/lgt-comparative-neural.yml",
+  "workflow_run_id": 49301079428,
+  "workflow_run_attempt": 1,
+  "event": "push",
+  "source_commit": "3313365821220017faa2f7d7ec249ff31db5f3ec",
+  "design_frozen_commit": "883b7bde2f52722e87eeb9533a39ecd14cf489f2",
+  "design_sha256": "f93f32fc3b7feaeca3fdf507f7cea237900ceb28eba8d03329eb0535b82bbfbb",
+  "aggregate_job_id": 151715764365,
+  "artifact_id": 16762492033,
+  "artifact_name": "lgt-neural-extension-evidence",
+  "artifact_digest": "sha256:0c903e34416e30bb3a8ffc503b63a341544ec63056525829c4a1553e9ca6d8ac",
+  "transfer": "restored byte for byte from the aggregate job log with evidence_transfer.py; every file's size and SHA-256 printed by the job and the manifest were checked",
+  "job_log_sha256": "ead4ac723beba10cb54c4226c8ac91f50352081c4dae50959ce6aed6dc3c176f",
+  "manifest_sha256": "2265ef0eb52c1e6cdefd98d3505b7cdb5d44f98b2afb74585e1df6ac23d811de",
+  "counts": {
+    "results": 1200,
+    "candidates": 3720,
+    "contrasts": 432,
+    "failures": 0
+  }
+}

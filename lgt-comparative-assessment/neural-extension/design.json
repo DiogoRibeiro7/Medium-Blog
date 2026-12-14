@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "phase": "C",
+  "title": "Stronger neural baselines for the Part 12 unconditional benchmark",
+  "frozen": "2026-12-14",
+  "parent_design": {
+    "path": "../benchmark/design.json",
+    "sha256": "2ba80ac4b1147455fb43a21005922c25cea6873ae232df88bc6e9e126d6bad8a",
+    "reused_modules": {
+      "../benchmark/data.py": "d303f2f28789833bef1ddc1571c09a64e5fddc64",
+      "../benchmark/models.py": "025c637811783d125a3945c7b56b699697686a12",
+      "../benchmark/flow.py": "4443acf68737e239376dc5d0adc18ac326afd9f3"
+    }
+  },
+  "grid_from_parent": [
+    "laws",
+    "training_sizes",
+    "dimensions",
+    "seeds",
+    "validation_n",
+    "test_n",
+    "probe_n",
+    "release_n",
+    "timing_release_n",
+    "tiers",
+    "primary_metrics",
+    "secondary_metrics",
+    "context_metrics",
+    "selection_metric",
+    "selection_tie"
+  ],
+  "parent_families": [
+    "Gaussian",
+    "Bootstrap",
+    "GMM",
+    "KDE",
+    "Mean-only",
+    "LGT",
+    "VAE",
+    "Oracle"
+  ],
+  "new_families": [
+    "Flow",
+    "Diffusion"
+  ],
+  "candidates": {
+    "Flow": [
+      "layers=4;width=32",
+      "layers=4;width=64",
+      "layers=8;width=32",
+      "layers=8;width=64"
+    ],
+    "Diffusion": [
+      "width=64;T=50",
+      "width=64;T=200",
+      "width=128;T=50",
+      "width=128;T=200"
+    ]
+  },
+  "tiers": {
+    "small": {
+      "neural_steps": 1000
+    },
+    "large": {
+      "neural_steps": 4000
+    }
+  },
+  "flow": {
+    "model": "rational-quadratic spline coupling flow",
+    "base": "standard normal",
+    "bins": 8,
+    "tail_bound": 5.0,
+    "conditioner": "MLP, two hidden ReLU layers of the stated width, zero-initialised output (identity at start)",
+    "masks": "alternating halves; fixed random coordinate permutation before each coupling when d > 2",
+    "objective": "negative log-likelihood"
+  },
+  "diffusion": {
+    "model": "DDPM, epsilon prediction",
+    "schedule": "cosine (Nichol and Dhariwal 2021), s = 0.008, betas clipped at 0.999",
+    "network": "MLP, three hidden SiLU layers of the stated width, 32-dimensional sinusoidal time embedding",
+    "sampler": "ancestral, posterior variance, no noise at the last step",
+    "objective": "mean squared error of the predicted noise"
+  },
+  "optimisation": {
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "schedule": "cosine decay to zero over the step budget",
+    "batch_size": 128,
+    "batch_rule": "shuffled epochs without replacement; full batch when n = 128",
+    "clip_norm": 5.0,
+    "dtype": "float32",
+    "early_stopping": "none; the step budget is fixed per tier",
+    "threads": 1,
+    "deterministic_algorithms": true
+  },
+  "streams": {
+    "Flow": {
+      "torch_seed_key": 400,
+      "permutation_key": 401,
+      "probe_key": 1801,
+      "release_key": 1802,
+      "timing_release_key": 1803
+    },
+    "Diffusion": {
+      "torch_seed_key": 500,
+      "probe_key": 1901,
+      "release_key": 1902,
+      "timing_release_key": 1903
+    }
+  },
+  "primary_contrasts": [
+    [
+      "LGT",
+      "Flow"
+    ],
+    [
+      "LGT",
+      "Diffusion"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "Flow",
+      "VAE"
+    ],
+    [
+      "Diffusion",
+      "VAE"
+    ],
+    [
+      "Flow",
+      "GMM"
+    ],
+    [
+      "Diffusion",
+      "GMM"
+    ],
+    [
+      "Flow",
+      "KDE"
+    ],
+    [
+      "Diffusion",
+      "KDE"
+    ],
+    [
+      "LGT",
+      "VAE"
+    ]
+  ],
+  "contrast_metrics": [
+    "energy",
+    "structured_energy"
+  ],
+  "contrast_source": "the Phase C run itself: every family of a cell is refitted on the same runner",
+  "archive_check": "parent-family rows of the Phase C run compared with the archived Phase B evidence: selected candidate, primary metrics and close/exact/AUC",
+  "execution": "GitHub-hosted runners, one cell (law, n, d) per job, every family and tier of a cell on the same runner, isolated worker process per family/tier",
+  "timing_pilot": "per-step and sampling times measured on one seed outside the design (seed 999); no fidelity, proximity or attack metric was computed before freezing"
+}

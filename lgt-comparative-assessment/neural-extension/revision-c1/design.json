@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "revision": "C.1",
+  "frozen": "2026-12-14",
+  "status": "post hoc: written after the Phase C evidence was inspected",
+  "phase_c_design_sha256": "f93f32fc3b7feaeca3fdf507f7cea237900ceb28eba8d03329eb0535b82bbfbb",
+  "phase_c_evidence_manifest_sha256": "2265ef0eb52c1e6cdefd98d3505b7cdb5d44f98b2afb74585e1df6ac23d811de",
+  "family": "Diffusion-clip",
+  "candidates": [
+    "width=64;T=50",
+    "width=64;T=200",
+    "width=128;T=50",
+    "width=128;T=200"
+  ],
+  "training": "identical to the Phase C Diffusion family: same network, schedule, optimiser, budgets, data and PyTorch seed key 500",
+  "sampler": "ancestral; at each step predict the clean sample x0 = (x_t - sqrt(1 - abar_t) eps)/sqrt(abar_t), clip it to [-5, 5] in standardised units, then draw from the Gaussian posterior q(x_{t-1} | x_t, x0) with the posterior variance; the last step returns the clipped x0",
+  "clip_bound": 5.0,
+  "clip_bound_reason": "the tail bound of the Phase C spline flow; about five training standard deviations",
+  "streams": {
+    "torch_seed_key": 500,
+    "probe_key": 1901,
+    "release_key": 1902,
+    "timing_release_key": 1903
+  },
+  "streams_reason": "the Phase C Diffusion keys, so that the sampler is the only difference from Phase C",
+  "tiers": {
+    "small": {
+      "neural_steps": 1000
+    },
+    "large": {
+      "neural_steps": 4000
+    }
+  },
+  "primary_contrasts": [
+    [
+      "LGT",
+      "Diffusion-clip"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "Diffusion-clip",
+      "Diffusion"
+    ],
+    [
+      "Diffusion-clip",
+      "Flow"
+    ],
+    [
+      "Diffusion-clip",
+      "GMM"
+    ],
+    [
+      "Diffusion-clip",
+      "KDE"
+    ],
+    [
+      "Diffusion-clip",
+      "VAE"
+    ]
+  ],
+  "contrast_metrics": [
+    "energy",
+    "structured_energy"
+  ],
+  "comparison_rows": "LGT, Flow, Diffusion, GMM, KDE and VAE rows of the committed Phase C evidence (same splits, checked by fingerprint)",
+  "execution": "GitHub-hosted runners, one job per cell, isolated worker per tier"
+}

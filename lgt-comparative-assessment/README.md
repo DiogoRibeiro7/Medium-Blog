@@ -1,6 +1,6 @@
 # Lifted Gaussian transport: comparative empirical assessment
 
-Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark completed on hosted CI. [Evidence review](EVIDENCE_REVIEW.md) documents the independently audited first-run artifact and immutable lock. All original files are committed under [evidence/](evidence/). No new claim of compute-matched superiority, neural superiority or real-data performance is made.
+Phase A of Part 12 of *Generative Modelling Beyond Neural Networks*. This is a retrospective, reproducible synthesis of the eleven completed independent synthetic companions. The new, matched-budget benchmark is a separate Phase B described in [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md). The initial unconditional benchmark completed on hosted CI. [Evidence review](EVIDENCE_REVIEW.md) documents the independently audited first-run artifact and immutable lock. All original files are committed under [evidence/](evidence/). No new claim of compute-matched superiority, neural superiority or real-data performance is made. Phase C, in [neural-extension/](neural-extension/README.md), adds a spline flow and a diffusion model to the same benchmark.
 
 ## Research question
 
@@ -56,3 +56,8 @@ Development validation: all 13 checks and all source row counts/pairings passed 
 ## Phase B evidence and next step
 
 The frozen unconditional design and implementation remain in [benchmark/](benchmark/README.md). [Evidence review](EVIDENCE_REVIEW.md) documents the completed run and independent audit, [the immutable lock](evidence-lock.json) pins the original artifact, and `verify_evidence.py` checks the frozen files and recomputes all summaries offline. The historical benchmark README describes the implementation-time status; this review is the later status record. The actual artifact files are preserved under [evidence/](evidence/), including the original figures. The smoke replay is not a second full-grid reproduction. The next step is editorial synthesis, with the remaining reproducibility limitation stated explicitly.
+
+## Phase C: stronger neural baselines
+
+[neural-extension/](neural-extension/README.md) adds a rational-quadratic spline coupling flow and a DDPM to the Phase B grid under a design frozen on 14 December 2026, and refits every Phase B family alongside them on the same runners. That refit is a second full-grid training of Phase B on different hardware: all 960 selections match the archived run and every primary metric agrees within 2.3 × 10⁻⁶. The flow beats LGT in 36 of 60 seed-level pairs in the large setting and the frozen DDPM in 26, but the DDPM sampler had a defect. A post hoc [revision C.1](neural-extension/revision-c1/README.md) that clips the predicted clean sample beats LGT in 42 of 60. The Phase B files above are unchanged.
+

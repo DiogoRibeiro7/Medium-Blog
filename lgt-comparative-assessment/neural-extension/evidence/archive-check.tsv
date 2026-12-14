@@ -1,0 +1,961 @@
+law	n	d	seed	tier	family	split_match	status_match	selection_match	energy_abs_diff	structured_energy_abs_diff	close_abs_diff	exact_abs_diff	mia_auc_abs_diff
+Curved mixture	128	2	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	2	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	128	8	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	2	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	large	GMM	True	True	True	0.0	3.139849491518021e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	large	Gaussian	True	True	True	1.5612511283791264e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	large	LGT	True	True	True	1.5612511283791264e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	large	Mean-only	True	True	True	1.5612511283791264e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	small	GMM	True	True	True	0.0	3.139849491518021e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	small	Gaussian	True	True	True	1.5612511283791264e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	small	LGT	True	True	True	1.5612511283791264e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	small	Mean-only	True	True	True	1.5612511283791264e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	large	GMM	True	True	True	1.5785983631388945e-16	3.139849491518021e-16	0.0	0.0	0.0
+Curved mixture	512	8	127	large	Gaussian	True	True	True	3.122502256758253e-16	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	large	LGT	True	True	True	1.5612511283791264e-16	3.122502256758253e-16	0.0	0.0	0.0
+Curved mixture	512	8	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	small	GMM	True	True	True	1.5785983631388945e-16	3.139849491518021e-16	0.0	0.0	0.0
+Curved mixture	512	8	127	small	Gaussian	True	True	True	3.122502256758253e-16	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	small	LGT	True	True	True	1.5612511283791264e-16	3.191891195797325e-16	0.0	0.0	0.0
+Curved mixture	512	8	127	small	Mean-only	True	True	True	1.5612511283791264e-16	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	large	GMM	True	True	True	3.139849491518021e-16	1.5699247457590104e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	large	Gaussian	True	True	True	0.0	3.191891195797325e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	large	LGT	True	True	True	0.0	3.191891195797325e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	large	Mean-only	True	True	True	0.0	3.191891195797325e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	small	GMM	True	True	True	3.139849491518021e-16	1.5699247457590104e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	small	Gaussian	True	True	True	0.0	3.191891195797325e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	small	LGT	True	True	True	3.139849491518021e-16	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	small	Mean-only	True	True	True	3.139849491518021e-16	1.5265566588595902e-16	0.0	0.0	0.0
+Curved mixture	512	8	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	large	GMM	True	True	True	3.139849491518021e-16	1.5699247457590104e-16	0.0	0.0	0.0
+Curved mixture	512	8	173	large	Gaussian	True	True	True	3.157196726277789e-16	3.0531133177191805e-16	0.0	0.0	0.0
+Curved mixture	512	8	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	large	LGT	True	True	True	1.5612511283791264e-16	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	large	Mean-only	True	True	True	1.5959455978986625e-16	1.5265566588595902e-16	0.0	0.0	0.0
+Curved mixture	512	8	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	small	GMM	True	True	True	3.139849491518021e-16	1.5699247457590104e-16	0.0	0.0	0.0
+Curved mixture	512	8	173	small	Gaussian	True	True	True	3.157196726277789e-16	3.0531133177191805e-16	0.0	0.0	0.0
+Curved mixture	512	8	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	small	LGT	True	True	True	1.5959455978986625e-16	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	small	Mean-only	True	True	True	3.122502256758253e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	large	Gaussian	True	True	True	3.139849491518021e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	large	LGT	True	True	True	3.139849491518021e-16	1.5265566588595902e-16	0.0	0.0	0.0
+Curved mixture	512	8	199	large	Mean-only	True	True	True	3.139849491518021e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	small	Gaussian	True	True	True	3.139849491518021e-16	1.6653345369377348e-16	0.0	0.0	0.0
+Curved mixture	512	8	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	small	LGT	True	True	True	0.0	1.5265566588595902e-16	0.0	0.0	0.0
+Curved mixture	512	8	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Curved mixture	512	8	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	2	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	large	VAE	True	True	True	1.5785983631388945e-16	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	large	VAE	True	True	True	0.0	1.5265566588595902e-16	0.0	0.0	0.0
+Gaussian	128	8	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	173	small	VAE	True	True	True	3.157196726277789e-16	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	128	8	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	large	GMM	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	2	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	large	LGT	True	True	True	4.280700793835024e-12	4.280700793835024e-12	0.0	0.0	0.0
+Gaussian	512	2	101	large	Mean-only	True	True	True	1.8055001937966608e-14	1.8055001937966608e-14	0.0	0.0	0.0
+Gaussian	512	2	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	small	GMM	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	2	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	small	LGT	True	True	True	5.8170355685116526e-11	5.8170355685116526e-11	0.0	0.0	0.0
+Gaussian	512	2	101	small	Mean-only	True	True	True	2.5906360390237637e-14	2.5906360390237637e-14	0.0	0.0	0.0
+Gaussian	512	2	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	large	GMM	True	True	True	3.157196726277789e-16	3.157196726277789e-16	0.0	0.0	0.0
+Gaussian	512	2	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	large	LGT	True	True	True	9.765972752706631e-14	9.765972752706631e-14	0.0	0.0	0.0
+Gaussian	512	2	127	large	Mean-only	True	True	True	1.549680522794361e-13	1.549680522794361e-13	0.0	0.0	0.0
+Gaussian	512	2	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	small	GMM	True	True	True	3.157196726277789e-16	3.157196726277789e-16	0.0	0.0	0.0
+Gaussian	512	2	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	small	LGT	True	True	True	1.2579572800097694e-12	1.2579572800097694e-12	0.0	0.0	0.0
+Gaussian	512	2	127	small	Mean-only	True	True	True	1.2654981229598405e-13	1.2654981229598405e-13	0.0	0.0	0.0
+Gaussian	512	2	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	large	GMM	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	2	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	large	LGT	True	True	True	2.3793808937022654e-11	2.3793808937022654e-11	0.0	0.0	0.0
+Gaussian	512	2	149	large	Mean-only	True	True	True	5.636636990491439e-14	5.636636990491439e-14	0.0	0.0	0.0
+Gaussian	512	2	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	small	GMM	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	2	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	small	LGT	True	True	True	5.763493848842671e-12	5.763493848842671e-12	0.0	0.0	0.0
+Gaussian	512	2	149	small	Mean-only	True	True	True	5.966581395622228e-15	5.966581395622228e-15	0.0	0.0	0.0
+Gaussian	512	2	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	large	GMM	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	2	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	large	LGT	True	True	True	2.512746954952405e-15	2.512746954952405e-15	0.0	0.0	0.0
+Gaussian	512	2	173	large	Mean-only	True	True	True	1.5699247457590104e-15	1.5699247457590104e-15	0.0	0.0	0.0
+Gaussian	512	2	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	small	GMM	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	2	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	small	LGT	True	True	True	1.2559397966072083e-15	1.2559397966072083e-15	0.0	0.0	0.0
+Gaussian	512	2	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	2	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	large	VAE	True	True	True	0.0	3.157196726277789e-16	0.0	0.0	0.0
+Gaussian	512	8	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	101	small	VAE	True	True	True	1.5612511283791264e-16	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	large	VAE	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Gaussian	512	8	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	149	small	VAE	True	True	True	1.5612511283791264e-16	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	large	VAE	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Gaussian	512	8	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	173	small	VAE	True	True	True	0.0	3.139849491518021e-16	0.0	0.0	0.0
+Gaussian	512	8	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	large	VAE	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Gaussian	512	8	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Gaussian	512	8	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	2	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	large	GMM	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	large	Gaussian	True	True	True	1.5612511283791264e-16	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	large	LGT	True	True	True	1.5612511283791264e-16	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	small	GMM	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	small	Gaussian	True	True	True	1.5612511283791264e-16	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	small	LGT	True	True	True	1.5612511283791264e-16	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	small	Mean-only	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	large	GMM	True	True	True	4.810502721164234e-08	2.4251901372795287e-07	0.0	0.0	0.0
+Student	128	8	127	large	Gaussian	True	True	True	1.5612511283791264e-16	4.683753385137379e-16	0.0	0.0	0.0
+Student	128	8	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	large	LGT	True	True	True	0.0	3.139849491518021e-16	0.0	0.0	0.0
+Student	128	8	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	small	GMM	True	True	True	4.810502721164234e-08	2.4251901372795287e-07	0.0	0.0	0.0
+Student	128	8	127	small	Gaussian	True	True	True	1.5612511283791264e-16	4.683753385137379e-16	0.0	0.0	0.0
+Student	128	8	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	small	LGT	True	True	True	3.139849491518021e-16	3.139849491518021e-16	0.0	0.0	0.0
+Student	128	8	127	small	Mean-only	True	True	True	3.139849491518021e-16	0.0	0.0	0.0	0.0
+Student	128	8	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	GMM	True	True	True	2.2602257981549356e-07	4.383559662392983e-09	0.0	0.0	0.0
+Student	128	8	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	GMM	True	True	True	2.2602257981549356e-07	4.383559662392983e-09	0.0	0.0	0.0
+Student	128	8	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	large	GMM	True	True	True	1.5785983631388945e-16	4.718447854656915e-16	0.0	0.0	0.0
+Student	128	8	173	large	Gaussian	True	True	True	1.5785983631388945e-16	4.709774237277031e-16	0.0	0.0	0.0
+Student	128	8	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	large	LGT	True	True	True	1.5785983631388945e-16	4.709774237277031e-16	0.0	0.0	0.0
+Student	128	8	173	large	Mean-only	True	True	True	1.5785983631388945e-16	4.709774237277031e-16	0.0	0.0	0.0
+Student	128	8	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	small	GMM	True	True	True	1.5785983631388945e-16	4.718447854656915e-16	0.0	0.0	0.0
+Student	128	8	173	small	Gaussian	True	True	True	1.5785983631388945e-16	4.709774237277031e-16	0.0	0.0	0.0
+Student	128	8	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	small	LGT	True	True	True	1.5785983631388945e-16	4.709774237277031e-16	0.0	0.0	0.0
+Student	128	8	173	small	Mean-only	True	True	True	1.5785983631388945e-16	4.709774237277031e-16	0.0	0.0	0.0
+Student	128	8	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	large	GMM	True	True	True	2.273123941269259e-06	1.8658710238235801e-06	0.0	0.0	0.0
+Student	128	8	199	large	Gaussian	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	large	LGT	True	True	True	0.0	6.279698983036042e-16	0.0	0.0	0.0
+Student	128	8	199	large	Mean-only	True	True	True	3.139849491518021e-16	0.0	0.0	0.0	0.0
+Student	128	8	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	small	GMM	True	True	True	2.273123941269259e-06	1.8658710238235801e-06	0.0	0.0	0.0
+Student	128	8	199	small	Gaussian	True	True	True	0.0	1.5612511283791264e-16	0.0	0.0	0.0
+Student	128	8	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	small	LGT	True	True	True	0.0	4.718447854656915e-16	0.0	0.0	0.0
+Student	128	8	199	small	Mean-only	True	True	True	1.5785983631388945e-16	3.122502256758253e-16	0.0	0.0	0.0
+Student	128	8	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	128	8	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	127	small	VAE	True	True	True	1.5612511283791264e-16	1.5612511283791264e-16	0.0	0.0	0.0
+Student	512	2	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	large	VAE	True	True	True	1.5612511283791264e-16	1.5612511283791264e-16	0.0	0.0	0.0
+Student	512	2	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	large	VAE	True	True	True	3.122502256758253e-16	3.122502256758253e-16	0.0	0.0	0.0
+Student	512	2	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	2	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	101	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	127	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	149	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	173	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	large	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	Bootstrap	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	GMM	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	Gaussian	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	KDE	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	LGT	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	Mean-only	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	Oracle	True	True	True	0.0	0.0	0.0	0.0	0.0
+Student	512	8	199	small	VAE	True	True	True	0.0	0.0	0.0	0.0	0.0

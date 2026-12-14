@@ -1,0 +1,22 @@
+{
+  "design_sha256": "aea253b5f93f5a6684ec88079f9c044dc453683cbc585ebab462669bc3abcae3",
+  "phase_c_results_sha256": "47425bcc3bd6693f1cd98568f578da95e3b1c9f168a06909cb6f1eb070de17c4",
+  "git_commits": [
+    "fa12da6fd1836ee3b1566eac4ba72100eb60b4b8"
+  ],
+  "run_ids": [
+    "49308694866"
+  ],
+  "files": {
+    "candidates.tsv": "ed5d420380fd4676ba10f5b0f02607ecb04eb46462488c10a27ccb796f2aa075",
+    "environment.json": "c67d7ca38ca7e99736ef094d81eeba9324cb17350765e35ae19bfca58c3487ba",
+    "figures/energy-with-clipped-diffusion.png": "0ef460f0ebbcaa3d5d9b204205838e6baa8a0e16455a54c598160c7df4198b43",
+    "figures/print/energy-with-clipped-diffusion.pdf": "77a8433ee882416b4e4f694686bdcd9dc00a3cd88c4545d7e09431dc4fda2964",
+    "figures/print/structured_energy-with-clipped-diffusion.pdf": "88227cfbb0d6e695ce6832329ba9e4d8b377ed0a330d484db3d0386db999ba1e",
+    "figures/structured_energy-with-clipped-diffusion.png": "b339b67ebeaf4baa527091f25fc880803b602f43c477e181a81069b0a8dbc552",
+    "paired.tsv": "57d16a466f0f0d506d4e223d14dfad66afc87a08eb6fbf19a5f8682fec6e8e18",
+    "resources.tsv": "c633feff2ac3bfeae1e1679d68a89c3bb58c5d1b8c2436a043397757c77c46cf",
+    "results.tsv": "edc4e077fa26949ff5ead740585f1cde7dd08ac5f00a00e0d9d044cbb571038c",
+    "summary.tsv": "abe013aa3c4304577ea906d4410c1fd5cd135dc44bf837dd431964b775fe26f6"
+  }
+}
