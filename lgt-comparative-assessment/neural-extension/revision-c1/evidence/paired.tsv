@@ -1,0 +1,289 @@
+law	n	d	tier	kind	focal	baseline	metric	paired_n	delta_mean	delta_sd	wins	ties	losses
+Gaussian	128	2	small	primary	LGT	Diffusion-clip	energy	5	0.003358766613961088	0.005529135866591043	1	0	4
+Gaussian	128	2	small	primary	LGT	Diffusion-clip	structured_energy	5	0.003358766613961088	0.005529135866591043	1	0	4
+Gaussian	128	2	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.0008554495415802656	0.002194366687955545	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.0008554495415802656	0.002194366687955545	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	Flow	energy	5	-0.0011915811935464067	0.002161952786310207	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	Flow	structured_energy	5	-0.0011915811935464067	0.002161952786310207	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	GMM	energy	5	-0.0012790906415307993	0.004924134628032513	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.0012790906415307993	0.004924134628032513	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	KDE	energy	5	-0.0025198996636033736	0.005477654190901735	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0025198996636033736	0.005477654190901735	3	0	2
+Gaussian	128	2	small	secondary	Diffusion-clip	VAE	energy	5	-0.023736255127758163	0.004330396147214942	5	0	0
+Gaussian	128	2	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.023736255127758163	0.004330396147214942	5	0	0
+Gaussian	128	2	large	primary	LGT	Diffusion-clip	energy	5	0.0025893097705060996	0.007226174169568093	2	0	3
+Gaussian	128	2	large	primary	LGT	Diffusion-clip	structured_energy	5	0.0025893097705060996	0.007226174169568093	2	0	3
+Gaussian	128	2	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.0021019389740062474	0.00498408272369193	3	0	2
+Gaussian	128	2	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.0021019389740062474	0.00498408272369193	3	0	2
+Gaussian	128	2	large	secondary	Diffusion-clip	Flow	energy	5	-0.005657263220436181	0.003964911221291496	5	0	0
+Gaussian	128	2	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.005657263220436181	0.003964911221291496	5	0	0
+Gaussian	128	2	large	secondary	Diffusion-clip	GMM	energy	5	-0.0015075418184879149	0.00473163565965811	3	0	2
+Gaussian	128	2	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.0015075418184879149	0.00473163565965811	3	0	2
+Gaussian	128	2	large	secondary	Diffusion-clip	KDE	energy	5	-0.0027483508405604894	0.004995400817459571	2	0	3
+Gaussian	128	2	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0027483508405604894	0.004995400817459571	2	0	3
+Gaussian	128	2	large	secondary	Diffusion-clip	VAE	energy	5	-0.011185617915947927	0.006543867294743139	5	0	0
+Gaussian	128	2	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.011185617915947927	0.006543867294743139	5	0	0
+Gaussian	128	8	small	primary	LGT	Diffusion-clip	energy	5	0.0017705786510514077	0.004707005257003002	2	0	3
+Gaussian	128	8	small	primary	LGT	Diffusion-clip	structured_energy	5	0.006855274496971937	0.010105175616242036	2	0	3
+Gaussian	128	8	small	secondary	Diffusion-clip	Diffusion	energy	5	0.0002575173113993854	0.0019767870940770047	2	0	3
+Gaussian	128	8	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-9.369743452854358e-05	0.0015794923984817134	3	0	2
+Gaussian	128	8	small	secondary	Diffusion-clip	Flow	energy	5	-0.0073966353599563385	0.0068021255734642076	5	0	0
+Gaussian	128	8	small	secondary	Diffusion-clip	Flow	structured_energy	5	-0.00921370742415165	0.006493405643725071	5	0	0
+Gaussian	128	8	small	secondary	Diffusion-clip	GMM	energy	5	-0.002649230702759182	0.0056532558469597665	4	0	1
+Gaussian	128	8	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.005250721335313122	0.005081563492633619	5	0	0
+Gaussian	128	8	small	secondary	Diffusion-clip	KDE	energy	5	-0.0032439378310067544	0.010597051848044063	3	0	2
+Gaussian	128	8	small	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0028561145367341162	0.007432401209165458	3	0	2
+Gaussian	128	8	small	secondary	Diffusion-clip	VAE	energy	5	-0.00786979156559138	0.00737459007092965	5	0	0
+Gaussian	128	8	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.028346418589149422	0.014739572973333849	5	0	0
+Gaussian	128	8	large	primary	LGT	Diffusion-clip	energy	5	0.0004900537293797193	0.005581083645490493	2	0	3
+Gaussian	128	8	large	primary	LGT	Diffusion-clip	structured_energy	5	0.00320518678116895	0.007023696427255797	2	0	3
+Gaussian	128	8	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.0009357161138101101	0.001481620590176297	3	0	2
+Gaussian	128	8	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	0.00040334281250179393	0.0025107095203125286	3	0	2
+Gaussian	128	8	large	secondary	Diffusion-clip	Flow	energy	5	-0.011413000242250436	0.009761065044567942	4	0	1
+Gaussian	128	8	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.01510908004369575	0.008662966060088125	5	0	0
+Gaussian	128	8	large	secondary	Diffusion-clip	GMM	energy	5	-0.0014977221003393884	0.006290857690001908	4	0	1
+Gaussian	128	8	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.003993012628970202	0.005897772045075762	3	0	2
+Gaussian	128	8	large	secondary	Diffusion-clip	KDE	energy	5	-0.0020924292285869612	0.011413283258759867	3	0	2
+Gaussian	128	8	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.001598405830391197	0.00791214626522626	3	0	2
+Gaussian	128	8	large	secondary	Diffusion-clip	VAE	energy	5	-0.0026104417287052743	0.0069514102563627824	3	0	2
+Gaussian	128	8	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.01320001638391113	0.012349283508501174	4	0	1
+Gaussian	512	2	small	primary	LGT	Diffusion-clip	energy	5	-0.005109118111350936	0.013897263572797235	3	0	2
+Gaussian	512	2	small	primary	LGT	Diffusion-clip	structured_energy	5	-0.005109118111350936	0.013897263572797235	3	0	2
+Gaussian	512	2	small	secondary	Diffusion-clip	Diffusion	energy	5	0.0013551853858642512	0.0012182723220868893	0	0	5
+Gaussian	512	2	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	0.0013551853858642512	0.0012182723220868893	0	0	5
+Gaussian	512	2	small	secondary	Diffusion-clip	Flow	energy	5	0.002070005814827505	0.017814192986496565	4	0	1
+Gaussian	512	2	small	secondary	Diffusion-clip	Flow	structured_energy	5	0.002070005814827505	0.017814192986496565	4	0	1
+Gaussian	512	2	small	secondary	Diffusion-clip	GMM	energy	5	0.005425140576823916	0.012989276143558557	3	0	2
+Gaussian	512	2	small	secondary	Diffusion-clip	GMM	structured_energy	5	0.005425140576823916	0.012989276143558557	3	0	2
+Gaussian	512	2	small	secondary	Diffusion-clip	KDE	energy	5	0.001815638513613959	0.013315973173254808	3	0	2
+Gaussian	512	2	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.001815638513613959	0.013315973173254808	3	0	2
+Gaussian	512	2	small	secondary	Diffusion-clip	VAE	energy	5	0.0027397522518016262	0.013030967918024999	4	0	1
+Gaussian	512	2	small	secondary	Diffusion-clip	VAE	structured_energy	5	0.0027397522518016262	0.013030967918024999	4	0	1
+Gaussian	512	2	large	primary	LGT	Diffusion-clip	energy	5	-0.004241071413863285	0.013042031636325105	2	0	3
+Gaussian	512	2	large	primary	LGT	Diffusion-clip	structured_energy	5	-0.004241071413863285	0.013042031636325105	2	0	3
+Gaussian	512	2	large	secondary	Diffusion-clip	Diffusion	energy	5	0.006354162911983068	0.014212956605914892	1	0	4
+Gaussian	512	2	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	0.006354162911983068	0.014212956605914892	1	0	4
+Gaussian	512	2	large	secondary	Diffusion-clip	Flow	energy	5	0.0024946997750764912	0.017465824880699282	4	0	1
+Gaussian	512	2	large	secondary	Diffusion-clip	Flow	structured_energy	5	0.0024946997750764912	0.017465824880699282	4	0	1
+Gaussian	512	2	large	secondary	Diffusion-clip	GMM	energy	5	0.005746431049916135	0.013328293850493451	3	0	2
+Gaussian	512	2	large	secondary	Diffusion-clip	GMM	structured_energy	5	0.005746431049916135	0.013328293850493451	3	0	2
+Gaussian	512	2	large	secondary	Diffusion-clip	KDE	energy	5	0.0021369289867061787	0.013367613184311324	4	0	1
+Gaussian	512	2	large	secondary	Diffusion-clip	KDE	structured_energy	5	0.0021369289867061787	0.013367613184311324	4	0	1
+Gaussian	512	2	large	secondary	Diffusion-clip	VAE	energy	5	0.005195828644834736	0.01681255302222693	3	0	2
+Gaussian	512	2	large	secondary	Diffusion-clip	VAE	structured_energy	5	0.005195828644834736	0.01681255302222693	3	0	2
+Gaussian	512	8	small	primary	LGT	Diffusion-clip	energy	5	0.00016075779280926554	0.0022791143915218636	2	0	3
+Gaussian	512	8	small	primary	LGT	Diffusion-clip	structured_energy	5	0.0009211877105043944	0.0037433200807669483	2	0	3
+Gaussian	512	8	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.0024673967877717534	0.0022762109408229285	4	0	1
+Gaussian	512	8	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.0035629479827969436	0.005957434121465154	4	0	1
+Gaussian	512	8	small	secondary	Diffusion-clip	Flow	energy	5	-0.003180010059476911	0.0024724258980230187	4	0	1
+Gaussian	512	8	small	secondary	Diffusion-clip	Flow	structured_energy	5	-0.003894612925174164	0.005347501490672661	4	0	1
+Gaussian	512	8	small	secondary	Diffusion-clip	GMM	energy	5	-0.0019378064472097372	0.0010463738884429834	5	0	0
+Gaussian	512	8	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.003439619662006526	0.00854668577314282	2	0	3
+Gaussian	512	8	small	secondary	Diffusion-clip	KDE	energy	5	-0.0037295083229641796	0.004303537328463125	4	0	1
+Gaussian	512	8	small	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0036392481606591027	0.008138619464289355	4	0	1
+Gaussian	512	8	small	secondary	Diffusion-clip	VAE	energy	5	-0.0023215216859042006	0.0035468218021098186	3	0	2
+Gaussian	512	8	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.013230039689738696	0.013328905402288396	4	0	1
+Gaussian	512	8	large	primary	LGT	Diffusion-clip	energy	5	-0.00032287319350729883	0.0023984698550457433	2	0	3
+Gaussian	512	8	large	primary	LGT	Diffusion-clip	structured_energy	5	-0.0016771264381262518	0.005197840430051261	2	0	3
+Gaussian	512	8	large	secondary	Diffusion-clip	Diffusion	energy	5	0.00010505369945950811	0.0005906036682260188	3	0	2
+Gaussian	512	8	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	7.198370759020409e-05	0.0023202424174475007	2	0	3
+Gaussian	512	8	large	secondary	Diffusion-clip	Flow	energy	5	-0.003058539276734149	0.0031675963205299662	4	0	1
+Gaussian	512	8	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.003415522429148195	0.005651027998105836	3	0	2
+Gaussian	512	8	large	secondary	Diffusion-clip	GMM	energy	5	-0.0014541754608931728	0.0009375976443243598	5	0	0
+Gaussian	512	8	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.0008413055133758799	0.003401301730767077	3	0	2
+Gaussian	512	8	large	secondary	Diffusion-clip	KDE	energy	5	-0.0032458773366476155	0.004960032924197001	4	0	1
+Gaussian	512	8	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0010409340120284564	0.003924464076132039	4	0	1
+Gaussian	512	8	large	secondary	Diffusion-clip	VAE	energy	5	-0.001946184567206122	0.0015850380735741095	4	0	1
+Gaussian	512	8	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.007002036253698826	0.004671718052085653	5	0	0
+Curved mixture	128	2	small	primary	LGT	Diffusion-clip	energy	5	0.00942321037574831	0.021416679466628657	2	0	3
+Curved mixture	128	2	small	primary	LGT	Diffusion-clip	structured_energy	5	0.00942321037574831	0.021416679466628657	2	0	3
+Curved mixture	128	2	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.058649254180814916	0.08306933845241812	4	0	1
+Curved mixture	128	2	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.058649254180814916	0.08306933845241812	4	0	1
+Curved mixture	128	2	small	secondary	Diffusion-clip	Flow	energy	5	0.003449322013737658	0.005813977051004743	2	0	3
+Curved mixture	128	2	small	secondary	Diffusion-clip	Flow	structured_energy	5	0.003449322013737658	0.005813977051004743	2	0	3
+Curved mixture	128	2	small	secondary	Diffusion-clip	GMM	energy	5	0.004820813420348138	0.009444655270532365	1	0	4
+Curved mixture	128	2	small	secondary	Diffusion-clip	GMM	structured_energy	5	0.004820813420348138	0.009444655270532365	1	0	4
+Curved mixture	128	2	small	secondary	Diffusion-clip	KDE	energy	5	-0.0026466687946135495	0.008596591798582435	3	0	2
+Curved mixture	128	2	small	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0026466687946135495	0.008596591798582435	3	0	2
+Curved mixture	128	2	small	secondary	Diffusion-clip	VAE	energy	5	-0.08295282805808504	0.017058136563700265	5	0	0
+Curved mixture	128	2	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.08295282805808504	0.017058136563700265	5	0	0
+Curved mixture	128	2	large	primary	LGT	Diffusion-clip	energy	5	0.00938199157744657	0.018630080303343968	2	0	3
+Curved mixture	128	2	large	primary	LGT	Diffusion-clip	structured_energy	5	0.00938199157744657	0.018630080303343968	2	0	3
+Curved mixture	128	2	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.004829310640937767	0.004072728958446292	4	0	1
+Curved mixture	128	2	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.004829310640937767	0.004072728958446292	4	0	1
+Curved mixture	128	2	large	secondary	Diffusion-clip	Flow	energy	5	0.0013207815712351736	0.004979961340900984	1	0	4
+Curved mixture	128	2	large	secondary	Diffusion-clip	Flow	structured_energy	5	0.0013207815712351736	0.004979961340900984	1	0	4
+Curved mixture	128	2	large	secondary	Diffusion-clip	GMM	energy	5	0.002114907235624676	0.004632510575580534	2	0	3
+Curved mixture	128	2	large	secondary	Diffusion-clip	GMM	structured_energy	5	0.002114907235624676	0.004632510575580534	2	0	3
+Curved mixture	128	2	large	secondary	Diffusion-clip	KDE	energy	5	-0.005352574979337011	0.011989267007127576	3	0	2
+Curved mixture	128	2	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.005352574979337011	0.011989267007127576	3	0	2
+Curved mixture	128	2	large	secondary	Diffusion-clip	VAE	energy	5	-0.04615592957334862	0.005481919305947858	5	0	0
+Curved mixture	128	2	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.04615592957334862	0.005481919305947858	5	0	0
+Curved mixture	128	8	small	primary	LGT	Diffusion-clip	energy	5	0.0028852119115043715	0.003081377506116211	1	0	4
+Curved mixture	128	8	small	primary	LGT	Diffusion-clip	structured_energy	5	0.03938788824931988	0.025527456422395463	0	0	5
+Curved mixture	128	8	small	secondary	Diffusion-clip	Diffusion	energy	5	-2.5069576344006315	1.3303302961737709	5	0	0
+Curved mixture	128	8	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-4.797098037878419	2.5036602326097057	5	0	0
+Curved mixture	128	8	small	secondary	Diffusion-clip	Flow	energy	5	-0.008374588261918135	0.0100076795711886	4	0	1
+Curved mixture	128	8	small	secondary	Diffusion-clip	Flow	structured_energy	5	0.015233690257763189	0.01290033800502715	1	0	4
+Curved mixture	128	8	small	secondary	Diffusion-clip	GMM	energy	5	-0.004276808561492727	0.007887879621676072	4	0	1
+Curved mixture	128	8	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.0017133381017854562	0.04107849624573843	1	0	4
+Curved mixture	128	8	small	secondary	Diffusion-clip	KDE	energy	5	-0.004599685703828752	0.005213221946194014	4	0	1
+Curved mixture	128	8	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.01722299820042173	0.0151793979314855	1	0	4
+Curved mixture	128	8	small	secondary	Diffusion-clip	VAE	energy	5	-0.005682025414416914	0.003693130674136496	4	0	1
+Curved mixture	128	8	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.06898043860864538	0.01104561138642677	5	0	0
+Curved mixture	128	8	large	primary	LGT	Diffusion-clip	energy	5	0.002019774974740738	0.0021365719717824317	1	0	4
+Curved mixture	128	8	large	primary	LGT	Diffusion-clip	structured_energy	5	0.05511458928673817	0.03560819712256484	0	0	5
+Curved mixture	128	8	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.01284011757889626	0.013748815002921409	5	0	0
+Curved mixture	128	8	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.02087641151730344	0.026700599002384643	3	0	2
+Curved mixture	128	8	large	secondary	Diffusion-clip	Flow	energy	5	-0.005756903650765825	0.004532975629684026	4	0	1
+Curved mixture	128	8	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.010997815490495088	0.015735321702789108	3	0	2
+Curved mixture	128	8	large	secondary	Diffusion-clip	GMM	energy	5	-0.003545740654128602	0.008006660846755895	3	0	2
+Curved mixture	128	8	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.024449308543117533	0.0392472041417487	4	0	1
+Curved mixture	128	8	large	secondary	Diffusion-clip	KDE	energy	5	-0.0038686177964646264	0.005411959131669764	4	0	1
+Curved mixture	128	8	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.005512972240910347	0.004901661720493167	4	0	1
+Curved mixture	128	8	large	secondary	Diffusion-clip	VAE	energy	5	-0.0009210914757132322	0.0026729410065129554	3	0	2
+Curved mixture	128	8	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.068580069591719	0.0206170135133227	5	0	0
+Curved mixture	512	2	small	primary	LGT	Diffusion-clip	energy	5	0.008923633154314749	0.012632429479681639	1	0	4
+Curved mixture	512	2	small	primary	LGT	Diffusion-clip	structured_energy	5	0.008923633154314749	0.012632429479681639	1	0	4
+Curved mixture	512	2	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.05335934179897325	0.05816986944614575	5	0	0
+Curved mixture	512	2	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.05335934179897325	0.05816986944614575	5	0	0
+Curved mixture	512	2	small	secondary	Diffusion-clip	Flow	energy	5	0.002760418769165804	0.008218010304269793	2	0	3
+Curved mixture	512	2	small	secondary	Diffusion-clip	Flow	structured_energy	5	0.002760418769165804	0.008218010304269793	2	0	3
+Curved mixture	512	2	small	secondary	Diffusion-clip	GMM	energy	5	-0.0007817131089679428	0.004570878208657588	3	0	2
+Curved mixture	512	2	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.0007817131089679428	0.004570878208657588	3	0	2
+Curved mixture	512	2	small	secondary	Diffusion-clip	KDE	energy	5	0.002631285251292108	0.007035458255393959	2	0	3
+Curved mixture	512	2	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.002631285251292108	0.007035458255393959	2	0	3
+Curved mixture	512	2	small	secondary	Diffusion-clip	VAE	energy	5	-0.0449874131575094	0.015789067498017114	5	0	0
+Curved mixture	512	2	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.0449874131575094	0.015789067498017114	5	0	0
+Curved mixture	512	2	large	primary	LGT	Diffusion-clip	energy	5	0.00609559186609364	0.008273364963756266	1	0	4
+Curved mixture	512	2	large	primary	LGT	Diffusion-clip	structured_energy	5	0.00609559186609364	0.008273364963756266	1	0	4
+Curved mixture	512	2	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.0012077506293919724	0.001169077340181905	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.0012077506293919724	0.001169077340181905	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion-clip	Flow	energy	5	-0.00012530888604800694	0.0052548320819910555	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.00012530888604800694	0.0052548320819910555	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion-clip	GMM	energy	5	-0.004239533172543456	0.003668280435593184	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.004239533172543456	0.003668280435593184	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion-clip	KDE	energy	5	-0.0008265348122834055	0.005519610144831076	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0008265348122834055	0.005519610144831076	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion-clip	VAE	energy	5	-0.035666191082029376	0.008486397783037352	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.035666191082029376	0.008486397783037352	5	0	0
+Curved mixture	512	8	small	primary	LGT	Diffusion-clip	energy	5	0.0058330160683676986	0.0035426791562489304	0	0	5
+Curved mixture	512	8	small	primary	LGT	Diffusion-clip	structured_energy	5	0.05575492428872465	0.045462051282555434	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion-clip	Diffusion	energy	5	-4.621399610734638	1.1642200316143518	5	0	0
+Curved mixture	512	8	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-9.244333101016432	2.3037738319449237	5	0	0
+Curved mixture	512	8	small	secondary	Diffusion-clip	Flow	energy	5	-0.002133224178521755	0.004271735358832991	3	0	2
+Curved mixture	512	8	small	secondary	Diffusion-clip	Flow	structured_energy	5	0.030897505631344406	0.01230910644214094	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion-clip	GMM	energy	5	-2.6097054301160368e-05	0.0022136548958104525	2	0	3
+Curved mixture	512	8	small	secondary	Diffusion-clip	GMM	structured_energy	5	0.03638514608370903	0.016836820668024038	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion-clip	KDE	energy	5	-4.2506256580744636e-05	0.0016650237424103494	2	0	3
+Curved mixture	512	8	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.03518060491305717	0.01271260505949258	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion-clip	VAE	energy	5	-5.85737333456831e-05	0.003916235820822335	3	0	2
+Curved mixture	512	8	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.03157336592864376	0.010103243214783075	5	0	0
+Curved mixture	512	8	large	primary	LGT	Diffusion-clip	energy	5	0.007743598930565942	0.005477830946996156	0	0	5
+Curved mixture	512	8	large	primary	LGT	Diffusion-clip	structured_energy	5	0.08308382824265229	0.07420386053652683	0	0	5
+Curved mixture	512	8	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.003681153671292769	0.004528323702815127	5	0	0
+Curved mixture	512	8	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.00903829685533437	0.011967898079711567	4	0	1
+Curved mixture	512	8	large	secondary	Diffusion-clip	Flow	energy	5	-0.003537628328920866	0.005731208715905289	3	0	2
+Curved mixture	512	8	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.006581022424573332	0.011638189331474478	4	0	1
+Curved mixture	512	8	large	secondary	Diffusion-clip	GMM	energy	5	-0.001066246353054552	0.00223560527486638	4	0	1
+Curved mixture	512	8	large	secondary	Diffusion-clip	GMM	structured_energy	5	0.0007768297939984374	0.004814265649331953	3	0	2
+Curved mixture	512	8	large	secondary	Diffusion-clip	KDE	energy	5	-0.0010826555553341362	0.003041298753566801	3	0	2
+Curved mixture	512	8	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0004277113766534257	0.007675686535545553	2	0	3
+Curved mixture	512	8	large	secondary	Diffusion-clip	VAE	energy	5	-0.003121223561899553	0.005228527743563618	3	0	2
+Curved mixture	512	8	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.041637852917579994	0.011120344962314208	5	0	0
+Student	128	2	small	primary	LGT	Diffusion-clip	energy	5	4.387350620805794e-06	0.017916311116204023	2	0	3
+Student	128	2	small	primary	LGT	Diffusion-clip	structured_energy	5	4.387350620805794e-06	0.017916311116204023	2	0	3
+Student	128	2	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.3040868363907441	0.38889591198430284	5	0	0
+Student	128	2	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.3040868363907441	0.38889591198430284	5	0	0
+Student	128	2	small	secondary	Diffusion-clip	Flow	energy	5	-0.004941534739074272	0.028454727290495738	2	0	3
+Student	128	2	small	secondary	Diffusion-clip	Flow	structured_energy	5	-0.004941534739074272	0.028454727290495738	2	0	3
+Student	128	2	small	secondary	Diffusion-clip	GMM	energy	5	-0.004595845662024931	0.020270184169022966	3	0	2
+Student	128	2	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.004595845662024931	0.020270184169022966	3	0	2
+Student	128	2	small	secondary	Diffusion-clip	KDE	energy	5	0.008838414481267471	0.007866323824170645	0	0	5
+Student	128	2	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.008838414481267471	0.007866323824170645	0	0	5
+Student	128	2	small	secondary	Diffusion-clip	VAE	energy	5	-0.019696355450914887	0.014260651890733729	5	0	0
+Student	128	2	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.019696355450914887	0.014260651890733729	5	0	0
+Student	128	2	large	primary	LGT	Diffusion-clip	energy	5	0.0018831921987656735	0.013440536780406461	2	0	3
+Student	128	2	large	primary	LGT	Diffusion-clip	structured_energy	5	0.0018831921987656735	0.013440536780406461	2	0	3
+Student	128	2	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.008302945406907814	0.014418125026119721	3	0	2
+Student	128	2	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.008302945406907814	0.014418125026119721	3	0	2
+Student	128	2	large	secondary	Diffusion-clip	Flow	energy	5	-0.003480868507480159	0.014705528235965118	4	0	1
+Student	128	2	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.003480868507480159	0.014705528235965118	4	0	1
+Student	128	2	large	secondary	Diffusion-clip	GMM	energy	5	-0.006386086674983562	0.016719833208902014	3	0	2
+Student	128	2	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.006386086674983562	0.016719833208902014	3	0	2
+Student	128	2	large	secondary	Diffusion-clip	KDE	energy	5	0.00704817346830884	0.008151593369149335	1	0	4
+Student	128	2	large	secondary	Diffusion-clip	KDE	structured_energy	5	0.00704817346830884	0.008151593369149335	1	0	4
+Student	128	2	large	secondary	Diffusion-clip	VAE	energy	5	-0.01688990612098352	0.012323057478660986	5	0	0
+Student	128	2	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.01688990612098352	0.012323057478660986	5	0	0
+Student	128	8	small	primary	LGT	Diffusion-clip	energy	5	0.00016056071037132274	0.005469321630890289	2	0	3
+Student	128	8	small	primary	LGT	Diffusion-clip	structured_energy	5	0.004560837537545579	0.009200027797687554	1	0	4
+Student	128	8	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.1292357612225628	0.10866132510812346	5	0	0
+Student	128	8	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.2519390444069084	0.2057979691992052	5	0	0
+Student	128	8	small	secondary	Diffusion-clip	Flow	energy	5	-0.007130171563383973	0.00822171590750141	4	0	1
+Student	128	8	small	secondary	Diffusion-clip	Flow	structured_energy	5	-0.0035913992368668186	0.006347743797198441	4	0	1
+Student	128	8	small	secondary	Diffusion-clip	GMM	energy	5	-0.00010966550644595611	0.003301634157802172	4	0	1
+Student	128	8	small	secondary	Diffusion-clip	GMM	structured_energy	5	0.001300573028446423	0.008976381328438176	3	0	2
+Student	128	8	small	secondary	Diffusion-clip	KDE	energy	5	-0.0007706738107337814	0.005595025389930453	4	0	1
+Student	128	8	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.000313401617506711	0.0082234765646648	4	0	1
+Student	128	8	small	secondary	Diffusion-clip	VAE	energy	5	-3.23129626424886e-05	0.009515356235257262	3	0	2
+Student	128	8	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.026920003419288005	0.009590323863675818	5	0	0
+Student	128	8	large	primary	LGT	Diffusion-clip	energy	5	-0.0007239972171529188	0.006022801237319415	2	0	3
+Student	128	8	large	primary	LGT	Diffusion-clip	structured_energy	5	0.006344483321086524	0.008550495020110148	1	0	4
+Student	128	8	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.031617538519927074	0.029225940412172177	5	0	0
+Student	128	8	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.07197640806412275	0.05504668104127921	5	0	0
+Student	128	8	large	secondary	Diffusion-clip	Flow	energy	5	-0.0053911948340655035	0.007080868315316569	4	0	1
+Student	128	8	large	secondary	Diffusion-clip	Flow	structured_energy	5	-0.00439593702485737	0.008620504864950817	4	0	1
+Student	128	8	large	secondary	Diffusion-clip	GMM	energy	5	0.0009794682365377456	0.003996671571709228	2	0	3
+Student	128	8	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.001082703464677142	0.006014200146707849	3	0	2
+Student	128	8	large	secondary	Diffusion-clip	KDE	energy	5	0.00031845993224992043	0.0063352421839438676	3	0	2
+Student	128	8	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0020698748756168544	0.004486352655463025	4	0	1
+Student	128	8	large	secondary	Diffusion-clip	VAE	energy	5	0.0029095672067389424	0.010297747635004713	3	0	2
+Student	128	8	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.017164795989579942	0.00798319760886547	5	0	0
+Student	512	2	small	primary	LGT	Diffusion-clip	energy	5	-0.00570454845764343	0.017560207177035898	2	0	3
+Student	512	2	small	primary	LGT	Diffusion-clip	structured_energy	5	-0.00570454845764343	0.017560207177035898	2	0	3
+Student	512	2	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.018062186533475466	0.017496719061521684	5	0	0
+Student	512	2	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.018062186533475466	0.017496719061521684	5	0	0
+Student	512	2	small	secondary	Diffusion-clip	Flow	energy	5	0.009310625174641592	0.014107541597911577	0	0	5
+Student	512	2	small	secondary	Diffusion-clip	Flow	structured_energy	5	0.009310625174641592	0.014107541597911577	0	0	5
+Student	512	2	small	secondary	Diffusion-clip	GMM	energy	5	0.006519647814812788	0.01800430566200771	2	0	3
+Student	512	2	small	secondary	Diffusion-clip	GMM	structured_energy	5	0.006519647814812788	0.01800430566200771	2	0	3
+Student	512	2	small	secondary	Diffusion-clip	KDE	energy	5	0.007724258236507144	0.016114180963751053	1	0	4
+Student	512	2	small	secondary	Diffusion-clip	KDE	structured_energy	5	0.007724258236507144	0.016114180963751053	1	0	4
+Student	512	2	small	secondary	Diffusion-clip	VAE	energy	5	-0.0014413778104273103	0.012919304710995715	3	0	2
+Student	512	2	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.0014413778104273103	0.012919304710995715	3	0	2
+Student	512	2	large	primary	LGT	Diffusion-clip	energy	5	-0.005461110696382382	0.013698060199965926	3	0	2
+Student	512	2	large	primary	LGT	Diffusion-clip	structured_energy	5	-0.005461110696382382	0.013698060199965926	3	0	2
+Student	512	2	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.030072312931206345	0.02295357208337644	5	0	0
+Student	512	2	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.030072312931206345	0.02295357208337644	5	0	0
+Student	512	2	large	secondary	Diffusion-clip	Flow	energy	5	0.007336240627033462	0.01280332595572613	0	0	5
+Student	512	2	large	secondary	Diffusion-clip	Flow	structured_energy	5	0.007336240627033462	0.01280332595572613	0	0	5
+Student	512	2	large	secondary	Diffusion-clip	GMM	energy	5	0.005134564524990492	0.01584993078569311	2	0	3
+Student	512	2	large	secondary	Diffusion-clip	GMM	structured_energy	5	0.005134564524990492	0.01584993078569311	2	0	3
+Student	512	2	large	secondary	Diffusion-clip	KDE	energy	5	0.006339174946684847	0.014304299186581498	1	0	4
+Student	512	2	large	secondary	Diffusion-clip	KDE	structured_energy	5	0.006339174946684847	0.014304299186581498	1	0	4
+Student	512	2	large	secondary	Diffusion-clip	VAE	energy	5	-0.0005157726573208783	0.01127221964847935	4	0	1
+Student	512	2	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.0005157726573208783	0.01127221964847935	4	0	1
+Student	512	8	small	primary	LGT	Diffusion-clip	energy	5	-0.0022224031151683076	0.004255935757586336	3	0	2
+Student	512	8	small	primary	LGT	Diffusion-clip	structured_energy	5	0.006996648004351495	0.007639051219025494	1	0	4
+Student	512	8	small	secondary	Diffusion-clip	Diffusion	energy	5	-0.0036509763341118356	0.005728329942428812	4	0	1
+Student	512	8	small	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.011403885606511836	0.008266424239549142	5	0	0
+Student	512	8	small	secondary	Diffusion-clip	Flow	energy	5	-0.0018279579566090093	0.0020761021666141763	3	0	2
+Student	512	8	small	secondary	Diffusion-clip	Flow	structured_energy	5	-0.006149880104555659	0.005226854339925582	4	0	1
+Student	512	8	small	secondary	Diffusion-clip	GMM	energy	5	-0.0017523547606620297	0.0026665258380862643	4	0	1
+Student	512	8	small	secondary	Diffusion-clip	GMM	structured_energy	5	-0.003549916832876772	0.0035082342044629147	4	0	1
+Student	512	8	small	secondary	Diffusion-clip	KDE	energy	5	0.0006878924333441206	0.004494315233608786	3	0	2
+Student	512	8	small	secondary	Diffusion-clip	KDE	structured_energy	5	-0.00047784683489196267	0.004368581942593804	2	0	3
+Student	512	8	small	secondary	Diffusion-clip	VAE	energy	5	0.00026060226110697813	0.00317102185156677	4	0	1
+Student	512	8	small	secondary	Diffusion-clip	VAE	structured_energy	5	-0.021098907157019932	0.008003059380526173	5	0	0
+Student	512	8	large	primary	LGT	Diffusion-clip	energy	5	-0.0005212747434726614	0.004496723823340465	2	0	3
+Student	512	8	large	primary	LGT	Diffusion-clip	structured_energy	5	0.006700183846284962	0.00916544635477832	1	0	4
+Student	512	8	large	secondary	Diffusion-clip	Diffusion	energy	5	-0.0750564847507329	0.04452944442579167	5	0	0
+Student	512	8	large	secondary	Diffusion-clip	Diffusion	structured_energy	5	-0.15397750301475305	0.09267168901427145	5	0	0
+Student	512	8	large	secondary	Diffusion-clip	Flow	energy	5	-0.002350492011050429	0.0013136760516990328	5	0	0
+Student	512	8	large	secondary	Diffusion-clip	Flow	structured_energy	5	4.108516441980737e-06	0.006698467820065268	2	0	3
+Student	512	8	large	secondary	Diffusion-clip	GMM	energy	5	-0.0030581680776592545	0.0008611610334769174	5	0	0
+Student	512	8	large	secondary	Diffusion-clip	GMM	structured_energy	5	-0.003360066935651165	0.004754964140001339	4	0	1
+Student	512	8	large	secondary	Diffusion-clip	KDE	energy	5	-0.0006179208836531039	0.003402585648436825	4	0	1
+Student	512	8	large	secondary	Diffusion-clip	KDE	structured_energy	5	-0.0002879969376663556	0.004921983442184543	3	0	2
+Student	512	8	large	secondary	Diffusion-clip	VAE	energy	5	0.00011275830016684394	0.0015163410549400235	2	0	3
+Student	512	8	large	secondary	Diffusion-clip	VAE	structured_energy	5	-0.010344224388808554	0.010902079306437724	4	0	1
