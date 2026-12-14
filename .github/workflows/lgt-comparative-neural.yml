@@ -42,7 +42,8 @@ jobs:
           cache-dependency-path: |
             lgt-comparative-assessment/benchmark/requirements.txt
             lgt-comparative-assessment/benchmark/requirements-neural.txt
-      - run: python -m pip install -r ../benchmark/requirements.txt -r ../benchmark/requirements-neural.txt
+      - run: python -m pip install -r ../benchmark/requirements.txt
+      - run: python -m pip install -r ../benchmark/requirements-neural.txt
       - run: python -m unittest discover -s tests -v
       - name: Reproduce a ten-family smoke cell twice on this runner
         run: |
@@ -77,7 +78,8 @@ jobs:
           cache-dependency-path: |
             lgt-comparative-assessment/benchmark/requirements.txt
             lgt-comparative-assessment/benchmark/requirements-neural.txt
-      - run: python -m pip install -r ../benchmark/requirements.txt -r ../benchmark/requirements-neural.txt
+      - run: python -m pip install -r ../benchmark/requirements.txt
+      - run: python -m pip install -r ../benchmark/requirements-neural.txt
       - name: Run the frozen cell
         env:
           LAW: ${{ matrix.law }}
