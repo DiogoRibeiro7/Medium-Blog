@@ -45,6 +45,7 @@ jobs:
           python experiment.py > "$RUNNER_TEMP/output.txt"
           cat "$RUNNER_TEMP/output.txt"
           python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv
+          diff -u output.txt "$RUNNER_TEMP/output.txt"
           test -s figures/fidelity-utility.png
           test -s figures/nonlinear-joint.png
           test -s figures/constraints-privacy.png

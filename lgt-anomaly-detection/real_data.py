@@ -8,6 +8,15 @@ writes ``real-results.tsv`` and the real-data figures, for Medium in ``figures/`
 """
 from __future__ import annotations
 
+import os
+
+# One numerical environment on every x86-64 machine with AVX2, so that the tables reproduce exactly on Intel and AMD
+# runners alike: NumPy without its AVX-512 kernels, OpenBLAS on its Haswell kernels, PyTorch on AVX2, one thread.
+# It must be set before NumPy is imported.
+os.environ.update({'NPY_DISABLE_CPU_FEATURES': 'AVX512F AVX512CD AVX512_SKX AVX512_CLX AVX512_CNL AVX512_ICL AVX512_SPR',
+                   'OPENBLAS_CORETYPE': 'Haswell', 'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1',
+                   'MKL_NUM_THREADS': '1', 'MKL_CBWR': 'AVX2', 'ATEN_CPU_CAPABILITY': 'avx2'})
+
 import csv
 import hashlib
 import json

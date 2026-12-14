@@ -10,7 +10,13 @@ from pathlib import Path
 IDENTIFIERS = {'process', 'seed', 'model', 'selected'}
 
 
-def verify(expected: Path, actual: Path, tolerance: float = 5e-6) -> int:
+# The v1 table was produced with NumPy's AVX-512 kernels and OpenBLAS's SkylakeX kernels. On a runner without
+# AVX-512 the same code drifts by up to 2.1e-5 (December 2026), with an identical printed summary, which the
+# workflow also compares exactly. The tolerance covers that drift with a margin.
+TOLERANCE = 5e-5
+
+
+def verify(expected: Path, actual: Path, tolerance: float = TOLERANCE) -> int:
     """Require matching schema, identities, discrete choices and close numeric values."""
     with expected.open(newline='', encoding='utf-8') as f, actual.open(newline='', encoding='utf-8') as g:
         er, ar = csv.DictReader(f), csv.DictReader(g)
