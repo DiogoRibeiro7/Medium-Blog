@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset": "rdatasets-quakes",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "994cf494948c43de7f52349dad2be0efa5919b89",
+  "record": "external/rdatasets-quakes/metadata.yaml",
+  "folder": "lgt-foundations",
+  "target": "lgt-foundations/.cache/rdatasets",
+  "retrieved": "2026-12-14",
+  "note": "Fiji earthquakes (Harvard PRIM-H project) from the R datasets package, Rdatasets CSV at commit 1dcc2bf5f955cc1224a3e1307256e1fe86b68dae. GPL via R. The registry record was added on branch source/lgt-real-data-2 at this commit.",
+  "files": [
+    {
+      "path": "csv/datasets/quakes.csv",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/quakes.csv",
+      "bytes": 27956,
+      "sha256": "d674b6fb1a18dd004d44a987713f8d44b1ebe0a206f18a5f505e169c7f683926"
+    }
+  ]
+}

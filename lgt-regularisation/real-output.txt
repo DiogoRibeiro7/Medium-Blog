@@ -1,0 +1,81 @@
+California housing: 20433 block groups after removing incomplete rows; features longitude, latitude, log median income, housing median age, log rooms per household, log bedrooms per household, log population, log persons per household
+California housing d=2 n=128 seed=11: 40 rows
+California housing d=2 n=128 seed=23: 40 rows
+California housing d=2 n=128 seed=37: 40 rows
+California housing d=2 n=128 seed=51: 40 rows
+California housing d=2 n=128 seed=79: 40 rows
+California housing d=2 n=512 seed=11: 40 rows
+California housing d=2 n=512 seed=23: 40 rows
+California housing d=2 n=512 seed=37: 40 rows
+California housing d=2 n=512 seed=51: 40 rows
+California housing d=2 n=512 seed=79: 40 rows
+California housing d=8 n=128 seed=11: 40 rows
+California housing d=8 n=128 seed=23: 40 rows
+California housing d=8 n=128 seed=37: 40 rows
+California housing d=8 n=128 seed=51: 40 rows
+California housing d=8 n=128 seed=79: 40 rows
+California housing d=8 n=512 seed=11: 40 rows
+California housing d=8 n=512 seed=23: 40 rows
+California housing d=8 n=512 seed=37: 40 rows
+California housing d=8 n=512 seed=51: 40 rows
+California housing d=8 n=512 seed=79: 40 rows
+
+California housing, d=2, n=128: five-seed means
+model/policy           test_energy train_energy matched_test_energy         gap  mode_error       close       exact     mia_auc
+Gaussian/fixed            0.081372    0.079682    0.081573    0.001892    0.093750    0.003125    0.000000    0.495911
+KDE/fixed                 0.007648    0.004539    0.018547    0.014008    0.023438    0.022656    0.000000    0.559460
+Bootstrap/fixed           0.009723    0.003858    0.022739    0.018881    0.037500    1.000000    1.000000    0.936334
+Oracle/fixed              0.003444    0.008337    0.010940    0.002603    0.014844    0.076563    0.006250    0.515985
+Mean-only/early           0.017541    0.012671    0.022245    0.009574    0.043750    0.018750    0.000000    0.519751
+Mean-only/terminal        0.017541    0.012671    0.022245    0.009574    0.043750    0.018750    0.000000    0.519751
+LGT/early                 0.015183    0.010495    0.018431    0.007937    0.039844    0.025781    0.000000    0.558313
+LGT/terminal              0.015409    0.010028    0.019102    0.009074    0.041406    0.027344    0.000000    0.561865
+  terminal ridge (1e-05, 0.01): 0.01752/0.01028/0.54630 vs 0.01763/0.01020/0.53763 (test/gap/AUC)
+  terminal rank (12, 32): 0.01861/0.01049/0.54116 vs 0.01654/0.01000/0.54276 (test/gap/AUC)
+  terminal width (0.35, 1.0): 0.01968/0.00837/0.57486 vs 0.01547/0.01212/0.50907 (test/gap/AUC)
+  selected LGT early attempts: 16, 16, 4, 16, 16
+
+California housing, d=2, n=512: five-seed means
+model/policy           test_energy train_energy matched_test_energy         gap  mode_error       close       exact     mia_auc
+Gaussian/fixed            0.072384    0.066481    0.072384    0.005903    0.039844    0.010937    0.000000    0.504312
+KDE/fixed                 0.008966    0.006043    0.008966    0.002923    0.030469    0.026562    0.000000    0.503112
+Bootstrap/fixed           0.008162    0.004735    0.008162    0.003428    0.039062    1.000000    1.000000    0.689194
+Oracle/fixed              0.005287    0.004396    0.005287    0.000890    0.025781    0.039844    0.028125    0.492980
+Mean-only/early           0.019580    0.012333    0.019580    0.007247    0.042188    0.032031    0.000000    0.496709
+Mean-only/terminal        0.019580    0.012333    0.019580    0.007247    0.042188    0.032031    0.000000    0.496709
+LGT/early                 0.017903    0.010479    0.017903    0.007424    0.056250    0.054688    0.000000    0.504755
+LGT/terminal              0.017903    0.010479    0.017903    0.007424    0.056250    0.054688    0.000000    0.504755
+  terminal ridge (1e-05, 0.01): 0.01769/0.00701/0.49779 vs 0.01809/0.00708/0.50106 (test/gap/AUC)
+  terminal rank (12, 32): 0.01779/0.00682/0.49818 vs 0.01798/0.00727/0.50068 (test/gap/AUC)
+  terminal width (0.35, 1.0): 0.01641/0.00654/0.50077 vs 0.01937/0.00755/0.49809 (test/gap/AUC)
+  selected LGT early attempts: 16, 16, 16, 16, 16
+
+California housing, d=8, n=128: five-seed means
+model/policy           test_energy train_energy matched_test_energy         gap  mode_error       close       exact     mia_auc
+Gaussian/fixed            0.024726    0.017715    0.034042    0.016327    0.082422    0.004687    0.000000    0.507300
+KDE/fixed                 0.016606    0.005826    0.028286    0.022460    0.027734    0.630469    0.000000    0.898584
+Bootstrap/fixed           0.023191    0.004186    0.034071    0.029885    0.025391    1.000000    1.000000    0.932043
+Oracle/fixed              0.007018    0.014415    0.016172    0.001757    0.031641    0.057031    0.000000    0.501233
+Mean-only/early           0.022105    0.014671    0.032029    0.017359    0.069922    0.010156    0.000000    0.518274
+Mean-only/terminal        0.022516    0.014086    0.032434    0.018348    0.067578    0.012500    0.000000    0.520154
+LGT/early                 0.020096    0.012422    0.030695    0.018273    0.051172    0.080469    0.000000    0.608472
+LGT/terminal              0.020121    0.011729    0.031056    0.019327    0.046484    0.088281    0.000000    0.619055
+  terminal ridge (1e-05, 0.01): 0.02140/0.02050/0.63868 vs 0.02109/0.02036/0.58104 (test/gap/AUC)
+  terminal rank (12, 32): 0.02137/0.02047/0.57763 vs 0.02113/0.02039/0.64209 (test/gap/AUC)
+  terminal width (0.35, 1.0): 0.02117/0.02134/0.65403 vs 0.02133/0.01952/0.56570 (test/gap/AUC)
+  selected LGT early attempts: 4, 16, 16, 8, 16
+
+California housing, d=8, n=512: five-seed means
+model/policy           test_energy train_energy matched_test_energy         gap  mode_error       close       exact     mia_auc
+Gaussian/fixed            0.015890    0.013332    0.015890    0.002558    0.074219    0.003906    0.000000    0.518945
+KDE/fixed                 0.009998    0.005816    0.009998    0.004182    0.034375    0.547656    0.000000    0.679561
+Bootstrap/fixed           0.010548    0.005690    0.010548    0.004858    0.030469    1.000000    1.000000    0.694427
+Oracle/fixed              0.009435    0.010796    0.009435   -0.001360    0.037500    0.058594    0.000000    0.511283
+Mean-only/early           0.015366    0.012301    0.015366    0.003065    0.069531    0.006250    0.000000    0.518798
+Mean-only/terminal        0.015188    0.011963    0.015188    0.003225    0.069531    0.006250    0.000000    0.520190
+LGT/early                 0.013641    0.010489    0.013641    0.003152    0.056250    0.018750    0.000000    0.527066
+LGT/terminal              0.013771    0.010026    0.013771    0.003745    0.053906    0.028125    0.000000    0.531381
+  terminal ridge (1e-05, 0.01): 0.01580/0.00418/0.54178 vs 0.01550/0.00410/0.52876 (test/gap/AUC)
+  terminal rank (12, 32): 0.01553/0.00414/0.52880 vs 0.01577/0.00414/0.54173 (test/gap/AUC)
+  terminal width (0.35, 1.0): 0.01349/0.00388/0.54478 vs 0.01781/0.00440/0.52575 (test/gap/AUC)
+  selected LGT early attempts: 8, 8, 8, 0, 16

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "dataset": "force-2020-well-logs-test-wells",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "994cf494948c43de7f52349dad2be0efa5919b89",
+  "record": "external/force-2020-well-logs-test-wells/metadata.yaml",
+  "folder": "lgt-pde-solutions",
+  "target": "lgt-pde-solutions/.cache/force-2020",
+  "retrieved": "2026-12-14",
+  "note": "FORCE 2020 well logs, leaderboard and hidden test wells (Bormann et al. 2020, doi:10.5281/zenodo.4351156), competition repository at commit c8d01ee92c1c8e1ecba36f96cca6ea7b689338a1. Original logs under NLOD 2.0. The registry record was added on branch source/lgt-real-data-2 at this commit.",
+  "files": [
+    {
+      "path": "lithology_competition/data/leaderboard_test_features.csv",
+      "url": "https://raw.githubusercontent.com/bolgebrygg/Force-2020-Machine-Learning-competition/c8d01ee92c1c8e1ecba36f96cca6ea7b689338a1/lithology_competition/data/leaderboard_test_features.csv",
+      "bytes": 31688732,
+      "sha256": "4688d93728feab7e86855b9315ddfc8b498387927954235f7dbbfa2216550781"
+    },
+    {
+      "path": "lithology_competition/data/hidden_test.csv",
+      "url": "https://raw.githubusercontent.com/bolgebrygg/Force-2020-Machine-Learning-competition/c8d01ee92c1c8e1ecba36f96cca6ea7b689338a1/lithology_competition/data/hidden_test.csv",
+      "bytes": 30292497,
+      "sha256": "c75e817bfefcabd2bacdefd9e1c74dbd829d24543646bf0b85ef8fbf5c06f069"
+    }
+  ]
+}

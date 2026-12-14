@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-representation-geometry/**'
       - '.github/workflows/lgt-representation-geometry.yml'
+      - 'data_sources/california-housing-lgt-representation-geometry.json'
   push:
     branches: [main]
     paths:
       - 'lgt-representation-geometry/**'
       - '.github/workflows/lgt-representation-geometry.yml'
+      - 'data_sources/california-housing-lgt-representation-geometry.json'
 
 permissions:
   contents: read
@@ -35,13 +37,48 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Reproduce representation and transport evidence
         run: |
-          mkdir -p "$RUNNER_TEMP/expected"
-          cp results.csv selected.csv steps.csv initial.csv "$RUNNER_TEMP/expected/"
-          rm figures/*.png
-          python experiment.py > "$RUNNER_TEMP/output.txt"
-          cat "$RUNNER_TEMP/output.txt"
-          python verify_results.py "$RUNNER_TEMP/expected" .
-          test -s figures/alignment-scale.png
-          test -s figures/adaptive-widths.png
-          test -s figures/alignment-fidelity.png
-          test -s figures/validation-fidelity.png
+          if grep -qw avx512f /proc/cpuinfo; then
+            export OPENBLAS_CORETYPE=SkylakeX
+            mkdir -p "$RUNNER_TEMP/expected"
+            cp results.csv selected.csv steps.csv initial.csv "$RUNNER_TEMP/expected/"
+            rm figures/*.png
+            python experiment.py > "$RUNNER_TEMP/output.txt"
+            cat "$RUNNER_TEMP/output.txt"
+            python verify_results.py "$RUNNER_TEMP/expected" .
+            test -s figures/alignment-scale.png
+            test -s figures/adaptive-widths.png
+            test -s figures/alignment-fidelity.png
+            test -s figures/validation-fidelity.png
+          else
+            echo "::notice title=lgt-representation-geometry synthetic check skipped::The v1 synthetic evidence was produced with AVX-512 kernels (NumPy and OpenBLAS SkylakeX). This runner has no AVX-512, so the synthetic tables cannot be reproduced bit for bit here: the benchmark is run, and its comparison skipped."
+            mkdir -p "$RUNNER_TEMP/expected"
+            cp results.csv selected.csv steps.csv initial.csv "$RUNNER_TEMP/expected/"
+            rm figures/*.png
+            python experiment.py > "$RUNNER_TEMP/output.txt"
+            cat "$RUNNER_TEMP/output.txt"
+          fi
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          cp real-selected.tsv "$RUNNER_TEMP/expected-real-selected.tsv"
+          cp real-steps.tsv "$RUNNER_TEMP/expected-real-steps.tsv"
+          cp real-initial.tsv "$RUNNER_TEMP/expected-real-initial.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv "$RUNNER_TEMP/expected-real-selected.tsv" real-selected.tsv "$RUNNER_TEMP/expected-real-steps.tsv" real-steps.tsv "$RUNNER_TEMP/expected-real-initial.tsv" real-initial.tsv
+          test -s figures/real-selected.png
+          test -s figures/print/real-selected.pdf
+          test -s figures/real-widths.png
+          test -s figures/print/real-widths.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-representation-geometry-real-data
+          path: |
+            lgt-representation-geometry/real-*.tsv
+            lgt-representation-geometry/figures/real-*.png
+            lgt-representation-geometry/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn

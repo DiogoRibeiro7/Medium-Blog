@@ -1,0 +1,29 @@
+4021 windows of 64 samples from 20 wells; projection explains 0.616 of the within-window variance of ln conductivity (median window 0.525)
+theta means -0.656, -0.001, -0.001, 0.003; sds 1.178, 0.215, 0.160, 0.132
+Real material seed 11: GMM=4; GP=2; mean/LGT=25/23
+Real material seed 23: GMM=8; GP=2; mean/LGT=25/25
+Real material seed 37: GMM=8; GP=4; mean/LGT=25/25
+Real material seed 51: GMM=8; GP=2; mean/LGT=25/25
+Real material seed 79: GMM=8; GP=4; mean/LGT=25/25
+
+Real material: five-split means
+model               joint_energy   field_energy         qoi_w1 qoi_mass_error      qoi_width    relative_l2       residual   flux_balance   work_balance       boundary
+Gaussian-POD             0.20718       0.416636        4.53661          0.079        18.7619        80.0258        102.726         79.358        102.081              0
+GMM-POD                0.0123496     0.00450806       0.489466        0.06075        2.78379        1.03536        1.67878         1.0766        3.01084              0
+Mean-only-POD          0.0298768        0.11784        2.39757          0.078        13.7969        42.1235        53.9463        41.7159        72.1429              0
+LGT-POD                0.0191798      0.0514598        1.80939        0.07775        12.3467         35.663        46.0787        35.3037        80.0864              0
+GMM-GP                 0.0117765     0.00171987       0.371491        0.03975        1.65965       0.250057       0.573423       0.259626       0.285722              0
+GMM-solve              0.0119813      0.0015344       0.412749         0.0205        1.34022              0    4.33459e-14    4.14142e-15    3.48324e-16              0
+LGT-Galerkin           0.0152394     0.00451158       0.708112         0.0305       0.752931     0.00541923       0.195796      0.0106202     0.00320075              0
+LGT-solve              0.0152392     0.00451038       0.708101         0.0305       0.753122              0    4.25725e-14    4.10533e-15    3.49261e-16              0
+Oracle-POD             0.0067187     0.00109195       0.188232        0.01625        0.87516     0.00400163       0.232907      0.0112939     0.00203934              0
+Oracle-solve           0.0067187     0.00109142       0.188202          0.016       0.874778              0    4.25429e-14    3.99754e-15    3.41919e-16              0
+  LGT-POD vs Mean-only-POD, joint_energy: lower/tied/higher in 5/0/0 splits
+  LGT-POD vs Mean-only-POD, relative_l2: lower/tied/higher in 5/0/0 splits
+  LGT-POD vs Mean-only-POD, residual: lower/tied/higher in 5/0/0 splits
+  LGT-POD vs GMM-POD, joint_energy: lower/tied/higher in 0/0/5 splits
+  LGT-POD vs GMM-POD, relative_l2: lower/tied/higher in 0/0/5 splits
+  LGT-POD vs GMM-POD, residual: lower/tied/higher in 0/0/5 splits
+  LGT-POD vs Gaussian-POD, joint_energy: lower/tied/higher in 5/0/0 splits
+  LGT-POD vs Gaussian-POD, relative_l2: lower/tied/higher in 5/0/0 splits
+  LGT-POD vs Gaussian-POD, residual: lower/tied/higher in 5/0/0 splits

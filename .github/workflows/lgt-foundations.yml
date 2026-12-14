@@ -5,11 +5,15 @@ on:
     paths:
       - 'lgt-foundations/**'
       - '.github/workflows/lgt-foundations.yml'
+      - 'data_sources/rdatasets-faithful-lgt-foundations.json'
+      - 'data_sources/rdatasets-quakes-lgt-foundations.json'
   push:
     branches: [main]
     paths:
       - 'lgt-foundations/**'
       - '.github/workflows/lgt-foundations.yml'
+      - 'data_sources/rdatasets-faithful-lgt-foundations.json'
+      - 'data_sources/rdatasets-quakes-lgt-foundations.json'
 
 permissions:
   contents: read
@@ -40,4 +44,26 @@ jobs:
       - name: Regenerate and verify figures
         run: |
           python figures_geometry.py
-          python -c "from pathlib import Path; from matplotlib.image import imread; paths = list(Path('figures').glob('*.png')); assert len(paths) == 4; assert all(imread(p).size > 0 for p in paths)"
+          python -c "from pathlib import Path; from matplotlib.image import imread; paths = [p for p in Path('figures').glob('*.png') if not p.name.startswith('real-')]; assert len(paths) == 4; assert all(imread(p).size > 0 for p in paths)"
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv
+          test -s figures/real-scatter.png
+          test -s figures/print/real-scatter.pdf
+          test -s figures/real-energy.png
+          test -s figures/print/real-energy.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-foundations-real-data
+          path: |
+            lgt-foundations/real-*.tsv
+            lgt-foundations/figures/real-*.png
+            lgt-foundations/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn
