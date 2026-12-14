@@ -171,7 +171,7 @@ INK, MUTED, GRID = '#191919', '#666666', '#e4e4e4'
 HIGHLIGHT = {'Conditional LGT': '#257de0', 'Mean-only': '#f47230'}
 SHORT = {'Unconditional Gaussian': 'Uncond.', 'VAR-residual': 'VAR', 'Conditional GMM': 'Cond. GMM', 'Local resampling': 'Local resamp.',
          'Local Gaussian': 'Local Gauss', 'Mean-only': 'Mean-only', 'Conditional LGT': 'Cond. LGT', 'Hour-matched resampling': 'Hour-matched*'}
-CREDIT = ('Data: Energy-Charts (Fraunhofer ISE), hourly load (UTC), trained 2016-2018, tested April-December 2019. *Uses the clock.\n'
+CREDIT = ('Data: Energy-Charts (Fraunhofer ISE), hourly load (UTC), trained 2016-2018, tested April-December 2019.\n'
           'Code: Medium-Blog/lgt-conditional-forecasting/real_data.py. Figure: Diogo Ribeiro.')
 
 
@@ -181,7 +181,7 @@ def style(medium: bool) -> dict[str, object]:
             'axes.spines.right': False, 'axes.linewidth': .8 if medium else .6, 'legend.frameon': False}
 
 
-def two_media(name: str, draw: Callable[[bool], plt.Figure], title: str, subtitle: str) -> None:
+def two_media(name: str, draw: Callable[[bool], plt.Figure], title: str, subtitle: str, note: str = '') -> None:
     """Medium PNG with title, subtitle and credit; print PDF, 4.6 inches wide, without them."""
     for medium in (True, False):
         with plt.rc_context(style(medium)):
@@ -190,7 +190,7 @@ def two_media(name: str, draw: Callable[[bool], plt.Figure], title: str, subtitl
                 h = fig.get_figheight()
                 fig.text(.01, 1+.42/h, title, ha='left', va='bottom', fontsize=12, fontweight='bold', color=INK)
                 fig.text(.01, 1+.12/h, subtitle, ha='left', va='bottom', fontsize=9, color=MUTED)
-                fig.text(.01, -.08/h, CREDIT, ha='left', va='top', fontsize=7, color=MUTED)
+                fig.text(.01, -.08/h, note + CREDIT, ha='left', va='top', fontsize=7, color=MUTED)
                 fig.savefig(HERE/'figures'/f'{name}.png', dpi=200, bbox_inches='tight')
             else:
                 (HERE/'figures'/'print').mkdir(parents=True, exist_ok=True)
@@ -217,7 +217,8 @@ def figures(rows: list[dict[str, str | int | float]], examples: dict[str, dict[s
                 ax.grid(axis='y', color=GRID, linewidth=.6)
         return fig
     two_media('real-scores', scores, 'Four-hour bivariate load forecasts from the current hour: scores by test month',
-              'Dots: the nine test months. Bars: their mean. Energy score and CRPS: lower is better. Dashed: nominal 80% coverage.')
+              'Dots: the nine test months. Bars: their mean. Energy score and CRPS: lower is better. Dashed: nominal 80% coverage.',
+              note='*Hour-matched resampling uses the clock instead of the current load, as a reference.\n')
 
     def fan(medium: bool) -> plt.Figure:
         names = ('Local resampling', 'Local Gaussian', 'Conditional LGT', 'VAR-residual')
