@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-regularisation/**'
       - '.github/workflows/lgt-regularisation.yml'
+      - 'data_sources/california-housing-lgt-regularisation.json'
   push:
     branches: [main]
     paths:
       - 'lgt-regularisation/**'
       - '.github/workflows/lgt-regularisation.yml'
+      - 'data_sources/california-housing-lgt-regularisation.json'
 
 permissions:
   contents: read
@@ -45,3 +47,27 @@ jobs:
           test -s figures/fidelity-disclosure.png
           test -s figures/validation-selection.png
           test -s figures/factorial-effects.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          cp real-selected.tsv "$RUNNER_TEMP/expected-real-selected.tsv"
+          cp real-effects.tsv "$RUNNER_TEMP/expected-real-effects.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv "$RUNNER_TEMP/expected-real-selected.tsv" real-selected.tsv "$RUNNER_TEMP/expected-real-effects.tsv" real-effects.tsv
+          test -s figures/real-policies.png
+          test -s figures/print/real-policies.pdf
+          test -s figures/real-fit-vs-test.png
+          test -s figures/print/real-fit-vs-test.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-regularisation-real-data
+          path: |
+            lgt-regularisation/real-*.tsv
+            lgt-regularisation/figures/real-*.png
+            lgt-regularisation/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn

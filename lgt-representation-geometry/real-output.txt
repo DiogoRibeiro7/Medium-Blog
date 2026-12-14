@@ -1,0 +1,73 @@
+California housing: 20433 block groups after removing incomplete rows; features longitude, latitude, log median income, housing median age, log rooms per household, log bedrooms per household, log population, log persons per household
+California housing d=2 seed=11: 34 rows, 120 attempted steps
+California housing d=2 seed=23: 34 rows, 120 attempted steps
+California housing d=2 seed=37: 34 rows, 120 attempted steps
+California housing d=2 seed=51: 34 rows, 120 attempted steps
+California housing d=2 seed=79: 34 rows, 120 attempted steps
+California housing d=8 seed=11: 34 rows, 120 attempted steps
+California housing d=8 seed=23: 34 rows, 120 attempted steps
+California housing d=8 seed=37: 34 rows, 120 attempted steps
+California housing d=8 seed=51: 34 rows, 120 attempted steps
+California housing d=8 seed=79: 34 rows, 120 attempted steps
+
+California housing d=2: terminal geometry and fidelity
+method                       test_energy structured_energy        mode_error             close        mean_ratio      mean_desired    mean_projected     mean_disc_auc        mean_width
+Gaussian                       0.0721747         0.0721747           0.05625          0.003125                 0                 0                 0                 0                 0
+GMM                            0.0159844         0.0159844         0.0539063         0.0171875                 0                 0                 0                 0                 0
+KDE                           0.00933809        0.00933809         0.0289063         0.0257812                 0                 0                 0                 0                 0
+Oracle                        0.00398267        0.00398267          0.021875         0.0523438                 0                 0                 0                 0                 0
+Fixed 0.2                       0.040621          0.040621          0.084375          0.028125         0.0940602          0.108613         0.0124069          0.867593               0.2
+Fixed 0.5                     0.00773577        0.00773577         0.0359375         0.0414062          0.173428          0.035918        0.00998885          0.950347               0.5
+Fixed 1                       0.00893046        0.00893046         0.0382813         0.0203125          0.240687        0.00903501        0.00384226          0.941319                 1
+Fixed 2                        0.0179526         0.0179526         0.0289063         0.0046875          0.197944        0.00170914       0.000767142          0.777083                 2
+Fixed 4                        0.0342743         0.0342743         0.0382813        0.00546875          0.178975       0.000224412       8.15256e-05          0.647222                 4
+Annealed LGT                  0.00801578        0.00801578         0.0398437         0.0414062          0.309547         0.0144093         0.0055131          0.919907          0.566667
+Annealed mean-only             0.0131594         0.0131594         0.0359375           0.01875          0.152243         0.0169038        0.00268315          0.919907          0.566667
+Ratio                         0.00883895        0.00883895         0.0335937         0.0234375           0.51414         0.0131028         0.0053858          0.776244              2.42
+Guarded ratio                   0.007827          0.007827         0.0359375         0.0351562          0.301519         0.0406135         0.0125822          0.913166              0.48
+Projected power               0.00827455        0.00827455         0.0359375          0.040625          0.295663         0.0445648          0.013302          0.906887              0.46
+  validation-selected: method, mean test/structured/sign error, chosen attempts (five seeds)
+  Fixed best             0.00825607/0.00825607/0.0382813; 12,8,12,12,8
+  Annealed LGT           0.00755448/0.00755448/0.040625; 8,8,12,12,12
+  Annealed mean-only     0.0131594/0.0131594/0.0359375; 12,12,12,12,12
+  Ratio                  0.0089207/0.0089207/0.0335937; 12,12,12,8,12
+  Guarded ratio          0.007827/0.007827/0.0359375; 12,12,12,12,12
+  Projected power        0.00863008/0.00863008/0.0382813; 12,4,12,12,8
+  initial width candidates: width, ratio / desired / projected / discrimination AUC
+  0.2: 0.242596 / 0.223663 / 0.0540085 / 0.867708
+  0.5: 0.342745 / 0.188587 / 0.0641091 / 0.948264
+  1: 0.46798 / 0.0688278 / 0.0321713 / 0.939931
+  2: 0.561152 / 0.0125495 / 0.00706208 / 0.777083
+  4: 0.576486 / 0.00120263 / 0.000730221 / 0.647222
+
+California housing d=8: terminal geometry and fidelity
+method                       test_energy structured_energy        mode_error             close        mean_ratio      mean_desired    mean_projected     mean_disc_auc        mean_width
+Gaussian                       0.0190908         0.0736142            0.0625        0.00546875                 0                 0                 0                 0                 0
+GMM                            0.0172278          0.037603         0.0414062             0.025                 0                 0                 0                 0                 0
+KDE                            0.0128469         0.0151726         0.0453125           0.83125                 0                 0                 0                 0                 0
+Oracle                        0.00861483        0.00855188            0.0375         0.0523438                 0                 0                 0                 0                 0
+Fixed 0.2                      0.0173488         0.0620313         0.0492187            0.0875          0.151265         0.0127638        0.00193108          0.472714               0.2
+Fixed 0.5                      0.0173766         0.0390128         0.0515625         0.0335937          0.190453          0.013545        0.00284251            0.5364               0.5
+Fixed 1                        0.0220887         0.0509703         0.0617188         0.0203125          0.201616        0.00518442         0.0014064          0.535243                 1
+Fixed 2                        0.0229213          0.070326         0.0578125          0.009375          0.193751        0.00126185       0.000377835          0.527865                 2
+Fixed 4                        0.0226939         0.0791328         0.0578125         0.0046875          0.137313       0.000184082       5.04044e-05          0.533247                 4
+Annealed LGT                     0.01977          0.046825         0.0570312         0.0476562          0.216122         0.0094649        0.00223432          0.514439          0.566667
+Annealed mean-only             0.0221807         0.0830011          0.059375        0.00546875           0.11666        0.00202883       0.000249687          0.514439          0.566667
+Ratio                          0.0217434         0.0573977           0.05625         0.0148437          0.368155        0.00358835        0.00111202          0.533796           2.59167
+Guarded ratio                  0.0196602         0.0442404         0.0617188         0.0398437          0.218576         0.0108244        0.00255475          0.522309          0.573333
+Projected power                0.0183232         0.0443332         0.0507812            0.0625           0.20812         0.0139419        0.00307051           0.50515              0.43
+  validation-selected: method, mean test/structured/sign error, chosen attempts (five seeds)
+  Fixed best             0.0148478/0.0436175/0.0359375; 4,12,4,8,12
+  Annealed LGT           0.0166506/0.0517657/0.0429688; 0,0,12,12,12
+  Annealed mean-only     0.0178959/0.0748483/0.0515625; 0,0,0,12,12
+  Ratio                  0.0178358/0.0628918/0.05; 0,0,12,4,4
+  Guarded ratio          0.0168059/0.0555535/0.040625; 0,0,4,8,8
+  Projected power        0.0171158/0.0551717/0.0476562; 0,4,4,12,8
+  initial width candidates: width, ratio / desired / projected / discrimination AUC
+  0.2: 0.134997 / 0.0129237 / 0.00176038 / 0.473611
+  0.5: 0.234982 / 0.0401306 / 0.00958622 / 0.516667
+  1: 0.364992 / 0.0219634 / 0.00806517 / 0.526736
+  2: 0.468778 / 0.00566289 / 0.00267178 / 0.526389
+  4: 0.624826 / 0.00072813 / 0.000462177 / 0.535069
+
+Attempt rows=1200; rejected updates=0; backtracks=0

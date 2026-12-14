@@ -1,0 +1,38 @@
+Old Faithful: 272 rows
+  seed 11: train 108; mean-only/LGT steps 31/11; GMM 8; KDE 0.1
+  seed 23: train 108; mean-only/LGT steps 23/3; GMM 2; KDE 0.2
+  seed 37: train 108; mean-only/LGT steps 36/2; GMM 4; KDE 0.1
+  seed 51: train 108; mean-only/LGT steps 20/4; GMM 8; KDE 0.1
+  seed 79: train 108; mean-only/LGT steps 24/5; GMM 2; KDE 0.1
+Fiji quakes: 1000 rows
+  seed 11: train 400; mean-only/LGT steps 36/34; GMM 8; KDE 0.1
+  seed 23: train 400; mean-only/LGT steps 36/36; GMM 8; KDE 0.1
+  seed 37: train 400; mean-only/LGT steps 36/34; GMM 8; KDE 0.1
+  seed 51: train 400; mean-only/LGT steps 31/31; GMM 8; KDE 0.1
+  seed 79: train 400; mean-only/LGT steps 36/36; GMM 4; KDE 0.1
+
+Old Faithful: means over five splits (energy, close share)
+  Gaussian   energy 0.1092  close 0.013  selected fixed,fixed,fixed,fixed,fixed
+  Mean-only  energy 0.0398  close 0.026  selected 31,23,36,20,24
+  LGT        energy 0.0351  close 0.026  selected 11,3,2,4,5
+  GMM        energy 0.0421  close 0.023  selected 8,2,4,8,2
+  KDE        energy 0.0475  close 0.035  selected 0.1,0.2,0.1,0.1,0.1
+  Resample   energy 0.0495  close 0.800  selected fixed,fixed,fixed,fixed,fixed
+  Held-out   energy 0.0298  close 0.064  selected reference,reference,reference,reference,reference
+  LGT vs Mean-only, energy: lower/tied/higher in 3/0/2 splits
+  LGT vs Gaussian, energy: lower/tied/higher in 5/0/0 splits
+  LGT vs GMM, energy: lower/tied/higher in 3/0/2 splits
+  LGT vs KDE, energy: lower/tied/higher in 3/0/2 splits
+
+Fiji quakes: means over five splits (energy, close share)
+  Gaussian   energy 0.0731  close 0.002  selected fixed,fixed,fixed,fixed,fixed
+  Mean-only  energy 0.0176  close 0.008  selected 36,36,36,31,36
+  LGT        energy 0.0149  close 0.025  selected 34,36,34,31,36
+  GMM        energy 0.0148  close 0.020  selected 8,8,8,8,4
+  KDE        energy 0.0135  close 0.016  selected 0.1,0.1,0.1,0.1,0.1
+  Resample   energy 0.0198  close 1.000  selected fixed,fixed,fixed,fixed,fixed
+  Held-out   energy 0.0205  close 0.046  selected reference,reference,reference,reference,reference
+  LGT vs Mean-only, energy: lower/tied/higher in 3/0/2 splits
+  LGT vs Gaussian, energy: lower/tied/higher in 5/0/0 splits
+  LGT vs GMM, energy: lower/tied/higher in 3/0/2 splits
+  LGT vs KDE, energy: lower/tied/higher in 3/0/2 splits

@@ -6,7 +6,7 @@ Public research companion for Part 10 of *Generative Modelling Beyond Neural Net
 
 How do covariance ridge, landmark rank, kernel bandwidth and stopping budget interact with training size and dimension? Does improving the discrepancy to the training observations necessarily improve independent fidelity? Does validation-selected fidelity prevent a distance-based membership attack from discriminating between training members and independent candidates?
 
-This is a fixed exploratory factorial study of two known iid synthetic distributions, not a preregistered experiment or a differential privacy analysis. No external data or credentials are required.
+This is a fixed exploratory factorial study of two known iid synthetic distributions, not a preregistered experiment or a differential privacy analysis. The synthetic study needs no external data or credentials. The real-data validation below downloads one pinned public table.
 
 ## Distribution and replication design
 
@@ -68,7 +68,28 @@ Validation selects zero LGT steps in 12 of 20 Gaussian-control groups, and in on
 
 ## Limitations
 
-Two known distributions, two sample sizes, two dimensions, two levels per transport factor, five seeds, one fixed release size, one distance attack, and a small set of baselines. No causal explanation of the high-dimensional results, asymptotic generalisation theorem, worst-case membership risk, exact-copy avoidance guarantee, privacy budget, runtime comparison or real-data conclusion. No formal significance or uncertainty intervals for effects. The normal control and mixture have different geometry, and the eight-dimensional case appends nuisance coordinates rather than introducing a new high-dimensional dependence structure. Sample size also changes the attack candidate count and the bootstrap inclusion probability. Broader factorial grids, larger sample sizes, correlated nuisance variables, adaptive bandwidth schedules, full-kernel and alternative-source comparisons, and stronger privacy assessments remain follow-up work. Part 11 will examine representation geometry and lifting-ratio hypotheses separately; no lifting ratio is measured here.
+Two known distributions, two sample sizes, two dimensions, two levels per transport factor, five seeds, one fixed release size, one distance attack, and a small set of baselines. No causal explanation of the high-dimensional results, asymptotic generalisation theorem, worst-case membership risk, exact-copy avoidance guarantee, privacy budget, runtime comparison or real-data conclusion from the synthetic study (the real-data validation below adds one real table). No formal significance or uncertainty intervals for effects. The normal control and mixture have different geometry, and the eight-dimensional case appends nuisance coordinates rather than introducing a new high-dimensional dependence structure. Sample size also changes the attack candidate count and the bootstrap inclusion probability. Broader factorial grids, larger sample sizes, correlated nuisance variables, adaptive bandwidth schedules, full-kernel and alternative-source comparisons, and stronger privacy assessments remain follow-up work. Part 11 will examine representation geometry and lifting-ratio hypotheses separately; no lifting ratio is measured here.
+
+## Real-data validation
+
+Added in December 2026. The synthetic study above and its results are unchanged. The design was frozen in [REAL_DATA_DESIGN.md](REAL_DATA_DESIGN.md) at commit [49ac2ae](https://github.com/DiogoRibeiro7/Medium-Blog/blob/49ac2ae8b1b8bc18a0698b4b22363bea2eea2dde/lgt-regularisation/REAL_DATA_DESIGN.md), before any generator was fitted to the data.
+
+**Data.** The 1990 California housing block groups (Pace and Barry 1997), in the copy of Géron's `handson-ml2` repository at commit `7b7e23e7267356f8355580877eff98c43cda1bd0`, pinned in [data_sources/california-housing-lgt-regularisation.json](../data_sources/california-housing-lgt-regularisation.json) and registered in the [data registry](https://github.com/DiogoRibeiro7/data) as `external/california-housing-handson-ml2`. Dimension 2 is longitude and latitude, dimension 8 adds log median income, housing median age, log rooms, log bedrooms and log persons per household, and log population. The four cells (dimension 2 or 8, 128 or 512 training rows) times five seeds give 20 groups, each with its own disjoint training, validation, test and oracle rows drawn from the pool. Everything else is the unchanged `run` loop, with real held-out rows as the oracle and a region-mass error (share of rows east of the training mean longitude) in place of the mode-mass error.
+
+**Results** (`real-output.txt`, `real-results.tsv`, `real-selected.tsv`, `real-effects.tsv`):
+
+- Validation-selected LGT beats the validation-selected means-only flow in 4 of 5 groups in every cell. Mean test energy, LGT against means-only: 0.0152 and 0.0175 (d = 2, n = 128), 0.0179 and 0.0196 (d = 2, n = 512), 0.0201 and 0.0221 (d = 8, n = 128), 0.0136 and 0.0154 (d = 8, n = 512).
+- The kernel density estimate is better than LGT in 18 of the 20 groups (means 0.0076, 0.0090, 0.0166, 0.0100). The held-out oracle rows are better than every generator.
+- Membership AUC of selected LGT: 0.558, 0.505, 0.608 and 0.527 in the same cell order, with no exact copies. The kernel density estimate reaches 0.899 and 0.680 in the eight-dimensional cells, the bootstrap 0.69 to 0.94. With 128 training rows in eight dimensions LGT discloses membership although no row is copied, as in the synthetic study.
+- Terminal factorial effects, five-seed means: a larger ridge lowers the attack AUC in three cells (all five seeds in both eight-dimensional cells) and lowers test energy only in the eight-dimensional cells. A larger landmark rank raises the AUC in all four cells, most in d = 8, n = 128 (+0.065). A wider kernel lowers the AUC in all four cells, and its effect on test energy changes sign with the training size: better with 128 rows in two dimensions, worse with 512 rows in both dimensions (worse in all five seeds for d = 8, n = 512).
+- Early selection is at least as good as the terminal checkpoint on average in every cell (identical in d = 2, n = 512) and kept the Gaussian source in only one of 20 groups.
+- Training energy tracks test energy across the grid in three cells. In d = 8 with 128 training rows, training fit stops ranking the checkpoints by test energy (`figures/real-fit-vs-test.png`).
+
+The synthetic study found that a larger ridge lowered both test energy and AUC in all eight of its cells, and that the bandwidth effect reversed with the dimension. On these data the ridge result holds for disclosure but only partly for fidelity, and the bandwidth effect reverses with the training size instead. Groups overlap, so the five seeds per cell are repeated draws from one table, not independent replications. The census income and age caps leave ties. No significance claims.
+
+**Deviation from the design.** The design removes rows with a missing or non-positive value in any used column. Longitude is negative for every row, so that rule taken literally would remove the whole table. The runner removes rows with a missing value in any used column or a non-positive value in a column that is logged or divides another (rooms, bedrooms, population, households, median income). Only the 207 rows with a missing bedroom count are removed, which leaves 20,433 block groups. Results are written as tab-separated files (`real-*.tsv`), not CSV.
+
+**Reproduce.** Copy the committed tables (`real-results.tsv`, `real-selected.tsv`, `real-effects.tsv`) to `expected-*.tsv`, then `python real_data.py > real-output.txt` and `python verify_real.py expected-results.tsv real-results.tsv expected-selected.tsv real-selected.tsv expected-effects.tsv real-effects.tsv`. `tests/test_real_data.py` checks the pool construction and the region-mass error offline. Figures: `figures/real-policies.png` and `figures/real-fit-vs-test.png`, with print versions in `figures/print/`. `real_data.py` fixes its numerical environment before NumPy loads (NumPy without its AVX-512 kernels, OpenBLAS on its Haswell kernels, one thread), so the tables are the same on Intel and AMD machines with AVX2. Two local runs on 14 December 2026 gave byte-identical tables and printed output.
 
 ## Reproduction
 
@@ -89,6 +110,7 @@ On Windows PowerShell use `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THREA
 - `experiment.py`, `flow.py`: simulators, paired transport paths, selection, diagnostics, factorial effects and plots.
 - `tests/test_experiment.py`, `verify_results.py`: numerical and reproducibility checks.
 - `results.csv`, `selected.csv`, `effects.csv`, `output.txt`: deterministic evidence and summary.
+- `real_data.py`, `tests/test_real_data.py`, `verify_real.py`, `real-results.tsv`, `real-selected.tsv`, `real-effects.tsv`, `real-output.txt`, `figures/real-*.png`: the real-data validation.
 - `figures/generalisation-paths.png`: matched-size train and held-out path averages over balanced rank/width cells and five seeds.
 - `figures/fidelity-disclosure.png`: terminal grid points, coloured by ridge; points within seed are paired.
 - `figures/validation-selection.png`: controls and validation-selected policies, seed-level points.
