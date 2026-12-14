@@ -1,0 +1,433 @@
+law	n	d	tier	kind	focal	baseline	metric	paired_n	delta_mean	delta_sd	wins	ties	losses
+Gaussian	128	2	small	primary	LGT	Flow	energy	5	0.0021671854204146817	0.00558608387449824	1	0	4
+Gaussian	128	2	small	primary	LGT	Flow	structured_energy	5	0.0021671854204146817	0.00558608387449824	1	0	4
+Gaussian	128	2	small	primary	LGT	Diffusion	energy	5	0.0025033170723808224	0.006435450063656545	2	0	3
+Gaussian	128	2	small	primary	LGT	Diffusion	structured_energy	5	0.0025033170723808224	0.006435450063656545	2	0	3
+Gaussian	128	2	small	secondary	Flow	VAE	energy	5	-0.022544673934211758	0.005093555976307877	5	0	0
+Gaussian	128	2	small	secondary	Flow	VAE	structured_energy	5	-0.022544673934211758	0.005093555976307877	5	0	0
+Gaussian	128	2	small	secondary	Diffusion	VAE	energy	5	-0.0228808055861779	0.005898126036109753	5	0	0
+Gaussian	128	2	small	secondary	Diffusion	VAE	structured_energy	5	-0.0228808055861779	0.005898126036109753	5	0	0
+Gaussian	128	2	small	secondary	Flow	GMM	energy	5	-8.750944798439232e-05	0.0059666521595379005	3	0	2
+Gaussian	128	2	small	secondary	Flow	GMM	structured_energy	5	-8.750944798439232e-05	0.0059666521595379005	3	0	2
+Gaussian	128	2	small	secondary	Diffusion	GMM	energy	5	-0.0004236410999505334	0.005224758284588104	2	0	3
+Gaussian	128	2	small	secondary	Diffusion	GMM	structured_energy	5	-0.0004236410999505334	0.005224758284588104	2	0	3
+Gaussian	128	2	small	secondary	Flow	KDE	energy	5	-0.0013283184700569662	0.004943035952843564	3	0	2
+Gaussian	128	2	small	secondary	Flow	KDE	structured_energy	5	-0.0013283184700569662	0.004943035952843564	3	0	2
+Gaussian	128	2	small	secondary	Diffusion	KDE	energy	5	-0.0016644501220231076	0.006374492897099508	3	0	2
+Gaussian	128	2	small	secondary	Diffusion	KDE	structured_energy	5	-0.0016644501220231076	0.006374492897099508	3	0	2
+Gaussian	128	2	small	secondary	LGT	VAE	energy	5	-0.020377488513797077	0.002730799843032354	5	0	0
+Gaussian	128	2	small	secondary	LGT	VAE	structured_energy	5	-0.020377488513797077	0.002730799843032354	5	0	0
+Gaussian	128	2	large	primary	LGT	Flow	energy	5	-0.003067953449930082	0.008479866152734796	4	0	1
+Gaussian	128	2	large	primary	LGT	Flow	structured_energy	5	-0.003067953449930082	0.008479866152734796	4	0	1
+Gaussian	128	2	large	primary	LGT	Diffusion	energy	5	0.00048737079649985163	0.008746530563982672	3	0	2
+Gaussian	128	2	large	primary	LGT	Diffusion	structured_energy	5	0.00048737079649985163	0.008746530563982672	3	0	2
+Gaussian	128	2	large	secondary	Flow	VAE	energy	5	-0.005528354695511747	0.007644930324177081	4	0	1
+Gaussian	128	2	large	secondary	Flow	VAE	structured_energy	5	-0.005528354695511747	0.007644930324177081	4	0	1
+Gaussian	128	2	large	secondary	Diffusion	VAE	energy	5	-0.00908367894194168	0.008463838322039126	4	0	1
+Gaussian	128	2	large	secondary	Diffusion	VAE	structured_energy	5	-0.00908367894194168	0.008463838322039126	4	0	1
+Gaussian	128	2	large	secondary	Flow	GMM	energy	5	0.004149721401948266	0.006447182798718288	1	0	4
+Gaussian	128	2	large	secondary	Flow	GMM	structured_energy	5	0.004149721401948266	0.006447182798718288	1	0	4
+Gaussian	128	2	large	secondary	Diffusion	GMM	energy	5	0.0005943971555183328	0.006310425562793765	2	0	3
+Gaussian	128	2	large	secondary	Diffusion	GMM	structured_energy	5	0.0005943971555183328	0.006310425562793765	2	0	3
+Gaussian	128	2	large	secondary	Flow	KDE	energy	5	0.0029089123798756917	0.006566630204651015	1	0	4
+Gaussian	128	2	large	secondary	Flow	KDE	structured_energy	5	0.0029089123798756917	0.006566630204651015	1	0	4
+Gaussian	128	2	large	secondary	Diffusion	KDE	energy	5	-0.0006464118665542416	0.008440672993060961	3	0	2
+Gaussian	128	2	large	secondary	Diffusion	KDE	structured_energy	5	-0.0006464118665542416	0.008440672993060961	3	0	2
+Gaussian	128	2	large	secondary	LGT	VAE	energy	5	-0.00859630814544183	0.0039981460608634455	5	0	0
+Gaussian	128	2	large	secondary	LGT	VAE	structured_energy	5	-0.00859630814544183	0.0039981460608634455	5	0	0
+Gaussian	128	8	small	primary	LGT	Flow	energy	5	-0.005626056708904931	0.006422894305623662	4	0	1
+Gaussian	128	8	small	primary	LGT	Flow	structured_energy	5	-0.0023584329271797125	0.009888905444977425	4	0	1
+Gaussian	128	8	small	primary	LGT	Diffusion	energy	5	0.0020280959624507933	0.0035981239508008343	1	0	4
+Gaussian	128	8	small	primary	LGT	Diffusion	structured_energy	5	0.006761577062443394	0.009307703926438178	1	0	4
+Gaussian	128	8	small	secondary	Flow	VAE	energy	5	-0.00047315620563504086	0.009875865055484743	2	0	3
+Gaussian	128	8	small	secondary	Flow	VAE	structured_energy	5	-0.01913271116499777	0.01004560611949317	5	0	0
+Gaussian	128	8	small	secondary	Diffusion	VAE	energy	5	-0.008127308876990764	0.006889774458323112	5	0	0
+Gaussian	128	8	small	secondary	Diffusion	VAE	structured_energy	5	-0.028252721154620877	0.014884412673679159	5	0	0
+Gaussian	128	8	small	secondary	Flow	GMM	energy	5	0.004747404657197157	0.0060028763356957116	2	0	3
+Gaussian	128	8	small	secondary	Flow	GMM	structured_energy	5	0.0039629860888385285	0.008322658615136133	1	0	4
+Gaussian	128	8	small	secondary	Diffusion	GMM	energy	5	-0.0029067480141585673	0.005108621319059778	4	0	1
+Gaussian	128	8	small	secondary	Diffusion	GMM	structured_energy	5	-0.005157023900784578	0.00606268468025083	4	0	1
+Gaussian	128	8	small	secondary	Flow	KDE	energy	5	0.004152697528949584	0.009524214727510435	2	0	3
+Gaussian	128	8	small	secondary	Flow	KDE	structured_energy	5	0.006357592887417534	0.012553271390022238	3	0	2
+Gaussian	128	8	small	secondary	Diffusion	KDE	energy	5	-0.0035014551424061404	0.008928276472433837	3	0	2
+Gaussian	128	8	small	secondary	Diffusion	KDE	structured_energy	5	-0.0027624171022055726	0.008488143917151301	3	0	2
+Gaussian	128	8	small	secondary	LGT	VAE	energy	5	-0.006099212914539972	0.004304209704743363	5	0	0
+Gaussian	128	8	small	secondary	LGT	VAE	structured_energy	5	-0.021491144092177485	0.019501603216793	4	0	1
+Gaussian	128	8	large	primary	LGT	Flow	energy	5	-0.010922946512870717	0.0066009124936616224	5	0	0
+Gaussian	128	8	large	primary	LGT	Flow	structured_energy	5	-0.011903893262526801	0.009581821944455629	5	0	0
+Gaussian	128	8	large	primary	LGT	Diffusion	energy	5	-0.0004456623844303908	0.00587433497561232	2	0	3
+Gaussian	128	8	large	primary	LGT	Diffusion	structured_energy	5	0.0036085295936707437	0.008764049703394214	3	0	2
+Gaussian	128	8	large	secondary	Flow	VAE	energy	5	0.008802558513545162	0.007327752703333072	1	0	4
+Gaussian	128	8	large	secondary	Flow	VAE	structured_energy	5	0.00190906365978462	0.017764364379620635	3	0	2
+Gaussian	128	8	large	secondary	Diffusion	VAE	energy	5	-0.001674725614895164	0.0077111071993876575	3	0	2
+Gaussian	128	8	large	secondary	Diffusion	VAE	structured_energy	5	-0.013603359196412925	0.014469112023958487	4	0	1
+Gaussian	128	8	large	secondary	Flow	GMM	energy	5	0.009915278141911048	0.005655371113161622	0	0	5
+Gaussian	128	8	large	secondary	Flow	GMM	structured_energy	5	0.01111606741472555	0.011085628401682826	1	0	4
+Gaussian	128	8	large	secondary	Diffusion	GMM	energy	5	-0.0005620059865292782	0.006994058495028578	4	0	1
+Gaussian	128	8	large	secondary	Diffusion	GMM	structured_energy	5	-0.004396355441471996	0.00667372558967937	3	0	2
+Gaussian	128	8	large	secondary	Flow	KDE	energy	5	0.009320571013663475	0.008831224015313294	1	0	4
+Gaussian	128	8	large	secondary	Flow	KDE	structured_energy	5	0.013510674213304553	0.014314414879373787	1	0	4
+Gaussian	128	8	large	secondary	Diffusion	KDE	energy	5	-0.001156713114776851	0.011468968130670422	3	0	2
+Gaussian	128	8	large	secondary	Diffusion	KDE	structured_energy	5	-0.002001748642892991	0.007565315607323429	3	0	2
+Gaussian	128	8	large	secondary	LGT	VAE	energy	5	-0.002120387999325555	0.002928925539080565	3	0	2
+Gaussian	128	8	large	secondary	LGT	VAE	structured_energy	5	-0.009994829602742181	0.012503149923947984	4	0	1
+Gaussian	512	2	small	primary	LGT	Flow	energy	5	-0.003039112296523431	0.004836940260077492	3	0	2
+Gaussian	512	2	small	primary	LGT	Flow	structured_energy	5	-0.003039112296523431	0.004836940260077492	3	0	2
+Gaussian	512	2	small	primary	LGT	Diffusion	energy	5	-0.003753932725486685	0.013110142718349541	3	0	2
+Gaussian	512	2	small	primary	LGT	Diffusion	structured_energy	5	-0.003753932725486685	0.013110142718349541	3	0	2
+Gaussian	512	2	small	secondary	Flow	VAE	energy	5	0.0006697464369741207	0.005512802377368805	3	0	2
+Gaussian	512	2	small	secondary	Flow	VAE	structured_energy	5	0.0006697464369741207	0.005512802377368805	3	0	2
+Gaussian	512	2	small	secondary	Diffusion	VAE	energy	5	0.0013845668659373748	0.012164157729053432	4	0	1
+Gaussian	512	2	small	secondary	Diffusion	VAE	structured_energy	5	0.0013845668659373748	0.012164157729053432	4	0	1
+Gaussian	512	2	small	secondary	Flow	GMM	energy	5	0.0033551347619964105	0.005620847939004733	1	0	4
+Gaussian	512	2	small	secondary	Flow	GMM	structured_energy	5	0.0033551347619964105	0.005620847939004733	1	0	4
+Gaussian	512	2	small	secondary	Diffusion	GMM	energy	5	0.004069955190959665	0.01207704951056964	3	0	2
+Gaussian	512	2	small	secondary	Diffusion	GMM	structured_energy	5	0.004069955190959665	0.01207704951056964	3	0	2
+Gaussian	512	2	small	secondary	Flow	KDE	energy	5	-0.00025436730121354556	0.006826820473578674	2	0	3
+Gaussian	512	2	small	secondary	Flow	KDE	structured_energy	5	-0.00025436730121354556	0.006826820473578674	2	0	3
+Gaussian	512	2	small	secondary	Diffusion	KDE	energy	5	0.0004604531277497078	0.012684228021885811	4	0	1
+Gaussian	512	2	small	secondary	Diffusion	KDE	structured_energy	5	0.0004604531277497078	0.012684228021885811	4	0	1
+Gaussian	512	2	small	secondary	LGT	VAE	energy	5	-0.00236936585954931	0.0030177589668120438	4	0	1
+Gaussian	512	2	small	secondary	LGT	VAE	structured_energy	5	-0.00236936585954931	0.0030177589668120438	4	0	1
+Gaussian	512	2	large	primary	LGT	Flow	energy	5	-0.0017463716387867932	0.005451408920853636	3	0	2
+Gaussian	512	2	large	primary	LGT	Flow	structured_energy	5	-0.0017463716387867932	0.005451408920853636	3	0	2
+Gaussian	512	2	large	primary	LGT	Diffusion	energy	5	0.002113091498119784	0.0034894554574387998	1	0	4
+Gaussian	512	2	large	primary	LGT	Diffusion	structured_energy	5	0.002113091498119784	0.0034894554574387998	1	0	4
+Gaussian	512	2	large	secondary	Flow	VAE	energy	5	0.0027011288697582447	0.0030061036529417185	0	0	5
+Gaussian	512	2	large	secondary	Flow	VAE	structured_energy	5	0.0027011288697582447	0.0030061036529417185	0	0	5
+Gaussian	512	2	large	secondary	Diffusion	VAE	energy	5	-0.0011583342671483321	0.0034385625096885783	4	0	1
+Gaussian	512	2	large	secondary	Diffusion	VAE	structured_energy	5	-0.0011583342671483321	0.0034385625096885783	4	0	1
+Gaussian	512	2	large	secondary	Flow	GMM	energy	5	0.0032517312748396444	0.0047632331958780165	1	0	4
+Gaussian	512	2	large	secondary	Flow	GMM	structured_energy	5	0.0032517312748396444	0.0047632331958780165	1	0	4
+Gaussian	512	2	large	secondary	Diffusion	GMM	energy	5	-0.0006077318620669326	0.0026608577415052222	4	0	1
+Gaussian	512	2	large	secondary	Diffusion	GMM	structured_energy	5	-0.0006077318620669326	0.0026608577415052222	4	0	1
+Gaussian	512	2	large	secondary	Flow	KDE	energy	5	-0.0003577707883703122	0.0059963234511942005	2	0	3
+Gaussian	512	2	large	secondary	Flow	KDE	structured_energy	5	-0.0003577707883703122	0.0059963234511942005	2	0	3
+Gaussian	512	2	large	secondary	Diffusion	KDE	energy	5	-0.004217233925276889	0.003823563874106098	4	0	1
+Gaussian	512	2	large	secondary	Diffusion	KDE	structured_energy	5	-0.004217233925276889	0.003823563874106098	4	0	1
+Gaussian	512	2	large	secondary	LGT	VAE	energy	5	0.0009547572309714515	0.0045797211193751184	3	0	2
+Gaussian	512	2	large	secondary	LGT	VAE	structured_energy	5	0.0009547572309714515	0.0045797211193751184	3	0	2
+Gaussian	512	8	small	primary	LGT	Flow	energy	5	-0.0030192522666676455	0.002153072340086121	4	0	1
+Gaussian	512	8	small	primary	LGT	Flow	structured_energy	5	-0.002973425214669769	0.0047309796273641595	3	0	2
+Gaussian	512	8	small	primary	LGT	Diffusion	energy	5	-0.002306638994962488	0.003946659518249122	4	0	1
+Gaussian	512	8	small	primary	LGT	Diffusion	structured_energy	5	-0.0026417602722925487	0.00595175013530279	2	0	3
+Gaussian	512	8	small	secondary	Flow	VAE	energy	5	0.0008584883735727102	0.0021274485581259835	2	0	3
+Gaussian	512	8	small	secondary	Flow	VAE	structured_energy	5	-0.009335426764564532	0.011613061089593705	3	0	2
+Gaussian	512	8	small	secondary	Diffusion	VAE	energy	5	0.0001458751018675524	0.0050479755231955924	3	0	2
+Gaussian	512	8	small	secondary	Diffusion	VAE	structured_energy	5	-0.009667091706941753	0.00944199369404779	4	0	1
+Gaussian	512	8	small	secondary	Flow	GMM	energy	5	0.001242203612267174	0.002418142673677188	2	0	3
+Gaussian	512	8	small	secondary	Flow	GMM	structured_energy	5	0.0004549932631676375	0.005509156427258143	2	0	3
+Gaussian	512	8	small	secondary	Diffusion	GMM	energy	5	0.000529590340562016	0.0024942783897979933	2	0	3
+Gaussian	512	8	small	secondary	Diffusion	GMM	structured_energy	5	0.0001233283207904172	0.00405355787585777	3	0	2
+Gaussian	512	8	small	secondary	Flow	KDE	energy	5	-0.0005494982634872686	0.006570806500489099	2	0	3
+Gaussian	512	8	small	secondary	Flow	KDE	structured_energy	5	0.0002553647645150609	0.00589657879343466	2	0	3
+Gaussian	512	8	small	secondary	Diffusion	KDE	energy	5	-0.0012621115351924264	0.0026672961609701183	4	0	1
+Gaussian	512	8	small	secondary	Diffusion	KDE	structured_energy	5	-7.630017786215935e-05	0.00484872419219389	4	0	1
+Gaussian	512	8	small	secondary	LGT	VAE	energy	5	-0.0021607638930949353	0.003511342874110281	4	0	1
+Gaussian	512	8	small	secondary	LGT	VAE	structured_energy	5	-0.0123088519792343	0.014106623753107828	4	0	1
+Gaussian	512	8	large	primary	LGT	Flow	energy	5	-0.0033814124702414477	0.00249548129567193	5	0	0
+Gaussian	512	8	large	primary	LGT	Flow	structured_energy	5	-0.005092648867274447	0.004523647574340598	4	0	1
+Gaussian	512	8	large	primary	LGT	Diffusion	energy	5	-0.0002178194940477907	0.0027103143201825408	2	0	3
+Gaussian	512	8	large	primary	LGT	Diffusion	structured_energy	5	-0.0016051427305360476	0.0068570169423106606	2	0	3
+Gaussian	512	8	large	secondary	Flow	VAE	energy	5	0.0011123547095280267	0.0020049854776212233	1	0	4
+Gaussian	512	8	large	secondary	Flow	VAE	structured_energy	5	-0.003586513824550631	0.00688052915196187	4	0	1
+Gaussian	512	8	large	secondary	Diffusion	VAE	energy	5	-0.00205123826666563	0.001432416066771583	5	0	0
+Gaussian	512	8	large	secondary	Diffusion	VAE	structured_energy	5	-0.00707401996128903	0.00402949745072317	5	0	0
+Gaussian	512	8	large	secondary	Flow	GMM	energy	5	0.001604363815840976	0.0032385312185319007	1	0	4
+Gaussian	512	8	large	secondary	Flow	GMM	structured_energy	5	0.0025742169157723154	0.008347309070857106	2	0	3
+Gaussian	512	8	large	secondary	Diffusion	GMM	energy	5	-0.0015592291603526809	0.0014998662756564745	4	0	1
+Gaussian	512	8	large	secondary	Diffusion	GMM	structured_energy	5	-0.000913289220966084	0.0029543961607720595	3	0	2
+Gaussian	512	8	large	secondary	Flow	KDE	energy	5	-0.00018733805991346647	0.007052713146497913	2	0	3
+Gaussian	512	8	large	secondary	Flow	KDE	structured_energy	5	0.002374588417119739	0.008450987232168299	2	0	3
+Gaussian	512	8	large	secondary	Diffusion	KDE	energy	5	-0.0033509310361071235	0.00548630377817006	3	0	2
+Gaussian	512	8	large	secondary	Diffusion	KDE	structured_energy	5	-0.0011129177196186606	0.0041908793519974665	4	0	1
+Gaussian	512	8	large	secondary	LGT	VAE	energy	5	-0.0022690577607134207	0.0019308031661750226	4	0	1
+Gaussian	512	8	large	secondary	LGT	VAE	structured_energy	5	-0.008679162691825077	0.00651554021567629	5	0	0
+Curved mixture	128	2	small	primary	LGT	Flow	energy	5	0.01287253238948597	0.017797186769316683	1	0	4
+Curved mixture	128	2	small	primary	LGT	Flow	structured_energy	5	0.01287253238948597	0.017797186769316683	1	0	4
+Curved mixture	128	2	small	primary	LGT	Diffusion	energy	5	-0.0492260438050666	0.0900579660574949	4	0	1
+Curved mixture	128	2	small	primary	LGT	Diffusion	structured_energy	5	-0.0492260438050666	0.0900579660574949	4	0	1
+Curved mixture	128	2	small	secondary	Flow	VAE	energy	5	-0.0864021500718227	0.015663364734239744	5	0	0
+Curved mixture	128	2	small	secondary	Flow	VAE	structured_energy	5	-0.0864021500718227	0.015663364734239744	5	0	0
+Curved mixture	128	2	small	secondary	Diffusion	VAE	energy	5	-0.024303573877270133	0.07762516870681353	3	0	2
+Curved mixture	128	2	small	secondary	Diffusion	VAE	structured_energy	5	-0.024303573877270133	0.07762516870681353	3	0	2
+Curved mixture	128	2	small	secondary	Flow	GMM	energy	5	0.00137149140661048	0.005137004526109912	2	0	3
+Curved mixture	128	2	small	secondary	Flow	GMM	structured_energy	5	0.00137149140661048	0.005137004526109912	2	0	3
+Curved mixture	128	2	small	secondary	Diffusion	GMM	energy	5	0.06347006760116305	0.08116820318989555	1	0	4
+Curved mixture	128	2	small	secondary	Diffusion	GMM	structured_energy	5	0.06347006760116305	0.08116820318989555	1	0	4
+Curved mixture	128	2	small	secondary	Flow	KDE	energy	5	-0.006095990808351208	0.010847308213306572	3	0	2
+Curved mixture	128	2	small	secondary	Flow	KDE	structured_energy	5	-0.006095990808351208	0.010847308213306572	3	0	2
+Curved mixture	128	2	small	secondary	Diffusion	KDE	energy	5	0.05600258538620136	0.08922664397726332	2	0	3
+Curved mixture	128	2	small	secondary	Diffusion	KDE	structured_energy	5	0.05600258538620136	0.08922664397726332	2	0	3
+Curved mixture	128	2	small	secondary	LGT	VAE	energy	5	-0.07352961768233673	0.016973989054129796	5	0	0
+Curved mixture	128	2	small	secondary	LGT	VAE	structured_energy	5	-0.07352961768233673	0.016973989054129796	5	0	0
+Curved mixture	128	2	large	primary	LGT	Flow	energy	5	0.010702773148681746	0.0192156181471474	2	0	3
+Curved mixture	128	2	large	primary	LGT	Flow	structured_energy	5	0.010702773148681746	0.0192156181471474	2	0	3
+Curved mixture	128	2	large	primary	LGT	Diffusion	energy	5	0.004552680936508804	0.017645108770701242	3	0	2
+Curved mixture	128	2	large	primary	LGT	Diffusion	structured_energy	5	0.004552680936508804	0.017645108770701242	3	0	2
+Curved mixture	128	2	large	secondary	Flow	VAE	energy	5	-0.04747671114458379	0.00937394315790478	5	0	0
+Curved mixture	128	2	large	secondary	Flow	VAE	structured_energy	5	-0.04747671114458379	0.00937394315790478	5	0	0
+Curved mixture	128	2	large	secondary	Diffusion	VAE	energy	5	-0.04132661893241085	0.008524109770833937	5	0	0
+Curved mixture	128	2	large	secondary	Diffusion	VAE	structured_energy	5	-0.04132661893241085	0.008524109770833937	5	0	0
+Curved mixture	128	2	large	secondary	Flow	GMM	energy	5	0.0007941256643895023	0.004766766473354802	3	0	2
+Curved mixture	128	2	large	secondary	Flow	GMM	structured_energy	5	0.0007941256643895023	0.004766766473354802	3	0	2
+Curved mixture	128	2	large	secondary	Diffusion	GMM	energy	5	0.006944217876562443	0.002220179648685136	0	0	5
+Curved mixture	128	2	large	secondary	Diffusion	GMM	structured_energy	5	0.006944217876562443	0.002220179648685136	0	0	5
+Curved mixture	128	2	large	secondary	Flow	KDE	energy	5	-0.006673356550572185	0.011354012727258063	3	0	2
+Curved mixture	128	2	large	secondary	Flow	KDE	structured_energy	5	-0.006673356550572185	0.011354012727258063	3	0	2
+Curved mixture	128	2	large	secondary	Diffusion	KDE	energy	5	-0.000523264338399244	0.013841242345203045	2	0	3
+Curved mixture	128	2	large	secondary	Diffusion	KDE	structured_energy	5	-0.000523264338399244	0.013841242345203045	2	0	3
+Curved mixture	128	2	large	secondary	LGT	VAE	energy	5	-0.03677393799590204	0.02318293414502642	4	0	1
+Curved mixture	128	2	large	secondary	LGT	VAE	structured_energy	5	-0.03677393799590204	0.02318293414502642	4	0	1
+Curved mixture	128	8	small	primary	LGT	Flow	energy	5	-0.005489376350413764	0.008264363627894625	4	0	1
+Curved mixture	128	8	small	primary	LGT	Flow	structured_energy	5	0.05462157850708307	0.0347293573332996	0	0	5
+Curved mixture	128	8	small	primary	LGT	Diffusion	energy	5	-2.504072422489127	1.331587588119137	5	0	0
+Curved mixture	128	8	small	primary	LGT	Diffusion	structured_energy	5	-4.757710149629099	2.4804862741643596	5	0	0
+Curved mixture	128	8	small	secondary	Flow	VAE	energy	5	0.0026925628475012206	0.011550652406790443	2	0	3
+Curved mixture	128	8	small	secondary	Flow	VAE	structured_energy	5	-0.08421412886640856	0.02032160268157831	5	0	0
+Curved mixture	128	8	small	secondary	Diffusion	VAE	energy	5	2.5012756089862145	1.3327888454037569	0	0	5
+Curved mixture	128	8	small	secondary	Diffusion	VAE	structured_energy	5	4.7281175992697735	2.5049517426425614	0	0	5
+Curved mixture	128	8	small	secondary	Flow	GMM	energy	5	0.004097779700425408	0.013150812739171071	1	0	4
+Curved mixture	128	8	small	secondary	Flow	GMM	structured_energy	5	-0.016947028359548647	0.035371208163182254	3	0	2
+Curved mixture	128	8	small	secondary	Diffusion	GMM	energy	5	2.5026808258391386	1.3284771990086808	0	0	5
+Curved mixture	128	8	small	secondary	Diffusion	GMM	structured_energy	5	4.795384699776633	2.5310516849796385	0	0	5
+Curved mixture	128	8	small	secondary	Flow	KDE	energy	5	0.003774902558089383	0.009106299661133355	2	0	3
+Curved mixture	128	8	small	secondary	Flow	KDE	structured_energy	5	0.001989307942658542	0.01770829766620191	2	0	3
+Curved mixture	128	8	small	secondary	Diffusion	KDE	energy	5	2.502357948696803	1.3315351943594131	0	0	5
+Curved mixture	128	8	small	secondary	Diffusion	KDE	structured_energy	5	4.81432103607884	2.5098913279542803	0	0	5
+Curved mixture	128	8	small	secondary	LGT	VAE	energy	5	-0.0027968135029125428	0.004492223825831043	3	0	2
+Curved mixture	128	8	small	secondary	LGT	VAE	structured_energy	5	-0.02959255035932549	0.031750943487462886	4	0	1
+Curved mixture	128	8	large	primary	LGT	Flow	energy	5	-0.0037371286760250868	0.004177647894071839	4	0	1
+Curved mixture	128	8	large	primary	LGT	Flow	structured_energy	5	0.04411677379624308	0.03174217675588273	0	0	5
+Curved mixture	128	8	large	primary	LGT	Diffusion	energy	5	-0.010820342604155523	0.013307115349156467	4	0	1
+Curved mixture	128	8	large	primary	LGT	Diffusion	structured_energy	5	0.03423817776943473	0.03830141167377916	1	0	4
+Curved mixture	128	8	large	secondary	Flow	VAE	energy	5	0.004835812175052592	0.003530437986570194	0	0	5
+Curved mixture	128	8	large	secondary	Flow	VAE	structured_energy	5	-0.05758225410122391	0.02791665777209423	5	0	0
+Curved mixture	128	8	large	secondary	Diffusion	VAE	energy	5	0.011919026103183029	0.013328006039377262	2	0	3
+Curved mixture	128	8	large	secondary	Diffusion	VAE	structured_energy	5	-0.04770365807441556	0.02266642638623995	5	0	0
+Curved mixture	128	8	large	secondary	Flow	GMM	energy	5	0.002211162996637223	0.006544794705719632	1	0	4
+Curved mixture	128	8	large	secondary	Flow	GMM	structured_energy	5	-0.013451493052622446	0.035818084065394946	3	0	2
+Curved mixture	128	8	large	secondary	Diffusion	GMM	energy	5	0.009294376924767658	0.011618174588569829	2	0	3
+Curved mixture	128	8	large	secondary	Diffusion	GMM	structured_energy	5	-0.0035728970258140933	0.03377052917104701	2	0	3
+Curved mixture	128	8	large	secondary	Flow	KDE	energy	5	0.001888285854301198	0.0064927757457392075	3	0	2
+Curved mixture	128	8	large	secondary	Flow	KDE	structured_energy	5	0.005484843249584741	0.017472765165313674	2	0	3
+Curved mixture	128	8	large	secondary	Diffusion	KDE	energy	5	0.008971499782431634	0.008887884707618235	1	0	4
+Curved mixture	128	8	large	secondary	Diffusion	KDE	structured_energy	5	0.015363439276393094	0.02649570663462418	2	0	3
+Curved mixture	128	8	large	secondary	LGT	VAE	energy	5	0.0010986834990275058	0.001378612384993486	1	0	4
+Curved mixture	128	8	large	secondary	LGT	VAE	structured_energy	5	-0.013465480304980829	0.033001055974322555	3	0	2
+Curved mixture	512	2	small	primary	LGT	Flow	energy	5	0.011684051923480553	0.012102371108164638	1	0	4
+Curved mixture	512	2	small	primary	LGT	Flow	structured_energy	5	0.011684051923480553	0.012102371108164638	1	0	4
+Curved mixture	512	2	small	primary	LGT	Diffusion	energy	5	-0.044435708644658505	0.06484559410009445	4	0	1
+Curved mixture	512	2	small	primary	LGT	Diffusion	structured_energy	5	-0.044435708644658505	0.06484559410009445	4	0	1
+Curved mixture	512	2	small	secondary	Flow	VAE	energy	5	-0.0477478319266752	0.014400661437776716	5	0	0
+Curved mixture	512	2	small	secondary	Flow	VAE	structured_energy	5	-0.0477478319266752	0.014400661437776716	5	0	0
+Curved mixture	512	2	small	secondary	Diffusion	VAE	energy	5	0.008371928641463855	0.06993530593794205	3	0	2
+Curved mixture	512	2	small	secondary	Diffusion	VAE	structured_energy	5	0.008371928641463855	0.06993530593794205	3	0	2
+Curved mixture	512	2	small	secondary	Flow	GMM	energy	5	-0.003542131878133747	0.006839848823098544	4	0	1
+Curved mixture	512	2	small	secondary	Flow	GMM	structured_energy	5	-0.003542131878133747	0.006839848823098544	4	0	1
+Curved mixture	512	2	small	secondary	Diffusion	GMM	energy	5	0.05257762869000531	0.05906645705584592	1	0	4
+Curved mixture	512	2	small	secondary	Diffusion	GMM	structured_energy	5	0.05257762869000531	0.05906645705584592	1	0	4
+Curved mixture	512	2	small	secondary	Flow	KDE	energy	5	-0.0001291335178736962	0.003337726962469632	3	0	2
+Curved mixture	512	2	small	secondary	Flow	KDE	structured_energy	5	-0.0001291335178736962	0.003337726962469632	3	0	2
+Curved mixture	512	2	small	secondary	Diffusion	KDE	energy	5	0.05599062705026536	0.06142977688325174	1	0	4
+Curved mixture	512	2	small	secondary	Diffusion	KDE	structured_energy	5	0.05599062705026536	0.06142977688325174	1	0	4
+Curved mixture	512	2	small	secondary	LGT	VAE	energy	5	-0.03606378000319465	0.021795892292077023	5	0	0
+Curved mixture	512	2	small	secondary	LGT	VAE	structured_energy	5	-0.03606378000319465	0.021795892292077023	5	0	0
+Curved mixture	512	2	large	primary	LGT	Flow	energy	5	0.0059702829800456336	0.007456436700623224	0	0	5
+Curved mixture	512	2	large	primary	LGT	Flow	structured_energy	5	0.0059702829800456336	0.007456436700623224	0	0	5
+Curved mixture	512	2	large	primary	LGT	Diffusion	energy	5	0.004887841236701668	0.009159467223139777	2	0	3
+Curved mixture	512	2	large	primary	LGT	Diffusion	structured_energy	5	0.004887841236701668	0.009159467223139777	2	0	3
+Curved mixture	512	2	large	secondary	Flow	VAE	energy	5	-0.035540882195981366	0.00734122362375283	5	0	0
+Curved mixture	512	2	large	secondary	Flow	VAE	structured_energy	5	-0.035540882195981366	0.00734122362375283	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion	VAE	energy	5	-0.0344584404526374	0.008474099151935902	5	0	0
+Curved mixture	512	2	large	secondary	Diffusion	VAE	structured_energy	5	-0.0344584404526374	0.008474099151935902	5	0	0
+Curved mixture	512	2	large	secondary	Flow	GMM	energy	5	-0.004114224286495449	0.004652304922551473	4	0	1
+Curved mixture	512	2	large	secondary	Flow	GMM	structured_energy	5	-0.004114224286495449	0.004652304922551473	4	0	1
+Curved mixture	512	2	large	secondary	Diffusion	GMM	energy	5	-0.003031782543151484	0.004674776071773251	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion	GMM	structured_energy	5	-0.003031782543151484	0.004674776071773251	3	0	2
+Curved mixture	512	2	large	secondary	Flow	KDE	energy	5	-0.0007012259262353987	0.0027038590408869885	3	0	2
+Curved mixture	512	2	large	secondary	Flow	KDE	structured_energy	5	-0.0007012259262353987	0.0027038590408869885	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion	KDE	energy	5	0.00038121581710856686	0.00637063750691814	3	0	2
+Curved mixture	512	2	large	secondary	Diffusion	KDE	structured_energy	5	0.00038121581710856686	0.00637063750691814	3	0	2
+Curved mixture	512	2	large	secondary	LGT	VAE	energy	5	-0.02957059921593573	0.010417611827950292	5	0	0
+Curved mixture	512	2	large	secondary	LGT	VAE	structured_energy	5	-0.02957059921593573	0.010417611827950292	5	0	0
+Curved mixture	512	8	small	primary	LGT	Flow	energy	5	0.0036997918898459435	0.0017897878445178957	0	0	5
+Curved mixture	512	8	small	primary	LGT	Flow	structured_energy	5	0.08665242992006905	0.056149266046608734	0	0	5
+Curved mixture	512	8	small	primary	LGT	Diffusion	energy	5	-4.615566594666271	1.163567777688979	5	0	0
+Curved mixture	512	8	small	primary	LGT	Diffusion	structured_energy	5	-9.188578176727706	2.3325683429449944	5	0	0
+Curved mixture	512	8	small	secondary	Flow	VAE	energy	5	0.002074650445176072	0.0029692447087311786	1	0	4
+Curved mixture	512	8	small	secondary	Flow	VAE	structured_energy	5	-0.06247087155998817	0.006171349319971606	5	0	0
+Curved mixture	512	8	small	secondary	Diffusion	VAE	energy	5	4.621341037001293	1.1629427779441492	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion	VAE	structured_energy	5	9.212759735087788	2.2974816522637376	0	0	5
+Curved mixture	512	8	small	secondary	Flow	GMM	energy	5	0.002107127124220595	0.0050438908451459815	2	0	3
+Curved mixture	512	8	small	secondary	Flow	GMM	structured_energy	5	0.005487640452364624	0.008269064633863047	2	0	3
+Curved mixture	512	8	small	secondary	Diffusion	GMM	energy	5	4.6213735136803376	1.1631383401311248	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion	GMM	structured_energy	5	9.280718247100141	2.2915861235813972	0	0	5
+Curved mixture	512	8	small	secondary	Flow	KDE	energy	5	0.0020907179219410107	0.003921784803415771	2	0	3
+Curved mixture	512	8	small	secondary	Flow	KDE	structured_energy	5	0.004283099281712761	0.00487981943582252	1	0	4
+Curved mixture	512	8	small	secondary	Diffusion	KDE	energy	5	4.621357104478058	1.1643959072152446	0	0	5
+Curved mixture	512	8	small	secondary	Diffusion	KDE	structured_energy	5	9.279513705929489	2.2932390553976685	0	0	5
+Curved mixture	512	8	small	secondary	LGT	VAE	energy	5	0.005774442335022016	0.004061362700316987	0	0	5
+Curved mixture	512	8	small	secondary	LGT	VAE	structured_energy	5	0.02418155836008089	0.0546664214939122	2	0	3
+Curved mixture	512	8	large	primary	LGT	Flow	energy	5	0.004205970601645076	0.0045922882764610545	1	0	4
+Curved mixture	512	8	large	primary	LGT	Flow	structured_energy	5	0.07650280581807896	0.07045609655078956	0	0	5
+Curved mixture	512	8	large	primary	LGT	Diffusion	energy	5	0.004062445259273173	0.009356832022351132	2	0	3
+Curved mixture	512	8	large	primary	LGT	Diffusion	structured_energy	5	0.07404553138731791	0.0797116210760336	1	0	4
+Curved mixture	512	8	large	secondary	Flow	VAE	energy	5	0.0004164047670213129	0.0064865394327607035	3	0	2
+Curved mixture	512	8	large	secondary	Flow	VAE	structured_energy	5	-0.03505683049300666	0.01098827771606026	5	0	0
+Curved mixture	512	8	large	secondary	Diffusion	VAE	energy	5	0.0005599301093932157	0.008573309988110388	3	0	2
+Curved mixture	512	8	large	secondary	Diffusion	VAE	structured_energy	5	-0.03259955606224563	0.021919282959286142	4	0	1
+Curved mixture	512	8	large	secondary	Flow	GMM	energy	5	0.002471381975866314	0.004047100237483963	2	0	3
+Curved mixture	512	8	large	secondary	Flow	GMM	structured_energy	5	0.00735785221857177	0.009758154525841205	1	0	4
+Curved mixture	512	8	large	secondary	Diffusion	GMM	energy	5	0.002614907318238217	0.006420877235322271	2	0	3
+Curved mixture	512	8	large	secondary	Diffusion	GMM	structured_energy	5	0.009815126649332808	0.016257368182627213	1	0	4
+Curved mixture	512	8	large	secondary	Flow	KDE	energy	5	0.00245497277358673	0.005204588352546407	3	0	2
+Curved mixture	512	8	large	secondary	Flow	KDE	structured_energy	5	0.006153311047919907	0.011569230402418924	1	0	4
+Curved mixture	512	8	large	secondary	Diffusion	KDE	energy	5	0.0025984981159586328	0.007259228315804103	2	0	3
+Curved mixture	512	8	large	secondary	Diffusion	KDE	structured_energy	5	0.008610585478680944	0.017766207057811515	2	0	3
+Curved mixture	512	8	large	secondary	LGT	VAE	energy	5	0.004622375368666389	0.00781989824889906	2	0	3
+Curved mixture	512	8	large	secondary	LGT	VAE	structured_energy	5	0.04144597532507229	0.07687123429497225	1	0	4
+Student	128	2	small	primary	LGT	Flow	energy	5	-0.004937147388453467	0.018008405834227182	3	0	2
+Student	128	2	small	primary	LGT	Flow	structured_energy	5	-0.004937147388453467	0.018008405834227182	3	0	2
+Student	128	2	small	primary	LGT	Diffusion	energy	5	-0.3040824490401233	0.38930510187157386	4	0	1
+Student	128	2	small	primary	LGT	Diffusion	structured_energy	5	-0.3040824490401233	0.38930510187157386	4	0	1
+Student	128	2	small	secondary	Flow	VAE	energy	5	-0.014754820711840616	0.029786526691990018	4	0	1
+Student	128	2	small	secondary	Flow	VAE	structured_energy	5	-0.014754820711840616	0.029786526691990018	4	0	1
+Student	128	2	small	secondary	Diffusion	VAE	energy	5	0.2843904809398292	0.38221868119178165	2	0	3
+Student	128	2	small	secondary	Diffusion	VAE	structured_energy	5	0.2843904809398292	0.38221868119178165	2	0	3
+Student	128	2	small	secondary	Flow	GMM	energy	5	0.0003456890770493417	0.013478049537782403	3	0	2
+Student	128	2	small	secondary	Flow	GMM	structured_energy	5	0.0003456890770493417	0.013478049537782403	3	0	2
+Student	128	2	small	secondary	Diffusion	GMM	energy	5	0.29949099072871915	0.39414630970545056	1	0	4
+Student	128	2	small	secondary	Diffusion	GMM	structured_energy	5	0.29949099072871915	0.39414630970545056	1	0	4
+Student	128	2	small	secondary	Flow	KDE	energy	5	0.013779949220341743	0.029129585502563757	2	0	3
+Student	128	2	small	secondary	Flow	KDE	structured_energy	5	0.013779949220341743	0.029129585502563757	2	0	3
+Student	128	2	small	secondary	Diffusion	KDE	energy	5	0.31292525087201156	0.3873604285442556	0	0	5
+Student	128	2	small	secondary	Diffusion	KDE	structured_energy	5	0.31292525087201156	0.3873604285442556	0	0	5
+Student	128	2	small	secondary	LGT	VAE	energy	5	-0.019691968100294083	0.02247263626973483	4	0	1
+Student	128	2	small	secondary	LGT	VAE	structured_energy	5	-0.019691968100294083	0.02247263626973483	4	0	1
+Student	128	2	large	primary	LGT	Flow	energy	5	-0.0015976763087144855	0.009448971200342658	3	0	2
+Student	128	2	large	primary	LGT	Flow	structured_energy	5	-0.0015976763087144855	0.009448971200342658	3	0	2
+Student	128	2	large	primary	LGT	Diffusion	energy	5	-0.006419753208142141	0.019545679347899293	3	0	2
+Student	128	2	large	primary	LGT	Diffusion	structured_energy	5	-0.006419753208142141	0.019545679347899293	3	0	2
+Student	128	2	large	secondary	Flow	VAE	energy	5	-0.013409037613503365	0.01844243392651899	4	0	1
+Student	128	2	large	secondary	Flow	VAE	structured_energy	5	-0.013409037613503365	0.01844243392651899	4	0	1
+Student	128	2	large	secondary	Diffusion	VAE	energy	5	-0.00858696071407571	0.018313924910511994	3	0	2
+Student	128	2	large	secondary	Diffusion	VAE	structured_energy	5	-0.00858696071407571	0.018313924910511994	3	0	2
+Student	128	2	large	secondary	Flow	GMM	energy	5	-0.002905218167503403	0.007681057931159993	3	0	2
+Student	128	2	large	secondary	Flow	GMM	structured_energy	5	-0.002905218167503403	0.007681057931159993	3	0	2
+Student	128	2	large	secondary	Diffusion	GMM	energy	5	0.0019168587319242513	0.028085160093912355	3	0	2
+Student	128	2	large	secondary	Diffusion	GMM	structured_energy	5	0.0019168587319242513	0.028085160093912355	3	0	2
+Student	128	2	large	secondary	Flow	KDE	energy	5	0.010529041975789	0.01766697035884244	1	0	4
+Student	128	2	large	secondary	Flow	KDE	structured_energy	5	0.010529041975789	0.01766697035884244	1	0	4
+Student	128	2	large	secondary	Diffusion	KDE	energy	5	0.015351118875216655	0.014713004425859629	1	0	4
+Student	128	2	large	secondary	Diffusion	KDE	structured_energy	5	0.015351118875216655	0.014713004425859629	1	0	4
+Student	128	2	large	secondary	LGT	VAE	energy	5	-0.01500671392221785	0.02035909717982268	4	0	1
+Student	128	2	large	secondary	LGT	VAE	structured_energy	5	-0.01500671392221785	0.02035909717982268	4	0	1
+Student	128	8	small	primary	LGT	Flow	energy	5	-0.006969610853012651	0.007516333783617272	4	0	1
+Student	128	8	small	primary	LGT	Flow	structured_energy	5	0.0009694383006787606	0.005433762455780507	3	0	2
+Student	128	8	small	primary	LGT	Diffusion	energy	5	-0.12907520051219146	0.10819160385207964	5	0	0
+Student	128	8	small	primary	LGT	Diffusion	structured_energy	5	-0.24737820686936282	0.20959132572724293	5	0	0
+Student	128	8	small	secondary	Flow	VAE	energy	5	0.007097858600741485	0.008125264099559737	1	0	4
+Student	128	8	small	secondary	Flow	VAE	structured_energy	5	-0.023328604182421185	0.013520487251345619	5	0	0
+Student	128	8	small	secondary	Diffusion	VAE	energy	5	0.1292034482599203	0.11152274407897517	0	0	5
+Student	128	8	small	secondary	Diffusion	VAE	structured_energy	5	0.2250190409876204	0.2018200149368404	0	0	5
+Student	128	8	small	secondary	Flow	GMM	energy	5	0.007020506056938017	0.006265991470623278	0	0	5
+Student	128	8	small	secondary	Flow	GMM	structured_energy	5	0.0048919722653132415	0.0039834299672329146	0	0	5
+Student	128	8	small	secondary	Diffusion	GMM	energy	5	0.12912609571611683	0.10849750911172018	0	0	5
+Student	128	8	small	secondary	Diffusion	GMM	structured_energy	5	0.25323961743535484	0.21363124886514695	0	0	5
+Student	128	8	small	secondary	Flow	KDE	energy	5	0.006359497752650193	0.006937786505478779	0	0	5
+Student	128	8	small	secondary	Flow	KDE	structured_energy	5	0.0039048008543735298	0.002221336750610281	0	0	5
+Student	128	8	small	secondary	Diffusion	KDE	energy	5	0.12846508741182902	0.11115813635719322	0	0	5
+Student	128	8	small	secondary	Diffusion	KDE	structured_energy	5	0.2522524460244151	0.21056794066800835	0	0	5
+Student	128	8	small	secondary	LGT	VAE	energy	5	0.00012824774772883415	0.0067451009392043145	4	0	1
+Student	128	8	small	secondary	LGT	VAE	structured_energy	5	-0.022359165881742426	0.012314060751523997	5	0	0
+Student	128	8	large	primary	LGT	Flow	energy	5	-0.006115192051218422	0.004879932413024512	4	0	1
+Student	128	8	large	primary	LGT	Flow	structured_energy	5	0.0019485462962291547	0.00464431906458934	1	0	4
+Student	128	8	large	primary	LGT	Diffusion	energy	5	-0.03234153573707999	0.034489431173733424	5	0	0
+Student	128	8	large	primary	LGT	Diffusion	structured_energy	5	-0.06563192474303624	0.05934457271763852	5	0	0
+Student	128	8	large	secondary	Flow	VAE	energy	5	0.008300762040804446	0.005140238911151023	0	0	5
+Student	128	8	large	secondary	Flow	VAE	structured_energy	5	-0.01276885896472257	0.009300551483814753	5	0	0
+Student	128	8	large	secondary	Diffusion	VAE	energy	5	0.03452710572666602	0.03486434897801755	0	0	5
+Student	128	8	large	secondary	Diffusion	VAE	structured_energy	5	0.05481161207454282	0.06005055080574784	0	0	5
+Student	128	8	large	secondary	Flow	GMM	energy	5	0.006370663070603249	0.005074003776075817	0	0	5
+Student	128	8	large	secondary	Flow	GMM	structured_energy	5	0.0033132335601802282	0.008009827087734121	1	0	4
+Student	128	8	large	secondary	Diffusion	GMM	energy	5	0.03259700675646482	0.030159363556228086	0	0	5
+Student	128	8	large	secondary	Diffusion	GMM	structured_energy	5	0.07089370459944562	0.0536397264758187	0	0	5
+Student	128	8	large	secondary	Flow	KDE	energy	5	0.005709654766315424	0.004378544989465192	0	0	5
+Student	128	8	large	secondary	Flow	KDE	structured_energy	5	0.0023260621492405156	0.006588675287661735	3	0	2
+Student	128	8	large	secondary	Diffusion	KDE	energy	5	0.031935998452177	0.031957369027803176	0	0	5
+Student	128	8	large	secondary	Diffusion	KDE	structured_energy	5	0.06990653318850591	0.05511357748954911	0	0	5
+Student	128	8	large	secondary	LGT	VAE	energy	5	0.0021855699895860234	0.006508090339855358	3	0	2
+Student	128	8	large	secondary	LGT	VAE	structured_energy	5	-0.010820312668493415	0.0073969179374850655	5	0	0
+Student	512	2	small	primary	LGT	Flow	energy	5	0.003606076716998163	0.007033710176123168	1	0	4
+Student	512	2	small	primary	LGT	Flow	structured_energy	5	0.003606076716998163	0.007033710176123168	1	0	4
+Student	512	2	small	primary	LGT	Diffusion	energy	5	-0.023766734991118893	0.017862093675928233	5	0	0
+Student	512	2	small	primary	LGT	Diffusion	structured_energy	5	-0.023766734991118893	0.017862093675928233	5	0	0
+Student	512	2	small	secondary	Flow	VAE	energy	5	-0.010752002985068902	0.006543537593099167	5	0	0
+Student	512	2	small	secondary	Flow	VAE	structured_energy	5	-0.010752002985068902	0.006543537593099167	5	0	0
+Student	512	2	small	secondary	Diffusion	VAE	energy	5	0.016620808723048153	0.02085824568002114	1	0	4
+Student	512	2	small	secondary	Diffusion	VAE	structured_energy	5	0.016620808723048153	0.02085824568002114	1	0	4
+Student	512	2	small	secondary	Flow	GMM	energy	5	-0.0027909773598288026	0.007204275975294656	2	0	3
+Student	512	2	small	secondary	Flow	GMM	structured_energy	5	-0.0027909773598288026	0.007204275975294656	2	0	3
+Student	512	2	small	secondary	Diffusion	GMM	energy	5	0.024581834348288253	0.01648307480113835	0	0	5
+Student	512	2	small	secondary	Diffusion	GMM	structured_energy	5	0.024581834348288253	0.01648307480113835	0	0	5
+Student	512	2	small	secondary	Flow	KDE	energy	5	-0.0015863669381344485	0.004593320266119408	4	0	1
+Student	512	2	small	secondary	Flow	KDE	structured_energy	5	-0.0015863669381344485	0.004593320266119408	4	0	1
+Student	512	2	small	secondary	Diffusion	KDE	energy	5	0.025786444769982608	0.018281411942208264	0	0	5
+Student	512	2	small	secondary	Diffusion	KDE	structured_energy	5	0.025786444769982608	0.018281411942208264	0	0	5
+Student	512	2	small	secondary	LGT	VAE	energy	5	-0.00714592626807074	0.008358652696986511	3	0	2
+Student	512	2	small	secondary	LGT	VAE	structured_energy	5	-0.00714592626807074	0.008358652696986511	3	0	2
+Student	512	2	large	primary	LGT	Flow	energy	5	0.0018751299306510804	0.00445965351932902	1	0	4
+Student	512	2	large	primary	LGT	Flow	structured_energy	5	0.0018751299306510804	0.00445965351932902	1	0	4
+Student	512	2	large	primary	LGT	Diffusion	energy	5	-0.035533423627588726	0.026785782739632245	5	0	0
+Student	512	2	large	primary	LGT	Diffusion	structured_energy	5	-0.035533423627588726	0.026785782739632245	5	0	0
+Student	512	2	large	secondary	Flow	VAE	energy	5	-0.007852013284354342	0.004811841620301706	5	0	0
+Student	512	2	large	secondary	Flow	VAE	structured_energy	5	-0.007852013284354342	0.004811841620301706	5	0	0
+Student	512	2	large	secondary	Diffusion	VAE	energy	5	0.02955654027388547	0.02053138003559664	1	0	4
+Student	512	2	large	secondary	Diffusion	VAE	structured_energy	5	0.02955654027388547	0.02053138003559664	1	0	4
+Student	512	2	large	secondary	Flow	GMM	energy	5	-0.00220167610204297	0.007239633517955538	2	0	3
+Student	512	2	large	secondary	Flow	GMM	structured_energy	5	-0.00220167610204297	0.007239633517955538	2	0	3
+Student	512	2	large	secondary	Diffusion	GMM	energy	5	0.03520687745619684	0.026820727438226288	0	0	5
+Student	512	2	large	secondary	Diffusion	GMM	structured_energy	5	0.03520687745619684	0.026820727438226288	0	0	5
+Student	512	2	large	secondary	Flow	KDE	energy	5	-0.0009970656803486157	0.005259268687567132	2	0	3
+Student	512	2	large	secondary	Flow	KDE	structured_energy	5	-0.0009970656803486157	0.005259268687567132	2	0	3
+Student	512	2	large	secondary	Diffusion	KDE	energy	5	0.03641148787789119	0.027596976311538898	0	0	5
+Student	512	2	large	secondary	Diffusion	KDE	structured_energy	5	0.03641148787789119	0.027596976311538898	0	0	5
+Student	512	2	large	secondary	LGT	VAE	energy	5	-0.005976883353703261	0.007342302376121182	4	0	1
+Student	512	2	large	secondary	LGT	VAE	structured_energy	5	-0.005976883353703261	0.007342302376121182	4	0	1
+Student	512	8	small	primary	LGT	Flow	energy	5	-0.0040503610717773164	0.004324212848406905	4	0	1
+Student	512	8	small	primary	LGT	Flow	structured_energy	5	0.0008467678997958362	0.011300104738002428	2	0	3
+Student	512	8	small	primary	LGT	Diffusion	energy	5	-0.005873379449280143	0.0055417071939018086	5	0	0
+Student	512	8	small	primary	LGT	Diffusion	structured_energy	5	-0.00440723760216034	0.009052507838978173	4	0	1
+Student	512	8	small	secondary	Flow	VAE	energy	5	0.0020885602177159873	0.00384217221357465	3	0	2
+Student	512	8	small	secondary	Flow	VAE	structured_energy	5	-0.014949027052464273	0.01093131427961304	5	0	0
+Student	512	8	small	secondary	Diffusion	VAE	energy	5	0.003911578595218814	0.0030680012530028187	0	0	5
+Student	512	8	small	secondary	Diffusion	VAE	structured_energy	5	-0.009695021550508096	0.009759594139990009	4	0	1
+Student	512	8	small	secondary	Flow	GMM	energy	5	7.560319594697943e-05	0.0036419679385985503	3	0	2
+Student	512	8	small	secondary	Flow	GMM	structured_energy	5	0.002599963271678887	0.007018073965993774	1	0	4
+Student	512	8	small	secondary	Diffusion	GMM	energy	5	0.001898621573449806	0.0034949406625925227	1	0	4
+Student	512	8	small	secondary	Diffusion	GMM	structured_energy	5	0.007853968773635063	0.008608934420279742	1	0	4
+Student	512	8	small	secondary	Flow	KDE	energy	5	0.0025158503899531297	0.004725774052973127	1	0	4
+Student	512	8	small	secondary	Flow	KDE	structured_energy	5	0.005672033269663697	0.006530099016196834	1	0	4
+Student	512	8	small	secondary	Diffusion	KDE	energy	5	0.0043388687674559565	0.004737671531688112	1	0	4
+Student	512	8	small	secondary	Diffusion	KDE	structured_energy	5	0.010926038771619873	0.010720891130144034	0	0	5
+Student	512	8	small	secondary	LGT	VAE	energy	5	-0.001961800854061329	0.0036888116580085536	3	0	2
+Student	512	8	small	secondary	LGT	VAE	structured_energy	5	-0.014102259152668436	0.013777845778579413	4	0	1
+Student	512	8	large	primary	LGT	Flow	energy	5	-0.0028717667545230903	0.0048040133506880075	4	0	1
+Student	512	8	large	primary	LGT	Flow	structured_energy	5	0.006704292362726943	0.006001009534162082	1	0	4
+Student	512	8	large	primary	LGT	Diffusion	energy	5	-0.07557775949420557	0.04214106336120945	5	0	0
+Student	512	8	large	primary	LGT	Diffusion	structured_energy	5	-0.1472773191684681	0.08776140008622463	5	0	0
+Student	512	8	large	secondary	Flow	VAE	energy	5	0.0024632503112172726	0.0020088007822298254	0	0	5
+Student	512	8	large	secondary	Flow	VAE	structured_energy	5	-0.010348332905250534	0.012543740965851695	4	0	1
+Student	512	8	large	secondary	Diffusion	VAE	energy	5	0.07516924305089975	0.04440798106121775	0	0	5
+Student	512	8	large	secondary	Diffusion	VAE	structured_energy	5	0.1436332786259445	0.0986161101336495	0	0	5
+Student	512	8	large	secondary	Flow	GMM	energy	5	-0.0007076760666088255	0.0006582225694984495	4	0	1
+Student	512	8	large	secondary	Flow	GMM	structured_energy	5	-0.0033641754520931455	0.005427905741261917	4	0	1
+Student	512	8	large	secondary	Diffusion	GMM	energy	5	0.07199831667307365	0.045177848310289065	0	0	5
+Student	512	8	large	secondary	Diffusion	GMM	structured_energy	5	0.15061743607910189	0.09130325583471996	0	0	5
+Student	512	8	large	secondary	Flow	KDE	energy	5	0.001732571127397325	0.00430135854018227	2	0	3
+Student	512	8	large	secondary	Flow	KDE	structured_energy	5	-0.0002921054541083365	0.005773366824516029	2	0	3
+Student	512	8	large	secondary	Diffusion	KDE	energy	5	0.07443856386707981	0.04150980355641576	0	0	5
+Student	512	8	large	secondary	Diffusion	KDE	structured_energy	5	0.1536895060770867	0.09283540289076055	0	0	5
+Student	512	8	large	secondary	LGT	VAE	energy	5	-0.0004085164433058175	0.004277814136189243	3	0	2
+Student	512	8	large	secondary	LGT	VAE	structured_energy	5	-0.00364404054252359	0.011738625157086246	3	0	2

@@ -14,7 +14,8 @@ Extension of the Part 12 comparative benchmark. The [frozen design](DESIGN.md) (
 ## Run
 
 ```bash
-python -m pip install -r ../benchmark/requirements.txt -r ../benchmark/requirements-neural.txt
+python -m pip install -r ../benchmark/requirements.txt
+python -m pip install -r ../benchmark/requirements-neural.txt
 python -m unittest discover -s tests -v
 python neural_run.py --law "Curved mixture" --n 128 --d 2 --smoke --output /tmp/neural-smoke
 python neural_run.py --law "Curved mixture" --n 128 --d 2 --output /tmp/neural-cells/mixture-128-2

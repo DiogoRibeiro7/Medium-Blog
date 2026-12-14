@@ -1,0 +1,25 @@
+{
+  "design_sha256": "f93f32fc3b7feaeca3fdf507f7cea237900ceb28eba8d03329eb0535b82bbfbb",
+  "git_commits": [
+    "3313365821220017faa2f7d7ec249ff31db5f3ec"
+  ],
+  "run_ids": [
+    "49301079428"
+  ],
+  "files": {
+    "archive-check.tsv": "a3955be623dc1535708a9474cd42b6f2983569c6466a51c1b24f60129854d67f",
+    "candidates.tsv": "d1e3126f9fb8356259e59512859e5172be0b1e7cd223adf3e10dcd75d57edf6d",
+    "environment.json": "3936afef327e0e6a19ec6de88cc252ef54e1b3169ad9191ea6d19fa45a1a43b7",
+    "failures.json": "f502f50efd9ac6041cf265ecee0fa4dbaec4b3f5b265b9e55ccdd763fbfe8e30",
+    "figures/energy-by-family.png": "ad94d8ea63fe5c76ca27294732db33cf5ab12c1db270efeb69dc9c454cbb9d98",
+    "figures/print/energy-by-family.pdf": "88826c3dc589143e7a815b018a374492d2e97c74453685c953ed0ce4582d8e83",
+    "figures/print/resource-frontier.pdf": "e2b219857e4541e304056b4060f13102266a872e57f0920b9467d2f0b3fc1a16",
+    "figures/print/structured_energy-by-family.pdf": "68d94a436bf8034b777fd3c029563859209548a9c209cdc44e5827e52e479b50",
+    "figures/resource-frontier.png": "a0a89a882ef1b4a9c00031641c34a7b05bb3ea07765cefcbc1c48d8725424fac",
+    "figures/structured_energy-by-family.png": "aa238bfb5b764aac4f7c9ac6bce633a72d08d0e65fd896d8f72655d6f1229a9a",
+    "paired.tsv": "e843a8a32facd59c02268bfaaa89731a893d9b75b12148467a3f94ac0b2f8a5f",
+    "resources.tsv": "36f901e015a2c54a80b056f5d4874c9bf2622d4c2f1dc8e81fd382a83d38d91d",
+    "results.tsv": "47425bcc3bd6693f1cd98568f578da95e3b1c9f168a06909cb6f1eb070de17c4",
+    "summary.tsv": "cd115a3c2da9bef768c4329fbd34facca4e6d3d4bf5a534ca528d3e8a907e84d"
+  }
+}
