@@ -1,0 +1,70 @@
+cbpp: mode [-1.41, -0.979, -1.115, -1.559, -0.364]; reference acceptance 0.295, max split R-hat 1.0005, min batch-means ESS 6979 of 16000
+  seed 11: training acceptance 0.299, split R-hat 1.041; GMM=2 KDE=0.05 mean/LGT=5/2
+  seed 23: training acceptance 0.284, split R-hat 1.034; GMM=2 KDE=0.35 mean/LGT=0/0
+  seed 37: training acceptance 0.308, split R-hat 1.019; GMM=1 KDE=0.2 mean/LGT=0/0
+  seed 51: training acceptance 0.310, split R-hat 1.037; GMM=1 KDE=0.2 mean/LGT=6/2
+  seed 79: training acceptance 0.304, split R-hat 1.048; GMM=2 KDE=0.2 mean/LGT=0/0
+toenail: mode [-1.585, -0.164, -0.389, -0.136, 1.372]; reference acceptance 0.290, max split R-hat 1.0012, min batch-means ESS 7975 of 16000
+  seed 11: training acceptance 0.273, split R-hat 1.036; GMM=1 KDE=0.35 mean/LGT=0/0
+  seed 23: training acceptance 0.291, split R-hat 1.030; GMM=1 KDE=0.05 mean/LGT=0/0
+  seed 37: training acceptance 0.294, split R-hat 1.017; GMM=8 KDE=0.2 mean/LGT=0/1
+  seed 51: training acceptance 0.298, split R-hat 1.026; GMM=8 KDE=0.35 mean/LGT=0/0
+  seed 79: training acceptance 0.280, split R-hat 1.024; GMM=8 KDE=0.1 mean/LGT=7/2
+
+cbpp: parameters intercept, period 2, period 3, period 4, log sigma; mean over five training runs
+model            energy   mean_error   corr_error interval_err   mass_error predictive_e predictive_e        close
+Gaussian         0.0109       0.0589       0.0586       0.0272       0.0100       0.0028       0.0032       0.0468
+GMM              0.0089       0.0504       0.0569       0.0298       0.0111       0.0027       0.0094       0.0527
+KDE              0.0080       0.0520       0.0557       0.0268       0.0098       0.0027       0.0069       0.5006
+Mean-only        0.0101       0.0549       0.0580       0.0265       0.0098       0.0028       0.0031       0.0483
+LGT              0.0104       0.0554       0.0611       0.0269       0.0099       0.0028       0.0038       0.0498
+Resample         0.0103       0.0560       0.0611       0.0335       0.0116       0.0030       0.0044       1.0000
+Reference        0.0070       0.0251       0.0181       0.0160       0.0078       0.0031       0.0076       0.0540
+  GMM selected: 2, 2, 1, 1, 2
+  KDE selected: 0.05, 0.35, 0.2, 0.2, 0.2
+  Mean-only selected: 5, 0, 0, 6, 0
+  LGT selected: 2, 0, 0, 2, 0
+  LGT vs Gaussian, energy: lower/tied/higher in 1/3/1 runs
+  LGT vs Gaussian, interval_error: lower/tied/higher in 1/3/1 runs
+  LGT vs Gaussian, predictive_energy: lower/tied/higher in 1/3/1 runs
+  LGT vs Mean-only, energy: lower/tied/higher in 0/3/2 runs
+  LGT vs Mean-only, interval_error: lower/tied/higher in 1/3/1 runs
+  LGT vs Mean-only, predictive_energy: lower/tied/higher in 1/3/1 runs
+  LGT vs GMM, energy: lower/tied/higher in 2/0/3 runs
+  LGT vs GMM, interval_error: lower/tied/higher in 3/0/2 runs
+  LGT vs GMM, predictive_energy: lower/tied/higher in 3/0/2 runs
+  LGT vs KDE, energy: lower/tied/higher in 1/0/4 runs
+  LGT vs KDE, interval_error: lower/tied/higher in 2/0/3 runs
+  LGT vs KDE, predictive_energy: lower/tied/higher in 2/0/3 runs
+  LGT vs Resample, energy: lower/tied/higher in 2/0/3 runs
+  LGT vs Resample, interval_error: lower/tied/higher in 5/0/0 runs
+  LGT vs Resample, predictive_energy: lower/tied/higher in 4/0/1 runs
+
+toenail: parameters intercept, terbinafine, month, terbinafine x month, log sigma; mean over five training runs
+model            energy   mean_error   corr_error interval_err   mass_error predictive_e predictive_e        close
+Gaussian         0.0136       0.0614       0.0514       0.0277       0.0157       0.0048       0.0050       0.0583
+GMM              0.0162       0.0619       0.0515       0.0248       0.0131       0.0045       0.0051       0.0693
+KDE              0.0168       0.0602       0.0470       0.0336       0.0127       0.0047       0.0050       0.5188
+Mean-only        0.0132       0.0590       0.0517       0.0271       0.0159       0.0047       0.0049       0.0576
+LGT              0.0134       0.0601       0.0494       0.0276       0.0157       0.0048       0.0049       0.0581
+Resample         0.0180       0.0539       0.0469       0.0310       0.0157       0.0047       0.0053       1.0000
+Reference        0.0089       0.0200       0.0225       0.0080       0.0066       0.0053       0.0047       0.0619
+  GMM selected: 1, 1, 8, 8, 8
+  KDE selected: 0.35, 0.05, 0.2, 0.35, 0.1
+  Mean-only selected: 0, 0, 0, 0, 7
+  LGT selected: 0, 0, 1, 0, 2
+  LGT vs Gaussian, energy: lower/tied/higher in 1/3/1 runs
+  LGT vs Gaussian, interval_error: lower/tied/higher in 1/3/1 runs
+  LGT vs Gaussian, predictive_energy: lower/tied/higher in 1/3/1 runs
+  LGT vs Mean-only, energy: lower/tied/higher in 1/3/1 runs
+  LGT vs Mean-only, interval_error: lower/tied/higher in 1/3/1 runs
+  LGT vs Mean-only, predictive_energy: lower/tied/higher in 0/3/2 runs
+  LGT vs GMM, energy: lower/tied/higher in 2/0/3 runs
+  LGT vs GMM, interval_error: lower/tied/higher in 1/0/4 runs
+  LGT vs GMM, predictive_energy: lower/tied/higher in 2/0/3 runs
+  LGT vs KDE, energy: lower/tied/higher in 5/0/0 runs
+  LGT vs KDE, interval_error: lower/tied/higher in 4/0/1 runs
+  LGT vs KDE, predictive_energy: lower/tied/higher in 2/0/3 runs
+  LGT vs Resample, energy: lower/tied/higher in 4/0/1 runs
+  LGT vs Resample, interval_error: lower/tied/higher in 5/0/0 runs
+  LGT vs Resample, predictive_energy: lower/tied/higher in 2/0/3 runs

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "dataset": "lme4-cbpp-toenail",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "b922b521b1b0fc48a7f02eb67e09ab529ee877fa",
+  "record": [
+    "external/lme4-cbpp/metadata.yaml",
+    "external/lme4-toenail/metadata.yaml"
+  ],
+  "folder": "lgt-bayesian-posterior",
+  "target": "lgt-bayesian-posterior/.cache/lme4",
+  "retrieved": "2026-12-11",
+  "note": "lme4 datasets cbpp and toenail as CSV conversions by Rdatasets at commit 1dcc2bf5f955cc1224a3e1307256e1fe86b68dae, the pins of the registry records lme4-cbpp and lme4-toenail. GPL-2 | GPL-3 (lme4).",
+  "files": [
+    {
+      "path": "cbpp.csv",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/lme4/cbpp.csv",
+      "bytes": 708,
+      "sha256": "8919ad586aabfa75fa3b3ece7ad7b398c7b31bf17467f17c304cbec86afa910a"
+    },
+    {
+      "path": "toenail.csv",
+      "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/lme4/toenail.csv",
+      "bytes": 80725,
+      "sha256": "2d147344995318ae5fd4de6d7eb05765b095084eb20f6821e1850a216b022564"
+    }
+  ]
+}

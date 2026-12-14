@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-bayesian-posterior/**'
       - '.github/workflows/lgt-bayesian-posterior.yml'
+      - 'data_sources/lme4-lgt-bayesian-posterior.json'
   push:
     branches: [main]
     paths:
       - 'lgt-bayesian-posterior/**'
       - '.github/workflows/lgt-bayesian-posterior.yml'
+      - 'data_sources/lme4-lgt-bayesian-posterior.json'
 
 permissions:
   contents: read
@@ -44,3 +46,26 @@ jobs:
           test -s figures/posterior-fidelity.png
           test -s figures/predictive-credible.png
           test -s figures/posterior-geometry.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          cp real-diagnostics.tsv "$RUNNER_TEMP/expected-real-diagnostics.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv "$RUNNER_TEMP/expected-real-diagnostics.tsv" real-diagnostics.tsv
+          test -s figures/real-posterior-fidelity.png
+          test -s figures/print/real-posterior-fidelity.pdf
+          test -s figures/real-posterior-geometry.png
+          test -s figures/print/real-posterior-geometry.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-bayesian-posterior-real-data
+          path: |
+            lgt-bayesian-posterior/real-*.tsv
+            lgt-bayesian-posterior/figures/real-*.png
+            lgt-bayesian-posterior/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn

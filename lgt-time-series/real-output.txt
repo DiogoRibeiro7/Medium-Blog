@@ -1,0 +1,43 @@
+seed 11: train/validation/test/reference days = 602/265/318/254; block=4; LGT-level/temporal steps=25/25
+seed 23: train/validation/test/reference days = 616/297/264/262; block=4; LGT-level/temporal steps=23/23
+seed 37: train/validation/test/reference days = 473/289/285/392; block=12; LGT-level/temporal steps=9/9
+seed 51: train/validation/test/reference days = 604/284/228/323; block=4; LGT-level/temporal steps=24/24
+seed 79: train/validation/test/reference days = 603/318/294/224; block=12; LGT-level/temporal steps=25/25
+
+1439 complete UTC days, 2016-2019; France and Germany; 24 hours; whole ISO weeks split .4/.2/.2/.2
+Mean test discrepancies over five splits (close is diagnostic)
+model               energy       acf     cross  spectrum coherence occupancy     dwell     close weekend_s
+Gaussian            0.0630    0.0195    0.0381    0.0166    0.0493    0.1353    0.1214    0.0000    0.0433
+VAR-residual        0.3961    0.1976    0.0745    0.1919    0.3024    0.1821    0.1878    0.0000    0.2673
+Block bootstrap     0.3962    0.3697    0.2238    0.3597    0.3337    0.1279    0.3689    0.0000    0.1914
+LGT-level           0.0432    0.0276    0.0414    0.0182    0.0690    0.1085    0.1002    0.0008    0.0230
+LGT-temporal        0.0429    0.0281    0.0416    0.0175    0.0694    0.1089    0.0999    0.0032    0.0190
+Reference           0.0350    0.0199    0.0268    0.0113    0.0509    0.0954    0.0738    0.0757    0.0167
+Block bootstrap selected: 4,4,12,4,12
+LGT-level selected: 25,23,9,24,25
+LGT-temporal selected: 25,23,9,24,25
+  LGT-temporal vs LGT-level, energy: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs LGT-level, acf: lower/tied/higher in 1/0/4 splits
+  LGT-temporal vs LGT-level, spectrum: lower/tied/higher in 4/0/1 splits
+  LGT-temporal vs LGT-level, dwell: lower/tied/higher in 2/0/3 splits
+  LGT-temporal vs LGT-level, weekend_share_error: lower/tied/higher in 3/1/1 splits
+  LGT-temporal vs VAR-residual, energy: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs VAR-residual, acf: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs VAR-residual, spectrum: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs VAR-residual, dwell: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs VAR-residual, weekend_share_error: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Block bootstrap, energy: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Block bootstrap, acf: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Block bootstrap, spectrum: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Block bootstrap, dwell: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Block bootstrap, weekend_share_error: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Gaussian, energy: lower/tied/higher in 5/0/0 splits
+  LGT-temporal vs Gaussian, acf: lower/tied/higher in 1/0/4 splits
+  LGT-temporal vs Gaussian, spectrum: lower/tied/higher in 2/0/3 splits
+  LGT-temporal vs Gaussian, dwell: lower/tied/higher in 4/0/1 splits
+  LGT-temporal vs Gaussian, weekend_share_error: lower/tied/higher in 4/0/1 splits
+  LGT-level vs Gaussian, energy: lower/tied/higher in 5/0/0 splits
+  LGT-level vs Gaussian, acf: lower/tied/higher in 1/0/4 splits
+  LGT-level vs Gaussian, spectrum: lower/tied/higher in 2/0/3 splits
+  LGT-level vs Gaussian, dwell: lower/tied/higher in 4/0/1 splits
+  LGT-level vs Gaussian, weekend_share_error: lower/tied/higher in 4/0/1 splits

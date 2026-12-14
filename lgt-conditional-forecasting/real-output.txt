@@ -1,0 +1,54 @@
+France-Germany: train/validation/test origins 6556/539/1646; k=12 GMM=1 checkpoints=0/0
+Spain-Italy: train/validation/test origins 6572/539/1649; k=12 GMM=6 checkpoints=12/8
+
+France-Germany: mean over the nine test months (hour-matched resampling uses the clock and is a reference)
+model                         energy        crps   variogram  coverage80     width80        rmse joint_brier
+Unconditional Gaussian        0.5854      0.5358      0.0716      0.8075      2.5149      0.9315      0.0464
+VAR-residual                  0.2954      0.2508      0.0501      0.6805      0.8239      0.4759      0.0311
+Conditional GMM               0.2816      0.2409      0.0464      0.8115      1.1263      0.4643      0.0294
+Local resampling              0.2548      0.2179      0.0441      0.7727      0.9344      0.4278      0.0296
+Local Gaussian                0.2552      0.2182      0.0433      0.7771      0.9408      0.4290      0.0309
+Mean-only                     0.2552      0.2182      0.0433      0.7771      0.9408      0.4290      0.0309
+Conditional LGT               0.2552      0.2182      0.0433      0.7771      0.9408      0.4290      0.0309
+Hour-matched resampling       0.6022      0.5592      0.0730      0.6892      2.0910      0.9568      0.0761
+  Conditional LGT vs Local Gaussian, energy: lower/tied/higher in 0/9/0 months
+  Conditional LGT vs Local Gaussian, crps: lower/tied/higher in 0/9/0 months
+  Conditional LGT vs Local Gaussian, variogram: lower/tied/higher in 0/9/0 months
+  Conditional LGT vs Mean-only, energy: lower/tied/higher in 0/9/0 months
+  Conditional LGT vs Mean-only, crps: lower/tied/higher in 0/9/0 months
+  Conditional LGT vs Mean-only, variogram: lower/tied/higher in 0/9/0 months
+  Conditional LGT vs Local resampling, energy: lower/tied/higher in 3/0/6 months
+  Conditional LGT vs Local resampling, crps: lower/tied/higher in 4/0/5 months
+  Conditional LGT vs Local resampling, variogram: lower/tied/higher in 7/0/2 months
+  Conditional LGT vs Conditional GMM, energy: lower/tied/higher in 6/0/3 months
+  Conditional LGT vs Conditional GMM, crps: lower/tied/higher in 6/0/3 months
+  Conditional LGT vs Conditional GMM, variogram: lower/tied/higher in 7/0/2 months
+  Conditional LGT vs VAR-residual, energy: lower/tied/higher in 9/0/0 months
+  Conditional LGT vs VAR-residual, crps: lower/tied/higher in 8/0/1 months
+  Conditional LGT vs VAR-residual, variogram: lower/tied/higher in 9/0/0 months
+
+Spain-Italy: mean over the nine test months (hour-matched resampling uses the clock and is a reference)
+model                         energy        crps   variogram  coverage80     width80        rmse joint_brier
+Unconditional Gaussian        0.6128      0.5732      0.0648      0.7688      2.5078      0.9924      0.0931
+VAR-residual                  0.3658      0.3237      0.0562      0.6315      0.9773      0.5916      0.1108
+Conditional GMM               0.3019      0.2668      0.0515      0.7695      1.2434      0.5266      0.0708
+Local resampling              0.2956      0.2615      0.0521      0.7630      1.1963      0.5197      0.0636
+Local Gaussian                0.3077      0.2721      0.0539      0.7988      1.2093      0.5173      0.0672
+Mean-only                     0.2956      0.2609      0.0527      0.7876      1.1764      0.5157      0.0646
+Conditional LGT               0.2955      0.2613      0.0523      0.7847      1.2229      0.5207      0.0641
+Hour-matched resampling       0.4124      0.3851      0.0456      0.7620      1.7213      0.7031      0.0834
+  Conditional LGT vs Local Gaussian, energy: lower/tied/higher in 7/0/2 months
+  Conditional LGT vs Local Gaussian, crps: lower/tied/higher in 7/0/2 months
+  Conditional LGT vs Local Gaussian, variogram: lower/tied/higher in 8/0/1 months
+  Conditional LGT vs Mean-only, energy: lower/tied/higher in 3/0/6 months
+  Conditional LGT vs Mean-only, crps: lower/tied/higher in 3/0/6 months
+  Conditional LGT vs Mean-only, variogram: lower/tied/higher in 5/0/4 months
+  Conditional LGT vs Local resampling, energy: lower/tied/higher in 6/0/3 months
+  Conditional LGT vs Local resampling, crps: lower/tied/higher in 6/0/3 months
+  Conditional LGT vs Local resampling, variogram: lower/tied/higher in 5/0/4 months
+  Conditional LGT vs Conditional GMM, energy: lower/tied/higher in 5/0/4 months
+  Conditional LGT vs Conditional GMM, crps: lower/tied/higher in 5/0/4 months
+  Conditional LGT vs Conditional GMM, variogram: lower/tied/higher in 3/0/6 months
+  Conditional LGT vs VAR-residual, energy: lower/tied/higher in 8/0/1 months
+  Conditional LGT vs VAR-residual, crps: lower/tied/higher in 8/0/1 months
+  Conditional LGT vs VAR-residual, variogram: lower/tied/higher in 6/0/3 months

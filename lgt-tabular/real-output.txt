@@ -1,0 +1,98 @@
+Red seed 11: GMM=8 KDE=0.1 mean/LGT=14/36 VAE=beta=1.0;epoch=120
+Red seed 23: GMM=4 KDE=0.1 mean/LGT=36/35 VAE=beta=1.0;epoch=120
+Red seed 37: GMM=8 KDE=0.2 mean/LGT=0/1 VAE=beta=1.0;epoch=120
+Red seed 51: GMM=8 KDE=0.1 mean/LGT=7/31 VAE=beta=1.0;epoch=120
+Red seed 79: GMM=8 KDE=0.1 mean/LGT=14/31 VAE=beta=1.0;epoch=60
+White seed 11: GMM=8 KDE=0.2 mean/LGT=24/4 VAE=beta=1.0;epoch=120
+White seed 23: GMM=8 KDE=0.1 mean/LGT=22/36 VAE=beta=1.0;epoch=120
+White seed 37: GMM=4 KDE=0.1 mean/LGT=1/1 VAE=beta=1.0;epoch=120
+White seed 51: GMM=2 KDE=0.1 mean/LGT=0/0 VAE=beta=1.0;epoch=120
+White seed 79: GMM=8 KDE=0.1 mean/LGT=0/36 VAE=beta=1.0;epoch=60
+
+Wine Quality (PMLB copy): exact duplicate rows removed before splitting: Red 240, White 937
+
+Red: train/validation/test/reference = 400/320/320/319; mean held-out metrics over five splits
+model           energy marginal_w1   corr_rmse joint_tail_error     invalid   tstr_rmse       close       exact     mia_auc
+Gaussian        0.0183      0.2639      0.0954      0.0106      0.2994      0.9650      0.0000      0.0000      0.4852
+Copula          0.0103      0.1071      0.0890      0.0094      0.0131      1.1624      0.0031      0.0000      0.5079
+GMM             0.0115      0.1689      0.1002      0.0200      0.1544      0.9886      0.0031      0.0000      0.5415
+  selected: 8, 4, 8, 8, 8
+KDE             0.0108      0.1217      0.0972      0.0194      0.0638      1.1484      0.8313      0.0000      0.7753
+  selected: 0.1, 0.1, 0.2, 0.1, 0.1
+Mean-only       0.0157      0.2379      0.0972      0.0125      0.2731      0.9929      0.0000      0.0000      0.4900
+  selected: 14, 36, 0, 7, 14
+LGT             0.0125      0.1622      0.1027      0.0231      0.1519      1.1935      0.0969      0.0000      0.6001
+  selected: 36, 35, 1, 31, 31
+VAE             0.0116      0.1592      0.1184      0.0087      0.1350      1.2091      0.0006      0.0000      0.5102
+  selected: beta=1.0;epoch=120, beta=1.0;epoch=120, beta=1.0;epoch=120, beta=1.0;epoch=120, beta=1.0;epoch=60
+Bootstrap       0.0122      0.1250      0.0969      0.0075      0.0000      1.2501      1.0000      1.0000      0.7718
+Reference       0.0073      0.0922      0.0780      0.0056      0.0000      0.9862      0.0621      0.0000      0.5005
+TRTR RMSE: 0.9497
+Invalid rows by constraint (share of released rows): measurement at or below zero / free SO2 above total SO2
+  Gaussian   0.2537 / 0.1306
+  Copula     0.0000 / 0.0131
+  GMM        0.1319 / 0.0575
+  KDE        0.0544 / 0.0125
+  Mean-only  0.2325 / 0.1194
+  LGT        0.1263 / 0.0588
+  VAE        0.1006 / 0.0525
+  Bootstrap  0.0000 / 0.0000
+  Reference  0.0000 / 0.0000
+  LGT vs Mean-only energy   : lower/tied/higher in 5/0/0 splits
+  LGT vs Mean-only invalid  : lower/tied/higher in 5/0/0 splits
+  LGT vs Mean-only tstr_rmse: lower/tied/higher in 2/0/3 splits
+  LGT vs GMM       energy   : lower/tied/higher in 2/0/3 splits
+  LGT vs GMM       invalid  : lower/tied/higher in 4/0/1 splits
+  LGT vs GMM       tstr_rmse: lower/tied/higher in 2/0/3 splits
+  LGT vs KDE       energy   : lower/tied/higher in 2/0/3 splits
+  LGT vs KDE       invalid  : lower/tied/higher in 0/0/5 splits
+  LGT vs KDE       tstr_rmse: lower/tied/higher in 4/0/1 splits
+  LGT vs Copula    energy   : lower/tied/higher in 1/0/4 splits
+  LGT vs Copula    invalid  : lower/tied/higher in 0/0/5 splits
+  LGT vs Copula    tstr_rmse: lower/tied/higher in 1/0/4 splits
+  LGT vs VAE       energy   : lower/tied/higher in 2/0/3 splits
+  LGT vs VAE       invalid  : lower/tied/higher in 4/0/1 splits
+  LGT vs VAE       tstr_rmse: lower/tied/higher in 3/0/2 splits
+
+White: train/validation/test/reference = 600/600/600/600; mean held-out metrics over five splits
+model           energy marginal_w1   corr_rmse joint_tail_error     invalid   tstr_rmse       close       exact     mia_auc
+Gaussian        0.0116      0.2032      0.0771      0.0143      0.1430      0.9654      0.0003      0.0000      0.4976
+Copula          0.0072      0.0939      0.0786      0.0083      0.0007      1.1087      0.0027      0.0000      0.5003
+GMM             0.0069      0.1277      0.0730      0.0183      0.0807      0.9710      0.0023      0.0000      0.5110
+  selected: 8, 8, 4, 2, 8
+KDE             0.0073      0.1028      0.0710      0.0250      0.0133      1.2255      0.9683      0.0000      0.8050
+  selected: 0.2, 0.1, 0.1, 0.1, 0.1
+Mean-only       0.0103      0.1914      0.0788      0.0140      0.1423      0.9694      0.0010      0.0000      0.4965
+  selected: 24, 22, 1, 0, 0
+LGT             0.0097      0.1618      0.0809      0.0243      0.0937      0.9607      0.0410      0.0000      0.5497
+  selected: 4, 36, 1, 0, 36
+VAE             0.0095      0.1408      0.0990      0.0080      0.0527      1.0997      0.0007      0.0000      0.5000
+  selected: beta=1.0;epoch=120, beta=1.0;epoch=120, beta=1.0;epoch=120, beta=1.0;epoch=120, beta=1.0;epoch=60
+Bootstrap       0.0069      0.0897      0.0722      0.0093      0.0000      1.2491      1.0000      1.0000      0.8153
+Reference       0.0039      0.0682      0.0622      0.0043      0.0000      0.9295      0.0583      0.0000      0.4865
+TRTR RMSE: 1.0024
+Invalid rows by constraint (share of released rows): measurement at or below zero / free SO2 above total SO2
+  Gaussian   0.1427 / 0.0017
+  Copula     0.0000 / 0.0007
+  GMM        0.0807 / 0.0010
+  KDE        0.0130 / 0.0003
+  Mean-only  0.1420 / 0.0017
+  LGT        0.0933 / 0.0013
+  VAE        0.0520 / 0.0010
+  Bootstrap  0.0000 / 0.0000
+  Reference  0.0000 / 0.0000
+  LGT vs Mean-only energy   : lower/tied/higher in 3/1/1 splits
+  LGT vs Mean-only invalid  : lower/tied/higher in 4/1/0 splits
+  LGT vs Mean-only tstr_rmse: lower/tied/higher in 3/1/1 splits
+  LGT vs GMM       energy   : lower/tied/higher in 0/0/5 splits
+  LGT vs GMM       invalid  : lower/tied/higher in 1/0/4 splits
+  LGT vs GMM       tstr_rmse: lower/tied/higher in 2/0/3 splits
+  LGT vs KDE       energy   : lower/tied/higher in 0/0/5 splits
+  LGT vs KDE       invalid  : lower/tied/higher in 0/0/5 splits
+  LGT vs KDE       tstr_rmse: lower/tied/higher in 4/0/1 splits
+  LGT vs Copula    energy   : lower/tied/higher in 1/0/4 splits
+  LGT vs Copula    invalid  : lower/tied/higher in 0/0/5 splits
+  LGT vs Copula    tstr_rmse: lower/tied/higher in 4/0/1 splits
+  LGT vs VAE       energy   : lower/tied/higher in 2/0/3 splits
+  LGT vs VAE       invalid  : lower/tied/higher in 2/0/3 splits
+  LGT vs VAE       tstr_rmse: lower/tied/higher in 4/0/1 splits

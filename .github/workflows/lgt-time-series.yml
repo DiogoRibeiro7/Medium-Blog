@@ -5,11 +5,13 @@ on:
     paths:
       - 'lgt-time-series/**'
       - '.github/workflows/lgt-time-series.yml'
+      - 'data_sources/energy-charts-lgt-time-series.json'
   push:
     branches: [main]
     paths:
       - 'lgt-time-series/**'
       - '.github/workflows/lgt-time-series.yml'
+      - 'data_sources/energy-charts-lgt-time-series.json'
 
 permissions:
   contents: read
@@ -42,3 +44,25 @@ jobs:
           test -s figures/example-paths.png
           test -s figures/benchmark.png
           test -s figures/temporal-diagnostics.png
+      - name: Reproduce the real-data validation and check its results
+        run: |
+          cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"
+          rm -f figures/real-*.png figures/print/real-*.pdf
+          python real_data.py > "$RUNNER_TEMP/real-output.txt"
+          cat "$RUNNER_TEMP/real-output.txt"
+          python verify_real.py "$RUNNER_TEMP/expected-real-results.tsv" real-results.tsv
+          test -s figures/real-benchmark.png
+          test -s figures/print/real-benchmark.pdf
+          test -s figures/real-daily-paths.png
+          test -s figures/print/real-daily-paths.pdf
+      - name: Keep the regenerated real-data evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lgt-time-series-real-data
+          path: |
+            lgt-time-series/real-*.tsv
+            lgt-time-series/figures/real-*.png
+            lgt-time-series/figures/print/real-*.pdf
+            ${{ runner.temp }}/real-output.txt
+          if-no-files-found: warn
