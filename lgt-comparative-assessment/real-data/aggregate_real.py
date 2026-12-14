@@ -68,11 +68,16 @@ def validate(results: list[Row], cands: list[Row], resources: list[Row], env: li
     if set(groups) != expected:
         raise ValueError("Incomplete candidate grid")
     splits: dict[tuple[str, ...], set[str]] = defaultdict(set)
-    tables: dict[str, set[str]] = defaultdict(set)
+    # Each cell builds its table once. Cells of one population must agree on the row count; their
+    # digests may differ, because NumPy's vectorised log can differ in the last bit between processor
+    # families (deviation recorded in DESIGN.md). Every digest is kept in the manifest.
+    tables: dict[tuple[str, ...], set[str]] = defaultdict(set)
+    rows: dict[str, set[int]] = defaultdict(set)
     for e in env:
-        tables[e["population"]].add(e["table_sha256"])
-    if any(len(v) != 1 for v in tables.values()):
-        raise ValueError("Cells built different population tables")
+        tables[(e["population"], str(e["n"]), str(e["d"]))].add(e["table_sha256"])
+        rows[e["population"]].add(int(e["table_rows"]))
+    if any(len(v) != 1 for v in tables.values()) or any(len(v) != 1 for v in rows.values()):
+        raise ValueError("A cell used more than one table, or cells of a population differ in rows")
     for k, row in res.items():
         plan = candidates(row["family"])
         cs = sorted(groups[k], key=lambda c: int(c["index"]))
@@ -236,7 +241,8 @@ def main() -> None:
     if {r["design_sha256"] for r in env} != {design_sha}:
         raise ValueError("Worker design hash does not match the design")
     manifest = {"design_sha256": design_sha,
-                "population_tables": {e["population"]: {"sha256": e["table_sha256"], "rows": e["table_rows"]} for e in env},
+                "population_tables": {f'{e["population"]} n={e["n"]} d={e["d"]}': {"sha256": e["table_sha256"], "rows": e["table_rows"],
+                                      "cpu": e["cpu"]} for e in env},
                 "git_commits": sorted({r["git_commit"] for r in env}), "run_ids": sorted({r["run_id"] for r in env}),
                 "files": {p.relative_to(a.output).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                           for p in sorted(a.output.rglob("*")) if p.is_file() and p.name != "manifest.json"}}
