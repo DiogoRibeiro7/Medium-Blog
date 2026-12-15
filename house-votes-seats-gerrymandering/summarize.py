@@ -85,6 +85,15 @@ def main() -> str:
     p["grp"] = p.drawer.map({"R": "R", "D": "D", "Court": "N", "Commission": "N", "Split": "N"})
     p["us_seats"] = p.bias_us * p.seats
     t = p[p.year <= 2024].pivot_table(index="year", columns="grp", values="us_seats", aggfunc="sum")
+    pooled = p[p.v.notna() & p.s.notna()]
+    L.append(f"state-elections in the pooled responsiveness fit (2+ seats, 1972-2026): {len(pooled)}")
+    q = p[(p.seats >= 5) & (p.year <= 2024)].sort_values(["state_po", "year"]).copy()
+    for col in ["bonus_share", "bias_us"]:
+        q["d_" + col] = q.groupby("state_po")[col].diff()
+    dq = q[["d_bonus_share", "d_bias_us"]].dropna()
+    L.append(f"correlation of election-to-election changes, seat bonus vs uniform-swing bias (5+ seats, to 2024): "
+             f"{dq.corr().iloc[0, 1]:.3f} (n={len(dq)})")
+    L.append("")
     L.append("STATE-LEVEL UNIFORM-SWING BIAS SUMMED BY DRAWER (seats)")
     for y, r in t.iterrows():
         L.append(f"{y}: D {r.get('D', float('nan')):+.1f}, neutral {r.get('N', float('nan')):+.1f}, R {r.get('R', float('nan')):+.1f}")
