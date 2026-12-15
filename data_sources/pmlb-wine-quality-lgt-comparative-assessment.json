@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset": "uci-wine-quality-pmlb",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "e0876bd9a2c3795993961d90991bb12698c3f353",
+  "record": "external/uci-wine-quality-pmlb/metadata.yaml",
+  "folder": "lgt-comparative-assessment",
+  "target": "lgt-comparative-assessment/real-data/.cache/pmlb",
+  "retrieved": "2026-12-14",
+  "note": "Wine Quality (Cortez et al. 2009), white wines only, in the PMLB copy at commit 7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68, read through GitHub's Git LFS media endpoint; the SHA-256 equals the LFS object id. CC BY 4.0. This consumer was recorded on registry branch source/lgt-comparative-real-data at this commit.",
+  "files": [
+    {
+      "path": "datasets/wine_quality_white/wine_quality_white.tsv.gz",
+      "url": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/7c1f4bdc00136dc2e55c87fa6b8ba6e8af6d1a68/datasets/wine_quality_white/wine_quality_white.tsv.gz",
+      "bytes": 70816,
+      "sha256": "0d39f17afc3a1712bd6c460aa941aed7835b3feb142538adfdd31ddc2451d60d"
+    }
+  ]
+}

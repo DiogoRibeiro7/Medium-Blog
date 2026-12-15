@@ -1,0 +1,124 @@
+name: LGT comparative benchmark on real populations
+
+on:
+  pull_request:
+    paths:
+      - 'lgt-comparative-assessment/real-data/**'
+      - 'data_sources/*-lgt-comparative-assessment.json'
+      - '.github/workflows/lgt-comparative-real-data.yml'
+  push:
+    branches: [research/lgt-comparative-real-data]
+    paths:
+      - 'lgt-comparative-assessment/real-data/*.py'
+      - 'lgt-comparative-assessment/real-data/design.json'
+      - 'lgt-comparative-assessment/real-data/tests/**'
+      - 'data_sources/*-lgt-comparative-assessment.json'
+      - '.github/workflows/lgt-comparative-real-data.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lgt-comparative-real-data-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  NUMEXPR_NUM_THREADS: '1'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lgt-comparative-assessment/real-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            lgt-comparative-assessment/benchmark/requirements.txt
+            lgt-comparative-assessment/benchmark/requirements-neural.txt
+      - run: python -m pip install -r ../benchmark/requirements.txt
+      - run: python -m pip install -r ../benchmark/requirements-neural.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Reproduce a ten-family smoke cell twice on this runner
+        run: |
+          python real_run.py --population 'White wine' --n 128 --d 2 --smoke --output "$RUNNER_TEMP/first"
+          python real_run.py --population 'White wine' --n 128 --d 2 --smoke --output "$RUNNER_TEMP/second"
+          python ../neural-extension/check_replay.py "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+      - name: Verify committed evidence, if present
+        run: |
+          if [ -f evidence/manifest.json ]; then python verify_real_benchmark.py; else echo "No committed real-data evidence yet."; fi
+
+  cells:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        pop:
+          - {name: 'California housing', slug: california}
+          - {name: 'White wine', slug: wine}
+          - {name: 'Well logs', slug: wells}
+        n: [128, 512]
+        d: [2, 8]
+    defaults:
+      run:
+        working-directory: lgt-comparative-assessment/real-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: |
+            lgt-comparative-assessment/benchmark/requirements.txt
+            lgt-comparative-assessment/benchmark/requirements-neural.txt
+      - run: python -m pip install -r ../benchmark/requirements.txt
+      - run: python -m pip install -r ../benchmark/requirements-neural.txt
+      - name: Run the frozen cell
+        env:
+          POPULATION: ${{ matrix.pop.name }}
+          N: ${{ matrix.n }}
+          D: ${{ matrix.d }}
+        run: python real_run.py --population "$POPULATION" --n "$N" --d "$D" --output "$RUNNER_TEMP/cell"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-cell-${{ matrix.pop.slug }}-${{ matrix.n }}-${{ matrix.d }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+
+  aggregate:
+    needs: cells
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lgt-comparative-assessment/real-data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r ../benchmark/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: real-cell-*
+          path: ${{ runner.temp }}/cells
+      - name: Aggregate and validate the complete grid
+        run: python aggregate_real.py "$RUNNER_TEMP/cells" "$RUNNER_TEMP/evidence"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lgt-comparative-real-data-evidence
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+      - name: Write the evidence into this log with digests
+        run: python ../neural-extension/evidence_transfer.py emit "$RUNNER_TEMP/evidence"

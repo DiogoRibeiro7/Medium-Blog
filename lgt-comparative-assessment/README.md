@@ -61,3 +61,7 @@ The frozen unconditional design and implementation remain in [benchmark/](benchm
 
 [neural-extension/](neural-extension/README.md) adds a rational-quadratic spline coupling flow and a DDPM to the Phase B grid under a design frozen on 14 December 2026, and refits every Phase B family alongside them on the same runners. That refit is a second full-grid training of Phase B on different hardware: all 960 selections match the archived run and every primary metric agrees within 2.3 × 10⁻⁶. The flow beats LGT in 36 of 60 seed-level pairs in the large setting and the frozen DDPM in 26, but the DDPM sampler had a defect. A post hoc [revision C.1](neural-extension/revision-c1/README.md) that clips the predicted clean sample beats LGT in 42 of 60. The Phase B files above are unchanged.
 
+## Real-data run
+
+[real-data/](real-data/README.md) runs the ten families (Phase B, the Phase C flow and the C.1 diffusion sampler) on California housing, white wines and FORCE 2020 well logs, under a design frozen on 14 December 2026. On these tables the kernel density estimate beats LGT in 50 of 60 large-setting pairs and the Gaussian mixture in 42. LGT beats its Gaussian source, the VAE and the means-only flow, and loses to the flow in 38 pairs and to the diffusion model in 40. Neither neural family beats the kernel density estimate.
+

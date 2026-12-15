@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "title": "Part 12 benchmark on three real populations",
+  "frozen": "2026-12-14",
+  "namespace": [
+    20261214,
+    1212
+  ],
+  "reused": {
+    "phase_b_design": {
+      "path": "../benchmark/design.json",
+      "sha256": "2ba80ac4b1147455fb43a21005922c25cea6873ae232df88bc6e9e126d6bad8a"
+    },
+    "phase_c_design": {
+      "path": "../neural-extension/design.json",
+      "sha256": "f93f32fc3b7feaeca3fdf507f7cea237900ceb28eba8d03329eb0535b82bbfbb"
+    },
+    "revision_c1_design": {
+      "path": "../neural-extension/revision-c1/design.json",
+      "sha256": "aea253b5f93f5a6684ec88079f9c044dc453683cbc585ebab462669bc3abcae3"
+    },
+    "modules": {
+      "../benchmark/data.py": "d303f2f28789833bef1ddc1571c09a64e5fddc64",
+      "../benchmark/models.py": "025c637811783d125a3945c7b56b699697686a12",
+      "../benchmark/flow.py": "4443acf68737e239376dc5d0adc18ac326afd9f3",
+      "../neural-extension/neural.py": "2ab1378964449ff13a30a3651beab7a246ed56dd",
+      "../neural-extension/revision-c1/ddpm_clip.py": "260bd8f48cf6c759bd2b4a8b4b34ccae22562a52"
+    }
+  },
+  "populations": {
+    "California housing": {
+      "contract": "../../data_sources/california-housing-lgt-comparative-assessment.json",
+      "rows": "1990 census block groups; rows with a missing value, or a non-positive value in a logged or divisor column, removed (the Part 10 rule)",
+      "features": [
+        "longitude",
+        "latitude",
+        "log median income",
+        "housing median age",
+        "log rooms per household",
+        "log bedrooms per household",
+        "log population",
+        "log persons per household"
+      ]
+    },
+    "White wine": {
+      "contract": "../../data_sources/pmlb-wine-quality-lgt-comparative-assessment.json",
+      "rows": "white wines of the PMLB copy after removing exact duplicate rows (all twelve columns)",
+      "features": [
+        "density",
+        "residual sugar",
+        "alcohol",
+        "total sulfur dioxide",
+        "chlorides",
+        "volatile acidity",
+        "pH",
+        "citric acid"
+      ],
+      "feature_reason": "density and residual sugar are the most strongly correlated pair of the eleven measurements; the other six add alcohol and five measurements with different shapes; fixed acidity, free sulfur dioxide (strongly tied to total sulfur dioxide), sulphates and the quality score are left out"
+    },
+    "Well logs": {
+      "contract": "../../data_sources/force-2020-lgt-comparative-assessment.json",
+      "rows": "depth samples of the FORCE 2020 leaderboard and hidden test wells, in file order, with all of RHOB, NPHI, GR, DTC, RDEP, RMED, CALI and PEF present and RDEP, RMED > 0",
+      "features": [
+        "RHOB",
+        "NPHI",
+        "GR",
+        "DTC",
+        "log10 RDEP",
+        "log10 RMED",
+        "CALI",
+        "PEF"
+      ],
+      "feature_reason": "bulk density against neutron porosity is the standard lithology crossplot; the other six are the formation logs present in at least 82% of samples (DRHO, a density-correction curve, is left out), with resistivities on a log scale"
+    }
+  },
+  "dimensions": {
+    "2": "the first two features",
+    "8": "all eight features"
+  },
+  "training_sizes": [
+    128,
+    512
+  ],
+  "seeds": [
+    101,
+    127,
+    149,
+    173,
+    199
+  ],
+  "split": "one permutation of the population's rows per (population, n, d, seed) from SeedSequence([20261214, 1212, population index, n, d, seed, 1]); the first n rows train, the next 512 validate, the next 512 test, the next 512 form the oracle pool; standardised with training moments",
+  "validation_n": 512,
+  "test_n": 512,
+  "oracle_n": 512,
+  "families": [
+    "Gaussian",
+    "Bootstrap",
+    "GMM",
+    "KDE",
+    "Mean-only",
+    "LGT",
+    "VAE",
+    "Oracle",
+    "Flow",
+    "Diffusion"
+  ],
+  "family_sources": {
+    "Gaussian, Bootstrap, GMM, KDE, Mean-only, LGT, VAE": "Phase B code and candidates, unchanged",
+    "Oracle": "draws held-out rows of the oracle pool: without replacement up to 512 rows, with replacement for the 2,048-row timing release",
+    "Flow": "Phase C rational-quadratic spline coupling flow, candidates and step budgets unchanged",
+    "Diffusion": "Phase C DDPM training with the revision C.1 clipped clean-sample sampler (bound 5), candidates and step budgets unchanged; declared here before any real-data fit"
+  },
+  "tiers": "Phase B small and large settings; neural step budgets 1,000 and 4,000",
+  "streams": "Phase B keys for parent families, Phase C keys for Flow and Diffusion, all inside the real-data namespace",
+  "selection": "lowest validation energy of a 256-draw probe, ties to the first candidate",
+  "metrics": {
+    "primary": [
+      "energy",
+      "structured_energy"
+    ],
+    "secondary": [
+      "marginal_w1",
+      "quadrant_mass_error",
+      "joint_tail_error",
+      "es95_error"
+    ],
+    "context": [
+      "close",
+      "exact",
+      "mia_auc"
+    ],
+    "quadrant_mass_error": "absolute difference between release and test in the share of rows above the training medians of both of the first two standardised features (replaces the sign-mass error, which needs a known law)",
+    "other": "as in Phase B: structured energy on the first two coordinates, joint 90% training-quantile tail, mean of the worst 5% of the mean of the first two coordinates, close share against the validation 5% nearest-neighbour quantile, exact copies, release-distance membership AUC"
+  },
+  "primary_contrasts": [
+    [
+      "LGT",
+      "Mean-only"
+    ],
+    [
+      "LGT",
+      "Gaussian"
+    ],
+    [
+      "LGT",
+      "GMM"
+    ],
+    [
+      "LGT",
+      "KDE"
+    ],
+    [
+      "LGT",
+      "VAE"
+    ],
+    [
+      "LGT",
+      "Flow"
+    ],
+    [
+      "LGT",
+      "Diffusion"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "Flow",
+      "Diffusion"
+    ],
+    [
+      "Flow",
+      "KDE"
+    ],
+    [
+      "Diffusion",
+      "KDE"
+    ],
+    [
+      "Flow",
+      "GMM"
+    ],
+    [
+      "Diffusion",
+      "GMM"
+    ]
+  ],
+  "contrast_metrics": [
+    "energy",
+    "structured_energy"
+  ],
+  "execution": "GitHub-hosted runners, one job per (population, n, d) cell, all ten families on the same runner in isolated worker processes",
+  "analysis": "descriptive; five seeds per cell are repeated draws from one table, not independent samples; no pooled ranks or significance tests"
+}

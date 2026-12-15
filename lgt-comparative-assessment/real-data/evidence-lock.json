@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "repository": "DiogoRibeiro7/Medium-Blog",
+  "workflow": ".github/workflows/lgt-comparative-real-data.yml",
+  "workflow_run_id": 49333211145,
+  "workflow_run_attempt": 1,
+  "event": "push",
+  "source_commit": "3ad48e693687ba79f83c9f183b51fd73a9ef3db5",
+  "design_frozen_commit": "3ad48e693687ba79f83c9f183b51fd73a9ef3db5",
+  "design_sha256": "cf881164ee2b3ebcde1101340fe5858173812f9f79a0d0d6396ba7afa6f52c67",
+  "cells": "all twelve cell jobs of run 49333211145 succeeded; its aggregate job stopped on the table check (DESIGN.md, deviation 1)",
+  "aggregation_workflow": ".github/workflows/lgt-comparative-real-data-aggregate.yml",
+  "aggregation_run_id": 49342156718,
+  "aggregation_source_commit": "458b1fbf9b28de5f65796707e3b603ae6a67a377",
+  "aggregate_job_id": 151840112841,
+  "artifact_id": 16783588561,
+  "artifact_name": "lgt-comparative-real-data-evidence",
+  "artifact_digest": "sha256:1c4fa1b192621288ec12c83f9f5cdba44b7afd4f34014133250ce5e0ba51fc01",
+  "transfer": "restored byte for byte from the aggregation job log with ../neural-extension/evidence_transfer.py; every file's size and SHA-256 printed by the job and the manifest were checked",
+  "job_log_sha256": "68657b97b8fd7c8b662b9e6dbefd2b45a4485291b57a39a736e58223da58d028",
+  "manifest_sha256": "890c707166bcd8756bd5a6c75fc558bbbac9b41c095a7771f5d720615bf00f9c",
+  "counts": {
+    "results": 1200,
+    "candidates": 3720,
+    "failures": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "dataset": "california-housing-handson-ml2",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "e0876bd9a2c3795993961d90991bb12698c3f353",
+  "record": "external/california-housing-handson-ml2/metadata.yaml",
+  "folder": "lgt-comparative-assessment",
+  "target": "lgt-comparative-assessment/real-data/.cache/california-housing",
+  "retrieved": "2026-12-14",
+  "note": "California housing block groups (Pace and Barry 1997), the copy in Géron's handson-ml2 repository at commit 7b7e23e7267356f8355580877eff98c43cda1bd0. 1990 US Census data; copy in an Apache-2.0 repository. This consumer was recorded on registry branch source/lgt-comparative-real-data at this commit.",
+  "files": [
+    {
+      "path": "datasets/housing/housing.csv",
+      "url": "https://raw.githubusercontent.com/ageron/handson-ml2/7b7e23e7267356f8355580877eff98c43cda1bd0/datasets/housing/housing.csv",
+      "bytes": 1423529,
+      "sha256": "8a3727f4cf54ac1a327f69b1d5b4db54c5834ea81c6e4efc0d163300022a685e"
+    }
+  ]
+}
