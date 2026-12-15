@@ -2,8 +2,8 @@
 
 Inputs
   data/derived/house_districts_raw_1972_2024.csv   (build_returns.py)
-  data/state_results_2026_unofficial.csv           (statewide totals, 2026)
-  data/map_drawers.csv                              (who drew each plan)
+  data/raw/statewide_2026-12-15.csv                (statewide totals, 2026; fetch.py)
+  data/raw/map_drawers.csv                          (who drew each plan; fetch.py)
 
 Output
   data/derived/state_panel.csv, one row per state and election, with
@@ -30,7 +30,9 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
+RAW = DATA / "raw"
 OUT = DATA / "derived"
+RESULTS_2026 = RAW / "statewide_2026-12-15.csv"
 
 IMPUTE_SHARE = 0.75
 DECENNIAL = [1972, 1982, 1992, 2002, 2012, 2022]
@@ -112,25 +114,25 @@ def state_rows_1972_2024(d: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def state_rows_2026() -> pd.DataFrame:
-    s = pd.read_csv(DATA / "state_results_2026_unofficial.csv")
+def state_rows_2026(path: Path = RESULTS_2026) -> pd.DataFrame:
+    s = pd.read_csv(path)
     out = pd.DataFrame(dict(
         year=2026, state_po=s["state_po"],
         seats=s["dem_seats"] + s["rep_seats"] + s["other_seats"] + s["pending_seats"],
         dem_seats=s["dem_seats"],
-        # Pending Louisiana runoffs are counted with the Republicans, as in the
-        # post being checked (1 of 6 seats Democratic); flagged in the note.
+        # Seats still pending (the two Louisiana runoffs in the 17 November
+        # snapshot) are counted with the Republicans, who won both on 12 December.
         rep_seats=s["rep_seats"] + s["pending_seats"],
         ind_seats=s["other_seats"], dem_votes=s["dem_votes"], rep_votes=s["rep_votes"],
     ))
     out["v_raw"] = out["dem_votes"] / (out["dem_votes"] + out["rep_votes"])
     out["v_imp"] = np.nan
-    out["source"] = "statewide totals, unofficial (Wikipedia, retrieved 17 Nov 2026)"
-    return out
+    out["source"] = "statewide totals, final count (registry us-house-2026-statewide-results, 15 Dec 2026)"
+    return out.reset_index(drop=True)
 
 
 def plan_table() -> pd.DataFrame:
-    m = pd.read_csv(DATA / "map_drawers.csv")
+    m = pd.read_csv(RAW / "map_drawers.csv")
     rows = []
     for r in m.itertuples(index=False):
         for y in range(r.first_year, r.last_year + 1, 2):

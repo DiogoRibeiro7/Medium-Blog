@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "dataset": "medsl-2024-precinct-returns",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff",
+  "record": "external/medsl-2024-precinct-returns/metadata.yaml",
+  "folder": "house-votes-seats-gerrymandering",
+  "target": "house-votes-seats-gerrymandering/data",
+  "files": [
+    {
+      "path": "raw/medsl2024/individual_states/ak24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ak24.zip",
+      "bytes": 881696,
+      "sha256": "e501940935cccbf5df3884aa0a61cca7e4b61b7fcf78a861f45ecb9ea73b23f6"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/al24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/al24.zip",
+      "bytes": 1779544,
+      "sha256": "4f961a27fd32497bee74601438d738e337b6e07d81910d4b1765b464dee0d024"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ar24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ar24.zip",
+      "bytes": 1358121,
+      "sha256": "22b54a19a514588c6f8b23f4975464baf659d6a22d469ba3b6b369461b9dce06"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/az24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/az24.zip",
+      "bytes": 9504594,
+      "sha256": "bff8059944b3f58f13228518f9fbeff58a556677d5ab05ab49ca5a4a524555a6"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ca24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ca24.zip",
+      "bytes": 14044715,
+      "sha256": "6b27046e88c982c585f593b0defc01ab1e912a4de529bf3f2909449a87682a3f"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/co24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/co24.zip",
+      "bytes": 1910511,
+      "sha256": "a9e1758171d6bc32894fb832177f1bc4222c9fc56c492b7c43d1e51c0392cecd"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ct24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ct24.zip",
+      "bytes": 1207731,
+      "sha256": "e997c5e0b734e334625814871d464fb70d93a3d9720f295e06c8f124c0b508da"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/dc24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/dc24.zip",
+      "bytes": 80916,
+      "sha256": "c03bae12a65d522abf463b9da085902fbf738a65325693a49db5db6e51ac07b8"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/de24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/de24.zip",
+      "bytes": 335183,
+      "sha256": "608070838aca6776139d6de7624b396ccb83ab80f0b5ba07d8ede577eb7b749a"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/fl24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/fl24.zip",
+      "bytes": 3431532,
+      "sha256": "192e85fa68ce8e6711c6c13f0a525e3ef6cac95236fd1f0888b3ecc9bc02eebf"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ga24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ga24.zip",
+      "bytes": 691608,
+      "sha256": "36a86477d771ef5b6cf2a033cf941bbfe28eca5adab57ba803836f6b5bc954ed"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/hi24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/hi24.zip",
+      "bytes": 132334,
+      "sha256": "4878049b21d84970b59eb95f70ba2f00c72bf53d87aa1990afd609d5bf4591b0"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ia24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ia24.zip",
+      "bytes": 1551251,
+      "sha256": "c31797ace26c06f9504ec4a815cfb717b8619507f529726ac4572dea68ecb7b2"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/id24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/id24.zip",
+      "bytes": 547664,
+      "sha256": "812fb85c14005fa2aded0fe0848d3ea4f039321c421c71b40dd2cda645af4a71"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/il24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/il24.zip",
+      "bytes": 8228596,
+      "sha256": "0fd0487cedb5c25437c667faedb9e0d58a65d8fb630d0af09c1f971e50d57457"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/in24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/in24.zip",
+      "bytes": 2797838,
+      "sha256": "0fbb2d8ec7e9446e3ba35a5a57f733f25f4653804188af7230fbc384619758dc"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ks24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ks24.zip",
+      "bytes": 1020612,
+      "sha256": "9e18bccfb97333c735ca0ac08b01bf5de61cfd4fa1726305834254ba1a00b0e6"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ky24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ky24.zip",
+      "bytes": 886810,
+      "sha256": "6d23baa797cb794aa05e842558fc2b78314f4fef39ab9aafd9822833f73cefa9"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/la24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/la24.zip",
+      "bytes": 355834,
+      "sha256": "ec8bb9aae15a4a0508383e744ea0ffde9f45446bcdbb90410cc662a94a26346c"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ma24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ma24.zip",
+      "bytes": 622652,
+      "sha256": "a6b3ed9a62332d48ce585afa63f45351610ba2b9590482a591881361e493762a"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/md24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/md24.zip",
+      "bytes": 3887627,
+      "sha256": "93ebe28bcb6fc2df538a5989d0802c1a7980618bf120c67535448f4177d578cc"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/me24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/me24.zip",
+      "bytes": 466925,
+      "sha256": "e6f3f6068004d8627aceb0a029886cd0d2e6685d7790c708e6e0989857ed31a1"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/mi24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/mi24.zip",
+      "bytes": 2525722,
+      "sha256": "6d6a8a9d61f9568f8390678dc822042643cb975d7fecf9d3dcd2d370ce92a6d9"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/mn24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/mn24.zip",
+      "bytes": 2136076,
+      "sha256": "57255a4da067d8fb686815aae6afc29f91543878be240cb0781ca1a50cca24e5"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/mo24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/mo24.zip",
+      "bytes": 1521087,
+      "sha256": "48db595d464b1b25570313fe7c2fc06be46ae7189b92ad457d3f523e462ecf84"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ms24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ms24.zip",
+      "bytes": 291684,
+      "sha256": "a20fe0439114878a9102a0c14febb1d3cc0338618dae18432924c05b10ab3181"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/mt24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/mt24.zip",
+      "bytes": 340551,
+      "sha256": "bdd07192021d298d0ad69446f3c6fc6b3bacb661715958a16087c483168dd422"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/nc24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nc24.zip",
+      "bytes": 12217100,
+      "sha256": "195f645d5555b6cd755b269d298d0a0be00caa5c9d68ce4ced3e8a9add22897a"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/nd24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nd24.zip",
+      "bytes": 181174,
+      "sha256": "15e7f0be4db268e007d87c4512491e02e9a8fa9ced57a8a7807df786667b91fd"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ne24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ne24.zip",
+      "bytes": 328208,
+      "sha256": "34b3334e65bb7fc35469e399fbf2caf4df18434557e654901966f634028b05ab"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/nh24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nh24.zip",
+      "bytes": 227047,
+      "sha256": "c867ecc11624afe64886754403c695e676343d0d0fa43868ec9a241d4aa5d6bd"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/nj24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nj24.zip",
+      "bytes": 4151520,
+      "sha256": "1b7652f2ca65d70dbe6df2ea4b61758909e76864669ca1cb5a2563392a62be56"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/nm24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nm24.zip",
+      "bytes": 963204,
+      "sha256": "82f44603db89e7cd0034cdec1681df0da811f245b63b6a9242bd0398228c0d58"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/nv24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/nv24.zip",
+      "bytes": 565507,
+      "sha256": "719b6e32a6d6c62b0eaa6433e52885028bd5c9330fbb081489149aad777a6dc1"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ny24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ny24.zip",
+      "bytes": 6261021,
+      "sha256": "5c3608ba2a74b999f48e181abb764d6ccf91b5506a011f2fe873b8e52f8b2508"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/oh24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/oh24.zip",
+      "bytes": 16511891,
+      "sha256": "b6b9ff0b4192c1bd2a86ecc7685e8cc42305cb14a002025acc41c49fbc5543fd"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ok24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ok24.zip",
+      "bytes": 2164718,
+      "sha256": "8ff2595d40fc86748ab4e8f908276c0dc12adc06f58e9ad261859998e7c7588b"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/or24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/or24.zip",
+      "bytes": 900126,
+      "sha256": "e6605eab53ca6a32e42e867bc753e203220855723e56ac5d360fa0115b7da34e"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/pa24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/pa24.zip",
+      "bytes": 1657617,
+      "sha256": "f134e829a9df0925209f8cad77fc2448c8c780400e2a0190de1d42866f4075ee"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ri24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ri24.zip",
+      "bytes": 705441,
+      "sha256": "351b15dc031b83626e16b1d63f2b93fd47cb997018c1541dcdff9a6c9a97ef1e"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/sc24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/sc24.zip",
+      "bytes": 2279665,
+      "sha256": "0a55d286d4a1034b801e27e7ca120c67cd98aa93b31510878da58a00866af599"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/sd24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/sd24.zip",
+      "bytes": 189810,
+      "sha256": "06517ec31937a56860cde5a6e105cd668bc6b2915e6d19d6eb8db693a0d91a3c"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/tn24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/tn24.zip",
+      "bytes": 324586,
+      "sha256": "363f8de018de7afa39843c4e09ad3f661966323a7286911f3852dc1a2706e2ca"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/tx24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/tx24.zip",
+      "bytes": 3860299,
+      "sha256": "9202fc83607e296bc38be68bde0f0121a0eadb0b6edee4a115c6cf81fd00371f"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/ut24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/ut24.zip",
+      "bytes": 2869489,
+      "sha256": "ba5a98ceb3de09737c03c5ff7f3cb61520658ed62e05ec709aae67f2fbdd7741"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/va24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/va24.zip",
+      "bytes": 581971,
+      "sha256": "bab46d1a9bf925eb806673af50dd775334542ad2d5b924286585961b8a99bd68"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/vt24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/vt24.zip",
+      "bytes": 433761,
+      "sha256": "4351cacd9a326950826e537e575e393d670c716c22c6148c4caae514bfdfb9e8"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/wa24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/wa24.zip",
+      "bytes": 2682480,
+      "sha256": "ee73bdffa3ddb95c546f1e77fa9c7b71ce7a25fdd5bab7d5b60a9711e8d7532c"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/wi24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/wi24.zip",
+      "bytes": 951627,
+      "sha256": "1dd9b34caae5bda405087f909bf08522e2c58b407ef93529aa92c170a2444b09"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/wv24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/wv24.zip",
+      "bytes": 498571,
+      "sha256": "44b84cd72005838eb5bcc6be084960708e2163da40590d8da28d8afa92bdd153"
+    },
+    {
+      "path": "raw/medsl2024/individual_states/wy24.zip",
+      "url": "https://raw.githubusercontent.com/MEDSL/2024-elections-official/df531089c78e6d0098db1a6bfb3849a066a06995/individual_states/wy24.zip",
+      "bytes": 129750,
+      "sha256": "90891ad168f5c907aa2520eb21f7f1734caf42d80f53ef2ef35b125c459d7fc6"
+    }
+  ],
+  "consumers": [
+    "house-votes-seats-gerrymandering/build_returns.py"
+  ]
+}

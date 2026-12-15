@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "dataset": "us-house-2026-statewide-results",
+  "layer": "canonical",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff",
+  "record": "datasets/us-house-2026-statewide-results/metadata.yaml",
+  "folder": "house-votes-seats-gerrymandering",
+  "target": "house-votes-seats-gerrymandering/data",
+  "files": [
+    {
+      "path": "raw/statewide_2026-12-15.csv",
+      "sha256": "bf0c2e8ba7700fcdf0b31a2513d5941c5682508ad65a51dc71bb11b623dbe01c",
+      "bytes": 6944,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff/datasets/us-house-2026-statewide-results/raw/statewide_2026-12-15.csv"
+    },
+    {
+      "path": "raw/national_2026-12-15.csv",
+      "sha256": "b2d6aff4486f89b25a10188d0f76f498ea8732853d12d506da37e0e88be08173",
+      "bytes": 277,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff/datasets/us-house-2026-statewide-results/raw/national_2026-12-15.csv"
+    },
+    {
+      "path": "raw/statewide_2026-11-17_unofficial.csv",
+      "sha256": "44a775892be1fdb5437cb5ffacf4f31d60f59602c11bb80a1230437621742e91",
+      "bytes": 1495,
+      "url": "https://raw.githubusercontent.com/DiogoRibeiro7/data/4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff/datasets/us-house-2026-statewide-results/raw/statewide_2026-11-17_unofficial.csv"
+    }
+  ],
+  "consumers": [
+    "house-votes-seats-gerrymandering/state_panel.py",
+    "house-votes-seats-gerrymandering/summarize.py",
+    "house-votes-seats-gerrymandering/figures.py"
+  ]
+}

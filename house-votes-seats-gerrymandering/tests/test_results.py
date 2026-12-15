@@ -1,7 +1,7 @@
 """Checks that the derived data reproduce official totals and the article's headline numbers.
 
 Run from the folder: python -m unittest discover -s tests -v
-(needs data/derived and results, i.e. the pipeline in the README run once).
+(needs data/raw, data/derived and results, i.e. fetch.py and the pipeline in the README run once).
 """
 import json
 import unittest
@@ -34,6 +34,19 @@ class TestDistricts(unittest.TestCase):
         for year, (dem, rep) in OFFICIAL.items():
             w = self.d.loc[self.d.year == year, "winner"]
             self.assertEqual(((w == "D").sum(), (w == "R").sum()), (dem, rep), msg=str(year))
+
+
+class TestInputs2026(unittest.TestCase):
+    def test_final_count_is_complete(self):
+        s = pd.read_csv(HERE / "data" / "raw" / "statewide_2026-12-15.csv")
+        self.assertEqual(len(s), 37)
+        self.assertTrue(s[["dem_votes", "rep_votes"]].notna().all().all())
+        self.assertEqual(int(s["pending_seats"].sum()), 0)
+        self.assertEqual(int(s[["dem_seats", "rep_seats", "other_seats"]].sum().sum()), 415)
+
+    def test_texas_matches_county_canvass(self):
+        s = pd.read_csv(HERE / "data" / "raw" / "statewide_2026-12-15.csv").set_index("state_po")
+        self.assertEqual((int(s.loc["TX", "dem_votes"]), int(s.loc["TX", "rep_votes"])), (5169219, 4606430))
 
 
 class TestHeadlines(unittest.TestCase):

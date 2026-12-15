@@ -5,10 +5,21 @@ on:
     paths:
       - "house-votes-seats-gerrymandering/**"
       - ".github/workflows/house-votes-seats-gerrymandering.yml"
+      - "data_sources/us-house-2026-statewide-results.json"
+      - "data_sources/us-house-map-drawers-1972-2026.json"
+      - "data_sources/medsl-us-house-1976-2022.json"
+      - "data_sources/judgeit-house6311.json"
+      - "data_sources/medsl-2024-precinct-returns.json"
   push:
     branches: [main]
     paths:
       - "house-votes-seats-gerrymandering/**"
+      - ".github/workflows/house-votes-seats-gerrymandering.yml"
+      - "data_sources/us-house-2026-statewide-results.json"
+      - "data_sources/us-house-map-drawers-1972-2026.json"
+      - "data_sources/medsl-us-house-1976-2022.json"
+      - "data_sources/judgeit-house6311.json"
+      - "data_sources/medsl-2024-precinct-returns.json"
   workflow_dispatch:
 
 permissions:
@@ -16,12 +27,14 @@ permissions:
 
 jobs:
   reproduce:
-    name: Rebuild results from the committed district table and check nothing moves
+    name: Rebuild every table from the pinned sources and check that no committed number moves
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: house-votes-seats-gerrymandering
+    env:
+      MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,15 +44,24 @@ jobs:
           cache-dependency-path: house-votes-seats-gerrymandering/requirements.txt
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
-      - name: Rebuild panel, curves, causal estimates and summary
+      - name: Download the pinned source files and check their SHA-256
+        run: python fetch.py
+      - name: Rebuild the district table, panel, curves, causal estimates and summary
         run: |
-          python state_panel.py
-          python votes_seats.py
-          python causal.py
-          python counterfactual_2026.py
-          python sensitivity.py
-          python summarize.py
+          python build_returns.py > /dev/null
+          python state_panel.py > /dev/null
+          python votes_seats.py > /dev/null
+          python causal.py > /dev/null
+          python counterfactual_2026.py > /dev/null
+          python sensitivity.py > /dev/null
+          python summarize.py > /dev/null
       - name: Fail if a committed number changed
-        run: git diff --exit-code -- results/summary.txt results/post_check_2026.csv results/national_bias.csv results/event_study_coefs.csv results/old_map_projection_2026.csv
+        run: git diff --exit-code -- output.txt
       - name: Tests
         run: python -m unittest discover -s tests -v
+      - name: Draw the figures
+        run: |
+          python figures.py
+          for f in fig1_post_states_2026 fig2_votes_seats_every_election fig3_national_bias fig4_bias_by_drawer fig5_event_study fig6_old_map_projection_2026 fig7_symmetry_2024; do
+            test -s "figures/$f.png"
+          done

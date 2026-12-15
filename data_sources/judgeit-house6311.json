@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset": "judgeit-house6311",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff",
+  "record": "external/judgeit-house6311/metadata.yaml",
+  "folder": "house-votes-seats-gerrymandering",
+  "target": "house-votes-seats-gerrymandering/data",
+  "files": [
+    {
+      "path": "raw/JudgeIt/data/house6311.RData",
+      "url": "https://raw.githubusercontent.com/cran/JudgeIt/88fe1b5614112e6e5e2173263d4f3c94ba7cb389/data/house6311.RData",
+      "bytes": 177976,
+      "sha256": "40c95bdabbaf6d2a9e3c5f914af5a3b23b4330ab0b59a0c3798b20943d3bbbfb"
+    }
+  ],
+  "consumers": [
+    "house-votes-seats-gerrymandering/build_returns.py"
+  ]
+}

@@ -24,7 +24,7 @@ GRID = "#e6e5e1"
 DEM = "#2a78d6"   # categorical slot 1 (blue)
 REP = "#e34948"   # categorical slot 8 (red)
 NEU = "#8a8984"   # neutral: neither party drew the map
-CREDIT = "Diogo Ribeiro · data: MIT Election Lab, ICPSR 6311, Wikipedia (2026, unofficial)"
+CREDIT = "Diogo Ribeiro · data: MIT Election Lab, ICPSR 6311, 2026 state results (15 Dec)"
 
 plt.rcParams.update({
     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
@@ -232,15 +232,16 @@ def fig7_symmetry_2024():
             label="Republican seats when Republicans get this share")
     ax.axhline(217.5, color=INK2, lw=0.8, ls=":")
     ax.axvline(50, color=INK2, lw=0.8, ls=":")
-    v26 = 100 * 59825068 / (59825068 + 46629496)
+    nat = pd.read_csv(HERE / "data" / "raw" / "national_2026-12-15.csv").iloc[0]
+    v26 = 100 * nat.dem_votes / (nat.dem_votes + nat.rep_votes)
     ax.axvline(v26, color=INK, lw=1, ls="--")
-    ax.text(v26 + 0.2, 160, f"2026 two-party\nDemocratic share,\npartial count ({v26:.1f}%)", fontsize=8.5, color=INK2)
-    for xv in [50, 56]:
+    ax.text(v26 + 0.2, 160, f"2026 two-party\nDemocratic share\n({v26:.1f}%)", fontsize=8.5, color=INK2)
+    for xv in [50, 57]:
         r = s[np.isclose(s.dem_vote, xv / 100)].iloc[0]
         ax.annotate(f"{int(r.dem_seats)}", (xv, r.dem_seats), xytext=(-26, 6), textcoords="offset points",
                     color=DEM, fontsize=9)
         ax.annotate(f"{int(r.rep_seats_if_rep_had_this_vote)}", (xv, r.rep_seats_if_rep_had_this_vote),
-                    xytext=(4, -14 if xv == 50 else 6), textcoords="offset points", color=REP, fontsize=9)
+                    xytext=(4, -14) if xv == 50 else (-30, 4), textcoords="offset points", color=REP, fontsize=9)
     ax.set_xlabel("Party's share of the two-party national House vote (%)")
     ax.set_ylabel("Seats (of 435)")
     ax.legend(frameon=False, fontsize=9, loc="upper left")

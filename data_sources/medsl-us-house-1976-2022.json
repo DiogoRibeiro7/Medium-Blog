@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "dataset": "medsl-us-house-1976-2022",
+  "layer": "external",
+  "repository": "DiogoRibeiro7/data",
+  "commit": "4db3630ffc3c30b8aca7bd72fc79a2cd16f84aff",
+  "record": "external/medsl-us-house-1976-2022/metadata.yaml",
+  "folder": "house-votes-seats-gerrymandering",
+  "target": "house-votes-seats-gerrymandering/data",
+  "files": [
+    {
+      "path": "raw/medsl_house_1976_2022.csv",
+      "url": "https://raw.githubusercontent.com/rfordatascience/tidytuesday/b4a59a55f944712196945c36f099c65cff0f40e0/data/2023/2023-11-07/house.csv",
+      "bytes": 4015915,
+      "sha256": "5caf4450f5edc0ae17ef566dcb2785cfde3b097df31e6d0b9c51dac3e817f1ba"
+    }
+  ],
+  "consumers": [
+    "house-votes-seats-gerrymandering/build_returns.py"
+  ]
+}

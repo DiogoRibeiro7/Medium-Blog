@@ -1,2 +1,4 @@
-data/raw/
+# Downloaded by fetch.py (pinned registry files) or rebuilt at every run; not committed.
+data/
+results/
 __pycache__/
