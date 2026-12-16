@@ -8,7 +8,6 @@ import json
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import minimize
 from scipy.special import betaln, gammaln
 
 from common import (
@@ -107,6 +106,11 @@ for name, keys, last in (("tau2-bench", TAU2, 3), ("Sonnet 3.5", EIGHT, 7)):
         print(f"   after passes {fails:.3f}, after fails {fixes:.3f}")
     summary["next_run"][name] = curve
 
+steady = sum(moment(Y[k], 4, 0).sum() for k in EIGHT)
+broken = sum(moment(Y[k], 4, 1).sum() for k in EIGHT)
+tasks = sum(len(Y[k]) for k in EIGHT)
+print(f"Sonnet 3.5: of {tasks} tasks, {steady:.1f} pass four runs on average, and {broken:.1f} of those fail the fifth")
+
 # ---------------------------------------------------------------------------------------------------------------------
 section("3. The most that 'rerun only what split' can be worth, in even runs per task")
 for name, keys, screens in (("tau2-bench", TAU2, (2, 3)), ("Sonnet 3.5", EIGHT, (2, 3, 4, 5, 6))):
@@ -200,29 +204,30 @@ for k in EIGHT:
 
 
 def fit_with_fixed(y):
-    """Maximum likelihood for a share of tasks that always fail, a share that always pass, and Beta rates otherwise."""
+    """Maximum likelihood for a share of tasks that always fail, a share that always pass, and Beta rates otherwise.
+
+    A grid, not an optimiser: the likelihood is flat in places, and a grid gives the same answer on every machine.
+    """
     runs = y.shape[1]
     counts, c = np.bincount(y.sum(1).astype(int), minlength=runs + 1), np.arange(runs + 1)
     choose = gammaln(runs + 1) - gammaln(c + 1) - gammaln(runs - c + 1)
-
-    def loss(t):
-        w = np.exp([t[0], t[1], 0.0])
-        w, (a, b) = w / w.sum(), np.exp(t[2:])
-        chance = w[2] * np.exp(choose + betaln(c + a, runs - c + b) - betaln(a, b))
-        chance[0] += w[0]
-        chance[-1] += w[1]
-        return -(counts * np.log(chance)).sum()
-
-    shape = [(np.log(0.1), np.log(50))] * 2
-    starts = ([-2, -2, 0, 0], [-1, -1, 0.5, 0.5], [0, 0, 1, 1], [-6, -6, -0.5, -0.5])
-    fits = [minimize(loss, s, method="L-BFGS-B", bounds=[(-12, 4)] * 2 + shape) for s in starts]
-    best = min(fits, key=lambda f: f.fun)
-    plain = min(
-        (minimize(lambda u: loss([-12, -12, *u]), s, method="L-BFGS-B", bounds=shape) for s in ([0, 0], [-0.7, -0.7])),
-        key=lambda f: f.fun,
-    )
-    w = np.exp([best.x[0], best.x[1], 0.0])
-    return w / w.sum(), np.exp(best.x[2:]), 2 * (plain.fun - best.fun)
+    shape = np.round(np.geomspace(0.1, 50, 40), 3)
+    a, b = (grid.ravel()[:, None] for grid in np.meshgrid(shape, shape, indexing="ij"))
+    varied = np.exp(choose + betaln(c + a, runs - c + b) - betaln(a, b))
+    best = None
+    for low, high in itertools.product(np.arange(0, 0.71, 0.01).round(2), repeat=2):
+        if low + high > 0.95:
+            continue
+        chance = (1 - low - high) * varied
+        chance[:, 0] += low
+        chance[:, -1] += high
+        score = np.round((counts * np.log(chance)).sum(1), 6)
+        at = int(np.argmax(score))
+        if best is None:
+            plain = score[at]
+        if best is None or score[at] > best[0]:
+            best = (score[at], low, high, float(a[at, 0]), float(b[at, 0]))
+    return np.array([best[1], best[2], 1 - best[1] - best[2]]), best[3:], 2 * (best[0] - plain)
 
 
 def draw_with_fixed(y, size, g):
@@ -389,6 +394,25 @@ for k in TAU2:
     plan = schedule(PLAN[k[1]], looks, (1, 1))
     errors.append((stop_early(FIXED[k], FIXED[k], plan, obrien_fleming(looks), g)[1] != 0).mean())
 print(f"   if some tasks never vary (section 5): saved {med(again)}, false verdicts {med(errors, 3)}")
+
+print("   on the released runs themselves (no simulation), tau2-bench retail and telecom under the eight-run plan:")
+bars, first, second = obrien_fleming(4), [], []
+for a, b in PAIRS:
+    if a[0] != "tau2-bench" or a[1] == "airline":
+        continue
+
+    def ratio(pick_a, pick_b, a=a, b=b):
+        ends = [estimate(Y[k][:, p].sum(1)[None, :], np.full((1, len(Y[k])), len(p))) for k, p in ((a, pick_a), (b, pick_b))]
+        return float((ends[0][0] - ends[1][0])[0] / np.sqrt(ends[0][1] + ends[1][1])[0])
+
+    twos = [list(p) for p in itertools.combinations(range(4), 2)]
+    early = np.array([ratio(p, q) for p in twos for q in twos])
+    late = ratio(list(range(4)), list(range(4)))
+    first.append(np.mean(np.abs(early) >= bars[0]))
+    second.append(abs(late) >= bars[1])
+    print(f"      {label(a, b):<36} after 2 runs |z| {np.abs(early).mean():.2f}, stops in {first[-1]:.2f} of choices", end="")
+    print(f"; after 4 runs |z| {abs(late):.2f}, {'over' if second[-1] else 'under'} {bars[1]:.2f}")
+print(f"   over the second bar by four runs: {sum(second)} of {len(second)}")
 
 # ---------------------------------------------------------------------------------------------------------------------
 section("8. Dollars, for the 18 tau2-bench comparisons")

@@ -13,7 +13,7 @@ All numbers are from `output.txt`.
 - **At the same budget** of four runs per task, dropping after two has a 26% larger error than an even plan, and its usual 95% interval covers 46%. The smoothed variance in `rerun_rule.py` restores about 95%.
 - **Weighting tasks by noise** (every task stays eligible) is worth 3.93 even runs at 4, 8.20 at 8 and 13.91 at 13. Knowing every pass rate would save about a quarter.
 - **Splitting money by price** between a dear and a cheap model saves a median 6% and up to 30%.
-- **Stopping early** (O'Brien–Fleming, rounds of two) saves a median 37% of runs (6% to 70%), decides 78.5% of comparisons against 78.8% for the fixed plan, and keeps false verdicts at 5.0%. Looking at *z* = 1.96 every round gives 13.1%.
+- **Stopping early** (O'Brien–Fleming, rounds of two) saves a median 37% of runs (6% to 70%), decides 78.5% of comparisons against 78.8% for the fixed plan, and keeps false verdicts at 5.0%. Looking at *z* = 1.96 every round gives 13.1%. On the released retail and telecom runs, 7 of 12 comparisons are over the second bar after four real runs per task.
 
 ## Data
 
