@@ -1,0 +1,241 @@
+
+== 1. The data ==
+6428 runs, 16 model-domain cells, 20 comparisons
+tau2-bench: 4448 runs, 1112 task-model cells, 4 runs each
+eight-run cells (Sonnet 3.5 on tau-bench): 165 tasks
+recorded cost of the tau2-bench runs: $875
+
+== 2. What a settled task is worth (no model, averaged over every choice of the screening runs) ==
+tau2-bench: after 2 runs, 0.782 of tasks agree [0.764, 0.801]
+   of those, 0.231 split within the other 2 runs [0.207, 0.256]
+   share of the remaining noise in agreeing tasks 0.661 [0.616, 0.705]
+   noise per run: agreeing 0.092, split 0.169, ratio 1.84, best run ratio 1.36, gain from it 0.018
+Sonnet 3.5, eight runs: after 2 runs, 0.756 of tasks agree [0.723, 0.790]
+   of those, 0.471 split within the other 6 runs [0.394, 0.548]
+   share of the remaining noise in agreeing tasks 0.639 [0.600, 0.682]
+   noise per run: agreeing 0.103, split 0.180, ratio 1.75, best run ratio 1.32, gain from it 0.016
+Sonnet 3.5, eight runs: after 3 runs, 0.635 of tasks agree [0.586, 0.681]
+   of those, 0.370 split within the other 5 runs [0.301, 0.448]
+   share of the remaining noise in agreeing tasks 0.459 [0.402, 0.525]
+   noise per run: agreeing 0.088, split 0.180, ratio 2.05, best run ratio 1.43, gain from it 0.031
+Sonnet 3.5, eight runs: after 4 runs, 0.557 of tasks agree [0.495, 0.615]
+   of those, 0.282 split within the other 4 runs [0.221, 0.358]
+   share of the remaining noise in agreeing tasks 0.348 [0.286, 0.418]
+   noise per run: agreeing 0.076, split 0.179, ratio 2.36, best run ratio 1.54, gain from it 0.044
+Sonnet 3.5, eight runs: after 5 runs, 0.501 of tasks agree [0.435, 0.563]
+   of those, 0.202 split within the other 3 runs [0.149, 0.264]
+   share of the remaining noise in agreeing tasks 0.270 [0.208, 0.344]
+   noise per run: agreeing 0.066, split 0.178, ratio 2.71, best run ratio 1.65, gain from it 0.056
+Sonnet 3.5, eight runs: after 6 runs, 0.459 of tasks agree [0.390, 0.526]
+   of those, 0.128 split within the other 2 runs [0.088, 0.178]
+   share of the remaining noise in agreeing tasks 0.212 [0.146, 0.284]
+   noise per run: agreeing 0.056, split 0.177, ratio 3.16, best run ratio 1.78, gain from it 0.069
+chance that the next run disagrees with s runs that agreed
+   tau2-bench  s=1  0.218   1/(2(s+1)) = 0.250   after passes 0.191, after fails 0.252
+   tau2-bench  s=2  0.139   1/(2(s+1)) = 0.167   after passes 0.134, after fails 0.147
+   tau2-bench  s=3  0.107   1/(2(s+1)) = 0.125   after passes 0.108, after fails 0.105
+   Sonnet 3.5  s=1  0.244   1/(2(s+1)) = 0.250   after passes 0.196, after fails 0.322
+   Sonnet 3.5  s=2  0.161   1/(2(s+1)) = 0.167   after passes 0.132, after fails 0.217
+   Sonnet 3.5  s=3  0.123   1/(2(s+1)) = 0.125   after passes 0.101, after fails 0.168
+   Sonnet 3.5  s=4  0.100   1/(2(s+1)) = 0.100   after passes 0.083, after fails 0.141
+   Sonnet 3.5  s=5  0.084   1/(2(s+1)) = 0.083   after passes 0.070, after fails 0.121
+   Sonnet 3.5  s=6  0.072   1/(2(s+1)) = 0.071   after passes 0.060, after fails 0.104
+   Sonnet 3.5  s=7  0.060   1/(2(s+1)) = 0.062   after passes 0.051, after fails 0.087
+
+== 3. The most that 'rerun only what split' can be worth, in even runs per task ==
+   no model, tau2-bench  screen of 2: 2.95
+   no model, tau2-bench  screen of 3: 5.90
+   no model, Sonnet 3.5  screen of 2: 2.77
+   no model, Sonnet 3.5  screen of 3: 5.55
+   no model, Sonnet 3.5  screen of 4: 8.96
+   no model, Sonnet 3.5  screen of 5: 12.93
+   no model, Sonnet 3.5  screen of 6: 17.05
+   Beta rates, 20 comparisons, screen of 2: median 2.75 (range 2.50 to 2.87); arcsine rates exactly: 2.67
+   Beta rates, 20 comparisons, screen of 3: median 5.63 (range 4.66 to 5.93); arcsine rates exactly: 5.33
+   Beta rates, 20 comparisons, screen of 4: median 9.75 (range 7.56 to 10.25); arcsine rates exactly: 9.14
+   Beta rates, 20 comparisons, screen of 5: median 15.13 (range 11.30 to 16.06); arcsine rates exactly: 14.22
+   Beta rates, 20 comparisons, screen of 6: median 21.96 (range 15.95 to 23.36); arcsine rates exactly: 20.69
+
+== 4. The same budget spent by different rules (worth in even runs; coverage of a 95% interval) ==
+ average of 3 runs per task
+   even          worth median 2.98 (range 2.91 to 3.04)  coverage: usual 0.947 (lowest 0.942), smoothed 0.960 (lowest 0.938)  |bias| at most 0.0005
+   drop after 2  worth median 2.39 (range 2.25 to 2.52)  coverage: usual 0.583 (lowest 0.543), smoothed 0.957 (lowest 0.914)  |bias| at most 0.0072
+   drop after 3  worth median 2.99 (range 2.93 to 3.07)  coverage: usual 0.948 (lowest 0.945), smoothed 0.962 (lowest 0.937)  |bias| at most 0.0007
+   proportional  worth median 2.90 (range 2.83 to 2.96)  coverage: usual 0.902 (lowest 0.899), smoothed 0.959 (lowest 0.934)  |bias| at most 0.0021
+   ceiling       worth median 3.59 (range 3.25 to 3.91)  coverage: usual 0.949 (lowest 0.944), smoothed 0.985 (lowest 0.959)  |bias| at most 0.0006
+ average of 4 runs per task
+   even          worth median 3.96 (range 3.89 to 4.09)  coverage: usual 0.947 (lowest 0.945), smoothed 0.959 (lowest 0.940)  |bias| at most 0.0004
+   drop after 2  worth median 2.51 (range 2.34 to 2.65)  coverage: usual 0.458 (lowest 0.420), smoothed 0.955 (lowest 0.910)  |bias| at most 0.0083
+   drop after 3  worth median 3.71 (range 3.50 to 4.01)  coverage: usual 0.808 (lowest 0.784), smoothed 0.956 (lowest 0.918)  |bias| at most 0.0057
+   drop after 4  worth median 3.99 (range 3.89 to 4.05)  coverage: usual 0.948 (lowest 0.945), smoothed 0.959 (lowest 0.942)  |bias| at most 0.0005
+   proportional  worth median 3.93 (range 3.77 to 4.06)  coverage: usual 0.898 (lowest 0.895), smoothed 0.958 (lowest 0.933)  |bias| at most 0.0028
+   ceiling       worth median 5.01 (range 4.43 to 5.56)  coverage: usual 0.950 (lowest 0.945), smoothed 0.990 (lowest 0.969)  |bias| at most 0.0004
+ average of 5 runs per task
+   even          worth median 5.01 (range 4.88 to 5.09)  coverage: usual 0.949 (lowest 0.946), smoothed 0.960 (lowest 0.941)  |bias| at most 0.0004
+   drop after 2  worth median 2.57 (range 2.38 to 2.71)  coverage: usual 0.388 (lowest 0.355), smoothed 0.957 (lowest 0.907)  |bias| at most 0.0088
+   drop after 3  worth median 4.14 (range 3.81 to 4.49)  coverage: usual 0.715 (lowest 0.685), smoothed 0.955 (lowest 0.911)  |bias| at most 0.0075
+   drop after 4  worth median 4.97 (range 4.69 to 5.34)  coverage: usual 0.880 (lowest 0.869), smoothed 0.954 (lowest 0.928)  |bias| at most 0.0036
+   proportional  worth median 5.01 (range 4.74 to 5.25)  coverage: usual 0.902 (lowest 0.897), smoothed 0.957 (lowest 0.931)  |bias| at most 0.0029
+   ceiling       worth median 6.42 (range 5.71 to 7.14)  coverage: usual 0.949 (lowest 0.947), smoothed 0.993 (lowest 0.973)  |bias| at most 0.0005
+ average of 6 runs per task
+   even          worth median 5.96 (range 5.85 to 6.09)  coverage: usual 0.949 (lowest 0.946), smoothed 0.958 (lowest 0.942)  |bias| at most 0.0004
+   drop after 2  worth median 2.61 (range 2.40 to 2.75)  coverage: usual 0.342 (lowest 0.316), smoothed 0.957 (lowest 0.907)  |bias| at most 0.0091
+   drop after 3  worth median 4.40 (range 4.01 to 4.76)  coverage: usual 0.654 (lowest 0.617), smoothed 0.953 (lowest 0.907)  |bias| at most 0.0083
+   drop after 4  worth median 5.65 (range 5.22 to 6.17)  coverage: usual 0.828 (lowest 0.808), smoothed 0.953 (lowest 0.924)  |bias| at most 0.0051
+   proportional  worth median 6.09 (range 5.66 to 6.40)  coverage: usual 0.904 (lowest 0.900), smoothed 0.955 (lowest 0.933)  |bias| at most 0.0030
+   ceiling       worth median 7.81 (range 6.98 to 8.73)  coverage: usual 0.950 (lowest 0.946), smoothed 0.995 (lowest 0.979)  |bias| at most 0.0003
+ average of 8 runs per task
+   even          worth median 7.92 (range 7.77 to 8.07)  coverage: usual 0.949 (lowest 0.946), smoothed 0.956 (lowest 0.944)  |bias| at most 0.0004
+   drop after 2  worth median 2.65 (range 2.43 to 2.80)  coverage: usual 0.287 (lowest 0.263), smoothed 0.957 (lowest 0.906)  |bias| at most 0.0094
+   drop after 3  worth median 4.69 (range 4.17 to 5.07)  coverage: usual 0.561 (lowest 0.524), smoothed 0.952 (lowest 0.902)  |bias| at most 0.0089
+   drop after 4  worth median 6.54 (range 5.85 to 7.22)  coverage: usual 0.747 (lowest 0.713), smoothed 0.953 (lowest 0.914)  |bias| at most 0.0063
+   proportional  worth median 8.20 (range 7.65 to 8.63)  coverage: usual 0.905 (lowest 0.899), smoothed 0.954 (lowest 0.930)  |bias| at most 0.0032
+   ceiling       worth median 10.52 (range 9.38 to 12.02)  coverage: usual 0.951 (lowest 0.948), smoothed 0.996 (lowest 0.982)  |bias| at most 0.0004
+ average of 10 runs per task
+   even          worth median 9.92 (range 9.73 to 10.10)  coverage: usual 0.949 (lowest 0.945), smoothed 0.956 (lowest 0.946)  |bias| at most 0.0003
+   drop after 2  worth median 2.67 (range 2.44 to 2.82)  coverage: usual 0.251 (lowest 0.233), smoothed 0.957 (lowest 0.906)  |bias| at most 0.0097
+   drop after 3  worth median 4.89 (range 4.28 to 5.27)  coverage: usual 0.501 (lowest 0.462), smoothed 0.951 (lowest 0.899)  |bias| at most 0.0093
+   drop after 4  worth median 7.14 (range 6.24 to 7.86)  coverage: usual 0.687 (lowest 0.646), smoothed 0.953 (lowest 0.908)  |bias| at most 0.0070
+   proportional  worth median 10.52 (range 9.83 to 11.18)  coverage: usual 0.908 (lowest 0.900), smoothed 0.952 (lowest 0.936)  |bias| at most 0.0028
+   ceiling       worth median 13.28 (range 11.87 to 15.35)  coverage: usual 0.951 (lowest 0.946), smoothed 0.997 (lowest 0.983)  |bias| at most 0.0003
+ average of 13 runs per task
+   even          worth median 12.91 (range 12.73 to 13.13)  coverage: usual 0.948 (lowest 0.946), smoothed 0.953 (lowest 0.948)  |bias| at most 0.0004
+   drop after 2  worth median 2.69 (range 2.46 to 2.84)  coverage: usual 0.216 (lowest 0.199), smoothed 0.957 (lowest 0.905)  |bias| at most 0.0098
+   drop after 3  worth median 5.07 (range 4.36 to 5.45)  coverage: usual 0.438 (lowest 0.396), smoothed 0.952 (lowest 0.894)  |bias| at most 0.0097
+   drop after 4  worth median 7.66 (range 6.56 to 8.45)  coverage: usual 0.622 (lowest 0.577), smoothed 0.952 (lowest 0.903)  |bias| at most 0.0075
+   proportional  worth median 13.91 (range 12.81 to 15.04)  coverage: usual 0.910 (lowest 0.905), smoothed 0.951 (lowest 0.934)  |bias| at most 0.0023
+   ceiling       worth median 17.27 (range 15.55 to 19.77)  coverage: usual 0.951 (lowest 0.947), smoothed 0.998 (lowest 0.984)  |bias| at most 0.0002
+error of 'drop after 2' against even runs at 4: +0.257
+error of 'drop after 2' against even runs at 13: +1.192
+
+== 5. Checks ==
+replay of the eight real runs per task of Sonnet 3.5, error measured against the eight-run pass rate
+   airline  drop after 2: used 3.61 runs per task, worth 2.69 even runs
+   airline  drop after 3: used 5.02 runs per task, worth 4.67 even runs
+   airline  drop after 4: used 5.95 runs per task, worth 5.91 even runs
+   retail   drop after 2: used 3.40 runs per task, worth 1.92 even runs
+   retail   drop after 3: used 4.74 runs per task, worth 2.99 even runs
+   retail   drop after 4: used 5.70 runs per task, worth 4.46 even runs
+a second model, in which some tasks never vary: shares that always fail and always pass, likelihood ratio
+   tau-bench  airline  Sonnet 3.5    0.04 0.08  0.35
+   tau-bench  airline  GPT-4o        0.16 0.19  3.47
+   tau-bench  retail   Sonnet 3.5    0.00 0.00  -0.00
+   tau-bench  retail   GPT-4o        0.00 0.00  -0.00
+   tau2-bench airline  Sonnet 3.7    0.24 0.35  2.19
+   tau2-bench airline  GPT-4.1       0.00 0.37  3.33
+   tau2-bench airline  GPT-4.1-mini  0.29 0.00  2.71
+   tau2-bench airline  o4-mini       0.22 0.27  1.24
+   tau2-bench retail   Sonnet 3.7    0.06 0.53  2.08
+   tau2-bench retail   GPT-4.1       0.03 0.00  0.14
+   tau2-bench retail   GPT-4.1-mini  0.14 0.27  6.72
+   tau2-bench retail   o4-mini       0.01 0.00  0.05
+   tau2-bench telecom  Sonnet 3.7    0.16 0.00  0.67
+   tau2-bench telecom  GPT-4.1       0.03 0.00  0.00
+   tau2-bench telecom  GPT-4.1-mini  0.20 0.00  1.29
+   tau2-bench telecom  o4-mini       0.15 0.16  0.32
+    4 runs, drop after 2  worth median 2.07 (range 1.09 to 2.54)  smoothed coverage 0.925 (lowest 0.796)
+    4 runs, drop after 4  worth median 3.97 (range 3.75 to 4.24)  smoothed coverage 0.959 (lowest 0.945)
+    4 runs, proportional  worth median 3.63 (range 3.12 to 4.04)  smoothed coverage 0.942 (lowest 0.923)
+    4 runs, ceiling       worth median 5.23 (range 4.73 to 6.37)  smoothed coverage 0.992 (lowest 0.977)
+    8 runs, drop after 2  worth median 2.11 (range 0.97 to 2.66)  smoothed coverage 0.920 (lowest 0.744)
+    8 runs, drop after 4  worth median 5.25 (range 2.32 to 6.89)  smoothed coverage 0.916 (lowest 0.735)
+    8 runs, proportional  worth median 7.60 (range 5.25 to 8.81)  smoothed coverage 0.937 (lowest 0.883)
+    8 runs, ceiling       worth median 12.02 (range 9.58 to 16.25)  smoothed coverage 0.999 (lowest 0.989)
+   13 runs, drop after 2  worth median 2.12 (range 0.94 to 2.70)  smoothed coverage 0.916 (lowest 0.733)
+   13 runs, drop after 4  worth median 5.46 (range 1.92 to 8.05)  smoothed coverage 0.896 (lowest 0.597)
+   13 runs, proportional  worth median 12.96 (range 9.06 to 15.35)  smoothed coverage 0.941 (lowest 0.889)
+   13 runs, ceiling       worth median 19.42 (range 15.92 to 27.68)  smoothed coverage 1.000 (lowest 0.994)
+a published two-stage rule (pilot, then fresh runs by posterior noise, fixed weights): variance against even runs
+   8 runs per task: median 0.970 (range 0.922 to 1.047)
+   16 runs per task: median 0.924 (range 0.879 to 0.970)
+   32 runs per task: median 0.902 (range 0.862 to 0.980)
+   knowing every pass rate, any budget: median 0.741 (range 0.643 to 0.857)
+
+== 6. Splitting the money by price ==
+   airline: Sonnet 3.7 - GPT-4.1        $0.361 and $0.066 per run, ratio  5.4, saves 0.162
+   airline: Sonnet 3.7 - GPT-4.1-mini   $0.361 and $0.028 per run, ratio 12.7, saves 0.286
+   airline: Sonnet 3.7 - o4-mini        $0.361 and $0.062 per run, ratio  5.9, saves 0.177
+   airline: GPT-4.1 - GPT-4.1-mini      $0.066 and $0.028 per run, ratio  2.3, saves 0.050
+   airline: GPT-4.1 - o4-mini           $0.066 and $0.062 per run, ratio  1.1, saves 0.001
+   airline: GPT-4.1-mini - o4-mini      $0.028 and $0.062 per run, ratio  2.2, saves 0.040
+   retail: Sonnet 3.7 - GPT-4.1         $0.349 and $0.071 per run, ratio  4.9, saves 0.133
+   retail: Sonnet 3.7 - GPT-4.1-mini    $0.349 and $0.030 per run, ratio 11.7, saves 0.299
+   retail: Sonnet 3.7 - o4-mini         $0.349 and $0.072 per run, ratio  4.9, saves 0.165
+   retail: GPT-4.1 - GPT-4.1-mini       $0.071 and $0.030 per run, ratio  2.4, saves 0.072
+   retail: GPT-4.1 - o4-mini            $0.071 and $0.072 per run, ratio  1.0, saves -0.000
+   retail: GPT-4.1-mini - o4-mini       $0.030 and $0.072 per run, ratio  2.4, saves 0.052
+   telecom: Sonnet 3.7 - GPT-4.1        $0.678 and $0.196 per run, ratio  3.5, saves 0.034
+   telecom: Sonnet 3.7 - GPT-4.1-mini   $0.678 and $0.131 per run, ratio  5.2, saves 0.160
+   telecom: Sonnet 3.7 - o4-mini        $0.678 and $0.165 per run, ratio  4.1, saves 0.064
+   telecom: GPT-4.1 - GPT-4.1-mini      $0.196 and $0.131 per run, ratio  1.5, saves 0.036
+   telecom: GPT-4.1 - o4-mini           $0.196 and $0.165 per run, ratio  1.2, saves 0.004
+   telecom: GPT-4.1-mini - o4-mini      $0.131 and $0.165 per run, ratio  1.3, saves 0.016
+   median 0.058 (range -0.000 to 0.299); above 10%: 7 of 18
+splitting runs between tasks by cost and noise, set on two runs and scored on the other two
+   by cost  median 0.004 (range -0.072 to 0.078)
+   by noise median 0.023 (range -0.022 to 0.064)
+   by both  median 0.039 (range -0.068 to 0.134)
+
+== 7. Stopping the comparison early (O'Brien-Fleming boundaries, rounds of two runs per task per model) ==
+   airline: 14 runs per task, detects 0.048 on these tasks with 80% power
+   retail: 8 runs per task, detects 0.044 on these tasks with 80% power
+   telecom: 8 runs per task, detects 0.043 on these tasks with 80% power
+   critical z with 4 looks: 4.05 2.86 2.34 2.02
+   critical z with 7 looks: 5.46 3.86 3.15 2.73 2.44 2.23 2.06
+   airline: Sonnet 3.5 - GPT-4o         gap +0.040  11.8 of 14 runs, saves 0.16  decided 0.51 (fixed plan 0.52)  wrong sign 0.0015  overshoot +0.019
+   retail: Sonnet 3.5 - GPT-4o          gap +0.088   4.2 of 8 runs, saves 0.48  decided 0.99 (fixed plan 0.99)  wrong sign 0.0000  overshoot +0.005
+   airline: Sonnet 3.7 - GPT-4.1        gap -0.060   9.3 of 14 runs, saves 0.33  decided 0.80 (fixed plan 0.81)  wrong sign 0.0010  overshoot +0.010
+   airline: Sonnet 3.7 - GPT-4.1-mini   gap -0.005  12.8 of 14 runs, saves 0.09  decided 0.34 (fixed plan 0.35)  wrong sign 0.0032  overshoot +0.003
+   airline: Sonnet 3.7 - o4-mini        gap -0.090   7.0 of 14 runs, saves 0.50  decided 0.96 (fixed plan 0.96)  wrong sign 0.0003  overshoot +0.007
+   airline: GPT-4.1 - GPT-4.1-mini      gap +0.055  10.1 of 14 runs, saves 0.28  decided 0.73 (fixed plan 0.72)  wrong sign 0.0013  overshoot +0.012
+   airline: GPT-4.1 - o4-mini           gap -0.030  12.0 of 14 runs, saves 0.14  decided 0.47 (fixed plan 0.49)  wrong sign 0.0025  overshoot +0.013
+   airline: GPT-4.1-mini - o4-mini      gap -0.085   7.7 of 14 runs, saves 0.45  decided 0.92 (fixed plan 0.92)  wrong sign 0.0000  overshoot +0.009
+   retail: Sonnet 3.7 - GPT-4.1         gap +0.046   6.1 of 8 runs, saves 0.24  decided 0.77 (fixed plan 0.77)  wrong sign 0.0003  overshoot +0.011
+   retail: Sonnet 3.7 - GPT-4.1-mini    gap +0.127   3.0 of 8 runs, saves 0.62  decided 1.00 (fixed plan 1.00)  wrong sign 0.0000  overshoot +0.006
+   retail: Sonnet 3.7 - o4-mini         gap +0.072   4.8 of 8 runs, saves 0.40  decided 0.96 (fixed plan 0.96)  wrong sign 0.0000  overshoot +0.007
+   retail: GPT-4.1 - GPT-4.1-mini       gap +0.081   4.5 of 8 runs, saves 0.44  decided 0.98 (fixed plan 0.98)  wrong sign 0.0000  overshoot +0.007
+   retail: GPT-4.1 - o4-mini            gap +0.026   7.2 of 8 runs, saves 0.10  decided 0.45 (fixed plan 0.45)  wrong sign 0.0032  overshoot +0.017
+   retail: GPT-4.1-mini - o4-mini       gap -0.055   6.0 of 8 runs, saves 0.25  decided 0.79 (fixed plan 0.80)  wrong sign 0.0003  overshoot +0.013
+   telecom: Sonnet 3.7 - GPT-4.1        gap +0.151   2.4 of 8 runs, saves 0.70  decided 1.00 (fixed plan 1.00)  wrong sign 0.0000  overshoot +0.003
+   telecom: Sonnet 3.7 - GPT-4.1-mini   gap +0.055   6.0 of 8 runs, saves 0.25  decided 0.78 (fixed plan 0.79)  wrong sign 0.0003  overshoot +0.012
+   telecom: Sonnet 3.7 - o4-mini        gap +0.072   4.8 of 8 runs, saves 0.41  decided 0.95 (fixed plan 0.96)  wrong sign 0.0000  overshoot +0.007
+   telecom: GPT-4.1 - GPT-4.1-mini      gap -0.096   3.9 of 8 runs, saves 0.51  decided 1.00 (fixed plan 1.00)  wrong sign 0.0000  overshoot +0.005
+   telecom: GPT-4.1 - o4-mini           gap -0.079   4.1 of 8 runs, saves 0.48  decided 0.99 (fixed plan 0.99)  wrong sign 0.0000  overshoot +0.005
+   telecom: GPT-4.1-mini - o4-mini      gap +0.018   7.5 of 8 runs, saves 0.06  decided 0.32 (fixed plan 0.32)  wrong sign 0.0045  overshoot +0.018
+   saved: median 0.37 (range 0.06 to 0.70), mean 0.34
+   gaps from 0.00 to 0.04: 4 comparisons, saved median 0.09 (range 0.06 to 0.14)
+   gaps from 0.04 to 0.07: 6 comparisons, saved median 0.25 (range 0.16 to 0.33)
+   gaps from 0.07 to 1.00: 10 comparisons, saved median 0.48 (range 0.40 to 0.70)
+   decided: early stopping 0.785, fixed plan 0.788; overshoot median 0.008 (range 0.003 to 0.019)
+   no real gap: false verdicts median 0.050 (range 0.044 to 0.058); looking at z = 1.96 each round median 0.131 (range 0.120 to 0.176); runs saved median 0.007 (range 0.005 to 0.010)
+   if some tasks never vary (section 5): saved median 0.36 (range 0.06 to 0.70), false verdicts median 0.048 (range 0.044 to 0.053)
+
+== 8. Dollars, for the 18 tau2-bench comparisons ==
+   airline: Sonnet 3.7 - GPT-4.1        fixed $   299  price split $   257  early stop $   200  both $   171  decided 0.81 and 0.81  runs per task at most 10 and 23
+   airline: Sonnet 3.7 - GPT-4.1-mini   fixed $   273  price split $   208  early stop $   248  both $   189  decided 0.33 and 0.34  runs per task at most 9 and 32
+   airline: Sonnet 3.7 - o4-mini        fixed $   296  price split $   255  early stop $   149  both $   126  decided 0.96 and 0.96  runs per task at most 10 and 24
+   airline: GPT-4.1 - GPT-4.1-mini      fixed $    66  price split $    65  early stop $    48  both $    46  decided 0.73 and 0.73  runs per task at most 12 and 18
+   airline: GPT-4.1 - o4-mini           fixed $    90  price split $    90  early stop $    77  both $    77  decided 0.46 and 0.47  runs per task at most 14 and 14
+   airline: GPT-4.1-mini - o4-mini      fixed $    63  price split $    61  early stop $    35  both $    33  decided 0.92 and 0.92  runs per task at most 17 and 12
+   retail: Sonnet 3.7 - GPT-4.1         fixed $   383  price split $   344  early stop $   291  both $   255  decided 0.77 and 0.78  runs per task at most 6 and 13
+   retail: Sonnet 3.7 - GPT-4.1-mini    fixed $   345  price split $   260  early stop $   131  both $   109  decided 1.00 and 1.00  runs per task at most 5 and 18
+   retail: Sonnet 3.7 - o4-mini         fixed $   383  price split $   344  early stop $   229  both $   197  decided 0.96 and 0.96  runs per task at most 6 and 13
+   retail: GPT-4.1 - GPT-4.1-mini       fixed $    92  price split $    91  early stop $    52  both $    49  decided 0.98 and 0.98  runs per task at most 7 and 10
+   retail: GPT-4.1 - o4-mini            fixed $   130  price split $   130  early stop $   117  both $   118  decided 0.45 and 0.44  runs per task at most 8 and 8
+   retail: GPT-4.1-mini - o4-mini       fixed $    92  price split $    91  early stop $    69  both $    66  decided 0.79 and 0.81  runs per task at most 10 and 7
+   telecom: Sonnet 3.7 - GPT-4.1        fixed $   798  price split $   710  early stop $   241  both $   240  decided 1.00 and 1.00  runs per task at most 6 and 11
+   telecom: Sonnet 3.7 - GPT-4.1-mini   fixed $   738  price split $   658  early stop $   551  both $   483  decided 0.79 and 0.80  runs per task at most 6 and 13
+   telecom: Sonnet 3.7 - o4-mini        fixed $   770  price split $   690  early stop $   458  both $   409  decided 0.95 and 0.95  runs per task at most 6 and 12
+   telecom: GPT-4.1 - GPT-4.1-mini      fixed $   298  price split $   291  early stop $   144  both $   143  decided 1.00 and 1.00  runs per task at most 7 and 9
+   telecom: GPT-4.1 - o4-mini           fixed $   330  price split $   330  early stop $   172  both $   171  decided 0.99 and 0.99  runs per task at most 8 and 8
+   telecom: GPT-4.1-mini - o4-mini      fixed $   270  price split $   285  early stop $   253  both $   266  decided 0.32 and 0.33  runs per task at most 9 and 8
+   all 18: fixed $5717; price split $5161 (0.10 saved); early stop $3467 (0.39 saved); both $3147 (0.45 saved)
+   for scale, the proportional rule at 13 runs per task saves 0.065 of the runs
+   price split: saved median 0.07 (range -0.06 to 0.25)
+   early stop: saved median 0.37 (range 0.06 to 0.70)
+   both: saved median 0.45 (range 0.02 to 0.70)
+
+== 9. Tasks like these ==
+   share of the variance that reruns can touch, at 4 runs per task: median 0.40 (range 0.25 to 0.77)
+   standard error at 13 runs per task: proportional rule lowers it by median 0.006 (range 0.003 to 0.017)
+   dropping settled tasks after 2 runs raises it by median 0.287 (range 0.168 to 0.723)
