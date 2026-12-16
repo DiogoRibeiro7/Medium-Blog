@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-336 top-level folders: 103 belong to 26 series, 132 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 44 not yet sorted.
+337 top-level folders: 103 belong to 26 series, 133 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 44 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -334,6 +334,7 @@ Standalone 'X is not Y' guides, each with a simulation study.
 
 Method studies on public and simulated data.
 
+- [`agent-adaptive-reruns/`](agent-adaptive-reruns/) — Sequential testing and Neyman allocation for AI agent evaluation: which reruns are worth paying for
 - [`agent-equivalence-tests/`](agent-equivalence-tests/) — Equivalence testing for AI agent comparisons: thirty agent designs and their simplest baselines, reanalysed
 - [`agent-eval-runs/`](agent-eval-runs/) — How many runs does an agent comparison need?
 - [`agent-size-evaluation/`](agent-size-evaluation/) — Evaluating over-engineering in LLM coding agents
