@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Sequential testing and Neyman allocation for AI agent evaluation: which reruns are worth paying for"
+authors:
+  - family-names: Ribeiro
+    given-names: Diogo
+    email: dfr@esmad.ipp.pt
+    orcid: "https://orcid.org/0009-0001-2022-7072"
+version: 0.1.0
+date-released: 2026-12-16
+license: Apache-2.0
+repository-code: "https://github.com/DiogoRibeiro7/Medium-Blog/tree/main/agent-adaptive-reruns"
+references:
+  - type: software
+    title: "tau-bench: released historical trajectories"
+    authors:
+      - name: "Sierra Research"
+    url: "https://github.com/sierra-research/tau-bench"
+    commit: "59a200c6d575d595120f1cb70fea53cef0632f6b"
+  - type: software
+    title: "tau2-bench: released simulation results"
+    authors:
+      - name: "Sierra Research"
+    url: "https://github.com/sierra-research/tau2-bench"
+    commit: "57e54143025bec219b5726884651c98eede202e2"
+  - type: article
+    title: "A multiple testing procedure for clinical trials"
+    authors:
+      - family-names: "O'Brien"
+        given-names: Peter C.
+      - family-names: Fleming
+        given-names: Thomas R.
+    year: 1979
+    journal: "Biometrics"
+    doi: "10.2307/2530245"
+  - type: article
+    title: "On the two different aspects of the representative method: the method of stratified sampling and the method of purposive selection"
+    authors:
+      - family-names: Neyman
+        given-names: Jerzy
+    year: 1934
+    journal: "Journal of the Royal Statistical Society"
+    doi: "10.2307/2342192"
