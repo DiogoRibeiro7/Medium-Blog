@@ -263,6 +263,8 @@ def main() -> None:
             data=[r for r in rows if r['rho']==rho and r['method']==method and r['scenario']!='null']
             print(f'{method:14s} '+' '.join(f"{r['rate']:.3f}/{r['restricted']:5.1f}/{r['early']/r['n']:.3f}".rjust(21) for r in data))
     figures(rows,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, out/'figures'/'print', methods=METHODS, alternatives=ALTS, rhos=RHOS, alpha=ALPHA, max_delay=H-CP+3)
 
 
 if __name__=='__main__':

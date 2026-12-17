@@ -417,6 +417,9 @@ def main() -> None:
         for name in ('Block bootstrap','LGT-level','LGT-temporal'):
             print(f'{name} selected: '+','.join(str(r['selected']) for r in rows if r['process']==process and r['model']==name))
     figures(rows,plots,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, plots, out/'figures'/'print', models=MODELS, lags=LAGS, cross_lags=CROSS_LAGS, steps=T,
+                  temporal_summary=temporal_summary)
 
 
 if __name__ == '__main__':

@@ -42,18 +42,24 @@ jobs:
             mkdir -p "$RUNNER_TEMP/expected"
             cp results.csv selected.csv steps.csv initial.csv "$RUNNER_TEMP/expected/"
             rm figures/*.png
+            rm -f figures/print/alignment-scale.pdf figures/print/adaptive-widths.pdf figures/print/alignment-fidelity.pdf figures/print/validation-fidelity.pdf
             python experiment.py > "$RUNNER_TEMP/output.txt"
             cat "$RUNNER_TEMP/output.txt"
             python verify_results.py "$RUNNER_TEMP/expected" .
             test -s figures/alignment-scale.png
+            test -s figures/print/alignment-scale.pdf
             test -s figures/adaptive-widths.png
+            test -s figures/print/adaptive-widths.pdf
             test -s figures/alignment-fidelity.png
+            test -s figures/print/alignment-fidelity.pdf
             test -s figures/validation-fidelity.png
+            test -s figures/print/validation-fidelity.pdf
           else
             echo "::notice title=lgt-representation-geometry synthetic check skipped::The v1 synthetic evidence was produced with AVX-512 kernels (NumPy and OpenBLAS SkylakeX). This runner has no AVX-512, so the synthetic tables cannot be reproduced bit for bit here: the benchmark is run, and its comparison skipped."
             mkdir -p "$RUNNER_TEMP/expected"
             cp results.csv selected.csv steps.csv initial.csv "$RUNNER_TEMP/expected/"
             rm figures/*.png
+            rm -f figures/print/alignment-scale.pdf figures/print/adaptive-widths.pdf figures/print/alignment-fidelity.pdf figures/print/validation-fidelity.pdf
             python experiment.py > "$RUNNER_TEMP/output.txt"
             cat "$RUNNER_TEMP/output.txt"
           fi

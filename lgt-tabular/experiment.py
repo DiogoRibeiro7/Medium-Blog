@@ -400,6 +400,8 @@ def main() -> None:
                 print('  selected: '+', '.join(str(r['selected']) for r in vals))
         print('TRTR RMSE: '+f'{np.mean([float(r["trtr_rmse"]) for r in rows if r["process"]==process and r["model"]=="Gaussian"]):.4f}')
     figures(rows,plots,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, plots, out/'figures'/'print', models=MODELS)
 
 
 if __name__=='__main__':

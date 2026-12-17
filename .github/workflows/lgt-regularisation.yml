@@ -40,13 +40,18 @@ jobs:
           mkdir -p "$RUNNER_TEMP/expected"
           cp results.csv selected.csv effects.csv "$RUNNER_TEMP/expected/"
           rm figures/*.png
+          rm -f figures/print/generalisation-paths.pdf figures/print/fidelity-disclosure.pdf figures/print/validation-selection.pdf figures/print/factorial-effects.pdf
           python experiment.py > "$RUNNER_TEMP/output.txt"
           cat "$RUNNER_TEMP/output.txt"
           python verify_results.py "$RUNNER_TEMP/expected" .
           test -s figures/generalisation-paths.png
+          test -s figures/print/generalisation-paths.pdf
           test -s figures/fidelity-disclosure.png
+          test -s figures/print/fidelity-disclosure.pdf
           test -s figures/validation-selection.png
+          test -s figures/print/validation-selection.pdf
           test -s figures/factorial-effects.png
+          test -s figures/print/factorial-effects.pdf
       - name: Reproduce the real-data validation and check its results
         run: |
           cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"

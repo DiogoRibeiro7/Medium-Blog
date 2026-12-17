@@ -39,12 +39,16 @@ jobs:
         run: |
           cp results.csv "$RUNNER_TEMP/expected.csv"
           rm figures/*.png
+          rm -f figures/print/proper-scores.pdf figures/print/calibration-sharpness.pdf figures/print/forecast-example.pdf
           python experiment.py > "$RUNNER_TEMP/output.txt"
           cat "$RUNNER_TEMP/output.txt"
           python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv
           test -s figures/proper-scores.png
+          test -s figures/print/proper-scores.pdf
           test -s figures/calibration-sharpness.png
+          test -s figures/print/calibration-sharpness.pdf
           test -s figures/forecast-example.png
+          test -s figures/print/forecast-example.pdf
       - name: Reproduce the real-data validation and check its results
         run: |
           cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"

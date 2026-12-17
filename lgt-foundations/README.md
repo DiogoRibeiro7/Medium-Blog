@@ -51,3 +51,7 @@ The covariance term improves the matched means-only flow on average in both data
 - `real_data.py`, `tests/test_real_data.py`, `verify_real.py`, `real-results.tsv`, `real-output.txt`: the real-data validation.
 
 All figures are original and the explanatory diagrams are schematics, not empirical plots. The source paper is not redistributed.
+
+## Print figures
+
+`figures_print.py` draws the four original figures again for print, as `figures/print/<name>.pdf`: the two diagrams (forward-matching, lgt-workflow) from `figures_geometry.py`, and the synthetic-transport and energy-by-seed figures from the draws and scores of `experiment.py`. They are 4.6 inches wide, with 7 pt type, no title or credit, and readable in greyscale. The PNGs in `figures/` and `output.txt` are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.

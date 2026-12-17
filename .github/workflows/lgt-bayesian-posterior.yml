@@ -40,12 +40,16 @@ jobs:
           cp results.csv "$RUNNER_TEMP/expected.csv"
           cp mcmc-diagnostics.csv "$RUNNER_TEMP/expected-mcmc.csv"
           rm figures/*.png
+          rm -f figures/print/posterior-fidelity.pdf figures/print/predictive-credible.pdf figures/print/posterior-geometry.pdf
           python experiment.py > "$RUNNER_TEMP/output.txt"
           cat "$RUNNER_TEMP/output.txt"
           python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv "$RUNNER_TEMP/expected-mcmc.csv" mcmc-diagnostics.csv
           test -s figures/posterior-fidelity.png
+          test -s figures/print/posterior-fidelity.pdf
           test -s figures/predictive-credible.png
+          test -s figures/print/predictive-credible.pdf
           test -s figures/posterior-geometry.png
+          test -s figures/print/posterior-geometry.pdf
       - name: Reproduce the real-data validation and check its results
         run: |
           cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"

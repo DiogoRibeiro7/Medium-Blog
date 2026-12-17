@@ -333,6 +333,8 @@ def main() -> None:
             print(f'{name:23s} '+' '.join(f'{np.mean([float(r[m]) for r in a]):12.4f}' for m in METRICS))
             if name in ('Conditional GMM','Local Gaussian','Mean-only','Conditional LGT'): print('  selected: '+', '.join(str(r['selected']) for r in a))
     figures(rows,examples,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, examples, out/'figures'/'print', models=MODELS, draws=M, horizon=H, channels=C)
 
 
 if __name__=='__main__': main()

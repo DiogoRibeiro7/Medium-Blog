@@ -180,6 +180,8 @@ def main() -> None:
             out.mkdir(exist_ok=True)
             fig.savefig(out / 'synthetic-transport.png', dpi=180, bbox_inches='tight', pad_inches=.18)
             plt.close(fig)
+            from figures_print import transport
+            transport(test, noise, mmd, lgt)
     print('Means across three seeds:')
     for name, values in records.items():
         e, c = np.mean(values, axis=0)
@@ -194,6 +196,8 @@ def main() -> None:
     ax.grid(axis='y', alpha=.2)
     fig.savefig(Path(__file__).parent / 'figures' / 'energy-by-seed.png', dpi=180, bbox_inches='tight', pad_inches=.18)
     plt.close(fig)
+    from figures_print import energies
+    energies(records)
 
 
 if __name__ == '__main__':
