@@ -98,3 +98,6 @@ The conclusions that depend on the constant are therefore the narrow ones: with 
 ## Print figures
 
 `figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (fidelity-tail-risk, tail-calibration and loss-survival): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.
+
+The real-data stage draws its own print figures in `real_data.py`. On 17 December 2026 the print layout of `real-backtest` was revised: upright model names and shorter panel titles, so that the names no longer touch and the third title no longer runs past the 4.6-inch width. The PDFs were redrawn by a full rerun of `real_data.py`, whose results and printed summary matched the committed ones. The Medium PNGs are unchanged.
+

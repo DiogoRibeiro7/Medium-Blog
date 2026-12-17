@@ -267,18 +267,34 @@ def strip(ax: plt.Axes, rows: list[dict[str, str | int | float]], table: str, me
     ax.set_axisbelow(True)
 
 
+def label_panel(ax: plt.Axes, row: int, first: bool, table: str, label: str, medium: bool) -> None:
+    """Medium: "Red: Energy distance to test" over every panel. Print: the metric over the top row only,
+    the table as the y label of the first column and model names under the bottom row only, so that
+    no title runs into its neighbour at 4.6 inches."""
+    if medium:
+        ax.set_title(f'{table}: {label}', loc='left', fontsize=9.5)
+        return
+    if row == 0:
+        ax.set_title(label, loc='left', fontsize=6.5)
+        ax.tick_params(labelbottom=False)
+    if first:
+        ax.set_ylabel(f'{table} wines')
+
+
 def figures(rows: list[dict[str, str | int | float]], plots: dict[str, dict[str, Array]]) -> None:
     def fidelity(medium: bool) -> plt.Figure:
         fig, axes = plt.subplots(2, 3, figsize=(11, 6.6) if medium else (4.6, 3.9), layout='constrained')
         for i, table in enumerate(TABLES):
             for ax, metric, label in zip(axes[i], ('energy', 'corr_rmse', 'tstr_rmse'),
-                                         ('Energy distance to test', 'Correlation RMSE', 'Train-synthetic, test-real RMSE')):
+                                         ('Energy distance to test', 'Correlation RMSE', 'Train-synthetic, test-real RMSE')
+                                         if medium else ('Energy distance to test', 'Correlation RMSE', 'Regression RMSE')):
                 strip(ax, rows, table, metric, medium)
                 if metric == 'tstr_rmse':
                     ref = np.mean([float(r['trtr_rmse']) for r in rows if r['table'] == table and r['model'] == 'Gaussian'])
                     ax.axhline(ref, color=INK, linestyle='--', linewidth=.9)
-                    ax.annotate('real training rows', (-.4, ref), ha='left', va='bottom', fontsize=7 if medium else 5.5, color=INK)
-                ax.set_title(f'{table}: {label}', loc='left', fontsize=9.5 if medium else 6.5)
+                    if medium:
+                        ax.annotate('real training rows', (-.4, ref), ha='left', va='bottom', fontsize=7, color=INK)
+                label_panel(ax, i, metric == 'energy', table, label, medium)
         return fig
     two_media('real-fidelity-utility', fidelity, 'Wine Quality: fidelity and downstream use, lower is better',
               'Dots: five repeated splits. Bars: their mean. Blue: LGT; orange: its means-only ablation.')
@@ -287,12 +303,13 @@ def figures(rows: list[dict[str, str | int | float]], plots: dict[str, dict[str,
         fig, axes = plt.subplots(2, 3, figsize=(11, 6.6) if medium else (4.6, 3.9), layout='constrained')
         for i, table in enumerate(TABLES):
             for ax, metric, label, ref in zip(axes[i], ('invalid', 'close', 'mia_auc'),
-                                              ('Rows breaking a constraint', 'Close to a training row', 'Distance attack AUC'),
+                                              ('Rows breaking a constraint', 'Close to a training row', 'Distance attack AUC')
+                                              if medium else ('Invalid rows', 'Close to a training row', 'Distance attack AUC'),
                                               (None, .05, .5)):
                 strip(ax, rows, table, metric, medium)
                 if ref is not None:
                     ax.axhline(ref, color=INK, linestyle='--', linewidth=.9)
-                ax.set_title(f'{table}: {label}', loc='left', fontsize=9.5 if medium else 6.5)
+                label_panel(ax, i, metric == 'invalid', table, label, medium)
         return fig
     two_media('real-validity-privacy', validity, 'Wine Quality: validity and closeness to training rows',
               'Dashed lines: the rate of an independent sample (close copies 5%, attack AUC 0.5).')

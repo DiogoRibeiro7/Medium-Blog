@@ -84,3 +84,6 @@ Five repeated splits of one table are not independent replications; the quality 
 ## Print figures
 
 `figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (fidelity-utility, nonlinear-joint and constraints-privacy): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.
+
+The real-data stage draws its own print figures in `real_data.py`. On 17 December 2026 the print layout of `real-fidelity-utility` and `real-validity-privacy` was revised: the metric over the top row only, the table as the y label of the first column and the model names under the bottom row only, so that no panel title runs into its neighbour. The "real training rows" label, which sat on the points, is left to the caption. The PDFs were redrawn by a full rerun of `real_data.py`, whose results and printed summary matched the committed ones. The Medium PNGs are unchanged.
+

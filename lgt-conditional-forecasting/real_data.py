@@ -221,9 +221,18 @@ def figures(rows: list[dict[str, str | int | float]], examples: dict[str, dict[s
                     ax.hlines(a.mean(), k-.28, k+.28, color=colour if model in HIGHLIGHT else INK, linewidth=2 if medium else 1.4)
                 if metric == 'coverage80':
                     ax.axhline(.8, color=INK, linestyle='--', linewidth=.9)
-                ax.set_title(f'{pair}: {label}', loc='left', fontsize=9.5 if medium else 6.5)
                 ax.set_xticks(range(len(MODELS)), [SHORT[m] for m in MODELS], rotation=45, ha='right')
                 ax.grid(axis='y', color=GRID, linewidth=.6)
+                if medium:
+                    ax.set_title(f'{pair}: {label}', loc='left', fontsize=9.5)
+                else:
+                    # Print: the score over the top row, the pair as the first column's y label and the
+                    # forecasters under the bottom row only, so that no title runs into its neighbour
+                    if i == 0:
+                        ax.set_title(label, loc='left', fontsize=6.5)
+                        ax.tick_params(labelbottom=False)
+                    if metric == 'energy':
+                        ax.set_ylabel(pair)
         return fig
     two_media('real-scores', scores, 'Four-hour bivariate load forecasts from the current hour: scores by test month',
               'Dots: the nine test months. Bars: their mean. Energy score and CRPS: lower is better. Dashed: nominal 80% coverage.',

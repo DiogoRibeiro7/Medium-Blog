@@ -362,6 +362,10 @@ def two_media(name: str, draw: Callable[[bool], plt.Figure], title: str, subtitl
             plt.close(fig)
 
 
+PRINT_TITLES = {'energy': 'Energy distance', 'interval_error': '90% interval endpoints',
+                'predictive_energy': 'Predictive energy'}
+
+
 def figures(rows: list[dict[str, str | int | float]], examples: dict[str, dict[str, Array]]) -> None:
     def fidelity(medium: bool) -> plt.Figure:
         fig, axes = plt.subplots(2, 3, figsize=(11, 6.4) if medium else (4.6, 3.8), layout='constrained')
@@ -373,9 +377,18 @@ def figures(rows: list[dict[str, str | int | float]], examples: dict[str, dict[s
                     colour = HIGHLIGHT.get(model, MUTED)
                     ax.scatter(np.full(len(a), k), a, s=14 if medium else 6, color=colour, alpha=.75, linewidths=0)
                     ax.hlines(a.mean(), k-.28, k+.28, color=colour if model in HIGHLIGHT else INK, linewidth=2 if medium else 1.4)
-                ax.set_title(f'{case}: {label}', loc='left', fontsize=9.5 if medium else 6.5)
                 ax.set_xticks(range(len(MODELS)), [SHORT[m] for m in MODELS], rotation=40, ha='right')
                 ax.grid(axis='y', color=GRID, linewidth=.6)
+                if medium:
+                    ax.set_title(f'{case}: {label}', loc='left', fontsize=9.5)
+                else:
+                    # Print: a short metric name over the top row, the dataset as the first column's y label
+                    # and the generators under the bottom row only, so that no title runs into its neighbour
+                    if i == 0:
+                        ax.set_title(PRINT_TITLES[metric], loc='left', fontsize=6.5)
+                        ax.tick_params(labelbottom=False)
+                    if metric == 'energy':
+                        ax.set_ylabel(case)
         return fig
     two_media('real-posterior-fidelity', fidelity, 'Two GLMM posteriors: generators trained on 600 short-run MCMC draws, lower is better',
               'Dots: five independent short runs. Bars: their mean. Blue: LGT; orange: its means-only ablation.')

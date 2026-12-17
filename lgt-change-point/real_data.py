@@ -190,11 +190,13 @@ def figures(rows: list[dict[str, str | int | float]], info: dict[str, object]) -
                             elinewidth=1 if medium else .6)
             if kind == 'null':
                 ax.axhline(ex.ALPHA, color=INK, linestyle='--', linewidth=.9)
-            ax.set_xticks(range(len(ex.METHODS)), ex.METHODS, rotation=40, ha='right')
+            # Print: upright names, which keep the figure within 4.6 inches
+            ax.set_xticks(range(len(ex.METHODS)), ex.METHODS, rotation=40 if medium else 90, ha='right' if medium else 'center')
             ax.set_title(label, loc='left', fontsize=9.5 if medium else 6.5)
             ax.set_ylim(0, 1.02)
             ax.grid(axis='y', color=GRID, linewidth=.6)
-        axes[0].set_ylabel('Proportion of streams (95% Wilson interval)')
+        # The print caption names the interval: the long label does not fit 2.2 inches
+        axes[0].set_ylabel('Proportion of streams (95% Wilson interval)' if medium else 'Proportion of streams')
         return fig
     two_media('real-rates', rates, 'SKAB pump runs: thresholds calibrated on the anomaly-free run',
               'Dashed line: the 5% false-alarm target. Detection is conditional on no early alarm.')

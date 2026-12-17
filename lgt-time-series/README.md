@@ -68,3 +68,6 @@ These are five repeated partitions of one four-year dataset, not independent rep
 ## Print figures
 
 `figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (example-paths, benchmark and temporal-diagnostics): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.
+
+The real-data stage draws its own print figures in `real_data.py`. On 17 December 2026 the print layout of `real-daily-paths` was revised: two hour ticks per panel instead of four, which ran together at 0.6 inches. The PDFs were redrawn by a full rerun of `real_data.py`, whose results and printed summary matched the committed ones. The Medium PNGs are unchanged.
+

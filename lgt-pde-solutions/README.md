@@ -107,3 +107,6 @@ On Windows PowerShell, set `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THRE
 ## Print figures
 
 `figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (distribution-fidelity, physics-consistency and paired-solutions): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.
+
+The real-data stage draws its own print figures in `real_data.py`. On 17 December 2026 the print layout of `real-materials` was revised: one legend above the three panels instead of two inside them, which covered the curves and were cut off, the y label on the first window only and a shorter title over the coefficients. The PDFs were redrawn by a full rerun of `real_data.py`, whose results and printed summary matched the committed ones. The Medium PNGs are unchanged.
+

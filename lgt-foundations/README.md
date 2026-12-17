@@ -55,3 +55,6 @@ All figures are original and the explanatory diagrams are schematics, not empiri
 ## Print figures
 
 `figures_print.py` draws the four original figures again for print, as `figures/print/<name>.pdf`: the two diagrams (forward-matching, lgt-workflow) from `figures_geometry.py`, and the synthetic-transport and energy-by-seed figures from the draws and scores of `experiment.py`. They are 4.6 inches wide, with 7 pt type, no title or credit, and readable in greyscale. The PNGs in `figures/` and `output.txt` are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.
+
+The real-data stage draws its own print figures in `real_data.py`. On 17 December 2026 the print layout of `real-scatter` was revised: two longitude and duration ticks per panel instead of three, which ran together at 0.7 inches. The PDFs were redrawn by a full rerun of `real_data.py`, whose results and printed summary matched the committed ones. The Medium PNGs are unchanged.
+
