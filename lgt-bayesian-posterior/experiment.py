@@ -417,6 +417,8 @@ def main() -> None:
     print('\nMCMC diagnostics (classical split R-hat; not proof of convergence)')
     for r in diagnostics: print(', '.join(f'{k}={v:.4f}' if isinstance(v,float) else f'{k}={v}' for k,v in r.items()))
     figures(rows,examples,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, examples, out/'figures'/'print', models=MODELS, cases=CASES)
 
 
 if __name__=='__main__': main()

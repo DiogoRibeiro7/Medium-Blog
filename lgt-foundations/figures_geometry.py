@@ -52,3 +52,5 @@ def workflow() -> None:
 if __name__ == '__main__':
     geometry()
     workflow()
+    from figures_print import diagrams
+    diagrams()

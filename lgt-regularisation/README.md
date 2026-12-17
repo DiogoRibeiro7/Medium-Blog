@@ -115,3 +115,7 @@ On Windows PowerShell use `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THREA
 - `figures/fidelity-disclosure.png`: terminal grid points, coloured by ridge; points within seed are paired.
 - `figures/validation-selection.png`: controls and validation-selected policies, seed-level points.
 - `figures/factorial-effects.png`: five-seed mean terminal factorial effects (different scales per panel; numerical values shown).
+
+## Print figures
+
+`figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (generalisation-paths, fidelity-disclosure, validation-selection and factorial-effects): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.

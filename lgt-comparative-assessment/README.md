@@ -65,3 +65,6 @@ The frozen unconditional design and implementation remain in [benchmark/](benchm
 
 [real-data/](real-data/README.md) runs the ten families (Phase B, the Phase C flow and the C.1 diffusion sampler) on California housing, white wines and FORCE 2020 well logs, under a design frozen on 14 December 2026. On these tables the kernel density estimate beats LGT in 50 of 60 large-setting pairs and the Gaussian mixture in 42. LGT beats its Gaussian source, the VAE and the means-only flow, and loses to the flow in 38 pairs and to the diffusion model in 40. Neither neural family beats the kernel density estimate.
 
+## Print figures
+
+`print_figures.py` draws the two Phase B frontier figures again for print, as `figures/print/energy-frontier.pdf` and `figures/print/structured_energy-frontier.pdf`, from `evidence/summary.csv`: 4.6 inches wide, 7 pt type, no title, families told apart by marker and line style and the two settings by hollow and filled markers. The PDFs sit outside the hash-locked `evidence/` tree, which the script only reads, and the `lgt-comparative-assessment` workflow redraws and checks them. Added on 17 December 2026 for the book edition of the series.

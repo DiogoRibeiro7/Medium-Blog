@@ -103,3 +103,7 @@ On Windows PowerShell, set `$env:OPENBLAS_NUM_THREADS = '1'`, `$env:OMP_NUM_THRE
 - `tests/test_experiment.py`, `verify_results.py`, `results.csv`, `output.txt`: reference evidence and verification.
 - `real_data.py`, `tests/test_real_data.py`, `verify_real.py`, `real-results.tsv`, `real-materials.tsv`, `real-output.txt`, `figures/real-*.png`: the real-data validation.
 - `figures/distribution-fidelity.png`, `figures/physics-consistency.png`, `figures/paired-solutions.png`: original figures. The logarithmic physics figure floors plotted values at 1e-14; this floor is not applied in the CSV or summary.
+
+## Print figures
+
+`figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (distribution-fidelity, physics-consistency and paired-solutions): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.

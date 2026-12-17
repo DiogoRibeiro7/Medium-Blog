@@ -281,6 +281,8 @@ def main() -> None:
             scores=[tuple(np.mean([float(r[k]) for r in a if r['scenario']==s]) for k in ('tpr','ap05')) for s in ALTS]
             print(f'{m:23s} {fpr:7.3f} '+' '.join(f'{t:.3f}/{ap:.3f}'.rjust(16) for t,ap in scores))
     figures(rows,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, out/'figures'/'print', methods=METHODS, processes=PROCESSES, alternatives=ALTS)
 
 
 if __name__=='__main__':

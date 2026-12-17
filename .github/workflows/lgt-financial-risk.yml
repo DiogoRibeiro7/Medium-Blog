@@ -39,13 +39,17 @@ jobs:
         run: |
           cp results.csv "$RUNNER_TEMP/expected.csv"
           rm figures/*.png
+          rm -f figures/print/fidelity-tail-risk.pdf figures/print/tail-calibration.pdf figures/print/loss-survival.pdf
           python experiment.py > "$RUNNER_TEMP/output.txt"
           cat "$RUNNER_TEMP/output.txt"
           python verify_results.py "$RUNNER_TEMP/expected.csv" results.csv
           diff -u output.txt "$RUNNER_TEMP/output.txt"
           test -s figures/fidelity-tail-risk.png
+          test -s figures/print/fidelity-tail-risk.pdf
           test -s figures/tail-calibration.png
+          test -s figures/print/tail-calibration.pdf
           test -s figures/loss-survival.png
+          test -s figures/print/loss-survival.pdf
       - name: Reproduce the real-data validation and check its results
         run: |
           cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"

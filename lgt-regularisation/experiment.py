@@ -252,6 +252,9 @@ def main() -> None:
     write(out/'results.csv',rows);write(out/'selected.csv',selected)
     write(out/'effects.csv',factorial_effects(rows))
     summarize(rows,selected);figures(rows,selected,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, selected, factorial_effects(rows), out/'figures'/'print', dims=DIMS, sizes=SIZES, ridges=RIDGES,
+                  budgets=BUDGETS, processes=PROCESSES, families=FAMILIES, controls=CONTROLS)
 
 
 if __name__=='__main__': main()

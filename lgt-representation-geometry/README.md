@@ -118,3 +118,7 @@ On Windows PowerShell, set the three thread environment variables with `$env:OPE
 - `figures/adaptive-widths.png`: seed-averaged width trajectories.
 - `figures/alignment-fidelity.png`: terminal mean ratio versus structured held-out energy; seed-level points.
 - `figures/validation-fidelity.png`: validation-selected policies and fixed controls, seed-level global energy.
+
+## Print figures
+
+`figures_print.py` draws the original figures again for print, as `figures/print/<name>.pdf` (alignment-scale, adaptive-widths, alignment-fidelity and validation-fidelity): 4.6 inches wide, 7 pt type, no title or credit, readable in greyscale. `experiment.py` calls it after the Medium figures, with the same results and draws, so the PNGs in `figures/`, the tables and the printed output are unchanged, and CI checks that each PDF is produced. Added on 17 December 2026 for the book edition of the series.

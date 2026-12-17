@@ -321,6 +321,9 @@ def main() -> None:
     rows,selected,logs,initial=run();out=Path(__file__).parent
     for name,records in [('results.csv',rows),('selected.csv',selected),('steps.csv',logs),('initial.csv',initial)]:write(out/name,records)
     summary(rows,selected,logs,initial);figures(rows,selected,logs,initial,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, selected, logs, initial, out/'figures'/'print', processes=PROCESSES, dims=DIMS, widths=WIDTHS,
+                  adaptive=ADAPTIVE, controls=CONTROLS)
 
 
 if __name__=='__main__': main()

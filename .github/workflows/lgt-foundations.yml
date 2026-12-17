@@ -39,12 +39,15 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Reproduce numerical results
         run: |
+          rm -f figures/print/synthetic-transport.pdf figures/print/energy-by-seed.pdf
           python experiment.py > "$RUNNER_TEMP/lgt-output.txt"
           diff -u output.txt "$RUNNER_TEMP/lgt-output.txt"
       - name: Regenerate and verify figures
         run: |
+          rm -f figures/print/forward-matching.pdf figures/print/lgt-workflow.pdf
           python figures_geometry.py
           python -c "from pathlib import Path; from matplotlib.image import imread; paths = [p for p in Path('figures').glob('*.png') if not p.name.startswith('real-')]; assert len(paths) == 4; assert all(imread(p).size > 0 for p in paths)"
+          for f in forward-matching lgt-workflow synthetic-transport energy-by-seed; do test -s "figures/print/$f.pdf"; done
       - name: Reproduce the real-data validation and check its results
         run: |
           cp real-results.tsv "$RUNNER_TEMP/expected-real-results.tsv"

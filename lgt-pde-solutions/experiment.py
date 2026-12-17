@@ -310,6 +310,8 @@ def main() -> None:
             a=[r for r in rows if r['process']==process and r['model']==name]
             print(f'{name:17s} '+' '.join(f'{np.mean([float(r[m]) for r in a]):14.6g}' for m in METRICS))
     figures(rows,examples,out/'figures')
+    from figures_print import print_figures
+    print_figures(rows, examples, out/'figures'/'print', models=MODELS, processes=PROCESSES, grid=X, solve=solve)
 
 
 if __name__=='__main__':
