@@ -46,9 +46,9 @@ def diagrams() -> None:
                     arrowprops={'arrowstyle': '->', 'lw': 1.2, 'color': '#f47230', 'linestyle': '--'})
         ax.text(-.12, -.24, r'$\varphi(x)$', ha='right')
         ax.text(.6, 1.12, 'Prescribed feature velocity', color='#1c63b5', ha='center', rotation=31)
-        ax.text(1.02, .1, 'Realised tangent component', ha='center', fontsize=6.5)
+        ax.text(1.05, .1, 'Realised tangent\ncomponent', ha='center', fontsize=6.5)
         ax.text(1.86, .67, 'Lost normal\ncomponent', color='#b5520f', ha='left')
-        ax.text(-1.2, -.92, 'Embedded manifold', color=INK, ha='center')
+        ax.text(-1.0, -1.08, 'Embedded manifold', color=INK, ha='center')
         ax.text(-1.85, .09, 'Tangent space', color=MUTED)
         ax.text(-2.05, -1.6, r'$\eta$ = squared length of the tangent component / squared length of the feature velocity',
                 fontsize=6.5)

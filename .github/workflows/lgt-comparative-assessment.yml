@@ -29,9 +29,12 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install matplotlib==3.10.8 numpy==2.3.5
-      - name: Redraw the print frontier figures from the frozen evidence
+      - name: Redraw the print figures from the frozen evidence
         run: |
-          rm -f lgt-comparative-assessment/figures/print/energy-frontier.pdf lgt-comparative-assessment/figures/print/structured_energy-frontier.pdf
+          rm -f lgt-comparative-assessment/figures/print/energy-frontier.pdf lgt-comparative-assessment/figures/print/structured_energy-frontier.pdf lgt-comparative-assessment/figures/print/structured_energy-with-clipped-diffusion.pdf lgt-comparative-assessment/figures/print/resource-frontier.pdf lgt-comparative-assessment/figures/print/structured_energy-by-family.pdf
           python lgt-comparative-assessment/print_figures.py
           test -s lgt-comparative-assessment/figures/print/energy-frontier.pdf
           test -s lgt-comparative-assessment/figures/print/structured_energy-frontier.pdf
+          test -s lgt-comparative-assessment/figures/print/structured_energy-with-clipped-diffusion.pdf
+          test -s lgt-comparative-assessment/figures/print/resource-frontier.pdf
+          test -s lgt-comparative-assessment/figures/print/structured_energy-by-family.pdf
