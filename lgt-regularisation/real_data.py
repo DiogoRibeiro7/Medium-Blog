@@ -28,6 +28,7 @@ from typing import Callable
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import numpy as np
 from scipy.spatial.distance import cdist, pdist
 
@@ -175,7 +176,35 @@ def figures(rows: list[Row], selected: list[Row]) -> None:
     (HERE/'figures').mkdir(exist_ok=True)
     cells = list(product(ex.DIMS, ex.SIZES))
 
+    def policies_print() -> plt.Figure:
+        """Print layout: policies on the vertical axis, so that their names are set horizontally once,
+        on the left; values on the horizontal axis, shared along each row as the Medium figure shares them."""
+        fig, axes = plt.subplots(2, 4, figsize=(4.6, 3.0), layout='constrained', sharey=True)
+        for c, (d, n) in enumerate(cells):
+            for r, (key, label) in enumerate((('test_energy', 'Test energy'), ('mia_auc', 'Membership AUC'))):
+                ax = axes[r, c]
+                if c:
+                    ax.sharex(axes[r, 0])
+                for i, pol in enumerate(POLICIES):
+                    v = values(rows, selected, d, n, *pol, key)
+                    color = BLUE if pol[0] == 'LGT' else ORANGE if pol[0] == 'Mean-only' else MUTED
+                    ax.scatter(v, [i]*len(v), s=4, color=color, alpha=.8, linewidths=0)
+                    ax.vlines(np.mean(v), i-.3, i+.3, color=color if color != MUTED else INK, linewidth=1.1)
+                if key == 'mia_auc':
+                    ax.axvline(.5, color=INK, linestyle='--', linewidth=.8)
+                ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(3))
+                ax.grid(axis='x', color=GRID, linewidth=.6)
+                ax.tick_params(axis='y', length=0)
+                ax.set_xlabel(label)
+                if r == 0:
+                    ax.set_title(f'$d$ = {d}, $n$ = {n}', loc='left', fontsize=6.5)
+        axes[0, 0].set_yticks(range(len(POLICIES)), [LABELS[p] for p in POLICIES])
+        axes[0, 0].set_ylim(len(POLICIES) - .5, -.5)
+        return fig
+
     def policies(medium: bool) -> plt.Figure:
+        if not medium:
+            return policies_print()
         fig, axes = plt.subplots(2, 4, figsize=(12 if medium else 4.6, 6 if medium else 3.2), layout='constrained', sharey='row')
         for c, (d, n) in enumerate(cells):
             for r, (key, label) in enumerate((('test_energy', 'Test energy'), ('mia_auc', 'Membership AUC'))):
@@ -199,7 +228,9 @@ def figures(rows: list[Row], selected: list[Row]) -> None:
               'Dots: five random draws of rows per cell. Bars: their mean. Lower test energy is better; 0.5 AUC means the attack fails.')
 
     def fit_vs_test(medium: bool) -> plt.Figure:
-        fig, axes = plt.subplots(1, 4, figsize=(12 if medium else 4.6, 3.4 if medium else 1.6), layout='constrained')
+        # Print: one x label and one legend for the row, above the panels, instead of four labels that run
+        # into each other and a legend over the points
+        fig, axes = plt.subplots(1, 4, figsize=(12 if medium else 4.6, 3.4 if medium else 2.0), layout='constrained')
         for ax, (d, n) in zip(axes, cells):
             grid = [r for r in rows if r['dimension'] == d and r['n_train'] == n and r['family'] in ex.FAMILIES]
             for family, color in (('Mean-only', ORANGE), ('LGT', BLUE)):
@@ -209,11 +240,20 @@ def figures(rows: list[Row], selected: list[Row]) -> None:
             o = [r for r in rows if r['dimension'] == d and r['n_train'] == n and r['family'] == 'Oracle']
             ax.scatter([float(r['train_energy']) for r in o], [float(r['test_energy']) for r in o], s=22 if medium else 6,
                        color=INK, marker='x', label='Held-out rows')
-            ax.set_title(f'd = {d}, n = {n}', loc='left', fontsize=10 if medium else 6.5)
-            ax.set_xlabel('Energy to training rows')
+            ax.set_title(f'd = {d}, n = {n}' if medium else f'$d$ = {d}, $n$ = {n}', loc='left', fontsize=10 if medium else 6.5)
             ax.grid(color=GRID, linewidth=.6)
+            if medium:
+                ax.set_xlabel('Energy to training rows')
+            else:
+                ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(2))
+                ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(4))
         axes[0].set_ylabel('Energy to test rows')
-        axes[0].legend(loc='upper left', fontsize=8 if medium else 5)
+        if medium:
+            axes[0].legend(loc='upper left', fontsize=8)
+        else:
+            fig.supxlabel('Energy to training rows', fontsize=7)
+            fig.legend(*axes[0].get_legend_handles_labels(), loc='outside upper center', ncol=3, fontsize=6.5,
+                       markerscale=2, handletextpad=.3, columnspacing=1.2)
         return fig
     two_media('real-fit-vs-test', fit_vs_test, 'Training fit against independent fidelity, every grid checkpoint',
               'Each point is one checkpoint of the factorial grid in one random draw of rows.')

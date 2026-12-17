@@ -259,6 +259,9 @@ def two_media(name: str, draw: Callable[[bool], plt.Figure], title: str, subtitl
 
 
 def figures(rows: list[dict[str, str | int | float]], forecasts: list[dict[str, str | int | float]]) -> None:
+    PRINT_TITLES = {'Exceedance rate, 95% VaR': '95% VaR exceedance rate', 'Exceedance rate, 99% VaR': '99% VaR exceedance rate',
+                    'Mean FZ0 score at 99%, lower is better': 'Mean FZ0 score at 99%'}
+
     def backtest(medium: bool) -> plt.Figure:
         fig, axes = plt.subplots(1, 3, figsize=(11, 3.8) if medium else (4.6, 2.1), layout='constrained')
         for ax, (metric, level, label, ref) in zip(axes, (('rate', .95, 'Exceedance rate, 95% VaR', .05),
@@ -273,8 +276,11 @@ def figures(rows: list[dict[str, str | int | float]], forecasts: list[dict[str, 
                 ax.hlines(float(r[metric]), k-.3, k+.3, color=HIGHLIGHT.get(name, INK), linewidth=2 if medium else 1.4)
             if ref is not None:
                 ax.axhline(ref, color=INK, linestyle='--', linewidth=.9)
-            ax.set_xticks(range(len(MODELS)), [SHORT[m] for m in MODELS], rotation=45, ha='right')
-            ax.set_title(label, loc='left', fontsize=9.5 if medium else 6.5)
+            # Print: upright model names and short titles, so that neither the names nor the third title
+            # run into their neighbours or past the 4.6-inch width
+            ax.set_xticks(range(len(MODELS)), [SHORT[m] for m in MODELS], rotation=45 if medium else 90,
+                          ha='right' if medium else 'center')
+            ax.set_title(label if medium else PRINT_TITLES[label], loc='left', fontsize=9.5 if medium else 6.5)
             ax.grid(axis='y', color=GRID, linewidth=.6)
         return fig
     two_media('real-backtest', backtest, 'Rolling one-month portfolio VaR and ES, January 1980 to December 2025',

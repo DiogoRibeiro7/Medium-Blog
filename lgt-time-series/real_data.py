@@ -220,7 +220,8 @@ def figures(rows: list[dict[str, str | int | float]], plots: dict[str, Array]) -
                     ax.set_ylabel(f'{country} load (GW)')
                 if i == 1:
                     ax.set_xlabel('UTC hour')
-                    ax.set_xticks((0, 6, 12, 18))
+                    # Print panels are 0.6 inches wide: two hour ticks instead of four
+                    ax.set_xticks((0, 6, 12, 18) if medium else (0, 12))
         return fig
     two_media('real-daily-paths', profiles, 'First split: 60 uncurated days from the test set and from each generator',
               'Thin lines: individual days. Thick line: the mean over all released days.')

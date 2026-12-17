@@ -208,6 +208,9 @@ def two_media(name: str, draw: Callable[[bool], plt.Figure], title: str, subtitl
             plt.close(fig)
 
 
+PRINT_XTICKS = {'Old Faithful': [2, 4], 'Fiji quakes': [170, 185]}
+
+
 def figures(rows: list[dict[str, str | int | float]], examples: dict[str, dict[str, Array]]) -> None:
     (HERE/'figures').mkdir(exist_ok=True)
     shown = ('Test', 'Gaussian', 'Mean-only', 'LGT', 'GMM', 'KDE')
@@ -234,6 +237,9 @@ def figures(rows: list[dict[str, str | int | float]], examples: dict[str, dict[s
                 else:
                     ax.tick_params(labelleft=False)
                 ax.set_xlabel(labels[0] if medium else '')
+                if not medium:
+                    # Two ticks per print panel: three longitudes do not fit in 0.7 inches at 7 pt
+                    ax.set_xticks(PRINT_XTICKS[name])
         return fig
     two_media('real-scatter', scatter, 'Two real two-dimensional targets and five generators, first split',
               'Old Faithful: 54 test rows; Fiji quakes: 200 test rows. Each generator shows 600 released draws.')

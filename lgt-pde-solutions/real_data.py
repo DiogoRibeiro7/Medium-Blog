@@ -177,16 +177,20 @@ def figures(rows: list[Row], examples: dict[str, dict[str, tuple[Array, Array]]]
     (HERE/'figures').mkdir(exist_ok=True)
 
     def materials(medium: bool) -> plt.Figure:
-        fig, axes = plt.subplots(1, 3, figsize=(12 if medium else 4.6, 3.6 if medium else 1.7), layout='constrained')
+        # Print: one legend above the panels instead of two inside them, the y label on the first window
+        # only and a shorter title over the coefficients, so that nothing covers the curves at 4.6 inches
+        fig, axes = plt.subplots(1, 3, figsize=(12 if medium else 4.6, 3.6 if medium else 2.1), layout='constrained')
         fit = theta@ex.BASIS.T
-        for ax, k in zip(axes[:2], (0, len(profiles)//2)):
+        for i, (ax, k) in enumerate(zip(axes[:2], (0, len(profiles)//2))):
             ax.plot(ex.MID, profiles[k], color=MUTED, linewidth=1, label='measured ln σ')
-            ax.plot(ex.MID, fit[k], color=BLUE, linewidth=2, label='four-term projection')
+            ax.plot(ex.MID, fit[k], color=BLUE, linewidth=2 if medium else 1.4, label='four-term projection')
             ax.set_xlabel('Position in window')
-            ax.set_ylabel('ln conductivity (S/m)')
+            if medium or i == 0:
+                ax.set_ylabel('ln conductivity (S/m)')
             ax.grid(color=GRID, linewidth=.6)
             ax.set_title(f'Window {k+1}', loc='left', fontsize=10 if medium else 6.5)
-        axes[0].legend(fontsize=8 if medium else 5, loc='best')
+        if medium:
+            axes[0].legend(fontsize=8, loc='best')
         test, _ = examples[PROCESS]['Test']
         lgt, _ = examples[PROCESS]['LGT-POD']
         gmm, _ = examples[PROCESS]['GMM-POD']
@@ -196,8 +200,15 @@ def figures(rows: list[Row], examples: dict[str, dict[str, tuple[Array, Array]]]
         ax.set_xlabel('θ₁ (level)')
         ax.set_ylabel('θ₂ (sin 2πx)')
         ax.grid(color=GRID, linewidth=.6)
-        ax.set_title('Material coefficients, first split', loc='left', fontsize=10 if medium else 6.5)
-        ax.legend(fontsize=8 if medium else 5, loc='best', markerscale=3)
+        ax.set_title('Material coefficients, first split' if medium else 'Coefficients, first split',
+                     loc='left', fontsize=10 if medium else 6.5)
+        if medium:
+            ax.legend(fontsize=8, loc='best', markerscale=3)
+        else:
+            handles = axes[0].get_legend_handles_labels()[0] + ax.get_legend_handles_labels()[0]
+            labels = ['measured ln σ', 'four-term projection', 'test windows', 'LGT']
+            fig.legend(handles, labels, loc='outside upper center', ncol=4, fontsize=6.5, markerscale=4,
+                       handlelength=1.6, columnspacing=1.2)
         return fig
     two_media('real-materials', materials, 'Real materials: resistivity windows projected on the four-term law',
               'Left: two measured log-conductivity windows and their projections. Right: first two coefficients, test windows and LGT.')

@@ -196,8 +196,17 @@ def figures(rows: list[ex.Row]) -> None:
                     ax.scatter(np.full(len(a), k), a, s=14 if medium else 6, color=colour, alpha=.75, linewidths=0)
                     ax.hlines(a.mean(), k-.28, k+.28, color=colour if m in HIGHLIGHT else INK, linewidth=2 if medium else 1.4)
                 ax.axhline(.05, color=INK, linestyle='--', linewidth=.8)
-                ax.set_title(f'{fam}: {label}', loc='left', fontsize=9.5 if medium else 6.5)
                 ax.set_xticks(range(len(LABELS)), LABELS, rotation=60, ha='right')
+                if medium:
+                    ax.set_title(f'{fam}: {label}', loc='left', fontsize=9.5)
+                else:
+                    # Print: the fault family over the top row, the metric as the first column's y label and
+                    # the detectors under the bottom row only, so that no title runs into its neighbour
+                    if i == 0:
+                        ax.set_title(fam, loc='left', fontsize=6.5)
+                        ax.tick_params(labelbottom=False)
+                    if fam == FAMILIES[0]:
+                        ax.set_ylabel('Recall' if metric == 'tpr' else 'Average precision')
                 ax.set_ylim(0, 1.03)
                 ax.grid(axis='y', color=GRID, linewidth=.6)
         return fig
