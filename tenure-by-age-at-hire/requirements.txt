@@ -3,4 +3,4 @@ numpy==2.5.3
 scipy==1.18.1
 matplotlib==3.11.2
 ultraplot==2.8.0
-medium-research-lab[figures] @ git+https://github.com/DiogoRibeiro7/medium-research-lab.git@ac98f42b58073d25fc533f04902723543ec17c38
+medium-research-lab[figures] @ git+https://github.com/DiogoRibeiro7/medium-research-lab.git@819eb4285f662d29790e98b01eb30f30386599c2
