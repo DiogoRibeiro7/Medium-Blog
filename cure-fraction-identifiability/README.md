@@ -16,8 +16,13 @@ python figures.py          # figures/fig1_*.png ... fig6_*.png
 python check_results.py results/sim_summary.txt results/application_summary.txt   # compare with the committed versions, within tolerance
 python no_cure_audit.py --reps 100 --workers 4  # separate 2,400-dataset zero-cure control
 python plot_no_cure.py    # figures/fig7_no_cure_false_discovery.png
+python print_figures.py    # figures/print/fig1_*.pdf ... fig7_*.pdf, the book's print versions
 python check_results.py results/no_cure_summary.txt
 ```
+
+`print_figures.py` draws the seven figures again for the book, from the same results: 117 mm wide, without titles,
+with UltraPlot in the house style of [medium-research-lab](https://github.com/DiogoRibeiro7/medium-research-lab) (pinned in
+`requirements.txt`). The Medium PNGs in `figures/` are unchanged.
 
 ## What is computed
 

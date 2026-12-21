@@ -95,3 +95,10 @@ jobs:
           for f in fig1_relocation_rate fig2_timeline fig3_guardrails fig4_erosion_model; do
             test -s "publication_figures/$f.png"
           done
+
+      - name: Print figures for the book
+        run: |
+          python print_figures.py
+          for f in fig1_relocation_rate fig2_timeline fig3_guardrails fig4_erosion_model; do
+            test -s "figures/print/$f.pdf"
+          done

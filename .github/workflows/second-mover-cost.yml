@@ -70,3 +70,10 @@ jobs:
           for f in fig1_records_and_staircase fig2_kaplan_meier fig3_calendar_time fig4_follower_discount fig5_who_follows fig6_google_pairs fig7_compute_gap; do
             test -s "publication_figures/$f.png"
           done
+
+      - name: Print figures for the book
+        run: |
+          python print_figures.py
+          for f in fig1_records_and_staircase fig2_kaplan_meier fig3_calendar_time fig4_follower_discount fig5_who_follows fig6_google_pairs fig7_compute_gap; do
+            test -s "figures/print/$f.pdf"
+          done

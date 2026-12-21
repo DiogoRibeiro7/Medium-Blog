@@ -12,9 +12,14 @@ python episodes.py          # A*64 industries, 1995-2025: results/episodes.csv, 
 python long_episodes.py     # AMECO sectors, 1960-2025: results/long_episodes.csv, long_episodes_summary.txt
 python recovery_models.py   # Kaplan-Meier and mixture cure models: results/cure_*.csv, km_*.csv, cure_summary.txt (about 6 minutes)
 python figures.py           # figures/fig1_*.png ... fig5_*.png
+python print_figures.py     # figures/print/fig1_*.pdf ... fig5_*.pdf, the book's print versions
 python -m pytest -q tests
 python check_results.py results/cure_summary.txt   # compare with the committed summary, within tolerance
 ```
+
+`print_figures.py` draws the five figures again for the book, from the same results: 117 mm wide, without titles,
+with UltraPlot in the house style of [medium-research-lab](https://github.com/DiogoRibeiro7/medium-research-lab) (pinned in
+`requirements.txt`). The Medium PNGs in `figures/` are unchanged.
 
 ## Definitions
 

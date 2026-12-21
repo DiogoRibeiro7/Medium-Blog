@@ -22,7 +22,12 @@ Python 3.13 with the pinned versions in `requirements.txt`.
 pip install -r requirements.txt
 python tenure_numbers.py > output.txt   # about two minutes
 python figures.py
+python print_figures.py                 # figures/print/fig1 ... fig5, the book's print versions (PDF)
 ```
+
+`print_figures.py` draws the five figures again for the book, from the same results: 117 mm wide, without titles,
+with UltraPlot in the house style of [medium-research-lab](https://github.com/DiogoRibeiro7/medium-research-lab) (pinned in
+`requirements.txt`). The Medium PNGs in `figures/` are unchanged.
 
 A GitHub Actions workflow (`.github/workflows/tenure-by-age-at-hire.yml`) reruns the script on every change and checks that the output matches the committed `output.txt`.
 

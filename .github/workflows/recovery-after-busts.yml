@@ -54,6 +54,13 @@ jobs:
       - name: Figures
         run: python figures.py
 
+      - name: Print figures for the book
+        run: |
+          python print_figures.py
+          for f in fig1_four_busts fig2_still_below_by_depth fig3_same_fit_different_futures fig4_tradable_gap fig5_busts_by_stage; do
+            test -s "figures/print/$f.pdf"
+          done
+
       - name: Episode summaries unchanged
         run: git diff --exit-code -- results/episodes_summary.txt results/long_episodes_summary.txt
 

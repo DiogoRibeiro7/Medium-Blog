@@ -58,6 +58,13 @@ jobs:
           python figures.py
           python plot_no_cure.py
 
+      - name: Print figures for the book
+        run: |
+          python print_figures.py
+          for f in fig1_one_window_many_answers fig2_failure_by_follow_up fig3_coverage fig4_checks_by_follow_up fig5_rules fig6_eu_busts fig7_no_cure_false_discovery; do
+            test -s "figures/print/$f.pdf"
+          done
+
       - name: Summaries unchanged within tolerance
         run: |
           git diff -- results/sim_summary.txt results/application_summary.txt results/no_cure_summary.txt || true

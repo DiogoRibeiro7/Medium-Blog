@@ -14,6 +14,7 @@ python fetch.py --backend registry  # verifies pinned inputs into data/
 python -m unittest discover -s tests -v
 python analysis.py > output.txt  # about one second
 python figures.py                # publication_figures/fig1 ... fig4
+python print_figures.py          # figures/print/fig1 ... fig4, the book's print versions (PDF)
 ```
 
 `output.txt` is the committed reference output; every number in the article is in it. The workflow `.github/workflows/franchise-relocation.yml` reruns everything and checks that `output.txt` is unchanged.
@@ -27,6 +28,7 @@ Nothing is stored here. The contract [`../data_sources/sports-franchise-relocati
 - `panel.py`: loads the three files, sums franchise-seasons from the size segments, counts relocations, sums the guardrail index, and evaluates the stylized relocation surplus.
 - `analysis.py`: prints `output.txt` in seven sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the four figures in `publication_figures/`.
+- `print_figures.py`: draws the four figures again for the book in `figures/print/`, from the same results: 117 mm wide, without titles, with UltraPlot in the house style of [medium-research-lab](https://github.com/DiogoRibeiro7/medium-research-lab) (pinned in `requirements.txt`). The Medium PNGs are unchanged.
 - `tests/test_panel.py`: unit tests (franchise-season accounting clips to the window and to a league's founding; the counts match the CSV; US leagues score 0 guardrails and European countries 5-6; the erosion model pays only with a closed league and no veto, and its threshold is the fan-equity share).
 
 ## Choices that matter

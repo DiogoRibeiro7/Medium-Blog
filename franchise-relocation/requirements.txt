@@ -2,3 +2,5 @@ numpy==2.5.3
 pandas==3.0.5
 matplotlib==3.11.2
 ruff==0.16.9
+ultraplot==2.8.0
+medium-research-lab[figures] @ git+https://github.com/DiogoRibeiro7/medium-research-lab.git@ac98f42b58073d25fc533f04902723543ec17c38

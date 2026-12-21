@@ -69,3 +69,10 @@ jobs:
           for f in fig1_market_lanes fig2_pioneer_tenure fig3_follower_cumulative_incidence fig4_money_assets_outcomes fig5_displacements; do
             test -s "publication_figures/$f.png"
           done
+
+      - name: Print figures for the book
+        run: |
+          python print_figures.py
+          for f in fig1_market_lanes fig2_pioneer_tenure fig3_follower_cumulative_incidence fig4_money_assets_outcomes fig5_displacements; do
+            test -s "figures/print/$f.pdf"
+          done
