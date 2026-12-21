@@ -59,7 +59,7 @@ def lanes_panel(ax: Any, E: pd.DataFrame, x0: int, x1: int, small: float) -> Non
         g = g.sort_values(["is_pioneer", "entry_year"], ascending=[False, True])
         header = SHORT_CATEGORY.get(g["category"].iloc[0], g["category"].iloc[0])
         ax.text(x0 + 0.5, y + 0.1, header, fontsize=small, fontweight="bold", color=INK, va="center", ha="left")
-        y += 1.1
+        y += 1.0
         for _, r in g.iterrows():
             start = int(r["entry_year"])
             end = int(r["exit_year"]) if pd.notna(r["exit_year"]) else int(r["observed_until"])
@@ -83,8 +83,8 @@ def lanes_panel(ax: Any, E: pd.DataFrame, x0: int, x1: int, small: float) -> Non
             ticks.append(y)
             labels.append(SHORT.get(r["entry_id"], r["firm"]))
             y += 1.0
-        y += 0.5
-    ax.set_ylim(y - 0.3, -0.7)
+        y += 0.35
+    ax.set_ylim(y - 0.2, -0.7)
     ax.set_yticks(ticks, labels, fontsize=small - 0.5)
     ax.tick_params(axis="y", length=0)
     ax.set_xlim(x0, x1)
@@ -305,7 +305,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     res = json.loads((HERE / "results" / "results.json").read_text())
     figures: dict[str, tuple[Callable[[FigureProfile], Any], float]] = {
-        "fig1_market_lanes": (lambda p: fig1_lanes(p, res), 1.42),
+        "fig1_market_lanes": (lambda p: fig1_lanes(p, res), 1.28),
         "fig2_pioneer_tenure": (lambda p: fig2_pioneers(p, res), 1.15),
         "fig3_follower_cumulative_incidence": (lambda p: fig3_followers(p, res), 0.95),
         "fig4_money_assets_outcomes": (lambda p: fig4_cells(p, res), 0.72),
