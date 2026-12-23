@@ -12,6 +12,7 @@ python fetch.py                  # downloads and checks the 22 pinned inputs int
 python -m unittest discover -s tests -v
 OPENBLAS_NUM_THREADS=1 python analysis.py > output.txt     # a few seconds
 python figures.py                # publication_figures/fig1 ... fig5
+python print_figures.py          # figures/print/fig1 ... fig5, the book's print versions (PDF)
 ```
 
 `output.txt` is the committed reference output; every number in the article is in it. The workflow `.github/workflows/pioneer-follower-survival.yml` reruns everything and checks that `output.txt` is unchanged.
@@ -29,6 +30,7 @@ Nothing is stored here. Two contracts in [`../data_sources`](../data_sources) pi
 - `methods.py`: Kaplan-Meier with Greenwood standard errors and log-log intervals, the log-rank test, Aalen-Johansen cumulative incidence for two competing causes, Fisher's exact test, the Mantel-Haenszel odds ratio, and a bootstrap that resamples whole categories.
 - `analysis.py`: prints `output.txt` in twelve sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the five figures in `publication_figures/`.
+- `print_figures.py`: draws the five figures again for the book in `figures/print/`, from the same results: 117 mm wide, without titles, with UltraPlot in the house style of [medium-research-lab](https://github.com/DiogoRibeiro7/medium-research-lab) (pinned in `requirements.txt`). Panels that sit side by side on Medium are stacked where their labels need the width. The Medium PNGs are unchanged.
 - `tests/test_methods.py`: unit tests on constructed data (Kaplan-Meier and the log-rank test against hand-worked cases, Aalen-Johansen with and without censoring, Fisher and Mantel-Haenszel against known values, the category bootstrap, outcomes and tenures on a toy panel).
 
 ## Choices that matter

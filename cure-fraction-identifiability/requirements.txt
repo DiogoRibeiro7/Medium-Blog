@@ -3,3 +3,5 @@ pandas==3.0.5
 scipy==1.18.1
 matplotlib==3.11.2
 pytest==9.1.1
+ultraplot==2.8.0
+medium-research-lab[figures] @ git+https://github.com/DiogoRibeiro7/medium-research-lab.git@819eb4285f662d29790e98b01eb30f30386599c2

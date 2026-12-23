@@ -50,3 +50,10 @@ jobs:
 
       - name: Check that the figures script runs
         run: python figures.py
+
+      - name: Print figures for the book
+        run: |
+          python print_figures.py
+          for f in fig1_two_estimands fig2_survival_from_hire fig3_restricted_mean fig4_hires_per_seat fig5_stock_vs_flow; do
+            test -s "figures/print/$f.pdf"
+          done

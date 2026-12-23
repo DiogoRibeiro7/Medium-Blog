@@ -12,6 +12,7 @@ python fetch.py                  # downloads and checks the four pinned inputs i
 python -m unittest discover -s tests -v
 OPENBLAS_NUM_THREADS=1 python analysis.py > output.txt     # about four minutes (two model bootstraps of 500 replicates)
 python figures.py                # publication_figures/fig1 ... fig7
+python print_figures.py          # figures/print/fig1 ... fig7, the book's print versions (PDF)
 ```
 
 `output.txt` is the committed reference output; every number in the article is in it. The workflow `.github/workflows/second-mover-cost.yml` reruns everything and checks that `output.txt` is unchanged.
@@ -29,6 +30,7 @@ Nothing is stored here. Two contracts in [`../data_sources`](../data_sources) pi
 - `methods.py`: frontier records, first-follower times with right censoring and each record's potential follow-up, the Kaplan-Meier estimator with Greenwood standard errors and numbers at risk, shares followed within a fixed horizon, records dated from a benchmark's public release, the cheapest-price staircase and its log-linear decline, the follower price ratio after a given lag, a resampling of models with all their rows, and the trend and compute arithmetic.
 - `analysis.py`: prints `output.txt` in twelve sections and writes `results/results.json` for the figures.
 - `figures.py`: draws the seven figures in `publication_figures/`: records and the GPQA staircase, the pooled Kaplan-Meier curves with censoring marks and numbers at risk, time to a rival by the date of the record, the follower discount curve, who follows, Google's pairs, and the compute arithmetic.
+- `print_figures.py`: draws the seven figures again for the book in `figures/print/`, from the same results: 117 mm wide, without titles, with UltraPlot in the house style of [medium-research-lab](https://github.com/DiogoRibeiro7/medium-research-lab) (pinned in `requirements.txt`). The Medium PNGs are unchanged.
 - `tests/test_methods.py`: unit tests on constructed data (records, followers and censoring on a toy panel, follow-up and fixed-horizon shares, numbers at risk, records moved to a benchmark's release date, Kaplan-Meier against hand-worked cases with and without censoring, Greenwood variance, a known decline rate, the trend and compute arithmetic).
 
 ## Choices that matter
