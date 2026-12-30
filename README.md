@@ -59,7 +59,7 @@ The list below is generated from [`projects.yml`](projects.yml) and the first he
 
 <!-- projects:start -->
 
-337 top-level folders: 103 belong to 26 series, 133 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 44 not yet sorted.
+338 top-level folders: 103 belong to 26 series, 134 are standalone studies in 7 themes, 5 hold repository tooling and 52 hold older material. 44 not yet sorted.
 
 ### Series: statistics, machine learning and data engineering
 
@@ -442,6 +442,7 @@ Prices, labour, taxes, growth and elections.
 - [`portugal-realtime-output-gap/`](portugal-realtime-output-gap/) — Real-Time Output Gaps and Fiscal Rules: Portugal and the EU, 2011–2022
 - [`social-contract-break-dates/`](social-contract-break-dates/) — Dating the end of the postwar social contract: trend breaks in American, British and European data
 - [`uk-innovation-ownership/`](uk-innovation-ownership/) — Who owns UK innovation: foreign ownership of inventions and ICT jobs, the UK against the EU, 1980–2021
+- [`wage-floors-labour-share/`](wage-floors-labour-share/) — Wage floors, bargaining coverage and the labour share: United States and Europe
 
 #### History, Measured
 
