@@ -3900,5 +3900,27 @@
    "name": "eq08",
    "tex": "\\text{strong: } x_{ij} \\le y_i \\ \\text{for every } i, j \\qquad\\qquad \\text{weak: } \\sum_j x_{ij} \\le n\\, y_i \\ \\text{for every } i"
   }
+ ],
+ "ml-and-statistical-methods/verifier-is-not-intelligence": [
+  {
+   "name": "eq01",
+   "tex": "A(n)=1-0.4^n."
+  },
+  {
+   "name": "eq02",
+   "tex": "Q(n)=A(n)\\times\\frac{25}{60}+0.4^n\\times\\frac{30}{40}."
+  },
+  {
+   "name": "eq03",
+   "tex": "1-0.45^n."
+  },
+  {
+   "name": "eq04",
+   "tex": "T(q)=35+90q\\ \\text{minutes}."
+  },
+  {
+   "name": "eq05",
+   "tex": "q=\\frac{25}{90}\\approx27.8\\%."
+  }
  ]
 }
